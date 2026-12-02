@@ -21,9 +21,9 @@ CSS = """
    the room. Tokens come from build_viewer's STYLE (with fallbacks here, for the standalone page the stills use). */
 .r3d { --cream: #fbf6ec; --ink: #2b2638; --mut: #645d73; --soft: #f1ebde; --shade: 0 14px 34px -12px #000a;
   --spring: cubic-bezier(.3,1.6,.5,1); font-family: Figtree, system-ui, sans-serif; }
-.r3d-stage { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: var(--page, #fbf6ec); overflow: hidden; z-index: 0; }
+.r3d-stage { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: var(--page); overflow: hidden; z-index: 0; }
 .r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
-html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, oklch(0.48 0.14 300)); outline-offset: -3px; box-shadow: none; }   /* V2.97 (N42): the 3D's ring inside its edge (it fills the screen) */
+html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); outline-offset: -3px; box-shadow: none; }   /* V2.97 (N42): the 3D's ring inside its edge (it fills the screen) */
 .r3d-stage canvas:active { cursor: grabbing; }
 .r3d-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #f4efe6; font-size: var(--fs-m); text-shadow: 0 1px 4px #000; }
 .r3d-msg a { color: oklch(0.9 0.08 70); }
@@ -155,7 +155,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-ui .seg button[aria-pressed=true], .r3d-ui .chip[aria-pressed=true] { background: var(--ink); color: var(--cream); }
 .r3d-ui .btn.primary { background: oklch(0.8 0.11 235); color: var(--ink); font-weight: 700; }
 .r3d-views { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.r3d-views .chip { background: oklch(0.92 0.06 235); text-align: left; }
+.r3d-views .chip { background: var(--sky); text-align: left; }
 .r3d-views .chip[aria-pressed=true] { background: oklch(0.8 0.11 235); color: var(--ink); font-weight: 700; }
 .r3d-hint2, .r3d-ui .caption { font-size: var(--fs-s); color: var(--mut); }
 .r3d-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
@@ -167,14 +167,14 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .r3d-top { margin: 4px 0 10px; }
 .r3d-warm { accent-color: #e8a25a; background: linear-gradient(90deg, #ffbf86, #ffe2b8, #fff3e4); border-radius: var(--r-pill); }
-.r3d-tiles button { display: grid; gap: 4px; justify-items: start; text-align: left; min-height: 96px; padding: 12px; border: 0; border-radius: var(--r-l); background: oklch(0.94 0.07 95); color: var(--ink);
+.r3d-tiles button { display: grid; gap: 4px; justify-items: start; text-align: left; min-height: 96px; padding: 12px; border: 0; border-radius: var(--r-l); background: var(--butter); color: var(--ink);
   cursor: pointer; transition: transform .3s var(--spring); font: 500 12.5px Figtree, system-ui, sans-serif; }
 .r3d-tiles button .ms { font-size: 26px; }
 .r3d-tiles button b { font: 600 17px Fredoka, system-ui, sans-serif; }
 .r3d-tiles button[aria-pressed=true] { background: oklch(0.8 0.11 95); box-shadow: inset 0 0 0 2px var(--ink); }
 .r3d-tiles button.adjusted b::after { content: " · adjusted"; font: 500 12px Figtree, system-ui, sans-serif; color: var(--mut); }
 .r3d-tiles button:hover { transform: translateY(-2px); }
-.r3d-boost { margin: 0; padding: 8px 12px; border-radius: var(--r-m); background: oklch(0.92 0.06 50); font-size: var(--fs-s); }
+.r3d-boost { margin: 0; padding: 8px 12px; border-radius: var(--r-m); background: var(--peach); font-size: var(--fs-s); }
 .r3d-boost[hidden] { display: none; }
 details.r3d-more > summary { cursor: pointer; font-weight: 600; font-size: var(--fs-m); padding: 6px 0; list-style: none; }
 details.r3d-more > summary::before { content: "+ "; }
@@ -269,14 +269,14 @@ details.r3d-more[open] > summary::before { content: "– "; }
    misaligned": each row is a grid (the heading and its tag, See it pinned on the right, the options in even columns, the caption under);
    the heading's -4 bottom margin (it ran into the buttons) is gone here; the tag sits on the heading's centre line, not nudged 2px */
 .r3d-optrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head see" "btns btns" "cap cap"; gap: 8px 10px;
-  align-items: center; padding: 12px 0; border-top: 1px solid var(--line, rgba(0,0,0,.08)); }
+  align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
 .r3d-opts > .r3d-optclear + .r3d-optrow, .r3d-opts > .r3d-opthow + .r3d-optrow { border-top: 0; }
 .r3d-optrow > .r3d-sub { grid-area: head; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; line-height: 1.25; min-width: 0; }
 .r3d-optrow > .r3d-optsee { grid-area: see; align-self: start; }
 .r3d-optrow > .seg { grid-area: btns; }
 .r3d-optrow > .caption { grid-area: cap; margin: 0; }
 .r3d-optmode { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); font: 500 11.5px system-ui, sans-serif; letter-spacing: .02em;
-  background: var(--chip, rgba(0,0,0,.06)); color: var(--muted, #6b6560); }
+  background: var(--chip); color: var(--muted); }
 .r3d-opthow { margin: 2px 0 6px; }
 /* v37: every list of choices in Extras on one column grid, so the buttons line up row to row; words start at the same left padding */
 .r3d-ui .seg.r3d-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 148px), 1fr)); gap: 6px; }
@@ -294,7 +294,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
   border-radius: var(--r-l); background: color-mix(in oklab, var(--cream) 88%, transparent); box-shadow: var(--shade); touch-action: none; user-select: none; }
 .r3d-pad[hidden] { display: none; }
 .r3d-pad button { width: 44px; height: 44px; border: 0; border-radius: var(--r-s); background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
-.r3d-pad button:nth-child(4), .r3d-pad button:nth-child(8) { background: oklch(0.92 0.06 235); }
+.r3d-pad button:nth-child(4), .r3d-pad button:nth-child(8) { background: var(--sky); }
 .r3d-pad button:active { background: var(--ink); color: var(--cream); }
 .r3d-pad .ms { font-size: var(--fs-xxl); }
 @media (min-width: 900px) { .r3d-pad { bottom: 104px; } }
@@ -344,7 +344,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
 #r3d-lightsh .r3d-litst { font: 500 13px Figtree, system-ui, sans-serif; color: var(--mut); margin-left: 6px; }
 /* v45, client: "Make whole room and remove labels button smaller buttons on the room not a part of the navigations tab buttons":
    two small pills under the Plan/Build/Buy bar, icon only on a phone */
-.r3d-floors { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--surface, #fbf8f1); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+.r3d-floors { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: var(--surface); box-shadow: 0 4px 14px rgba(0,0,0,.18); }
 .r3d-floors[hidden] { display: none; }
 /* v64: the switches (Gardens, Next door) and a floor's rooms; V2.66 (N20): one row each that slides sideways, never wrapped */
 .r3d-floors:not(.r3d-rmode) { flex-wrap: nowrap; overflow-x: auto; max-width: min(94vw, 760px); scrollbar-width: none; }
@@ -362,10 +362,10 @@ body.bare .brand, body.bare .hnav, body.bare .r3d-dock, body.bare .r3d-panel, bo
 body.bare .r3d-mini > :not(#r3d-menu) { display: none !important; }
 body.bare .r3d .r3d-mini > .r3d-menu { display: flex; position: static; padding: 0; min-width: 0; background: none; box-shadow: none; }
 body.bare .r3d-menu > :not(#r3d-pick) { display: none !important; }
-body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink); color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
 .r3d-hrooms button { min-height: 30px; padding: 0 10px; font-size: var(--fs-s); }
-.r3d-floors button { min-height: 32px; padding: 0 11px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink, #1d2a22); font: 600 13px Figtree, system-ui, sans-serif; cursor: pointer; }
-.r3d-floors button[aria-pressed="true"] { background: var(--ink, #1d2a22); color: #fff; }
+.r3d-floors button { min-height: 32px; padding: 0 11px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink); font: 600 13px Figtree, system-ui, sans-serif; cursor: pointer; }
+.r3d-floors button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 /* N331: a computer that is also touch gets 40 px pills, as a finger needs */
 @media (any-pointer: coarse) and (min-width: 900px) { .r3d-floors button, .r3d .r3d-mini .r3d-minib { min-height: 40px; } }
 /* v71, the client: three ways to see a room, small and smooth (icons only on a phone) */
@@ -384,14 +384,14 @@ body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); 
 /* N298, the client: "clean up ui buttons ... we've clogged it up": the row is the floors (the house) or Be there · Above (a room), Ideas,
    Whole house and ⋯; everything else is one list under ⋯ (wide, on its own, angled or overhead, gardens, next door, as it is, labels) */
 .r3d .r3d-mini > .r3d-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 2; flex-direction: column; gap: 2px; min-width: 210px;
-  padding: 6px; border-radius: 20px; background: var(--surface, #fbf8f1); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  padding: 6px; border-radius: 20px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .r3d .r3d-mini.more > .r3d-menu { display: flex; }
 .r3d-mgrp { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; margin-bottom: 2px; border-bottom: 1px solid rgba(0,0,0,.08); } .r3d-mgrp[hidden] { display: none; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: auto; min-height: 42px;
-  padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink, #1d2a22); font: 600 14px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
+  padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: 600 14px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: rgba(0,0,0,.06); }
 body:not(.bare) .r3d .r3d-mini .r3d-menu .ms { width: 22px; font-size: var(--fs-xl); text-align: center; }
-body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: var(--ink, #1d2a22); color: #fff; }
+body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: var(--ink); color: #fff; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu .t, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare .t { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: inherit; }
 .r3d .r3d-mini:has(#r3d-now[aria-pressed=true]) > #r3d-more { background: var(--ink); color: var(--cream); }   /* As it is on: ⋯ says so */
 body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-ideas:not([aria-pressed=true]) { display: none; }   /* the house: Outside is home; Ideas in a room */
@@ -426,15 +426,15 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-
 body.bare .r3d-peg, .r3d.editing .r3d-peg { display: none; }
 /* V3.56 (N117): a thin ring, not a grey disc over the picture; the knob shows only while held, a small dot marks the middle */
 .r3d-stick { position: fixed; left: 16px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 96px); z-index: var(--z-float); width: 112px; height: 112px; border-radius: 50%;
-  border: 2px solid color-mix(in oklab, var(--cream, #fbf7ef) 85%, transparent); box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.14), inset 0 0 0 1px rgba(0,0,0,.10);
+  border: 2px solid color-mix(in oklab, var(--cream) 85%, transparent); box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.14), inset 0 0 0 1px rgba(0,0,0,.10);
   background: rgba(0,0,0,.04); touch-action: none; transition: background .15s; }
 .r3d-stick::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
-  background: color-mix(in oklab, var(--cream, #fbf7ef) 85%, transparent); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
-.r3d-stick.held { background: color-mix(in oklab, var(--cream, #fbf7ef) 22%, transparent); }
+  background: color-mix(in oklab, var(--cream) 85%, transparent); box-shadow: 0 0 0 1px rgba(0,0,0,.18); }
+.r3d-stick.held { background: color-mix(in oklab, var(--cream) 22%, transparent); }
 .r3d-stick.held::after { display: none; }
 .r3d-stick[hidden], body.bare .r3d-stick, .r3d.tools-open .r3d-stick, .r3d.editing .r3d-stick, .r3d.welcoming .r3d-stick, .r3d.touring .r3d-stick { display: none; }
 .r3d.walking .r3d-toast { top: auto !important; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 222px) !important; }   /* the tip clear of the stick (V1.54: its top let go, or a tablet's 132 stretched it down the screen) */
-.r3d-stick i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: color-mix(in oklab, var(--ink, #1d2a22) 80%, transparent);
+.r3d-stick i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 80%, transparent);
   box-shadow: 0 2px 8px rgba(0,0,0,.25); transform: translate(var(--x, 0px), var(--y, 0px)); display: none; }
 .r3d-stick.held i { display: block; }
 /* V4.10 (N175): faint until touched, full while held; on a PC gone once the keys walk, back when the mouse comes near; never over a card or a sheet */
@@ -484,7 +484,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 .r3d-actmore > summary::-webkit-details-marker { display: none; } .r3d-actmore > summary::after { content: "▾"; }
 .r3d-actmore[open] > summary::after { content: "▴"; }
 .r3d-actmore .acts { margin-top: 8px; }
-.r3d-fold { border-top: 2px dashed #e5dccb; padding-top: 6px; }
+.r3d-fold { border-top: 2px dashed var(--line); padding-top: 6px; }
 .r3d-fold > summary { min-height: 44px; display: flex; align-items: center; }
 .r3d-ui .r3d-momrow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .r3d-momrow button { flex: none; }
