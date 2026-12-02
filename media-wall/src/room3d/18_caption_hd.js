@@ -1,9 +1,9 @@
 /* ---------------------------------------------------------------- caption and HD save */
-let LIVE = true;   // v35: false while still() draws a picture (01_renderer.js's lights)
+let LIVE = true;   // false while still() draws a picture (01_renderer.js's lights)
 function updateCaption() {
   try { updatePicks(); } catch (e) { caught(e, "updatePicks"); }   // v22
   const sc = SCENES[S.scene];
-  const site = S.cabw === "80" ? "The compact dining cabinet, its 80-wide table" : "The compact dining cabinet";   // v33: the only table
+  const site = S.cabw === "80" ? "The compact dining cabinet, its 80-wide table" : "The compact dining cabinet";   // the only table
   const cl = (cabC().len_open || cabC().len);
   const din = S.site === "C" ? { folded: S.cabw === "80" ? "folded away, four chairs inside" : "folded away, the six chairs inside", four: `open, ${cl} long, for four`, six: `open, ${cl} long, for six` }[S.dining]
     : { folded: "folded on the wall", four: "open on its gate leg, for four", six: "open on its gate leg, for six" }[S.dining];
@@ -16,18 +16,18 @@ function still(w, h) {
   const pr = gl.getPixelRatio(), size = gl.getSize(new THREE.Vector2()), asp = camera.aspect;
   const fov0 = camera.fov;
   gl.setPixelRatio(1); gl.setSize(w, h, false); camera.aspect = w / h; camera.fov = fitFov(GS.baseFov); camera.clearViewOffset(); camera.updateProjectionMatrix();
-  LIVE = false; syncRig();                                                                 // v35: the lights as they always were, for the picture
+  LIVE = false; syncRig();                                                                 // the lights as they always were, for the picture
   const was = gl.shadowMap.enabled, wasQ = S.quality; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
   if (wasQ !== "hd") { S.quality = "hd"; applyLight(); gl.shadowMap.enabled = true; }
-  const big = LOWD ? 1024 : BIG_GPU ? 4096 : 2048;   // V1.11: a capable phone 2048   // v18: phones keep 1024 maps for the picture, and at most six spots cast shadows; v48: 4096 on a real card
+  const big = LOWD ? 1024 : BIG_GPU ? 4096 : 2048;   // a capable phone 2048   // v18: phones keep 1024 maps for the picture, and at most six spots cast shadows; 4096 on a real card
   Object.values(lights).flat().forEach(l => { if (l.isSpotLight && l.visible) { l.castShadow = true; l.shadow.mapSize.set(big, big); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } } });
   capShadows(Math.max(0, Math.min(6, (gl.capabilities.maxTextures || 16) - 11)));
-  MATS.forEach(m => { m.needsUpdate = true; if (m.userData.trans) m.transmission = m.userData.trans; });   // v39: real glass in the pictures
+  MATS.forEach(m => { m.needsUpdate = true; if (m.userData.trans) m.transmission = m.userData.trans; });   // real glass in the pictures
   updateCut(); reshadow();
   roomEnv();                                                                              // v48 §3: the room's own reflections in every picture
   const ss = SMALL ? 1 : 2;                                                               // v48 §7: drawn at twice the size, then halved: smoother edges
   gl.setPixelRatio(ss); gl.setSize(w, h, false);
-  const comp = aoComposer(w, h, ss); bloomLevels(S.tod === "day"); comp.render();         // v40: ambient occlusion in every picture (v48: and the glow, set for this picture)
+  const comp = aoComposer(w, h, ss); bloomLevels(S.tod === "day"); comp.render();         // ambient occlusion in every picture (v48: and the glow, set for this picture)
   MATS.forEach(m => { if (m.userData.trans) m.transmission = 0; });
   let url;
   if (ss > 1) { const c2 = document.createElement("canvas"); c2.width = w; c2.height = h; const g2 = c2.getContext("2d"); g2.imageSmoothingQuality = "high"; g2.drawImage(canvas, 0, 0, w, h); url = c2.toDataURL("image/png"); }
@@ -47,7 +47,7 @@ function stillName() {
 }
 qs("#r3d-save").addEventListener("click", async () => {
   const st = qs("#r3d-savest");
-  const [sw, sh] = LOWD ? [2560, 1440] : [3840, 2160];   // V1.11: a capable phone saves 4K too   // v18: phones save at 2560 × 1440 so the picture doesn't take the room down
+  const [sw, sh] = LOWD ? [2560, 1440] : [3840, 2160];   // a capable phone saves 4K too   // v18: phones save at 2560 × 1440 so the picture doesn't take the room down
   st.textContent = `Rendering ${sw} × ${sh}…`;
   await new Promise(r => setTimeout(r, 30));
   const url = still(sw, sh);
@@ -80,7 +80,7 @@ function measureTap(e) {
     line.position.copy(a).add(b).multiplyScalar(0.5); line.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); line.renderOrder = 999; MEAS.g.add(line); }
   dirty(); GS.actId = "measure"; act.hidden = false; renderAct();
 }
-/* v39: "now playing": the ledge's left LP wears one of these covers or a photo of yours (kept on this device) */
+/* "now playing": the ledge's left LP wears one of these covers or a photo of yours (kept on this device) */
 const NOWP = [{ name: "Sunburst", draw: (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w * 0.7); gr.addColorStop(0, "#ffd36b"); gr.addColorStop(1, "#c8452f"); g.fillStyle = gr; g.fillRect(0, 0, w, w); } },
   { name: "Blue stripes", draw: (g, w) => { g.fillStyle = "#1f2f4f"; g.fillRect(0, 0, w, w); g.fillStyle = "#7fb2e5"; for (let i = 0; i < 8; i++) g.fillRect(0, i * w / 8 + w / 32, w, w / 32); } },
   { name: "Moon", draw: (g, w) => { g.fillStyle = "#121318"; g.fillRect(0, 0, w, w); g.fillStyle = "#f2efe8"; g.beginPath(); g.arc(w * 0.6, w * 0.4, w * 0.22, 0, 7); g.fill(); g.fillStyle = "#121318"; g.beginPath(); g.arc(w * 0.68, w * 0.36, w * 0.2, 0, 7); g.fill(); } },
@@ -112,7 +112,7 @@ function pickNowPic() {                 // a photo of one of your records: scale
     img.src = URL.createObjectURL(f); }; inp.click();
 }
 try { const u = store.raw("mw39-nowpic"); if (u) { const img = new Image(); img.onload = () => { nowPic = new THREE.Texture(img); nowPic.colorSpace = THREE.SRGBColorSpace; nowPic.needsUpdate = true; applyNow(); }; img.src = u; } } catch (e) { caught(e, "nowpic"); }
-const MYK = "mw39-scenes";   // v39: your own light scenes, kept on this device; and "Save my plan": your picks and a link to this room
+const MYK = "mw39-scenes";   // your own light scenes, kept on this device; and "Save my plan": your picks and a link to this room
 function myScenes() { const L = store.get(MYK, []); return Array.isArray(L) ? L : []; }
 function drawMyScenes() {
   const box = qs("#r3d-myscl"); if (!box) return; const L = myScenes();
@@ -131,7 +131,7 @@ function useMyScene(i) {
   S.fix = Object.assign({}, x.fix || {}); S.head = JSON.parse(JSON.stringify(x.head || {}));
   applyState(); syncButtons(); toast(x.name);
 }
-/* v50: Save my plan's chooser: the ticked parts (picks and costs, set-up, colours, lights, furniture, the link), each line marking what
+/* Save my plan's chooser: the ticked parts (picks and costs, set-up, colours, lights, furniture, the link), each line marking what
    differs from the plan; Share, Copy, and on the shared page Save for us (the "setups" database) */
 const SETUP_KEYS = ["sofa", "sbed", "stools", "site", "dining", "cab", "cabw", "tdoor", "chairs", "beside", "plants", "seat", "lamp", "drawers", "curtains", "blind", "trolley", "ctop", "lid", "barflap", "sdraw", "foot", "lp", "laser", "lbox", "pc", "grow"];
 const LAYER_NAME = { strip: "Ceiling strip", uprights: "Uprights and side shelf", bias: "TV backlight", bar1: "Spot bar 1", bar2: "Spot bar 2", lamp: "Red lamp", accent: "Accents" };
@@ -218,7 +218,7 @@ qsa("[data-myplan]").forEach(b => b.addEventListener("click", saveMyPlan));
 qs("#r3d-measure")?.addEventListener("click", startMeasure);
 drawMyScenes();
 
-/* v39 (the approved redesign): Find: type a piece or a view and the room flies to it */
+/* (the approved redesign): Find: type a piece or a view and the room flies to it */
 function findList() {
   const names = new Set(Object.values(VIEWS).map(v => v.label));
   for (const m of Object.values(MOV)) if (m.label && shown(m.pivot)) names.add(m.label.replace(/ \(suggested\)$/, ""));
@@ -233,7 +233,7 @@ function findGo(q) {
     const room = [R.W / 2, 0, -150], dx = room[0] - at[0], dz = room[2] - at[2], k = 170 / Math.max(1, Math.hypot(dx, dz));
     flyTo([at[0] + dx * k, Math.max(120, at[1] + 70), at[2] + dz * k], at, 50); if (window.DemmaTools) window.DemmaTools.close(); return;
   }
-  if (v) { goRoom(v[0]); if (window.DemmaTools) window.DemmaTools.close(); return; }   // V2.43: standing in it
+  if (v) { goRoom(v[0]); if (window.DemmaTools) window.DemmaTools.close(); return; }   // standing in it
   toast("Nothing by that name in the room");
 }
 qs("#r3d-find")?.addEventListener("focus", findList);

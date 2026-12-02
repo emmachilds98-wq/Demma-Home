@@ -1,6 +1,6 @@
-let ideaLed, caseFrameM, cushG;   // v17, v20: the ideas' LED strip, the decor's case frame and cushions (N203: a let lives in the part that sets it)
+let ideaLed, caseFrameM, cushG;   // the ideas' LED strip, the decor's case frame and cushions (N203: a let lives in the part that sets it)
 let FLORA_STYLE = "mix", FLORA_POTS = "mine";   // Look's plant style ("mix", the plan; "lush"; "easy") and pot finish ("mine" or one for all)
-const SVAR = JSON.parse((document.getElementById("svar-data") || {}).textContent || "{}");   // v28: the suggestions' versions (ideas.SUGG_VARS): colour i goes on SVAR_MATS[k][i], a material or a light of that piece's own
+const SVAR = JSON.parse((document.getElementById("svar-data") || {}).textContent || "{}");   // the suggestions' versions (ideas.SUGG_VARS): colour i goes on SVAR_MATS[k][i], a material or a light of that piece's own
 const SVAR_MATS = {};
 const svarOf = k => (SVAR[k] && SVAR[k].some(x => x[0] === S.svar[k])) ? S.svar[k] : (SVAR[k] ? SVAR[k][0][0] : "");
 function applySvar() {
@@ -33,7 +33,7 @@ const MIRROR_SHEEN = canvasTex(128, 512, (c, w, h) => {
   c.fillStyle = gr; c.fillRect(0, 0, w, h); c.globalAlpha = 0.35; c.fillStyle = "#ffffff";
   for (const [y, t] of [[90, 60], [230, 26]]) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y - 70); c.lineTo(w, y - 70 + t); c.lineTo(0, y + t); c.fill(); }
 });
-const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // v32: a film on the TV (the backlight idea): a dusk sky, a sun, hills
+const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // a film on the TV (the backlight idea): a dusk sky, a sun, hills
   const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2a3c8f"); sky.addColorStop(0.45, "#c44fb0"); sky.addColorStop(0.75, "#ff8a3d"); sky.addColorStop(1, "#ffcf6a");
   g.fillStyle = sky; g.fillRect(0, 0, w, h);
   g.fillStyle = "#ffe39a"; g.beginPath(); g.arc(w * 0.5, h * 0.7, 48, 0, Math.PI * 2); g.fill();
@@ -50,15 +50,15 @@ const PRINT_TEX = canvasTex(720, 500, (g, w, h) => {      // a mid-century print
 function buildSuggest() {
   const leaf = reg(new THREE.MeshStandardMaterial({ color: "#3f7a3a", roughness: 0.6, side: THREE.DoubleSide }));   // the vase's grass stems (the plants bring their own leaves)
   const mat = c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 }));
-  // V3.83 (N140): what each option is made of, its colour still its own (a knit, a linen, rattan, seagrass, glaze): only textures the room draws
+  // N140: what each option is made of, its colour still its own (a knit, a linen, rattan, seagrass, glaze): only textures the room draws
   const weave = (c, b) => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, bumpMap: HESSIAN, bumpScale: b }));
   // the floor pieces: movable, shown only while switched on
-  const floor = (k, label, w, d, x, z, build, mats = []) => { const g = new THREE.Group(); SUGG_G[k] = movable("sg_" + k, label, g, () => ({ x, z: z + (k === "floorplant" ? openEndShift() : 0), rot: 0 }), w, d, mats, false, { when: () => !!S.sugg[k] && !(k === "floorplant" && (S.sugg.blanketbasket || S.sugg.cotswoldbasket)) }); lazyVis(SUGG_G[k].pivot, () => { build(g); mergeStatic(g); }); };   // v36: the blanket basket takes the floor plant's corner
-  const ownOak = () => reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));   // v28: each piece's own, for its versions
+  const floor = (k, label, w, d, x, z, build, mats = []) => { const g = new THREE.Group(); SUGG_G[k] = movable("sg_" + k, label, g, () => ({ x, z: z + (k === "floorplant" ? openEndShift() : 0), rot: 0 }), w, d, mats, false, { when: () => !!S.sugg[k] && !(k === "floorplant" && (S.sugg.blanketbasket || S.sugg.cotswoldbasket)) }); lazyVis(SUGG_G[k].pivot, () => { build(g); mergeStatic(g); }); };   // the blanket basket takes the floor plant's corner
+  const ownOak = () => reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));   // each piece's own, for its versions
   const ownGlow = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });
   { const pot = mat("#d8cfc0"); pot.roughness = 0.3; SVAR_MATS.floorplant = [pot];
     floor("floorplant", "Floor plant (suggested)", 40, 40, 24, -92, g => {
-      const hold = { userData: {} }, B = floraBatch(hold), r = rnd(61), pg = potGeo(15, 32); floraAdd(B, pot, pg);   // v40: a rubber plant on its trunk
+      const hold = { userData: {} }, B = floraBatch(hold), r = rnd(61), pg = potGeo(15, 32); floraAdd(B, pot, pg);   // a rubber plant on its trunk
       const soil = new THREE.CircleGeometry(0.14, 20); soil.rotateX(-Math.PI / 2); soil.translate(0, 0.28, 0); floraAdd(B, floraMat("soil"), soil, null, "soil");
       stemAlong(B, [new THREE.Vector3(0, 0.27, 0), new THREE.Vector3(0.01, 0.8, 0), new THREE.Vector3(-0.01, 1.3, 0.01)], 0.012, "#6b5238");
       for (let i = 0; i < 30; i++) { const y = 0.62 + r() * 0.85, a = r() * Math.PI * 2, rr = 0.03 + r() * 0.12 * (1.5 - (y - 0.6)), p = new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr);
@@ -71,7 +71,7 @@ function buildSuggest() {
     const col = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.035, 0.475, 16), oak); col.position.y = 0.2375; g.add(shadow(col));
     const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.02, 32), oak); foot.position.y = 0.01; g.add(shadow(foot)); }, [oak]); }
   { const knit = weave("#d9a441", 1.4); SVAR_MATS.pouffe = [knit];
-    floor("pouffe", "Pouffe (suggested)", 50, 50, 175, -78, g => {   // V3.73: 3 past the moved record table
+    floor("pouffe", "Pouffe (suggested)", 50, 50, 175, -78, g => {   // 3 past the moved record table
       const b = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.4, 32), knit); b.position.y = 0.2; g.add(shadow(b));
       const t = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.02, 8, 32), knit); t.rotation.x = Math.PI / 2; t.position.y = 0.39; g.add(t); }, [knit]); }
   { const g = SUGG_G.art = new THREE.Group(); shell.add(g); lazyVis(g, () => { const z0 = -298, oak = ownOak(); SVAR_MATS.art = [oak];   // on the walls and the coffee table: fixed, shown only while switched on
@@ -89,7 +89,7 @@ function buildSuggest() {
     lb(g, 18, 43.6, 0, 22, 3, 16, mat("#2f4a6e")); lb(g, 18, 46.6, 0, 20, 2.4, 15, mat("#c7643a"));
     const c = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.09, 20), reg(new THREE.MeshStandardMaterial({ color: "#f3ecdc", roughness: 0.8, emissive: "#ffb35a", emissiveIntensity: 0.12 })));
     c.position.copy(v3(2, 43.6 + 4.5, 2)); g.add(shadow(c)); }); }
-  const glow = new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false });   // v23: six more
+  const glow = new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false });   // six more
   { const g = SUGG_G.fairy = new THREE.Group(); shell.add(g); lazyVis(g, () => { const CU = R.CURTAIN, [wx0, wx1] = R.WINDOW_X, x0 = wx0 - CU.ext + 2, x1 = wx1 + CU.ext - 2, gs = [];
     for (let x = x0; x <= x1; x += 6) { const sp = new THREE.SphereGeometry(0.0045, 6, 4), q = v3(x, CU.rail_y + CU.pole / 2 - 1.6 - 1.2 * Math.abs(Math.sin((x - x0) / 23)), CU.z + 2.6); sp.translate(q.x, q.y, q.z); gs.push(sp); }
     SVAR_MATS.fairy = [ownGlow("#ffd59a")]; g.add(new THREE.Mesh(mergeGeometries(gs), SVAR_MATS.fairy[0])); }); }
@@ -109,7 +109,7 @@ function buildSuggest() {
     const base = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.2, 20), pm[0]); base.position.copy(v3(x, y + 10, z)); g.add(shadow(base));
     const shade = new THREE.Mesh(new THREE.SphereGeometry(0.11, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), pm[1]);
     shade.position.copy(v3(x, y + 19, z)); g.add(shadow(shade)); }); }
-  // v26: six more
+  // six more
   { const g = SUGG_G.candles = new THREE.Group(); shell.add(g); lazyVis(g, () => { const sb = R.SHELF_B, wax = reg(new THREE.MeshStandardMaterial({ color: "#f3ecdc", roughness: 0.8, emissive: "#ffb35a", emissiveIntensity: 0.18 })); SVAR_MATS.candles = [wax];
     [[10, -262], [12.5, -252], [15, -243]].forEach(([h, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0375, 0.0375, h * M, 20), wax); c.position.copy(v3(R.W - sb.d / 2 - 2, sb.top + h / 2, z)); g.add(shadow(c));
       const f = new THREE.Mesh(new THREE.SphereGeometry(0.008, 8, 6), glow); f.scale.y = 1.8; f.position.copy(v3(R.W - sb.d / 2 - 2, sb.top + h + 1.2, z)); g.add(f); }); }); }
@@ -120,7 +120,7 @@ function buildSuggest() {
       const fl = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 6), mat(["#efe7d8", "#d9a441", "#c7643a"][i % 3])); fl.position.copy(v3((i - 2) * 3.4, 36, (i % 2) * 1.5)); g.add(fl); } }); }
   { const a = weave("#d9a441", 0.8), b = weave("#c7643a", 0.8); SVAR_MATS.floorcush = [a, b];
     floor("floorcush", "Floor cushions (suggested)", 60, 60, 118, -98, g => {
-      const soft = (w, d) => { const q = cushGeo(w, 12, d, 1.6, 1, 4, 0.3, { welt: 0.45, bottom: true }); q.deleteAttribute("color"); return q; };   // V3.86 (N139): piped, plump
+      const soft = (w, d) => { const q = cushGeo(w, 12, d, 1.6, 1, 4, 0.3, { welt: 0.45, bottom: true }); q.deleteAttribute("color"); return q; };   // N139: piped, plump
       const c1 = new THREE.Mesh(soft(60, 60), a); c1.position.y = 0.06; g.add(shadow(c1));
       const c2 = new THREE.Mesh(soft(58, 58), b); c2.position.y = 0.18; c2.rotation.y = 0.2; g.add(shadow(c2)); }, [a, b]); }
   { const rattan = weave("#b98f5c", 1.6), weave_ = reg(new THREE.MeshStandardMaterial({ color: "#b98f5c", roughness: 0.9, transparent: true, opacity: 0.82, side: THREE.DoubleSide }));
@@ -144,7 +144,7 @@ function buildSuggest() {
     const sea = SVAR_MATS.basket[0], b = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.4, 28, 1, true), sea); sea.side = THREE.DoubleSide; b.position.y = 0.2; g.add(shadow(b));
     lb(g, 0, 0, 0, 32, 1, 32, sea);
     const roll = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), mat("#7a8a6a")); roll.scale.set(1, 0.6, 1); roll.position.y = 0.41; g.add(shadow(roll)); }, SVAR_MATS.basket);
-  // v32: a blackout roller blind, face-fixed above the window down to the sill's nose (its plants behind it)
+  // a blackout roller blind, face-fixed above the window down to the sill's nose (its plants behind it)
   { const g = SUGG_G.blind = new THREE.Group(); shell.add(g); lazyVis(g, () => { const [wx0, wx1] = R.WINDOW_X, [wy0, wy1] = R.WINDOW_Y, z = R.WINDOW_Z + 3.2, bw = wx1 - wx0 + 4;
     const cloth = reg(new THREE.MeshStandardMaterial({ color: "#cdbf9f", roughness: 0.95, side: THREE.DoubleSide })); SVAR_MATS.blind = [cloth];
     const white_ = reg(new THREE.MeshStandardMaterial({ color: "#eeebe4", roughness: 0.45 }));
@@ -152,24 +152,24 @@ function buildSuggest() {
     const top = wy1 + 4, bot = wy0 + R.SILL.t + 1;
     const pane = new THREE.Mesh(new THREE.PlaneGeometry(bw * M, (top - bot) * M), cloth); pane.position.copy(v3((wx0 + wx1) / 2, (top + bot) / 2, z)); g.add(shadow(pane));
     const bar = ibox(g, wx0 - 2, bot - 1.6, z - 0.6, bw, 1.6, 1.2, white_), bar0 = bar.position.y;   // the bottom bar
-    WORK.blind = anim(v => { const k = Math.max(0.03, v); pane.scale.y = k; pane.position.y = (top - (top - bot) * k / 2) * M; bar.position.y = bar0 + (top - bot) * (1 - k) * M; }, 1);   // v34: down (1) or rolled up
+    WORK.blind = anim(v => { const k = Math.max(0.03, v); pane.scale.y = k; pane.position.y = (top - (top - bot) * k / 2) * M; bar.position.y = bar0 + (top - bot) * (1 - k) * M; }, 1);   // down (1) or rolled up
     const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.7, 6), white_); cord.position.copy(v3(wx1 - 4, top - 35, z - 1.2)); g.add(cord); }); }
-  // v34: a drinks cabinet under the glass case (geometry.BAR): an oak fall-front to a counter at 98, nine bottles on a mirror back;
+  // a drinks cabinet under the glass case (geometry.BAR): an oak fall-front to a counter at 98, nine bottles on a mirror back;
   if (R.DRINKS) { const g = SUGG_G.barcase = new THREE.Group(); shell.add(g); lazyVis(g, () => g.add(drinksCab(R.DRINKS, R.DRINKS.x[0], R.DRINKS.x[1], "barcase", "barflap", 71))); }   // its front (S.barflap) a tween like the cabinet's doors
-  // v36: C, the same cabinet on the side wall by the sofa's open end: built facing the breast's way, then turned to face the room from x 0
+  // C, the same cabinet on the side wall by the sofa's open end: built facing the breast's way, then turned to face the room from x 0
   if (R.BAR_SIDE) { const B = R.BAR_SIDE, pv = SUGG_G.barside = new THREE.Group(); lazyVis(pv, () => pv.add(drinksCab(B, B.z[1], B.z[0], "barside", "barflap2", 73))); pv.rotation.y = Math.PI / 2; shell.add(pv); }
   buildStorage();
 }
-// v36: the storage suggestions (the third bar is drinksCab; the blanket rail a "beside" option, buildBeside)
+// the storage suggestions (the third bar is drinksCab; the blanket rail a "beside" option, buildBeside)
 function buildStorage() {
   const W = R.W, own = c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })), bamboo = reg(new THREE.MeshStandardMaterial({ color: "#c9a46a", roughness: 0.55 }));
   const kuggis = (g, x0, y, z0, along, deep, h, m, alongZ) => {     // a lidded box: its body, a bamboo lid 1 thick
     if (alongZ) { ibox(g, x0, y, z0, deep, h - 1, along, m); ibox(g, x0 - 0.2, y + h - 1, z0 - 0.2, deep + 0.4, 1, along + 0.4, bamboo); }
     else { ibox(g, x0, y, z0, along, h - 1, deep, m); ibox(g, x0 - 0.2, y + h - 1, z0 - 0.2, along + 0.4, 1, deep + 0.4, bamboo); } };
-  // v38 (the plan): Dibor's Lakelyn basket at the sofa's open end, no lid, five throws folded flat inside (a floor piece)
+  // (the plan): Dibor's Lakelyn basket at the sofa's open end, no lid, five throws folded flat inside (a floor piece)
   if (R.BLANKET_BASKET) { const B = R.BLANKET_BASKET, weave = reg(new THREE.MeshStandardMaterial({ color: "#9a7a50", roughness: 1, bumpMap: HESSIAN, bumpScale: 2.6 }));
     const lining = own("#e9e2d2"); SVAR_MATS.blanketbasket = [weave];
-    const g = new THREE.Group(), cx = (B.x[0] + B.x[1]) / 2, bz_ = () => (S.sofa !== "bed" && B.z_old ? B.z_old : B.z), cz = () => (bz_()[0] + bz_()[1]) / 2;   // V3.73: past the sofa bed's chaise, or by your sofa's end
+    const g = new THREE.Group(), cx = (B.x[0] + B.x[1]) / 2, bz_ = () => (S.sofa !== "bed" && B.z_old ? B.z_old : B.z), cz = () => (bz_()[0] + bz_()[1]) / 2;   // past the sofa bed's chaise, or by your sofa's end
     SUGG_G.blanketbasket = movable("sg_blanketbasket", "Blanket basket", g, () => ({ x: cx, z: cz(), rot: 0 }), B.w, B.d, [weave], false, { when: () => !!S.sugg.blanketbasket });
     lazyVis(SUGG_G.blanketbasket.pivot, () => { const w = B.w, d = B.d, h = B.h, t = 1.2;
     lb(g, 0, 0, 0, w, 1.5, d, weave);                                                                     // its floor
@@ -177,7 +177,7 @@ function buildStorage() {
       lb(g, x, 1.5, z, ww, h - 1.5, dd, weave);
       lb(g, x * 1.01, h - 5, z * 1.01, ww + (ww > t ? 0 : 0.6), 5, dd + (dd > t ? 0 : 0.6), lining); }  // the lining over the rim
     const th = R.THROW_LONG || [47, 25, 8.5], cols = ["#efe7d8", "#a65a38", "#8b9878", "#d9a441", "#34507f"];
-    const cl = cols.map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, bumpMap: HESSIAN, bumpScale: 0.8 })));   // V3.83 (N140): cloth
+    const cl = cols.map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.95, bumpMap: HESSIAN, bumpScale: 0.8 })));   // N140: cloth
     for (let k = 0; k < 5; k++) lb(g, 0, 1.5 + k * th[2], 0, th[1] - (k % 2), th[2] - 0.3, th[0] - (k % 2), cl[k]);   // the throws, flat
     const top = cl[4]; lb(g, 1, h, 0, w - 2, 0.8, 22, top); lb(g, w / 2 + 0.5, h - 16, 0, 0.8, 16.8, 22, top);   // the top throw over the rim, hanging down the room side
     mergeStatic(g); }); }
@@ -192,7 +192,7 @@ function buildStorage() {
     const knob = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.008, 8, 20), weave); knob.position.y = (B.h + 1.5) * M; g.add(knob);
     const throwC = ["#efe7d8", "#a65a38"].map(c => own(c));                                              // the top of the stack, peeking under the lid's edge
     for (let i = 0; i < 2; i++) { const t_ = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.012, 0.004), throwC[i]); t_.position.set(0, (B.h - 6.6 + i * 0.8) * M, (B.d / 2 + 0.1) * M); g.add(t_); } mergeStatic(g); }); }
-  // v38 (the plan): the record table: two KALLAX cubes on their backs on a ply base and castors, LPs spine-up, an oak lid on stays
+  // (the plan): the record table: two KALLAX cubes on their backs on a ply base and castors, LPs spine-up, an oak lid on stays
   if (R.RECORD_TABLE && R.KALLAX && coffeeG) { const g = SUGG_G.recordtable = new THREE.Group(); coffeeG.add(g); lazyVis(g, () => { const T = R.RECORD_TABLE, K = R.KALLAX;
     const carc = own("#8d8780"), oakL = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 })), dark = own("#2a2724"), ply = own("#d9c29a");
     SVAR_MATS.recordtable = [oakL, carc];
@@ -214,14 +214,14 @@ function buildStorage() {
     WORK.rlid = anim(v => { pg.rotation.x = 1.4 * v; });                                                  // up about 80°, on its stays
     }); }
   // the lift-top coffee table, in the coffee table's place (it goes where the coffee table goes); the top lifts and comes towards the sofa
-  if (R.LIFT_COFFEE && coffeeG) { const g = SUGG_G.liftcoffee = new THREE.Group(); coffeeG.add(g); lazyVis(g, () => { const L = R.LIFT_COFFEE, body = reg(new THREE.MeshStandardMaterial({ color: "#b07d4f", map: OAK_TEX, roughness: 0.55 })); SVAR_MATS.liftcoffee = [body];   // V3.75: its oak effect's grain (it read as flat pink)
+  if (R.LIFT_COFFEE && coffeeG) { const g = SUGG_G.liftcoffee = new THREE.Group(); coffeeG.add(g); lazyVis(g, () => { const L = R.LIFT_COFFEE, body = reg(new THREE.MeshStandardMaterial({ color: "#b07d4f", map: OAK_TEX, roughness: 0.55 })); SVAR_MATS.liftcoffee = [body];   // its oak effect's grain (it read as flat pink)
     const dark = own("#2a2724"), w = L.w, d = L.d, legH = 6, top = 2.2, sh = L.h - legH - top, gap = 0.5;
-    // V3.83 (N140): its four legs run up to the box (the box floated 25 cm over the shelf on 6 cm feet)
+    // N140: its four legs run up to the box (the box floated 25 cm over the shelf on 6 cm feet)
     for (const [x, z] of [[-w / 2 + 2, -d / 2 + 2], [w / 2 - 2, -d / 2 + 2], [-w / 2 + 2, d / 2 - 2], [w / 2 - 2, d / 2 - 2]]) lb(g, x, 0, z, 4, legH + sh - L.inside - 1, 4, body);
     lb(g, 0, legH, 0, w - 1, 2, d - 1, body);                                                            // the shelf under the box
     lb(g, 0, legH + sh - L.inside, 0, w - 4, 1.2, d - 4, dark);                                           // the compartment's floor
     for (const [x, z, ww, dd] of [[0, -d / 2 + 1, w, 2], [0, d / 2 - 1, w, 2], [-w / 2 + 1, 0, 2, d - 4], [w / 2 - 1, 0, 2, d - 4]]) lb(g, x, legH + sh - L.inside - 1, z, ww, L.inside + 1 - gap, dd, body);
-    const inG = new THREE.Group(), cols = {}; g.add(inG);   // V3.77 (N153): what's inside, its own group, drawn only with the top up (6 draws a frame for nothing)
+    const inG = new THREE.Group(), cols = {}; g.add(inG);   // N153: what's inside, its own group, drawn only with the top up (6 draws a frame for nothing)
     for (const [x, y, z, ww, hh, dd, c] of [[-28, 0, -8, 4, 2, 15, "#1f1f21"], [-20, 0, -6, 4, 2, 17, "#1f1f21"], [-6, 0, -9, 15, 5, 10, "#e9e4da"], [14, 0, -10, 6.5, 1.8, 9.2, "#b3262b"], [22, 0, -10, 6.5, 1.8, 9.2, "#2f4e6e"], [30, 0, 6, 9, 3, 13, "#ece8e0"]])
       lb(inG, x, legH + sh - L.inside + 1.2 + y, z, ww, hh, dd, cols[c] || (cols[c] = own(c)));          // remotes, a controller, decks of cards
     mergeStatic(inG);
@@ -239,9 +239,9 @@ function buildStorage() {
   if (R.SHELF_BOXES) { const g = SUGG_G.shelfboxes = new THREE.Group(); shell.add(g); lazyVis(g, () => { const K = R.KUGGIS, sb = R.SHELF_B, box = own("#ece8e0"); SVAR_MATS.shelfboxes = [box];
     for (const [, zb] of R.SHELF_BOXES) kuggis(g, W - K[1] - 0.5, sb.top, zb, K[0], K[1], K[2], box, true); }, true); }
   buildStorage37(own);                                                                              // v37
-  // v39: the storage pieces merged as each is built (lazyVis; the step drawers' boxes nested, so they stay)
+  // the storage pieces merged as each is built (lazyVis; the step drawers' boxes nested, so they stay)
 }
-function cornerTaken() { return ["windowseat", "seatdrawers", "hallbench", "wardrobe"].some(k => S.sugg[k]); }   // v37: the storage options; the window corner takes one of the seat, the bench or the cupboard (cornerTaken hides the stand there)
+function cornerTaken() { return ["windowseat", "seatdrawers", "hallbench", "wardrobe"].some(k => S.sugg[k]); }   // the storage options; the window corner takes one of the seat, the bench or the cupboard (cornerTaken hides the stand there)
 function cornerHides(id) {             // your plant stand or your vinyl stand, whichever stands in the window corner, unless you've moved it
   const inCorner = id === "plants" ? S.plants === "corner" : S.plants === "breast", L = S.layout[id] || {};
   return inCorner && cornerTaken() && L.x === undefined;
@@ -262,7 +262,7 @@ function buildStorage37(own) {
       ibox(dg, x0 + 1, y + 0.6, zr, D.w - 2, 0.6, D.depth - 2, box);                                        // its floor
       const things = [["#2f4e6e", 18, 4, 10], ["#a65a38", 12, 6, 14], ["#8b9878", 9, 3, 9]][i];
       ibox(dg, x0 + 5, y + 1.2, zr + 4, things[1], things[2], things[3], own(things[0]));                    // slippers, a lead, chargers
-      mergeStatic(dg); moves.push(dg); }                                                                    // v39: each drawer moves whole, so one mesh per material
+      mergeStatic(dg); moves.push(dg); }                                                                    // each drawer moves whole, so one mesh per material
     WORK.sdraw = anim(v => moves.forEach((dg, i) => dg.position.z = -(D.depth - 8) * v * M * (1 - i * 0.12))); }, true); }
   // two oak floating shelves in the window corner, over the plant stand
   if (R.ALCOVE_SHELVES) { const g = SUGG_G.alcoveshelves = new THREE.Group(); shell.add(g); lazyVis(g, () => { const A = R.ALCOVE_SHELVES, wood = oakOf("#c48c57"); SVAR_MATS.alcoveshelves = [wood];
@@ -343,12 +343,12 @@ function buildStorage37(own) {
       ibox(g, x + (i ? 3 : dw - 4.2), 90, zf - 0.2, 1.2, 40, 1.4, own("#2a2724")); }                         // two long bar handles
     }, true); }
   // two EKET wall cabinets with glass doors over the sofa's corner, on the side wall
-  if (R.WALL_CABS) { const g = SUGG_G.wallcabs = new THREE.Group(); shell.add(g); lazyVis(g, () => { const C = R.WALL_CABS, [ew, ed, eh] = R.EKET, body = own("#6e4a2e"); body.map = OAK_TEX; SVAR_MATS.wallcabs = [body];   // V3.83 (N140): walnut effect's grain
+  if (R.WALL_CABS) { const g = SUGG_G.wallcabs = new THREE.Group(); shell.add(g); lazyVis(g, () => { const C = R.WALL_CABS, [ew, ed, eh] = R.EKET, body = own("#6e4a2e"); body.map = OAK_TEX; SVAR_MATS.wallcabs = [body];   // N140: walnut effect's grain
     const glass = reg(new THREE.MeshPhysicalMaterial({ color: "#dfeef0", roughness: 0.05, transparent: true, opacity: 0.25, depthWrite: false })), r = rnd(67), books = ["#efe7d8", "#2f4e6e", "#a65a38", "#d9a441"].map(own);
     for (let i = 0; i < C.n; i++) { const z0 = C.z[0] - (i + 1) * ew;
       ibox(g, 0, C.y0, z0, ed, 1.5, ew, body); ibox(g, 0, C.y0 + eh - 1.5, z0, ed, 1.5, ew, body);
       ibox(g, 0, C.y0, z0, ed, eh, 1.5, body); ibox(g, 0, C.y0, z0 + ew - 1.5, ed, eh, 1.5, body);
-      for (let k = 0; k < 4; k++) ibox(g, 4, C.y0 + 1.5, z0 + 3 + k * 7, 14 + r() * 8, 8 + r() * 14, 5, books[(k + i) % 4]);   // V3.77 (N153): four shared colours, so they merge
+      for (let k = 0; k < 4; k++) ibox(g, 4, C.y0 + 1.5, z0 + 3 + k * 7, 14 + r() * 8, 8 + r() * 14, 5, books[(k + i) % 4]);   // N153: four shared colours, so they merge
       const gd = new THREE.Mesh(new THREE.PlaneGeometry((ew - 3) * M, (eh - 3) * M), glass); gd.rotation.y = -Math.PI / 2; gd.position.copy(v3(ed - 0.4, C.y0 + eh / 2, z0 + ew / 2)); g.add(gd); } }, true); }
   // the six-hook rail over the hall door's top, on its room side, with a bag and a scarf
   if (R.OVERDOOR) { const g = SUGG_G.overdoor = new THREE.Group(); shell.add(g); lazyVis(g, () => { const O = R.OVERDOOR, metal = reg(new THREE.MeshStandardMaterial({ color: "#2a2a2c", roughness: 0.35, metalness: 0.6 })); SVAR_MATS.overdoor = [metal];
@@ -363,12 +363,12 @@ function buildStorage37(own) {
   { const g = SUGG_G.curtainmotor = new THREE.Group(); shell.add(g); lazyVis(g, () => { const CU = R.CURTAIN, body = own("#efefec"), [wx0, wx1] = R.WINDOW_X; SVAR_MATS.curtainmotor = [body];
     for (const x of [wx0 - CU.ext + CU.stack, wx1 + CU.ext - CU.stack]) ibox(g, x - 3.65, CU.rail_y - 17.5, CU.z - 1, 7.3, 20.5, 8.4, body);   // SwitchBot Curtain 3, at each curtain's leading edge
     }); }
-  /* v78: the stair curtain (geometry.STAIR_CURTAIN): a ceiling track under the bulkhead over the bottom step, one thermal pencil-pleat
+  /* the stair curtain (geometry.STAIR_CURTAIN): a ceiling track under the bulkhead over the bottom step, one thermal pencil-pleat
      panel gathered (168 on a 67 track), 4 off the floor */
   if (R.STAIR_CURTAIN) { const g = SUGG_G.stairscurtain = new THREE.Group(); shell.add(g); lazyVis(g, () => { const SC = R.STAIR_CURTAIN, C = R.CEIL, [x0, x1] = SC.x, w = x1 - x0;
     const cl = own("#cbb994"); cl.side = THREE.DoubleSide; cl.roughness = 0.95; cl.bumpMap = HESSIAN; cl.bumpScale = 0.5; SVAR_MATS.stairscurtain = [cl];
     const tm = reg(new THREE.MeshStandardMaterial({ color: "#f1f0ec", roughness: 0.4, metalness: 0.2 })), top = C - SC.track_h;
-    /* V3.31: each panel hangs from the end it gathers to and draws back there (S.scopen, WORK.scurt) */
+    /* each panel hangs from the end it gathers to and draws back there (S.scopen, WORK.scurt) */
     const pivs = [], panel = (len, stack, far) => { const folds = Math.round(len / 9.5), geo = new THREE.PlaneGeometry(len * M, SC.drop * M, folds * 8, 1), pos = geo.attributes.position;
       for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) / (len * M) * Math.PI * 2 * folds) * 3.2 * M);   // pleats about 9.5 apart, 3.2 deep
       geo.translate(len * M / 2, 0, 0); geo.computeVertexNormals();
@@ -377,7 +377,7 @@ function buildStorage37(own) {
     const y = top - SC.drop / 2;
     ibox(g, x0, C - 0.7, SC.z - SC.track_w, w, 0.7, SC.track_w, tm);                      // across the foot, on the bulkhead's underside
     panel(w, v3(x1, y, SC.z - SC.track_w / 2), v3(x0, y, SC.z - SC.track_w / 2));
-    if (SC.side) { const [s0, s1] = SC.side;                                              // v81: and along the open side, to the door's wall
+    if (SC.side) { const [s0, s1] = SC.side;                                              // and along the open side, to the door's wall
       ibox(g, x0, C - 0.7, s0, SC.track_w, 0.7, s1 - s0, tm);
       panel(s1 - s0, v3(x0 + SC.track_w / 2, y, s1), v3(x0 + SC.track_w / 2, y, s0)); }
     WORK.scurt = anim(v => pivs.forEach(p => p.scale.set(1 - 0.8 * v, 1, 1 + 1.6 * v)), S.scopen ? 1 : 0); }); }   // drawn back: a fifth of its length, its pleats deeper
@@ -437,7 +437,7 @@ function buildSeatAndPouf() {
     rlb(g, x, legH + boxH - O.inner_h - 0.5, z, w_, O.inner_h + 0.5, d_, velvet, 1.2);
   const inside = reg(new THREE.MeshStandardMaterial({ color: "#1d2236", roughness: 0.95 }));
   lb(g, 0, legH + boxH - O.inner_h + 0.05, 0, O.w - 2 * O.wall - 0.2, 0.2, O.d - 2 * O.wall - 0.2, inside, false);
-  if (R.OTTO_GAMES) { const GB = R.GAME_BOX, OG = R.OTTO_GAMES, CD = R.CARD_DECK, y0 = legH + boxH - O.inner_h + 0.3, in0 = -OG.inner / 2;   // v36: board games and decks of cards inside (geometry.OTTO_GAMES), seen with the lid off
+  if (R.OTTO_GAMES) { const GB = R.GAME_BOX, OG = R.OTTO_GAMES, CD = R.CARD_DECK, y0 = legH + boxH - O.inner_h + 0.3, in0 = -OG.inner / 2;   // board games and decks of cards inside (geometry.OTTO_GAMES), seen with the lid off
     const boxC = ["#2f4e6e", "#c7643a", "#e9e4da", "#3f6b3a", "#d9a441", "#7a3b52", "#1f1f21", "#8b9878", "#b3262b", "#efe7d8", "#34507f", "#a65a38"];
     for (let l = 0; l < OG.layers; l++) for (let a_ = 0; a_ < OG.across; a_++) for (let b_ = 0; b_ < OG.across; b_++) {
       const c = boxC[(l * 4 + a_ * 2 + b_) % boxC.length];
@@ -447,21 +447,21 @@ function buildSeatAndPouf() {
     for (let i = 0; i < 30; i++) lb(g, xs, y0, in0 + 1 + i * (CD[2] + 0.4) + CD[2] / 2, CD[0], CD[1], CD[2], deckC[i % deckC.length], false);   // a row of decks on edge
   }
   for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) taperLeg(g, x * (O.w / 2 - 5), z * (O.d / 2 - 5), legH, leg);
-  const lq = cushGeo(O.w, O.lid, O.d, 1.4, 0.8, 3.5, 0.3, { welt: 0.5, bottom: true }); lq.deleteAttribute("color");   // V3.86 (N139): the padded lid upholstered as the sofa bed's cushions, piped round its top and its foot (a flat plate stood in for the welt)
+  const lq = cushGeo(O.w, O.lid, O.d, 1.4, 0.8, 3.5, 0.3, { welt: 0.5, bottom: true }); lq.deleteAttribute("color");   // N139: the padded lid upholstered as the sofa bed's cushions, piped round its top and its foot (a flat plate stood in for the welt)
   const lidG = new THREE.Group(), lid = new THREE.Mesh(lq, velvet);
   lid.position.y = (legH + boxH + O.lid / 2) * M; lidG.add(shadow(lid));
   g.add(lidG);                                                                                    // a group: kept out of the merge, so it can lift
   WORK.lid = anim(v => { lidG.position.set(0.18 * Math.max(0, v - 0.4) / 0.6, 0.22 * Math.min(1, v / 0.4), 0); lidG.rotation.z = -0.28 * Math.max(0, v - 0.4) / 0.6; });   // up, then over to lean on its side
-  movable("pouf", "Your storage ottoman", g, () => { const D_ = P_.dinner, d = D_ && tableOpen();   // v38: while the table's out it moves clear (its dinner spot)
+  movable("pouf", "Your storage ottoman", g, () => { const D_ = P_.dinner, d = D_ && tableOpen();   // while the table's out it moves clear (its dinner spot)
       return d ? { x: (D_.x[0] + D_.x[1]) / 2, z: (D_.z[0] + D_.z[1]) / 2, rot: 0 } : { x: (P_.x[0] + P_.x[1]) / 2, z: (P_.z[0] + P_.z[1]) / 2, rot: 0 }; }, P_.w, P_.d, [velvet], false,
-          { when: () => !(S.site === "C" && S.dining !== "folded") && S.sofa !== "bed" });   // V3.71: the green sofa bed's chaise stands in for it   // v26: it moves aside while the cabinet's table is out
-  // v27: the soundbar's two rears on slim stands behind the sofa, movable in Edit room (AX5100G's published size)
+          { when: () => !(S.site === "C" && S.dining !== "folded") && S.sofa !== "bed" });   // the green sofa bed's chaise stands in for it   // v26: it moves aside while the cabinet's table is out
+  // the soundbar's two rears on slim stands behind the sofa, movable in Edit room (AX5100G's published size)
   if (R.REAR_SPK) {
     const [sw, sh, sd] = R.REAR_SPK, ST = R.REAR_STAND, blk = reg(new THREE.MeshStandardMaterial({ color: "#1d1e21", roughness: 0.6 }));
     const grille = reg(new THREE.MeshStandardMaterial({ color: "#2b2c30", roughness: 0.95 })), steel = reg(new THREE.MeshStandardMaterial({ color: "#2a2a2c", roughness: 0.4, metalness: 0.6 }));
     R.REAR_SPOTS.forEach(([x, z], i) => {
       const g = new THREE.Group();
-      // v39: the speaker sits in front of the curtains; its pole stands in the gap behind the sofa, its flat base under the radiator
+      // the speaker sits in front of the curtains; its pole stands in the gap behind the sofa, its flat base under the radiator
       const pz = ST.pole_z !== undefined ? ST.pole_z - z : 0, bz = ST.base_z ? [ST.base_z[0] - z, ST.base_z[1] - z] : [-ST.base[1] / 2, ST.base[1] / 2];
       lb(g, 0, 0, (bz[0] + bz[1]) / 2, ST.base[0], ST.base[2], bz[1] - bz[0], steel);  // the weighted base
       lb(g, 0, ST.base[2], pz, ST.pole, ST.top - ST.base[2] - 0.8, ST.pole, steel);  // the pole
@@ -474,17 +474,17 @@ function buildSeatAndPouf() {
 }
 function applySuggest() {
   for (const k of ["art", "clock", "tray", "fairy", "hanger", "trail", "throw", "pclamp", "candles", "mirror", "shelfled", "blind", "cablights", "bartrolley"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];
-  if (SUGG_G.barcase) SUGG_G.barcase.visible = !!S.sugg.barcase && caseBreast();                          // v34: under the case
+  if (SUGG_G.barcase) SUGG_G.barcase.visible = !!S.sugg.barcase && caseBreast();                          // under the case
   for (const k of ["barside", "doorshelf", "shelfboxes"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // v36
   for (const k of ["stairdrawers", "alcoveshelves", "windowseat", "seatdrawers", "radshelf", "wardrobe", "wallcabs", "overdoor"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // v37
-  for (const k of ["growlights", "curtainmotor", "lpledges", "cordlamp", "stairscurtain"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // v43: the four new options; v78 the stair curtain
-  if (SUGG_G.alcoveshelves && S.sugg.wardrobe) SUGG_G.alcoveshelves.visible = false;                  // v37: the cupboard fills that corner
+  for (const k of ["growlights", "curtainmotor", "lpledges", "cordlamp", "stairscurtain"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // the four new options; v78 the stair curtain
+  if (SUGG_G.alcoveshelves && S.sugg.wardrobe) SUGG_G.alcoveshelves.visible = false;                  // the cupboard fills that corner
   if (SUGG_G.clock && S.sugg.doorshelf) SUGG_G.clock.visible = false;                                 // the shelf takes the clock's place
-  { const lc = !!(SUGG_G.liftcoffee && S.sugg.liftcoffee), rt = !!(SUGG_G.recordtable && S.sugg.recordtable && !lc);   // v38: the record table is the plan's; the lift-top the option
+  { const lc = !!(SUGG_G.liftcoffee && S.sugg.liftcoffee), rt = !!(SUGG_G.recordtable && S.sugg.recordtable && !lc);   // the record table is the plan's; the lift-top the option
     if (SUGG_G.liftcoffee) SUGG_G.liftcoffee.visible = lc; if (SUGG_G.recordtable) SUGG_G.recordtable.visible = rt;
     if (coffeePlain) coffeePlain.visible = !lc && !rt;
     if (SUGG_G.tray) SUGG_G.tray.position.y = lc ? (R.LIFT_COFFEE.h - 42) * M : rt ? (R.RECORD_TABLE.h - 42) * M : 0; }
-  const rn = SUGG_G.runner;   // v26: the runner down the middle of the cabinet's table (S.site is always "C": setState)
+  const rn = SUGG_G.runner;   // the runner down the middle of the cabinet's table (S.site is always "C": setState)
   if (rn) {
     rn.visible = !!S.sugg.runner && S.dining !== "folded";
     const y = 76.3, C = cabC(); rn.position.copy(v3((C.tx[0] + C.tx[1]) / 2, y, C.cz)); rn.rotation.y = 0; rn.scale.set((C.len_open || C.len) / 225, 1, 1);
@@ -492,7 +492,7 @@ function applySuggest() {
 }
 const CASE_FILLS = {}, cushM = [];
 const CUSHION_COLS = { rust: ["#c7643a", "#d9a441", "#efe7d8"], blues: ["#2f4a6e", "#9fb4cc", "#e9e3d3"], sage: ["#7a8a6a", "#efe7d8", "#b9a47f"] };
-const PAD_COLS = { olive: "#7c7a4c", honey: "#c99a4c", ivory: "#e8e0cd", blue: "#6d8cac" };   // v31: the seat pads
+const PAD_COLS = { olive: "#7c7a4c", honey: "#c99a4c", ivory: "#e8e0cd", blue: "#6d8cac" };   // the seat pads
 const CURTAIN_COLS = { hessian: R.CURTAIN.col, linen: "#e6e0d2", sage: "#8b9878", blue: "#34507f", rust: "#a65a38" };
 const CASE_FRAMES = { oak: ["#c48c57", true, 0.55], black: ["#1f1f21", false, 0.45], white: ["#eeebe4", false, 0.5] };
 function pillow(w, h, t) {          // a plump cushion: a box whose faces swell in the middle and pinch at the seams
@@ -513,7 +513,7 @@ function buildCushions(sofa) {      // three scatter cushions and a throw over t
   const hang = new THREE.Mesh(new THREE.BoxGeometry(0.012, 30 * M, 46 * M), cushM[2]); hang.position.copy(v3(so.x[1] + 0.8, 48, so.back + 50)); cushG.add(shadow(hang));
   sofa.add(cushG);
 }
-const CEIL_G = {};   // v38: the ceiling's Artex designs as bump maps (ceilMat always has one: no new shaders); the feature ceilings hidden groups
+const CEIL_G = {};   // the ceiling's Artex designs as bump maps (ceilMat always has one: no new shaders); the feature ceilings hidden groups
 const bumpTex = draw => { const t = canvasTex(512, 512, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); draw(g, w, h); }, false); t.repeat.set(4, 3.5); return t; };
 const CEIL_BUMPS = {
   smooth: bumpTex(() => {}),
@@ -545,12 +545,12 @@ function applyDecor() {
     if (top.map !== t) { top.map = t; top.needsUpdate = true; } rugMesh.material.forEach((m, i) => { if (i !== 2) m.color.set(edge); }); }
   if (curtCloth) curtCloth.color.set(CURTAIN_COLS[D.curtains] || CURTAIN_COLS.hessian);
   if (cushG) { const c = CUSHION_COLS[D.cushions]; cushG.visible = !!c; if (c) cushM.forEach((m, i) => m.color.set(c[i])); }
-  if (CK) CK.pad.color.set(PAD_COLS[D.pads] || PAD_COLS.olive);                                   // v31: the chairs' tie-on pads (Dunelm Esme's colours)
+  if (CK) CK.pad.color.set(PAD_COLS[D.pads] || PAD_COLS.olive);                                   // the chairs' tie-on pads (Dunelm Esme's colours)
   applySuggest();
   for (const [k, g] of Object.entries(CASE_FILLS)) g.visible = k === (D.fill in CASE_FILLS ? D.fill : "collect");
   if (caseFrameM) { const [col, oakMap, ro] = CASE_FRAMES[D.frame] || CASE_FRAMES.oak, mp = oakMap ? OAK_TEX : BLANK;
     caseFrameM.color.set(col); caseFrameM.roughness = ro; if (caseFrameM.map !== mp) { caseFrameM.map = mp; caseFrameM.needsUpdate = true; } }
-  const tint = OAK_TINTS[D.oak] || OAK_TINTS.artisan;   // v26: the oak's finish on every new oak piece (not your plant stand, vinyl stand, curtain pole or the stairs)
+  const tint = OAK_TINTS[D.oak] || OAK_TINTS.artisan;   // the oak's finish on every new oak piece (not your plant stand, vinyl stand, curtain pole or the stairs)
   for (const m of MATS) if ((m.map === OAK_TEX || m.map === OAK_TEX_V) && !m.userData.noTint && m !== caseFrameM) {
     if (!m.userData.oakBase) m.userData.oakBase = m.color.clone();
     m.color.copy(m.userData.oakBase).multiply(tint);
@@ -583,7 +583,7 @@ function buildIdeas() {
     ibox(g, x0, y0, z0 - 0.4, x1 - x0, y1 - y0, 0.4, glassM, false);                       // the toughened glass front
     ideaLed = new THREE.MeshBasicMaterial({ color: "#fff1d6", toneMapped: false });
     ibox(g, x0 + f, y1 - f - 0.5, z0 + 2, x1 - x0 - 2 * f, 0.5, 1.2, ideaLed, false);
-    { const cl = new THREE.PointLight("#ffe6c4", 1, 1.1, 2); cl.position.copy(v3((x0 + x1) / 2, y1 - f - 3, z0 + 4)); cl.userData.accent = 1.4; g.add(cl); }   // v46: its LED lights the shelves (Accents)
+    { const cl = new THREE.PointLight("#ffe6c4", 1, 1.1, 2); cl.position.copy(v3((x0 + x1) / 2, y1 - f - 3, z0 + 4)); cl.userData.accent = 1.4; g.add(cl); }   // its LED lights the shelves (Accents)
     const pal = ["#1d2a4a", "#a33b2b", "#e2c35a", "#2f6b5a", "#d9d4c7", "#d0682f", "#6c4a8a", "#1b1c1f", "#f2efe6", "#3a78b5"]
       .map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.6 })));
     const glaze = ["#e8e2d4", "#9bb0a0", "#c7643a", "#2f4a6e", "#d9a441"].map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.3 })));
@@ -647,18 +647,18 @@ function buildIdeas() {
     ibox(g, x0, T.top - t, ze - T.over, x1 - x0, t, T.depth, oak);                // the top
     ibox(g, x0, fy + t, zo - t, x1 - x0, T.top - fy - 2 * t, t, oak);             // the upright, on the foot
     ibox(g, x0, fy, ze - 3, x1 - x0, t, zo - ze + 3, oak);                        // the foot, from 3 under the sofa's edge to the upright
-    ibox(g, (x0 + x1 - pw) / 2, T.felt, ze - 2, pw, pt, pd, reg(new THREE.MeshStandardMaterial({ color: "#2b2c2e", roughness: 0.5, metalness: 0.6 })));   // v43: the steel plate under it
+    ibox(g, (x0 + x1 - pw) / 2, T.felt, ze - 2, pw, pt, pd, reg(new THREE.MeshStandardMaterial({ color: "#2b2c2e", roughness: 0.5, metalness: 0.6 })));   // the steel plate under it
     const glassCup = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.1, 16), glassM); glassCup.position.copy(v3(x0 + 14, T.top + 5, ze - 2)); g.add(glassCup);
     ibox(g, x1 - 20, T.top, ze - 6, 15, 4, 10, reg(new THREE.MeshStandardMaterial({ color: "#1b1c1f", roughness: 0.5 })));   // a pad
     { const lg = SUGG_G.cordlamp = new THREE.Group(), lm = reg(new THREE.MeshStandardMaterial({ color: "#a99886", roughness: 0.45, metalness: 0.2 })); SVAR_MATS.cordlamp = [lm];
-      const lx = x1 - 10, lz = ze + 10, ly = T.top;                                   // v43: an option, Habitat's mushroom lamp, 31 tall
+      const lx = x1 - 10, lz = ze + 10, ly = T.top;                                   // an option, Habitat's mushroom lamp, 31 tall
       const part = (geo, y) => { const m = new THREE.Mesh(geo, lm); m.position.copy(v3(lx, ly + y, lz)); lg.add(shadow(m)); };
       part(new THREE.CylinderGeometry(4.5 * M, 4.5 * M, 1.5 * M, 24), 0.75); part(new THREE.CylinderGeometry(0.6 * M, 0.6 * M, 22.5 * M, 12), 12.75);
       part(new THREE.SphereGeometry(7 * M, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2), 24);
       const glowD = new THREE.Mesh(new THREE.CircleGeometry(6.6 * M, 24), new THREE.MeshBasicMaterial({ color: "#ffd9a0", toneMapped: false })); glowD.rotation.x = Math.PI / 2; glowD.position.copy(v3(lx, ly + 23.95, lz)); lg.add(glowD);
       g.add(lg); }
     shell.add(g); }
-  // v32: 4. the TV's backlight: the wall behind glows in the screen's colours (the screen shows a film)
+  // 4. the TV's backlight: the wall behind glows in the screen's colours (the screen shows a film)
   { const g = IDEA_G.sync = new THREE.Group(); shell.add(g); lazyVis(g, () => { const [tx0, tx1] = R.TV_X, [ty0, ty1] = R.TV_Y, cx = (tx0 + tx1) / 2, cy = (ty0 + ty1) / 2;
     const tex = canvasTex(640, 400, (c, w, h) => {
       c.globalCompositeOperation = "lighter";

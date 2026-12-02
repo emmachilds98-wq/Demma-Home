@@ -1,4 +1,4 @@
-/* V2.46 (N7): swap a piece for another of its kind, or add one, in any room; built from the house's own boxes so it's drawn, tapped,
+/* N7: swap a piece for another of its kind, or add one, in any room; built from the house's own boxes so it's drawn, tapped,
    moved and turned as the house's are. Rows are Measure's "edits": {item, field: "swap", value: key}; {item: "add.<n>", field: "add",
    value: key, room, x, z, y}. A piece's own frame: u along its wall (0..W), v up (0..H), t out from its back (0..D). */
 const HCAT_KINDS = { bed: "Beds", wardrobe: "Wardrobes", chest: "Chests", bedside: "Bedsides", desk: "Desks", shelves: "Shelves", seat: "Seats", chair: "Desk chairs",
@@ -11,12 +11,12 @@ function hcChest(mat, cols, rows, knob = "knob") {   // drawers: a carcass, its 
     const cw = (W - 2) / cols, rh = (H - 8) / rows, g = knob === "grip" ? 2 : 0;
     for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) { const u0 = 1 + c * cw, v0 = 6 + r * rh, cu = u0 + cw / 2, cv = v0 + rh * 0.62;
       B(mat, u0 + 0.3, v0 + 0.3, D - 2, u0 + cw - 0.3, v0 + rh - 0.3 - g, D - 0.4);
-      if (g) B("gap", u0 + 0.3, v0 + rh - 0.3 - g, D - 2, u0 + cw - 0.3, v0 + rh - 0.3, D - 1.4);   // V3.02 (N45): the grip, a groove in shadow
+      if (g) B("gap", u0 + 0.3, v0 + rh - 0.3 - g, D - 2, u0 + cw - 0.3, v0 + rh - 0.3, D - 1.4);   // N45: the grip, a groove in shadow
       else B(knob, cu - 1.6, cv - 1.6, D - 0.4, cu + 1.6, cv + 1.6, D); }
   };
 }
 function hcBed(frame) {   // a bed: its frame, the mattress, a duvet over the foot two-thirds, two pillows
-  return (W, H, D, B, L) => {   // V2.91 (N36): the duvet lofty, turned down, its sides and foot hanging (soft in clothBox), as the master's
+  return (W, H, D, B, L) => {   // N36: the duvet lofty, turned down, its sides and foot hanging (soft in clothBox), as the master's
     const top = Math.min(56, H - 10), z0 = D * 0.34;
     frame(W, H, D, B, L, top - 22);
     B("mattress", 3, top - 22, 9, W - 3, top, D - 2);
@@ -73,7 +73,7 @@ const hcCubes = m => (W, H, D, B) => { const nu = Math.max(1, Math.round(W / 36)
 const hcLadder = m => (W, H, D, B) => { const n = 5, vv = i => 20 + i * (H - 24) / (n - 1), dd = i => D * (1 - i * 0.18);   // deeper at the foot, leaning to the wall
   for (let i = 0; i < n; i++) { B(m, 3, vv(i), 0, W - 3, vv(i) + 2, dd(i)); for (const u of [0, W - 3]) B(m, u, i ? vv(i) : 0, dd(i + 1) - 3, u + 3, (i < n - 1 ? vv(i + 1) : H - 2) + 2, dd(i)); }
   B("ivy", W / 2 - 8, vv(n - 1) + 2, 4, W / 2 + 8, vv(n - 1) + 12, dd(n - 1) - 2); hcBooks(B, 3, W - 3, vv(1) + 2, 28, dd(1), 2); };
-/* V3.02 (N45): each piece a real one's size (fit.SOURCES hcikea, hcbeds, hcplants, hcmore, rugsizes: its "ref"), built to its shape */
+/* N45: each piece a real one's size (fit.SOURCES hcikea, hcbeds, hcplants, hcmore, rugsizes: its "ref"), built to its shape */
 const hcLegs = (m, W, D, h, r, i = 3) => (B, L) => { for (const [u, t] of [[i, i], [W - i, i], [i, D - i], [W - i, D - i]]) L(m, u, t, 0, [[0, 0], [r, 0], [r * 0.8, h], [0, h]]); };   // four turned legs, tapering
 const HCAT = {
   divan: { n: "Divan bed, upholstered headboard", k: "bed", w: 150, d: 210, h: 137, ref: "hcbeds", src: "Next Divan king, 150 × 200, headboard 137", b: hcBed(hcBedUph("lycksele", "cloth5")) },
@@ -130,7 +130,7 @@ const HCAT = {
     b: (W, H, D, B) => { B("oak", 0, H - 4, 0, W, H, D); for (const u of [8, W - 12]) B("door_white", u, 0, 2, u + 4, H - 4, D - 2); B("door_white", 12, 12, D / 2 - 2, W - 12, 16, D / 2 + 2); } },
   pouffe: { n: "Round pouffe, rust", k: "seat", w: 45, d: 45, h: 33, ref: "hcikea", src: "IKEA SANDARED, 45 across, 33 high",
     b: (W, H, D, B, L) => { L("cloth2", W / 2, D / 2, 0, [[0, 0], [W / 2 - 2, 0], [W / 2, 3], [W / 2, H - 5], [W / 2 - 3, H - 0.8], [W / 2 - 8, H], [0, H]]); } },
-  sofa3: { n: "Three-seat sofa, dark blue", k: "seat", w: 228, d: 95, h: 83, ref: "hcmore2", src: "IKEA KIVIK, 228 × 95 × 83, seat 45",   // V3.16 (N58)
+  sofa3: { n: "Three-seat sofa, dark blue", k: "seat", w: 228, d: 95, h: 83, ref: "hcmore2", src: "IKEA KIVIK, 228 × 95 × 83, seat 45",   // N58
     b: (W, H, D, B, L) => { hcLegs("black", W, D, 4, 2, 8)(B, L); const a = (W - 180) / 2;   // its wide arms, a seat 180 × 60 at 45, three cushions each way
       B("cloth0", 0, 4, 0, W, 30, D); for (const u of [0, W - a]) B("cloth0", u, 30, 0, u + a, 62, D); B("cloth0", a, 30, 0, W - a, H - 6, 14);
       for (let i = 0; i < 3; i++) { const u0 = a + i * 60 + 0.4, u1 = a + (i + 1) * 60 - 0.4;

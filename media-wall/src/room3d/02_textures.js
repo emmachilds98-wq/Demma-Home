@@ -5,7 +5,7 @@ function canvasTex(w, h, draw, srgb = true) {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = Math.min(BIG_GPU || GOOD_PHONE ? 16 : 8, gl.capabilities.getMaxAnisotropy());   // v44: as sharp at a slant as the card allows
+  t.anisotropy = Math.min(BIG_GPU || GOOD_PHONE ? 16 : 8, gl.capabilities.getMaxAnisotropy());   // as sharp at a slant as the card allows
   return t;
 }
 function rnd(seed) { return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
@@ -29,17 +29,17 @@ const OAK_TEX = canvasTex(1024, 512, (g, w, h) => {
   }
   for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(70,40,15,${0.08 + r() * 0.12})`; g.fillRect(r() * w, r() * h, 2 + r() * 5, 0.8); }
 });
-// v35: a plain white map and a flat bump stand in for "none", so a Look change never changes a material's shader (a recompile)
+// a plain white map and a flat bump stand in for "none", so a Look change never changes a material's shader (a recompile)
 const BLANK = canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); });
 const FLAT = canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); }, false);
-const OAK_TEX_V = (() => { const tx = OAK_TEX.clone(); tx.rotation = Math.PI / 2; tx.center.set(0.5, 0.5); tx.needsUpdate = true; return tx; })();   // v29: upright grain, for tall doors
+const OAK_TEX_V = (() => { const tx = OAK_TEX.clone(); tx.rotation = Math.PI / 2; tx.center.set(0.5, 0.5); tx.needsUpdate = true; return tx; })();   // upright grain, for tall doors
 
 const OAK_BUMP = canvasTex(512, 256, (g, w, h) => {
   const r = rnd(5);
   g.fillStyle = "#808080"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${0.1 + r() * 0.2})`; g.fillRect(r() * w, r() * h, 3 + r() * 9, 0.7); }
 }, false);
-const CARPET = canvasTex(512, 512, (g, w, h) => {   // v15: "soft grey carpet": a cool grey with a soft, fine pile
+const CARPET = canvasTex(512, 512, (g, w, h) => {   // "soft grey carpet": a cool grey with a soft, fine pile
   const r = rnd(3);
   g.fillStyle = R.CARPET; g.fillRect(0, 0, w, h);
   const im = g.getImageData(0, 0, w, h), d = im.data;
@@ -47,7 +47,7 @@ const CARPET = canvasTex(512, 512, (g, w, h) => {   // v15: "soft grey carpet": 
   g.putImageData(im, 0, 0);
 });
 CARPET.repeat.set(7, 7);
-/* v26: Look's floors: an oatmeal carpet and oak boards, besides your grey carpet */
+/* Look's floors: an oatmeal carpet and oak boards, besides your grey carpet */
 const OATMEAL = canvasTex(512, 512, (g, w, h) => {
   const r = rnd(5); g.fillStyle = "#cdbfa8"; g.fillRect(0, 0, w, h);
   const im = g.getImageData(0, 0, w, h), d = im.data;
@@ -72,11 +72,11 @@ const PILE = canvasTex(256, 256, (g, w, h) => {      // the carpet's pile, for i
   g.putImageData(im, 0, 0);
 }, false);
 PILE.repeat.set(14, 14);
-const CORD = canvasTex(64, 256, (g, w, h) => {      // v15: the sofa's corduroy: soft vertical ribs
+const CORD = canvasTex(64, 256, (g, w, h) => {      // the sofa's corduroy: soft vertical ribs
   for (let x = 0; x < w; x++) { const v = 128 + 70 * Math.cos(x / w * Math.PI * 2 * 4); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(x, 0, 1, h); }
 }, false);
 CORD.repeat.set(36, 1);
-/* v15: "a nice design rug that fits": cream ground, a deep blue border, big mid-century arches in rust, ochre and sage, a row of dots */
+/* "a nice design rug that fits": cream ground, a deep blue border, big mid-century arches in rust, ochre and sage, a row of dots */
 const RUG_TEX = canvasTex(1150, 800, (g, w, h) => {
   const [cream, rust, ochre, blue, sage] = R.RUG.cols, k = w / (R.RUG.x[1] - R.RUG.x[0]), b = R.RUG.border * k;
   g.fillStyle = blue; g.fillRect(0, 0, w, h);
@@ -97,7 +97,7 @@ const RUG_TEX = canvasTex(1150, 800, (g, w, h) => {
   g.putImageData(im, 0, 0);
 });
 RUG_TEX.wrapS = RUG_TEX.wrapT = THREE.ClampToEdgeWrapping;
-/* v20: other rugs to try (Decor), drawn when first picked: a flatweave jute, a deep blue with a cream border, sage and cream stripes */
+/* other rugs to try (Decor), drawn when first picked: a flatweave jute, a deep blue with a cream border, sage and cream stripes */
 const RUG_LOOKS = {
   jute: { edge: "#8f7650", draw(g, w, h) {
     g.fillStyle = "#b89a6c"; g.fillRect(0, 0, w, h);
@@ -117,7 +117,7 @@ const RUG_LOOKS = {
     g.fillStyle = "#5f6f52"; g.fillRect(0, 0, w, 16); g.fillRect(0, h - 16, w, 16); } },
 };
 let noiseTile = null;
-function NOISE_TILE() {   // v39: a 128 square of grey noise, made once, for the rugs' wool (getImageData on a whole rug took 170 ms)
+function NOISE_TILE() {   // a 128 square of grey noise, made once, for the rugs' wool (getImageData on a whole rug took 170 ms)
   if (noiseTile) return noiseTile;
   const c = noiseTile = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), im = g.createImageData(128, 128), d = im.data, r = rnd(22);
   for (let i = 0; i < d.length; i += 4) { const n = 128 + (r() - 0.5) * 32; d[i] = d[i + 1] = d[i + 2] = n; d[i + 3] = 255; }
@@ -127,7 +127,7 @@ function rugTex(k) {
   const L = RUG_LOOKS[k]; if (!L) return RUG_TEX;
   if (!L.tex) {
     L.tex = canvasTex(1150, 800, (g, w, h) => { L.draw(g, w, h);
-      g.globalAlpha = 0.5; g.globalCompositeOperation = "overlay"; g.fillStyle = g.createPattern(NOISE_TILE(), "repeat"); g.fillRect(0, 0, w, h);   // v39: wool noise, tiled
+      g.globalAlpha = 0.5; g.globalCompositeOperation = "overlay"; g.fillStyle = g.createPattern(NOISE_TILE(), "repeat"); g.fillRect(0, 0, w, h);   // wool noise, tiled
       g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; });
     L.tex.wrapS = L.tex.wrapT = THREE.ClampToEdgeWrapping;
   }
@@ -160,20 +160,20 @@ const ART_TEX = canvasTex(256, 256, (g, w, h) => {
   gr.addColorStop(0, "#e9b44c"); gr.addColorStop(0.5, "#e2683c"); gr.addColorStop(1, "#7a2e5a");
   g.fillStyle = gr; g.fillRect(0, 0, w, h);
 });
-const HESSIAN = canvasTex(256, 256, (g, w, h) => {   // v15: hessian's coarse, open weave
+const HESSIAN = canvasTex(256, 256, (g, w, h) => {   // hessian's coarse, open weave
   const r = rnd(31);
   g.fillStyle = "#cfc4ae"; g.fillRect(0, 0, w, h);
   for (let i = 0; i < w; i += 4) { g.fillStyle = `rgba(90,70,40,${0.12 + r() * 0.14})`; g.fillRect(i, 0, 1.6, h); }
   for (let j = 0; j < h; j += 4) { g.fillStyle = `rgba(255,248,230,${0.08 + r() * 0.12})`; g.fillRect(0, j, w, 1.4); }
 }, true);
 HESSIAN.repeat.set(3, 9);
-/* V3.74: the sofa bed's woven chenille (20 cm a tile, cushGeo's faces in real cm): near white, heathered in slubs, so the piece
+/* the sofa bed's woven chenille (20 cm a tile, cushGeo's faces in real cm): near white, heathered in slubs, so the piece
    keeps its colour; the relief its pile rows and slubs */
-/* V3.75: as the listing's close-ups, a speckled heather of loops on a slight twill, no ribs: each 4 px cell a loop (mid, light or
+/* as the listing's close-ups, a speckled heather of loops on a slight twill, no ribs: each 4 px cell a loop (mid, light or
    dark ply), a soft dome each, offset row to row */
-/* V1.1: CC0 photos (house/textures, house/SOURCES.md) take over the drawn textures, the same texture objects (no new shader); a photo is
+/* CC0 photos (house/textures, house/SOURCES.md) take over the drawn textures, the same texture objects (no new shader); a photo is
    scaled to its drawn texture's average at build (export3d.TINT), so only the grain is real. A weak phone keeps the drawn ones */
-/* V1.9: the photos come after the first picture; until then each is its mean colour and a flat relief, so nothing recompiles */
+/* the photos come after the first picture; until then each is its mean colour and a flat relief, so nothing recompiles */
 const PHOTO = {}, PMETA = (R.HOUSE3 && R.HOUSE3.photo_meta) || {}, PWAIT = [];
 const PHOTOS = !(SMALL && !GOOD_PHONE) && !!(PMETA.lr_oak && PMETA.lr_oak.map);
 let photosIn = null, photosDone = false;
@@ -183,11 +183,11 @@ function loadPhotos() {
   return (photosIn = Promise.all([(txt ? Promise.resolve(txt) : src ? fetch(src).then(r => r.ok ? r.text() : "{}") : Promise.resolve("{}"))
     .then(t => JSON.parse(t)).catch(() => ({})), k2]).then(([P, k2]) => {
       for (const t of Object.values(P)) for (const f of ["map", "tmap", "nor", "rough"]) if (typeof t[f] === "string" && t[f][0] === "@") { const [k, g] = t[f].slice(1).split("."); t[f] = P[k][g]; for (const s of ["half", "k2"]) if (P[k][s] && P[k][s][g]) (t[s] = t[s] || {})[f] = P[k][s][g]; }   // a shared picture, sent once
-      if (LOWD) for (const t of Object.values(P)) for (const f in t.half || {}) t[f] = t.half[f];   // V2.55 (N3): a phone without a strong chip takes the half-size set
+      if (LOWD) for (const t of Object.values(P)) for (const f in t.half || {}) t[f] = t.half[f];   // N3: a phone without a strong chip takes the half-size set
       else if (k2) for (const t of Object.values(P)) for (const f in t.k2 || {}) { K2_JPG.set(t.k2[f], t[f]); t[f] = t.k2[f]; }   // N196: the KTX2, the JPEG if it fails
       Object.assign(PHOTO, P); photosDone = true;
-      /* V2.47 (N2): a file a photo, those on the view first */
-      const seen = onScreen(), now = w => w.k === "tile" || texSeen(w.tex, seen), all = PWAIT.splice(0), later = all.filter(w => !now(w));   // V3.59 (N114): the roof's tiles always first (the house opened under a flat beige roof)
+      /* N2: a file a photo, those on the view first */
+      const seen = onScreen(), now = w => w.k === "tile" || texSeen(w.tex, seen), all = PWAIT.splice(0), later = all.filter(w => !now(w));   // N114: the roof's tiles always first (the house opened under a flat beige roof)
       all.filter(now).sort((a, b) => (b.k === "tile") - (a.k === "tile")).forEach(w => w.go());
       setTimeout(() => (window.requestIdleCallback || (f => f()))(() => later.forEach(w => w.go()), { timeout: 2000 }), 1200);
     }));
@@ -197,14 +197,14 @@ const texSeen = (tex, seen) => !tex || [tex, ...(TEX_CLONES.get(tex) || [])].som
 const whenPhoto = (k, f, fn, tex) => { if (!(PMETA[k] && PMETA[k][f])) return false; const go = () => PHOTO[k] && PHOTO[k][f] && fn(PHOTO[k][f]); photosDone ? go() : PWAIT.push({ go, tex, k }); return true; };
 const TEX_CLONES = new WeakMap();   // a clone shares the picture but needs telling it changed (not in userData: three copies that as JSON)
 const texClone = t => { const c = t.clone(); c.isCompressedTexture = t.isCompressedTexture; TEX_CLONES.has(t) ? TEX_CLONES.get(t).push(c) : TEX_CLONES.set(t, [c]); return c; };
-TEX_CLONES.set(OAK_TEX, [OAK_TEX_V]);   // V1.12: the doors' upright oak, cloned before this list (it kept the drawn oak's texture: the site check's WebGL error)
-/* V1.12: dispose first: WebGL2 keeps a texture at its first size, so a photo sent into its 4 × 4 stand-in never showed */
-function texPut(tex, img) { const bmp = typeof ImageBitmap !== "undefined" && img instanceof ImageBitmap, k2 = img.isCompressedTexture;   // V1.30: a bitmap comes flipped already, a KTX2 stored so
+TEX_CLONES.set(OAK_TEX, [OAK_TEX_V]);   // the doors' upright oak, cloned before this list (it kept the drawn oak's texture: the site check's WebGL error)
+/* dispose first: WebGL2 keeps a texture at its first size, so a photo sent into its 4 × 4 stand-in never showed */
+function texPut(tex, img) { const bmp = typeof ImageBitmap !== "undefined" && img instanceof ImageBitmap, k2 = img.isCompressedTexture;   // a bitmap comes flipped already, a KTX2 stored so
   const all = [tex, ...(TEX_CLONES.get(tex) || [])];
   all.forEach(t => t.dispose());   // every one first: a clone with the same settings shares the stand-in's storage until it's let go too
   for (const t of all) { if (k2) Object.assign(t, { isCompressedTexture: true, mipmaps: img.mipmaps, format: img.format, type: img.type, generateMipmaps: false });   // N196: its own colour space kept
     t.image = k2 ? img.image : img; t.flipY = !bmp && !k2; t.needsUpdate = true; gl.initTexture(t); } }
-/* V2.64, V2.67 (N15): a photo waits its turn, sent ahead of the frame that shows it (initTexture), the shadows redrawn once at the end;
+/* V2.64, N15: a photo waits its turn, sent ahead of the frame that shows it (initTexture), the shadows redrawn once at the end;
    none while you move, as many as fit in 6 ms once still 0.2 s; on a walk over 3 s one a second */
 const UPQ = []; let upShade = false, upT = 0, upMv = 0, upGo = 0;
 function texSet(tex, img, shade) { UPQ.push({ tex, img, shade }); wake(); }   // N321: the loop may be resting
@@ -218,8 +218,8 @@ function upStep(now, busy) {   // from the frame loop, every frame
   do { const j = UPQ.splice(i, 1)[0]; i = 0; texPut(j.tex, j.img); if (j.shade) upShade = true; } while (UPQ.length && !busy && performance.now() - t0 < 6);
   upT = now; dirty();
 }
-/* V1.30 (U5): decoded off the page's thread (createImageBitmap), flipped as three expects; an <img> where that isn't there */
-const DECODED = new Map();   // V2.47: a photo two textures share (the brick's, the pine's) is fetched and decoded once
+/* U5: decoded off the page's thread (createImageBitmap), flipped as three expects; an <img> where that isn't there */
+const DECODED = new Map();   // a photo two textures share (the brick's, the pine's) is fetched and decoded once
 function decodeImg(src) { if (!DECODED.has(src)) DECODED.set(src, K2_JPG.has(src) ? K2L.then(L => L.loadAsync(src)).catch(() => decodeImg(K2_JPG.get(src))) : decodeOnce(src)); return DECODED.get(src); }
 /* N196: a KTX2 photo (Basis ETC1S) goes to the chip squeezed (ETC2, ASTC, BC7, BC1) where it takes one of those, transcoded off the page's thread */
 const K2_JPG = new Map(); let K2L = null;
@@ -233,23 +233,23 @@ function decodeOnce(src) {
   if (!window.createImageBitmap) return tag();
   return fetch(src).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: "flipY" })).catch(tag);
 }
-function photoInto(tex, k, f) {   // V2.67 (N15): the living room's colour match is in the photo (export3d.TINT), not done here
+function photoInto(tex, k, f) {   // N15: the living room's colour match is in the photo (export3d.TINT), not done here
   if (PHOTOS) whenPhoto(k, f, src => decodeImg(src).then(im => texSet(tex, im)), tex);
 }
 const flatNormal = () => canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#8080ff"; g.fillRect(0, 0, w, h); }, false);
 const OAK_NRM = flatNormal(), CORD_NRM = flatNormal(), ARTEX_NRM = flatNormal();
 CORD_NRM.repeat.set(1.44, 0.6);          // the photo's 100 ribs a copy: 144 across a cushion, as the drawn cord's
-ARTEX_NRM.repeat.set(8, 8);              // V2.2: the living room's ceiling in artex (the house's stipple, 0.5 m a copy on a ~4 m piece)
-const SATIN_NRM = flatNormal(); SATIN_NRM.repeat.set(1.2, 1.2);   // N142 (V4.12): the media wall's painted boards: the satin's fine strokes (the house's gloss, 0.5 m a copy on GRAIN's 0.6 m)
+ARTEX_NRM.repeat.set(8, 8);              // the living room's ceiling in artex (the house's stipple, 0.5 m a copy on a ~4 m piece)
+const SATIN_NRM = flatNormal(); SATIN_NRM.repeat.set(1.2, 1.2);   // N142: the media wall's painted boards: the satin's fine strokes (the house's gloss, 0.5 m a copy on GRAIN's 0.6 m)
 photoInto(OAK_TEX, "lr_oak", "map"); photoInto(OAK_NRM, "lr_oak", "nor");
 photoInto(HESSIAN, "lr_hessian", "map"); photoInto(CORD_NRM, "lr_cord", "nor"); photoInto(ARTEX_NRM, "artex", "nor");
 photoInto(SATIN_NRM, "gloss", "nor"); photoInto(CARPET, "carpet_grey", "tmap"); photoInto(OATMEAL, "carpet", "tmap");   // the house's Carpet012, in your grey and the oatmeal
-/* V4.4 (N141): the sofa bed's chenille is made at build (build_textures.py --fabrics) and comes with the photos; until then its mean colour */
+/* N141: the sofa bed's chenille is made at build (build_textures.py --fabrics) and comes with the photos; until then its mean colour */
 const fabricTex = (k, srgb, fill) => { const t = canvasTex(4, 4, g => { g.fillStyle = fill; g.fillRect(0, 0, 4, 4); }, srgb);
   whenPhoto(k, "map", src => decodeImg(src).then(im => texSet(t, im)), t); return t; };
 const CHENILLE = fabricTex("chenille", true, (PMETA.chenille && PMETA.chenille.avg) || "#e4e5e1"), CHENILLE_B = fabricTex("chenille_pile", false, "#808080");
-// v16: the light box, an IKEA OBEGRÄNSAD (16 × 16 white LEDs on black), showing a pixel music note.
-// v37: the cap's embroidery as rows of gold stitching (four lines on the crown, fourteen on the brim), on a transparent ground
+// the light box, an IKEA OBEGRÄNSAD (16 × 16 white LEDs on black), showing a pixel music note.
+// the cap's embroidery as rows of gold stitching (four lines on the crown, fourteen on the brim), on a transparent ground
 const stitchTex = (w, h, rows) => canvasTex(w, h, (g, W, H) => {
   g.clearRect(0, 0, W, H); g.fillStyle = "#e2c06a"; const r = rnd(rows.length * 7), lh = H / (rows.length + 1);
   rows.forEach((f, i) => { const y = lh * (i + 0.75), lw = W * f; let x = (W - lw) / 2;

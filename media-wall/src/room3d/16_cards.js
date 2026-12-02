@@ -1,25 +1,25 @@
 /* ---------------------------------------------------------------- v30: a tap on the room (not a drag, not in Edit room) opens a card of
    what's under it; its buttons are the room's own controls (data-dining, data-chairs, data-drawers, data-tog...), so they stay in step */
-let sizeT = 0, lastTap = null;   // the size card's typing timer; v41: the last tap on the floor (floorHop)
+let sizeT = 0, lastTap = null;   // the size card's typing timer; the last tap on the floor (floorHop)
 const act = qs("#r3d-act");
 let actXY = null, tapDown = null, TAPAT = null;
 const clippedAt = h => [].concat(h.object.material).some(m => m && m.clippingPlanes === CLIP) && CLIP.every(pl => pl.distanceToPoint(h.point) < 0);   // the cutaway hides what's on the far side of both planes (V2.38: only what it cuts: from out front, the front door was let through to the hall behind)
 const under = (o, g) => { if (!g) return false; for (; o; o = o.parent) if (o === g) return true; return false; };
 function pickItem(e) {
   ray.setFromCamera(ndc(e), camera);
-  const cutAway = q => RPLANES.some(pl => pl.distanceToPoint(q) < 0);             // v71: not what a room's view has cut away
+  const cutAway = q => RPLANES.some(pl => pl.distanceToPoint(q) < 0);             // not what a room's view has cut away
   const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object) && !clippedAt(h) && !(selBox && h.object === selBox) && !cutAway(h.point));
   if (!hit) return null;
-  const o = joinSrc(hit), p = hit.point; TAPAT = [-p.x / M, p.y / M, p.z / M];   // V2.46: where a floor was tapped (Add a piece here)
+  const o = joinSrc(hit), p = hit.point; TAPAT = [-p.x / M, p.y / M, p.z / M];   // where a floor was tapped (Add a piece here)
   const near = (obj, r) => !!obj && obj.getWorldPosition(new THREE.Vector3()).distanceTo(p) < r * M;
-  const BL = HPARTS.bed_lift;                                                    // v71: the master's ottoman bed: its card
+  const BL = HPARTS.bed_lift;                                                    // the master's ottoman bed: its card
   if (BL && houseG && houseG.visible) { const bx = new THREE.Box3().setFromObject(BL.g); bx.min.y -= 0.6; bx.expandByScalar(0.03); if (bx.containsPoint(p)) return "hbed"; }
   if (houseG && houseG.visible) for (const [k, P] of Object.entries(HPARTS)) if (k.startsWith("door.") && under(o, P.g)) return "hdoor:" + k;   // V1.26
   if (houseG && houseG.visible && under(o, houseG)) { const w = winAt(o, p); if (w) return w; }   // N227: a window, dressed on its own
-  if (houseG && houseG.visible && o.material && /^blind/.test(o.material.userData.hk || "")) return "hblinds";   // V1.47: a blind (or its roller): its card
-  if (houseG && houseG.visible && DS() && under(o, houseG)) { const k = housePiece([hit], q => cutAway(q)); if (k && HIT(k)) return "hitem:" + k; }   // V1.50: a piece: its size
+  if (houseG && houseG.visible && o.material && /^blind/.test(o.material.userData.hk || "")) return "hblinds";   // a blind (or its roller): its card
+  if (houseG && houseG.visible && DS() && under(o, houseG)) { const k = housePiece([hit], q => cutAway(q)); if (k && HIT(k)) return "hitem:" + k; }   // a piece: its size
   if (houseG && houseG.visible && under(o, houseG)) { const fa = finAt(hit); if (fa) return "fin:" + fa.room + ":" + fa.slot; }   // V2.6 (FINISHES F3): a wall or a ceiling: its colour
-  if (HPARTS["door.living_door"] && under(o, livLeaf)) return "hdoor:door.living_door";   // V1.38: the living room's side of its door
+  if (HPARTS["door.living_door"] && under(o, livLeaf)) return "hdoor:door.living_door";   // the living room's side of its door
   { const ud = (o.material && !Array.isArray(o.material) && o.material.userData) || {};   // N5 (REAL_PLAN R7): the living room's walls, ceiling and skirting: the house's colours card
     if (ud.hk === "stairpaint" || (ud.ratio !== undefined && (under(o, shell) || under(o, fixtures)))) { const ch = ud.hk ? "w:stairs" : ud.ch;
       return "fin:living:" + (ch === "ceil" ? 4 : ch === "trim" ? 17 : ch.startsWith("w:") ? 11 + Math.max(0, LIV_W.indexOf(ch.slice(2))) : 0); } }
@@ -31,7 +31,7 @@ function pickItem(e) {
   if (o === tvScreen) return "tv";
   if (o === lboxFace) return "lbox";
   if (under(o, pcGlow)) return "pc";
-  for (const g of Object.values(BES)) if (under(o, g)) return "beside";       // v34: more things work from a tap
+  for (const g of Object.values(BES)) if (under(o, g)) return "beside";       // more things work from a tap
   const obj = g => (g && g.isObject3D ? g : g && g.pivot);                  // a floor suggestion is a movable (its pivot)
   for (const [k, g] of Object.entries(IDEA_G)) if (under(o, obj(g))) return "id:" + k;
   for (const [k, g] of Object.entries(SUGG_G)) if (under(o, obj(g))) return "sg:" + k;
@@ -40,7 +40,7 @@ function pickItem(e) {
   if (m && MOV[m.userData.movId]) return "mov:" + m.userData.movId;
   for (const [k, g] of Object.entries(G)) if (under(o, g)) {
     if (k === "unit_in" || k === "unit_out") return "wall";
-    if (k === "now_ledge") return "nowplay";                                   // v39: the LP facing out on the ledge
+    if (k === "now_ledge") return "nowplay";                                   // the LP facing out on the ledge
     if (/^[AB]_/.test(k)) return "table";
     if (near(tvScreen, 70)) return "tv";                                       // the TV's own frame and stand are in the room's fixed parts
     if (near(lboxFace, 30)) return "lbox";
@@ -61,7 +61,7 @@ const CARD_ON = [], cardOn = (sel, test, fn) => { CARD_ON.push([sel, test, fn]);
 if (act) act.addEventListener("click", e => { if (!GS.actId) return;
   for (const [sel, test, fn] of CARD_ON) { const b = e.target.closest(sel); if (!b || !test(GS.actId)) continue; e.stopPropagation(); if (fn(b.dataset, GS.actId, b, e) !== false) renderAct(); return; } }, true);
 cardOn("[data-finundo]", id => /^(fin|win|hdoor):/.test(id), () => histUndo());
-/* V2.46 (N7): a swap's card (‹ › its kind's pieces) and an added piece's (‹ › the catalogue, its kinds to jump to); shown at once */
+/* N7: a swap's card (‹ › its kind's pieces) and an added piece's (‹ › the catalogue, its kinds to jump to); shown at once */
 const HCAT_ADD = ["plant", "snake", "monstera", "olive", "armchair", "sidetable", "floorlamp", "rug", "bookcase", "cubes", "ladder", "chest3", "chest6", "tallboy", "bsdrawer", "bswhite", "bslegs",
   "desklegs", "deskdrawers", "trestle", "bench", "pouffe", "wardrobe2", "sliding", "openrail", "divan", "oakbed", "metalbed", "markus", "langfjall", "stoense", "lohals", "desklong"];
 HCAT_ADD.push(...Object.keys(HCAT).filter(q => HCAT[q].shop));   // N219: the shops' pieces too
@@ -175,24 +175,24 @@ document.addEventListener("keydown", e => { const li = e.key === "Enter" && e.ta
 function upsGo(room) {
   window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "room" } }));
   const card = () => setTimeout(() => openAct("ups:" + room, [stage.clientWidth / 2, stage.clientHeight * 0.3]), 120);
-  if (ROOM_VIEW[room]) return goRoom(ROOM_VIEW[room], false, card);   // V3.23: once there (it may build first)
+  if (ROOM_VIEW[room]) return goRoom(ROOM_VIEW[room], false, card);   // once there (it may build first)
   if (room === "outside" && S.view !== "house") setView("house");
   card();
 }
 const MAKE_CARD = { recordtable: "mk-recordtable", ctable: "mk-ctable", wallcabs: "mk-wallcabs", alcoveshelves: "mk-alcove", doorshelf: "mk-doorshelf", shelfboxes: "mk-doorshelf" };   // v44
-/* V3.80 (N149): a room's floor card says what's out of it and puts each back */
+/* N149: a room's floor card says what's out of it and puts each back */
 const roomOuts = rm => DS() && R.HOUSE3 ? Object.keys(R.HOUSE3.items || {}).filter(k => { const it = HIT(k); return it && it.r === rm && !it.add && pieceNow(k).removed; }) : [];
 function actItems(id) {     // [title, how it is now, buttons]
   const folded = S.dining === "folded", lv = k => (S.lv[k] ?? 0) > 0;
   if (id === "hbed") { const P_ = HPARTS.bed_lift, up = !!(P_ && (P_.tw ? P_.tw.to === 1 : P_.t > 0.5));   // v71, the client: the bed as a card, like the living room's
     return ["Ottoman bed", up ? "Lifted: four storage boxes inside" : "Pine; the base lifts from the foot", [
       btn(up ? "Lower the bed" : "Lift the bed", { hbed: up ? "down" : "up" }), ...(ROOMV() && GS.RMODE !== "above" ? [btn("View from above", { rmode: "above" })] : [])], null, finBedTray("master")]; }   // N5d: its bedding
-  if (id.startsWith("fin:")) { const c = finCard(id), [, rm, sl] = id.split(":");   // V2.6: a wall's or a ceiling's colours (23_finish.js)
-    if (c && sl === "5" && DS() && TAPAT && R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living") c[2].unshift(btn("Add a piece here", { hadd: rm }), btn("Your own piece", { hownadd: rm }));   // V2.46 (N7): from the catalogue; N219: hers
-    const outs = sl === "5" ? roomOuts(rm) : []; if (c && outs.length) c[2].splice(1, 0, btn(`Taken out (${outs.length})`, { actopen: "hout:" + rm }));   // V3.80 (N149): what's out of the room, to put back
+  if (id.startsWith("fin:")) { const c = finCard(id), [, rm, sl] = id.split(":");   // a wall's or a ceiling's colours (23_finish.js)
+    if (c && sl === "5" && DS() && TAPAT && R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living") c[2].unshift(btn("Add a piece here", { hadd: rm }), btn("Your own piece", { hownadd: rm }));   // N7: from the catalogue; N219: hers
+    const outs = sl === "5" ? roomOuts(rm) : []; if (c && outs.length) c[2].splice(1, 0, btn(`Taken out (${outs.length})`, { actopen: "hout:" + rm }));   // N149: what's out of the room, to put back
     if (c) c[2].push(...upsBtn(rm));   // N23: the room's changes (N68: after the card's own buttons)
     return c; }
-  if (id.startsWith("hout:")) { const rm = id.slice(5), outs = roomOuts(rm); if (!outs.length) return null;   // V3.80 (N149): a room's taken-out pieces, a tap each to put back
+  if (id.startsWith("hout:")) { const rm = id.slice(5), outs = roomOuts(rm); if (!outs.length) return null;   // N149: a room's taken-out pieces, a tap each to put back
     return [`${roomName(rm)}: taken out`, outs.length === 1 ? "1 piece" : `${outs.length} pieces`, [...outs.map(k => btn("↩ " + HIT(k).n, { hputback: k })), ...(outs.length > 1 ? [btn("Put all back", { hputall: rm })] : [])]]; }
   if (id.startsWith("ups:")) return upsCard(id.slice(4));   // N23
   if (id.startsWith("here:")) return hereCard(id.slice(5));   // N304: a room's card from the dock (25_dock.js)
@@ -203,33 +203,33 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id.startsWith("win:")) return winCard(id);   // N227
   if (id.startsWith("lswap:")) { const k = id.slice(6), kind = livSwapKind(k);   // N220: a living-room piece, swapped as the house's are
     return kind ? swapCard(k, kind, MOV[k].swk, MOV[k].label.replace(/ \(suggested\)$/, ""), () => livWhy(k), "lswapgo", livCardOf(k)) : null; }
-  if (id.startsWith("hswap:") || id.startsWith("hadd:")) { if (!IXD) ixData().then(j => j && GS.actId === id && renderAct()); return hcatCard(id); }   // N245: the shops' pieces, fetched on the first swap or add   // V2.46 (N7): swap a piece, or which piece you've added
-  if (id.startsWith("hitem:")) { const k = id.slice(6), it = HIT(k); if (!it) return null;   // V1.50: a piece in the house, its size
+  if (id.startsWith("hswap:") || id.startsWith("hadd:")) { if (!IXD) ixData().then(j => j && GS.actId === id && renderAct()); return hcatCard(id); }   // N245: the shops' pieces, fetched on the first swap or add   // N7: swap a piece, or which piece you've added
+  if (id.startsWith("hitem:")) { const k = id.slice(6), it = HIT(k); if (!it) return null;   // a piece in the house, its size
     if (it.idea) return ideaCard(k);   // N212: a storage idea, to look at
     if (ixMine(k)) return ixPieceCard(k);   // N244: an idea set-up's piece: ‹ › what fits its spot
     const sw = pieceNow(k).swap, SC = HCAT[sw || it.add], shop = SC && SC.url ? `<div class="r3d-fin"><a href="${SC.url}" target="_blank" rel="noopener" aria-label="See it at ${SC.shop} (a new tab)">${SC.shop} ↗</a></div>` : null;   // N232: a shop's piece, its page
     return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn(it.op ? "Change its size" : "Move or resize", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
       ...(pieceDelta(k).some(Boolean) && !it.add ? [btn("The plan's", { hreset: k })] : []), ...(it.op ? [] : [btn("Take it out", { hremove: k })]),
-      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // V2.38 (F12): its frame's outside
-      it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // V2.9: a light's bulbs; V2.15: its fitting
+      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
+      it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // V2.9: a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
     return [it.n, pieceLine(k), [btn("Done", { actopen: "hitem:" + k }), ...(canTurn(k) ? [btn("Turn", { hturn: k })] : []), ...(it.add ? [] : [btn("The plan's", { hreset: k })])],
       FIELDS.filter(([f]) => !(door && (f === "h" || f === "up")) && !(f === "out" && it.op)).map(([f, t]) => [f, t, cmR(c[f])])]; }
   if (id === "hblinds") return ["The blinds", S.blinds ? "Down" : "Rolled up", [btn(S.blinds ? "Roll them up" : "Pull them down", { tog: "blinds" })]];   // V1.47
-  if (id.startsWith("hdoor:")) { const k = id.slice(6), P = HPARTS[k]; if (!P) return null; const op = doorOpen(P);   // V1.26: a door's card
+  if (id.startsWith("hdoor:")) { const k = id.slice(6), P = HPARTS[k]; if (!P) return null; const op = doorOpen(P);   // a door's card
     const any = Object.entries(HPARTS).some(([q, Q]) => q.startsWith("door.") && doorOpen(Q));
     return [P.label || "The door", [op ? (Math.abs(P.angle) < 89 ? "Open as far as it goes" : "Open") : "Shut", doorIds().includes(k) ? doorLine(k) : ""].filter(Boolean).join(" · "), [
-      btn(op ? "Shut it" : "Open it", { hdoor: k }), ...(k === "door.hall_porch" ? [btn("Colour outside", { actopen: "fin:outside:10" })] : []),   // V2.38 (F12)
+      btn(op ? "Shut it" : "Open it", { hdoor: k }), ...(k === "door.hall_porch" ? [btn("Colour outside", { actopen: "fin:outside:10" })] : []),   // F12
       btn(any ? "Shut all doors" : "Open all doors", { hdoors: any ? "shut" : "open" }), ...(DS() && HIT(k.slice(5)) ? [btn("Change its size", { actopen: "hsize:" + k.slice(5) })] : []),
       ...(doorIds().includes(k) ? finButtons(!doorNow(k).plan && ["The plan's", { doorplan: "1" }]) : [])],
       null, doorIds().includes(k) ? doorTray(k) : null]; }   // N226: its leaf and handle
   if (id === "nowplay") return ["Now playing", `${NOWP[S.nowp % NOWP.length].name}`, [   // v39: which LP faces out
       btn("‹", { nowp: "-1" }, false, "q", "The one before"), btn("›", { nowp: "1" }, false, "q", "The next one"),
       btn("Your photo", { nowpic: "1" }), btn("Look at it", { view: S.plants === "breast" ? "corner" : "breast" })]];
-  if (id === "measure") { const d = MEAS.d;                               // v39: measure in 3D
+  if (id === "measure") { const d = MEAS.d;                               // measure in 3D
     return ["Measure", d ? `${d.toFixed(1)} cm between them (${MEAS.dh.toFixed(1)} across, ${MEAS.dv.toFixed(1)} up)` : MEAS.a ? "Tap the second point" : "Tap the first point", [
       btn("Measure again", { measure: "again" }), btn("Done", { measure: "done" })]]; }
-  if (id.startsWith("opt:")) {                                            // v39: Try options' card: this place's options, ‹ › through them
+  if (id.startsWith("opt:")) {                                            // Try options' card: this place's options, ‹ › through them
     const [, pl, ix] = id.split(":"), L = placeOpts(pl); if (!L.length) return null;
     const i = ((+ix % L.length) + L.length) % L.length, [g, it] = L[i], on = optOn(it), firm = isFirm(it);
     return [it.title + (firm ? " (your plan)" : ""), `${g.title} · ${i + 1} of ${L.length} · ${it.size}${it.cost ? ` · £${it.cost[0]}–${it.cost[1]}` : ""}`, [
@@ -257,7 +257,7 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "wall") return ["The media wall", S.drawers ? "Every drawer pulled out" : "Drawers shut", [
       btn(S.drawers ? "Push the drawers in" : "Pull the drawers out", { drawers: S.drawers ? "in" : "out" }),
       btn(lv("bias") ? "TV off" : "TV on", { layer: "bias:" + (lv("bias") ? "off" : "on") }), btn("Film lights", { scene: "film" }, S.scene === "film"),
-      btn("The LP on the ledge", { actopen: "nowplay" }),               // v39: "a now playing swap: tap the turntable"
+      btn("The LP on the ledge", { actopen: "nowplay" }),               // "a now playing swap: tap the turntable"
       btn("Look at it", { view: "wall" }), btn("How to make it", { actmk: "mk-base" }), btn("Read about it", { actgo: "wall" })]];
   if (id === "tv") return ["The TV", lv("bias") ? "On, its bias light behind it" : "Off", [
       btn(lv("bias") ? "Turn it off" : "Turn it on", { layer: "bias:" + (lv("bias") ? "off" : "on") }), btn("Film lights", { scene: "film" }, S.scene === "film"), btn("Look at it", { view: "sofa" })]];
@@ -278,10 +278,10 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id.startsWith("sg:") || id.startsWith("id:")) {
     const sg = id.startsWith("sg:"), k = id.slice(3), nm = ((sg ? PD.sugg : PD.ideas)[k] || [k])[0], it = sg && MOV["sg_" + k];
     if (!(sg ? S.sugg : S.ideas)[k]) return null;                        // taken away: the card closes
-    const firm = R.FIRM && (sg ? R.FIRM.sugg : R.FIRM.ideas || []).includes(k);   // v38: the client's picks are the plan (v43: the C-table too)
+    const firm = R.FIRM && (sg ? R.FIRM.sugg : R.FIRM.ideas || []).includes(k);   // the client's picks are the plan (v43: the C-table too)
     const C = it && HCAT[it.swk];   // N220: swapped
     return [C ? C.n : nm, C ? hcLine(it.id, C, livWhy(it.id)) : firm ? "In your plan" : sg ? "An option, not costed" : "An idea, not costed", [
-      ...(firm && MAKE_CARD[k] ? [btn("How to make it", { actmk: MAKE_CARD[k] })] : []),   // v44: its card in Build
+      ...(firm && MAKE_CARD[k] ? [btn("How to make it", { actmk: MAKE_CARD[k] })] : []),   // its card in Build
       ...(k === "blind" ? [btn(S.blind === "up" ? "Pull it down" : "Roll it up", { blind: S.blind === "up" ? "down" : "up" })] : []),
       ...(k === "barcase" || k === "barside" ? [btn(S.barflap ? "Close the bar" : "Open the bar", { barflap: S.barflap ? "shut" : "open" })] : []),
       ...(k === "liftcoffee" ? [btn(S.ctop ? "Put the top down" : "Lift the top", { ctop: S.ctop ? "down" : "up" })] : []),
@@ -291,14 +291,14 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(sg && !C ? (SVAR[k] || []).map(([v, n]) => btn(n, { svar: `${k}:${v}` }, svarOf(k) === v)) : []),
       ...(it && !it.fixed ? [btn("Move", { actedit: it.id }), btn("Turn", { turnit: it.id })] : []), ...(it && livSwapKind(it.id) ? [btn("Swap it", { actopen: "lswap:" + it.id })] : []),
       ...(k === "liftcoffee" || k === "recordtable" ? [btn("Move", { actedit: "coffee" })] : []),
-      btn("Take it out", { takeout: k === "liftcoffee" || k === "recordtable" ? "mov:coffee" : (sg ? "sugg:" : "idea:") + k }),   // V3.75: the table goes, not just its top (Room → Taken out)
+      btn("Take it out", { takeout: k === "liftcoffee" || k === "recordtable" ? "mov:coffee" : (sg ? "sugg:" : "idea:") + k }),   // the table goes, not just its top (Room → Taken out)
       btn("Read about it", { actideas: (sg ? "sugg-" : "idea-") + k })]]; }
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [   // v34
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
   if (id === "mov:sofa") return ["Your sofa", "Blue corduroy, as now", [   // V3.71: the swap is on its card
       btn("Try the green sofa bed", { sofa: "bed" }), btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })]];
   if (id === "mov:sofa2" || id === "mov:chaise2") { const B = R.SOFABED, ch = id === "mov:chaise2", up = Object.values(S.hr || {}).some(Boolean);
-    /* V3.75: what it does first (the bed, the headrests a row of their own, the stools), then the chaise, the show, moving it, taking it out, the listing */
+    /* what it does first (the bed, the headrests a row of their own, the stools), then the chaise, the show, moving it, taking it out, the listing */
     const heads = `<div class="r3d-fin"><span class="r3d-finlab">Headrests: tap one to flip it up or down</span><div class="r3d-finsc" role="group" aria-label="Headrests">${
       ["Arm seat", "Middle", "Corner", "Corner side", "Side end"].map((nm, i) => `<button type="button" data-hr="${i}" aria-pressed="${!!(S.hr && S.hr[i])}">${nm}</button>`).join("")}</div>${
       R.SOFABED_IN ? `<span class="r3d-finlab">Will it go in? ${R.SOFABED_IN}</span>` : ""}</div>`;   // V4 (N152): its boxes through the doors (Measure's widths)
@@ -307,7 +307,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       btn("The sofa bed", { actopen: "mov:sofa2" })]];
     return [B.name, S.sbed ? (S.made ? "Made up for a guest" : "Bed pulled out, level with the seats") : `${B.w} × ${B.d}, ${B.h} high · seat ${B.seat_h} high, ${B.seat_d} deep · Blade Green`, [
       btn(S.sbed ? "Push the bed in" : "Pull the bed out", { sbed: S.sbed ? "in" : "out" }),
-      ...(S.sbed ? [btn(S.made ? "Strip the bed" : "Make up the bed", { made: S.made ? "off" : "on" })] : []),   // V3.82 (N138)
+      ...(S.sbed ? [btn(S.made ? "Strip the bed" : "Make up the bed", { made: S.made ? "off" : "on" })] : []),   // N138
       btn(up ? "Headrests down" : "Headrests up", { hrall: up ? "down" : "up" }),
       btn(S.stools ? "Push the stools in" : "Pull the stools out", { stools: S.stools ? "in" : "out" }),   // V3.74
       btn(S.lid ? "Shut the chaise" : "Open the chaise", { lid: S.lid ? "on" : "off" }), btn("Watch the bed open", { showopen: "bed" }),
@@ -318,14 +318,14 @@ function actItems(id) {     // [title, how it is now, buttons]
       btn(it.fixed ? "Take off or put back" : "Move", { actedit: it.id }), ...(it.fixed || it.lamp ? [] : [btn("Turn", { turnit: it.id })]), ...(livSwapKind(it.id) ? [btn("Swap it", { actopen: "lswap:" + it.id })] : []), btn("Take it out", { takeout: "mov:" + it.id })]]; }
   return null;
 }
-/* v38: a fixture's card: on or off, turn it as a whole (15° a tap, 5° with Shift held), then one head at a time */
+/* a fixture's card: on or off, turn it as a whole (15° a tap, 5° with Shift held), then one head at a time */
 const actHead = { bar1: 0, bar2: 0, lamp: 0 };
 function headNames(id) {
   if (id === "lamp") return ["Top (green)", "Middle (pink)", "Bottom (purple)"];
   const spec = id === "bar1" ? R.BAR1 : (bar2 && bar2.userData.spec) || R.BAR1, names = { "#a9c7ab": "Sage", "#a7d0d8": "Blue", "#e8b53f": "Mustard", "#e79c95": "Pink" };
   return spec.heads.map((h, i) => names[(h.col || "").toLowerCase()] || `Head ${i + 1}`);
 }
-/* v39 (item 6's floor line): while a fixture's card is open, a line from its chosen head to where its beam lands, and a ring there */
+/* (item 6's floor line): while a fixture's card is open, a line from its chosen head to where its beam lands, and a ring there */
 const AIMG = { g: null, k: "" };
 function clearAim() { if (AIMG.g) { scene.remove(AIMG.g); AIMG.g.traverse(o => o.geometry && o.geometry.dispose()); AIMG.g = null; AIMG.k = ""; dirty(); } }
 function showAim(k) {
@@ -343,7 +343,7 @@ function showAim(k) {
 }
 function fixCard(id, on) {
   const d = fixDeg(id), names = headNames(id), i = Math.min(actHead[id] || 0, names.length - 1), k = `${id}:${i}`, h = headOf(k);
-  requestAnimationFrame(() => { if (GS.actId) showAim(k); });                 // v39: where this head lands
+  requestAnimationFrame(() => { if (GS.actId) showAim(k); });                 // where this head lands
   const ci = HEAD_COLS.findIndex(c => c[0] === (h.col || null)), aim = [h.yaw ? `${h.yaw > 0 ? "right" : "left"} ${Math.abs(h.yaw)}°` : "", h.tilt ? `${h.tilt > 0 ? "up" : "down"} ${Math.abs(h.tilt)}°` : ""].filter(Boolean).join(", ");
   const st = `${on ? "On" : "Off"} · ${d ? `turned ${d}°` : "at the plan's angle"} · ${names[i]}: ${h.on === false ? "off" : `${h.lv ?? 100}%`}${aim ? `, aimed ${aim}` : ""}`;
   return [FIX_NAME[id], st, [
@@ -384,14 +384,14 @@ function renderAct() {
   qsa(".r3d-actmore", act).forEach(m => m.remove());
   const box = qs("#r3d-acts"); box.textContent = "";
   qsa(".r3d-actfields").forEach(m => m.remove()); qsa(".r3d-fin", act).forEach(m => m.remove());
-  if (tray) { const w = document.createElement("div"); w.innerHTML = tray; box.before(w.firstElementChild); }   // V2.6: a wall's colours
-  if (fields) { const w = document.createElement("div"); w.className = "r3d-actfields";   // V1.50: a piece's sizes, a stepper each
+  if (tray) { const w = document.createElement("div"); w.innerHTML = tray; box.before(w.firstElementChild); }   // a wall's colours
+  if (fields) { const w = document.createElement("div"); w.className = "r3d-actfields";   // a piece's sizes, a stepper each
     w.innerHTML = fields.map(([f, t, v]) => `<div class="fld"><span>${t}</span><span class="stp"><button type="button" data-hstep="${f}" data-by="-1" aria-label="${t}: 1 cm less">−</button>`
       + `<input type="number" inputmode="decimal" step="1" value="${v}" data-hfield="${f}" aria-label="${t} in cm"><button type="button" data-hstep="${f}" data-by="1" aria-label="${t}: 1 cm more">+</button></span></div>`).join("")
-      + `<p class="note">${/^hsize:/.test(GS.actId) ? "Drag it on the floor to move it. " : ""}${DS() && DS().mode === "shared" ? "Saved for you both" : "Saved on this device"}</p>`;   // V3.91 (N150)
+      + `<p class="note">${/^hsize:/.test(GS.actId) ? "Drag it on the floor to move it. " : ""}${DS() && DS().mode === "shared" ? "Saved for you both" : "Saved on this device"}</p>`;   // N150
     box.before(w); }
   if (/^(hitem|hsize|hswap|hadd|ixp):/.test(GS.actId)) selOf(GS.actId.split(":")[1]); else if (/^ixpl:/.test(GS.actId)) ixPlaceSel(); else clearSel();
-  // v39 (the approved redesign): a card shows its first three buttons; everything else sits under More (N265: ⋯)
+  // (the approved redesign): a card shows its first three buttons; everything else sits under More (N265: ⋯)
   let shownN = 0, more = null;
   const fold = () => { if (!more) { more = document.createElement("details"); more.className = "r3d-actmore"; more.open = actMoreOpen;
     more.innerHTML = '<summary aria-label="More" title="More">⋯</summary><div class="acts"></div>'; more.addEventListener("toggle", () => { actMoreOpen = more.open; placeAct(); }); box.after(more); }
@@ -430,7 +430,7 @@ function placeAct() {
   fit(sh - 90 - top0);
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
   act.classList.remove("beside", "onright");
-  /* V3.88 (N146): beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */
+  /* N146: beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */
   const tg = actTarget();
   if (tg) { const b = new THREE.Box3().setFromObject(tg);
     if (!b.isEmpty()) { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, behind = false;
@@ -456,7 +456,7 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
   if (/^(hitem|hsize|hswap|hadd|ixp)$/.test(k) && SEL.g) return SEL.g;
   return null;
 }
-/* V3.88 (N146): on a phone the card is a sheet over the dock; a swipe down closes it */
+/* N146: on a phone the card is a sheet over the dock; a swipe down closes it */
 { let sw0 = null;
   act.addEventListener("touchstart", e => { if (!matchMedia("(max-width: 899px)").matches || e.touches.length !== 1) { sw0 = null; return; }
     sw0 = act.scrollTop <= 0 || e.touches[0].clientY - act.getBoundingClientRect().top < 48 ? { y: e.touches[0].clientY, dy: 0 } : null; }, { passive: true });
@@ -470,21 +470,21 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
 let actMoreOpen = false;
 function openAct(id, xy) {
   if (popId) closePop(); clearAim();
-  if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full"); }   // v39: a new card opens folded (N285: at its peek)
-  GS.actId = id; actXY = xy; act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // V2.6: (the figure steps aside on a phone)
+  if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full"); }   // a new card opens folded (N285: at its peek)
+  GS.actId = id; actXY = xy; act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
   if (!act.hidden) { const f = qs("#r3d-acts button"); if (f) f.focus({ preventScroll: true }); }
 }
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
-let tapT = 0, actAt = 0;   // V2.42: tapT, a click's card waiting out a double-click; V1.54: when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
+let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
 function closeAct() { GS.actId = null; root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full"); } clearAim(); clearSel(); }
 if (act) {
-  act.addEventListener("pointerdown", e => {   // V1.54: the second tap of a double-tap that lands on the card the first one opened: still a double-tap
-    // V2.42: a mouse's too (a double-click's second click pressed the card's button under it: the bed's "See it from above", a floor's colour)
+  act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap
+    // a mouse's too (a double-click's second click pressed the card's button under it: the bed's "See it from above", a floor's colour)
     if (!lastTap || e.timeStamp - lastTap.t > (e.pointerType === "mouse" ? 650 : DBL_MS) || Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) > 30) return;
     lastTap = null; e.preventDefault(); e.stopPropagation(); closeAct(); actAt = performance.now(); floorHop(e);
   }, true);
   act.addEventListener("click", e => {
-    if (performance.now() - actAt < 350) { e.preventDefault(); e.stopPropagation(); return; }   // V1.54: the tap that opened it, not a press
+    if (performance.now() - actAt < 350) { e.preventDefault(); e.stopPropagation(); return; }   // the tap that opened it, not a press
     const b = e.target.closest("button"); if (!b) return;
     if (b.classList.contains("x")) { closeAct(); return; }
     const d = b.dataset;
@@ -492,8 +492,8 @@ if (act) {
     if (d.actmk) { closeAct(); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "build", mk: d.actmk } })); return; }   // v44
     if (d.actideas) { closeAct(); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "ideas", item: d.actideas } })); return; }   // v34
     if (d.actedit) { const id = d.actedit; closeAct(); setEdit(true); select(id); return; }
-    if (d.actlink) { window.open(d.actlink, "_blank", "noopener"); return; }                              // V3.75: the listing
-    if (fixAct(d, e.shiftKey)) return;                                   // v38: a fixture's turn, its heads
+    if (d.actlink) { window.open(d.actlink, "_blank", "noopener"); return; }                              // the listing
+    if (fixAct(d, e.shiftKey)) return;                                   // a fixture's turn, its heads
     if (d.optcyc) { const [pl, ix] = d.optcyc.split(":"), L = placeOpts(pl), i = ((+ix % L.length) + L.length) % L.length, [g, it] = L[i];   // v39
       if (!optOn(it)) optPick(g.k, it.v); GS.actId = `opt:${pl}:${i}`; renderAct(); return; }
     if (d.optkeep) { closeAct(); return; }
@@ -503,7 +503,7 @@ if (act) {
     if (d.actopen) { GS.actId = d.actopen; renderAct(); if (d.actopen.startsWith("hsize:")) { const f = qs(".r3d-actfields input"); if (f) f.focus({ preventScroll: true }); } return; }
     if (d.hstep && GS.actId) { const k = GS.actId.split(":")[1], f = d.hstep, v = clampF(f, cmR(pieceNow(k)[f] + +d.by)), inp = qs(`.r3d-actfields [data-hfield="${f}"]`);   // V1.50
       if (inp) inp.value = v; setPiece(k, f, v); return; }
-    if (d.hadd && TAPAT) { const r = R.HOUSE3.rooms[d.hadd], id = "add." + Math.random().toString(36).slice(2, 10), ds = DS(); if (!r || !ds) return;   // V2.46 (N7)
+    if (d.hadd && TAPAT) { const r = R.HOUSE3.rooms[d.hadd], id = "add." + Math.random().toString(36).slice(2, 10), ds = DS(); if (!r || !ds) return;   // N7
       const y = cmR(Math.max(r[4], Math.min(r[4] + 5, TAPAT[1]))), [x, z] = addSpot(d.hadd, HCAT_ADD[0], TAPAT[0], TAPAT[2], y);   // N218: back to a wall, where it fits
       ds.put("edits", id + "~add", { item: id, field: "add", value: HCAT_ADD[0], room: d.hadd, x: cmR(x), z: cmR(z), y }).catch(() => toast("That didn't save: try again"));
       GS.actId = "hadd:" + id; renderAct(); return; }
@@ -529,8 +529,8 @@ if (act) {
     if (d.hremove && HIT(d.hremove) && HIT(d.hremove).look) { const r = HIT(d.hremove).look; closeAct(); plantSet(r, null); return; }
     if (d.hremove && HIT(d.hremove) && HIT(d.hremove).add) { const k = d.hremove, ds = DS(); closeAct();   // an added piece: its rows go
       Promise.all(Object.entries(ds.rows("edits")).filter(([, v]) => v && v.item === k).map(([rid]) => ds.del("edits", rid))).then(() => toast("Removed")); return; }
-    if (d.hremove) { const k = d.hremove; closeAct(); setPiece(k, "removed", true).then(() => toast(`${HIT(k).n} taken out`, { hputback: k })); return; }   // V2.34; V3.75: Put back on the toast (Measure's Changed list too)
-    if (d.hturn) { setPiece(d.hturn, "turn", (pieceNow(d.hturn).turn + 1) % 4); return; }   // V2.33: a quarter turn each press
+    if (d.hremove) { const k = d.hremove; closeAct(); setPiece(k, "removed", true).then(() => toast(`${HIT(k).n} taken out`, { hputback: k })); return; }   // V2.34; Put back on the toast (Measure's Changed list too)
+    if (d.hturn) { setPiece(d.hturn, "turn", (pieceNow(d.hturn).turn + 1) % 4); return; }   // a quarter turn each press
     if (d.hreset) { const k = d.hreset, ds = DS(); if (!ds) return;
       Promise.all(Object.entries(ds.rows("edits")).filter(([, v]) => v && v.item === k && v.field !== "add").map(([rid]) => ds.del("edits", rid))).then(() => { if (GS.actId) renderAct(); }); return; }
     if (d.nowp) { S.nowp = ((S.nowp || 0) + +d.nowp + NOWP.length) % NOWP.length; applyNow(); store.set(KEY, S); renderAct(); return; }
@@ -542,28 +542,28 @@ if (act) {
     const v = f === "n" ? ownName(el.value) : parseFloat(el.value); if (f !== "n" && !(v >= 1 && v <= 400)) return;
     clearTimeout(sizeT); sizeT = setTimeout(() => ownPut(GS.actId.slice(5), { [f]: f === "n" ? v : cmR(v) }).then(() => { if (now && GS.actId) renderAct(); }), now ? 0 : 450); };
   act.addEventListener("input", e => ownIn(e, false)); act.addEventListener("change", e => ownIn(e, true));
-  act.addEventListener("input", e => { const el = e.target; if (!el.dataset || !el.dataset.hfield || !GS.actId) return;   // V1.50: a typed size, kept once you pause
+  act.addEventListener("input", e => { const el = e.target; if (!el.dataset || !el.dataset.hfield || !GS.actId) return;   // a typed size, kept once you pause
     const k = GS.actId.split(":")[1], f = el.dataset.hfield, v = parseFloat(el.value); if (!isFinite(v)) return;
     clearTimeout(sizeT); sizeT = setTimeout(() => setPiece(k, f, clampF(f, cmR(v))), 450); });
   let lastPtr = "mouse";
   canvas.addEventListener("pointerdown", e => { lastPtr = e.pointerType; }, true);
-  canvas.addEventListener("dblclick", e => { if (S.edit || MEAS.on || lastPtr !== "mouse") return; clearTimeout(tapT); e.preventDefault(); floorHop(e); });   // V1.53: on a PC, a double-click stands you there (a phone's double-tap is the pointerup's: iOS can send a dblclick too)
+  canvas.addEventListener("dblclick", e => { if (S.edit || MEAS.on || lastPtr !== "mouse") return; clearTimeout(tapT); e.preventDefault(); floorHop(e); });   // on a PC, a double-click stands you there (a phone's double-tap is the pointerup's: iOS can send a dblclick too)
   canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp]; if (GS.actId) closeAct(); });   // review after v48: the touch's own time, so a slow frame between down and up can't turn a tap into a long press
   canvas.addEventListener("pointerup", e => {
     const t = tapDown; tapDown = null;
     if (!t || S.edit || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 6 || e.timeStamp - t[2] > Math.max(600, DBL_MS)) return;
-    if (MEAS.on) { measureTap(e); return; }                                   // v39: measure in 3D
+    if (MEAS.on) { measureTap(e); return; }                                   // measure in 3D
     const now = e.timeStamp, dbl = lastTap && now - lastTap.t < DBL_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
     lastTap = dbl ? null : { t: now, x: e.clientX, y: e.clientY };
     const mouse = e.pointerType === "mouse"; clearTimeout(tapT);
-    if (dbl && (mouse || floorHop(e))) return;                               // v41: a double-tap on the floor flies you there (V1.53: a mouse's double-click: dblclick)
+    if (dbl && (mouse || floorHop(e))) return;                               // a double-tap on the floor flies you there (V1.53: a mouse's double-click: dblclick)
     let id = pickItem(e); if (!id) return;
     const r = stage.getBoundingClientRect(), xy = [e.clientX - r.left, e.clientY - r.top];
     const go = () => {
-      if (id.startsWith("hdoor:")) swingDoor(id.slice(6), !doorOpen(HPARTS[id.slice(6)]));   // V1.26: a tap opens or shuts it, its card says which
-      if (tryOpts) { const pl = placeOf(id); if (pl) id = `opt:${pl}:${placeIx(pl, id)}`; }           // v39: Try options: what else could go here
-      openAct(id, xy); if (mouse) actAt = 0; };   // V1.54: only a finger's tap sends its click onto the card
-    /* V2.42: a click's card waits out a double-click, so a double-click walks you there and opens nothing */
+      if (id.startsWith("hdoor:")) swingDoor(id.slice(6), !doorOpen(HPARTS[id.slice(6)]));   // a tap opens or shuts it, its card says which
+      if (tryOpts) { const pl = placeOf(id); if (pl) id = `opt:${pl}:${placeIx(pl, id)}`; }           // Try options: what else could go here
+      openAct(id, xy); if (mouse) actAt = 0; };   // only a finger's tap sends its click onto the card
+    /* a click's card waits out a double-click, so a double-click walks you there and opens nothing */
     if (mouse) tapT = setTimeout(go, DBL_MS); else go();
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && GS.actId) closeAct(); });
@@ -578,7 +578,7 @@ async function ownPut(k, patch) {
 function setAbove(show) {   // the floor above (the stairwell's upper walls) hides in the views from above
   const hs = houseG && (houseG.visible || !!R.HOUSE3 && S.view === "livstand");   // N301: in the living room the house is drawn round it (applyFloors), so its own stairwell, not the green box at the top of the flight                                         // v72: in the house the house's own stairwell stands there (the
   scene.traverse(o => { if (o.name === "above") o.visible = show && !hs; });   // living room's green upper wall showed through the landing)
-  if (view) view.visible = show;                                               // v56: the plain sky only from inside (from above it read as a pale slab)
+  if (view) view.visible = show;                                               // the plain sky only from inside (from above it read as a pale slab)
 }
-/* v53: the garden picture in every view, from above too */
+/* the garden picture in every view, from above too */
 

@@ -1,12 +1,12 @@
 const BAKE = { p: !HI || /[?&]nobake\b/.test(location.search) ? null : fetch("data/bake.json").then(r => r.ok ? r.json() : null).then(j => j && j.uv && fetch("data/" + j.uv).then(r => r.arrayBuffer()).then(b => (j.buf = new Uint16Array(b), BAKE.j = j))).catch(() => null) };   // N195 (20_go bakeApply): the bounced light baked, HD devices only (?nobake leaves it off)
 const studioRoom = () => { const r = new RoomEnvironment(); r.traverse(o => { if (o.isPointLight) o.intensity = 5; if (o.material && o.material.isMeshLambertMaterial) o.material = new THREE.MeshBasicMaterial({ color: o.material.emissive.clone().multiplyScalar(o.material.emissiveIntensity) }); }); return r; };   // N192: three 0.160's room (its light 5, not 900; its lamps plain, no extra shader)
-const HOUSEV = n => n === "house" || (!!R.HOUSE3 && !!(VIEWS[n] || {}).box);   // v60: the views that show the built house (a room's own, from inside it)
-const ROOMV = () => R.HOUSE3 && (VIEWS[S.view] || {}).box;                       // v61: in one of the house's rooms: its walls keep the eye in
+const HOUSEV = n => n === "house" || (!!R.HOUSE3 && !!(VIEWS[n] || {}).box);   // the views that show the built house (a room's own, from inside it)
+const ROOMV = () => R.HOUSE3 && (VIEWS[S.view] || {}).box;                       // in one of the house's rooms: its walls keep the eye in
 /* v78b: the living room is drawn on its own, so its In it, Above and On its own are its own views */
 const LIV_RMODE = { in: "window", stand: "livstand", above: "room", alone: "livalone" };
-/* V1.6: Be there, in every room: from its door at eye height, a wide lens, level; a drag looks round from there */
-const STAND_FOV = 80, STAND_EYE = 160, GO_MS = 550;   // V2.42: a double-click's glide there (0.9 s before)
-let standCam = null;   // V1.53: GS.standSpot, where a double-click or the figure puts you down ([x, z, dx, dz], room cm)
+/* Be there, in every room: from its door at eye height, a wide lens, level; a drag looks round from there */
+const STAND_FOV = 80, STAND_EYE = 160, GO_MS = 550;   // a double-click's glide there (0.9 s before)
+let standCam = null;   // GS.standSpot, where a double-click or the figure puts you down ([x, z, dx, dz], room cm)
 function standLook(on) {
   if (on) { if (standCam === null) standCam = S.cam; S.cam = "look"; }
   else if (standCam !== null) { S.cam = standCam; standCam = null; } else return;
@@ -15,23 +15,23 @@ function standLook(on) {
 function standIn() {
   const v = VIEWS[S.view], rr = ((R.HOUSE3 && R.HOUSE3.rooms) || {})[VIEW_ROOM[S.view]], fy = rr ? rr[4] : 0;
   standLook(true);
-  if (GS.standSpot) { const [x, z, dx, dz, ms] = GS.standSpot; GS.standSpot = null;   // V2.42: as quick as asked (it was always 0.9 s: the client, "no slow change of view")
+  if (GS.standSpot) { const [x, z, dx, dz, ms] = GS.standSpot; GS.standSpot = null;   // as quick as asked (it was always 0.9 s: the client, "no slow change of view")
     flyTo([x, fy + STAND_EYE, z], [x + dx * 100, fy + STAND_EYE - 10, z + dz * 100], STAND_FOV, false, false, ms || GO_MS); return; }
-  const [x, z] = R.HOUSE3 ? freeSpot(v.eye[0], fy, v.eye[2]) : [v.eye[0], v.eye[2]];   // V1.59: not inside a worktop or a desk
+  const [x, z] = R.HOUSE3 ? freeSpot(v.eye[0], fy, v.eye[2]) : [v.eye[0], v.eye[2]];   // not inside a worktop or a desk
   GS.hereRoom = ((R.HOUSE3 && standRoomAt(x, fy + 1, z)) || [VIEW_ROOM[S.view]])[0]; brandPlace();
   flyTo([x, fy + STAND_EYE, z], [v.at[0] + x - v.eye[0], fy + STAND_EYE - 10, v.at[2] + z - v.eye[2]], STAND_FOV, false, false, 600);
 }
 const LIVV = () => !HOUSEV(S.view) && !!VIEWS[S.view];
-/* V2.43: a room you pick stands you in it at your eyes (Be there); In it, Above and On its own a tap away. R3D.set, the tour and links
+/* a room you pick stands you in it at your eyes (Be there); In it, Above and On its own a tap away. R3D.set, the tour and links
    keep each view as it is */
 function goRoom(v, now, after) {
   if (v === "room") v = "livstand";
-  if (!now) return readyThen(v, () => { goRoom(v, true); if (after) after(); });   // V3.23: its shaders built first where they aren't (no freeze on a PC)
+  if (!now) return readyThen(v, () => { goRoom(v, true); if (after) after(); });   // its shaders built first where they aren't (no freeze on a PC)
   const far = S.view === "house" || !HOUSEV(S.view) !== !HOUSEV(v);
   setView(v); if (VIEWS[v] && VIEWS[v].box) setRmode("stand");
   if (GS.tween && far) GS.tween.dur = Math.max(GS.tween.dur, 1100);   // from the whole house, a glide in, not a dive
 }
-/* V2.96 (N39): a room is a step in the history, so Back brings you out to the house, not off the site (setView calls roomHist) */
+/* N39: a room is a step in the history, so Back brings you out to the house, not off the site (setView calls roomHist) */
 const HIST = Math.random().toString(36).slice(2);
 let histPop = false, histBack = false;
 function roomHist() {
@@ -51,21 +51,21 @@ addEventListener("popstate", e => {
   histPop = true; try { if (v === "house") wholeRoom(); else goRoom(v, true); } finally { histPop = false; }
 });
 function syncRmode() {
-  if (typeof syncStick === "function") try { syncStick(); } catch (e) { caught(e, "syncStick"); }   // V1.32: the walk's stick
+  if (typeof syncStick === "function") try { syncStick(); } catch (e) { caught(e, "syncStick"); }   // the walk's stick
   try { ixPill(); } catch (e) { caught(e, "ixPill"); }   // N244: the Ideas pill, in a room of the house
   const rm = qs("#r3d-rmode"); if (!rm) return;
   const liv = LIVV(), cur = liv ? (S.view === "room" ? "above" : S.view === "livalone" ? "alone" : S.view === "livstand" ? "stand" : "in") : GS.RMODE;
   rm.hidden = !(ROOMV() || liv); const rm2 = qs("#r3d-rmode2"); if (rm2) rm2.hidden = rm.hidden;   // N298: Wide view and On its own under ⋯
   qsa("[data-rmode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.rmode === cur)));
 }
-const HFLOOR = {};     // v55: its floors (lower, ground, first) and the outside (gardens, the alley), for the floor picker
+const HFLOOR = {};     // its floors (lower, ground, first) and the outside (gardens, the alley), for the floor picker
 const OUTLAZY = {};   // N181: what's built the first time it shows (20_go buildHouse: the gardens, next door's things)
 function outNeed(k) { const f = OUTLAZY[k]; if (!f) return; delete OUTLAZY[k]; f(); reshadow(); }
-let hidReal = [], hidLay = [];   // v74: GS.hfview, a floor seen from an angle or from straight above
-const ROOMLIGHTS = [], WINLIGHTS = [];   // v69 (B3): warm ceiling lights round the room you're in (a fixed set: no shader rebuilds); V2.39: and windows'. V3.57: six and three (Fast four and none)
-/* V3.57 (N108): every room's lights on, each at its own room's level, whichever room you're in: the set holds the room's own and its
+let hidReal = [], hidLay = [];   // GS.hfview, a floor seen from an angle or from straight above
+const ROOMLIGHTS = [], WINLIGHTS = [];   // B3: warm ceiling lights round the room you're in (a fixed set: no shader rebuilds); and windows'. six and three (Fast four and none)
+/* N108: every room's lights on, each at its own room's level, whichever room you're in: the set holds the room's own and its
    nearest neighbours' (its floor first), so nothing dims or brightens through a door; each light reaches about its own room */
-const LK = 0.65, WK = 40;   // V3.57: the ceiling lights and the windows with the neighbours on: about as bright as before, one room lit alone
+const LK = 0.65, WK = 40;   // the ceiling lights and the windows with the neighbours on: about as bright as before, one room lit alone
 function roomArea(id) { const r = R.HOUSE3.rooms && R.HOUSE3.rooms[id]; return r ? (r[1] - r[0]) * (r[3] - r[2]) / 1e4 : 10; }
 function roomReach(id) { const r = R.HOUSE3.rooms && R.HOUSE3.rooms[id]; return r ? Math.min(7, Math.max(3.6, Math.hypot(r[1] - r[0], r[3] - r[2]) * M * 1.1 + 1.2)) : 7; }
 /* N294: the living room seen from a house room (through its door, down the stairwell) has none of its own 36 lights (01 lightIn: not in
@@ -94,18 +94,18 @@ function lightAt(l, L, day, hd) {   // one light, as its own room has it
   if (L.liv) { const c = S.col && S.col[L.liv], f = livLevel(L.liv) / Math.pow(LIVBASE / 200, 1.6);   // N294, N295: a bar's stand-in, at its level (1 at the Evening scene's)
     l.distance = 7; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = (day ? 3 * LIVK.day : (hd ? 8.6 : 5.4) * LIVK.eve) * LK * f;
     if (c && c !== WARM) l.color.set(c); else l.color.copy(warmColour()); return; }
-  const fb = typeof finBulb === "function" && L.room ? finBulb(L.room) : { k: null, lux: 1 };   // V2.9: the room's bulbs (23_finish.js)
-  if (L.reach) { l.distance = L.reach * M; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = day ? 0 : L.k * fb.lux; l.color.set(L.col); return; }   // V2.48: a lamp, by evening
-  const ks = Math.min(1.3, Math.max(0.75, Math.sqrt(roomArea(L.room) / 10)));   // v72 (B2): a big room's light reaches its corners, a small one doesn't glare
+  const fb = typeof finBulb === "function" && L.room ? finBulb(L.room) : { k: null, lux: 1 };   // the room's bulbs (23_finish.js)
+  if (L.reach) { l.distance = L.reach * M; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = day ? 0 : L.k * fb.lux; l.color.set(L.col); return; }   // a lamp, by evening
+  const ks = Math.min(1.3, Math.max(0.75, Math.sqrt(roomArea(L.room) / 10)));   // B2: a big room's light reaches its corners, a small one doesn't glare
   const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? L.drop : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;   // the kitchen's battens are flush
   l.distance = roomReach(L.room);
   l.position.copy(v3(L.x, L.y - drop, L.z)); l.intensity = (day ? 3 : hd ? 8.6 : 5.4) * LK * ks * fb.lux * (L.drop != null ? 0.6 : 1);   // two battens share the room's light; LK: the neighbours on too, each a little less (as bright as one room lit alone)
   const fo = L.opt && typeof finGet === "function" && L.opt[finGet(L.room, 8)];   // N349: the hall's cable spots or light bar, lit from their middle
   if (fo) { l.position.copy(v3(fo.at[0], L.y + 2 - fo.drop, fo.at[1])); l.intensity *= fo.lux / 0.6; }
   else if (L.dim && !(typeof finGet === "function" && finGet(L.room, 8))) l.intensity *= L.dim / 0.6;   // N348: the hall's bar at its dimmed step
-  if (fb.k) l.color.set(kelvinHex(+fb.k)); else l.color.copy(warmColour());   // V3.19: the living room's bulbs' colour (one Warmth for the house) unless the room's own
+  if (fb.k) l.color.set(kelvinHex(+fb.k)); else l.color.copy(warmColour());   // the living room's bulbs' colour (one Warmth for the house) unless the room's own
 }
-/* V3.76 (N116): a lit bulb's faint warm glow on the ceiling round it: one shared additive disc a pendant, in the room's pendant group;
+/* N116: a lit bulb's faint warm glow on the ceiling round it: one shared additive disc a pendant, in the room's pendant group;
    shown in a room only (no shader in the first picture) */
 let HALO = null;
 /* N346 (Emma, 27 Nov: "bulbs emitting light ... soft and natural but not too bright"): a lit bulb's soft glow round it, a card that
@@ -126,7 +126,7 @@ function bulbHalos() {
     r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.3, "rgba(255,255,255,0.42)"); r.addColorStop(0.65, "rgba(255,255,255,0.1)"); r.addColorStop(1, "rgba(255,255,255,0)");
     g.fillStyle = r; g.fillRect(0, 0, w, h); });
   const mat = new THREE.MeshBasicMaterial({ map: tex, color: "#ffcf98", transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
-  HALO = { mat, ms: [], glow: mat.clone(), gs: [] };   // V3.77: the meshes hidden, not the material: a hidden material's shader was still built for the first picture (21 to 22); hidden meshes wait for the idle warm-up (precompile)
+  HALO = { mat, ms: [], glow: mat.clone(), gs: [] };   // the meshes hidden, not the material: a hidden material's shader was still built for the first picture (21 to 22); hidden meshes wait for the idle warm-up (precompile)
   const geo = new THREE.CircleGeometry(48 * M, 28); geo.rotateX(Math.PI / 2);   // facing down
   for (const F of Object.values(R.HOUSE3.floors)) for (const L of F.lights || []) { const g = FIN_PEND[L.room]; if (!g || L.drop != null) continue;
     const me = new THREE.Mesh(geo, mat); me.position.copy(v3(L.x, L.y + 1.6, L.z)); me.renderOrder = 4; me.userData.halo = true; me.visible = false; g.add(me); HALO.ms.push(me); }
@@ -201,10 +201,10 @@ function winPanels() {
   for (const o of out) { o.sz = (o.b - o.a) * (o.y1 - o.y0); o.k = o.area / o.sz; }
   return (WPANELS = out);
 }
-/* v69: in a room of the house, its ceiling lights on and the sun over the house */
+/* in a room of the house, its ceiling lights on and the sun over the house */
 function placeRoomLights() {
   if (!ROOMLIGHTS.length || !sun) return;
-  haloShow();   // V3.76 (N116)
+  haloShow();   // N116
   const v = VIEWS[S.view] || {}, day = S.tod === "day", hd = S.quality === "hd";
   /* N294 (Emma, 26 Nov: "I still can't see from room to another room accurately ie light and walls change as I walk in"): standing in
      the living room the hall and the landing seen from it lit as from inside them (they had no ceiling light till you walked in) */
@@ -238,8 +238,8 @@ function placeRoomLights() {
   else POOL.pts = [];
   ROOMLIGHTS.forEach((l, k) => { const L = k < n && POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
   if (POOL.pts[0] !== POOL.sh) { POOL.sh = POOL.pts[0]; reshadow(); }   // its shadows drawn again where it's moved to (the sun's stay over the house)
-  /* V2.39 (R1): a window lights the room as the sky does through it, an area light the opening's size facing in and a little down.
-     V3.57: the room's own, then the nearest rooms'; N239: the rooms seen first, held as the ceiling lights are; two windows side by side
+  /* R1: a window lights the room as the sky does through it, an area light the opening's size facing in and a little down.
+     the room's own, then the nearest rooms'; N239: the rooms seen first, held as the ceiling lights are; two windows side by side
      in one wall one light (winPanels: upstairs four windows, three lights, so every room's lit from the landing) */
   if (rr) { const cx = (b[0] + b[1]) / 2, cz = (b[4] + b[5]) / 2, rc = r => [(r[0] + r[1]) / 2, (r[2] + r[3]) / 2];
     const dist = w => Math.min(...w.rooms.map(id => { const r = R.HOUSE3.rooms[id], [x, z] = rc(r); return tier(id) + Math.hypot(x - cx, z - cz) + Math.abs(r[4] - rr[4]) * 3; })) - w.sz / 1e3;
@@ -247,28 +247,28 @@ function placeRoomLights() {
     POOL.wins = poolPick(POOL.wins, want, want.filter(w => w.rooms.some(id => cost.has(id))), WINLIGHTS.length - (GS.livSeen && !LV && hd ? livStrips().length : 0)); }
   else POOL.wins = [];
   const strips = GS.livSeen && !LV && hd ? livStrips() : [], k0 = WINLIGHTS.length - strips.length;   // N295: the last window lights the living room's strip
-  /* V3.30 (living room quality): by day 60, the living room's window's 70 for its size (10 left the rooms flat, lit by the even fill) */
+  /* (living room quality): by day 60, the living room's window's 70 for its size (10 left the rooms flat, lit by the even fill) */
   WINLIGHTS.forEach((l, k) => { const sp = k >= k0 && strips[k - k0];
     if (sp) { l.visible = true; l.width = sp.width; l.height = sp.height; sp.updateMatrixWorld(); sp.matrixWorld.decompose(l.position, l.quaternion, new THREE.Vector3());
       l.intensity = (sp.userData.k || 520) * Math.pow(lvl("strip") / 100, 1.6); l.color.copy(warmColour()); return; }
     const o = POOL.wins[k]; l.visible = !!o; if (!o) return; const r = R.HOUSE3.rooms[o.rooms[0]];
     const cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
     l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy - 40, o.line + d * 100));
-    l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });   // V3.57: WK, the neighbours' windows on too; N239: a shared light as bright as its windows
+    l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
   sunAt(!!b);
   reshadow();
 }
-/* v73: one neutral room reflection, made once, on the house's materials from the start (v69's per-room cube camera froze PCs) */
+/* one neutral room reflection, made once, on the house's materials from the start (v69's per-room cube camera froze PCs) */
 let HENV = null;   // (HMATS, the house's materials: 20_4_house_build.js)
-/* V1.31 (U6): the house's materials one-sided (every piece a closed solid); ?double for the old way */
+/* U6: the house's materials one-sided (every piece a closed solid); ?double for the old way */
 const HOUSE_SIDE = /[?&]double\b/.test(location.search) ? THREE.DoubleSide : THREE.FrontSide;
 function houseEnv() {
   if (!HENV) { const pm = new THREE.PMREMGenerator(gl), rs = studioRoom(); HENV = pm.fromScene(rs, 0.04).texture; pm.dispose(); rs.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   return HENV;
 }
-/* V3.57 (N107): the hall's and bathroom's mirrors show their room: in HD, once you've paused, the room drawn round the mirror a face a
+/* N107: the hall's and bathroom's mirrors show their room: in HD, once you've paused, the room drawn round the mirror a face a
    frame (six, never while you move), blurred as the house's reflection; no shader added. Again for the evening */
 const MIR = { done: {}, face: 0, key: null, cc: null, rt: null, white: null };
 const NOMIR = /[?&]nomirror\b/.test(location.search);   // ?nomirror: the painted sheen, as before
@@ -318,9 +318,9 @@ function mirrorFirst(m) {
   m.envMap = mirrorRoom(); m.userData.real = true; m.userData.envK = 6.25;   // real: the stock room never swapped back in (11_lights); envLevels: 0.16 × 6.25
   m.metalness = 1; m.roughness = 0.04; m.color.set("#e2eae8"); m.map = mirWhite(); m.envMapIntensity = 1;
 }
-const finishEnv = m => m.userData.hk === "glass" ? (S.tod === "day" ? 0.3 : 0.75) : m.userData.hk === "screen" ? 0.18 : m.roughness <= 0.3 ? 0.9 : m.roughness <= 0.6 ? 0.6 : 0.45;   // v72 (B3): gloss, satin, matt; V3.32 (N82): a screen that's off dark glass, as the living room's TV (the bright stock room in it read as a whiteboard)
+const finishEnv = m => m.userData.hk === "glass" ? (S.tod === "day" ? 0.3 : 0.75) : m.userData.hk === "screen" ? 0.18 : m.roughness <= 0.3 ? 0.9 : m.roughness <= 0.6 ? 0.6 : 0.45;   // B3: gloss, satin, matt; N82: a screen that's off dark glass, as the living room's TV (the bright stock room in it read as a whiteboard)
 let HENVK = 1;
-/* V3.52 (N104): the glass by the time of day: frosted glows by day, dark with the room's light by evening; clear catches more of the room
+/* N104: the glass by the time of day: frosted glows by day, dark with the room's light by evening; clear catches more of the room
    by evening. Colours and strengths only */
 function glassTod(m) {
   const k = m.userData.hk, day = S.tod === "day";
@@ -335,12 +335,12 @@ const streetTod = () => { const eve = S.tod !== "day"; for (const m of STREET_LI
 const glassAll = () => { if (HMATS) for (const k of ["glass", "glass_frost"]) if (HMATS[k]) glassTod(HMATS[k]); streetTod(); };
 function houseEnvK(k) {   // V2.21 (REAL_PLAN R1): the house's reflections scaled (an evening in a room: its own light leads)
   if (!HMATS || k === HENVK) return; HENVK = k;
-  for (const m of Object.values(HMATS)) if (m && m.envMap && "envMapIntensity" in m) m.envMapIntensity = m.userData.real ? 1 : finishEnv(m) * k;   // V3.57: a mirror shows its room as it is
+  for (const m of Object.values(HMATS)) if (m && m.envMap && "envMapIntensity" in m) m.envMapIntensity = m.userData.real ? 1 : finishEnv(m) * k;   // a mirror shows its room as it is
   for (const m of paintMats.values()) if (m && m.envMap && m.userData.hk) m.envMapIntensity = finishEnv(m) * k;
 }
 const FIN_PEND = {};   // V2.15 (FINISHES F5): each room's own ceiling light, its own group (20_go.js), for a fitting to stand in for it
-const HPARTS = {};     // v68: the house's moving pieces (the master bedroom's ottoman lid), each its own group on its hinge
-/* v55: the floor picker. All lifts the floors apart; First, Ground and Lower show the house up to that floor (Lower takes the living
+const HPARTS = {};     // the house's moving pieces (the master bedroom's ottoman lid), each its own group on its hinge
+/* the floor picker. All lifts the floors apart; First, Ground and Lower show the house up to that floor (Lower takes the living
    room off too); only the top floor's labels show, or every floor's in All */
 /* N303 (Emma, 27 Nov: "you have a mixture of wall colours here that have come through staircase. the staircase has its own walls with
    own colours"): the living room's stair walls run on past its back wall over the lower stairs (V1.59: behind the house's walls); with
@@ -355,32 +355,32 @@ function pastBack() {
 }
 function applyFloors() {
   if (!houseG) return;
-  const on = S.view === "house", sel = on ? GS.hfloor : "all", ex = sel === "all" && !R.HOUSE3 ? 330 : 0;   // v58: Outside, the house closed (no lifting)
+  const on = S.view === "house", sel = on ? GS.hfloor : "all", ex = sel === "all" && !R.HOUSE3 ? 330 : 0;   // Outside, the house closed (no lifting)
   if (houseG.visible) { if (!on || S.hgarden) outNeed("out"); if (!on || S.hstreet) outNeed("nextThings"); }   // N181: built the first time they show
-  /* V2.10: the first floor on its own keeps its roof's group (gable, dormer cheeks, slopes), only the coverings and ceilings off */
+  /* the first floor on its own keeps its roof's group (gable, dormer cheeks, slopes), only the coverings and ceilings off */
   const roofWalls = sel === "first";
   if (HFLOOR.roof) HFLOOR.roof.visible = sel === "all" || roofWalls;
   if (HMATS) for (const k of ["tile", "ridge", "felt", "lead", "ceiling", "artex", "shade_ceil"]) { const m = HMATS[k]; if (!m) continue;
     if (roofWalls && m.visible) { m.visible = false; m.userData.offForFloor = true; } else if (!roofWalls && m.userData.offForFloor) { m.visible = true; m.userData.offForFloor = false; } }
   if (HMATS && !livClipOn) {   // and cut at its ceiling's height (the party wall's plaster runs on up the gable to the ridge)
     if (!FLCLIP) FLCLIP = [new THREE.Plane(new THREE.Vector3(0, -1, 0), ((R.HOUSE3 && R.HOUSE3.rooms.landing) ? R.HOUSE3.rooms.landing[4] + (R.HOUSE3.ceil || 235) + 3 : 498) * M)];
-    floorCut(true);   // V3.68: every floor on its own is cut (at its ceiling, lower as the eye comes down)
+    floorCut(true);   // every floor on its own is cut (at its ceiling, lower as the eye comes down)
     for (const m of Object.values(HMATS)) { const was = CLIPSRC.get(m) || [], want = sel !== "all" ? FLCLIP : (was === FLCLIP ? RPLANES : was);
       if (want !== was) houseClip(m, want, false); } }
   if (HFLOOR.first) { HFLOOR.first.position.y = ex * M; HFLOOR.first.visible = sel === "all" || sel === "first"; }
   if (HFLOOR.lower) HFLOOR.lower.position.y = -ex * M;
   if (HFLOOR.ground) HFLOOR.ground.visible = sel !== "lower";
   const top = sel === "all" ? null : sel;
-  for (const k of ["lower", "ground", "first", "out"]) if (HFLOOR[k]) HFLOOR[k].traverse(o => { if (o.userData.hlabel) o.visible = labelsOn && (k === "out" ? on : (top ? top === k : !R.HOUSE3)); });   // v57: Hide labels hides these too
-  if (rmodeG) rmodeG.traverse(o => { if (o.userData.rlabel) o.visible = labelsOn; });   // v72 (B5): the room's name in Above
+  for (const k of ["lower", "ground", "first", "out"]) if (HFLOOR[k]) HFLOOR[k].traverse(o => { if (o.userData.hlabel) o.visible = labelsOn && (k === "out" ? on : (top ? top === k : !R.HOUSE3)); });   // Hide labels hides these too
+  if (rmodeG) rmodeG.traverse(o => { if (o.userData.rlabel) o.visible = labelsOn; });   // B5: the room's name in Above
   hidReal.forEach(o => o.visible = true); hidReal = []; hidLay.forEach(o => o.layers.enable(0)); hidLay = [];
-  wellOff(); WELL.list = []; WELL.outL = [];   // V4.27 (N188)
-  roomUncull();   // V2.71 (N16)
-  if (HMATS && HMATS.earth) HMATS.earth.visible = !(on && sel === "lower");   // V1.53: the earth over the secret room (under the garage) off, so the lower floor shows
+  wellOff(); WELL.list = []; WELL.outL = [];   // N188
+  roomUncull();   // N16
+  if (HMATS && HMATS.earth) HMATS.earth.visible = !(on && sel === "lower");   // the earth over the secret room (under the garage) off, so the lower floor shows
   if (on && sel === "lower") scene.children.forEach(o => { if (o !== houseG && o !== garden3d && o !== lightRig && !o.isLight && o !== (sun && sun.target) && o.visible) { o.visible = false; hidReal.push(o); } });
   qsa("[data-hfloor]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hfloor === GS.hfloor)));
   const fl = qs("#r3d-floors"); if (fl) fl.hidden = !on;
-  // v64: in The whole house the gardens and next door only when switched on; inside a room they show through its windows
+  // in The whole house the gardens and next door only when switched on; inside a room they show through its windows
   const showG = !!S.hgarden;   // N310: our drive, paths, fences and gardens with Gardens (on unless she turns it off), inside too
   if (HFLOOR.out) HFLOOR.out.visible = showG;
   if (garden3d && houseG.visible) garden3d.visible = showG;
@@ -390,24 +390,24 @@ function applyFloors() {
   const ht = qs("#r3d-htogs"); if (ht) ht.hidden = !(on && GS.hfloor === "all") && !INSIDE();   // N310: and standing in a room or outside   // N298: Gardens and Next door under ⋯, on Outside
   const fv = qs("#r3d-fview"); if (fv) { fv.hidden = !on; qsa("[data-hfview]", fv).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hfview === GS.hfview))); }   // v74
   syncRmode();   // v71
-  /* v73: standing in a room, only what can be seen from it is drawn: its floor, the group with its ceiling, the floor its stairs lead to,
+  /* standing in a room, only what can be seen from it is drawn: its floor, the group with its ceiling, the floor its stairs lead to,
      the outside through its windows; the living room only from the landing (v81: down the stairwell) */
-  if (INSIDE() && R.HOUSE3.rooms && !WHOLE) {   // V1.10: Be there too (it drew the whole house); N299: a real card draws it all
+  if (INSIDE() && R.HOUSE3.rooms && !WHOLE) {   // Be there too (it drew the whole house); N299: a real card draws it all
     const rid = VIEW_ROOM[S.view], rr = R.HOUSE3.rooms[rid];
     if (rr) {
       const fk = { "-260": "lower", "0": "ground", "260": "first" }[String(rr[4])];
-      const see = new Set([fk, { lower: "ground", ground: "first", first: "roof" }[fk], "out", "street", "nextThings"]);   // V1.47: the outside by evening too, in the evening's light (V1.15 hid it: it stayed in daylight)
+      const see = new Set([fk, { lower: "ground", ground: "first", first: "roof" }[fk], "out", "street", "nextThings"]);   // the outside by evening too, in the evening's light (V1.15 hid it: it stayed in daylight)
       for (const k of ["street", "nextThings"]) if (HFLOOR[k]) HFLOOR[k].visible = !!S.hstreet;   // N310, the client: "remove neighbours by default": through the windows too only with Next door
-      /* V3.49 (N101): a first-floor room with its door open onto the landing sees down the stairwell too, so it draws what the landing does */
+      /* N101: a first-floor room with its door open onto the landing sees down the stairwell too, so it draws what the landing does */
       const well = rid === "landing" || (fk === "first" && roomSees([rid]).has("landing"));
       if (well) see.add("ground");
       if (rid === "hall") see.add("lower");
       for (const [k, g] of Object.entries(HFLOOR)) if (!see.has(k) && g.visible) { g.visible = false; hidReal.push(g); }
-      // v81: the hall and the garage don't see it either (its door is shut; the hall has the door's own face): 600 draws there, now 160
+      // the hall and the garage don't see it either (its door is shut; the hall has the door's own face): 600 draws there, now 160
       const lr = o => o !== houseG && o !== garden3d && o !== lightRig && !o.isLight && o !== (sun && sun.target) && o !== view && o.visible;
-      const peek = rid === "hall" && doorOpen(HPARTS["door.living_door"]);   // V1.38: its door open, the living room through it
+      const peek = rid === "hall" && doorOpen(HPARTS["door.living_door"]);   // its door open, the living room through it
       if (!well && !peek) scene.children.forEach(o => { if (lr(o)) { o.visible = false; hidReal.push(o); } });
-      else if (well) {   // v81: from the landing (its eye at x 402 or less) the living room shows only down the stairwell (from 408): each piece clear of
+      else if (well) {   // from the landing (its eye at x 402 or less) the living room shows only down the stairwell (from 408): each piece clear of
         // the flight's side is left out of the camera's layer (not hidden, so a switch on or off meanwhile still holds): 556 draws, now about 250
         const lim = -(R.STAIR_X[0] - 3) * M, bb = new THREE.Box3(); scene.updateMatrixWorld();
         scene.children.forEach(o => { if (lr(o)) o.traverse(m => { if ((m.isMesh || m.isPoints || m.isLine) && !m.isInstancedMesh && m.layers.isEnabled(0)) {
@@ -416,8 +416,8 @@ function applyFloors() {
         WELL.eye = null; }
     }
   }
-  if (houseG && R.HOUSE3 && S.view === "livstand") {   // V1.38: standing in the living room with its door open: the ground floor through it
-    /* V2.0: looking up the stairs, the landing and its ceiling; the floors cut away below the landing over the room */
+  if (houseG && R.HOUSE3 && S.view === "livstand") {   // standing in the living room with its door open: the ground floor through it
+    /* looking up the stairs, the landing and its ceiling; the floors cut away below the landing over the room */
     const open = doorOpen(HPARTS["door.living_door"]); houseG.visible = true;
     for (const [k, g] of Object.entries(HFLOOR)) if (!(k === "first" || k === "roof" || (open && k === "ground")) && g.visible) { g.visible = false; hidReal.push(g); }
   }
@@ -428,10 +428,10 @@ function applyFloors() {
   { let p = shell; while (p && p.visible) p = p.parent; const seen = !!(INSIDE() && R.HOUSE3 && !p);   // N294: the living room drawn from a house room: its own lights on
     if (seen !== !!GS.livSeen) { GS.livSeen = seen; if (started) placeRoomLights(); } }
   drawRooms(); brandPlace(); outdoor();
-  requestAnimationFrame(() => { measureShift(!!(window.DemmaTools && window.DemmaTools.isOpen())); fadeRows(true); });   // V1.30: the rows above may have changed
+  requestAnimationFrame(() => { measureShift(!!(window.DemmaTools && window.DemmaTools.isOpen())); fadeRows(true); });   // the rows above may have changed
   dirty();
 }
-/* V4.27 (N188): standing in a room, a piece is drawn only where the eye can see it: a living-room piece left by v81's cut (from the landing,
+/* N188: standing in a room, a piece is drawn only where the eye can see it: a living-room piece left by v81's cut (from the landing,
    or a first-floor room that sees down the stairwell) through the stairwell, the first floor's opening over the flight (eye above it) then
    the living room's ceiling opening or its wall's openings onto the flight and the hall; a piece out of doors through a window or a door
    out of a room seen. Tested from the eye (when it moves) before each draw from the camera, and left out of that draw only: the shadows'
@@ -485,7 +485,7 @@ function wellCull(cam) {
 }
 scene.onBeforeRender = (r, sc, cam) => wellCull(cam);
 { const sm = gl.shadowMap, o = sm.render.bind(sm); sm.render = (...a) => { for (const m of WELL.off) m.layers.enable(0); return o(...a); }; }   // after the camera's list is made: the shadows cast as before
-/* V2.71 (N16): standing in a room, of the floors shown only that room is drawn, the rooms seen from it (through open or glazed doors, at a
+/* N16: standing in a room, of the floors shown only that room is drawn, the rooms seen from it (through open or glazed doors, at a
    flight's ends) and the walls, slabs, stairs and roof; the outside only where one has a window or a door out. A room left out is cut from
    its meshes by draw range (at most three twins sharing a buffer); a door that swings asks again (swingDoor) */
 const RLINK = [["lower_landing", "lower_stairs", 0], ["lower_stairs", "hall", 1], ["hall", "landing", 2]];   // open to each other, and what it costs: one space (the lower flight), the short flight down, the long flight up
@@ -520,7 +520,7 @@ function roomUncull() {
   for (const me of CULLM) { me.geometry.setDrawRange(0, Infinity); me.layers.enable(0); for (const t of me.userData.twins || []) t.visible = false; }
   CULLG.forEach(g => g.visible = true); CULLM = []; CULLG = [];
 }
-function houseJoin(on) {   // V2.98 (N37): not culling by room (the house from outside), the floors shown drawn a material at a time (20_go joinBuild)
+function houseJoin(on) {   // N37: not culling by room (the house from outside), the floors shown drawn a material at a time (20_go joinBuild)
   const ks = on && houseG && houseG.visible && R.HOUSE3 ? JOIN_FL.filter(k => HFLOOR[k] && HFLOOR[k].visible) : [];
   const run = ks.length > 1 && JOIN_FL.indexOf(ks[ks.length - 1]) - JOIN_FL.indexOf(ks[0]) === ks.length - 1 ? new Set(ks) : null;
   if (!run && !HJOIN) return;
@@ -559,17 +559,17 @@ function roomCull(again) {   // again: a door swung (only this part of applyFloo
     me.geometry.setDrawRange(runs[0][0], runs[0][1] - runs[0][0]);
     const tw = me.userData.twins || (me.userData.twins = []);
     for (let i = 1; i < runs.length; i++) { const t = tw[i - 1] || (tw[i - 1] = twin(me)); t.geometry.setDrawRange(runs[i][0], runs[i][1] - runs[i][0]); t.visible = true; } });
-  /* V2.98 (N37): and what moves or swaps (a room's light, a bed, a wardrobe's doors) where its room is left out, and a door seen from neither side */
+  /* N37: and what moves or swaps (a room's light, a bed, a wardrobe's doors) where its room is left out, and a door seen from neither side */
   const off = g => g.traverse(me => { if (me.isMesh && me.layers.isEnabled(0)) { me.layers.disable(0); CULLM.push(me); } });
   for (const [r, g] of Object.entries(FIN_PEND)) if (!see.has(r)) off(g);
   const dside = {}; for (const [pk, a, b] of roomDoors().list) dside[pk] = [a, b];
   for (const [pk, P] of Object.entries(HPARTS)) { const d = dside[pk], r = P.g.userData.room; if (d ? !see.has(d[0]) && !see.has(d[1]) : r && !see.has(r)) off(P.g); }
-  wellOff(); if (liv) { WELL.outL = []; WELL.eye = null; } else outCull(see);   // V4.27 (N188)
+  wellOff(); if (liv) { WELL.outL = []; WELL.eye = null; } else outCull(see);   // N188
   const key = [...see].sort().join() + CULLG.length;
   if (again) dirty();
   if (key !== cullKey) { cullKey = key; reshadow(); }
 }
-/* V3.68 (N125): a floor on its own is cut at its ceiling, and below that a metre under the eye in 20 cm steps, so you look in over its
+/* N125: a floor on its own is cut at its ceiling, and below that a metre under the eye in 20 cm steps, so you look in over its
    walls. One plane moved: no shader built */
 function floorCut(now) {
   const fy = { first: 260, ground: 0, lower: -260 }[GS.hfloor]; if (!FLCLIP || fy == null || S.view !== "house") return false;
@@ -577,8 +577,8 @@ function floorCut(now) {
   if (Math.abs(FLCLIP[0].constant - c) < 1e-4) return false;
   FLCLIP[0].constant = c; if (!now) reshadow(); return true;
 }
-let LIVCLIP = null, livClipOn = false, FLCLIP = null;   // V2.0: in the living room's own view the house only above the landing's floor over the room
-/* V2.64: three builds a shader for each number of cutting planes, so the house's materials always carry 6 (the unused far off) and a cut
+let LIVCLIP = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
+/* three builds a shader for each number of cutting planes, so the house's materials always carry 6 (the unused far off) and a cut
    changes numbers, not shaders; the living room's own view (2 planes, cutting where both do) is its own set, built by the warm-up.
    CLIPSRC: the planes as asked for */
 const CLIPSRC = new WeakMap(), NOCUT = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4), PADDED = new WeakMap();
@@ -595,18 +595,18 @@ function livClip(on) {
   for (const m of Object.values(HMATS)) { const P = on && m.userData.hk !== "stairpaint" ? LIVCLIP : RPLANES;   // the stair wall goes down to the room's ceiling (not over it)
     if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P === LIVCLIP)) houseClip(m, P, P === LIVCLIP); }
 }
-/* V1.30 (U3): a row with more to slide to fades at its right edge */
-function fadeRows(show) {   // V3.79 (N144): a fade at either end with more; show: the chosen floor or room slid into view (never on a scroll: you're sliding)
+/* U3: a row with more to slide to fades at its right edge */
+function fadeRows(show) {   // N144: a fade at either end with more; show: the chosen floor or room slid into view (never on a scroll: you're sliding)
   qsa(".r3d-floors:not(.r3d-rmode)").forEach(el => {
     if (show && el.scrollWidth > el.clientWidth) { const b = el.querySelector('button[aria-pressed="true"]:not(.tog)'); if (b) { const l = b.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft, r = l + b.offsetWidth;
       if (l < el.scrollLeft + 8) el.scrollLeft = Math.max(0, l - 32); else if (r > el.scrollLeft + el.clientWidth - 8) el.scrollLeft = r - el.clientWidth + 40; } }
     el.classList.toggle("more", el.scrollWidth - el.clientWidth - el.scrollLeft > 4); el.classList.toggle("less", el.scrollLeft > 4); });
 }
 document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("r3d-floors")) fadeRows(); }, true);
-/* V1.2: the brand's second line says where you are: the whole house, a floor, a room */
+/* the brand's second line says where you are: the whole house, a floor, a room */
 const HERE_NAME = { lower_landing: "Lower landing", lower_stairs: "Lower stairs" };
 function brandPlace() {
-  /* V1.30 (U3): only the tools that work where you are: in the house's views Room and Edit step aside and Look keeps the house's colours;
+  /* U3: only the tools that work where you are: in the house's views Room and Edit step aside and Look keeps the house's colours;
      in the house's rooms Plan · Build · Buy too */
   const hv = HOUSEV(S.view), hr = !!ROOMV(); document.body.classList.toggle("hv", hv); document.body.classList.toggle("hroom", hr);
   if (hv && window.DemmaTools && DemmaTools.isOpen() && ["room"].some(k => { const d = qs("#r3d-dp-" + k); return d && !d.hidden; })) DemmaTools.close();
@@ -614,18 +614,18 @@ function brandPlace() {
   let t = "The living room";
   if (S.view === "house") t = { first: "The first floor", ground: "The ground floor", lower: "The lower floor" }[GS.hfloor] || "The whole house";
   else if (ROOMV() && GS.RMODE === "stand" && GS.hereRoom && GS.hereRoom !== "living" && (ROOM_VIEW[GS.hereRoom] || WALK_VIEW[GS.hereRoom]) === S.view)
-    t = HERE_NAME[GS.hereRoom] || roomName(GS.hereRoom) || t;   // V1.60: standing, the room you're in (the lower landing has the kitchen's view)
+    t = HERE_NAME[GS.hereRoom] || roomName(GS.hereRoom) || t;   // standing, the room you're in (the lower landing has the kitchen's view)
   else if (ROOMV()) { const id = VIEW_ROOM[S.view], L = id && id !== "living" && Object.values(R.HOUSE3.floors).flatMap(F => F.labels || []).find(l => l.id === id); t = (L && L.name) || (VIEWS[S.view] || {}).label || t; }
   el.textContent = t;
   if (hr) firstRoom(VIEW_ROOM[S.view] || S.view);
   dockSync();   // N304: the dock follows the room (25_dock.js)   // N266: three tips the first time in each room
-  canvas.setAttribute("aria-label", `${t} in 3D: drag to look round; in a room, scroll or W and S walk, the left and right arrows or Q and E turn, A and D step aside, Ctrl + scroll the lens`);   // V1.43: says where you are (it always said the living room)
+  canvas.setAttribute("aria-label", `${t} in 3D: drag to look round; in a room, scroll or W and S walk, the left and right arrows or Q and E turn, A and D step aside, Ctrl + scroll the lens`);   // says where you are (it always said the living room)
 }
-/* v64: on a floor, its rooms as buttons; a room with its own view goes into it, the others are seen from above */
+/* on a floor, its rooms as buttons; a room with its own view goes into it, the others are seen from above */
 const ROOM_VIEW = { living: "room", kitchen: "kitchen", bed3: "office", bed2: "bed2", master: "master", bathroom: "bath",
-  landing: "landing", hall: "hall", garage: "garage", wc: "wc" };   // v66: every room a person stands in has its own view
-/* v74: a floor (or the whole house) picked, Angled looks from the house view's direction, Overhead straight down, far enough for all its rooms */
-/* V1.54: on a phone a view from above is framed between the top buttons and the dock: [its share of the height, its middle's drop (px)] */
+  landing: "landing", hall: "hall", garage: "garage", wc: "wc" };   // every room a person stands in has its own view
+/* a floor (or the whole house) picked, Angled looks from the house view's direction, Overhead straight down, far enough for all its rooms */
+/* on a phone a view from above is framed between the top buttons and the dock: [its share of the height, its middle's drop (px)] */
 function freeFrame(any) {   // N186: any, a PC's screen too
   if ((camera.aspect >= 1 && !any) || typeof stage === "undefined" || !stage) return [1, 0];
   const st = stage.getBoundingClientRect(), H = st.height; let top = 0, bot = 0;
@@ -664,7 +664,7 @@ function fitRoomView() {
   V.fov = tall ? 30 : F.f0;
   Object.assign(V, frameFit(tall ? [-220, 850, -140] : F.e0, tall ? [238, 60, -140] : F.a0, pts, V.fov, tall ? 0.96 : 0.92, tall ? 0.9 : 1));
 }
-/* V4.2 (N159): the whole house framed to the screen, on a phone's tall screen as on a PC's wide one, from VIEWS.house's side.
+/* N159: the whole house framed to the screen, on a phone's tall screen as on a PC's wide one, from VIEWS.house's side.
    N171: its walls up to the ridge; N187: by frameFit, so the lens is the house's (from a room it was the room's: a PC came in far too
    close by Whole house, or further off by R3D.set) and every way in frames it the same; measureShift centres it between the rows */
 function fitHouseView() {
@@ -680,14 +680,14 @@ function floorCam() {
   if (S.view !== "house" || !R.HOUSE3) return;
   if (GS.hfloor === "all" && GS.hfview === "angle") { setView("house"); return; }
   const fy = { first: 260, ground: 0, lower: -260 }[GS.hfloor] ?? 0;
-  // v80: the living room too (it's drawn on its own, not in the house's rooms): the ground floor's Overhead left it out of the picture
+  // the living room too (it's drawn on its own, not in the house's rooms): the ground floor's Overhead left it out of the picture
   const rs = [...Object.values(R.HOUSE3.rooms || {}), [0, R.W, R.WINDOW_Z, R.RECESS_Z, 0]].filter(r => GS.hfloor === "all" || r[4] === fy);
   if (!rs.length) return;
   const x0 = Math.min(...rs.map(r => r[0])), x1 = Math.max(...rs.map(r => r[1])), z0 = Math.min(...rs.map(r => r[2])), z1 = Math.max(...rs.map(r => r[3]));
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0, y = GS.hfloor === "all" ? 540 : fy;
   const fit = (fov, sx, sy) => { const v = fitFov(fov) * Math.PI / 360, h = Math.atan(Math.tan(v) * camera.aspect); return (camera.aspect < 1 ? 1.12 : 1.25) * Math.max(sx / 2 / Math.tan(h), sy / 2 / Math.tan(v)); };
-  // V1.53: overhead a long lens from high up (the walls straight); flyTo's fourth is "above" (REDUCE held the eye to 6 m)
-  if (GS.hfview === "top") { fromAbove(cx, y, cz, 60 + fit(26, w, d), 26); return; }   // V1.29 (U2): flown, not cut
+  // overhead a long lens from high up (the walls straight); flyTo's fourth is "above" (REDUCE held the eye to 6 m)
+  if (GS.hfview === "top") { fromAbove(cx, y, cz, 60 + fit(26, w, d), 26); return; }   // U2: flown, not cut
   const H = VIEWS.house, dir = new THREE.Vector3(H.eye[0] - H.at[0], H.eye[1] - H.at[1], H.eye[2] - H.at[2]).normalize();
   const r = 0.5 * Math.hypot(w, d, 235), v = 25 * Math.PI / 180, hh = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.5 : 0.9) * r / Math.sin(Math.min(v, hh));   // the floors below show under it too (V1.53: a phone closer, now it's not held to 6 m)
   flyTo([cx + dir.x * D, y + dir.y * D, cz + dir.z * D], [cx, y + 40, cz], 50, true, REDUCE);
@@ -715,7 +715,7 @@ document.addEventListener("click", e => {
   flyTo([L.x + 30, L.y + 520, L.z + 280], [L.x, L.y - 150, L.z], 50, true);
 });
 let pcGlow, pcLight;
-// v17: the PC lit up behind its clear side window: glowing fan rings (three front, one rear), an RGB strip along the top, a light inside
+// the PC lit up behind its clear side window: glowing fan rings (three front, one rear), an RGB strip along the top, a light inside
 function pcLit() {
   const [cw, ch, cd] = R.PC_CASE, [cz1, cz0] = R.PC_Z, st = R.PC_SHELF_TOP, x = 2.5 + cw - 4.2;
   pcGlow = new THREE.Group();
@@ -729,7 +729,7 @@ function pcLit() {
   shell.add(pcGlow);
   pcLight = new THREE.PointLight("#9d7bff", 3, 0.6, 2); pcLight.userData.accent = 3; pcLight.position.copy(v3(2.5 + cw / 2, st + ch / 2, (cz0 + cz1) / 2)); shell.add(pcLight);
 }
-// v17: "i also have deep window sills that allow for lots of plants there": a row of pots along the sill, upright and trailing
+// "i also have deep window sills that allow for lots of plants there": a row of pots along the sill, upright and trailing
 
 /* N266 (U11): three chips the first time in a room (what to tap), once a room on this device; and on a computer a "Keys" button for the keys */
 function tipToast(tips, ms) {

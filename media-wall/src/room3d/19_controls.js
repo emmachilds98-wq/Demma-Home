@@ -1,9 +1,9 @@
 /* ---------------------------------------------------------------- the controls */
 let lookWall = "all";            // Look's paint row: all the walls, or one
-let hidMode = [], RPLANES = [];   // v71: GS.RMODE, how a room of the house is seen (in it, above, on its own) and what that put away
+let hidMode = [], RPLANES = [];   // GS.RMODE, how a room of the house is seen (in it, above, on its own) and what that put away
 function press(attr, val) { qsa(`[data-${attr}]`).forEach(b => b.setAttribute("aria-pressed", String(b.dataset[attr] === String(val)))); }
 const sameAsScene = () => LAYERS.every(k => (S.lv[k] ?? 0) === (SCENES[S.scene].levels[k] ?? 0));
-/* v36: Extras opens on a row per need (ideas.OPTION_GROUPS); picking shows it and flies there; the caption says where, its size, a rough cost */
+/* Extras opens on a row per need (ideas.OPTION_GROUPS); picking shows it and flies there; the caption says where, its size, a rough cost */
 const OPT = JSON.parse((document.getElementById("opt-data") || {}).textContent || '{"groups":[]}');
 const optGroup = k => OPT.groups.find(g => g.k === k);
 function optOn(it) {
@@ -12,7 +12,7 @@ function optOn(it) {
   if ("lid" in it.set) return !!S.lid === it.set.lid;
   return false;
 }
-/* v37: one thing per place: the window corner takes the seat, the bench or the cupboard (which fills the alcove shelves' corner), so the
+/* one thing per place: the window corner takes the seat, the bench or the cupboard (which fills the alcove shelves' corner), so the
    beside pieces take turns */
 function extrasRule(kind, k, on) {
   if (!on) return;
@@ -31,7 +31,7 @@ function optSet(it, on) {
   if (on && (it.set.beside || it.set.sugg === "bartrolley")) { S.site = "C"; S.cab = "compact"; }
   if (on && it.set.sugg === "bartrolley") S.beside = "trolley";                                    // the slim trolley, dressed as a bar
   if (on && it.set.beside && S.sugg.bartrolley) S.sugg = Object.assign({}, S.sugg, { bartrolley: false });   // the rail takes its place
-  if (it.set.sugg === "barcase") S.plants = on ? "corner" : DEF.plants;                           // V3.14: under the case on the breast; off, back to the plan
+  if (it.set.sugg === "barcase") S.plants = on ? "corner" : DEF.plants;                           // under the case on the breast; off, back to the plan
   if (it.set.sugg) extrasRule("sugg", it.set.sugg, on); else if (it.set.beside) extrasRule("beside", it.set.beside, on);   // v37
 }
 function optPick(gk, v) {
@@ -43,7 +43,7 @@ function optPick(gk, v) {
   applyState();
   if (it && optOn(it)) optSee(gk, it);
 }
-/* v39: the room opens on your plan; Try options shows what else could go in each place (‹ › on its card), the plan bar what they add;
+/* the room opens on your plan; Try options shows what else could go in each place (‹ › on its card), the plan bar what they add;
    Back to my plan puts everything back */
 let tryOpts = false;
 const FIRMS = new Set((R.FIRM && R.FIRM.sugg) || []);
@@ -70,7 +70,7 @@ function optDelta() {
   let n = 0, lo = 0, hi = 0;
   for (const [k, on] of Object.entries(S.sugg)) if (on && !FIRMS.has(k) && PD.sugg[k]) { n++; lo += PD.sugg[k][1]; hi += PD.sugg[k][2]; }
   let off = 0; for (const k of FIRMS) if (!S.sugg[k] && PD.sugg[k]) { off++; lo -= PD.sugg[k][1]; hi -= PD.sugg[k][2]; }   // a pick taken away: a swap counts once
-  const FI = new Set((R.FIRM && R.FIRM.ideas) || []);                                           // v43: the C-table is in the plan
+  const FI = new Set((R.FIRM && R.FIRM.ideas) || []);                                           // the C-table is in the plan
   for (const [k, on] of Object.entries(S.ideas)) if (on && !FI.has(k) && PD.ideas[k]) { n++; lo += PD.ideas[k][1]; hi += PD.ideas[k][2]; }
   for (const k of FI) if (!S.ideas[k] && PD.ideas[k]) { off++; lo -= PD.ideas[k][1]; hi -= PD.ideas[k][2]; }
   const fb = R.FIRM ? R.FIRM.beside : "clear";
@@ -87,7 +87,7 @@ function updatePlanBar() {
   const sign = (d.lo + d.hi) / 2 >= 0 ? "+" : "−", a = Math.min(Math.abs(d.lo), Math.abs(d.hi)), b = Math.max(Math.abs(d.lo), Math.abs(d.hi));
   el.textContent = `${d.n} option${d.n > 1 ? "s" : ""} on · ${sign}${gbp(a)}–${gbp(b).slice(1)}`;
 }
-/* v40.2, v68: back to a good view whenever you're lost: the whole house, every floor */
+/* v40.2, back to a good view whenever you're lost: the whole house, every floor */
 function wholeRoom() {
   if (SH) showStop(true);
   if (GS.actId) closeAct();
@@ -99,12 +99,12 @@ function wholeRoom() {
 function liftBed(on) {
   const P = HPARTS.bed_lift; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
-  if (GS.actId === "hbed") renderAct();                             // v71: the card follows (where the lid is going)
+  if (GS.actId === "hbed") renderAct();                             // the card follows (where the lid is going)
 }
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
   if (P.axis === "y") P.g.rotation.y = -t * P.angle * Math.PI / 180; else P.g.rotation.z = -t * P.angle * Math.PI / 180;
-  if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // V1.38: the room's own leaf with it
+  if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
   for (const K of P.kids || []) partPose(K, t);
 }
 function liftTick(now) {   // each frame while a part moves (the frame loop, like the cabinet's doors)
@@ -114,22 +114,22 @@ function liftTick(now) {   // each frame while a part moves (the frame loop, lik
     partPose(P); on = true; if (k >= 1) P.tw = null; }
   return on;
 }
-/* V1.26: tap a door, it opens or shuts on its hinge; its card opens or shuts every door; the bathroom's stops on the bath (DOOR_HANG) */
+/* tap a door, it opens or shuts on its hinge; its card opens or shuts every door; the bathroom's stops on the bath (DOOR_HANG) */
 const doorOpen = P => !!(P && (P.tw ? P.tw.to === 1 : P.t > 0.5));
 function swingDoor(k, on) {
   const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
-  if (BINS.includes(k)) { if (on) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // V3.17: one at a time, not kept
-  else { S.doors = Object.assign({}, S.doors, { [k]: on ? 1 : 0 }); store.set(KEY, S); }   // V1.26b: remembered
-  const onLanding = R.HOUSE3 && R.HOUSE3.rooms && roomDoors().list.some(([pk, a, b]) => pk === k && (a === "landing" || b === "landing"));   // V3.49 (N101): the stairwell seen through it
-  if (k === "door.living_door" || onLanding) setTimeout(() => { applyFloors(); reshadow(); }, on ? 0 : 950);   // V1.38: what's seen through it (once it's shut)
-  else setTimeout(() => roomCull(true), on ? 0 : 950);   // V2.71 (N16): the room behind it drawn (left out once it's shut)
-  if (typeof placeRoomLights === "function") setTimeout(() => { placeRoomLights(); dirty(); }, on ? 0 : 950);   // V3.57 (N108): the room behind it lit (its lights already on at their level)
+  if (BINS.includes(k)) { if (on) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // one at a time, not kept
+  else { S.doors = Object.assign({}, S.doors, { [k]: on ? 1 : 0 }); store.set(KEY, S); }   // remembered
+  const onLanding = R.HOUSE3 && R.HOUSE3.rooms && roomDoors().list.some(([pk, a, b]) => pk === k && (a === "landing" || b === "landing"));   // N101: the stairwell seen through it
+  if (k === "door.living_door" || onLanding) setTimeout(() => { applyFloors(); reshadow(); }, on ? 0 : 950);   // what's seen through it (once it's shut)
+  else setTimeout(() => roomCull(true), on ? 0 : 950);   // N16: the room behind it drawn (left out once it's shut)
+  if (typeof placeRoomLights === "function") setTimeout(() => { placeRoomLights(); dirty(); }, on ? 0 : 950);   // N108: the room behind it lit (its lights already on at their level)
 }
 function swingAll(on) { for (const k of Object.keys(HPARTS)) if (k.startsWith("door.") && !(on && BINS.includes(k))) swingDoor(k, on); if (GS.actId) renderAct(); }
-/* v71: three ways to view a room: in it, from above (cut away over it), on its own (the house cut to its walls) */
+/* three ways to view a room: in it, from above (cut away over it), on its own (the house cut to its walls) */
 const VIEW_ROOM = Object.fromEntries(Object.entries(ROOM_VIEW).map(([r, v]) => [v, r]));
-/* v72 (B5): Above writes the room's name faint on its floor; On its own a soft shadow under it. One small group, rebuilt on each change */
+/* B5: Above writes the room's name faint on its floor; On its own a soft shadow under it. One small group, rebuilt on each change */
 let rmodeG = null;
 function rmodeDress(rr, rid) {
   if (rmodeG) { rmodeG.traverse(o => { if (o.material) { o.material.map && o.material.map.dispose(); o.material.dispose(); o.geometry.dispose(); } }); rmodeG.parent && rmodeG.parent.remove(rmodeG); rmodeG = null; }
@@ -158,7 +158,7 @@ function rmodeDress(rr, rid) {
 function setRmode(m, quiet) {
   GS.RMODE = ROOMV() && m !== "in" ? m : "in";
   if (GS.RMODE !== "stand") standLook(false);
-  if (typeof brandPlace === "function") brandPlace();   // V1.60: standing names the room you're in
+  if (typeof brandPlace === "function") brandPlace();   // standing names the room you're in
   const rid = VIEW_ROOM[S.view], rr = (GS.RMODE === "above" || GS.RMODE === "alone") && R.HOUSE3 && (R.HOUSE3.rooms || {})[rid];
   const planes = [];
   if (rr) { const [x0, x1, z0, z1, fy] = rr, top = fy + (R.HOUSE3.ceil || 235) - 3, g = 15, P = (x, y, z, c) => new THREE.Plane(new THREE.Vector3(x, y, z), c * M);
@@ -166,16 +166,16 @@ function setRmode(m, quiet) {
     if (GS.RMODE === "alone") planes.push(P(1, 0, 0, x1 + g), P(-1, 0, 0, -(x0 - g)), P(0, 1, 0, -(fy - 30)), P(0, 0, 1, -(z0 - g)), P(0, 0, -1, z1 + g)); }
   RPLANES = planes;
   for (const m_ of Object.values(HMATS || {})) houseClip(m_, planes, false);   // union: outside any plane goes (V2.64: padded to 6, the same shaders)
-  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // V1.33: and the ceilings' shade   // v81: the roof's tiles off too (its low eaves lay over the bathroom's corner from above); v82 the ceilings and slopes below the cut (the bathroom's dormer ceiling)
+  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // and the ceilings' shade   // v81: the roof's tiles off too (its low eaves lay over the bathroom's corner from above); v82 the ceilings and slopes below the cut (the bathroom's dormer ceiling)
   hidMode.forEach(o => o.visible = true); hidMode = []; applyFloors();
   if (rr && (GS.RMODE === "alone" || rr[4] < 0)) scene.children.forEach(o => { if (o !== houseG && o !== lightRig && !o.isLight && o !== (sun && sun.target) && o.visible) { o.visible = false; hidMode.push(o); } });
   if (rr && GS.RMODE === "alone") { const fk = { "-260": "lower", "0": "ground", "260": "first" }[String(rr[4])];   // only the room's own floor
     for (const [k, g] of Object.entries(HFLOOR)) if (k !== fk && !(fk === "first" && k === "roof") && g.visible) { g.visible = false; hidMode.push(g); } }   // V2.10, the client: "walls are clipping out when not necessary": a first-floor room's walls under the roof (its gable, dormer cheeks, slopes) are in the roof's group: kept, the planes trim it
-  rmodeDress(rr, rid); if (typeof haloShow === "function") haloShow();   // V3.76 (N116): the bulbs' glow only seen from in the room
+  rmodeDress(rr, rid); if (typeof haloShow === "function") haloShow();   // N116: the bulbs' glow only seen from in the room
   if (rr) { const [x0, x1, z0, z1, fy] = rr, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
     // far enough that the room fills the screen, whatever its shape (a phone stands it up the screen's long side)
-    const fit = (fov, sx, sy) => { const v = fitFov(fov) * Math.PI / 360, h = Math.atan(Math.tan(v) * camera.aspect); return 1.35 * Math.max(sx / 2 / Math.tan(h), sy / 2 / Math.tan(v)); };   // V1.53: a margin, the room clear of the buttons
-    if (GS.RMODE === "above") fromAbove(cx, fy, cz + d * 0.04, 40 + fit(32, w, d), 32);   // V1.54: between a phone's buttons   // V1.29 (U2): flown, not cut; V1.53: a longer lens, from above (it was held to 6 m)
+    const fit = (fov, sx, sy) => { const v = fitFov(fov) * Math.PI / 360, h = Math.atan(Math.tan(v) * camera.aspect); return 1.35 * Math.max(sx / 2 / Math.tan(h), sy / 2 / Math.tan(v)); };   // a margin, the room clear of the buttons
+    if (GS.RMODE === "above") fromAbove(cx, fy, cz + d * 0.04, 40 + fit(32, w, d), 32);   // between a phone's buttons   // U2: flown, not cut; a longer lens, from above (it was held to 6 m)
     else { const r = 0.5 * Math.hypot(w, d, 235), v = 22.5 * Math.PI / 180, h = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.62 : 0.85) * r / Math.sin(Math.min(v, h));   // the room's sphere in the narrower side (v72: a phone stands closer)
       const sx = Math.sign(233 - cx) || 1, sz = Math.sign(95 - cz) || 1;   // from the house's middle: over its inside walls, the outside wall behind
       flyTo([cx + sx * D * 0.4, fy + 60 + D * 0.78, cz + sz * D * 0.48], [cx, fy + 50, cz], 45, true, REDUCE); } }
@@ -184,7 +184,7 @@ function setRmode(m, quiet) {
   reshadow(); dirty();
 }
 qs("#r3d-home")?.addEventListener("click", wholeRoom);
-qs("#r3d-wallsel")?.addEventListener("change", e => { lookWall = e.target.value; syncButtons(); });   // v41: which wall the paints go on
+qs("#r3d-wallsel")?.addEventListener("change", e => { lookWall = e.target.value; syncButtons(); });   // which wall the paints go on
 document.addEventListener("keydown", e => { if ((e.key === "h" || e.key === "H") && !e.ctrlKey && !e.metaKey && !e.altKey && !/input|textarea|select/i.test(e.target.tagName)) wholeRoom(); });
 let lostT = 0;
 function lostCheck() {   // inside the room and nearly facing a wall, or looking at the floor or ceiling close up: the button glows, once a while
@@ -224,12 +224,12 @@ function syncOpts() {
 }
 function syncButtons() {
   press("site", S.site); press("dining", S.dining); press("scene", S.scene); press("tod", S.tod);
-  qsa("[data-scene]").forEach(b => b.classList.toggle("adjusted", b.dataset.scene === S.scene && !(sameAsScene() && S.master === 100)));   // v25: "Bright · adjusted"
+  qsa("[data-scene]").forEach(b => b.classList.toggle("adjusted", b.dataset.scene === S.scene && !(sameAsScene() && S.master === 100)));   // "Bright · adjusted"
   const ln = qs("#r3d-litst"); if (ln) ln.textContent = SCENES[S.scene].name + (sameAsScene() && S.master === 100 ? "" : " · adjusted") + (S.tod === "day" ? " · daytime" : "");
   const bn = qs("#r3d-boost"); if (bn) bn.hidden = !tableOpen(); press("lamp", S.lamp);
-  const wh = (lookWall === "all" ? paintHex() : chHex("w:" + lookWall)).toLowerCase();                 // v38: the paint row shows the chosen wall's paint
+  const wh = (lookWall === "all" ? paintHex() : chHex("w:" + lookWall)).toLowerCase();                 // the paint row shows the chosen wall's paint
   qsa("[data-paint]").forEach(b => b.setAttribute("aria-pressed", String(lookWall === "all" ? S.paint === b.dataset.paint : R.PAINTS[b.dataset.paint].hex.toLowerCase() === wh)));
-  const ws = qs("#r3d-wallsel"); if (ws && ws.value !== lookWall) ws.value = lookWall;   // v41: the wall picker is a list now
+  const ws = qs("#r3d-wallsel"); if (ws && ws.value !== lookWall) ws.value = lookWall;   // the wall picker is a list now
   qsa("[data-lookwall]").forEach(b => { const k = b.dataset.lookwall; b.setAttribute("aria-pressed", String(k === lookWall)); const i = b.querySelector("i"); if (i) i.style.setProperty("--c", k === "all" ? paintHex() : chHex("w:" + k)); });
   const wm = qs("[data-wallmatch]"); if (wm) { wm.hidden = lookWall === "all"; wm.disabled = !S.walls[lookWall]; }
   press("drawers", S.drawers ? "out" : "in"); press("quality", S.quality); press("view", S.view);
@@ -254,102 +254,102 @@ function syncButtons() {
     qs(`[data-lvout="${k}"]`).textContent = k === "warm" ? warmWord(v) : `${Math.round(v)}%`; });
   qsa("[data-col]").forEach(i => { i.value = S.col[i.dataset.col] || WARM; });
   syncOpts();                                                                                       // v36
-  outRow();                                                                                         // V3.75: Room → Taken out
-  if (GS.actId) renderAct();                                                                           // v30: the item's card follows
+  outRow();                                                                                         // Room → Taken out
+  if (GS.actId) renderAct();                                                                           // the item's card follows
 }
 root.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || !root.contains(b)) return;
   const d = b.dataset;
   if (d.show) { showCtl(d.show); return; }
-  if (SH) { if (d.view || d.walk || d.eye || d.level || b.id === "r3d-reset" || b.id === "r3d-full") SH.own = true; else if (!d.showopen) showStop(true); }   // v32: the camera's buttons leave the show running
+  if (SH) { if (d.view || d.walk || d.eye || d.level || b.id === "r3d-reset" || b.id === "r3d-full") SH.own = true; else if (!d.showopen) showStop(true); }   // the camera's buttons leave the show running
   if (d.view) { setView(d.view); return; }
-  if (d.takeout) { takeOut(d.takeout); return; }                             // V3.75: a piece out of the room (Room → Taken out puts it back)
+  if (d.takeout) { takeOut(d.takeout); return; }                             // a piece out of the room (Room → Taken out puts it back)
   if (d.outback) { putBack(d.outback); return; }
-  if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // V3.75: a house piece back, from the toast (V3.80: or its room's floor card)
-  if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // V3.80 (N149)
-  if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // V3.75: a quarter turn from its card
-  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // v71: in it, from above, on its own (v78b: the living room's views)
-  if (d.hbed) { liftBed(d.hbed === "up"); return; }                          // v71: the bed's card
-  if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // V1.26: a door's card
+  if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // a house piece back, from the toast (V3.80: or its room's floor card)
+  if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
+  if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
+  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
+  if (d.hbed) { liftBed(d.hbed === "up"); return; }                          // the bed's card
+  if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }
-  if (d.walk) { if (e.detail === 0) walk(d.walk); return; }   // v31: a pointer moves on pointerdown (held, it repeats); Enter or Space here
+  if (d.walk) { if (e.detail === 0) walk(d.walk); return; }   // a pointer moves on pointerdown (held, it repeats); Enter or Space here
   if (d.eye) { lift(+d.eye); return; }
   if (d.level) { levelView(); return; }
   if (d.site) { S.site = d.site; applyState(); if (S.view === "dining") setView("dining"); }
-  else if (d.dining) { S.dining = d.dining; S.tdoor = false; applyState(); if (S.view === "dining") setView("dining"); }   // v30: folding it shuts the door too
-  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa !== "bed") S.sbed = false; applyState(); }       // V3.71: your sofa or the green sofa bed
-  else if (d.stools) { S.stools = d.stools === "out"; if (S.stools) S.sofa = "bed"; applyState(); }   // V3.74: the sofa bed's stools out or in
-  else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // V3.74: a headrest up or down
+  else if (d.dining) { S.dining = d.dining; S.tdoor = false; applyState(); if (S.view === "dining") setView("dining"); }   // folding it shuts the door too
+  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa !== "bed") S.sbed = false; applyState(); }       // your sofa or the green sofa bed
+  else if (d.stools) { S.stools = d.stools === "out"; if (S.stools) S.sofa = "bed"; applyState(); }   // the sofa bed's stools out or in
+  else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
   else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed) S.sofa = "bed"; else S.made = false; applyState(); }
-  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // V3.82 (N138): made up once it's out          // V3.71: its bed pulled out
-  else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // v33: the table 90 or 80 wide
+  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // V3.71: its bed pulled out
+  else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // the table 90 or 80 wide
   else if (d.tdoor) { S.tdoor = d.tdoor === "open"; if (S.tdoor && S.chairs === "open") S.chairs = "cupboard"; applyState(); }
   else if (d.scene) S.scene = d.scene, S.lv = Object.assign({}, SCENES[d.scene].levels), S.master = 100, applyLight(), updateCaption(), store.set(KEY, S);   // tapping the tile again resets it
   else if (d.tod) S.tod = d.tod, applyLight(), updateCaption(), store.set(KEY, S);
   else if (d.ceil) S.ceil = d.ceil, repaint(), store.set(KEY, S), dirty();
-  else if (d.hceil) S.hceil = d.hceil, hceilApply(), syncButtons(), store.set(KEY, S), dirty();   // V2.2: the house's ceilings white again
+  else if (d.hceil) S.hceil = d.hceil, hceilApply(), syncButtons(), store.set(KEY, S), dirty();   // the house's ceilings white again
   else if (d.skirt) S.skirt = d.skirt, repaint(), store.set(KEY, S), dirty();
   else if (d.colreset) S.col[d.colreset] = WARM, applyLight(), store.set(KEY, S);
-  else if (d.flip === "drawers" || d.flip === "ctop") { S[d.flip] = !S[d.flip]; applyState(); }   // V3.89 (N148): Room's row of switches
+  else if (d.flip === "drawers" || d.flip === "ctop") { S[d.flip] = !S[d.flip]; applyState(); }   // N148: Room's row of switches
   else if (d.tog) S[d.tog] = !S[d.tog], applyLight(), store.set(KEY, S);
-  else if (d.layer) { const [k, v] = d.layer.split(":"); S.lv = Object.assign({}, S.lv, { [k]: v === "on" ? (SCENES[S.scene].levels[k] || 60) : 0 }); applyLight(); updateCaption(); store.set(KEY, S); }   // v30: a light on or off from a card
-  else if (d.opt) { const [gk, v] = d.opt.split(":"); optPick(gk, v); }                            // v36: the option rows
+  else if (d.layer) { const [k, v] = d.layer.split(":"); S.lv = Object.assign({}, S.lv, { [k]: v === "on" ? (SCENES[S.scene].levels[k] || 60) : 0 }); applyLight(); updateCaption(); store.set(KEY, S); }   // a light on or off from a card
+  else if (d.opt) { const [gk, v] = d.opt.split(":"); optPick(gk, v); }                            // the option rows
   else if (d.optsee) { optSee(d.optsee); return; }
-  else if (d.ctop) { S.ctop = d.ctop === "up"; applyState(); }                                       // v36: the lift-top coffee table
-  else if (d.sugg || d.suggall) {     // v21: a suggestion on or off (a piece you'd removed in Edit room comes back), or all of them
+  else if (d.ctop) { S.ctop = d.ctop === "up"; applyState(); }                                       // the lift-top coffee table
+  else if (d.sugg || d.suggall) {     // a suggestion on or off (a piece you'd removed in Edit room comes back), or all of them
     const keys = d.sugg ? [d.sugg] : qsa("[data-sugg]").map(x => x.dataset.sugg), on = d.sugg ? !S.sugg[d.sugg] : d.suggall === "on";
     S.sugg = Object.assign({}, S.sugg); keys.forEach(k => { S.sugg[k] = on; if (S.layout["sg_" + k]) delete S.layout["sg_" + k].off; });
-    if (on && keys.includes("bartrolley")) { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; }   // v34: it's the slim trolley, dressed
-    if (keys.includes("barcase")) S.plants = on ? "corner" : DEF.plants;                               // v34: under the case, on a free breast
-    if (d.sugg) extrasRule("sugg", d.sugg, on);                                                        // v37: one thing per place
+    if (on && keys.includes("bartrolley")) { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; }   // it's the slim trolley, dressed
+    if (keys.includes("barcase")) S.plants = on ? "corner" : DEF.plants;                               // under the case, on a free breast
+    if (d.sugg) extrasRule("sugg", d.sugg, on);                                                        // one thing per place
     else if (on) { S.sugg.hallbench = S.sugg.wardrobe = S.sugg.seatdrawers = false; S.sugg.windowseat = true; S.sugg.alcoveshelves = true; }   // all on: the corner takes the seat
     applyState(); }
-  else if (d.optclear) {                                                                               // v37: every extra off, back to the plan
-    backToPlan(); closeAct(); toast("Back to your plan"); }                                            // v39: your picks stay (they're the plan)
+  else if (d.optclear) {                                                                               // every extra off, back to the plan
+    backToPlan(); closeAct(); toast("Back to your plan"); }                                            // your picks stay (they're the plan)
   else if (d.svar) { const [k, v] = d.svar.split(":"); S.svar = Object.assign({}, S.svar, { [k]: v }); applySvar(); placeAll(); updateCaption(); store.set(KEY, S); dirty(); }   // v28
   else if (d.tour) { tourCtl(d.tour); return; }
   else if (b.id === "r3d-tourbtn") { tourStart(); return; }
   else if (b.id === "r3d-link") { copyLook(); return; }
-  else if (d.decor) {           // v20: decor; picking what's in the case (or its frame) shows the case, which hangs with the table by the stairs
+  else if (d.decor) {           // decor; picking what's in the case (or its frame) shows the case, which hangs with the table by the stairs
     const [k, v] = d.decor.split(":"), was = caseOn(); S.decor = Object.assign({}, S.decor, { [k]: v });
-    if ((k === "fill" || k === "frame") && S.site === "A") S.site = "C";                              // v27: the case needs the breast free (v34: it's the plan)
+    if ((k === "fill" || k === "frame") && S.site === "A") S.site = "C";                              // the case needs the breast free (v34: it's the plan)
     applyState(); if ((k === "fill" || k === "frame") && !was) setView(caseBreast() ? "breast" : "corner"); }
   else if (d.idea) histPush(), S.ideas = Object.assign({}, S.ideas, { [d.idea]: !S.ideas[d.idea] }), applyLight(), placeAll(), updateCaption(), store.set(KEY, S);
-  else if (d.plants) {           // v18: the layout puts the stand and the shelf back on their spots for it
+  else if (d.plants) {           // the layout puts the stand and the shelf back on their spots for it
     S.plants = d.plants; for (const k of ["plants", "records"]) if (S.layout[k]) { delete S.layout[k].x; delete S.layout[k].z; delete S.layout[k].rot; }
     applyState(); }
   else if (d.feature) {                                                                                // v39, item 13: feature-wall presets
     S.walls = {}; if (d.feature !== "none") S.walls[d.feature] = "#5e6a5b"; repaint(); updateCaption(); store.set(KEY, S); dirty(); }
-  else if (d.lookwall) lookWall = d.lookwall;                                                        // v38: which wall the paints go on
+  else if (d.lookwall) lookWall = d.lookwall;                                                        // which wall the paints go on
   else if (d.wallmatch) setWall(lookWall, "match"), repaint(), updateCaption(), store.set(KEY, S), dirty();
   else if (d.paint) (lookWall === "all" ? (S.paint = d.paint) : setWall(lookWall, d.paint)), repaint(), updateCaption(), store.set(KEY, S), dirty();
   else if (d.lamp) S.lamp = d.lamp, applyState();
   else if (d.drawers) S.drawers = d.drawers === "out", applyState();
-  else if (d.chairs) { S.chairs = d.chairs; if (d.chairs === "open") S.tdoor = false; applyState(); }   // v30: one door open at a time
+  else if (d.chairs) { S.chairs = d.chairs; if (d.chairs === "open") S.tdoor = false; applyState(); }   // one door open at a time
   else if (d.seat) S.seat = d.seat, applyState();
   else if (d.cam) S.cam = d.cam, applyCam(), store.set(KEY, S);
   else if (d.moment) { playMoment(d.moment); return; }                                              // v31
-  else if (d.showopen) { showOpen(d.showopen); return; }                                           // V3.71: "bed", the sofa bed's
+  else if (d.showopen) { showOpen(d.showopen); return; }                                           // "bed", the sofa bed's
   else if (d.blind) { S.blind = d.blind; applyState(); }
-  else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // v34: the drinks cabinet's front
-  else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // v34: the storage ottoman's lid                                          // v34
+  else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // the drinks cabinet's front
+  else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid                                          // v34
   else if (d.lp) { S.lp = d.lp === "out"; applyState(); }
   else if (d.trolley) { S.trolley = d.trolley; if (d.trolley === "out") { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; } applyState(); }
-  else if (d.beside) { S.beside = d.beside; if (d.beside !== "clear") { S.site = "C"; S.cab = "compact"; } extrasRule("beside", d.beside, true); applyState(); }   // v31; v37: one thing per place
+  else if (d.beside) { S.beside = d.beside; if (d.beside !== "clear") { S.site = "C"; S.cab = "compact"; } extrasRule("beside", d.beside, true); applyState(); }   // v31; one thing per place
   else if (d.sdraw) { S.sdraw = d.sdraw === "out"; applyState(); }
-  else if (d.scopen) { S.scopen = d.scopen === "open"; applyState(); }                             // V3.31: the stair curtain                                // v37: the drawers in the bottom steps
+  else if (d.scopen) { S.scopen = d.scopen === "open"; applyState(); }                             // the stair curtain                                // v37: the drawers in the bottom steps
   else if (d.foot) { S.foot = d.foot === "on"; if (S.foot) { S.site = "C"; S.dining = "folded"; } applyState(); }
   else if (d.pad) S.pad = d.pad === "on", applyPad(), store.set(KEY, S);
   else if (d.quality) S.quality = d.quality, S.picked = true, applyLight(), store.set(KEY, S);
   else if (b.id === "r3d-full") { const st = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen?.())?.catch?.(() => {}); return; }
-  else if (d.paintcustom) (lookWall === "all" ? (S.custom = d.paintcustom, S.paint = "custom") : setWall(lookWall, d.paintcustom)), repaint(), updateCaption(), store.set(KEY, S), dirty();   // v25: Deep green, a ready-made custom colour
+  else if (d.paintcustom) (lookWall === "all" ? (S.custom = d.paintcustom, S.paint = "custom") : setWall(lookWall, d.paintcustom)), repaint(), updateCaption(), store.set(KEY, S), dirty();   // Deep green, a ready-made custom colour
   else if (b.id === "r3d-reset") { setView(S.view); return; }
   else return;
   syncButtons();
 });
 qs("#r3d-custom").addEventListener("input", e => { if (lookWall === "all") { S.custom = e.target.value; S.paint = "custom"; } else setWall(lookWall, e.target.value); repaint(); syncButtons(); updateCaption(); store.set(KEY, S); dirty(); });
-// v15: the sliders, the colour bulbs, and the ceiling and skirting paints
+// the sliders, the colour bulbs, and the ceiling and skirting paints
 root.addEventListener("input", e => {
   const t = e.target, d = t.dataset;
   if (d.lv) { const v = +t.value; if (d.lv === "master") S.master = v; else if (d.lv === "warm") S.warm = v; else S.lv[d.lv] = v; syncButtons(); applyLight(); updateCaption(); store.set(KEY, S); }
@@ -362,14 +362,14 @@ root.addEventListener("input", e => {
   store.set(KEY, S);
 });
 
-/* V2.43, V2.66 (N19): the welcome, once a device after the first picture: three icons of two words over the turning house; the name top
+/* V2.43, N19: the welcome, once a device after the first picture: three icons of two words over the turning house; the name top
    left brings it back; a touch on the house, Esc or going in puts it away */
 const WEL = qs("#r3d-welcome"), BRAND = document.querySelector(".brand");
 const WEL_T = { in: ["Double-click in", "Double-tap in"], look: ["Drag round", "Drag round"], change: ["Click anything", "Tap anything"] };
 function welcome(on) {
   if (!WEL || WEL.hidden === !on) return;
   WEL.hidden = !on; root.classList.toggle("welcoming", on); BRAND?.setAttribute("aria-expanded", String(on));
-  controls.autoRotate = on && S.view === "house" && !REDUCE && !COARSE; controls.autoRotateSpeed = 0.45; SPIN.t0 = performance.now(); dirty();   // V3.41: SPIN, the turn's minute (17_render_loop)   // a phone keeps still (its photos loading)
+  controls.autoRotate = on && S.view === "house" && !REDUCE && !COARSE; controls.autoRotateSpeed = 0.45; SPIN.t0 = performance.now(); dirty();   // SPIN, the turn's minute (17_render_loop)   // a phone keeps still (its photos loading)
   if (on) { WEL.querySelectorAll("[data-wk]").forEach(el => { el.textContent = WEL_T[el.dataset.wk][COARSE ? 1 : 0]; }); WEL.querySelector(".primary")?.focus({ preventScroll: true }); }
 }
 WEL?.addEventListener("click", e => { const b = e.target.closest("[data-wgo]"); if (!b) return; welcome(false); if (b.dataset.wgo === "in") goRoom("hall"); });
@@ -377,7 +377,7 @@ BRAND?.addEventListener("click", () => welcome(!!WEL && WEL.hidden));
 BRAND?.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); welcome(!!WEL && WEL.hidden); } });
 canvas.addEventListener("pointerdown", () => welcome(false));
 qs("#r3d-help")?.addEventListener("click", () => { window.DemmaTools?.close(); welcome(true); });   // N285: Settings → Help
-/* V2.97 (N42): Esc shuts the top card or panel, one a press, the focus back to what opened it; the sheets and lightbox keep their own */
+/* N42: Esc shuts the top card or panel, one a press, the focus back to what opened it; the sheets and lightbox keep their own */
 const escBack = (el, to) => { if (to && (!document.activeElement || document.activeElement === document.body || el?.contains(document.activeElement))) to.focus({ preventScroll: true }); };
 const ESC = [
   [() => WEL && !WEL.hidden, () => { welcome(false); escBack(WEL, BRAND); }],

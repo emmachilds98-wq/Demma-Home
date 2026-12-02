@@ -1,7 +1,7 @@
 /* v26–v33: the dining cabinet, the compact one (CAB) the plan. S.dining folded / four / six; S.chairs "open" opens the chair door;
    S.tdoor the table door, the table folded. Doors move by tween (cabTween); a still (R3D.set) snaps them. */
-const cabC = () => (S.cabw === "80" && R.CAB80 ? R.CAB80 : R.CAB);   // v30: the cabinet on show; v33: its 80-wide version
-const ease = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);   // v32: everything that moves is an "anim": one number p, 0 to 1; twTo eases it, the show sets it from its own clock
+const cabC = () => (S.cabw === "80" && R.CAB80 ? R.CAB80 : R.CAB);   // the cabinet on show; its 80-wide version
+const ease = k => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);   // everything that moves is an "anim": one number p, 0 to 1; twTo eases it, the show sets it from its own clock
 const anim = (fn, p = 0) => { const a = { p, set(v) { a.p = v; fn(v); } }; a.set(p); return a; };
 const RIG = [0, 0.2, 0.35, 0.55, 0.8, 0.9, 1];   // the table's p at: tilted out, first legs down, level, second half over, its legs down, flat
 let CK = null;
@@ -16,15 +16,15 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
     dark: mat({ color: "#241f1b", roughness: 0.9 }),
     beech: mat({ color: "#d4b58c", map: OAK_TEX, roughness: 0.6 }),       // the folding chairs
     pad: mat({ color: "#8e9a80", roughness: 0.95 }),                      // sage linen seat pads
-    linen: mat({ color: "#8f7d69", roughness: 0.97 }),                    // v33: the padded chairs' linen, the colour of your photo
+    linen: mat({ color: "#8f7d69", roughness: 0.97 }),                    // the padded chairs' linen, the colour of your photo
     linenBtn: mat({ color: "#6e5f4f", roughness: 0.8 }),                  // their buttons
-    steel: mat({ color: "#c9cbcd", roughness: 0.3, metalness: 0.9 }),     // v30: the piano hinges' knuckles
+    steel: mat({ color: "#c9cbcd", roughness: 0.3, metalness: 0.9 }),     // the piano hinges' knuckles
     plate: mat({ color: "#f4f1ea", roughness: 0.35 }),
     cloth: ["#efe7d8", "#8e9a80", "#c7643a"].map(c => mat({ color: c, roughness: 0.95 })),
   };
   K.bx = (g, x, y, z, w, h, d, m) => { const me = new THREE.Mesh(new THREE.BoxGeometry(w * M, h * M, d * M), m); me.position.copy(v3(x + w / 2, y + h / 2, z + d / 2)); g.add(shadow(me)); return me; };
   K.rbx = (g, x, y, z, w, h, d, m, r = 0.6) => { const me = new THREE.Mesh(new RoundedBoxGeometry(w * M, h * M, d * M, 2, Math.min(r, Math.min(w, h, d) / 2.2) * M), m); me.position.copy(v3(x + w / 2, y + h / 2, z + d / 2)); g.add(shadow(me)); return me; };
-  // v32: the table jointed as built: the first half turns on the rail's piano hinge (C.pivot), the second on the flip-top hinges,
+  // the table jointed as built: the first half turns on the rail's piano hinge (C.pivot), the second on the flip-top hinges,
   // each leg on its bracket. rig.p 0 folded on the rail, 1 open on four legs; the steps between are RIG.
   K.tableRig = C => {
     const root = new THREE.Group(), [tw, , tt] = C.top, [tz0, tz1] = C.tz, ap = C.apron, [px, py] = C.pivot, [tx0, tx1] = C.tx, jx = C.joint_x;
@@ -48,7 +48,7 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
     }
     const off = [hinge.position.clone(), hinge.position.clone().add(joint.position)];
     half.forEach((h, i) => [...h.children].forEach(o => { o.position.sub(off[i]); (i ? joint : hinge).add(o); }));
-    mergeStatic(hinge); mergeStatic(joint);   // V3.04 (N47): each half one draw a material (its legs turn: groups, kept)
+    mergeStatic(hinge); mergeStatic(joint);   // N47: each half one draw a material (its legs turn: groups, kept)
     const at = (p, a) => ease(Math.min(1, Math.max(0, (p - RIG[a]) / (RIG[a + 1] - RIG[a]))));
     root.userData.rig = anim(p => {
       hinge.rotation.z = Math.PI / 2 - Math.PI / 4 * (at(p, 0) + at(p, 2));
@@ -61,7 +61,7 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
   // the chairs at the table; a plate at each
   K.seats = C => {
     const out = {}, [tz0, tz1] = C.tz, tx0 = C.tx[0], py = C.pivot[1], tt = C.top[2];
-    // v33: your padded folding chairs (Brayden Studio, inputs/chairs_padded_listing_photo.webp): bent-wood sides, a buttoned seat
+    // your padded folding chairs (Brayden Studio, inputs/chairs_padded_listing_photo.webp): bent-wood sides, a buttoned seat
     // cushion (47 × 47, 6.5) and back pad, reclined to 110°
     const seg = (c, x, y1, z1, y2, z2, w, d, mat) => {
       const L = Math.hypot(y2 - y1, z2 - z1), m = new THREE.Mesh(new THREE.BoxGeometry(w * M, L * M, d * M), mat);
@@ -69,7 +69,7 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
     };
     const BTN = new THREE.CylinderGeometry(0.008, 0.008, 0.005, 10);
     const buttons = (mesh, cols, rows, w, h, face) => {     // buttons on a cushion's face (its own frame: x across, y up or z along)
-      const geos = [];                                       // V3.04 (N47): a cushion's buttons one draw (they were one each)
+      const geos = [];                                       // N47: a cushion's buttons one draw (they were one each)
       for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
         const b = new THREE.Object3D(), u = ((i + 0.5) / cols - 0.5) * w * M, v = ((j + 0.5) / rows - 0.5) * h * M;
         if (face === "top") b.position.set(u, 0, v); else { b.position.set(u, v, 0); b.rotation.x = Math.PI / 2; }
@@ -93,7 +93,7 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
       seat.userData.t = cu; seat.position.copy(v3(0, sh - cu / 2, -3)); c.add(shadow(seat)); buttons(seat, 3, 3, cw - 13, cd - 13, "top");
       const back = new THREE.Mesh(new RoundedBoxGeometry((sw - 5.6) * M, 22 * M, 5 * M, 3, 0.02), K.linen);
       back.userData.t = 5; back.position.copy(v3(0, 67.5, 20.6)); back.rotation.x = Math.atan2(4.5, 22.7); c.add(shadow(back)); buttons(back, 3, 2, sw - 18, 12, "front");
-      mergeStatic(c); c.position.copy(v3(x, 0, z)); c.rotation.y = { n: 0, w: Math.PI, e: Math.PI / 2 }[face] || 0; g.add(c);   // V3.04 (N47): its bent-wood sides one draw
+      mergeStatic(c); c.position.copy(v3(x, 0, z)); c.rotation.y = { n: 0, w: Math.PI, e: Math.PI / 2 }[face] || 0; g.add(c);   // N47: its bent-wood sides one draw
     };
     for (const [k, list] of Object.entries(C.seats)) {
       const g = new THREE.Group(); g.userData.chairs = [];
@@ -101,14 +101,14 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
         paddedOpen(g, x, z, f);
         const c = g.children[g.children.length - 1], pz = f === "n" ? tz0 - 16 : f === "w" ? tz1 + 16 : C.cz, pxp = f === "e" ? tx0 + 16 : x;
         const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.008, 28), K.plate); pl.position.copy(v3(pxp, py + tt + 0.4, pz)); g.add(pl);
-        const home = c.position.clone(), back = new THREE.Vector3(Math.sin(c.rotation.y), 0, Math.cos(c.rotation.y));   // v32: drawn in along its back's line
+        const home = c.position.clone(), back = new THREE.Vector3(Math.sin(c.rotation.y), 0, Math.cos(c.rotation.y));   // drawn in along its back's line
         g.userData.chairs.push(anim(v => { c.position.copy(home).addScaledVector(back, 0.35 * v); c.visible = v < 0.999; pl.visible = v < 0.5; }, 1));
       }
       out[k] = g;
     }
     return out;
   };
-  const FOLD = () => R.CHAIR_PADDED.folded;   // v33: a folded chair standing up (your grey padded ones, 47 wide, 10 thick, 90 tall), its room-side face at x0, cz its centre along the wall
+  const FOLD = () => R.CHAIR_PADDED.folded;   // a folded chair standing up (your grey padded ones, 47 wide, 10 thick, 90 tall), its room-side face at x0, cz its centre along the wall
   K.fchair = (g, x0, y0, cz) => {
     const [cw, cdep, ch] = FOLD();
     for (const sd of [-1, 1]) {
@@ -132,13 +132,13 @@ function cabKit() {      // the parts both cabinets share: materials, the table 
   return K;
 }
 
-const CABP = {};   // v32: each cabinet's moving parts (cabP() the one on show): its doors, chairs (stand, base, seats), pads and table (rig)
+const CABP = {};   // each cabinet's moving parts (cabP() the one on show): its doors, chairs (stand, base, seats), pads and table (rig)
 const cabP = () => CABP.compact;
 function slideOut(parent, d = 60) {      // a folded chair (or the pads) drawn straight out of the cabinet into the room, then put down
-  return fill => { const g = new THREE.Group(); fill(g); mergeStatic(g); parent.add(g); return anim(v => { g.position.x = d * M * v; g.visible = v < 0.999; }); };   // V3.04 (N47): a chair one draw a material
+  return fill => { const g = new THREE.Group(); fill(g); mergeStatic(g); parent.add(g); return anim(v => { g.position.x = d * M * v; g.visible = v < 0.999; }); };   // N47: a chair one draw a material
 }
 
-/* v30: the compact cabinet: the table box at the stair end (table on its hinge rail, two chairs in the base, linen shelf, six pads on
+/* the compact cabinet: the table box at the stair end (table on its hinge rail, two chairs in the base, linen shelf, six pads on
    the door's back) and the chair box (four chairs). Inset doors on full-height piano hinges, each turning 180° back over the other. */
 let cab = null, cabRig = null, cabSeats = {}, cabIn = null, cabDoor = {}, cabPads = null, cabLit = [];
 function buildCab(C = cabC()) {
@@ -146,7 +146,7 @@ function buildCab(C = cabC()) {
   const K = cabKit(), bx = K.bx, W = R.W, t = C.t, xf = C.front, xi = C.inner, deepIn = C.in_d;
   const [, cdep] = R.CHAIR_FOLDED;
   cab = new THREE.Group(); cab.name = "cab"; cab.userData.w = C.top[0];
-  const cbox = new THREE.Group();   // v33: the chair box in its own group
+  const cbox = new THREE.Group();   // the chair box in its own group
   // two carcasses: each two ends, a top, a floor on a plinth set 2.5 back (a shadow line), a back; the boxes screwed together
   for (const [a, b] of [C.z_t, C.z_c]) {
     const span = a - b - 2 * t, tg = a === C.z_c[0] ? cbox : cab;
@@ -191,8 +191,8 @@ function buildCab(C = cabC()) {
     for (const e of [0.2, 0.8]) bx(cabPads, xf + C.door + 0.4 - ax, y0 + ph - 1, z0 + pw * e - 0.6, 0.4, 9, 1.2, K.pad);   // its two ties, on the hook
   }
   cabDoor.T.add(cabPads);
-  mergeStatic(cab); mergeStatic(cbox); mergeStatic(cabPads);   // V3.04 (N47): the carcasses and the pads one draw a material (what moves is in its own group, kept)
-  { const g = SUGG_G.cablights = new THREE.Group(), barM = reg(new THREE.MeshStandardMaterial({ color: "#eeebe4", roughness: 0.4 }));   // v32 (a suggestion): a 40 cm motion-sensing light bar under each box's top, at the front, lit while its door is open
+  mergeStatic(cab); mergeStatic(cbox); mergeStatic(cabPads);   // N47: the carcasses and the pads one draw a material (what moves is in its own group, kept)
+  { const g = SUGG_G.cablights = new THREE.Group(), barM = reg(new THREE.MeshStandardMaterial({ color: "#eeebe4", roughness: 0.4 }));   // (a suggestion): a 40 cm motion-sensing light bar under each box's top, at the front, lit while its door is open
     const glowC = new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false }); SVAR_MATS.cablights = [glowC];
     cabLit = [];
     for (const [a_, b_] of [C.z_t, C.z_c]) {
@@ -203,7 +203,7 @@ function buildCab(C = cabC()) {
       g.add(lit); cabLit.push(lit);
     }
     cab.add(g); }
-  // v32: the pads lift off the door's back (into the room once it's open), the doors each turn 180°
+  // the pads lift off the door's back (into the room once it's open), the doors each turn 180°
   CABP.compact = { sl: false, C, doorT: anim(v => { cabDoor.T.rotation.y = Math.PI * v; cabLit[0].visible = v > 0.04; }), doorC: anim(v => { cabDoor.C.rotation.y = -Math.PI * v; cabLit[1].visible = v > 0.04; }),
                    stand, base, pads: anim(v => { cabPads.position.x = -0.25 * v; cabPads.visible = false; }), rig: cabRig.userData.rig,
                    seats: { four: cabSeats.four.userData.chairs, six: cabSeats.six.userData.chairs } };
@@ -211,7 +211,7 @@ function buildCab(C = cabC()) {
     for (const a of [P.doorT, P.doorC, P.rig]) { const set = a.set; a.set = v => { set(v); shut(); }; } shut(); }
   scene.add(cab);
 }
-/* v33: the 80-wide version is the same build round a narrower table: swap the whole cabinet when the width changes */
+/* the 80-wide version is the same build round a narrower table: swap the whole cabinet when the width changes */
 function rebuildCab() {
   CAB_TW.clear();
   scene.remove(cab); cab.traverse(o => { if (o.geometry) o.geometry.dispose(); });
@@ -241,7 +241,7 @@ function cabDoors() {        // which doors stand open: the table door with the 
   const folded = S.dining === "folded";
   return { table: !folded || !!S.tdoor, chairs: folded && S.chairs === "open" && !S.tdoor };
 }
-/* v32: the cabinet goes to S one part after another so nothing passes through anything (doors, pads, chairs, table, chairs in);
+/* the cabinet goes to S one part after another so nothing passes through anything (doors, pads, chairs, table, chairs in);
    folding away the same backwards. A part already in place takes no time. */
 function cabGo(P) {
   const folded = S.dining === "folded", n = S.dining === "six" ? "six" : "four", dr = cabDoors();
@@ -276,17 +276,17 @@ function cabGo(P) {
     if (dr.table) seq([P.doorT], 1, 700);
     if (dr.chairs) seq([P.doorC], 1, 700);
   }
-  cabStill = performance.now() + t;                      // v34: the trolley waits for it
+  cabStill = performance.now() + t;                      // the trolley waits for it
 }
 let cabStill = 0;
 function placeOptC() {
   const on = S.site === "C";
   if (cab) cab.visible = on;
   const P = cabP();
-  if (on && P && !SH) cabGo(P);                        // v32: while "Watch it open" runs, its clock moves the cabinet
+  if (on && P && !SH) cabGo(P);                        // while "Watch it open" runs, its clock moves the cabinet
   placeFoot(); placeBeside();
 }
-let beside = null;   // v31: beside the compact cabinet: clear, a tall mirror, a slim trolley or a low oak shelf, no deeper than the open table door's line
+let beside = null;   // beside the compact cabinet: clear, a tall mirror, a slim trolley or a low oak shelf, no deeper than the open table door's line
 const BES = {};
 function buildBeside() {
   const B = R.BESIDE; if (!B) return;
@@ -319,7 +319,7 @@ function buildBeside() {
     for (let i = 0; i < 3; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(3.7 * M, 3.7 * M, 30 * M, 18), bottle); b.position.copy(v3(x0 + 10, 3 + 15 + 1.8, B.z[0] - 9 - i * 8.5)); g.add(shadow(b)); }
     const carafe = new THREE.Mesh(new THREE.CylinderGeometry(4 * M, 5 * M, 24 * M, 20), glassM); carafe.position.copy(v3(x0 + 11, d.h + 12, zc + 6)); g.add(carafe);
   }
-  // v36: an oak blanket rail: two oak uprights on the wall, four 28 mm oak dowels 12 off it, a folded blanket over each (two on the lowest)
+  // an oak blanket rail: two oak uprights on the wall, four 28 mm oak dowels 12 off it, a folded blanket over each (two on the lowest)
   if (B.rail) {
     const ra = B.rail, g = new THREE.Group(); g.name = "rail"; BES.rail = g; beside.add(g);
     const z0 = zc - ra.w / 2;
@@ -338,7 +338,7 @@ function buildBeside() {
       }
     });
   }
-  /* v37: the built-in back-bar between the cabinet's end and the pipe boxing: a cupboard on a recessed plinth, an oak counter at 90, a
+  /* the built-in back-bar between the cabinet's end and the pipe boxing: a cupboard on a recessed plinth, an oak counter at 90, a
      mirror back, an oak shelf at 135 with a glass rail, a display shelf at 165. Its doors open with the other bars (S.barflap) */
   if (R.BAR_BUILT) {
     const b = R.BAR_BUILT, g = new THREE.Group(); g.name = "bar"; BES.bar = g; beside.add(g);
@@ -352,13 +352,13 @@ function buildBeside() {
     bx(g, W - b.front, ct, z1, b.front, b.top_t, w, K.oak);                                                    // the oak counter
     const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 1) * M, (b.shelf2[0] - b.counter) * M), mat({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 }));
     mir.rotation.y = Math.PI / 2; mir.position.copy(v3(W - b.mirror - 0.05, (b.counter + b.shelf2[0]) / 2, (z0 + z1) / 2)); g.add(mir);   // the acrylic mirror back
-    // v38: over the counter, an IKEA ENHET wall frame (40 × 15 × 75, steel, two shelves) from 112: glasses and bottles stand on it
+    // over the counter, an IKEA ENHET wall frame (40 × 15 × 75, steel, two shelves) from 112: glasses and bottles stand on it
     const [ew, ed, eh] = R.ENHET, ey = b.enhet_y0, ez0 = (z0 + z1) / 2 - ew / 2, steelE = mat({ color: "#3a3b3d", roughness: 0.45, metalness: 0.5 });
     for (const zz of [ez0, ez0 + ew - 1.2]) bx(g, W - ed, ey, zz, ed, eh, 1.2, steelE);                       // its two sides
     for (const yy of [ey, ey + eh / 3, ey + eh * 2 / 3, ey + eh - 1.2]) bx(g, W - ed, yy, ez0, ed, 1.2, ew, steelE);   // bottom, two shelves, top
     const led = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.004, (ew - 6) * M), new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false }));
     led.position.copy(v3(W - ed + 3, ey - 0.25, (z0 + z1) / 2)); g.add(led);                                  // a warm strip under it, over the counter
-    { const bl = new THREE.PointLight("#ffd59a", 1, 0.9, 2); bl.position.copy(v3(W - ed + 2, ey - 3, (z0 + z1) / 2)); bl.userData.accent = 1.1; g.add(bl); }   // v46: it lights the counter (Accents)
+    { const bl = new THREE.PointLight("#ffd59a", 1, 0.9, 2); bl.position.copy(v3(W - ed + 2, ey - 3, (z0 + z1) / 2)); bl.userData.accent = 1.1; g.add(bl); }   // it lights the counter (Accents)
     const clear = reg(new THREE.MeshPhysicalMaterial({ color: "#eef3f4", roughness: 0.05, transmission: 0.6, transparent: true, opacity: 0.5 }));
     const glassGeo = new THREE.LatheGeometry([[0.0, 0], [3.6, 0], [3.6, 0.3], [0.35, 0.6], [0.35, 10], [2.2, 11.2], [4.2, 15.5], [4.0, 21], [3.6, R.BAR_GLASS_H]].map(([r, y]) => new THREE.Vector2(r * M, y * M)), 20);
     for (let i = 0; i < 3; i++) { const gl2 = new THREE.Mesh(glassGeo, clear); gl2.position.copy(v3(W - 7.5, ey + 1.2, ez0 + 8 + i * 12)); g.add(gl2); }   // three wine glasses on the bottom
@@ -382,7 +382,7 @@ function buildBeside() {
       leaves.push([pv, s_]); }
     WORK.barflap3 = anim(v => { for (const [pv, s_] of leaves) pv.rotation.y = s_ * 1.75 * v; });
   }
-  // v37: shoe storage, two IKEA TRONES stacked in the same slot (wall-fixed, as IKEA says), 18 deep: their fronts tip down to open
+  // shoe storage, two IKEA TRONES stacked in the same slot (wall-fixed, as IKEA says), 18 deep: their fronts tip down to open
   if (R.TRONES && B.shoes) {
     const [tw, td, th] = R.TRONES, g = new THREE.Group(); g.name = "shoes"; BES.shoes = g; beside.add(g);
     const body = mat({ color: "#ece8e0", roughness: 0.5 }), seam = mat({ color: "#cfc9bd", roughness: 0.6 });
@@ -401,7 +401,7 @@ function buildBeside() {
       const w = new THREE.Mesh(new THREE.CylinderGeometry(2 * M, 2 * M, 1.5 * M, 14), K.dark); w.rotation.x = Math.PI / 2; w.position.copy(v3(xx, 2, zz)); g.add(w); }
     const cup = mat({ color: "#efe7d8", roughness: 0.5 });
     for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(4 * M, 3.4 * M, 9 * M, 16), cup); c.position.copy(v3(x0 + tr.d / 2, tr.tiers[tr.tiers.length - 1] + 5.3, z0 + 8 + i * (tr.w - 16) / 2)); g.add(c); }
-    { const dk = SUGG_G.bartrolley = new THREE.Group(), r = rnd(23), xm = x0 + tr.d / 2, [, t2, t3, t4] = tr.tiers;   // v34: the slim trolley as a drinks trolley (a suggestion): bottles on the top tray, glasses, mixers and an ice bucket below
+    { const dk = SUGG_G.bartrolley = new THREE.Group(), r = rnd(23), xm = x0 + tr.d / 2, [, t2, t3, t4] = tr.tiers;   // the slim trolley as a drinks trolley (a suggestion): bottles on the top tray, glasses, mixers and an ice bucket below
       const tint = reg(new THREE.MeshPhysicalMaterial({ color: "#3f6b3a", roughness: 0.08, transmission: 0.35, transparent: true, opacity: 0.88 })), clear = reg(new THREE.MeshPhysicalMaterial({ color: "#e8eef0", roughness: 0.06, transmission: 0.6, transparent: true, opacity: 0.55 }));
       SVAR_MATS.bartrolley = [tint];
       for (let i = 0; i < 4; i++) { const bh = 26 + r() * 7, br = 3.7 + r() * 0.8, zz = z0 + 5.5 + i * (tr.w - 11) / 3;
@@ -413,7 +413,7 @@ function buildBeside() {
       for (let i = 0; i < 3; i++) { const cn = new THREE.Mesh(new THREE.CylinderGeometry(3.3 * M, 3.3 * M, 11.5 * M, 14), reg(new THREE.MeshStandardMaterial({ color: ["#e9e4da", "#c7643a", "#8e9a80"][i], roughness: 0.4, metalness: 0.4 })));
         cn.position.copy(v3(xm, t2 + 0.8 + 5.75, z0 + 26 + i * 7)); dk.add(cn); }
       g.add(dk); }
-    // v34: "Pull it out for dinner": it slides along the wall clear of the plant stand, then rolls 119.5 out past the table door's
+    // "Pull it out for dinner": it slides along the wall clear of the plant stand, then rolls 119.5 out past the table door's
     // swing; only with the table door shut (the open door lies over its spot)
     WORK.trolley = anim(v => {
       const zT = -255.6, dz = zT - (zc + beside.position.z / M), a = Math.min(1, v / 0.15), b = Math.max(0, (v - 0.15) / 0.85);
@@ -424,15 +424,15 @@ function buildBeside() {
 function placeWork() {      // v34
   twTo(WORK.blind, S.blind === "up" ? 0 : 1, 1800);
   twTo(WORK.barflap, S.barflap ? 1 : 0, 1400);
-  twTo(WORK.barflap2, S.barflap ? 1 : 0, 1400);                                                    // v36: the bar by the sofa opens with it
+  twTo(WORK.barflap2, S.barflap ? 1 : 0, 1400);                                                    // the bar by the sofa opens with it
   twTo(WORK.ctop, S.ctop ? 1 : 0, 1200);
-  if (WORK.rlid) twTo(WORK.rlid, S.ctop ? 1 : 0, 1200);                                          // v38: the record table's lid
-  twTo(WORK.barflap3, S.barflap ? 1 : 0, 1400);                                                    // v37: the built-in bar's doors open with it
+  if (WORK.rlid) twTo(WORK.rlid, S.ctop ? 1 : 0, 1200);                                          // the record table's lid
+  twTo(WORK.barflap3, S.barflap ? 1 : 0, 1400);                                                    // the built-in bar's doors open with it
   twTo(WORK.sdraw, S.sdraw ? 1 : 0, 1500);
-  twTo(WORK.scurt, S.scopen ? 1 : 0, 1300);                                                        // V3.31: the stair curtain drawn back or across                                                          // v37: the drawers in the bottom steps
+  twTo(WORK.scurt, S.scopen ? 1 : 0, 1300);                                                        // the stair curtain drawn back or across                                                          // v37: the drawers in the bottom steps
   twTo(WORK.lid, S.lid ? 1 : 0, 1500);
-  twTo(WORK.lid2, S.lid ? 1 : 0, 1500); twTo(WORK.stools, S.stools ? 1 : 0, 1400);           // V3.74: the stools out; each headrest up
-  (WORK.hr || []).forEach((a, i) => twTo(a, S.hr && S.hr[i] ? 1 : 0, 700)); twTo(WORK.sbed, S.sbed ? 1 : 0, 3200, S.sbed ? 500 : 0, true);   // V3.73: out, up, back in three stages (their own easing)
+  twTo(WORK.lid2, S.lid ? 1 : 0, 1500); twTo(WORK.stools, S.stools ? 1 : 0, 1400);           // the stools out; each headrest up
+  (WORK.hr || []).forEach((a, i) => twTo(a, S.hr && S.hr[i] ? 1 : 0, 700)); twTo(WORK.sbed, S.sbed ? 1 : 0, 3200, S.sbed ? 500 : 0, true);   // out, up, back in three stages (their own easing)
   twTo(WORK.cof, S.sbed && S.sofa === "bed" ? 1 : 0, 1200, S.sbed ? 0 : 1300);                     // the coffee table clear of it, back once it's in                  // V3.71: the sofa bed's chaise lid and its bed
   twTo(WORK.lp, S.lp ? 1 : 0, 1300);
   // the trolley parks behind the table door's line: back it goes once the door has shut (the open door lies over its spot)
@@ -446,9 +446,9 @@ function placeBeside() {
   if (!beside) return;
   const on = S.site === "C";
   for (const [k, g] of Object.entries(BES)) g.visible = on && S.beside === k;
-  beside.position.z = S.cabw === "80" && R.CAB80 ? (R.CAB.z[1] - R.CAB80.z[1]) / 2 * M : 0;   // v33: centred in the longer gap
+  beside.position.z = S.cabw === "80" && R.CAB80 ? (R.CAB.z[1] - R.CAB80.z[1]) / 2 * M : 0;   // centred in the longer gap
 }
-let foot = null, footKey = "";   // v31: the floor the table takes out for six (table, chairs, the table door's swing), drawn flat
+let foot = null, footKey = "";   // the floor the table takes out for six (table, chairs, the table door's swing), drawn flat
 function buildFoot(C) {
   const g = new THREE.Group(); g.name = "foot";
   const mat = (c, o) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, depthWrite: false, side: THREE.DoubleSide });

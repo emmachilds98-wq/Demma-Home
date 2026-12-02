@@ -5,7 +5,7 @@
 0. **Done (2 Dec): main's red bake.** N348's `import { mergeGeometries, mergeVertices }` named two add-ons on one line; `vendor.addons()` read one, so `BufferGeometryUtils` was missing from the import map and the page never started. It reads every name now.
 0. **Next (2 Dec, Emma): N349, swap the hall's light between three**: the plan is `docs/HALL_LIGHT_OPTIONS_PLAN.md` (claim N349 first). V5 (N348) is on main.
 1. **The stairs walk:** done (N347): the kitchen flight's foot and the run up it. If Emma still falls by the office wall, ask where she starts and on what device.
-2. **Then the leftovers:** N327 and N328 done (2 Dec); N329 version tags out of comments, N330 design tokens, N339 lighter docs. RTX `draws_landing` (over before #389) its own row. S7 options (N340–N344) wait for Emma.
+2. **Then the leftovers:** N327, N328 and N329 done (2 Dec); left: N330 design tokens, N339 lighter docs. RTX `draws_landing` (over before #389) its own row. S7 options (N340–N344) wait for Emma.
 3. A stray branch `s397` (the same commits as #397, merged) can be deleted.
 
 ## Now (2 Dec 2026, V5.03: start here)

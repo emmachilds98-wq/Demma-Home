@@ -1,19 +1,19 @@
 /* ---------------------------------------------------------------- render loop, only when something changed */
 let still_t = 0, dragT = 0;   // N320: the speed state lives in Q (01_renderer.js)
-const MV = []; let mvLast = 0;   // v39: the gaps between frames while the room moves: slow ones turn on the lower resolution while you drag
+const MV = []; let mvLast = 0;   // the gaps between frames while the room moves: slow ones turn on the lower resolution while you drag
 function dirty() { GS.need = Math.max(GS.need, 2); }
 function fullRatio() {   // N320: the tier's cap (TIERS.ratio), stepped by Q (the phone's cap, the house at 1x)
   const d = window.devicePixelRatio || 1, r = Q.T.ratio;
   if (Q.tier === "phone") return Math.min(d, Q.cap); if (Q.tier === "low") return Math.min(d, r);
   if (S.quality !== "hd") return Math.min(d, 1);
-  if (BIG_GPU) return Math.min(d, r, pxCap());   // V2.25: a real card draws the house as sharp as a room
+  if (BIG_GPU) return Math.min(d, r, pxCap());   // a real card draws the house as sharp as a room
   return R.HOUSE3 && HOUSEV(S.view) && Q.houseLite ? 1 : Math.min(d, r); }
 /* N296 (Emma, 27 Nov: "pc is slow, makes fan speed high and then is slow to walk and seems not smooth"): a real card draws HD at most
    about 4.2 million pixels (2560 x 1600; a 4K screen at 1.5x was 8.3 million: twice the shading of every light, the shade and the
    glow), never under 0.75x; ?px=N for another budget (millions) */
 const PX_BUDGET = (+(location.search.match(/[?&]px=([\d.]+)/) || [])[1] || 4.2) * 1e6;
-function pxCap() { const a = Math.max(1, canvas.clientWidth * canvas.clientHeight); return Math.max(0.75, Math.sqrt(PX_BUDGET / a)); }   // V2.30: a real card at the screen's own sharpness, as a game (4× anti-aliasing smooths the edges; it drew 1.5× on top: 2.25 times the pixels)   // v39: phones at their own sharpness; v44: a real graphics card draws HD at 1.5–2×; v50: Fast on a PC at full size (was 0.85×)
-const fitFov = (fov, asp = camera.aspect) => asp >= 16 / 9 ? fov : Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * (asp < 0.8 ? 1.45 : 16 / 9) / asp) * 180 / Math.PI);   // v21: narrower screens widen the field of view to take in as much of the room as at 16:9 (v33: portrait, tighter)
+function pxCap() { const a = Math.max(1, canvas.clientWidth * canvas.clientHeight); return Math.max(0.75, Math.sqrt(PX_BUDGET / a)); }   // a real card at the screen's own sharpness, as a game (4× anti-aliasing smooths the edges; it drew 1.5× on top: 2.25 times the pixels)   // v39: phones at their own sharpness; a real graphics card draws HD at 1.5–2×; Fast on a PC at full size (was 0.85×)
+const fitFov = (fov, asp = camera.aspect) => asp >= 16 / 9 ? fov : Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * (asp < 0.8 ? 1.45 : 16 / 9) / asp) * 180 / Math.PI);   // narrower screens widen the field of view to take in as much of the room as at 16:9 (v33: portrait, tighter)
 function sizeRenderer(sharp) {   // sharp: only the sharpness changed (N240: a lens you set stays)
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
@@ -24,7 +24,7 @@ function sizeRenderer(sharp) {   // sharp: only the sharpness changed (N240: a l
   if (sharp === true) { dirty(); return; }
   camera.aspect = w / h; if (!GS.tween) camera.fov = fitFov(GS.baseFov); applyShift(); dirty();
 }
-/* v26: with the Tools panel open, the room slides into the space beside it (laptop: left of the panel; phone: above it, half way) */
+/* with the Tools panel open, the room slides into the space beside it (laptop: left of the panel; phone: above it, half way) */
 const shift = { x: 0, y: 0 }; let cover = null;   // cover: the open panel's box, so stickers under it hide
 function applyShift() {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -40,10 +40,10 @@ function measureShift(open) {
     const r = p.getBoundingClientRect(); cover = r;
     if (innerWidth >= 900) shift.x = Math.round(Math.max(0, w - r.left - railR) / 2);
     else shift.y = Math.round(Math.max(0, h - r.top) / 4);
-  } else if (S.view === "house" && w) {   // V1.30 (U3): on a phone the house sits in the middle of the space under the buttons; V3.27: on a computer too (the rows are along the top since V2.76)
+  } else if (S.view === "house" && w) {   // U3: on a phone the house sits in the middle of the space under the buttons; on a computer too (the rows are along the top since V2.76)
     let top = 0; for (const el of document.querySelectorAll(".r3d-mini > :not([hidden]), .brand, .r3d-gear")) { const r = el.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
     const dock = document.querySelector(".r3d-dock"), bot = dock ? dock.getBoundingClientRect().top : h;
-    if (top > 0 && bot > top) shift.y = -Math.round(((top + bot) / 2 - h / 2) + (innerWidth >= 900 ? (bot - top) * 0.12 : 0));   // V3.27: a computer's house drawn above its aim (the roof under the rows): a little lower
+    if (top > 0 && bot > top) shift.y = -Math.round(((top + bot) / 2 - h / 2) + (innerWidth >= 900 ? (bot - top) * 0.12 : 0));   // a computer's house drawn above its aim (the roof under the rows): a little lower
   }
   applyShift(); dirty();
 }
@@ -53,7 +53,7 @@ requestAnimationFrame(() => { measureShift(false); setLabels(labelsOn); });
 new ResizeObserver(sizeRenderer).observe(canvas);
 controls.addEventListener("start", () => { GS.moving = true; });
 controls.addEventListener("end", () => { GS.moving = false; });
-const LIVING = [];   // V1.31 (U4): from outside, the living room's furniture, lights and fittings are left out unless the eye is near its window
+const LIVING = [];   // U4: from outside, the living room's furniture, lights and fittings are left out unless the eye is near its window
 function livingFromOutside() {
   const k = camera.position.x + "," + camera.position.z + S.view + GS.hfloor + !GS.tween + !!R.HOUSE3;   // N322: only when the eye or the view moved
   if (k === livingFromOutside.k) return false; livingFromOutside.k = k;
@@ -65,12 +65,12 @@ function livingFromOutside() {
   if (!want) applyFloors();   // the floor or the room you've gone to hides what it hides (Lower, a room's own view) again
   reshadow(); return true;
 }
-function livShow() {   // V2.98 (N37): what's put away shown again for a moment (applyState sets what shows), then put back by livingFromOutside
+function livShow() {   // N37: what's put away shown again for a moment (applyState sets what shows), then put back by livingFromOutside
   if (!GS.livOut) return false; GS.livOut = false; livingFromOutside.k = "";
   for (const o of LIVING) if (o.userData.livWas !== undefined) { o.visible = o.userData.livWas; delete o.userData.livWas; }
   return true;
 }
-/* V1.35: where two room names would overlap on a phone, the smaller room's steps aside */
+/* where two room names would overlap on a phone, the smaller room's steps aside */
 /* N322: the labels listed once a floor and view (not each frame), decluttered only when the camera or the screen changed */
 const DCL = { key: "", L: [], cam: new THREE.Matrix4(), proj: new THREE.Matrix4(), wh: "" };
 function declutter() {
@@ -88,7 +88,7 @@ function declutter() {
     s_.material.visible = !hit; if (!hit) kept.push(r);
   }
 }
-/* V3.41 (N93): the welcome card's slow turn draws at most 60 times a second at its 60 Hz speed, waits while the window is hidden and
+/* N93: the welcome card's slow turn draws at most 60 times a second at its 60 Hz speed, waits while the window is hidden and
    rests after a minute (on a 155 Hz screen it drew every frame through the composer) */
 const SPIN = { t0: 0, at: 0 };
 /* N321: the loop rests when nothing is due (no draw asked, no move, glide, walk, warm-up, upload or mirror step) and 2 s have passed:
@@ -122,51 +122,51 @@ function tick(now) {
     camera.position.lerpVectors(GS.tween.from.eye, GS.tween.to.eye, e);
     controls.target.lerpVectors(GS.tween.from.at, GS.tween.to.at, e);
     camera.fov = GS.tween.from.fov + (GS.tween.to.fov - GS.tween.from.fov) * e; camera.updateProjectionMatrix();
-    if (k >= 1) { GS.tween = null; if (S.cam === "look") seatLook(); syncEye(); }   // v31: looking round, the turning point comes back in front of you
+    if (k >= 1) { GS.tween = null; if (S.cam === "look") seatLook(); syncEye(); }   // looking round, the turning point comes back in front of you
     GS.need = 2;
   }
   const gap = (now - (frame.last || now)) / 1000, dt = Math.min(0.1, gap); frame.last = now;
-  controls.dampingFactor = 1 - Math.pow(1 - DAMP, Math.max(dt, 1 / 240) * 60);   // V2.60: the glide eases the same fifth each 60th of a second, at any frame rate
-  const changed = controls.update(spin ? dt : null);   // V3.41: the turn by the time passed (three's own is a step a frame)
+  controls.dampingFactor = 1 - Math.pow(1 - DAMP, Math.max(dt, 1 / 240) * 60);   // the glide eases the same fifth each 60th of a second, at any frame rate
+  const changed = controls.update(spin ? dt : null);   // the turn by the time passed (three's own is a step a frame)
   if (changed) { GS.need = 2; lostCheck(); }
-  if (cabTween(now)) GS.need = 2;                                    // v30: the cabinet's doors swinging or sliding
-  if (liftTick(now)) GS.need = 2;                                    // v68: Lift the bed
-  if (showTick(now)) GS.need = 2;                                    // v32: "Watch it open"
-  const walked = walkSteps(Math.min(0.25, gap)) | lookTick(dt); if (walked) { GS.need = 2; syncEye(); }   // V3.28: and a mouse's look round, let out frame by frame   // V1.32 (U7)   // V2.30: dt to 100 ms (it held each step to 50: a slow frame slowed the walk)
-  if (!GS.tween && !freeAbove() && !walking() && (clampRoom(camera.position) | clampRoom(controls.target, true) | collide())) GS.need = 2;   // v17: never outside the room; v41: nor in the furniture
-  const active = GS.moving || changed || !!GS.tween || walked;   // V2.73 (N17): a walk too
+  if (cabTween(now)) GS.need = 2;                                    // the cabinet's doors swinging or sliding
+  if (liftTick(now)) GS.need = 2;                                    // Lift the bed
+  if (showTick(now)) GS.need = 2;                                    // "Watch it open"
+  const walked = walkSteps(Math.min(0.25, gap)) | lookTick(dt); if (walked) { GS.need = 2; syncEye(); }   // and a mouse's look round, let out frame by frame   // U7   // V2.30: dt to 100 ms (it held each step to 50: a slow frame slowed the walk)
+  if (!GS.tween && !freeAbove() && !walking() && (clampRoom(camera.position) | clampRoom(controls.target, true) | collide())) GS.need = 2;   // never outside the room; nor in the furniture
+  const active = GS.moving || changed || !!GS.tween || walked;   // N17: a walk too
   if (active) LOOP.busyT = now;
-  if (active && mvLast && now - mvLast < 1000) { const g_ = now - mvLast; if (now - (FT.worstT || 0) > 3000 || g_ >= (FT.worst || 0)) { FT.worst = g_; FT.worstT = now; } }   // V3.29: the longest gap while moving (the last 3 s), for ?perf
+  if (active && mvLast && now - mvLast < 1000) { const g_ = now - mvLast; if (now - (FT.worstT || 0) > 3000 || g_ >= (FT.worst || 0)) { FT.worst = g_; FT.worstT = now; } }   // the longest gap while moving (the last 3 s), for ?perf
   if (active && mvLast && now - mvLast < 250) { MV.push(now - mvLast); if (MV.length >= 24) { const m = MV.sort((a, b) => a - b)[12]; MV.length = 0; FT.mv = m;
     qMove(m); } }
   mvLast = active ? now : 0;
-  // v35: lower resolution only while a drag on a slow device has lasted a moment (each switch is a new drawing buffer)
-  const go = GS.moving || (walked && (dragLite() || BIG_GPU));   // N240: a PC's walk and mouse look too, when slow   // V2.73 (N17): a phone's walk draws without the shade and glow as a drag does; past 24 ms a frame it drops to 1.5× once, while still
+  // lower resolution only while a drag on a slow device has lasted a moment (each switch is a new drawing buffer)
+  const go = GS.moving || (walked && (dragLite() || BIG_GPU));   // N240: a PC's walk and mouse look too, when slow   // N17: a phone's walk draws without the shade and glow as a drag does; past 24 ms a frame it drops to 1.5× once, while still
   if (go && Q.slow) { if (!dragT) dragT = now; still_t = now; if (!Q.low && now - dragT > 150) { Q.low = true; dragLite() ? dirty() : sizeRenderer(true); } }
   else { dragT = 0; if (active) still_t = now; else if (Q.low && now - still_t > 250) { Q.low = false; if (Q.capDue) { Q.capDue = false; Q.cap = STEP.cap; sizeRenderer(); } else dragLite() ? dirty() : sizeRenderer(true); } }
-  /* V3.54 (N106): an iPhone in HD leaves out the shade and glow while it moves too (the same shaders), back a quarter second after */
-  if (MOVE_LITE) { if (active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) { if (!Q.moveLite) Q.moveLite = true; } else if (Q.moveLite && now - still_t > 250) { Q.moveLite = false; GS.need = Math.max(GS.need, 1); } }   // V3.39 (N91)
+  /* N106: an iPhone in HD leaves out the shade and glow while it moves too (the same shaders), back a quarter second after */
+  if (MOVE_LITE) { if (active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) { if (!Q.moveLite) Q.moveLite = true; } else if (Q.moveLite && now - still_t > 250) { Q.moveLite = false; GS.need = Math.max(GS.need, 1); } }   // N91
   if (updateCut()) GS.need = 2;
-  upStep(now, active || walking());                                // V2.64: the photos onto the graphics chip a few at a time
-  if (probe > 0 && !Q.low) GS.need = Math.max(GS.need, 1);                 // v35: the speed check's three frames come first, at the start
-  if (GS.need === 0 && !active && !SH && probe === 0 && now - preT > 120 && now - PRE.idleT > 400) {   // v35: hidden parts' shaders, off screen
-    if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // V3.57 (N107): a mirror's room, a face a still frame
-    else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // V3.23: rooms first, then the hidden parts, built beside the page
+  upStep(now, active || walking());                                // the photos onto the graphics chip a few at a time
+  if (probe > 0 && !Q.low) GS.need = Math.max(GS.need, 1);                 // the speed check's three frames come first, at the start
+  if (GS.need === 0 && !active && !SH && probe === 0 && now - preT > 120 && now - PRE.idleT > 400) {   // hidden parts' shaders, off screen
+    if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: a mirror's room, a face a still frame
+    else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // rooms first, then the hidden parts, built beside the page
     else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) { /* each step its own */ } if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
-    preT = now; }   // V2.42: a room's visit only after a real pause   // v39: as many as fit in 10 ms, sooner
-  if (glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween)) return;   // v35: nothing drawn behind the Plan's sheets (the last picture stays)
+    preT = now; }   // a room's visit only after a real pause   // v39: as many as fit in 10 ms, sooner
+  if (glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween)) return;   // nothing drawn behind the Plan's sheets (the last picture stays)
   if (GS.need > 0 && !(probe > 0) && now - (frame.drawn || 0) < (Q.slow ? Q.T.slowGap : Q.T.gap)) return;   // N296: a slow computer at most about 33 a second (it ran flat out, fans loud)   // N296: at most about 72 pictures a second on a fast screen (144 Hz drew 144, the card flat out)
   if (GS.need > 0) {
     frame.drawn = now;
     const t = probe > 0 && !Q.low ? performance.now() : 0;
-    const f0 = performance.now(); syncRig(); declutter(); const shq = shStag(active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size > 0)); try { draw(); } finally { shStagEnd(shq); } if (!START_MS.firstAt) { START_MS.firstAt = Math.round(performance.now()); START_MS.firstMs = Math.round(performance.now() - f0); dispatchEvent(new Event("r3d-first")); } FT.calls = gl.info.render.calls; FT.tris = gl.info.render.triangles; GS.need--; placeStickers(); FT[FT.n++ % 60] = performance.now() - f0;   // V2.66 (N13): r3d-first, the first picture (the landing's first screen goes)
+    const f0 = performance.now(); syncRig(); declutter(); const shq = shStag(active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size > 0)); try { draw(); } finally { shStagEnd(shq); } if (!START_MS.firstAt) { START_MS.firstAt = Math.round(performance.now()); START_MS.firstMs = Math.round(performance.now() - f0); dispatchEvent(new Event("r3d-first")); } FT.calls = gl.info.render.calls; FT.tris = gl.info.render.triangles; GS.need--; placeStickers(); FT[FT.n++ % 60] = performance.now() - f0;   // N13: r3d-first, the first picture (the landing's first screen goes)
     if (t) { const c = gl.getContext(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, PX); probeT.push(performance.now() - t); probe--; if (!probe) autoQuality(); }
   }
 }
 /* N240: the walk by the time passed, to a quarter second, in steps of a 20th (at 140 cm a second × the frame's time held to 0.1 s, a
    frame rate under ten walked slower than you meant; each step collides on its own, so a long frame never goes through a wall) */
 function walkSteps(t) { let w = false; do { const s = Math.min(t, 0.05); w = walkTick(s) || w; t -= s; } while (t > 1e-4); return w; }
-const SH_STAG = SMALL && !BIG_GPU && !/[?&]fullmove\b/.test(location.search);   // V3.56 (N122): on a phone, while moving, the shadows are redrawn a light a frame (a doorway frame 876 draws to 626); still, all at once
+const SH_STAG = SMALL && !BIG_GPU && !/[?&]fullmove\b/.test(location.search);   // N122: on a phone, while moving, the shadows are redrawn a light a frame (a doorway frame 876 draws to 626); still, all at once
 function shStag(moving_) {   // the lights left out this frame (their autoUpdate off for the one draw), or null
   const sm = gl.shadowMap, req = sm.needsUpdate; if (!SH_STAG || !sm.enabled) return null;
   if (!moving_ || !(req || shStag.left)) { if (shStag.left) { shStag.left = null; sm.needsUpdate = true; } return null; }   // still: the rest at once
@@ -186,19 +186,19 @@ function shStagEnd(ls) {
 }
 let probe = 3; const probeT = [], PX = new Uint8Array(4);   // v14.1: if this device takes too long over a full HD frame, drop to Fast (unless you picked a quality yourself)
 let preT = 0;
-const FT = []; FT.n = 0;   // v35: the last 60 frames' times, for R3D.perf()
+const FT = []; FT.n = 0;   // the last 60 frames' times, for R3D.perf()
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(1) : null; };
-// V3.04 (N50): the graphics chip's family only ("RTX 5070", "Apple GPU"), never the driver's whole string
+// N50: the graphics chip's family only ("RTX 5070", "Apple GPU"), never the driver's whole string
 const gpuClass = () => MASKED ? "hidden" : (GPU.match(/[rg]tx\s?\d{3,4}\w*|radeon[^,()]*?\d{3,4}\w*|apple (gpu|m\d\w*)|adreno\D{0,4}\d{3}|mali-\w+|immortalis-\w+|xclipse \d+|intel[^,()]*?(arc|iris|uhd)\s?\w*|swiftshader|llvmpipe/i) || ["other"])[0];
-function perfInfo() {   // v35: the counts to watch each round (R3D.perf())
+function perfInfo() {   // the counts to watch each round (R3D.perf())
   const i = gl.info, ls = [];
   scene.traverseVisible(o => { if (o.isLight) ls.push(o); });
   return { calls: FT.calls, triangles: FT.tris, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length,
     lights: ls.length, shadows: ls.filter(l => l.castShadow).length, quality: S.quality, ratio: gl.getPixelRatio(), frameMs: med(FT),
-    warm: PRE.queue.length, errors: store.get("r3d-errors", []).length, caught: CAUGHT.n, caughtAt: CAUGHT.at.join(" "), gpu: GPU.slice(0, 80), bigGpu: BIG_GPU, ao: aoLive(), goodPhone: GOOD_PHONE, slow: Q.slow, tier: Q.tier + (Q.asked ? " (asked)" : Q.kept ? " (measured)" : ""),   // v39: which graphics card, and whether it starts in HD
-    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), view: S.view };   // V3.04 (N50): a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
+    warm: PRE.queue.length, errors: store.get("r3d-errors", []).length, caught: CAUGHT.n, caughtAt: CAUGHT.at.join(" "), gpu: GPU.slice(0, 80), bigGpu: BIG_GPU, ao: aoLive(), goodPhone: GOOD_PHONE, slow: Q.slow, tier: Q.tier + (Q.asked ? " (asked)" : Q.kept ? " (measured)" : ""),   // which graphics card, and whether it starts in HD
+    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
 }
-if (/[?&]perf\b/.test(location.search)) {   // v35: ?perf shows the counts in a corner   // V3.04 (N50): in fewer words; Measure's Send carries them too
+if (/[?&]perf\b/.test(location.search)) {   // ?perf shows the counts in a corner   // N50: in fewer words; Measure's Send carries them too
   const box = document.createElement("div"); box.className = "r3d-perf";
   box.style.cssText = "position:absolute;left:8px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:30;padding:6px 9px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font:12px/1.35 ui-monospace,monospace;pointer-events:none;white-space:pre";
   const txt = document.createElement("div"), cp = document.createElement("button");   // N296 (Emma, 27 Nov: "make this copy pastable"): Copy, one line to paste
@@ -209,7 +209,7 @@ if (/[?&]perf\b/.test(location.search)) {   // v35: ?perf shows the counts in a 
     (navigator.clipboard ? navigator.clipboard.writeText(line) : Promise.reject()).then(done, () => { prompt("Copy this", line); }); });
   box.append(txt, cp); root.append(box);
   setInterval(() => { if (!gl || !started) return; const p = perfInfo(), ms = v => v == null ? "–" : v + " ms";
-    txt.textContent = `${p.quality.toUpperCase()} · moving ${ms(p.moveMs)} · worst ${ms(p.worstMs)} · still ${ms(p.stillMs)}\n${p.gpuClass} · ${+p.ratio.toFixed(2)}×${Q.low ? " (lower while moving)" : ""} · ${p.calls} draws · ${p.programs} shaders${p.errors ? " · " + p.errors + " errors" : ""}`; }, 1000);   // V3.29: the chip, the sharpness, the worst gap
+    txt.textContent = `${p.quality.toUpperCase()} · moving ${ms(p.moveMs)} · worst ${ms(p.worstMs)} · still ${ms(p.stillMs)}\n${p.gpuClass} · ${+p.ratio.toFixed(2)}×${Q.low ? " (lower while moving)" : ""} · ${p.calls} draws · ${p.programs} shaders${p.errors ? " · " + p.errors + " errors" : ""}`; }, 1000);   // the chip, the sharpness, the worst gap
 }
 let hdNo = false;
 function tooSlow() {   // N296: HD stepped down to Fast for this visit, with why
@@ -225,7 +225,7 @@ const DESK = Q.tier === "pc" || Q.tier === "other", hdOk = () => !/swiftshader|l
 function qMove(m) {
   if (m > STEP.tooSlowMove && DESK) { tooSlow(); if (Q.tier === "pc") qSave("other"); }   // N296: a PC walking at under 20 a second in HD: Fast
   if (m > STEP.slowMove) Q.slow = true; else if (m < STEP.quickMove && !Q.low && HI) Q.slow = false;   // N240: a real card too (it never stepped down: a slow frame stayed slow)
-  if (PHONE_HD && Q.low && m > STEP.capMove && Q.cap > STEP.cap) Q.capDue = true;   // V2.73 (N17): still slow with the lighter drawing
+  if (PHONE_HD && Q.low && m > STEP.capMove && Q.cap > STEP.cap) Q.capDue = true;   // N17: still slow with the lighter drawing
   if (m > STEP.houseMove && !BIG_GPU && !Q.houseLite && S.quality === "hd" && R.HOUSE3 && HOUSEV(S.view)) { Q.houseLite = true; sizeRenderer(); toast("A lighter drawing for the house on this computer"); }
 }
 function qSave(t) {   // N323: this chip's measured row, for the next visit (never with ?q= or ?hd)
@@ -238,7 +238,7 @@ function autoQuality() {
   else if (Q.tier === "low" && S.quality === "fast" && ms < STEP.phoneFast) qSave("phone");
   else if (Q.tier === "phone" && S.quality === "hd" && ms > STEP.toFast.phone && !Q.ao) qSave("low");
   if (S.quality === "fast") Q.slow = ms > STEP.slowFast;
-  if (S.quality === "hd" && GOOD_PHONE) {   // V1.1: the shade and glow on a quick phone (also when you picked HD), measured again with them on
+  if (S.quality === "hd" && GOOD_PHONE) {   // the shade and glow on a quick phone (also when you picked HD), measured again with them on
     if (Q.ao && ms > STEP.aoOffStill) { Q.ao = false; Q.aoOff = true; dirty(); return; }
     if (!Q.ao && !Q.aoOff && ms < STEP.aoOnStill) { Q.ao = true; dirty(); probe = 3; probeT.length = 0; return; }
   }
@@ -246,9 +246,9 @@ function autoQuality() {
      (a real card at that speed is the browser drawing without it); ?hd keeps HD */
   if (ms > STEP.tooSlowStill && tooSlow()) return;
   if (S.picked) return;
-  if (S.quality === "fast" && !hdNo && Q.tier !== "low" && ms < (DESK ? STEP.toHd.desk : STEP.toHd.phone)) {   // v35: quick in Fast: on to HD, once, while the room is still (v39: capable phones too)
+  if (S.quality === "fast" && !hdNo && Q.tier !== "low" && ms < (DESK ? STEP.toHd.desk : STEP.toHd.phone)) {   // quick in Fast: on to HD, once, while the room is still (v39: capable phones too)
     S.quality = "hd"; applyLight(); syncButtons(); probe = 3; probeT.length = 0;
-  } else if (ms > (DESK ? STEP.toFast.desk : STEP.toFast.phone) && S.quality === "hd" && !BIG_GPU) {   // v39: a phone goes back sooner
+  } else if (ms > (DESK ? STEP.toFast.desk : STEP.toFast.phone) && S.quality === "hd" && !BIG_GPU) {   // a phone goes back sooner
     S.quality = "fast"; applyLight(); syncButtons();
     qs("#r3d-savest").textContent = "Switched to Fast for this device; pick HD for shadows (saved pictures always have them).";
   }

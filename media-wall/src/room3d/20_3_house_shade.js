@@ -1,4 +1,4 @@
-/* V1.33 (U8): the shade where things meet, made once: a soft band along each room's floor at its walls (and flat ceilings), and round
+/* U8: the shade where things meet, made once: a soft band along each room's floor at its walls (and flat ceilings), and round
    the house at the ground. One mesh a floor, on every device, never in a tap's way */
 function houseShade(H3, m3) {
   const tex = canvasTex(4, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
@@ -14,7 +14,7 @@ function houseShade(H3, m3) {
   const mesh = (pos, uv, mat, into) => { if (!pos.length) return; const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
     const me = new THREE.Mesh(g, mat); me.raycast = () => {}; me.renderOrder = 1; me.userData.fm = Object.keys(HFLOOR).find(k => HFLOOR[k] === into); into.add(me); };   // N193: a floor's in the join
-  /* V3.35: a band's strip over a stairwell's opening (model.stair_wells) keeps only its parts clear of it */
+  /* a band's strip over a stairwell's opening (model.stair_wells) keeps only its parts clear of it */
   const WL = H3.wells || { floor: [], ceil: [] };
   const clear = (holes, y, a, b, n, w) => { const ax = n[0] === 0, k = ax ? 0 : 1, c = 1 - k, lo = Math.min(a[c], a[c] + n[c] * w), hi = Math.max(a[c], a[c] + n[c] * w);
     let seg = [[Math.min(a[k], b[k]), Math.max(a[k], b[k])]];
@@ -40,7 +40,7 @@ function houseShade(H3, m3) {
   band(pos, uv, [482, fr], [-28, fr], [0, 1], dr, 70, true); band(pos, uv, [-28, bk], [482, bk], [0, -1], lw, 90, true);
   mesh(pos, uv, mk(), houseG);
 }
-/* V2.52 (R2, N8): the shade round each standing piece's foot and up the wall beside one against it (model.piece_shade), so phones
+/* R2, N8: the shade round each standing piece's foot and up the wall beside one against it (model.piece_shade), so phones
    without AO have it; built with its floor, so it follows a moved piece. One mesh a floor, houseShade's kind (no new shader) */
 function pieceShadeMat() {   // houseShade's kind of material (the same shader), its shade eased out to nothing: no edge to see
   const tex = canvasTex(4, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);
@@ -51,7 +51,7 @@ function pieceShadeMat() {   // houseShade's kind of material (the same shader),
   m.clippingPlanes = []; return m;
 }
 function pieceShade(F, mat) {
-  const rooms = Object.values(R.HOUSE3.rooms || {}), pos = [], uv = [], U = [[0, 1], [1, 1], [1, 0], [0, 0]];   // V3.34: v 1 (the canvas's dark top: CanvasTexture flips it, as houseShade's) at the piece; it was v 0, the shade dark at its far edge, a pale square with a dark rim round every piece
+  const rooms = Object.values(R.HOUSE3.rooms || {}), pos = [], uv = [], U = [[0, 1], [1, 1], [1, 0], [0, 0]];   // v 1 (the canvas's dark top: CanvasTexture flips it, as houseShade's) at the piece; it was v 0, the shade dark at its far edge, a pale square with a dark rim round every piece
   const quad = P => { for (const i of [0, 1, 2, 0, 2, 3]) { const q = v3(...P[i]); pos.push(q.x, q.y, q.z); uv.push(U[i][0], U[i][1]); } };
   for (const [, x0, z0, x1, z1, y0, h] of F.shade || []) {
     const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, g = Math.max(5, Math.min(11, Math.min(x1 - x0, z1 - z0) * 0.22)), y = y0 + 0.35, hb = Math.min(h, 210);
@@ -71,7 +71,7 @@ function pieceShade(F, mat) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
   const me = new THREE.Mesh(geo, mat); me.raycast = () => {}; me.renderOrder = 1; me.name = "pieceShade"; return me;
 }
-/* V3.63 (N112): the shade where a room's walls meet floor, ceiling and each other (model.edge_shade): one mesh a floor, pieceShadeMat's
+/* N112: the shade where a room's walls meet floor, ceiling and each other (model.edge_shade): one mesh a floor, pieceShadeMat's
    shader, its own key so the cuts cut it; not drawn where GTAO draws this frame */
 function edgeShadeMat() {
   const tex = canvasTex(4, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);   // deeper than a piece's: a corner's shade reads across a room
@@ -92,7 +92,7 @@ function edgeShade(F, mat) {
   Object.defineProperty(me, "visible", { get: () => on && !(postLive() && aoLive()), set: v => { on = v; } });   // not drawn at all while GTAO draws
   return me;
 }
-/* V2.98 (N37): from outside a material's pieces on every floor one draw (the floors shown always a run); made when first wanted
+/* N37: from outside a material's pieces on every floor one draw (the floors shown always a run); made when first wanted
    (houseJoin), dropped when a floor is built again */
 let HJOIN = null;
 const JOIN_FL = ["lower", "ground", "first", "roof"];

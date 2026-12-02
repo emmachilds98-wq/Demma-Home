@@ -50,27 +50,27 @@ function livWhy(id) {   // the swap card's fit: past the room's walls, or over a
   if (hit.length) out.push("in the way of " + hit.slice(0, 2).map(o => livThe(o.label)).join(" and "));
   return out;
 }
-/* V3.81 (N137): a vertex-coloured material needs a colour on every shape (white: none) or it draws black */
+/* N137: a vertex-coloured material needs a colour on every shape (white: none) or it draws black */
 function vcol(geo, mat) { if (mat && mat.vertexColors && !geo.attributes.color) geo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(1), 3)); return geo; }
-function rlb(g, x, y, z, w, h, d, mat, r = 3) {           // v32: the same, its edges rounded (upholstery)
+function rlb(g, x, y, z, w, h, d, mat, r = 3) {           // the same, its edges rounded (upholstery)
   const m = new THREE.Mesh(vcol(new RoundedBoxGeometry(w * M, h * M, d * M, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2) * M), mat), mat);
   m.position.copy(v3(x, y + h / 2, z)); g.add(shadow(m)); return m;
 }
-function fabric(m, k = 0.6) { m.roughness = 0.95; m.bumpMap = HESSIAN; m.bumpScale = k; return m; }   // v34: a woven cover (its colour stays Edit room's)
+function fabric(m, k = 0.6) { m.roughness = 0.95; m.bumpMap = HESSIAN; m.bumpScale = k; return m; }   // a woven cover (its colour stays Edit room's)
 function fabricMat(c) { return fabric(reg(new THREE.MeshStandardMaterial({ color: c }))); }
-function pipe(g, x, y, z, len, mat, across = false) {      // v34: piping along an upholstered edge (along z, or across x)
+function pipe(g, x, y, z, len, mat, across = false) {      // piping along an upholstered edge (along z, or across x)
   const p = new THREE.Mesh(vcol(new THREE.CylinderGeometry(0.006, 0.006, len * M, 8), mat), mat); p.position.copy(v3(x, y, z));
   if (across) p.rotation.z = Math.PI / 2; else p.rotation.x = Math.PI / 2;
   g.add(p); return p;
 }
-function taperLeg(g, x, z, h, mat) {                        // v32: a round tapered leg under upholstery
+function taperLeg(g, x, z, h, mat) {                        // a round tapered leg under upholstery
   const l = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.011, h * M, 12), mat); l.position.copy(v3(x, h / 2, z)); g.add(shadow(l)); return l;
 }
 function lb(g, x, y, z, w, h, d, mat, cast = true) {      // a box in a movable's own coordinates: x, z its centre, y its bottom
   const m = new THREE.Mesh(vcol(new THREE.BoxGeometry(w * M, h * M, d * M), mat), mat);
   m.position.copy(v3(x, y + h / 2, z)); g.add(shadow(m, cast)); return m;
 }
-/* v22: a static group's direct child meshes become one mesh a material; nested groups (cushions, trays, doors) stay switchable */
+/* a static group's direct child meshes become one mesh a material; nested groups (cushions, trays, doors) stay switchable */
 function mergeStatic(g) {
   g.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), by = new Map();
@@ -89,7 +89,7 @@ function mergeStatic(g) {
   }
   return g;
 }
-/* V3.77 (N153): a piece with moving parts is one mesh a material at rest and its moving groups only while one moves (live: the moving
+/* N153: a piece with moving parts is one mesh a material at rest and its moving groups only while one moves (live: the moving
    groups; skip: groups never seen at rest). Returns the rest copy and a switch */
 function restMerge(g, live, skip = []) {
   g.updateMatrixWorld(true);
@@ -122,31 +122,31 @@ function spotOf(id) {
   return { x: L.x ?? d0.x, z: L.z ?? d0.z, rot: L.rot ?? d0.rot ?? 0 };
 }
 function placeAll() {
-  solidDirty();                                                                     // v41: the furniture's boxes again
+  solidDirty();                                                                     // the furniture's boxes again
   for (const it of Object.values(MOV)) {
     if (it.lamp) continue;                                  // the lamp is rebuilt where it stands (buildLamp)
-    const L = NOWV ? {} : S.layout[it.id] || {};   // V3.90 (N151): As it is: every piece where the plan has it, nothing added or taken out
-    if (it.fixed) { it.pivot.visible = !L.off && (!it.when || it.when()); continue; }   // v27: built in where it stands
+    const L = NOWV ? {} : S.layout[it.id] || {};   // N151: As it is: every piece where the plan has it, nothing added or taken out
+    if (it.fixed) { it.pivot.visible = !L.off && (!it.when || it.when()); continue; }   // built in where it stands
     const sw = livSwapOk(it.id, L.sw) ? L.sw : null; if (sw !== (it.swk || null)) livSwapDraw(it, sw);   // N220: swapped, or as planned
     const p =NOWV ? Object.assign({ rot: 0 }, it.def()) : spotOf(it.id);
     it.pivot.position.copy(v3(p.x, 0, p.z)); it.pivot.rotation.y = (p.rot || 0) * Math.PI / 180;
     it.pivot.visible = !(NOWV && it.added) && !L.off && (!it.when || it.when());
-    const col = L.col || (it.follow && !NOWV && (S.layout[it.follow] || {}).col);   // V3.78 (N135): a piece can follow another's colour (the chaise, the sofa bed's)
+    const col = L.col || (it.follow && !NOWV && (S.layout[it.follow] || {}).col);   // N135: a piece can follow another's colour (the chaise, the sofa bed's)
     it.mats.forEach((m, i) => m.color.set(col && i === 0 ? col : it.base[i]));
     for (const [m, k] of it.tints || []) m.color.copy(it.mats[0].color).multiplyScalar(k);   // its seams and dimples, a shade of its cloth
   }
   if (selBox) selBox.update();
   reshadow();
 }
-const SHADOW_CAP = Math.max(0, Math.min(4, (gl.capabilities.maxTextures || 16) - 11));   // v48: the sun's shadow takes one texture unit
+const SHADOW_CAP = Math.max(0, Math.min(4, (gl.capabilities.maxTextures || 16) - 11));   // the sun's shadow takes one texture unit
 function capShadows(n) {   // the brightest n spotlights cast shadows; the rest light without them
   const sp = Object.values(lights).flat().filter(l => l.isSpotLight && l.visible).sort((a, b) => b.intensity - a.intensity);
   sp.forEach((l, i) => { l.castShadow = i < n; });
 }
 // a pot with a plant in it, in a movable's coordinates
 // v15's hanging plant as a builder: a pot at x on a shelf top, its strands falling from the given edges
-function hangPlant(par, x, top, z, edges, seed, gapZ) {   // v38: gapZ [the shelf's end, the boxing's face]: the strands fall through that gap
-  const PB = R.PLANT_B, pot = FLORA_POTS !== "mine" ? potFinish(FLORA_POTS) : (hangPlant.pot = hangPlant.pot || reg(new THREE.MeshStandardMaterial({ color: "#e9e4da", roughness: 0.3 })));   // v40: a glazed pot, a real pothos
+function hangPlant(par, x, top, z, edges, seed, gapZ) {   // gapZ [the shelf's end, the boxing's face]: the strands fall through that gap
+  const PB = R.PLANT_B, pot = FLORA_POTS !== "mine" ? potFinish(FLORA_POTS) : (hangPlant.pot = hangPlant.pot || reg(new THREE.MeshStandardMaterial({ color: "#e9e4da", roughness: 0.3 })));   // a glazed pot, a real pothos
   const hold = { userData: {} }, B = floraBatch(hold), pg = potGeo(PB.pot / 2, 12); pg.translate(-x * M, top * M, z * M); floraAdd(B, pot, pg);
   const soil = new THREE.CircleGeometry(PB.pot / 2 * 0.93 * M, 20); soil.rotateX(-Math.PI / 2); soil.translate(-x * M, (top + 10.3) * M, z * M); floraAdd(B, floraMat("soil"), soil, null, "soil");
   const r = rnd(seed);
@@ -178,7 +178,7 @@ function buildPlantsAndRecords() {
     const w = PS.w, d = PS.d, h = PS.h, [cl, , cr] = PS.cols, pt = PS.post;
     const xs = [-w / 2 + pt / 2, -w / 2 + cl, w / 2 - cr, w / 2 - pt / 2];                  // the four post lines across
     for (const x of xs) for (const z of [-d / 2 + pt / 2, d / 2 - pt / 2]) lb(g, x, 0, z, pt, h, pt, wood);
-    const standPots = [];                                                                       // v40: where the stand's pots go; its plants are a spot
+    const standPots = [];                                                                       // where the stand's pots go; its plants are a spot
     const tier = (xa, xb, y, plants) => {                                                    // slats front to back, rails at front and back
       for (const z of [-d / 2 + pt / 2, d / 2 - pt / 2]) lb(g, (xa + xb) / 2, y - 2, z, xb - xa, 2, pt, wood);
       const n = Math.max(4, Math.round((xb - xa) / 4.5));
@@ -193,7 +193,7 @@ function buildPlantsAndRecords() {
     PS.tower.forEach(y => { tier(L[0], L[1], y, 0); tier(Rr[0], Rr[1], y, 0); });
     PS.middle.forEach(y => tier(Mi[0], Mi[1], y, 0));
     for (const z of [-d / 2 + pt / 2, d / 2 - pt / 2]) lb(g, 0, h - 2, z, w, 2, pt, wood);  // the top rails across the open middle
-    /* v43: one plant a tier: trailing pothos and spider plants up top, a monstera and a snake plant in the middle, calathea and fern
+    /* one plant a tier: trailing pothos and spider plants up top, a monstera and a snake plant in the middle, calathea and fern
        lower, a small snake plant and a ficus at the bottom. [x, tier top, radius, how tall, kind, strands, pot] */
     const cx = t => (t[0] + t[1]) / 2, TOP = y => y + 1.2;
     [[L, 4, 6.5, 7, "pothos", 3, 0], [Rr, 4, 7, 12, "spider", 0, 3], [L, 3, 7, 12, "spider", 0, 0], [Rr, 3, 6, 6, "pothos", 2, 2],
@@ -201,7 +201,7 @@ function buildPlantsAndRecords() {
      [L, 0, 7, 12, "snake", 0, 4], [Rr, 0, 7, 11, "ficus", 0, 1]]
       .forEach(([t, ti, rad, hh, kind, tr, pm]) => standPots.push([cx(t), TOP(PS.tower[ti]), 0, rad, hh, tr, pm, kind]));
     standPots.push([0, TOP(PS.middle[0]), 0, 9.5, 24, 0, 0, "monstera"], [0, TOP(PS.middle[1]), 0, 7.5, 18, 0, 4, "snake"]);
-    { const gl_ = SUGG_G.growlights = new THREE.Group(), glow = new THREE.MeshBasicMaterial({ color: "#ffe3b0", toneMapped: false });   // v43: an option
+    { const gl_ = SUGG_G.growlights = new THREE.Group(), glow = new THREE.MeshBasicMaterial({ color: "#ffe3b0", toneMapped: false });   // an option
       const case_ = reg(new THREE.MeshStandardMaterial({ color: "#1d1e20", roughness: 0.5 })); SVAR_MATS.growlights = [glow];
       for (const t of [L, Rr]) for (const ti of [2, 4]) { const cxx = (t[0] + t[1]) / 2, y = PS.tower[ti] - 2;
         lb(gl_, cxx, y - 1.2, 2, 30, 1.2, 2.4, case_, false); lb(gl_, cxx, y - 1.4, 2, 28, 0.25, 1.8, glow, false);
@@ -212,8 +212,8 @@ function buildPlantsAndRecords() {
       for (const [px, py, pz, rad, h, tr, pm, kind] of standPots) potPlant(g, px, py, pz, rad, h, tr, rr, pots[pm], null,
         { terracotta: pm === 2, edgeZ: d / 2, kind: FLORA_STYLE === "easy" ? undefined : kind });
       g.userData.floraHold = false; floraFlush(g); });
-    movable("plants", "Your plant stand", g, () => { const [x, z, f] = R.PLANT_LAYOUTS[S.plants].plants; return { x, z, rot: f < 0 ? 180 : 0 }; }, w, d, [wood], false, { when: () => !cornerHides("plants") });   // v37: a window-corner pick takes its place
-    const upl = IDEA_G.plantlight = new THREE.Group(), blk = reg(new THREE.MeshStandardMaterial({ color: "#1b1c1f", roughness: 0.45 }));   // v32: the idea of an uplight on the floor under the stand's open middle, throwing the leaves up the wall behind
+    movable("plants", "Your plant stand", g, () => { const [x, z, f] = R.PLANT_LAYOUTS[S.plants].plants; return { x, z, rot: f < 0 ? 180 : 0 }; }, w, d, [wood], false, { when: () => !cornerHides("plants") });   // a window-corner pick takes its place
+    const upl = IDEA_G.plantlight = new THREE.Group(), blk = reg(new THREE.MeshStandardMaterial({ color: "#1b1c1f", roughness: 0.45 }));   // the idea of an uplight on the floor under the stand's open middle, throwing the leaves up the wall behind
     const can = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.042, 0.1, 18), blk); can.position.set(0, 0.05, -0.06); can.rotation.x = -0.35; upl.add(shadow(can));
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.03, 18), new THREE.MeshBasicMaterial({ color: "#fff1d6", toneMapped: false })); lens.position.set(0, 0.1, -0.075); lens.rotation.x = -Math.PI / 2 - 0.35; upl.add(lens);
     const sp = new THREE.SpotLight("#ffd9a8", 22, 3, 0.7, 0.6, 2); sp.position.set(0, 0.12, -0.08); sp.target.position.set(0, 1.9, -0.32);
@@ -235,7 +235,7 @@ function buildPlantsAndRecords() {
     lb(g, 0, sy + 2, -2, 2, h - sy - 6, d - 8, wood);                                          // the divider between the two bays
     for (const y of [h - 10, h - 22]) lb(g, 0, y, -d / 2 + 1.5, w, 6, 1.6, wood);              // back boards
     const sleeves = ["#e9e3d3", "#2f3e5c", "#d24b33", "#1f1f1f", "#14806d", "#f0c24b", "#7a4fb0", "#e8603c"].map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 })));
-    const lp = R.LP, front = new THREE.Group(), lifts = [];                                    // v34: the front LP of each bay lifts out (a group: not merged)
+    const lp = R.LP, front = new THREE.Group(), lifts = [];                                    // the front LP of each bay lifts out (a group: not merged)
     for (const bx of [-w / 4, w / 4]) for (let k = 0; k < 5; k++) {                            // top bays: LPs leaning back, face-out
       const m = new THREE.Mesh(new THREE.BoxGeometry((RS.bay - 2) * M * 0.97, lp * M, 0.004), sleeves[Math.floor(r() * sleeves.length)]);
       m.position.copy(v3(bx, sy + 2 + lp / 2, d / 2 - 6 - k * 3.2)); m.rotation.x = -0.3; (k ? g : front).add(shadow(m));
@@ -253,7 +253,7 @@ function buildPlantsAndRecords() {
       }
     }
     movable("records", "Your vinyl stand", g, () => { const [x, z, f] = R.PLANT_LAYOUTS[S.plants].records; return { x, z, rot: f < 0 ? 180 : 0 }; }, w, d, [wood], false, { when: () => !cornerHides("records") });
-    // v32: the idea of a record-care caddy at the end of the bottom shelf, outside the wire dividers: brush, stylus brush, fluid
+    // the idea of a record-care caddy at the end of the bottom shelf, outside the wire dividers: brush, stylus brush, fluid
     const cady = IDEA_G.clean = new THREE.Group(), cad = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 })), xc = -w / 2 + p + 4.6;
     lb(cady, xc, yb + 2, 0, 8.4, 0.8, 26, cad); for (const x of [xc - 3.9, xc + 3.9]) lb(cady, x, yb + 2, 0, 0.6, 8, 26, cad); for (const z of [-12.7, 12.7]) lb(cady, xc, yb + 2, z, 8.4, 8, 0.6, cad);
     lb(cady, xc, yb + 2.8, 7, 3, 12, 2.4, reg(new THREE.MeshStandardMaterial({ color: "#1d1d1f", roughness: 0.8 })));                   // the carbon brush, on end
@@ -269,15 +269,15 @@ function buildPlantsAndRecords() {
   if (IDEA_G.ctable) {
     const T = R.IDEAS.ctable, cx = (T.x[0] + T.x[1]) / 2, cz = R.SOFA.end;
     shell.remove(IDEA_G.ctable); IDEA_G.ctable.position.copy(v3(-cx, 0, -cz)); IDEA_G.ctable.position.x = cx * M; IDEA_G.ctable.visible = true;
-    movable("ctable", "The C-table", IDEA_G.ctable, () => ({ x: cx, z: cz + openEndShift(), rot: 0 }), T.x[1] - T.x[0], T.depth, [], false, { when: () => !!S.ideas.ctable });   // V3.74: at the shown sofa's open end
+    movable("ctable", "The C-table", IDEA_G.ctable, () => ({ x: cx, z: cz + openEndShift(), rot: 0 }), T.x[1] - T.x[0], T.depth, [], false, { when: () => !!S.ideas.ctable });   // at the shown sofa's open end
     delete IDEA_G.ctable;
   }
   S.added.forEach(a => addThing(a, false));
 }
 /* things to add: simple stand-ins at real-world sizes, each with its own colour */
 const CATALOGUE = {
-  armchair: { label: "Armchair", w: 80, d: 80, col: "#b5643f", build(g, m, oak) {     // v32: upholstered, rounded, on tapered oak legs
-    fabric(m);                                                                             // v34: a woven cover, piped edges, a scatter cushion
+  armchair: { label: "Armchair", w: 80, d: 80, col: "#b5643f", build(g, m, oak) {     // upholstered, rounded, on tapered oak legs
+    fabric(m);                                                                             // a woven cover, piped edges, a scatter cushion
     rlb(g, 0, 14, 2, 74, 14, 72, m, 4); rlb(g, 0, 28, 6, 60, 13, 62, m, 5);                // the base and the seat cushion
     rlb(g, 0, 28, -31, 72, 46, 14, m, 5); rlb(g, 0, 40, -22, 58, 32, 10, m, 4.5).rotation.x = -0.1;   // the back and its cushion, leaning back
     for (const x of [-31, 31]) { rlb(g, x, 28, 2, 12, 34, 72, m, 5); pipe(g, x, 61.8, 2, 58, m); }   // the arms, piped along the top's flat
@@ -289,7 +289,7 @@ const CATALOGUE = {
   plant: { label: "Tall floor plant", w: 40, d: 40, col: "#d8cfc0", build(g, m) {
     potPlant(g, 0, 0, 0, 16, 26, 0, rnd(5), m, null); } },
   bookcase: { label: "Slim bookcase", w: 60, d: 30, col: "#c48c57", build(g, m) {
-    m.map = OAK_TEX; m.color.set("#c48c57"); m.roughness = 0.55;   // v34: a recessed plinth, an overhanging top, books every size, baskets, a trailing plant, a print, a vase and a candle
+    m.map = OAK_TEX; m.color.set("#c48c57"); m.roughness = 0.55;   // a recessed plinth, an overhanging top, books every size, baskets, a trailing plant, a print, a vase and a candle
     lb(g, -29, 0, 0, 2, 178, 30, m); lb(g, 29, 0, 0, 2, 178, 30, m); lb(g, 0, 6, -14.5, 56, 172, 1, m);   // the sides, the back
     lb(g, 0, 0, 11.5, 56, 6, 2, m); lb(g, 0, 178, 0.5, 62, 2.4, 31.5, m);                  // the kick board, set back; the top
     for (const y of [6, 42, 78, 114, 150]) lb(g, 0, y, 0, 56, 2, 30, m);
@@ -313,8 +313,8 @@ const CATALOGUE = {
     const wax = reg(new THREE.MeshStandardMaterial({ color: "#f3ecdc", roughness: 0.8, emissive: "#ffb35a", emissiveIntensity: 0.12 }));
     const cdl = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.1, 18), wax); cdl.position.copy(v3(-5, 157, 4)); g.add(shadow(cdl));
     row(152, 4, 25); } },
-  beanbag: { label: "Beanbag", w: 80, d: 80, col: "#40609a", build(g, m) {     // v32: slumped, with a hollow to sit in
-    fabric(m, 1);                                                                          // v34: a cord cover, a welted seam, a carry handle
+  beanbag: { label: "Beanbag", w: 80, d: 80, col: "#40609a", build(g, m) {     // slumped, with a hollow to sit in
+    fabric(m, 1);                                                                          // a cord cover, a welted seam, a carry handle
     const geo = new THREE.SphereGeometry(0.4, 48, 28), q = geo.attributes.position;
     for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), r = Math.hypot(x, z), a = Math.atan2(z, x);
       const sag = 1 + 0.035 * Math.sin(a * 6) * Math.max(0, 1 - Math.abs(y) / 0.4);          // soft folds where the cover slumps
@@ -332,7 +332,7 @@ const CATALOGUE = {
     const cols = ["#e9e3d3", "#2f3e5c", "#d24b33", "#1f1f1f", "#14806d"].map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 })));
     for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.31, 0.31, 0.004), cols[k]); s.position.copy(v3(0, 17, 12 - k * 5)); s.rotation.x = -0.15; g.add(s); } } },
 };
-/* v20: more decor to add; v21: more furniture */
+/* more decor to add; more furniture */
 Object.assign(CATALOGUE, {
   rattan: { label: "Rattan armchair", w: 70, d: 72, col: "#c7a26e", build(g, m, oak) {
     const seat = reg(new THREE.MeshStandardMaterial({ color: "#efe7d8", roughness: 0.95 }));
@@ -368,7 +368,7 @@ Object.assign(CATALOGUE, {
     const th = reg(new THREE.MeshStandardMaterial({ color: "#e9e3d3", roughness: 1 })), roll = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), th);
     roll.scale.set(1, 0.55, 1); roll.position.y = 0.42; g.add(shadow(roll)); } },
   mirror: { label: "Floor mirror (oak)", w: 60, d: 8, col: "#c48c57", build(g, m) {
-    const glass = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 }));   // v32: was black (metal with nothing to reflect)
+    const glass = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 }));   // was black (metal with nothing to reflect)
     const f = new THREE.Group(); lb(f, 0, 0, 0, 60, 170, 3, m); const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 1.62), glass); gl.position.set(0, 0.85, 0.016); f.add(gl);
     f.rotation.x = -0.12; f.position.z = 0.04; g.add(f); } },
   lantern: { label: "Lantern and candles", w: 25, d: 25, col: "#1f1f21", build(g, m) {
@@ -377,7 +377,7 @@ Object.assign(CATALOGUE, {
     const wax = reg(new THREE.MeshStandardMaterial({ color: "#f3ecdc", roughness: 0.8, emissive: "#ffb35a", emissiveIntensity: 0.15 }));
     const c = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.2, 16), wax); c.position.y = 0.115; g.add(c); } },
 });
-/* V3.83 (N140): each piece in what it's made of (oak, cloth, rattan, metal, ceramic), its colour still its own; no new shader */
+/* N140: each piece in what it's made of (oak, cloth, rattan, metal, ceramic), its colour still its own; no new shader */
 const SURF = { armchair: "cloth", sidetable: "oak", plant: "ceramic", bookcase: "oak", beanbag: "cloth", footstool: "cloth", cushion: "cloth", crate: "oak",
   rattan: "weave", ladder: "oak", bench: "oak", arclamp: "metal", vase: "ceramic", pouffe: "knit", basket: "weave", mirror: "oak", lantern: "metal" };
 const SURF_P = { oak: { map: OAK_TEX, roughness: 0.55 }, cloth: { roughness: 0.95, bumpMap: HESSIAN, bumpScale: 0.6 }, knit: { roughness: 0.95, bumpMap: HESSIAN, bumpScale: 1.2 },
@@ -407,7 +407,7 @@ function hitSurface(e) {
   for (const h of ray.intersectObjects([shell, fixtures, ...Object.values(G)], true)) {
     if (!shown(h.object)) continue;
     const m = h.object.material; if (!m || Array.isArray(m)) return null;
-    if (m.userData && m.userData.ratio !== undefined) { const ch = m.userData.ch; return ch === "ceil" ? "ceil" : ch === "trim" ? "skirt" : ch.startsWith("w:") ? ch : "walls"; }   // v38: a wall by name
+    if (m.userData && m.userData.ratio !== undefined) { const ch = m.userData.ch; return ch === "ceil" ? "ceil" : ch === "trim" ? "skirt" : ch.startsWith("w:") ? ch : "walls"; }   // a wall by name
     return null;                                   // something else is in front
   }
   return null;
@@ -423,23 +423,23 @@ function clampItem(it, x, z, rot) {
   x = Math.min(Math.max(x, hx), R.W - hx);
   const zmax = zmaxAt(x, hx);
   z = Math.min(Math.max(z, R.WINDOW_Z + hz), zmax - hz);
-  if (x - hx < SNAP) x = hx; else if (R.W - hx - x < SNAP) x = R.W - hx;   // v19: within 5 cm of a wall, it goes flush against it
+  if (x - hx < SNAP) x = hx; else if (R.W - hx - x < SNAP) x = R.W - hx;   // within 5 cm of a wall, it goes flush against it
   if (z - hz - R.WINDOW_Z < SNAP) z = R.WINDOW_Z + hz; else if (zmax - hz - z < SNAP) z = zmax - hz;
   return { x: Math.round(x), z: Math.round(z) };
 }
-const SNAP = 15;   // v27: within 15 cm of a wall it goes flush (was 5): "make it easier to clip an item somewhere like a wall"
+const SNAP = 15;   // within 15 cm of a wall it goes flush (was 5): "make it easier to clip an item somewhere like a wall"
 function wallsTouched(it, p) {   // which walls a piece is flush against now
   const { hx, hz } = halfOf(it, p.rot), zmax = zmaxAt(p.x, hx);
   return { x0: p.x - hx < 1.5, xW: R.W - p.x - hx < 1.5, zmin: p.z - hz - R.WINDOW_Z < 1.5, zmax: zmax - p.z - hz < 1.5 };
 }
-function turnItem(id, step) {    // v27: a turn keeps a piece against whichever walls it was against
+function turnItem(id, step) {    // a turn keeps a piece against whichever walls it was against
   const it = MOV[id], p = spotOf(id), on = wallsTouched(it, p), rot = ((p.rot + step) % 360 + 360) % 360, { hx, hz } = halfOf(it, rot);
   let x = p.x, z = p.z;
   if (on.x0) x = hx; if (on.xW) x = R.W - hx;
   if (on.zmin) z = R.WINDOW_Z + hz; if (on.zmax) z = zmaxAt(x, hx) - hz;
   const c = clampItem(it, x, z, rot); setLayout(id, { rot, x: c.x, z: c.z });
 }
-function backToWall(id) {       // v27: to the nearest wall, its back to it (a piece's back is its -z side: the armchair's back, the bookcase's back panel)
+function backToWall(id) {       // to the nearest wall, its back to it (a piece's back is its -z side: the armchair's back, the bookcase's back panel)
   const it = MOV[id], p = spotOf(id), h0 = halfOf(it, p.rot);
   const walls = [{ d: p.x - h0.hx, rot: 270, k: "x0" }, { d: R.W - p.x - h0.hx, rot: 90, k: "xW" },
                  { d: p.z - h0.hz - R.WINDOW_Z, rot: 0, k: "zmin" }, { d: zmaxAt(p.x, h0.hx) - p.z - h0.hz, rot: 180, k: "zmax" }];
@@ -465,7 +465,7 @@ function select(id) {
   if (id) { const h = qs("#r3d-edithint"); if (h) h.hidden = true; }
   editPanel(); dirty(); if (!ovRaf) selOverlay();
 }
-const TH = qs("#r3d-turnh"), SM = qs("#r3d-selmeas"); let ovRaf = 0, turnDrag = null;   // V3.87 (N145): the piece's size over it and a turn handle: 15° a step, the way the finger goes
+const TH = qs("#r3d-turnh"), SM = qs("#r3d-selmeas"); let ovRaf = 0, turnDrag = null;   // N145: the piece's size over it and a turn handle: 15° a step, the way the finger goes
 function scrOf(v, r) { const q = v.clone().project(camera); return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height, q.z]; }
 function selOverlay() {
   ovRaf = 0; if (!TH || !SM) return;
@@ -527,7 +527,7 @@ function editPanel() {
   if (!selId) return;
   const it = MOV[selId], L = S.layout[selId] || {};
   qs("#r3d-selname").textContent = it.label;
-  qs("#r3d-selsize").textContent = it.w && it.d ? `${Math.round(it.w)} × ${Math.round(it.d)} cm` : "";   // v19: its footprint
+  qs("#r3d-selsize").textContent = it.w && it.d ? `${Math.round(it.w)} × ${Math.round(it.d)} cm` : "";   // its footprint
   qsa("[data-sel=copy]").forEach(b => b.hidden = !it.added);
   qs("#r3d-swatches").hidden = true;
   qsa("[data-sel=turn],[data-sel=turn45],[data-sel=turn15],[data-sel=wall]").forEach(b => b.hidden = !!it.lamp || !!it.fixed);
@@ -540,9 +540,9 @@ function setEdit(on) {
   S.edit = on; root.classList.toggle("editing", on);
   qs("#r3d-editbtn").setAttribute("aria-pressed", String(on));
   qs("#r3d-editbar").hidden = !on;
-  if (on && NOWV) nowMode(false);   // V3.90: Edit works on your plan
-  if (on) { const h = qs("#r3d-edithint"); if (h && !store.get("mw-edithint", false)) { h.hidden = false; store.set("mw-edithint", true); } }   // V3.87 (N145): the hint once a device
-  if (on) { preEditView = S.view; if (!(VIEWS[S.view] || {}).above) setView("room"); const pn = document.getElementById("r3d-panel"); if (pn) pn.hidden = true; closePop(); }   // v21: edit from the whole room, cut away (v25: the Tools panel steps aside)
+  if (on && NOWV) nowMode(false);   // Edit works on your plan
+  if (on) { const h = qs("#r3d-edithint"); if (h && !store.get("mw-edithint", false)) { h.hidden = false; store.set("mw-edithint", true); } }   // N145: the hint once a device
+  if (on) { preEditView = S.view; if (!(VIEWS[S.view] || {}).above) setView("room"); const pn = document.getElementById("r3d-panel"); if (pn) pn.hidden = true; closePop(); }   // edit from the whole room, cut away (v25: the Tools panel steps aside)
   else { select(null); qs("#r3d-addlist").hidden = true; if (preEditView && preEditView !== S.view) setView(preEditView); }
   dirty();
 }
@@ -550,7 +550,7 @@ function addList() {
   qs("#r3d-addlist").innerHTML = outList().map(([k, n]) => `<button type="button" class="chip" data-outback="${k}">↩ ${n}</button>`).join("")
     + Object.entries(CATALOGUE).map(([k, c]) => `<button type="button" class="chip" data-add="${k}">${c.label}</button>`).join("");
 }
-/* V3.75: any piece can be taken out (its card, Edit) and put back (Room → Taken out, + Add, the toast's Put back): S.layout[id].off,
+/* any piece can be taken out (its card, Edit) and put back (Room → Taken out, + Add, the toast's Put back): S.layout[id].off,
    or S.sugg / S.ideas off kept in S.gone; an added piece goes for good */
 function outList() {   // [["mov:id" | "sugg:k" | "idea:k", its name]]: what's out of the room now
   const L = Object.values(MOV).filter(it => !it.added && (S.layout[it.id] || {}).off && (!it.when || it.when())).map(it => ["mov:" + it.id, it.label.replace(/ \(suggested\)$/, "")]);
@@ -586,7 +586,7 @@ function outRow() {   // Room → Taken out: shown only while something is
   row.hidden = !L.length;
   l.innerHTML = L.map(([k, n]) => `<button type="button" class="chip" data-outback="${k}">↩ ${n}</button>`).join("") + (L.length > 1 ? '<button type="button" class="chip" data-outback="all">Put all back</button>' : "");
 }
-/* V3.75: a nudge, 5 cm a tap (1 with Shift), along the wall nearest the arrow's way on screen */
+/* a nudge, 5 cm a tap (1 with Shift), along the wall nearest the arrow's way on screen */
 function nudge(id, dir, fine) {
   const it = MOV[id]; if (!it || it.fixed) return;
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; if (f.lengthSq() < 1e-6) f.set(0, 0, -1); f.normalize();
@@ -598,7 +598,7 @@ function nudge(id, dir, fine) {
   if (it.lamp) { built.lamp = null; applyState(); select(id); } else { placeAll(); store.set(KEY, S); }
   dirty();
 }
-/* V3.07: a press on a piece is caught before the orbit (root, capture); near the selected piece it grabs it unless another standing
+/* a press on a piece is caught before the orbit (root, capture); near the selected piece it grabs it unless another standing
    piece is under the pointer; a drag off the pieces still moves the view */
 const boxOf = id => new THREE.Box3().setFromObject(MOV[id].pivot);
 function grabbed(e) {
@@ -619,7 +619,7 @@ root.addEventListener("pointerdown", e => {
   if (!id) return;
   if (id !== selId) select(id);
   const it = MOV[id], p = spotOf(id), f = floorAt(e);
-  if (!f || it.fixed) { downXY = null; return; }        // v27: built-in pieces are selected, not dragged (and the tap isn't a wall's)
+  if (!f || it.fixed) { downXY = null; return; }        // built-in pieces are selected, not dragged (and the tap isn't a wall's)
   drag = { id, dx: p.x - f.x, dz: p.z - f.z, x0: p.x, z0: p.z, moved: false, before: histNow() };
   e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
 }, true);
@@ -647,8 +647,8 @@ function endDrag(e) {
 canvas.addEventListener("pointerup", endDrag);
 canvas.addEventListener("pointercancel", () => { if (drag) { drag = null; placeAll(); } });
 qs("#r3d-editbtn").addEventListener("click", () => setEdit(!S.edit));
-qs("#r3d-editdone")?.addEventListener("click", () => setEdit(false));   // v26: a way out of Edit room with the Tools panel shut
-qs("#r3d-addfrom")?.addEventListener("click", () => {   // v26: Extras' "Add a piece of furniture": Edit room, its list open
+qs("#r3d-editdone")?.addEventListener("click", () => setEdit(false));   // a way out of Edit room with the Tools panel shut
+qs("#r3d-addfrom")?.addEventListener("click", () => {   // Extras' "Add a piece of furniture": Edit room, its list open
   if (window.DemmaTools) window.DemmaTools.close(); if (!S.edit) setEdit(true); addList(); qs("#r3d-addlist").hidden = false; });
 qs(".r3d-edit").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || b.closest("#r3d-sel") || b.id === "r3d-editbtn") return;
@@ -660,7 +660,7 @@ qs(".r3d-edit").addEventListener("click", e => {
     pushUndo();
     S.added.forEach(a => { const it = MOV[a.id]; if (it) { movers.remove(it.pivot); delete MOV[a.id]; } }); S.added = []; S.layout = {};
     select(null); built.lamp = null; applyState(); return; }
-  if (b.dataset.outback) { qs("#r3d-addlist").hidden = true; const [kind, id] = b.dataset.outback.split(":"); if (kind === "mov" && MOV[id]) setTimeout(() => select(id), 0); return; }   // V3.75: put back (root's click), then picked
+  if (b.dataset.outback) { qs("#r3d-addlist").hidden = true; const [kind, id] = b.dataset.outback.split(":"); if (kind === "mov" && MOV[id]) setTimeout(() => select(id), 0); return; }   // put back (root's click), then picked
   if (b.dataset.add) {
     const t = controls.target, c = clampItem(CATALOGUE[b.dataset.add], -t.x / M, Math.min(t.z / M, -40), 0);
     const a = { id: "a" + Date.now().toString(36), type: b.dataset.add, x: c.x, z: c.z };
@@ -679,16 +679,16 @@ qs("#r3d-sel").addEventListener("click", e => {
   if (k === "done") { select(null); return; }
   if (!selId) return;
   const it = MOV[selId];
-  if (k === "remove") { takeOut("mov:" + selId); return; }                                          // V3.75: listed in Room → Taken out, the toast puts it back
-  if (/^n[lrud]$/.test(k)) { nudge(selId, k[1], e.shiftKey); return; }                                 // V3.75: 5 cm a tap
+  if (k === "remove") { takeOut("mov:" + selId); return; }                                          // listed in Room → Taken out, the toast puts it back
+  if (/^n[lrud]$/.test(k)) { nudge(selId, k[1], e.shiftKey); return; }                                 // 5 cm a tap
   if (k === "turn" || k === "turn45" || k === "turn15" || k === "wall" || k === "copy") pushUndo();
-  if (k === "copy" && it.added) {     // v19: another of the same, a little way off, turned and coloured the same
+  if (k === "copy" && it.added) {     // another of the same, a little way off, turned and coloured the same
     const src = S.added.find(a => a.id === selId), p = spotOf(selId), L = S.layout[selId] || {}, c = clampItem(it, p.x + 25, p.z + 25, p.rot);
     const a = { id: "a" + Date.now().toString(36), type: src.type, x: c.x, z: c.z };
     addThing(a); setLayout(a.id, { rot: p.rot, col: L.col }); placeAll(); store.set(KEY, S); select(a.id); applyState(); return;
   }
-  if (k === "turn" || k === "turn45") { turnItem(selId, k === "turn" ? 90 : 45); placeAll(); store.set(KEY, S); }   // v27: a quarter turn, or an eighth
-  if (k === "turn15") { turnItem(selId, e && e.shiftKey ? 5 : 15); placeAll(); store.set(KEY, S); }                  // v38: finer, 5° with Shift
+  if (k === "turn" || k === "turn45") { turnItem(selId, k === "turn" ? 90 : 45); placeAll(); store.set(KEY, S); }   // a quarter turn, or an eighth
+  if (k === "turn15") { turnItem(selId, e && e.shiftKey ? 5 : 15); placeAll(); store.set(KEY, S); }                  // finer, 5° with Shift
   if (k === "wall") { backToWall(selId); placeAll(); store.set(KEY, S); }
 });
 qs("#r3d-selcol").addEventListener("pointerdown", () => { if (selId) pushUndo(); });   // one undo step per colour pick
@@ -700,18 +700,18 @@ qs("#r3d-selcol").addEventListener("input", e => {
   else if (selId) { setLayout(selId, { col: v }); placeAll(); }
   store.set(KEY, S); dirty();
 });
-let ldb = null, sharedDoc = null, sharing = Promise.resolve();   // v19: one layout for both of you, kept in the plan page's shared database (only where the page has one)
+let ldb = null, sharedDoc = null, sharing = Promise.resolve();   // one layout for both of you, kept in the plan page's shared database (only where the page has one)
 (async () => {
   try { ldb = (window.sharedStore && window.sharedStore.use) ? await window.sharedStore.use("db") : null; } catch (e) { ldb = null; }
   if (!ldb) return;
   qsa(".r3d-share").forEach(b => b.hidden = false);
-  if (qs("#r3d-picksave")) qs("#r3d-picksave").hidden = false;   // v22: picks can be saved for the next round
+  if (qs("#r3d-picksave")) qs("#r3d-picksave").hidden = false;   // picks can be saved for the next round
   ldb.doc("layouts/shared").onSnapshot(snap => { sharedDoc = snap.exists ? snap.data() : null; shareStatus(); }, () => { qsa(".r3d-share").forEach(b => b.hidden = true); });
-  ldb.collection("setups").onSnapshot(snap => {   // v52: the plans saved for us, to open again
+  ldb.collection("setups").onSnapshot(snap => {   // the plans saved for us, to open again
     snap.docChanges().forEach(ch => { if (ch.type === "removed") delete SETUPS[ch.doc.id]; else SETUPS[ch.doc.id] = ch.doc.data(); });
     drawSetups(); }, () => {});
 })();
-const SETUPS = {};   // v52: Your saved plans: each one saved for us (Save my plan, then Save for us), newest first, opens the room just as it was saved
+const SETUPS = {};   // Your saved plans: each one saved for us (Save my plan, then Save for us), newest first, opens the room just as it was saved
 function drawSetups() {
   const box = qs("#r3d-setups"); if (!box) return;
   const L = Object.entries(SETUPS).filter(([, d]) => d && d.look).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 8);
@@ -737,13 +737,13 @@ function shareLayout() {
   sharing = sharing.then(() => ldb.doc("layouts/shared").set(body)).then(() => { st.textContent = "Saved: you'll both see this layout under “Use the shared layout”."; },
     e => { st.textContent = e && e.code === "invalid_argument" ? "This view can't save (read-only)." : "Couldn't save. Try again in a moment."; });
 }
-/* v22: "Your picks": the ideas, suggestions and decor switched on, their rough cost added up, copied or saved as a note */
+/* "Your picks": the ideas, suggestions and decor switched on, their rough cost added up, copied or saved as a note */
 const PD = (() => { try { return JSON.parse(document.getElementById("picks-data").textContent); } catch (e) { return { ideas: {}, sugg: {}, decor: {} }; } })();
 function picks() {
   const items = [];
   for (const [k, on] of Object.entries(S.ideas)) if (on && PD.ideas[k]) items.push({ kind: "Idea", name: PD.ideas[k][0], lo: PD.ideas[k][1], hi: PD.ideas[k][2], plan: !!DEF.ideas[k] });
   for (const [k, on] of Object.entries(S.sugg)) if (on && PD.sugg[k]) {
-    const ver = PD.svar && PD.svar[k] && PD.svar[k][svarOf(k)];   // v28: which version
+    const ver = PD.svar && PD.svar[k] && PD.svar[k][svarOf(k)];   // which version
     items.push({ kind: "Suggestion", name: PD.sugg[k][0] + (ver ? ` (${ver.toLowerCase()})` : ""), lo: PD.sugg[k][1], hi: PD.sugg[k][2],
                  plan: !!DEF.sugg[k] && svarOf(k) === ((DEF.svar || {})[k] || SVAR[k]?.[0][0]) }); }
   for (const k of Object.keys(DEF.decor)) if (S.decor[k] !== DEF.decor[k] && PD.decor[k]) {
@@ -774,9 +774,9 @@ qs("#r3d-picksave")?.addEventListener("click", () => {
   ldb.doc("layouts/picks").set(JSON.parse(JSON.stringify({ items, text: pickText(items), at: new Date().toISOString() })))
     .then(() => { st.textContent = "Saved for the next round."; }, e => { st.textContent = e && e.code === "invalid_argument" ? "This view can't save (read-only)." : "Couldn't save. Try again in a moment."; });
 });
-let glLost = false;   // v18, v35: a lost graphics context comes back in Fast where it was, no reload; the button stays if it doesn't
+let glLost = false;   // a lost graphics context comes back in Fast where it was, no reload; the button stays if it doesn't
 canvas.addEventListener("webglcontextlost", e => {
-  e.preventDefault(); glLost = true; if (!BIG_GPU) { S.quality = "fast"; S.picked = true; store.set(KEY, S); }   // V2.25: a real card comes back in HD
+  e.preventDefault(); glLost = true; if (!BIG_GPU) { S.quality = "fast"; S.picked = true; store.set(KEY, S); }   // a real card comes back in HD
   msg.hidden = false; root.classList.remove("ready");
   msg.innerHTML = `The 3D room ran out of graphics memory; bringing it back${BIG_GPU ? "" : " in Fast"}… <button type="button" class="btn" onclick="location.reload()">Reload it</button>`;
   noteError("context", "WebGL context lost");
