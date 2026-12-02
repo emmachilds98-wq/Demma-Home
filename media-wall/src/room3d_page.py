@@ -80,7 +80,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-act .acts button[aria-pressed=true] { background: var(--ink); color: var(--cream); }
 .r3d-act .acts { max-height: min(56vh, 420px); overflow-y: auto; }
 .r3d-act .acts button.sm { flex: 1 1 calc(33.3% - 6px); }
-.r3d-act .acts button.q { flex: 1 1 calc(25% - 6px); padding: 0; font-size: var(--fs-xl); }
+.r3d-act .acts button.q { flex: 0 0 48px; padding: 0; font-size: var(--fs-xl); }
 .r3d-actsep { flex: 1 1 100%; margin: 6px 0 -2px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
 .r3d-act.above::before { top: auto; bottom: -7px; }
 .r3d-act.beside::before { top: var(--ay, 50%); left: auto; right: -7px; transform: translateY(-50%) rotate(45deg); }   /* V3.88 (N146): beside the piece, its arrow at it */

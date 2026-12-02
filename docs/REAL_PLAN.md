@@ -292,3 +292,17 @@ each PR shows a `?perf` Copy before and after. Claim each row first (`tools/clai
 | N344 | **S7 Option: three hints on a first visit.** Walk in, tap a wall, open Plan; once | `room3d_page.py` | Emma picks | Open |
 
 Section 32's open rows go with the streams: N259 (its rest) and N260 S3; N262, N263 (first) and N267 S5; N270, N274, N275 wait on Emma.
+
+## 37. Easier to use (2 Dec 2026, V5.09)
+Emma, 2 Dec: "Do a scan of how the ui is structured and used to perform all functions. Improve and make it easier to use wherever you can."
+The scan (a phone at 393 × 852 and a PC at 1440 × 900): the brand and its gear (Settings), Plan · Build · Buy (the phone's dock Plan), the
+floors and rooms pills and ⋯, the dock (View, Room or Garden, Look, Measure, Edit in the living room), Be there, the stick, cards (three
+buttons, the rest under More), Ideas. What got in the way, and the fix:
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N360 | **The cards' ‹ › small.** They took two of a card's three buttons (Ideas: Back to mine was hidden under More); a toast repeated the set-up the card and its banner name | `16_cards.js`, `24_ideas.js`, `room3d_page.py` | | Claimed (`claude/project-thread-xpv1ns`) |
+| N361 | **⋯ and Settings tidy.** Hide labels in ⋯ shows only its icon; Settings repeats it (Labels Show · Hide); Keys shows on a phone | `room3d_page.py` | N360 | Open |
+| N362 | **A room's lights one tap away.** The room card's first three: Ideas, Add a piece, Lights (the hall's light options there); Your own piece under More | `25_dock.js` | N360 | Open |
+| N363 | **Labels inside the screen.** A label past the screen's edge is cut ("…arden") | `15_tour_link_stickers.js` | | Open |
+| N364 | **N330's colours as variables** (left by the hall light thread): the same look | `page.css`, `room3d_page.py` | | Open |
