@@ -78,7 +78,7 @@ def main(argv):
     git("commit", "-qam", f"{row} (claimed)\n\nClaimed with tools/claim.py on {branch}.")
     git("push", "-q", "-u", "origin", branch)
     if shutil.which("gh"):
-        # N372: REST, not `gh pr create` (GraphQL, which cloud sessions refuse)
+        # N375: REST, not `gh pr create` (GraphQL, which cloud sessions refuse)
         r = subprocess.run(["gh", "api", f"repos/{repo_slug()}/pulls", "-f", "base=main", "-f", f"head={branch}", "-f", f"title={row} (claimed)",
                             "-F", "draft=true", "-f", f"body=Claims {row} (docs/REAL_PLAN.md). The row is built on this branch; this PR becomes its PR.",
                             "--jq", ".html_url"], cwd=ROOT, capture_output=True, text=True)

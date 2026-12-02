@@ -5,7 +5,7 @@ python3 tools/ship.py "one line, in the client's words" [--pr N] [--version 5.00
 
 1. Merge origin/main into the branch (a conflict only in the version lines takes main's; any other stops: fix it, commit, run again).
 2. The next free version: main's VERSION + 0.01 (4.62 → 4.63).
-3. VERSION and one HISTORY line (N372: nothing else, so no other doc's line clashes between branches).
+3. VERSION and one HISTORY line (N375: nothing else, so no other doc's line clashes between branches).
 4. checks.py --quick and privacy_check.py; stops if either fails.
 5. One commit "V4.63: words", pushed; then the branch's PR (--pr, or the open PR for this branch) marked ready and merged through
    `gh api` (REST: cloud sessions refuse `gh pr`). If main moved meanwhile, it starts again (up to 3 times). Without gh it prints
@@ -49,7 +49,7 @@ def write_lines(v, words):
 
 
 def merge_pr(pr, branch):
-    """N372: the PR marked ready and merged with REST calls only (`gh pr` needs GraphQL, which cloud sessions refuse). None when merged."""
+    """N375: the PR marked ready and merged with REST calls only (`gh pr` needs GraphQL, which cloud sessions refuse). None when merged."""
     slug = repo_slug()
     if not slug:
         return "no GitHub remote"

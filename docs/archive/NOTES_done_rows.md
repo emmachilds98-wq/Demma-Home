@@ -1,4 +1,4 @@
-# Notes for rows long done (moved from `docs/NOTES.md` by N371, 2 Dec 2026)
+# Notes for rows long done (moved from `docs/NOTES.md` by N374, 2 Dec 2026)
 
 ### Section 30, Emma's notes on V4.54 (V4.56)
 - **Seeing down a flight (N238):** a flight that "can't be seen" though its treads are drawn: check the sightline before the culling. With

@@ -468,7 +468,7 @@ The old rounds, one line each, oldest first (they were the repo `DIY`; every com
 - **V4.64** (24 Nov 2026): N249, N251: the shared docs are the lead's; the shop catalogues in house/data
 - **V4.65** (24 Nov 2026): N252: main's last CI in the handover; branches.py
 
-## V4.66 to V4.129, one line each (moved from `docs/HISTORY.md` by N371, 2 Dec 2026)
+## V4.66 to V4.129, one line each (moved from `docs/HISTORY.md` by N374, 2 Dec 2026)
 
 - **V4.66** (24 Nov 2026): N250: a start a new team can read (one Start pointer, one Now block, the old plans archived)
 - **V4.67** (24 Nov 2026): the finish code made simpler: one table for the slots, one card kit, a wall's card one chip row, plainer words

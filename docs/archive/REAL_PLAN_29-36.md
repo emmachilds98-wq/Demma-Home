@@ -1,4 +1,4 @@
-# Real plan, sections 29–36 (23–27 Nov 2026), archived 2 Dec 2026 (N371)
+# Real plan, sections 29–36 (23–27 Nov 2026), archived 2 Dec 2026 (N374)
 
 Whole, as they were. The rows still open are copied to `docs/REAL_PLAN.md`'s "Open rows"; their state there is the live one.
 

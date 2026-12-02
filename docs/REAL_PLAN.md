@@ -73,6 +73,6 @@ No look, light or furniture changes.
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N371 | **Lean docs to start from.** A new thread read about 270 KB of docs before working. HANDOVER one page (read-first order, how work runs); REAL_PLAN's sections 29–36 archived whole with their open rows kept here; HISTORY from V5 (older in the archive); NOTES' long-done row notes, REVIEW and the hall light plan archived | `docs/` | | Done at merge |
-| N372 | **No version-line clashes, PRs from cloud sessions.** `ship.py` wrote STATE's and HANDOVER's version lines, so every branch touched them; now only `VERSION` and one HISTORY line. `claim.py` and `ship.py` open, ready and merge PRs with `gh api` (REST): `gh pr` needs GraphQL, which cloud sessions refuse | `tools/ship.py`, `tools/claim.py` | | Done at merge |
+| N374 | **Lean docs to start from.** A new thread read about 270 KB of docs before working. HANDOVER one page (read-first order, how work runs); REAL_PLAN's sections 29–36 archived whole with their open rows kept here; HISTORY from V5 (older in the archive); NOTES' long-done row notes, REVIEW and the hall light plan archived | `docs/` | | Done at merge |
+| N375 | **No version-line clashes, PRs from cloud sessions.** `ship.py` wrote STATE's and HANDOVER's version lines, so every branch touched them; now only `VERSION` and one HISTORY line. `claim.py` and `ship.py` open, ready and merge PRs with `gh api` (REST): `gh pr` needs GraphQL, which cloud sessions refuse | `tools/ship.py`, `tools/claim.py` | | Done at merge |
 
