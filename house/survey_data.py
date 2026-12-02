@@ -327,9 +327,9 @@ HALL_LIGHT = dict(arm=75.4, angles=(180.0, 45.0), drop=10.2, step=2, steps=3, sr
 HALL_LIGHTS = dict(
     corduo=dict(x=345.0, gap=16.0, under=10.0, z=(80.0, 395.0), cups=((105.0, 0.0, "x"), (175.0, 30.0, "x"), (245.0, 30.0, "x"),
                 (320.0, 35.0, "x"), (390.0, 25.0, "z")), cup=(2.9, 12.4), at=(345.0, 237.0), drop=14.0, lux=0.9,
-                src="Paulmann 94468 (Cup spot) and the CorDuo sets (94465 etc.) + E (the run and the aims)"),
+                set="Cup Basic Set GU5.3, 5 cups, chrome matt (94465, about £100)", src="Paulmann 94465, Emma's pick (2 Dec) + E (the run and the aims)"),
     rotabar=dict(at=(342.0, 235.0), size=(37.0, 43.0, 6.0), turn=0.0, strips=(30.0, 0.0, 0.0, 30.0), drop=6.0, lux=0.5,
-                 src="Purry Home, 360 Rotatable light bar (43 37 6 cm, 4 m) + E (the strips' layout, the point moved)"))
+                 src="Purry Home, 360 Rotatable light bar (43 37 6 cm; 4 m of strip in all, Emma 2 Dec) + E (the strips' layout, the point moved)"))
 # N349: the hall's lamps (options): on the bench's tall cube by the mirror, the Akari 1A (Vitra, about 23 Ø × 34) or the cordless Bellhop
 # (Flos, 12.5 Ø × 21); on the party wall just past the mirror over the socket (E: z 302, 180 up), the Anglepoise Type 75 Mini wall
 # light, its head turned back along the corridor. at (x, z, y up from the floor); lit only by a glow (no new light: the speed budget).
