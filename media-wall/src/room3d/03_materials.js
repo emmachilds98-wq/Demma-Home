@@ -1,13 +1,13 @@
 /* ---------------------------------------------------------------- materials */
 const MATS = [];
-/* v21: the cutaway: from above, what stands along the wall nearest the camera is cut off above CUT_H (both planes must agree:
+/* the cutaway: from above, what stands along the wall nearest the camera is cut off above CUT_H (both planes must agree:
    clipIntersection); updateCut() moves plane 0. */
 const CUT_H = 95, CUT_IN = 32;
 const CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e3), new THREE.Plane(new THREE.Vector3(0, -1, 0), CUT_H * 0.01)];
 const clipMat = m => { m.clippingPlanes = CLIP; m.clipIntersection = true; m.clipShadows = true; return m; };
-const glassLive = m => { if (m.transmission > 0) { m.userData.trans = m.transmission; m.transmission = 0; } return m; };   // v39: no live transmission (it draws the room twice a frame); still() puts it back for saved pictures
+const glassLive = m => { if (m.transmission > 0) { m.userData.trans = m.transmission; m.transmission = 0; } return m; };   // no live transmission (it draws the room twice a frame); still() puts it back for saved pictures
 const reg = m => (MATS.push(clipMat(glassLive(grassy(m)))), m);
-/* V2.68 (N22): every lawn without its repeat: a slow patchwork picks the photo or its larger turned copy, a slower one shades it; one
+/* N22: every lawn without its repeat: a slow patchwork picks the photo or its larger turned copy, a slower one shades it; one
    program ("grass"). N173: further off, the photo's average under a slower tone still */
 function grassy(m) {
   if (m.map && m.map.userData.weather) return weathered(m, m.map.userData.weather);
@@ -69,9 +69,9 @@ const lum = h => { const c = new THREE.Color(h); const o = {}; c.getHSL(o); retu
 const BASE_L = lum(R.PAINT_BASE);
 const paintMats = new Map();
 function paintHex() { return S.paint === "custom" ? S.custom : R.PAINTS[S.paint].hex; }
-/* v15: three paints: the walls, the ceiling, and the skirting with the door, its frame and the radiator ("match" = the walls' colour) */
+/* three paints: the walls, the ceiling, and the skirting with the door, its frame and the radiator ("match" = the walls' colour) */
 function chHex(ch) {
-  if (ch.startsWith("w:")) { const v = S.walls[ch.slice(2)]; if (/^#[0-9a-f]{6}$/i.test(v || "")) return v; }   // v38: one wall's own colour
+  if (ch.startsWith("w:")) { const v = S.walls[ch.slice(2)]; if (/^#[0-9a-f]{6}$/i.test(v || "")) return v; }   // one wall's own colour
   if (ch === "ceil" && S.ceil !== "match") return S.ceil;
   if (ch === "trim" && S.skirt !== "match") return S.skirt;
   return paintHex();
@@ -99,7 +99,7 @@ function paintGrain(sh) {
 function paintMat(ratio, eggshell, both, ch = "wall") {
   const k = ratio.toFixed(2) + (eggshell ? "e" : "") + (both ? "d" : "") + ch;
   // V2.2, the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": the walls flat emulsion, the ceilings artex
-  // N142 (V4.12): the eggshell boxes (the media wall's painted boards, the trim) the satin's fine strokes; the walls stay smooth
+  // N142: the eggshell boxes (the media wall's painted boards, the trim) the satin's fine strokes; the walls stay smooth
   const relief = eggshell ? (PHOTOS ? { normalMap: SATIN_NRM, normalScale: new THREE.Vector2(0.6, 0.6) } : {}) : ch !== "ceil" ? {} : PHOTOS ? { normalMap: ARTEX_NRM, normalScale: new THREE.Vector2(0.8, 0.8) } : { bumpMap: WALL_BUMP, bumpScale: 0.6 };
   if (!paintMats.has(k)) paintMats.set(k, reg(new THREE.MeshStandardMaterial({ color: paintColour(ratio, ch), roughness: eggshell ? 0.45 : 0.92,
     ...relief, side: both ? THREE.DoubleSide : THREE.FrontSide, userData: { ratio, ch } })));   // (buildGroup's panels: twoFaced, not both)
@@ -109,7 +109,7 @@ function paintMat(ratio, eggshell, both, ch = "wall") {
 }
 function repaint() { paintMats.forEach(m => m.color.copy(paintColour(m.userData.ratio, m.userData.ch))); reshadow(); }
 const KIND = {};
-/* v23: the stairs' side wall is brick (client): 0.6 m a repeat (GRAIN), eight 7.5 cm courses of 20 cm bricks, stretcher bond */
+/* the stairs' side wall is brick (client): 0.6 m a repeat (GRAIN), eight 7.5 cm courses of 20 cm bricks, stretcher bond */
 const BRICK_TEX = canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = "#cbbca6"; g.fillRect(0, 0, w, h);
   const r = rnd(17), ch = h / 8, bw = w / 3;
@@ -121,8 +121,8 @@ const BRICK_TEX = canvasTex(256, 256, (g, w, h) => {
 function kindOf(fill, flags, size) {
   if (fill === "glass") return "glass";
   if (fill === "art") return "art";
-  if (fill === "brick") return "brick";   // v23: the stairs' brick side wall
-  if ((flags || "").includes("s") && ((flags || "").includes("g") || OAKS.has(fill))) return "stairs";   // v26: the stairs' wood keeps its own colour
+  if (fill === "brick") return "brick";   // the stairs' brick side wall
+  if ((flags || "").includes("s") && ((flags || "").includes("g") || OAKS.has(fill))) return "stairs";   // the stairs' wood keeps its own colour
   if (PAINT_OLD.has(fill)) return "paint";
   if ((flags || "").includes("o")) return "trans";
   const c = new THREE.Color(fill), o = {}; c.getHSL(o);
@@ -130,7 +130,7 @@ function kindOf(fill, flags, size) {
   if ((flags || "").includes("g") || OAKS.has(fill)) return "oak";
   return o.l < 0.12 ? "dark" : "plain";
 }
-const OAK_RELIEF = () => PHOTOS ? { normalMap: OAK_NRM, normalScale: new THREE.Vector2(0.5, 0.5) } : { bumpMap: OAK_BUMP, bumpScale: 0.35 };   // V1.1: the veneer's own
+const OAK_RELIEF = () => PHOTOS ? { normalMap: OAK_NRM, normalScale: new THREE.Vector2(0.5, 0.5) } : { bumpMap: OAK_BUMP, bumpScale: 0.35 };   // the veneer's own
 function kindMat(kind) {
   if (KIND[kind]) return KIND[kind];
   const m = {
@@ -142,7 +142,7 @@ function kindMat(kind) {
     led: () => new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }),
     glass: () => new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.04, transmission: 0, transparent: true, opacity: 0.16, depthWrite: false }),
     art: () => new THREE.MeshStandardMaterial({ map: ART_TEX, roughness: 0.5 }),
-    brick: () => new THREE.MeshStandardMaterial({ map: BRICK_TEX, bumpMap: BRICK_TEX, bumpScale: 0.6, roughness: 0.92 }),   // V2.79: both faces in its shape (twoFaced)
+    brick: () => new THREE.MeshStandardMaterial({ map: BRICK_TEX, bumpMap: BRICK_TEX, bumpScale: 0.6, roughness: 0.92 }),   // both faces in its shape (twoFaced)
     trans: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, transparent: true, opacity: 0.85 }),
   }[kind]();
   return KIND[kind] = reg(m);
@@ -150,10 +150,10 @@ function kindMat(kind) {
 
 /* ---------------------------------------------------------------- geometry from the plan's records */
 const GRAIN = 0.6;   // metres of oak per texture repeat
-const fillCol = f => new THREE.Color(f === "glass" || f === "art" || f === "brick" ? "#ffffff" : f);   // v35: kinds, not colours (the console's "Unknown color" warnings)
+const fillCol = f => new THREE.Color(f === "glass" || f === "art" || f === "brick" ? "#ffffff" : f);   // kinds, not colours (the console's "Unknown color" warnings)
 function colAttr(geo, cols) { geo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3)); }
-const SOFT = new Set([R.SOFA_CORD[0]]);   // v15: the blue corduroy sofa, upholstered rather than boxy
-/* V3.86 (N139): your sofa upholstered as the sofa bed's (12's cushGeo): piped, swelling seats, plump backs; the cord at its old size */
+const SOFT = new Set([R.SOFA_CORD[0]]);   // the blue corduroy sofa, upholstered rather than boxy
+/* N139: your sofa upholstered as the sofa bed's (12's cushGeo): piped, swelling seats, plump backs; the cord at its old size */
 function softGeo(b) {
   const [, x, y, z, w, h, d, f] = b, seat = h <= 14, back = Math.min(w, d) <= 16 && h <= 32 && !seat;
   const g = seat ? cushGeo(w, h, d, 1.6, 0.9, 3.5, 0.25, { welt: 0.45, bottom: true }) : back ? cushGeo(w, h, d, 2.2, 1.4, 6, 0.25, { welt: 0.45 })
@@ -164,7 +164,7 @@ function softGeo(b) {
   for (let i = 0; i < col.count; i++) { const k = col.getX(i); col.setXYZ(i, c.r * k, c.g * k, c.b * k); }
   return g;
 }
-/* V1.1: a box with rounded edges (EDGE cm): faces stop short, strips and corner triangles join them with each face's normal, so light
+/* a box with rounded edges (EDGE cm): faces stop short, strips and corner triangles join them with each face's normal, so light
    rolls round the arris. 44 triangles; faces in BoxGeometry's order; sharp on a phone without a capable chip */
 const EDGE = SMALL && !GOOD_PHONE ? 0 : 0.35;
 function bevelBox(H, r) {            // H: half sizes (m); out: positions, normals and each vertex's face, three to a triangle
@@ -225,7 +225,7 @@ function boxLook(b) {                // the faces' colours (+x, -x, +y, -y, +z, 
   const span = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
   return { cols: [side, side, top, top, front, front], span, off: face => [((x * 7.3 + z * 3.1) % 1), ((y * 5.7 + face) % 1)] };
 }
-function roundGeo(b, r) {             // V1.1: boxGeo's box, its edges rounded (bevelBox), with the same colours and grain
+function roundGeo(b, r) {             // boxGeo's box, its edges rounded (bevelBox), with the same colours and grain
   const [, x, y, z, w, h, d] = b, W = Math.max(w, 0.05), Hh = Math.max(h, 0.05), D = Math.max(d, 0.05);
   const H = [W * M / 2, Hh * M / 2, D * M / 2], { pos, nrm, face } = bevelBox(H, r * M), L = boxLook(b);
   const AX = [[2, 1], [2, 1], [0, 2], [0, 2], [0, 1], [0, 1]], uvs = [], cols = [];   // each face's (u, v) axes, as the spans above
@@ -279,9 +279,9 @@ function buildGroup(items, name) {
     if (fill === "screen" || fill === null) continue;
     if (it[0] === "b") { kind = SOFT.has(fill) ? "fabric" : kindOf(fill, flags, Math.max(it[4], it[5], it[6])); geo = boxGeo(it); }
     else { kind = kindOf(fill, flags); geo = polyGeo(it); }
-    const high = it[0] === "p" && (Math.min(...it[1].filter((_, i) => i % 3 === 1)) >= R.CEIL - 0.5 || Math.min(...it[1].filter((_, i) => i % 3 === 2)) >= R.RECESS_Z + 0.5);   // V1.59: and a wall wholly past the room's back wall (the house has its own there)
+    const high = it[0] === "p" && (Math.min(...it[1].filter((_, i) => i % 3 === 1)) >= R.CEIL - 0.5 || Math.min(...it[1].filter((_, i) => i % 3 === 2)) >= R.RECESS_Z + 0.5);   // and a wall wholly past the room's back wall (the house has its own there)
     if (kind === "paint") {
-      const st = (flags || "").includes("s");   // V2.0: the stair wall past the room in the room's own stair-wall paint (its 2D shade drew a line part-way up the stairs)
+      const st = (flags || "").includes("s");   // the stair wall past the room in the room's own stair-wall paint (its 2D shade drew a line part-way up the stairs)
       const m = new THREE.Mesh(it[0] === "p" ? twoFaced(geo) : geo, paintMat((st && it[0] === "p" ? lum("#2d5a46") : lum(fill)) / BASE_L, it[0] === "b", false, st ? "w:stairs" : "wall"));
       shadow(m); (high ? above : grp).add(m); continue;
     }
@@ -290,13 +290,13 @@ function buildGroup(items, name) {
   }
   for (const b of Object.values(buckets)) {
     let geo = mergeGeometries(b.geos.map(g => g.index ? g.toNonIndexed() : g));
-    if (b.poly || b.kind === "brick") geo = twoFaced(geo);   // V2.79 (N27): both faces in the shape, the kind's own one-sided material
+    if (b.poly || b.kind === "brick") geo = twoFaced(geo);   // N27: both faces in the shape, the kind's own one-sided material
     const m = new THREE.Mesh(geo, kindMat(b.kind)); shadow(m, b.kind !== "glass" && b.kind !== "led");
     (b.high ? above : grp).add(m);
   }
   return grp;
 }
-/* V2.79 (N27): a two-sided panel as two one-sided copies (the turned copy first), so it shares the boxes' shaders in one draw */
+/* N27: a two-sided panel as two one-sided copies (the turned copy first), so it shares the boxes' shaders in one draw */
 function twoFaced(g) {
   const s = g.index ? g.toNonIndexed() : g, n = s.attributes.position.count, out = new THREE.BufferGeometry();
   for (const [k, a] of Object.entries(s.attributes)) {

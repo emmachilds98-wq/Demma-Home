@@ -1,6 +1,6 @@
 const HEDITS = {};     // V1 (Phase 3): the client's edits, {item id: {from: box, to: box, op?: the opening's old and new edges}}
 const mapAx = (v, f0, f1, t0, t1) => (f1 - f0 < 0.01 ? v + (t0 - f0) : t0 + (v - f0) * (t1 - t0) / (f1 - f0));
-/* V2.33: a quarter turn (E.turn, 1-3) about the new box's centre; a profile's extrusion changes axis (turnPrism) */
+/* a quarter turn (E.turn, 1-3) about the new box's centre; a profile's extrusion changes axis (turnPrism) */
 const turnBox = (b, cx, cz) => [cx - (b[5] - cz), b[1], cz + (b[0] - cx), cx - (b[2] - cz), b[4], cz + (b[3] - cx)].map(v => Math.round(v * 10) / 10);
 function editXf(E) {
   const f = editScale(E), q = (E.turn || 0) % 4; if (!q || E.removed) return f;
@@ -42,7 +42,7 @@ function followOps(b, ops) {   // a wall's pieces round an opening: their edges 
   return out || b;
 }
 function editedFloor(fk, F) {
-  F = withCatalogue(fk, F);   // V2.46 (N7): the pieces swapped and added (08_house_catalogue.js)
+  F = withCatalogue(fk, F);   // N7: the pieces swapped and added (08_house_catalogue.js)
   const tags = F.tags || [], ids = Object.keys(HEDITS).filter(id => tags.includes(id));
   if (!ids.length) return F;
   const xf = {}; ids.forEach(id => { xf[tags.indexOf(id)] = editXf(HEDITS[id]); });
@@ -58,14 +58,14 @@ function editedFloor(fk, F) {
     return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }); });
   const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HEDITS[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
   const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
-    const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // V1.50: a resized door swings from its hinge, its handle with it
+    const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // a resized door swings from its hinge, its handle with it
     const pv = f ? f([P.pivot[0], P.pivot[1], P.pivot[2], P.pivot[0], P.pivot[1], P.pivot[2]]) : null;
     parts[k] = Object.assign({}, P, { boxes: pb, bt: pt }, f ? { pivot: pv.slice(0, 3), prisms: (P.prisms || []).map(Q => mapPrism(Q, f)) } : {}); }
-  const shade = (F.shade || []).map(q => { const f = xf[q[0]]; if (!f) return q; const b = f([q[1], q[5], q[2], q[3], q[5] + q[6], q[4]]);   // V2.52: a piece's shade goes with it
+  const shade = (F.shade || []).map(q => { const f = xf[q[0]]; if (!f) return q; const b = f([q[1], q[5], q[2], q[3], q[5] + q[6], q[4]]);   // a piece's shade goes with it
     return b && [q[0], b[0], b[2], b[3], b[5], q[5], b[4] - b[1]]; }).filter(Boolean);
   return Object.assign({}, F, { boxes, bt, lathes, prisms, parts, shade });
 }
-function turnPrism(P, cx, cz) {   // V2.33: a profile turned a quarter about (cx, cz)
+function turnPrism(P, cx, cz) {   // a profile turned a quarter about (cx, cz)
   const rx = (x, z) => [cx - (z - cz), cz + (x - cx)];
   if (P.axis === "y") return Object.assign({}, P, { pts: P.pts.map(([u, w]) => rx(u, w)) });
   if (P.axis === "x") { const [za, zb] = [cz + (P.a - cx), cz + (P.b - cx)]; return Object.assign({}, P, { axis: "z", a: Math.min(za, zb), b: Math.max(za, zb), pts: P.pts.map(([u, w]) => [cx - (u - cz), w]) }); }
@@ -80,9 +80,9 @@ function mapPrism(P, f) {
     const pts = P.pts.map(([u, w]) => { const q = P.axis === "x" ? f([0, w, u, 0, w, u]) : f([u, w, 0, u, w, 0]); return P.axis === "x" ? [q[2], q[1]] : [q[0], q[1]]; });
     const ab = P.axis === "x" ? f([P.a, 0, 0, P.b, 0, 0]) : f([0, 0, P.a, 0, 0, P.b]); return Object.assign({}, P, { pts, a: P.axis === "x" ? ab[0] : ab[2], b: P.axis === "x" ? ab[3] : ab[5] });
 }
-/* V1.50: tap a piece in the house and change its size; the changes are Measure's "edits" rows ({item, field, value}), with
+/* tap a piece in the house and change its size; the changes are Measure's "edits" rows ({item, field, value}), with
    tools/pull_edits.py's arithmetic */
-const PICK = {}, PARTED = new Set();   // V2.33: pieces with a part that swings or lifts (they don't turn)
+const PICK = {}, PARTED = new Set();   // pieces with a part that swings or lifts (they don't turn)
 const wbox = b => new THREE.Box3(new THREE.Vector3(-b[3] * M, b[1] * M, b[2] * M), new THREE.Vector3(-b[0] * M, b[4] * M, b[5] * M));
 function pickable(fk, F) {
   const tags = F.tags || [], list = [];
@@ -136,11 +136,11 @@ function applyHEdits(map) {
 }
 const HIT = id => (((R.HOUSE3 || {}).items) || {})[id];
 const DS = () => window.DemmaStore || null;
-const FIELDS = [["w", "Width"], ["h", "Height"], ["up", "Up from the floor"], ["along", "Along the wall"], ["out", "Out from the wall"]];   // V2.32: a piece moves out from its wall too; doors and windows stay in their walls
+const FIELDS = [["w", "Width"], ["h", "Height"], ["up", "Up from the floor"], ["along", "Along the wall"], ["out", "Out from the wall"]];   // a piece moves out from its wall too; doors and windows stay in their walls
 function pieceNow(id) {
   const e = {}, ds = DS();
   if (ds) for (const v of Object.values(ds.rows("edits") || {})) if (v && v.item === id && (typeof v.value === "number" || v.field === "removed" || v.field === "swap")) e[v.field] = v.value;
-  const swap = HCAT[e.swap] && swapKind(id) === HCAT[e.swap].k ? e.swap : null, it = pieceBase(id, swap);   // V2.46: swapped for another of its kind (N217: at its own size)
+  const swap = HCAT[e.swap] && swapKind(id) === HCAT[e.swap].k ? e.swap : null, it = pieceBase(id, swap);   // swapped for another of its kind (N217: at its own size)
   return { w: e.w ?? it.s[0], h: e.h ?? it.s[1], up: e.up ?? it.s[2], along: e.along ?? it.al, out: it.op ? 0 : e.out ?? 0, turn: canTurn(id) ? (e.turn ?? 0) % 4 : 0, removed: e.removed === true, swap };
 }
 const canTurn = id => { const it = HIT(id); return !!it && !it.op && !PARTED.has(id); };
@@ -149,10 +149,10 @@ function pieceBox(id) {
   const it = pieceBase(id, pieceNow(id).swap), [dA, dW, dH, dU, dO] = pieceDelta(id), k = it.ax === "z" ? 2 : 0, o = 2 - k, b = it.b.slice();
   b[k] += dA; b[k + 3] += dA + dW; b[1] += dU; b[4] += dU + dH; b[o] += dO; b[o + 3] += dO;
   const q = pieceNow(id).turn; if (!(q % 2)) return b;
-  const t = turnBox(b, (b[0] + b[3]) / 2, (b[2] + b[5]) / 2), [sx, sz] = turnFit(id, b, t);   // V2.33: its outline turned too
+  const t = turnBox(b, (b[0] + b[3]) / 2, (b[2] + b[5]) / 2), [sx, sz] = turnFit(id, b, t);   // its outline turned too
   t[0] += sx; t[3] += sx; t[2] += sz; t[5] += sz; return t;
 }
-/* V2.36: a piece turned into a wall slides back into its room by as little as it takes */
+/* a piece turned into a wall slides back into its room by as little as it takes */
 function turnFit(id, b, t) {
   const r = HIT(id) && R.HOUSE3 && H3R(HIT(id).r); if (!r) return [0, 0];
   const inside = b[0] >= r[0] - 1 && b[3] <= r[1] + 1 && b[2] >= r[2] - 1 && b[5] <= r[3] + 1; if (!inside) return [0, 0];
@@ -186,7 +186,7 @@ function storeEdits() {   // Measure's rows, as the engine's edits (HEDITS)
   for (const [id, it] of Object.entries(R.HOUSE3.items || {})) {
     const rd = it.on && riderBox(id); if (rd !== undefined) { out[id] = { from: it.b, to: rd || it.b, removed: !rd, turn: (rd && rd.turn) || 0 }; continue; }   // N217, N230: turned with its host
     if (!it.add && !pieceDelta(id).some(Boolean)) continue; const [dA, dW, dH, dU] = pieceDelta(id);
-    if (pieceNow(id).removed) { out[id] = { from: it.b, to: it.b, removed: true }; continue; }   // V2.34: taken out (Measure's As planned puts it back)
+    if (pieceNow(id).removed) { out[id] = { from: it.b, to: it.b, removed: true }; continue; }   // taken out (Measure's As planned puts it back)
     const q = pieceNow(id).turn, to = pieceBox(id), E = { from: pieceBase(id, pieceNow(id).swap).b, to: q % 2 ? turnBox(to, (to[0] + to[3]) / 2, (to[2] + to[5]) / 2) : to, turn: q, swap: pieceNow(id).swap, add: it.add }, o = it.op;   // to: before the turn (editXf turns it)
     if (o) E.op = { axis: o.axis, line: o.line, a: o.a, b: o.b, y0: o.y0, y1: o.y1, a2: o.a + dA, b2: o.b + dA + dW, y02: o.y0 + dU, y12: o.y1 + dU + dH };
     out[id] = E;
@@ -194,7 +194,7 @@ function storeEdits() {   // Measure's rows, as the engine's edits (HEDITS)
   const was = JSON.stringify(HEDITS), now = JSON.stringify(out);
   if (was !== now) applyHEdits(out);
 }
-function paintEdits() {   // V1.51: Measure's list of the sizes changed in the 3D: a piece's name flies to it, As planned puts it back
+function paintEdits() {   // Measure's list of the sizes changed in the 3D: a piece's name flies to it, As planned puts it back
   const box = document.getElementById("ms-elist"), grp = document.getElementById("ms-edits"); if (!box || !grp || !DS()) return;
   const ids = [...new Set(Object.values(DS().rows("edits") || {}).map(v => v && v.item))].filter(id => HIT(id) && ((HIT(id).add && !HIT(id).look) || pieceDelta(id).some(Boolean)));
   grp.hidden = !ids.length;
@@ -216,7 +216,7 @@ window.addEventListener("demma-rows", e => { if (e.detail !== "edits") return; s
 const cmR = v => Math.round(v * 10) / 10;
 const clampF = (f, v) => Math.max(f === "along" || f === "up" || f === "out" ? -500 : 1, Math.min(1000, v));
 function selOf(id) { const it = HIT(id); if (!it) { clearSel(); return; } const c = pieceNow(id); selPiece({ box: pieceBox(id), label: `${Math.round(c.w)} × ${Math.round(c.h)}` }); }
-/* V3.91 (N150): with its Move card open, a press on a piece drags it over the floor (doors and windows along their wall only); within
+/* N150: with its Move card open, a press on a piece drags it over the floor (doors and windows along their wall only); within
    15 cm of a wall it goes against it; Measure's rows take it on release */
 let hdrag = null;
 function hdragOn(e, id) {
@@ -265,7 +265,7 @@ async function hdragEnd() {
 canvas.addEventListener("pointerup", hdragEnd);
 canvas.addEventListener("pointercancel", () => { if (hdrag) { hdrag = null; if (SEL.g) SEL.g.position.set(0, 0, 0); dirty(); } });
 const pieceLine = id => { const it = HIT(id), c = pieceNow(id), ed = pieceDelta(id).some(Boolean);
-  const why = fitWhy(id);   // V2.46: the fit check, on the card (N217: the walls, the slope, the swings and the walks too)
+  const why = fitWhy(id);   // the fit check, on the card (N217: the walls, the slope, the swings and the walks too)
   return `${cmR(c.w)} wide, ${cmR(c.h)} high` + (it.look && !c.up ? "" : `, ${cmR(c.up)} up`) + (why.length ? " · " + why.slice(0, 2).join(" · ") : it.look ? ` · ${roomName(it.look)}'s plant` : it.add ? " · added by you" : ed ? " · changed by you" : it.g ? " · a guess: measure it" : ""); };
 async function setPiece(id, field, v) {
   const it = HIT(id) && pieceBase(id, pieceNow(id).swap), ds = DS(); if (!it || !ds) return;

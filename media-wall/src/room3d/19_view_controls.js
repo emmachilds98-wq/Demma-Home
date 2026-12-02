@@ -1,13 +1,13 @@
-/* V2.74 (N18), V3.08: over the house (Outside, a floor's Angled and Overhead) the drags are a map's on a phone and a PC: one finger or a
+/* N18, over the house (Outside, a floor's Angled and Overhead) the drags are a map's on a phone and a PC: one finger or a
    left-drag moves the ground (the spot stays under the finger; a flick glides), two fingers pinch to zoom, twist to turn and in Angled slide
    to tilt; the wheel zooms to the pointer; a right-drag (or Shift) turns and tilts. Angled 10°–85°, Overhead flat. Arrows or WASD move, Q E
    turn, + − (R F) zoom; a double-tap on the ground centres it */
-const mapMode = () => walking() ? null : S.view === "house" ? (GS.hfview === "top" ? "top" : "angle")   // V3.09: a room's Above too (the living room's is at an angle)
+const mapMode = () => walking() ? null : S.view === "house" ? (GS.hfview === "top" ? "top" : "angle")   // a room's Above too (the living room's is at an angle)
   : ROOMV() && GS.RMODE === "above" ? "top" : S.view === "room" ? "angle" : null;
-/* V3.15: the other views from above: the keys and the stick glide too; the orbit keeps its drags */
+/* the other views from above: the keys and the stick glide too; the orbit keeps its drags */
 const freeMode = () => !walking() && !mapMode() && !eyeView() && !!VIEWS[S.view] ? "free" : null;
 const MAP_POLAR = { top: [0.003, 0.003], angle: [5 * Math.PI / 180, 80 * Math.PI / 180] };   // from straight up: Angled 85° to 10° above the ground
-const mapPolar = m => m === "angle" && S.view === "house" && GS.hfloor === "all" ? [5 * Math.PI / 180, 87 * Math.PI / 180] : MAP_POLAR[m];   // V3.68: Outside down to 3°, eye to eye with the house (a floor's walls would hide it lower)
+const mapPolar = m => m === "angle" && S.view === "house" && GS.hfloor === "all" ? [5 * Math.PI / 180, 87 * Math.PI / 180] : MAP_POLAR[m];   // Outside down to 3°, eye to eye with the house (a floor's walls would hide it lower)
 function mapConf(m) {   // the orbit's own drags off over the house (ours below), on again in the rooms
   controls.enablePan = !m; controls.enableZoom = !m && S.cam !== "look"; controls.enableRotate = !m && !inPlace();
   controls.minDistance = m ? 2 : 0.3;
@@ -33,7 +33,7 @@ const MAPK = new Map(), MAPONCE = new Set(), MAP_KEYS = Object.assign({}, WALK_K
 let mapT = 0, mapFast = false;
 function mapKeys(m) {
   const now = performance.now(), dt = Math.min(0.1, (now - (mapT || now)) / 1000); mapT = now;
-  const [sx, sy] = WALK.stick, stk = sx * sx + sy * sy > 0.004;   // V3.15: the phone's stick, as far as it's pushed
+  const [sx, sy] = WALK.stick, stk = sx * sx + sy * sy > 0.004;   // the phone's stick, as far as it's pushed
   if ((!MAPK.size && !MAPONCE.size && !stk) || !m || GS.tween) { MAPONCE.clear(); return false; }
   if (typeof PRE !== "undefined") PRE.idleT = now;   // the warm-up waits while you move
   const cam = camera.position, t = controls.target, k = Math.max(dt, MAPONCE.size ? 0.08 : 0) * (mapFast ? 2.5 : 1), on = c => MAPK.has(c) || MAPONCE.has(c) ? 1 : 0;
@@ -81,7 +81,7 @@ function mapTilt(da, db) {   // round the middle: turn by da, lean by db (toward
   if (db && m === "angle") { const sp = new THREE.Spherical().setFromVector3(off); sp.phi = Math.min(hi, Math.max(lo, sp.phi + db)); off.setFromSpherical(sp); }
   camera.position.copy(t).add(off); camera.lookAt(t);
 }
-/* V3.68 (N125): on a PC from an angle a left-drag swings round the spot grabbed, a right-drag (or Shift) moves the ground; the wheel and a
+/* N125: on a PC from an angle a left-drag swings round the spot grabbed, a right-drag (or Shift) moves the ground; the wheel and a
    pinch go towards what's under them; Outside down to 3° */
 let MAPPK = null;   // the last pick: [x, y, time, point]: the eased wheel asks each frame, one ray a turn of it
 function mapPick(x, y) {   // what's drawn under a point on the screen (within 60 m), else the ground looked at
@@ -104,7 +104,7 @@ function mapStart(e) {
   MVEL.set(0, 0, 0); MTRK.length = 0;
   if (MAPPT.size === 2) { MAPD = Object.assign(mapTwo(), { k: "two", how: null, mv: new Set() }); MAPD.p0 = MAPD.p; MAPD.zp = mapPick(MAPD.x, MAPD.y); return; }
   const alt = e.button === 2 || e.button === 1 || e.shiftKey, mouse = e.pointerType === "mouse";
-  if (mouse && mapMode() === "angle" && !alt) {   // V3.68: a PC's left-drag from an angle swings round the spot grabbed
+  if (mouse && mapMode() === "angle" && !alt) {   // a PC's left-drag from an angle swings round the spot grabbed
     const p = mapPick(e.clientX, e.clientY);
     if (p) { const t = controls.target, d = t.clone().sub(camera.position).normalize(), l = p.clone().sub(camera.position).dot(d);   // the middle brought to the spot's depth: nothing moves on screen
       if (l > controls.minDistance) t.copy(camera.position).addScaledVector(d, l);
@@ -133,7 +133,7 @@ addEventListener("pointermove", e => {
     const d = MAPD.g.clone().sub(g).setY(0); mapShift(d);
     MTRK.push([e.timeStamp, d]); while (MTRK.length > 6 || (MTRK.length && e.timeStamp - MTRK[0][0] > 100)) MTRK.shift();
   } else if (MAPD.k === "swing") {
-    mapSwing((e.clientX - MAPD.x) * k, (e.clientY - MAPD.y) * k, MAPD.p); MAPD.x = e.clientX; MAPD.y = e.clientY;   // V4.1 (N158), the client: "it moves backwards to what i would have thought": the view goes the way you drag
+    mapSwing((e.clientX - MAPD.x) * k, (e.clientY - MAPD.y) * k, MAPD.p); MAPD.x = e.clientX; MAPD.y = e.clientY;   // N158, the client: "it moves backwards to what i would have thought": the view goes the way you drag
     if (!mapSwing.hint && S.view === "house") { mapSwing.hint = 1; toast("Drag swings round · right-drag moves · First, Ground or Lower to look in"); }
   } else if (MAPD.k === "turn") {
     mapTilt(-(e.clientX - MAPD.x) * k, -(e.clientY - MAPD.y) * k); MAPD.x = e.clientX; MAPD.y = e.clientY;
@@ -148,7 +148,7 @@ addEventListener("pointermove", e => {
     if (MAPD.how === "lean") mapTilt(0, -(n.y - MAPD.y) * k);
     else { const g0 = mapGround(MAPD.x, MAPD.y), g1 = g0 && mapGround(n.x, n.y);
       if (g1) { mapShift(g0.clone().sub(g1).setY(0)); camera.updateMatrixWorld(); const da = Math.atan2(Math.sin(n.a - MAPD.a), Math.cos(n.a - MAPD.a));
-        mapRound(g0, Math.abs(da) < 0.5 ? da : 0, 1); if (n.d > 10) mapRound(MAPD.zp || g0, 0, MAPD.d / n.d); } }   // V3.68: the pinch towards what was under the fingers
+        mapRound(g0, Math.abs(da) < 0.5 ? da : 0, 1); if (n.d > 10) mapRound(MAPD.zp || g0, 0, MAPD.d / n.d); } }   // the pinch towards what was under the fingers
     Object.assign(MAPD, { x: n.x, y: n.y, d: n.d, a: n.a });
   } else return;
   if (typeof PRE !== "undefined") PRE.idleT = performance.now(); dirty();
@@ -173,7 +173,7 @@ function mapGlide() {   // the flick slowing to a stop, frame-rate free
   if (MVEL.lengthSq() < 0.01 || MAPPT.size || GS.tween) { MVEL.set(0, 0, 0); return false; }
   mapShift(MVEL.clone().multiplyScalar(dt)); MVEL.multiplyScalar(Math.exp(-5 * dt)); return true;
 }
-/* a double-tap over the house where there's no room: the view glides to centre on it. V4.5 (N168): a PC centres on the spot clicked itself,
+/* a double-tap over the house where there's no room: the view glides to centre on it. N168: a PC centres on the spot clicked itself,
    the outside included; a room's floor stands you there. Angle and distance kept */
 const mouseEv = e => !e.pointerType || e.pointerType === "mouse";
 function mapOut(e) {   // a PC's double-click over the house that lands on its outside (or nothing): [the spot] to centre on, else null
@@ -200,13 +200,13 @@ function mapCentre(e, at) {
     const keyed = mapKeys(m || freeMode()), glid = m && mapGlide(), [lo, hi] = m && !GS.tween ? mapPolar(m) : [0, Math.PI];
     controls.minPolarAngle = lo; controls.maxPolarAngle = hi;
     const ch = upd.call(this, dt);
-    const cut = floorCut();   // V3.68: a floor cut under the eye as it comes down (09)
+    const cut = floorCut();   // a floor cut under the eye as it comes down (09)
     return (m && !GS.tween && mapHold()) || ch || keyed || glid || cut;
   }; }
 { const T = { angle: "From an angle: drag to swing round (a finger moves), right-drag to move, double-click to centre, scroll or pinch to zoom",
               top: "From straight above: drag to move, right-drag or two fingers to turn, double-click to centre, scroll or pinch to zoom" };
   qsa("[data-hfview]").forEach(b => { if (T[b.dataset.hfview]) b.title = T[b.dataset.hfview]; }); }
-/* V3.26: each wheel notch eased over about a fifth of a second, the same total; a trackpad's pinch (Ctrl + wheel) and sideways scroll as they are */
+/* each wheel notch eased over about a fifth of a second, the same total; a trackpad's pinch (Ctrl + wheel) and sideways scroll as they are */
 { const EASED = new WeakSet(); let pend = 0, at = null, raf = 0, tw = 0;
   const step = now => { const dt = Math.min(0.25, Math.max(0.001, (now - tw) / 1000)); tw = now;
     let d = pend * (1 - Math.exp(-dt / 0.07)); if (Math.abs(pend - d) < 3) d = pend; pend -= d;
@@ -220,11 +220,11 @@ function mapCentre(e, at) {
     pend += dy; at = [e.clientX, e.clientY, e.shiftKey];
     if (!raf) { tw = performance.now() - 16; raf = requestAnimationFrame(step); }
   }, { capture: true, passive: false }); }
-/* V3.64 (N115): a room's Above and On its own on the page's cream by day, a warm grey by evening; through the HD composer the colour is
+/* N115: a room's Above and On its own on the page's cream by day, a warm grey by evening; through the HD composer the colour is
    passed in so it comes out the same as on Fast */
 const BACKDROP = { day: "#f1e9da", evening: "#6b645a" };
 const BD = { on: false, key: "", saved: new THREE.Color(), want: new THREE.Color(), set: new THREE.Color() };
-const backdropView = () => !walking() && (LIVV() ? S.view === "room" || S.view === "livalone" : !!ROOMV() && (GS.RMODE === "above" || GS.RMODE === "alone") || S.view === "house" && GS.hfloor !== "all");   // V3.79 (N144): a floor on its own too (it sat on the sky's blue)
+const backdropView = () => !walking() && (LIVV() ? S.view === "room" || S.view === "livalone" : !!ROOMV() && (GS.RMODE === "above" || GS.RMODE === "alone") || S.view === "house" && GS.hfloor !== "all");   // N144: a floor on its own too (it sat on the sky's blue)
 function agxIn(c, e) {   // the colour that three's AgX (r160) at exposure e turns into c (linear), by a few steps of Newton's kind
   const mv = (m, v) => [0, 1, 2].map(i => m[i] * v[0] + m[3 + i] * v[1] + m[6 + i] * v[2]);   // GLSL mat3 (by columns) times v
   const R = [0.6274, 0.0691, 0.0164, 0.3293, 0.9195, 0.0880, 0.0433, 0.0113, 0.8956], S2 = [1.6605, -0.1246, -0.0182, -0.5876, 1.1329, -0.1006, -0.0728, -0.0083, 1.1187];
@@ -244,7 +244,7 @@ function backdrop() {   // each frame, before it's drawn (01_renderer.js draw): 
   if (!BD.on || !bg.equals(BD.set)) BD.saved.copy(bg);   // the light's own (it set it again since)
   bg.copy(BD.want); BD.set.copy(BD.want); BD.on = true;
 }
-/* V4.10 (N174), N298: ⋯ opens the list of the other ways to look; a pick, a tap anywhere else or Esc tucks it away */
+/* N174, N298: ⋯ opens the list of the other ways to look; a pick, a tap anywhere else or Esc tucks it away */
 const MORE = qs("#r3d-more"), moreOpen = on => { MORE.closest(".r3d-mini").classList.toggle("more", on); MORE.setAttribute("aria-expanded", String(on)); };
 if (MORE) { MORE.addEventListener("click", () => moreOpen(MORE.getAttribute("aria-expanded") !== "true"));
   qs("#r3d-menu")?.addEventListener("click", e => { if (e.target.closest("button")) setTimeout(() => moreOpen(false)); });

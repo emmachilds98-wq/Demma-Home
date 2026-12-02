@@ -170,7 +170,7 @@ const FLORA_BUILD = {
       stemAlong(B, [base.clone(), mid, end], 0.0035, "#3f6b30");
       leafAt(B, "monstera", end, dirOf(a + (r() - 0.5) * 0.4, -0.1 + r() * 0.35), size * (0.32 + r() * 0.14) * M, r, { fold: 0.12, curl: 0.12 }); }
   },
-  ficus(B, base, size, r) {                   // v43: a rubber plant: one upright stem, broad glossy leaves spiralling up it
+  ficus(B, base, size, r) {                   // a rubber plant: one upright stem, broad glossy leaves spiralling up it
     const H = size * 0.95 * M, lean = r() * Math.PI * 2, top = base.clone().add(new THREE.Vector3(Math.cos(lean) * 0.015, H, Math.sin(lean) * 0.015));
     stemAlong(B, [base.clone(), base.clone().add(new THREE.Vector3(0, H * 0.5, 0)), top], 0.004, "#5b4a32");
     const n = 9 + Math.round(size / 6);
@@ -243,7 +243,7 @@ function potPlant(g, x, y, z, rad, h, trail, r, potM, leafM, o = {}) {
   if (!g.userData.floraHold) floraFlush(g);
 }
 
-/* v43: the sill: taller ones in the middle, spider plants at the low-x end (right as you face the window), smaller on the left */
+/* the sill: taller ones in the middle, spider plants at the low-x end (right as you face the window), smaller on the left */
 const SILL_ROW = [   // [from the sill's low-x end (cm), radius, how tall it grows, kind, strands over the nose]
   [12, 7, 12, "spider", 0], [36, 7.5, 13, "spider", 0], [60, 7, 12, "spider", 0],      // on the right: spider plants, full
   [92, 7.5, 18, "snake", 0], [122, 8, 20, "ficus", 0],                                 // in the middle: the tall ones

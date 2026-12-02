@@ -1,4 +1,4 @@
-/* v14: the room in 3D, from the plan's own geometry (export3d.py). Room cm: x from the east wall, y up, z from the room (negative) to
+/* the room in 3D, from the plan's own geometry (export3d.py). Room cm: x from the east wall, y up, z from the room (negative) to
    the alcove's back; three.js metres, x mirrored so the picture isn't flipped. */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -10,16 +10,16 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { Sky } from "three/addons/objects/Sky.js";   // V1.3: the sky over the whole house   // v48 §5: the lights' glow
+import { Sky } from "three/addons/objects/Sky.js";   // the sky over the whole house   // v48 §5: the lights' glow
 
 const GS = { need: 2, moving: false, tween: null, baseFov: 50, livOut: false, hfloor: "all", hfview: "angle", roomKey: "", RMODE: "in", hereRoom: null, standSpot: null, cabSnap: false, bar1: null, actId: null };   // N203: the state more than one part sets (an ES module can't set another's binding)
-const MOD_AT = performance.now();   // V1.31: when this script began (R3D.timing)
+const MOD_AT = performance.now();   // when this script began (R3D.timing)
 const root = document.getElementById("r3d");
 const SC = await (async () => { const el = document.getElementById("scene3d-data");   // N256: on Pages a file of its own (scene.<hash>.json, preloaded)
   if (el.dataset.src) { const r = await fetch(el.dataset.src, { credentials: "same-origin" }); if (r.ok) return r.json(); throw new Error("The scene didn't load: " + r.status); }
   return JSON.parse(el.textContent); })();
 const R = SC.room;
-{ const sb = R.SHELF_B, gap = 10, len = Math.abs(sb.z[0] - sb.z[1]), end = R.PIPE_BOX.z[1] + gap; sb.gap = gap; sb.z = [end + len, end]; }   // v37: the stairs-wall shelf always ends 10 cm short of the pipe boxing, whatever the data says
+{ const sb = R.SHELF_B, gap = 10, len = Math.abs(sb.z[0] - sb.z[1]), end = R.PIPE_BOX.z[1] + gap; sb.gap = gap; sb.z = [end + len, end]; }   // the stairs-wall shelf always ends 10 cm short of the pipe boxing, whatever the data says
 const M = 0.01;
 const v3 = (x, y, z) => new THREE.Vector3(-x * M, y * M, z * M);
 const qs = s => root.querySelector(s), qsa = s => [...root.querySelectorAll(s)];
@@ -31,7 +31,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? 
                 put(k, s) { try { localStorage.setItem(k, s); } catch (e) { /* private mode or full: not kept */ } } };   // the one way the 3D keeps anything on this device
 const CAUGHT = { n: 0, at: [] };   // N327: a caught error that needn't stop the page is counted here (?perf, Send), listed in the console under ?debug
 function caught(e, where) { CAUGHT.n++; CAUGHT.at.push(where); if (CAUGHT.at.length > 8) CAUGHT.at.shift(); if (/[?&]debug\b/.test(location.search)) console.warn("soft:", where, e); }
-const ERRS = { t: 0, busy: false, db: null };   // v35: an error trap: any error shows a note and is kept (the last 20 here, R3D.errors(); the deck's "errors" database)
+const ERRS = { t: 0, busy: false, db: null };   // an error trap: any error shows a note and is kept (the last 20 here, R3D.errors(); the deck's "errors" database)
 function noteError(kind, m, stack) {
   if (ERRS.busy) return; ERRS.busy = true;
   try {
@@ -49,28 +49,28 @@ addEventListener("unhandledrejection", e => { const r = e.reason || {}; noteErro
 { const ce = console.error.bind(console); console.error = (...a) => { ce(...a); noteError("console", a.map(x => (x && x.message) || String(x)).join(" "), a.find(x => x && x.stack) && a.find(x => x && x.stack).stack); }; }
 const SMALL = window.matchMedia && matchMedia("(pointer: coarse), (max-width: 700px)").matches;   // phones and tablets start on Fast
 const WARM = "#ffe2b8";
-const DEF = { site: "C", dining: "folded",   // v27: the dining cabinet is the plan
-              scene: "evening", tod: "evening", paint: "mint", custom: "#dbffc8",   /* v51: the client's pale mint */ lamp: "corner", drawers: false,   // v45: Cosy first
-              quality: SMALL ? "fast" : "hd", view: "room",   // v21: the whole room first
-              // v15: every light on a slider (the scenes fill them in), the smart bars and the lamp in any colour, ceiling and skirting paints
+const DEF = { site: "C", dining: "folded",   // the dining cabinet is the plan
+              scene: "evening", tod: "evening", paint: "mint", custom: "#dbffc8",   /* the client's pale mint */ lamp: "corner", drawers: false,   // v45: Cosy first
+              quality: SMALL ? "fast" : "hd", view: "room",   // the whole room first
+              // every light on a slider (the scenes fill them in), the smart bars and the lamp in any colour, ceiling and skirting paints
               lv: null, master: 100, warm: 25, col: { strips: WARM, bar1: WARM, bar2: WARM, lamp0: R.LAMP_RGB[0], lamp1: R.LAMP_RGB[1], lamp2: R.LAMP_RGB[2] },
-              ceil: "match", skirt: "match", laser: false, lbox: true, curtains: false, pc: true, ideas: {},   // v17: ideas all off
-              // v18: the plant stand and the record shelf's layout, your own moves (edit mode) and the things you've added; the grow lights
+              ceil: "match", skirt: "match", laser: false, lbox: true, curtains: false, pc: true, ideas: {},   // ideas all off
+              // the plant stand and the record shelf's layout, your own moves (edit mode) and the things you've added; the grow lights
               plants: R.PLANT_LAYOUT || "breast", layout: {}, added: [], grow: true,
-              chairs: "cupboard",   // v20: the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
+              chairs: "cupboard",   // the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
               // v20, client: "give more decor variation and options": the rug, sofa cushions, the curtains, what's in the glass case and its frame
-              decor: { rug: "yours", cushions: "none", curtains: "hessian", fill: "collect", frame: "oak", oak: "artisan", floor: "carpet", shelf: "black", pads: "olive", ceiling: "asis", plants: "mix", pots: "mine" },   // v26: the oak, the floor, your shelf; v31: the seat pads
-              sugg: {},     // v21: the suggested furniture and decor, all off
+              decor: { rug: "yours", cushions: "none", curtains: "hessian", fill: "collect", frame: "oak", oak: "artisan", floor: "carpet", shelf: "black", pads: "olive", ceiling: "asis", plants: "mix", pots: "mine" },   // the oak, the floor, your shelf; the seat pads
+              sugg: {},     // the suggested furniture and decor, all off
               seat: "off",
-              cab: "compact", cabw: "90", tdoor: false,   // v33: cabw, the compact cabinet's table: 90 wide (the plan) or 80 (10 shorter)
-              cam: "orbit", pad: false, foot: false, beside: "clear", sofa: R.SOFABED && R.SOFABED.default ? "bed" : "mine", sbed: false, stools: false, hr: {},   // V3.71: your sofa or the green sofa bed; its bed out (V3.73: the sofa bed by default)
-              blind: "down", lp: false, trolley: "park", lid: false, barflap: false, ctop: false, sdraw: false, scopen: false };   // v37: the step drawers out   // v34: the blind (a suggestion) down or rolled up; a record lifted out of the vinyl stand; the trolley parked or at the table   // v31: what's beside the compact cabinet   // v31: a drag circles round a spot or looks round from where you stand; the move buttons on the room   // v30: the compact cabinet (the plan) or the sliding one; the table door open with the table folded   // v23: the fold-down seat at the stair end (an option): "off", "up" (folded) or "down"   // v20: the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
+              cab: "compact", cabw: "90", tdoor: false,   // cabw, the compact cabinet's table: 90 wide (the plan) or 80 (10 shorter)
+              cam: "orbit", pad: false, foot: false, beside: "clear", sofa: R.SOFABED && R.SOFABED.default ? "bed" : "mine", sbed: false, stools: false, hr: {},   // your sofa or the green sofa bed; its bed out (V3.73: the sofa bed by default)
+              blind: "down", lp: false, trolley: "park", lid: false, barflap: false, ctop: false, sdraw: false, scopen: false };   // the step drawers out   // v34: the blind (a suggestion) down or rolled up; a record lifted out of the vinyl stand; the trolley parked or at the table   // v31: what's beside the compact cabinet   // v31: a drag circles round a spot or looks round from where you stand; the move buttons on the room   // v30: the compact cabinet (the plan) or the sliding one; the table door open with the table folded   // v23: the fold-down seat at the stair end (an option): "off", "up" (folded) or "down"   // v20: the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
 DEF.lamp = R.LAMP_DEFAULT || "sofa";
-if (R.FIRM) { DEF.sugg = Object.fromEntries(R.FIRM.sugg.map(k => [k, true])); DEF.svar = Object.assign({}, R.FIRM.svar);   // v38: the room opens on the client's plan (geometry.FIRM); every other choice is an option to look at
+if (R.FIRM) { DEF.sugg = Object.fromEntries(R.FIRM.sugg.map(k => [k, true])); DEF.svar = Object.assign({}, R.FIRM.svar);   // the room opens on the client's plan (geometry.FIRM); every other choice is an option to look at
   DEF.beside = R.FIRM.beside; DEF.cabw = R.FIRM.cabw; DEF.decor = Object.assign({}, DEF.decor, R.FIRM.decor);
   DEF.ideas = Object.fromEntries((R.FIRM.ideas || []).map(k => [k, true])); }
 /* N99: the stair curtain up by default, drawn back so the stairs stay open */
-if (R.STAIR_CURTAIN) { DEF.sugg.stairscurtain = true; DEF.scopen = true; }   // v43: the C-table is in the plan   // v18: the window corner holds the plant stand or the record shelf   // v16: the table by the stairs by default; the laser off
+if (R.STAIR_CURTAIN) { DEF.sugg.stairscurtain = true; DEF.scopen = true; }   // the C-table is in the plan   // v18: the window corner holds the plant stand or the record shelf   // v16: the table by the stairs by default; the laser off
 const KEY = "mw18-3d";
 const S = Object.assign({}, DEF, store.get(KEY, {}));
 S.hgarden = true; S.hstreet = false;   // N310, the client 27 Nov: "remove neighbours by default but ensure my fences, driveway and walkways still exist unless i choose to remove them"; N181 (13 Nov): every open starts so (a saved choice doesn't come back)
@@ -97,23 +97,23 @@ if (!S.v50) {   // v50, client: "make the natural default light a bit cosier and
 S.col = Object.assign({}, DEF.col, S.col || {});
 if (!S.ideas || typeof S.ideas !== "object") S.ideas = {};
 if (!S.sugg || typeof S.sugg !== "object") S.sugg = {};
-if (!S.svar || typeof S.svar !== "object" || Array.isArray(S.svar)) S.svar = {};   // v28: each suggestion's version (its first by default)
+if (!S.svar || typeof S.svar !== "object" || Array.isArray(S.svar)) S.svar = {};   // each suggestion's version (its first by default)
 S.decor = Object.assign({}, DEF.decor, (S.decor && typeof S.decor === "object") ? S.decor : {});
-if (!Number.isFinite(S.nowp)) S.nowp = 0;   // v39: the LP facing out on the ledge
-if (!S.picked) S.quality = "fast";   // v35: every device starts in Fast; HD follows if its first frames are quick (autoQuality)
+if (!Number.isFinite(S.nowp)) S.nowp = 0;   // the LP facing out on the ledge
+if (!S.picked) S.quality = "fast";   // every device starts in Fast; HD follows if its first frames are quick (autoQuality)
 if (!S.layout || typeof S.layout !== "object" || Array.isArray(S.layout)) S.layout = {};
 if (!Array.isArray(S.added)) S.added = [];
 if (!(S.plants in R.PLANT_LAYOUTS)) S.plants = DEF.plants;
 S.edit = false;
-if (!S.seen21) { S.view = "room"; S.seen21 = true; }   // v21: everyone starts once on the new whole-room view
-if (!/[?&]room\b/.test(location.search) && !/^#look-/.test(location.hash)) S.view = "house";   // V1.2: the page opens on the house (?room opens the living room; a #look- link its look)
-if (S.dining === "eight") S.dining = "six";                              // v27: the cabinet seats six (v26 had eight)
+if (!S.seen21) { S.view = "room"; S.seen21 = true; }   // everyone starts once on the new whole-room view
+if (!/[?&]room\b/.test(location.search) && !/^#look-/.test(location.hash)) S.view = "house";   // the page opens on the house (?room opens the living room; a #look- link its look)
+if (S.dining === "eight") S.dining = "six";                              // the cabinet seats six (v26 had eight)
 if (!(S.paint in R.PAINTS) && S.paint !== "custom") S.paint = DEF.paint;
-/* v38: each wall a named surface; S.walls holds a colour for a wall that differs ("match" or missing: the walls' paint) */
+/* each wall a named surface; S.walls holds a colour for a wall that differs ("match" or missing: the walls' paint) */
 const WALLS = [["media", "Media wall"], ["breast", "Chimney breast"], ["door", "Door wall"], ["stairs", "Stairs wall"], ["window", "Window wall"], ["pc", "PC wall"]];
 const WALL_NAME = Object.fromEntries(WALLS);
 if (!S.walls || typeof S.walls !== "object") S.walls = {};
-/* v38: a fixture turns as a whole (S.fix[id], degrees); each head (S.head["bar1:0"]) its own on/off, level, colour and aim. A turn
+/* a fixture turns as a whole (S.fix[id], degrees); each head (S.head["bar1:0"]) its own on/off, level, colour and aim. A turn
    rebuilds the fixture with as many lights: no new shaders (v35) */
 if (!S.fix || typeof S.fix !== "object" || Array.isArray(S.fix)) S.fix = {};
 if (!S.head || typeof S.head !== "object" || Array.isArray(S.head)) S.head = {};
@@ -146,9 +146,9 @@ function oldScene(o) {               // an old scene key in o (saved state, a li
 oldScene(S);
 if (!(S.scene in SCENES)) S.scene = DEF.scene;
 if (S.tod !== "day") S.tod = "evening";
-const LAYERS = ["strip", "uprights", "bias", "bar1", "bar2", "lamp", "accent"];   // v46: accent, the glass case, the bar, the PC and the like
+const LAYERS = ["strip", "uprights", "bias", "bar1", "bar2", "lamp", "accent"];   // accent, the glass case, the bar, the PC and the like
 if (!S.lv) S.lv = Object.assign({}, SCENES[S.scene].levels);
-if (S.lv.accent === undefined) S.lv.accent = SCENES[S.scene].levels.accent ?? 70;      // v46: a room saved before Accents
+if (S.lv.accent === undefined) S.lv.accent = SCENES[S.scene].levels.accent ?? 70;      // a room saved before Accents
 const tableOpen = () => S.dining && S.dining !== "folded";
 function lvl(k) {                     // a layer's level: the slider, the table rule when the flip-top is open, then the master slider
   let v = S.lv[k] ?? 0;

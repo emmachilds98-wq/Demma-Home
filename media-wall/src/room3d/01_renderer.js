@@ -8,10 +8,10 @@ try {
   msg.innerHTML = 'Your browser can’t show the 3D room here (no WebGL). The <a href="#views" data-go="views">drawn views</a> show every option.';
   throw e;
 }
-gl.debug.checkShaderErrors = !!navigator.webdriver || /[?&]debug\b/.test(location.search);   // V3.45 (N97), the client 10 Nov 2026: "smooth motion like im there when walking through the house": each new shader asked the graphics card for its error log, a wait of its own; the checks (and CI) keep it, ?debug too
+gl.debug.checkShaderErrors = !!navigator.webdriver || /[?&]debug\b/.test(location.search);   // N97, the client 10 Nov 2026: "smooth motion like im there when walking through the house": each new shader asked the graphics card for its error log, a wait of its own; the checks (and CI) keep it, ?debug too
 gl.outputColorSpace = THREE.SRGBColorSpace;
-gl.toneMapping = THREE.AgXToneMapping;   // v44: AgX over ACES: the wall reads nearer Card Room Green and the glass case and window keep their highlights
-/* v39: a PC asks for the high-performance GPU; a real graphics card starts in HD and keeps full resolution while moving unless slow */
+gl.toneMapping = THREE.AgXToneMapping;   // AgX over ACES: the wall reads nearer Card Room Green and the glass case and window keep their highlights
+/* a PC asks for the high-performance GPU; a real graphics card starts in HD and keeps full resolution while moving unless slow */
 const GPU = (() => { try { const c = gl.getContext(), e = c.getExtension("WEBGL_debug_renderer_info"); return String(e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER)); } catch (e) { return ""; } })();
 /* N124: a desktop browser that hides the card's name (no maker, not software) is taken as one with a card; slowDev still decides */
 const MASKED = !SMALL && !matchMedia("(pointer: coarse)").matches && !/nvidia|geforce|rtx|gtx|quadro|amd|radeon|ati\b|intel|apple|adreno|mali|immortalis|xclipse|powervr|qualcomm|arm\b|swiftshader|llvmpipe|software|basic render|microsoft|vmware|virtualbox|parallels|mesa|google/i.test(GPU);
@@ -43,13 +43,13 @@ const Q = (() => {
   return { tier, T, asked, guess, kept, houseLite: /[?&]houselite\b/.test(location.search), ao: T.ao, aoOff: false, cap: 2, capDue: false, slow: !T.hd, low: false, moveLite: false };
 })();
 const BIG_GPU = Q.tier === "pc", GOOD_PHONE = Q.tier === "phone";
-if (Q.T.hd && (BIG_GPU || !S.picked)) S.quality = "hd";   // V2.25: a real card opens in HD on every visit (a saved Fast too) and never steps itself down; V1.11: a capable phone starts in HD unless you picked
+if (Q.T.hd && (BIG_GPU || !S.picked)) S.quality = "hd";   // a real card opens in HD on every visit (a saved Fast too) and never steps itself down; a capable phone starts in HD unless you picked
 const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone without a capable chip, the only one still drawn lighter
-const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // v44: a real graphics card gets the pictures' soft 2048 shadows live
+const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // v14.1: PCF while you look round; the saved HD pictures use soft shadows
 gl.shadowMap.autoUpdate = false;          // v14.1: shadows don't move with the camera, so they're redrawn only when the room changes
 const reshadow = () => { gl.shadowMap.needsUpdate = true; };
-/* v35: the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
+/* the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
    switch builds no shaders; a light in a hideable group moves to the always-shown lightRig. still() (LIVE false) draws as it always did */
 const lightRig = new THREE.Group(); lightRig.name = "lightRig";
 const RIGGED = [];
@@ -61,13 +61,13 @@ function shownChain(o) { for (; o && o.parent; o = o.parent) if (!o.visible) ret
 const WHOLE = BIG_GPU && !/[?&]pool\b/.test(location.search);
 function lightIn(l) {                 // in the renderer's set for this quality
   if (WHOLE && LIVE && R.HOUSE3) { if (l.userData.houseLight) return !(l.userData.win || l.userData.hdOnly) || S.quality === "hd"; if (l.isHemisphereLight || l.userData.sun) return true; }   // N299: the same set in every view
-  /* v73: in the house's views only the sky, the sun and the house's own lights are in the set (the living room's 36 are not) */
-  else if (LIVE && R.HOUSE3 && HOUSEV(S.view)) return !!(l.isHemisphereLight || l.userData.sun || (l.userData.houseLight && (!(l.userData.win || l.userData.hdOnly) || S.quality === "hd")));   // V3.57: and the last two ceiling lights   // V2.39: a window's daylight in HD
+  /* in the house's views only the sky, the sun and the house's own lights are in the set (the living room's 36 are not) */
+  else if (LIVE && R.HOUSE3 && HOUSEV(S.view)) return !!(l.isHemisphereLight || l.userData.sun || (l.userData.houseLight && (!(l.userData.win || l.userData.hdOnly) || S.quality === "hd")));   // and the last two ceiling lights   // V2.39: a window's daylight in HD
   if (l.userData.win) return false;
   const hd = S.quality === "hd";
   if (l.userData.owner) return hd;     // an idea's or a suggestion's light: always in HD's set (at nothing while it's hidden), never in Fast's
   if (l.isRectAreaLight) return hd;
-  if (l.userData.fill) return !hd;      // v46: Fast's stand-ins for the area lights
+  if (l.userData.fill) return !hd;      // Fast's stand-ins for the area lights
   if (!hd && l.userData.barIx !== undefined) return l.userData.barIx % 2 === 0;
   return true;
 }
@@ -97,13 +97,13 @@ function adoptLight(l, scn) {
   Object.defineProperty(l, "visible", { configurable: true, get: () => { const s = LIVE ? lightIn(l) : on(); return s && l.isRectAreaLight && !LTC.ok ? (ltc(), false) : s; }, set: x => { v = x; } });
   Object.defineProperty(l, "intensity", { configurable: true, get: () => (on() ? i : 0), set: x => { i = x; } });
   Object.defineProperty(l, "castShadow", { configurable: true, set: x => { cs = x; },
-    get: () => (LIVE ? S.quality === "hd" && ((l.isSpotLight && (l === lights.bar1[0] || l === lights.bar2[0])) || !!l.userData.sun) : cs) });   // v48: and the sun
+    get: () => (LIVE ? S.quality === "hd" && ((l.isSpotLight && (l === lights.bar1[0] || l === lights.bar2[0])) || !!l.userData.sun) : cs) });   // and the sun
 }
 function adoptLights(scn) {           // after anything that builds lights (the start, applyState, Edit room's add)
   const found = []; scn.traverse(o => { if (o.isLight && !o.userData.adopted) found.push(o); });
   found.forEach(l => adoptLight(l, scn));
 }
-/* v35: hidden parts (the open table, the chairs, ...) drawn one at a time at 1 × 1 (camera layer 31, three's own colour space and
+/* hidden parts (the open table, the chairs, ...) drawn one at a time at 1 × 1 (camera layer 31, three's own colour space and
    tone mapping) once the room is still a second, so their shaders are ready before they're shown; again after a quality change */
 const PRE = { queue: [], done: 0, rt: null, idleT: 0 };
 function precompile() {
@@ -116,7 +116,7 @@ function precompileStep() {           // from the frame loop, when nothing's mov
   const o = PRE.queue.shift(), shown = [], tagged = [];
   if (o.visible !== false || !o.parent) return true;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });   // v40: like the composer's (AO live)
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });   // like the composer's (AO live)
   scene.traverse(c => { if (c.isLight) c.layers.enable(31); });
   o.traverse(c => { if (!c.isLight) { if (c.visible === false) { shown.push(c); c.visible = true; } if (!c.layers.isEnabled(31)) { tagged.push(c); c.layers.enable(31); } } });
   const mask = camera.layers.mask, was = gl.getRenderTarget();
@@ -128,7 +128,7 @@ function precompileStep() {           // from the frame loop, when nothing's mov
   PRE.done++;
   return true;
 }
-/* V3.23: where shaders build in parallel, hidden parts are asked for a dozen at a time (compileClipped) beside the page */
+/* where shaders build in parallel, hidden parts are asked for a dozen at a time (compileClipped) beside the page */
 function precompileBatch() {
   if (PRE.busy || !PRE.queue.length || !LIVE || (gl.shadowMap.enabled && gl.shadowMap.needsUpdate)) return false;
   const roots = PRE.queue.splice(0, 12).filter(o => o.visible === false && o.parent);
@@ -140,7 +140,7 @@ function precompileBatch() {
   PRE.busy = true; Promise.race([job.catch(() => {}), new Promise(r => setTimeout(r, 8000))]).then(() => { PRE.busy = false; PRE.done += roots.length; });
   return true;
 }
-/* V2.64: three builds for the cutting planes of whatever it drew last, so the scene compiles in groups that share planes, each after
+/* three builds for the cutting planes of whatever it drew last, so the scene compiles in groups that share planes, each after
    a speck with those planes is drawn off screen (prime) */
 function compileClipped(cam, shownOnly, roots) {   // shownOnly: what's shown now (the rooms' warm-up), not every hidden part too; roots: only these hidden parts (V3.23)
   const key = m => gl.localClippingEnabled && m.clippingPlanes && m.clippingPlanes.length ? m.clippingPlanes.length + (m.clipIntersection ? "i" : "u") : "0";
@@ -188,7 +188,7 @@ function depthMat(m, pt) {   // as three's getDepthMaterial makes it (PCF shadow
     displacementMap: m.displacementMap, displacementScale: m.displacementScale, displacementBias: m.displacementBias });
   return d;
 }
-/* V2.66 (N13): the shade's and glow's shaders built in the warm-up, textures sent in slices, shadows drawn a frame before the first
+/* N13: the shade's and glow's shaders built in the warm-up, textures sent in slices, shadows drawn a frame before the first
    picture, so no one frame does it all */
 function postWarm() {                 // the composer's own shaders, in parallel (01's aoComposer made early)
   if (!postLive() || !gl.compileAsync) return Promise.resolve();
@@ -213,12 +213,12 @@ function texWarm() {                  // every texture onto the chip in slices o
     while (L.length && performance.now() - t0 < 8) { try { gl.initTexture(L.pop()); } catch (e) { caught(e, "warm texture"); } } if (L.length) setTimeout(step, 0); };
   step();
 }
-const GEO_DONE = new WeakSet(), GEO_Q = []; let geoT = 0, geoH = null;   // V3.51 (N103): a room's shapes uploaded after its warm-up's shaders, a few between frames, drawn 1 × 1 in one plain material
+const GEO_DONE = new WeakSet(), GEO_Q = []; let geoT = 0, geoH = null;   // N103: a room's shapes uploaded after its warm-up's shaders, a few between frames, drawn 1 × 1 in one plain material
 function geoWarm(list) {
   for (const o of list) if (o.isMesh && o.geometry && !GEO_DONE.has(o.geometry) && o.onBeforeRender === THREE.Object3D.prototype.onBeforeRender) { GEO_DONE.add(o.geometry); GEO_Q.push(o); }
   if (GEO_Q.length && !geoT) geoT = setTimeout(geoStep, 0);
 }
-const GEO_C = new WeakSet(); let geoP = null;   // V3.69 (N123): each queued shape's plain-material variant compiled beside the page (compileAsync) before it's drawn
+const GEO_C = new WeakSet(); let geoP = null;   // N123: each queued shape's plain-material variant compiled beside the page (compileAsync) before it's drawn
 function geoStep() {
   geoT = 0; if (!PRE.rt) return;
   if (!geoH) { geoH = new THREE.Scene(); geoH.overrideMaterial = new THREE.MeshBasicMaterial(); geoH.matrixWorldAutoUpdate = false; geoP = new THREE.Scene(); geoP.matrixWorldAutoUpdate = false; }
@@ -238,43 +238,43 @@ function geoStep() {
 }
 function preDraw() {                  // the frame before the first: the shadows (and their depth shaders) drawn off screen, at 1 × 1
   livingFromOutside();               // what the first frame hides first (outside, the living room), so its shadows aren't drawn twice
-  if (!gl.shadowMap.enabled) return; reshadow();   // V2.72: always (the start may have drawn them already: their depth shaders weren't built)
+  if (!gl.shadowMap.enabled) return; reshadow();   // always (the start may have drawn them already: their depth shaders weren't built)
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
   if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
   const was = gl.getRenderTarget(); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
   try { gl.render(scene, camera); } finally { gl.setRenderTarget(was); }
 }
-/* v40: GTAO in HD pictures and live on a real card (aoLive); the warm-up draws into a target of the composer's kind so the shaders
+/* GTAO in HD pictures and live on a real card (aoLive); the warm-up draws into a target of the composer's kind so the shaders
    match. N46: the shade reads that target's depth (no second normals pass) */
 const AO = { c: null, g: null };
-/* V2.64: an iPhone starts at 2× (4× anti-aliasing) and in HD always draws through the composer, the shade on or off, so the speed
+/* an iPhone starts at 2× (4× anti-aliasing) and in HD always draws through the composer, the shade on or off, so the speed
    check never rebuilds the shaders in sight */
 const PHONE_HD = GOOD_PHONE, dragLite = () => PHONE_HD && postLive();
-/* V3.39 (N91): while you walk, look or drag, the shade and the glow are left out (same shaders), back a quarter second after you stop
+/* N91: while you walk, look or drag, the shade and the glow are left out (same shaders), back a quarter second after you stop
    (Q.moveLite). N303: a real card keeps them (they went off and came back each step), unless ?pool or ?movelite; ?fullmove keeps them anywhere */
 const MOVE_LITE = !/[?&]fullmove\b/.test(location.search) && (Q.T.moveLite || /[?&]movelite\b/.test(location.search) || BIG_GPU && !WHOLE);
-const postLive = () => S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // V2.64: drawn through the composer
-const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view)) && !(dragLite() && Q.low) && !Q.moveLite;   // ?ao tries it anywhere; V2.64: a slow phone leaves the shade out while you drag, not the sharpness (no new buffers)
+const postLive = () => S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // drawn through the composer
+const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view)) && !(dragLite() && Q.low) && !Q.moveLite;   // ?ao tries it anywhere; a slow phone leaves the shade out while you drag, not the sharpness (no new buffers)
 function aoComposer(w, h, pr) {
   if (!AO.c) {
     const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa, depthTexture: new THREE.DepthTexture(w, h) });   // anti-aliased, as on screen
     AO.c = new EffectComposer(gl, rt); AO.c.renderTarget2.depthTexture = new THREE.DepthTexture(w, h);   // a depth of its own (a clone shares the first's GL texture)
     AO.c.addPass(new RenderPass(scene, camera));
     AO.g = new GTAOPass(scene, camera, w, h); AO.g.blendIntensity = 0.9; AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
-    { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // V2.30: the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
+    { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
     AO.g.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: Q.T.aoN, distanceFallOff: 1 });
     AO.g.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: Q.T.aoN });
     AO.c.addPass(AO.g);
-    AO.b = new UnrealBloomPass(new THREE.Vector2(w, h), 0.2, 0.4, 2.2); AO.c.addPass(AO.b); bloomLevels(S.tod === "day");   // v48: a soft glow round what's brighter than white, in HD on a real card and in every saved picture
+    AO.b = new UnrealBloomPass(new THREE.Vector2(w, h), 0.2, 0.4, 2.2); AO.c.addPass(AO.b); bloomLevels(S.tod === "day");   // a soft glow round what's brighter than white, in HD on a real card and in every saved picture
     AO.c.addPass(new OutputPass());
   }
   AO.c.setPixelRatio(pr); AO.c.setSize(w, h);
   return AO.c;
 }
 function draw() {                     // a frame: through the composer with AO, or straight to the screen
-  backdrop();   // V3.64 (N115): Above and On its own over the cream, not black (19_view_controls.js)
+  backdrop();   // N115: Above and On its own over the cream, not black (19_view_controls.js)
   if (postLive()) { const sz = gl.getSize(new THREE.Vector2()); if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== gl.getPixelRatio()) { aoComposer(sz.x, sz.y, gl.getPixelRatio()); AO.w = sz.x; AO.h = sz.y; AO.pr = gl.getPixelRatio(); }
-    const glow = AO.b.enabled; if ((dragLite() && Q.low) || Q.moveLite) AO.b.enabled = false;   // V2.73 (N17): no glow on a phone while it moves (its 10 passes); back as it stops; V3.39: a PC's too (moveLite)
+    const glow = AO.b.enabled; if ((dragLite() && Q.low) || Q.moveLite) AO.b.enabled = false;   // N17: no glow on a phone while it moves (its 10 passes); back as it stops; a PC's too (moveLite)
     AO.g.enabled = aoLive(); if (AO.g.depthTexture !== AO.c.readBuffer.depthTexture) AO.g.setGBuffer(AO.c.readBuffer.depthTexture);   // the target the scene draws into this frame
     gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; AO.b.enabled = glow; }   // the count covers every pass
   else gl.render(scene, camera);
@@ -296,17 +296,17 @@ if (S.quality === "hd") await ltc();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#0d100e");
-scene.fog = new THREE.Fog("#cbd8e3", 1e4, 2e4);   // V1.3: the haze over the whole house (outdoor()); here from the start, so turning it up builds no shaders
-const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 120);   // v54: far enough for the whole house and the garden
+scene.fog = new THREE.Fog("#cbd8e3", 1e4, 2e4);   // the haze over the whole house (outdoor()); here from the start, so turning it up builds no shaders
+const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 120);   // far enough for the whole house and the garden
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.09;
-controls.maxDistance = 6;          // v17: 6 m inside the room (the views from above lift it), never closer than 30 cm
+controls.maxDistance = 6;          // 6 m inside the room (the views from above lift it), never closer than 30 cm
 controls.minDistance = 0.3;
-controls.screenSpacePanning = false;   // v17: a right-drag slides along the floor
-// v31: it stops soon after you let go; a drag, pinch or scroll moves it about half as far
-const DAMP = 0.2; controls.dampingFactor = DAMP;   // V2.60: per 60th of a second (17_render_loop scales it to the frame)
+controls.screenSpacePanning = false;   // a right-drag slides along the floor
+// it stops soon after you let go; a drag, pinch or scroll moves it about half as far
+const DAMP = 0.2; controls.dampingFactor = DAMP;   // per 60th of a second (17_render_loop scales it to the frame)
 controls.rotateSpeed = 0.55; controls.zoomSpeed = 0.6; controls.panSpeed = 0.6;
-controls.zoomToCursor = true;   // V1.29 (U2), the client: "how quick the render can ... zoom": a scroll or a pinch goes towards what you point at, not the middle
+controls.zoomToCursor = true;   // U2, the client: "how quick the render can ... zoom": a scroll or a pinch goes towards what you point at, not the middle
 controls.addEventListener("change", () => { dirty(); if (typeof syncEye === "function") syncEye(); });
 

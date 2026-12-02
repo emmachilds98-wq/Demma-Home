@@ -52,8 +52,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && tourSt) { 
 /* ---------------------------------------------------------------- v28: "copy link to this view": the look as #look-<base64url JSON>,
    always the GitHub Pages address */
 const LOOK_STR = { site: ["A", "B", "C"], dining: ["folded", "four", "six"], chairs: null, plants: null, seat: ["off", "up", "down"], scene: null, tod: ["evening", "day"], paint: null, lamp: null, cab: ["compact", "sliding"], cabw: ["90", "80"], beside: null,
-                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed"] };   // V3.71: the sofa   // v30: which cabinet; v31: beside it; v34: the blind, the trolley
-const LOOK_BOOL = ["drawers", "curtains", "lbox", "laser", "pc", "grow", "tdoor", "foot", "lp", "lid", "barflap", "ctop", "sdraw", "scopen", "sbed", "stools", "made"];   // v37: the step drawers   // v31: the open table's floor; v34: a record lifted out
+                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed"] };   // the sofa   // v30: which cabinet; beside it; the blind, the trolley
+const LOOK_BOOL = ["drawers", "curtains", "lbox", "laser", "pc", "grow", "tdoor", "foot", "lp", "lid", "barflap", "ctop", "sdraw", "scopen", "sbed", "stools", "made"];   // the step drawers   // v31: the open table's floor; a record lifted out
 const HEX = /^#[0-9a-f]{6}$/i;
 const cm = v => [-v.x / M, v.y / M, v.z / M].map(n => Math.round(n));
 function lookOf() {
@@ -72,9 +72,9 @@ function lookOf() {
   const sv = {}; for (const k of on(S.sugg)) if (svarOf(k) !== SVAR[k]?.[0][0]) sv[k] = svarOf(k);
   if (Object.keys(sv).length) o.svar = sv;
   if (!(sameAsScene() && S.master === 100)) { o.lv = S.lv; o.master = S.master; o.col = S.col; }
-  if (Object.keys(S.fix).length) o.fix = S.fix;                                                     // v38: each fixture's turn
+  if (Object.keys(S.fix).length) o.fix = S.fix;                                                     // each fixture's turn
   if (Object.keys(S.head).length) o.head = S.head;                                                  //       and each head's settings
-  if ((S.warm ?? 50) !== DEF.warm) o.warm = S.warm;                                                  // v50: Warmth, and Edit room's moves
+  if ((S.warm ?? 50) !== DEF.warm) o.warm = S.warm;                                                  // Warmth, and Edit room's moves
   if (Object.keys(S.layout).length) o.layout = S.layout;                                             //      and added pieces
   if (S.added.length) o.added = S.added;
   const fl = Object.fromEntries(Object.entries(S.fin || {}).filter(([r, sl]) => r !== LIVR && sl && sl[5]).map(([r, sl]) => [r, sl[5]])); if (Object.keys(fl).length) o.fl = fl;   // N209: each room's floor
@@ -102,7 +102,7 @@ function lookUrl() {
   const here = location.href.split("#")[0], local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /github\.io$/.test(location.hostname);
   return (local ? here : TOURD.pages) + "#look-" + b64u(JSON.stringify(lookOf()));
 }
-/* V2.66 (N20): Hide's first tap the labels, its next the buttons; Show brings both back */
+/* N20: Hide's first tap the labels, its next the buttons; Show brings both back */
 function pickSync() {
   const pk = qs("#r3d-pick"); if (!pk) return;
   const bare = document.body.classList.contains("bare"), [ic, t] = bare ? ["visibility", "Show"] : labelsOn ? ["label_off", "Hide labels"] : ["visibility_off", "Hide buttons"];
@@ -117,7 +117,7 @@ function setBare(on) {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("bare")) { e.preventDefault(); setBare(false); } });
 function toast(t, undo) {   // the clock starts once two frames have drawn (applying a look can recompile the room first)
   const el = qs("#r3d-toast"); if (!el) return; el.textContent = t; el.hidden = false; clearTimeout(toast.t);
-  el.classList.toggle("act", !!undo);   // V3.75: a button on it (Put back), and longer to reach it
+  el.classList.toggle("act", !!undo);   // a button on it (Put back), and longer to reach it
   if (undo) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Put back"; Object.assign(b.dataset, undo); b.addEventListener("click", () => { el.hidden = true; }); el.append(" ", b); }
   requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, undo ? 6000 : 3200); }));
 }
@@ -157,7 +157,7 @@ function applyLook(tok, title = "Emma's look") {   // N222: a title: shown, not 
     for (const [f, lo, hi] of [["lv", 0, 100], ["yaw", -90, 90], ["tilt", -60, 60]]) if (Number.isFinite(+h[f])) c[f] = Math.max(lo, Math.min(hi, +h[f]));
     if (HEX.test(h.col || "")) c.col = h.col; if (Object.keys(c).length) S.head[k] = c; }
   if (Number.isFinite(+o.warm)) S.warm = Math.max(0, Math.min(100, +o.warm)); else S.warm = DEF.warm;   // v50
-  {   // v50: the furniture moved or added in Edit room (N222: none, none shown)
+  {   // the furniture moved or added in Edit room (N222: none, none shown)
     const ID = /^[a-z0-9_:-]{1,40}$/i, lay = {}, add = [];
     if (o.layout && typeof o.layout === "object") for (const [id, L] of Object.entries(o.layout)) { if (!ID.test(id) || !L || typeof L !== "object") continue;
       const c = {}; for (const f of ["x", "z", "rot"]) if (Number.isFinite(+L[f])) c[f] = +L[f]; if (HEX.test(L.col || "")) c.col = L.col; if (L.off) c.off = true; if (typeof L.sw === "string" && HCAT[L.sw] && !HCAT[L.sw].own) c.sw = L.sw; lay[id] = c; }   // N220: a swap (its kind checked in placeAll)
@@ -220,12 +220,12 @@ function setLabels(on) {
   if (!on) { closePop(); Object.values(stickEls).forEach(el => { el.hidden = true; }); }
   document.getElementById("r3d")?.classList.toggle("nolabels", !on);
   applyFloors();
-  pickSync(); dirty();   // V2.66: the one Hide button says what its next tap does
+  pickSync(); dirty();   // the one Hide button says what its next tap does
 }
-const stickSz = el => el._sz || (el.offsetWidth ? (el._sz = [el.offsetWidth, el.offsetHeight]) : [140, 40]);   // v35: each label's size read once (and after a resize or the fonts), not every frame (a layout a label a frame)
+const stickSz = el => el._sz || (el.offsetWidth ? (el._sz = [el.offsetWidth, el.offsetHeight]) : [140, 40]);   // each label's size read once (and after a resize or the fonts), not every frame (a layout a label a frame)
 const stickReset = () => { for (const k in stickEls) if (stickEls[k]) stickEls[k]._sz = null; };
 addEventListener("resize", () => { stickReset(); keepOut = null; }); if (document.fonts) document.fonts.ready.then(() => { stickReset(); dirty(); });
-/* V3.56 (N117): the biggest placed first, each at the first clear spot near its pin, 8 px apart, off the bars; one with no room is
+/* N117: the biggest placed first, each at the first clear spot near its pin, 8 px apart, off the bars; one with no room is
    dropped. From above none fades as "behind" */
 let keepOut = null, keepT = 0;
 function keepOuts() {   // the overlays' boxes on the stage, read at most twice a second (not every frame: no layout per label)
@@ -242,13 +242,13 @@ function placeStickers() {
   for (const H of HOTS) {
     const el = stickEls[H.id]; if (!el) continue;
     _p.copy(v3(...H.at)).project(camera);
-    const off = HOUSEV(S.view) || _p.z > 1 || _p.z < -1 || Math.abs(_p.x) > 1.02 || Math.abs(_p.y) > 1.02;   // v54: the house's own labels in The whole house
+    const off = HOUSEV(S.view) || _p.z > 1 || _p.z < -1 || Math.abs(_p.x) > 1.02 || Math.abs(_p.y) > 1.02;   // the house's own labels in The whole house
     if (off) { if (!el.hidden) el.hidden = true; if (popId === H.id) closePop(); continue; }
     const [ew, eh] = stickSz(el); want.push({ H, el, ew, eh, x: (_p.x + 1) / 2 * w, y: (1 - _p.y) / 2 * h });
   }
   want.sort((a, b) => b.ew * b.eh - a.ew * a.eh);
   const clear = (x, y, ew, eh) => x - ew / 2 >= 4 + railR && x + ew / 2 <= w - 4 && y - eh / 2 >= 4 && y + eh / 2 <= h - 4
-    && !(cover && x + ew / 2 > cover.left && x - ew / 2 < cover.right && y + eh / 2 > cover.top && y - eh / 2 < cover.bottom)   // v26: not under the Tools panel
+    && !(cover && x + ew / 2 > cover.left && x - ew / 2 < cover.right && y + eh / 2 > cover.top && y - eh / 2 < cover.bottom)   // not under the Tools panel
     && !ko.some(([l, t, r, b]) => x + ew / 2 + G > l && x - ew / 2 - G < r && y + eh / 2 + G > t && y - eh / 2 - G < b)
     && !placed.some(q => Math.abs(x - q.x) < (ew + q.w) / 2 + G && Math.abs(y - q.y) < (eh + q.h) / 2 + G);
   for (const { H, el, ew, eh, x: px, y: py } of want) {
@@ -277,10 +277,10 @@ function openPop(id) {
   if (popId) stickEls[popId].setAttribute("aria-expanded", "false");
   popId = id; const el = stickEls[id]; el.setAttribute("aria-expanded", "true");
   pop.style.setProperty("--h", H.hue);
-  qs("#r3d-pop-h").textContent = H.name;                                 // v39: three places, no numbers
+  qs("#r3d-pop-h").textContent = H.name;                                 // three places, no numbers
   const ul = qs(".facts", pop); ul.textContent = "";
   H.facts.forEach(f => { const li = document.createElement("li"); li.textContent = f; ul.appendChild(li); });
-  const pcs = qs(".r3d-pcs", pop); pcs.textContent = "";                // v46: its pieces, each opening its card in Build
+  const pcs = qs(".r3d-pcs", pop); pcs.textContent = "";                // its pieces, each opening its card in Build
   (H.pieces || []).forEach(([cid, title]) => { const li = document.createElement("li"), b = document.createElement("button"), pr = window.PIECEP && PIECEP.of(cid);
     b.type = "button"; b.dataset.mk = cid; b.innerHTML = `<span>${title}</span><small>${pr ? `${pr.done} of ${pr.total}` : ""}</small><i class="ms" aria-hidden="true">chevron_right</i>`;
     li.appendChild(b); pcs.appendChild(li); });
@@ -299,7 +299,7 @@ if (pop) pop.addEventListener("click", e => {
   else if (b.dataset.popgo === "plan") { closePop(); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "plan", chapter: H.chapter } })); }
 });
 canvas.addEventListener("pointerdown", () => { if (popId) closePop(); });
-document.addEventListener("click", e => { if (e.target.closest("#r3d-pop [data-mk]")) closePop(); }, true);   // v46: a piece opens in Build
+document.addEventListener("click", e => { if (e.target.closest("#r3d-pop [data-mk]")) closePop(); }, true);   // a piece opens in Build
 /* v33, the phone home: the places strip under the room; a tap flies to the place and opens its card, docked above the dock */
 qsa("[data-place]").forEach(b => b.addEventListener("click", e => {
   e.stopPropagation(); const H = HOTS.find(h => h.id === b.dataset.place); if (!H) return;

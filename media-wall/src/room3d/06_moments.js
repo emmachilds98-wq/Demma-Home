@@ -1,4 +1,4 @@
-/* v31: suggested set-ups (Layout): several choices at once, then a flight to the view that shows them */
+/* suggested set-ups (Layout): several choices at once, then a flight to the view that shows them */
 const MOMENTS = {
   dinner:  { set: { site: "C", dining: "six", tdoor: false, scene: "cosy", tod: "evening", curtains: true }, view: "dining",
              say: "Dinner for six: the table out, the curtains drawn, the lights low, bar 2 up over the table" },
@@ -8,7 +8,7 @@ const MOMENTS = {
              say: "Film night: everything packed away, the lights down" },
   morning: { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "bright", tod: "day", curtains: false }, view: "room",
              say: "An everyday morning: the cabinet shut, the room clear" },
-  // v37: the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (v38: the record table's lid stays down to play on)
+  // the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (v38: the record table's lid stays down to play on)
   games:   { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", curtains: true, lid: true, ctop: false },
              aim: { eye: [300, 150, -60], at: [200, 35, -170], fov: 52 }, say: "Games night: the ottoman's lid off, the lights cosy" },
   drinks:  { set: { site: "C", cab: "compact", dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", beside: "bar", barflap: true },
@@ -51,7 +51,7 @@ function showSteps(P) {
   add("Six sit down", "The padded chairs unfold round it.", 4.6, each(P.seats.six, 0, 0.35, 1.2));
   return st;
 }
-const BED_AIM = [[300, 150, -60], [150, 30, -200], 58];   // V3.71: the green sofa bed's own show on the same clock and card: the coffee table steps aside, the bed pulls out, then all goes back
+const BED_AIM = [[300, 150, -60], [150, 30, -200], 58];   // the green sofa bed's own show on the same clock and card: the coffee table steps aside, the bed pulls out, then all goes back
 function bedSteps() {
   const B = R.SOFABED, w = B.w - B.corner - B.arm, l = B.seat_d + B.bed_out;   // the two seats and the top: 128 × 128
   return [
@@ -105,7 +105,7 @@ function showCard() {
   qs("#r3d-shown").textContent = `Step ${i + 1} of ${SH.steps.length}`;
   qs("#r3d-showh").textContent = s.title; qs("#r3d-showp").textContent = s.text; qs("#r3d-showp").hidden = !s.text;
   if (s.view && !SH.own) setView(s.view, false, 1600);
-  if (s.aim && !SH.own) flyTo(...s.aim);                                                         // V3.71: the sofa bed's show
+  if (s.aim && !SH.own) flyTo(...s.aim);                                                         // the sofa bed's show
 }
 function showTick(now) {         // from the frame loop
   if (!SH) return false;
@@ -133,15 +133,15 @@ function showStop(finish = true) {
   const bed = SH.kind === "bed";
   SH = null; root.classList.remove("touring"); qs("#r3d-show").hidden = true;
   const b = qs('[data-show="pause"]'); if (b) { b.setAttribute("aria-label", "Pause"); b.querySelector(".ms").textContent = "pause"; }
-  if (finish && bed) { S.sbed = false; applyState(); syncButtons(); }                              // V3.71: the bed goes back in
+  if (finish && bed) { S.sbed = false; applyState(); syncButtons(); }                              // the bed goes back in
   else if (finish) { Object.assign(S, { site: "C", dining: "six", tdoor: false, chairs: "cupboard" }); applyState(); syncButtons(); }
 }
-const IDEA_G = {};   // v17: the ideas (ideas.py), each its own group, all hidden until its button is on
-const SUGG_G = {};   // v21: suggested furniture and decor (ideas.SUGGEST, the same keys), each on or off (S.sugg); the floor pieces move in Edit room
-const caseOn = () => S.site !== "A" && !(S.plants === "breast" && S.sugg.alcoveshelves);   // v34: the glass display case is on the breast whenever the table isn't (site A, set aside)
-const caseBreast = () => caseOn() && S.plants !== "breast";   // V3.14: with the plants on the breast (the plan) the case and the "now playing" ledge hang over the vinyl stand left of the window
+const IDEA_G = {};   // the ideas (ideas.py), each its own group, all hidden until its button is on
+const SUGG_G = {};   // suggested furniture and decor (ideas.SUGGEST, the same keys), each on or off (S.sugg); the floor pieces move in Edit room
+const caseOn = () => S.site !== "A" && !(S.plants === "breast" && S.sugg.alcoveshelves);   // the glass display case is on the breast whenever the table isn't (site A, set aside)
+const caseBreast = () => caseOn() && S.plants !== "breast";   // with the plants on the breast (the plan) the case and the "now playing" ledge hang over the vinyl stand left of the window
 function placeCorner() {
   const K = R.IDEAS.case_corner, C = R.IDEAS.case, on = S.plants === "breast", ox = -((C.x[0] + C.x[1]) / 2 + (K.x[0] + K.x[1]) / 2) * M;
   for (const g of [IDEA_G.case, G.now_ledge]) if (g) { g.rotation.y = on ? Math.PI : 0; g.position.x = on ? ox : 0; g.position.z = on ? K.z * M : 0; }
 }
-const WORK = {};   // v34: things that work from a tap (placeWork): the blind, the records, the trolley; each an anim eased by the cabinets' tween
+const WORK = {};   // things that work from a tap (placeWork): the blind, the records, the trolley; each an anim eased by the cabinets' tween

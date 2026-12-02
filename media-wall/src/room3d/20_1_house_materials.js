@@ -1,28 +1,28 @@
 /* ---------------------------------------------------------------- go: built the first time the room is on screen (v14.1) */
-/* v48 §6, v49: the sun through the window casts the frame, bars and sill plants onto the sill, sofa and floor; its direction geometry.SUN
+/* v48 §6, the sun through the window casts the frame, bars and sill plants onto the sill, sofa and floor; its direction geometry.SUN
    (7 am in June, low from the right: the back faces 14° east of north). Always in the scene (no shader rebuilds), dark by night and in Fast */
 const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows read on the sofa, the ottoman and the rug, the floor not washed out; outside (V1.3), higher in the sky, half
-/* v54: each floor laid out from house/house.py round the real living room, the lower ground floor to the east and the first floor to the
+/* each floor laid out from house/house.py round the real living room, the lower ground floor to the east and the first floor to the
    west at their own levels, the front drive and lawn */
-/* v59: real surfaces drawn in the page, sized to the world (a brick a brick on every wall): brick, roof tiles, the dormer's hung tiles,
+/* real surfaces drawn in the page, sized to the world (a brick a brick on every wall): brick, roof tiles, the dormer's hung tiles,
    lawn, concrete, paving, road, carpet, tiles, boards. Each: the canvas and the metres it covers */
 const HTEX = {}, HI_T = new Set(["tile_w", "tile_f", "door_wood", "chalk"]);
-/* V2.56 (R3): finishes without a photo take one of ours (build_textures.finishes), their own colour over a white detail map (TINT) */
+/* R3: finishes without a photo take one of ours (build_textures.finishes), their own colour over a white detail map (TINT) */
 const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "upvc", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", wardrobe: "melamine",
-  rattan: "lr_hessian", pnt_green: "joinery", pnt_beige: "joinery", pnt_grey: "joinery", pnt_red: "joinery", pnt_navy: "joinery", pnt_tan: "joinery" };   // N276: the shops' cane and painted pieces   // N142 (V4.12): the white units' foil
+  rattan: "lr_hessian", pnt_green: "joinery", pnt_beige: "joinery", pnt_grey: "joinery", pnt_red: "joinery", pnt_navy: "joinery", pnt_tan: "joinery" };   // N276: the shops' cane and painted pieces   // N142: the white units' foil
 const HTEX_TINT = new Set(["upvc", "gloss", "brushed", "joinery", "melamine"]);   // N111: the doors' painted timber, its grain up the leaf (the skirting's strokes along it, gloss)
-const BED_TINT = new Set(["duvet", "pillow", "artisan"]);   // V4.3: and artisan oak, a hair warmer than the oak it shares   // V3.66 (N113): the bedding's own colour over its cotton photo, a hair below white (it drew the photo at full white: clipped on a phone)
-/* V3.36 (N87): the soft things in their own colours over the cotton's white, each with a relief of its kind (blinds woven, felt knitted,
+const BED_TINT = new Set(["duvet", "pillow", "artisan"]);   // and artisan oak, a hair warmer than the oak it shares   // N113: the bedding's own colour over its cotton photo, a hair below white (it drew the photo at full white: clipped on a phone)
+/* N87: the soft things in their own colours over the cotton's white, each with a relief of its kind (blinds woven, felt knitted,
    mats' pile); the rug, fabric boxes and tapestry keep their drawn weaves */
 const SOFT_REL = { blind_cloth: "lycksele", panel: "check", bathmat: "carpet_grey" };
-/* V2.2: the house's ceilings white, or the colour picked in View (the living room's keeps Look's) */
+/* the house's ceilings white, or the colour picked in View (the living room's keeps Look's) */
 function hceilApply() {
   if (!HMATS) return; const hex = /^#[0-9a-f]{6}$/i.test(S.hceil || "") ? S.hceil : null;
   for (const k of ["ceiling", "artex"]) { const m = HMATS[k]; if (!m) continue;
     if (!m.userData.c0) m.userData.c0 = m.color.clone();
     if (hex) m.color.set(hex).multiplyScalar(m.map ? 1 / 0.95 : 1); else m.color.copy(m.userData.c0); }
 }
-/* V2.5 (F2): the palette: a wall's or ceiling's colour per room and side with no new draw or shader: a plan of the rooms (2 cm a pixel, a
+/* F2: the palette: a wall's or ceiling's colour per room and side with no new draw or shader: a plan of the rooms (2 cm a pixel, a
    band a floor) and a palette (a row a room: back, front, east, west, ceiling); the shader looks up the room 3 cm in front of a face and its
    side from its normal; an empty pixel leaves it as drawn. R3D.finish(room, "walls" | side | "ceiling", "#hex" | null) writes one.
    N214: each wall as built its own (columns 8 on, WK a side; the house file's finish_walls in a small table, finWalls: its line and
@@ -67,7 +67,7 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
     if (rm < 0) { float o = finKind < 0.5 || finKind > 2.5 ? 3.0 : 0.0;
       ivec2 t = ivec2(int(clamp(floor((xc - fn.x * o) / 2.0), 0.0, ${FIN.W - 1}.0)), int(clamp(floor((zc + fn.z * o + 309.0) / 2.0), 0.0, ${FIN.H - 1}.0)) + fl * ${FIN.H});
       rm = int(texelFetch(finMap, t, 0).r * 255.0 + 0.5); }${!wall ? `
-    if (finKind > 2.5) for (int d = 1; d <= 8 && rm == 0; d++) { float s = float(d) * 4.0;   // V4.46: a door's lining, in the opening: the nearest room's
+    if (finKind > 2.5) for (int d = 1; d <= 8 && rm == 0; d++) { float s = float(d) * 4.0;   // a door's lining, in the opening: the nearest room's
       rm = finAt(vec2(xc + s, zc), fl); if (rm == 0) rm = finAt(vec2(xc - s, zc), fl); if (rm == 0) rm = finAt(vec2(xc, zc + s), fl); if (rm == 0) rm = finAt(vec2(xc, zc - s), fl); }` : ""}
     if (rm > 0) { float nx = -fn.x, nz = fn.z; int sl = finKind > 2.5 ? 6 : finKind > 1.5 ? 5 : finKind > 0.5 ? 4 : (abs(nx) > abs(nz) ? (nx > 0.0 ? 2 : 3) : (nz > 0.0 ? 0 : 1));
       vec4 fc = texelFetch(finPal, ivec2(sl, rm), 0);${wall ? `
@@ -128,7 +128,7 @@ function finish(room, surface, hex) {   // R3D.finish: a room's walls (or one si
     if (c) { d[i] = Math.round(Math.min(1, c.r) * 255); d[i + 1] = Math.round(Math.min(1, c.g) * 255); d[i + 2] = Math.round(Math.min(1, c.b) * 255); d[i + 3] = 255; } else d[i + 3] = 0; }
   FIN.pal.needsUpdate = true; dirty(); return true;
 }
-/* V3.44 (N96): a plain colour darker than #383838 is raised to it, its hue kept, so black pieces show their form; screens, glass and
+/* N96: a plain colour darker than #383838 is raised to it, its hue kept, so black pieces show their form; screens, glass and
    the shade stay as they are */
 const BLACK_MIN = 0x38 / 255, BLACK_KEEP = new Set(["contact", "screen", "glass_dark", "pc_glow", "led"]);
 function liftBlack(c) { const t = {}; c.getRGB(t, THREE.SRGBColorSpace); const mx = Math.max(t.r, t.g, t.b); if (mx >= BLACK_MIN) return c;
@@ -143,16 +143,16 @@ function houseTex(k) {
   if (k in HTEX) return HTEX[k];
   if (k === "paint") return (HTEX[k] = null);
   const rel = /^cloth\d$/.test(k) ? "check" : SOFT_REL[k];
-  if (rel) { const J = houseTex(rel), W = houseTex("duvet");   // V3.32 (N82): the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
-    return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // V3.36 (N87): the other soft things the same way, each its own relief   // V2.2, the client: "ensure walls are all smooth": flat emulsion, no plaster relief
-  /* v70: CC0 photos (house/SOURCES.md) and our own (build_textures.py) where we have them; the drawn ones below for the rest */
-  const pkey = { party: "brick", soldier: "brick", pillow: "duvet", mattress: "duvet", ceiling: "artex", knob: "pine_dark", ...HTEX_AS }[k] || k, pm = PMETA[pkey];   // V1.21: the bedding's one cotton
-  if (pkey !== k && pm && pm.map) return (HTEX[k] = houseTex(pkey));   // V2.56: one texture per finish, shared
-  if (pm && pm.map) {   // V1.9: its mean colour and a flat relief until the photos land (loadPhotos), then the photo in the same texture
-    const img = (f, srgb, fill) => { const t = canvasTex(4, 4, g => { g.fillStyle = fill; g.fillRect(0, 0, 4, 4); }, srgb);   // V1.11: as sharp at a slant as the card allows (was 4)
-      whenPhoto(pkey, f, src => { decodeImg(src).then(im => texSet(t, im, true)); }, t); return t; };   // V2.64: queued (upStep)
-    const rg = pm.rough ? Math.round(pm.rough * 255) : 0, grey = `rgb(${rg},${rg},${rg})`;   // V1.30 (U5): its roughness map, if it has one
-    const map = img("map", true, pm.avg || "#888888"); map.userData.grass = pkey === "lawn"; map.userData.weather = { brick: "brick", tile: "roof", concrete: "ground", paving: "ground", hung: "roof" }[pkey];   // N271: 03_materials weathered   // V2.68 (N22): its materials take the lawn's patchwork (03_materials grassy)
+  if (rel) { const J = houseTex(rel), W = houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
+    return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // V2.2, the client: "ensure walls are all smooth": flat emulsion, no plaster relief
+  /* CC0 photos (house/SOURCES.md) and our own (build_textures.py) where we have them; the drawn ones below for the rest */
+  const pkey = { party: "brick", soldier: "brick", pillow: "duvet", mattress: "duvet", ceiling: "artex", knob: "pine_dark", ...HTEX_AS }[k] || k, pm = PMETA[pkey];   // the bedding's one cotton
+  if (pkey !== k && pm && pm.map) return (HTEX[k] = houseTex(pkey));   // one texture per finish, shared
+  if (pm && pm.map) {   // its mean colour and a flat relief until the photos land (loadPhotos), then the photo in the same texture
+    const img = (f, srgb, fill) => { const t = canvasTex(4, 4, g => { g.fillStyle = fill; g.fillRect(0, 0, 4, 4); }, srgb);   // as sharp at a slant as the card allows (was 4)
+      whenPhoto(pkey, f, src => { decodeImg(src).then(im => texSet(t, im, true)); }, t); return t; };   // queued (upStep)
+    const rg = pm.rough ? Math.round(pm.rough * 255) : 0, grey = `rgb(${rg},${rg},${rg})`;   // U5: its roughness map, if it has one
+    const map = img("map", true, pm.avg || "#888888"); map.userData.grass = pkey === "lawn"; map.userData.weather = { brick: "brick", tile: "roof", concrete: "ground", paving: "ground", hung: "roof" }[pkey];   // N271: 03_materials weathered   // N22: its materials take the lawn's patchwork (03_materials grassy)
     return (HTEX[k] = { map, normal: pm.nor ? img("nor", false, "#8080ff") : null, size: [pm.size, pm.size], bump: 0,
       rough: pm.rough && !LOWD ? img("rough", false, grey) : null, roughMean: pm.rough || 0, tint: HTEX_TINT.has(k) });
   }
@@ -164,7 +164,7 @@ function houseTex(k) {
     board: [1.2, 0.6, (g, w, h) => { const pl = ["#c4b296", "#bba98b", "#cbb99c", "#b6a283"];
       for (let i = 0; i < 4; i++) { g.fillStyle = pl[i]; g.fillRect(0, i * h / 4, w, h / 4); g.fillStyle = "rgba(0,0,0,0.25)"; g.fillRect(0, i * h / 4, w, 2); g.fillRect(rnd() * w, i * h / 4, 2, h / 4); }
       noise(g, w, h, 6000, 0.2, ["#7a6448", "#e6d6bb"]); }],
-    chipboard: [0.6, 0.6, (g, w, h) => { g.fillStyle = "#c8ad80"; g.fillRect(0, 0, w, h);   // V1.26: the garage's chipboard box: pressed flakes
+    chipboard: [0.6, 0.6, (g, w, h) => { g.fillStyle = "#c8ad80"; g.fillRect(0, 0, w, h);   // the garage's chipboard box: pressed flakes
       noise(g, w, h, 9000, 0.55, ["#a88a5a", "#ddc596", "#8d7046", "#e8d4ab", "#b49461"]); }],
   };
   T.chalk = [0.8, 1.0, (g, w, h) => {                // chalkboard paint, chalk doodles (no words)
@@ -175,14 +175,14 @@ function houseTex(k) {
       if (i % 3 === 0) g.arc(x, y, s / 2, 0, Math.PI * 2); else { g.moveTo(x, y); g.bezierCurveTo(x + s, y - s * rnd(), x - s * rnd(), y + s, x + s * rnd(), y + s * 1.2); }
       g.stroke(); }
     g.globalAlpha = 1; }];
-  /* v69 (B2): a fine bump where the real thing has texture */
+  /* B2: a fine bump where the real thing has texture */
   const grain = (g, w, h, base, line, n, wave) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
     for (let k = 0; k < n; k++) { g.strokeStyle = line + (0.06 + rnd() * 0.16) + ")"; g.lineWidth = 1 + rnd() * 2.2; const yy = rnd() * h; g.beginPath(); g.moveTo(0, yy);
       g.bezierCurveTo(w * 0.33, yy + rnd() * wave - wave / 2, w * 0.66, yy + rnd() * wave - wave / 2, w, yy + rnd() * wave / 2 - wave / 4); g.stroke(); } };
   const weave = (g, w, h, base, cols, step, a) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
     for (let k = 0; k < w; k += step) { g.globalAlpha = a; g.fillStyle = cols[(k / step) % cols.length | 0]; g.fillRect(k, 0, step / 2, h); g.fillRect(0, k, w, step / 2); }
     g.globalAlpha = 1; noise(g, w, h, 9000, 0.2, cols); };
-  T.fence = [0.9, 1.8, (g, w, h) => {               // V1.3: the gardens' fences, as the back photo: weathered featheredge boards, 10 wide, a rail's shadow
+  T.fence = [0.9, 1.8, (g, w, h) => {               // the gardens' fences, as the back photo: weathered featheredge boards, 10 wide, a rail's shadow
     const n = 9, bw = w / n;
     for (let k = 0; k < n; k++) { const t = rnd(); g.fillStyle = `rgb(${128 + t * 30},${100 + t * 22},${72 + t * 16})`; g.fillRect(k * bw, 0, bw, h);
       const gr = g.createLinearGradient(k * bw, 0, (k + 1) * bw, 0); gr.addColorStop(0, "rgba(0,0,0,0.16)"); gr.addColorStop(0.18, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(255,240,220,0.08)");
@@ -191,7 +191,7 @@ function houseTex(k) {
     for (const yy of [0.12, 0.88]) { g.fillStyle = "rgba(0,0,0,0.12)"; g.fillRect(0, h * yy, w, 6); } }];
   T.door_wood = [0.8, 1.0, (g, w, h) => grain(g, w, h, "#b0713f", "rgba(110,60,25,", 70, 12)];
   T.door_white = [0.8, 0.8, (g, w, h) => { g.fillStyle = "#efece5"; g.fillRect(0, 0, w, h); noise(g, w, h, 6000, 0.05, ["#d8d4cb"]); }];
-  T.rug = [0.25, 0.25, (g, w, h) => weave(g, w, h, "#8e4a32", ["#7a3d28", "#a35a3e", "#86452e"], 8, 0.5)];   // V3.73: the music room's rug, rust
+  T.rug = [0.25, 0.25, (g, w, h) => weave(g, w, h, "#8e4a32", ["#7a3d28", "#a35a3e", "#86452e"], 8, 0.5)];   // the music room's rug, rust
   T.storebox = [0.3, 0.3, (g, w, h) => weave(g, w, h, "#c9c1b2", ["#b9b1a2", "#d6cfc1"], 8, 0.4)];
   T.tile_w = [0.3, 0.3, (g, w, h) => { g.fillStyle = "#c9c7c0"; g.fillRect(0, 0, w, h);   // the WC's 15 × 15 white tiles, grey grout
     for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { g.fillStyle = "#f2f2ef"; g.fillRect(c * w / 2 + 3, r * h / 2 + 3, w / 2 - 6, h / 2 - 6);
@@ -202,7 +202,7 @@ function houseTex(k) {
     return (HTEX[k] = { map: tex, size: [1, 1], bump: 0.35, whole: true });
   }
   if (!T[k]) return (HTEX[k] = null);
-  const [sw, sh, draw] = T[k], px = !SMALL && HI_T.has(k) ? 1024 : 512, tex = canvasTex(px, px, (g, w, h) => { g.scale(w / 512, h / 512); draw(g, 512, 512); });   // v72 (B3): the surfaces seen close drawn at 1k on a computer (the same drawing, crisper), 512 on a phone
+  const [sw, sh, draw] = T[k], px = !SMALL && HI_T.has(k) ? 1024 : 512, tex = canvasTex(px, px, (g, w, h) => { g.scale(w / 512, h / 512); draw(g, 512, 512); });   // B3: the surfaces seen close drawn at 1k on a computer (the same drawing, crisper), 512 on a phone
   const BUMP = { door_wood: 0.4, rug: 1.5, storebox: 1.0, tile_w: 0.8 };   // v69
   return (HTEX[k] = { map: tex, size: [sw, sh], bump: BUMP[k] || 0 });
 }

@@ -1,6 +1,6 @@
-/* V2.6 (F3): tap a wall or ceiling in any room: its card's colour tray, where it goes (wall, room, house), Undo, Hold to compare.
+/* F3: tap a wall or ceiling in any room: its card's colour tray, where it goes (wall, room, house), Undo, Hold to compare.
    Kept on this device (S.fin: room -> slot -> colour), drawn through 20_go.js finish. */
-let NOWV = false;      // V3.90 (N151): As it is: the house without your colours and changes, shown only (nowMode)
+let NOWV = false;      // N151: As it is: the house without your colours and changes, shown only (nowMode)
 let finScope = "room", finHeld = null, livHeld = null;
 /* N5 (F8): the living room on the house's rows, its colours where its Look keeps them: 0-3 walls, 4 ceiling, 11-16 its six named walls,
    17 the skirting, door and frame; so schemes, Undo, Copy, Paste and Send carry it */
@@ -25,7 +25,7 @@ function livFin(slot, hex, one) {   // one surface of the living room to a colou
 }
 const finAll = (all = true) => Object.assign({}, S.fin || {}, all || livChanged() ? { [LIVR]: livRow() } : {});   // every room's row, the living room's too
 function finRestore(o) { const c = finClean(o), L = c[LIVR]; delete c[LIVR]; S.fin = c; livSet(L); }
-const finPush = () => { if (NOWV) nowMode(false); histPush(); };   // V3.90: a colour picked works on your plan
+const finPush = () => { if (NOWV) nowMode(false); histPush(); };   // a colour picked works on your plan
 const finSlotName = (room, slot) => room === LIVR && slot >= 11 && slot <= 16 ? WALLS[slot - 11][1].toLowerCase() : slot === 17 ? (room === LIVR ? "skirting and door" : "woodwork") : slot === 29 ? "slopes" : slot >= 30 ? finWallName(room, slot) : `${FIN_NAMES[slot]} wall`;
 /* N214: each wall as built (the house file's finish_walls: [side, line from, to, along from, to, m²]) its own colour in slot 30 + its
    number; This wall means it; a side with more than one says which, "the west wall (2 of 3)", counted along it */
@@ -73,14 +73,14 @@ document.addEventListener("keydown", e => {
   const k = e.key.toLowerCase(); if (k !== "z" && k !== "y") return; e.preventDefault(); (k === "y" || e.shiftKey) ? histRedo() : histUndo();
 });
 const FIN_NAMES = ["back", "front", "east", "west", "ceiling", "floor"];
-/* V2.7 (F4): the floors: the house's own floor photos; each swatch the photo's mean colour */
+/* F4: the floors: the house's own floor photos; each swatch the photo's mean colour */
 const FIN_FLOORS = [["carpet_grey", "Grey carpet"], ["carpet", "Oatmeal carpet"], ["laminate", "Laminate"], ["oak", "Oak boards"], ["pine", "Pine boards"],
   ["tile_f", "Pale tiles"], ["marble", "Black marble"], ["quarry", "Quarry tiles"],
-  ["herring", "Herringbone oak"], ["lvt_grey", "Grey oak LVT"], ["porcelain", "Stone porcelain"]];   // V3.14 (N56): upgrades to try (fit.SOURCES upfloors)
+  ["herring", "Herringbone oak"], ["lvt_grey", "Grey oak LVT"], ["porcelain", "Stone porcelain"]];   // N56: upgrades to try (fit.SOURCES upfloors)
 const FIN_FLOOR_KEYS = new Set([...FIN_FLOORS.map(([k]) => k), "board", "concrete", "vinyl", "earth"]);
 const finFloorCol = k => { const pm = ((R.HOUSE3 || {}).photo_meta || {})[k]; return (pm && pm.avg) || ((((R.HOUSE3 || {}).mats || {})[k]) || ["#999999"])[0]; };
 let FIN_LAID = [];
-/* V2.9 (F5): a room's bulbs (2700 K to 5000 K, how bright) on its two ceiling lights (09 placeRoomLights) */
+/* F5: a room's bulbs (2700 K to 5000 K, how bright) on its two ceiling lights (09 placeRoomLights) */
 const FIN_BULBS = [["2700", "Warm"], ["3000", "Neutral"], ["4000", "Cool"], ["5000", "Daylight"]], FIN_LUX = [["0.6", "Soft"], ["1", "Normal"], ["1.4", "Bright"]];
 function kelvinHex(k) {   // a bulb's colour temperature as a colour (Tanner Helland's fit)
   const t = k / 100; let r = 255, g, b;
@@ -95,7 +95,7 @@ function finBulbTray(room) {
     + `<div class="r3d-finsc" role="group" aria-label="How bright">${chips(FIN_LUX, "finlux", b.lux === 1 ? "1" : String(b.lux))}</div>`;
 }
 const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"],
-  ["corduo", "Cable spots"], ["rotabar", "Light bar"]];   // V2.15 (F5): the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
+  ["corduo", "Cable spots"], ["rotabar", "Light bar"]];   // F5: the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
 const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
@@ -495,7 +495,7 @@ function finSwatches() {   // the paints to start with: the living room's (the c
   for (const [k, p] of Object.entries(R.PAINTS || {})) { const hex = p.hex || p[0], nm = String(p.name || p.label || p[1] || k).replace(/\s*\(#[0-9a-f]{6}\)/i, "").split(",")[0]; if (hex) L.push([hex, nm]); }
   return L;
 }
-/* V2.35 (F11): two lighter and two darker of a picked colour, in sRGB lightness */
+/* F11: two lighter and two darker of a picked colour, in sRGB lightness */
 function finShades(hex) {
   const hsl = {}; new THREE.Color(hex).getHSL(hsl, THREE.SRGBColorSpace);
   return [0.16, 0.08, -0.08, -0.16].map(d => ["#" + new THREE.Color().setHSL(hsl.h, hsl.s, Math.max(0.04, Math.min(0.97, hsl.l + d)), THREE.SRGBColorSpace).getHexString(), d > 0 ? "Lighter" : "Darker"])
@@ -520,7 +520,7 @@ function finAt(hit) {   // a tap on a wall or a ceiling of the house: its room a
     const i = Math.max(0, Math.min(FIN.W - 1, Math.floor((xc - n.x * o) / 2))), j = Math.max(0, Math.min(FIN.H - 1, Math.floor((zc + n.z * o + 309) / 2)));
     const at = (x, z) => FIN.map.image.data[(fl * FIN.H + Math.max(0, Math.min(FIN.H - 1, Math.floor((z + 309) / 2)))) * FIN.W + Math.max(0, Math.min(FIN.W - 1, Math.floor(x / 2)))];
     ri = FIN.map.image.data[(fl * FIN.H + j) * FIN.W + i];
-    for (let d = 4; wood && !ri && d <= 32; d += 4) ri = at(xc + d, zc) || at(xc - d, zc) || at(xc, zc + d) || at(xc, zc - d); }   // V4.46: a door's lining, as the shader finds it
+    for (let d = 4; wood && !ri && d <= 32; d += 4) ri = at(xc + d, zc) || at(xc - d, zc) || at(xc, zc + d) || at(xc, zc - d); }   // a door's lining, as the shader finds it
   if (!ri) return null;
   const nx = -n.x, nz = n.z, slot = wood ? 17 : ceil ? 4 : Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1), room = FIN.rooms[ri - 1];
   if (ceil) return { room, slot: Math.abs(n.y) > 0.2 && Math.abs(n.y) < 0.95 && ((R.HOUSE3.finish_areas || {})[room] || {}).slope ? 29 : 4 };   // N214: a slope's own card
@@ -604,7 +604,7 @@ function finWrite(room, patch, push = true) {   // N253: one room's slots (a val
   if (!Object.keys(o).length) delete F[room];
   store.set(KEY, S); for (const f of new Map(Object.keys(patch).map(s => (slotOf(+s, room) || {}).apply).filter(Boolean).map(f => [String(f), f])).values()) f(); finSchDraw();   // each way of drawing once
 }
-/* V2.11 (F6): the finishes ride Measure's Send link; checked as data coming in (each slot by its row) */
+/* F6: the finishes ride Measure's Send link; checked as data coming in (each slot by its row) */
 function finClean(o) {
   const out = {};
   for (const [room, sl] of Object.entries(o && typeof o === "object" ? o : {})) { if (!/^[a-z0-9_]{1,30}$/.test(room) || !sl || typeof sl !== "object") continue;
@@ -612,7 +612,7 @@ function finClean(o) {
   return out;
 }
 function finImport(o) { const c = finClean(o); if (!Object.keys(c).length) return false; finPush(); finRestore(c); store.set(KEY, S); finApplyAll(); toast("Their colours, floors and bulbs"); return true; }
-/* V2.12 (F7): what the choices take, from R.HOUSE3.finish_areas: two coats at ~12 m² a litre in 2.5 L tins; floors +10% */
+/* F7: what the choices take, from R.HOUSE3.finish_areas: two coats at ~12 m² a litre in 2.5 L tins; floors +10% */
 function finTakes() {
   const box = qs("#ms-takes"), list = qs("#ms-tlist"), A = (R.HOUSE3 || {}).finish_areas || {}; if (!box || !list) return;
   const paint = hex => (finSwatches().find(([h]) => h.toLowerCase() === String(hex).toLowerCase()) || [0, hex])[1];
@@ -635,7 +635,7 @@ function finTakes() {
   const T = R.HOUSE3 ? upsAll()[1] : { n: 0 }; if (T.n) rows.push(`<div class="ms-erow"><b>All the changes</b> ${T.n}, about ${upRange(T.lo, T.hi) || "£0"}</div>`);   // N40: the house's total, sent with the rest
   list.innerHTML = rows.join(""); box.hidden = !rows.length;
 }
-let FIN_COPY = null;   // V2.13 (F6): Copy / Paste a room's look
+let FIN_COPY = null;   // F6: Copy / Paste a room's look
 /* N221: saved looks: the colours, floors and furniture edits together ({name, fin, he, lay}), named, a few on this device as chips in
    Look (an old {name, fin} is a look of colours only); a tap wears one (Put back on its toast), As it is and The plan always there.
    Send carries them (R3D.looks, Measure's link) to the plan (tools/pull_edits.py: house/looks.json, the PDF's Saved looks).
@@ -747,7 +747,7 @@ function finCopyBtns(room) {   // on a room's card: Copy this room (when it has 
   if (room === LIVR || Object.keys((S.fin || {})[room] || {}).length) L.push(btn("Copy this room", { fincopy: "1" }));
   return L;
 }
-let FIN_PIC = null;   // V2.13 (F6): a colour from a photo: tap a spot (a 7 px average)
+let FIN_PIC = null;   // F6: a colour from a photo: tap a spot (a 7 px average)
 function finPicLoad(file) {
   if (!file || !/^image\//.test(file.type)) return;
   const url = URL.createObjectURL(file), img = new Image();
@@ -773,7 +773,7 @@ function finApplyAll() {   // what's kept, into the palette (on start, after Und
     if (d && d.paint) finish(room, ...d.paint(room, k, v)); }
   finFloorApply(); tileApply(); kitApply(); bathApply(); doorApply(); finOut(); storeEdits(); if (typeof placeRoomLights === "function") { GS.roomKey = ""; placeRoomLights(); } finTakes(); finSchDraw();
 }
-/* V2.38 (F12): the window frames' and front door's outside colours (RAL), S.fin.outside[9] and [10] */
+/* F12: the window frames' and front door's outside colours (RAL), S.fin.outside[9] and [10] */
 const FIN_OUT = [["#f5f5f2", "White"], ["#383e42", "Anthracite grey (RAL 7016)"], ["#b5b8b1", "Agate grey (RAL 7038)"], ["#0a0a0a", "Black (RAL 9005)"], ["#fdf4e3", "Cream (RAL 9001)"]];
 const finOut = () => { for (const [s, k] of [[9, "frame_out"], [10, "door_out"]]) { const m = HMATS && HMATS[k]; if (m) m.color.set(!finHeld && finGet("outside", s) || R.HOUSE3.mats[k][0]); } dirty(); };
 const finKnown = hex => [...FIN_OUT, ...finSwatches(), ...IX_PAINTS, ...Object.values(FIN_PAIRS).flat()].find(([h]) => h.toLowerCase() === String(hex).toLowerCase());
@@ -824,7 +824,7 @@ const FIN_OWN = "garage", FIN_AS = { board: "Floorboards", concrete: "Concrete s
 const finPlanFloor = room => ((((R.HOUSE3 || {}).plan_finishes || {}).rooms || {})[room] || {})[5] || null;
 const finLaid = room => ((((R.HOUSE3 || {}).finish_areas || {})[room]) || {}).fk || null;
 const finFloorName = k => (FIN_FLOORS.find(([q]) => q === k) || [0, FIN_AS[k] || k || "As it is"])[1];
-function finFloorCard(room) {   // V2.7 (F4): a room's floor: the carpets, laminate, boards and tiles; N209: "Bedroom 2 · Grey carpet"
+function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, boards and tiles; N209: "Bedroom 2 · Grey carpet"
   if (finScope !== "room" && finScope !== "floor") finScope = "room";
   const now = finGet(room, 5), plan = finPlanFloor(room), laid = finLaid(room), own = room === FIN_OWN, u = now && now !== plan && now !== laid && roomUps(room).find(q => q.k === "5=" + now);
   const st = own ? "Its own" : now && now === plan ? "The plan's" : now && now !== laid ? ["Your pick", u ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ") : "As it is";
@@ -872,7 +872,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
       ...(ceil && ((R.HOUSE3.finish_areas || {})[room] || {}).slope ? [btn("Slopes", { actopen: `fin:${room}:29` })] : [])], null, tray, more && `<div class="r3d-fin">${more}</div>`];   // N214
 }
 function finHold(on) {   // Hold to compare: while held, the palette empty (the house as drawn); let go, your colours back
-  // V3.90: the living room's own colours, rug and curtains held apart from the house's palette (that waits for the house; As it is doesn't)
+  // the living room's own colours, rug and curtains held apart from the house's palette (that waits for the house; As it is doesn't)
   if (on && livHeld === null) { livHeld = JSON.stringify([S.paint, S.custom, S.walls, S.ceil, S.skirt, S.decor.rug, S.decor.curtains]); livSet({}); }
   else if (!on && livHeld !== null) { [S.paint, S.custom, S.walls, S.ceil, S.skirt, S.decor.rug, S.decor.curtains] = JSON.parse(livHeld); livHeld = null; applyDecor(); repaint(); syncButtons(); updateCaption(); }
   if (!FIN.pal) return;
@@ -880,7 +880,7 @@ function finHold(on) {   // Hold to compare: while held, the palette empty (the 
   else if (!on && finHeld) {    FIN.pal.image.data.set(finHeld); finHeld = null; FIN_LAID.forEach(m => m.visible = true); RUG_LAID.forEach(m => m.visible = true); CURT_LAID.forEach(m => m.visible = true); PIC_LAID.forEach(m => m.visible = true); PAPER_LAID.forEach(m => m.visible = true); PANEL_LAID.forEach(m => m.visible = true); FIT_LAID.forEach(m => m.visible = true); for (const [r, g] of Object.entries(FIN_PEND)) g.visible = !finGet(r, 8); }
   FIN.pal.needsUpdate = true; finOut(); winPlanHide(); tileApply(); kitApply(); bathApply(); doorApply();   // N227: the plan's blinds back while held; N225: the plan's tiles
 }
-/* V3.90 (N151): As it is: the house without Look's colours, Edit's moves, adds and take-outs (set aside, not changed); tap again for
+/* N151: As it is: the house without Look's colours, Edit's moves, adds and take-outs (set aside, not changed); tap again for
    your plan. Nothing saves while on (store.set holds off); Edit or a colour picked switches it off first */
 function nowMode(on) {
   on = !!on; if (on === NOWV) return;
