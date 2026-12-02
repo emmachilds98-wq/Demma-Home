@@ -292,3 +292,20 @@ each PR shows a `?perf` Copy before and after. Claim each row first (`tools/clai
 | N344 | **S7 Option: three hints on a first visit.** Walk in, tap a wall, open Plan; once | `room3d_page.py` | Emma picks | Open |
 
 Section 32's open rows go with the streams: N259 (its rest) and N260 S3; N262, N263 (first) and N267 S5; N270, N274, N275 wait on Emma.
+
+## 37. Easier to use (2 Dec 2026, V5.09)
+Emma, 2 Dec: "Do a scan of how the ui is structured and used to perform all functions. Improve and make it easier to use wherever you can."
+The scan (a phone at 393 × 852 and a PC at 1440 × 900): the brand and its gear (Settings), Plan · Build · Buy (the phone's dock Plan), the
+floors and rooms pills and ⋯, the dock (View, Room or Garden, Look, Measure, Edit in the living room), Be there, the stick, cards (three
+buttons, the rest under More), Ideas. What got in the way, and the fix:
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N360 | **The cards' ‹ › small.** They took two of a card's three buttons (Ideas: Back to mine was hidden under More); a toast repeated the set-up the card and its banner name | `16_cards.js`, `24_ideas.js`, `room3d_page.py` | | Done (V5.10) |
+| N361 | **⋯ and Settings fixed.** Hide labels in ⋯ showed only its icon, As it is centred; Settings' Labels Show · Hide did nothing (no handler) and never showed which | `room3d_page.py`, `19_controls.js`, `15_tour_link_stickers.js` | N360 | Done (V5.11) |
+| N362 | **A room's lights one tap away.** The room card's first three: Ideas, Add a piece, Lights (the hall's light options there); Your own piece under More | `25_dock.js` | N360 | Done (V5.12) |
+| N363 | **Labels inside the screen.** A room or garden name past the screen's side is cut ("…arden"): it steps aside as an overlapping one does | `17_render_loop.js` | | Done (V5.13) |
+| N364 | **N330's colours as variables** (left by the hall light thread): the same look. The pastels, ink, page, chip, line and grey as their `:root` names; fallbacks that never applied cut (`--mut` outside the 3D is `--mut2`). Left: one-off shades (the zoom's dark bar, the dock's tints) | `page.css`, `room3d_page.py` | | Done in part (V5.14) |
+| N365 | **No stick over the whole house on a phone.** It sat over the drive and labels where a drag already moves the map | `14_views_walk.js` | | Done (V5.15) |
+| N366 | **One way into Ideas.** The lightbulb pill, the dock's Room or Garden and the room card each opened it. The pill goes: Ideas is the room card's first button (the dock's Room), the garden's the dock's Garden | `24_ideas.js`, `25_dock.js`, `room3d_page.py`, `check_site.py` | | Done (V5.16) |
+| N367 | **Move a piece outside the living room.** No Edit there: a piece's card is the way (Move or resize its first button). The dock's Edit (a computer) and the room card's Move a piece (every device) show in a house room and say so | `25_dock.js`, `room3d_page.py` | | Done (V5.17) |

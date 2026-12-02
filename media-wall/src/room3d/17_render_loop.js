@@ -70,7 +70,7 @@ function livShow() {   // N37: what's put away shown again for a moment (applySt
   for (const o of LIVING) if (o.userData.livWas !== undefined) { o.visible = o.userData.livWas; delete o.userData.livWas; }
   return true;
 }
-/* where two room names would overlap on a phone, the smaller room's steps aside */
+/* where two room names would overlap on a phone, the smaller room's steps aside; N363: one more than a quarter past the screen's side ("…arden") too */
 /* N322: the labels listed once a floor and view (not each frame), decluttered only when the camera or the screen changed */
 const DCL = { key: "", L: [], cam: new THREE.Matrix4(), proj: new THREE.Matrix4(), wh: "" };
 function declutter() {
@@ -84,7 +84,7 @@ function declutter() {
   const W = canvas.clientWidth, H = canvas.clientHeight, v = new THREE.Vector3(), kept = [];
   for (const s_ of L) {
     s_.getWorldPosition(v).project(camera); const [w, h] = s_.userData.px, x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
-    const r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2], hit = v.z > 1 || kept.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
+    const r = [x - w / 2, y - h / 2, x + w / 2, y + h / 2], hit = v.z > 1 || r[0] < -w / 4 || r[2] > W + w / 4 || kept.some(q => r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]);
     s_.material.visible = !hit; if (!hit) kept.push(r);
   }
 }

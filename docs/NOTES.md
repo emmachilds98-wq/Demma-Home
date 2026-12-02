@@ -14,6 +14,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - Contents: 1 the sandbox · 2 merging · 3 speed · 4 the house beside its photos · 5 the features, where they live · 6 finishes and furniture.
 
 ## 1. Working in the sandbox
+- **Merging from a cloud session (2 Dec, N360–N364):** `ship.py`'s `gh pr merge` is refused (GraphQL); after it pushes the version, merge with `gh api -X PUT repos/emmachilds98-wq/Demma-Home/pulls/N/merge -f merge_method=merge` (wait for `mergeable_state` to leave `unknown`). A `:root` token swap: keep the `:root` block itself literal (a `--ink: var(--ink)` loop turns the page black).
 - **One import line, one name (2 Dec, V5.01):** `vendor.addons()` builds the import map from `import { X } from "three/addons/..."` lines; it now reads several names on a line, but a red "Bake the light" (waiting for `R3D.ready`) is first a page that never started: load `index.html?nobake` and read the page errors.
 - **three.js:** jsDelivr is blocked. `npm ci` gives the local bundle; for the browser checks set `THREE_LOCAL` to an unpacked
   `three` package (`node_modules/three` after `npm ci`). fonts.googleapis is reachable.
