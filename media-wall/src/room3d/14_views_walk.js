@@ -364,7 +364,7 @@ if (!COARSE) { addEventListener("keydown", e => { if (/^(Key[WASDQE]|Arrow)/.tes
   addEventListener("mousemove", e => { if (!root.classList.contains("keyed")) return; const r = STICK.getBoundingClientRect();
     if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < 170) root.classList.remove("keyed"); }); }
 function syncStick() {
-  const on = GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand"; STICK.hidden = !(COARSE || on); root.classList.toggle("walking", on && COARSE);   // the stick in every view on touch; N331: on a computer only once you walk
+  const on = GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand"; STICK.hidden = !(COARSE && S.view !== "house" || on); root.classList.toggle("walking", on && COARSE);   // the stick on touch in a room or a view (N365: not over the whole house or a floor: a drag moves the map there); N331: on a computer only once you walk
   if (on && !WALK.hinted) { WALK.hinted = true;   // N117: once on a device again, and short (V2.42 had it each visit)
     const seen = store.raw("demma-walkhint") === "1"; store.put("demma-walkhint", "1");
     if (!seen) setTimeout(() => toast(COARSE ? "Stick to walk, drag to look" : "W A S D to walk, drag to look"), 700); }
