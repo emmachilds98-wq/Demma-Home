@@ -14,9 +14,10 @@ ROOT = HERE.parents[1]
 
 
 def addons():
-    """[(name, specifier)] for every `import { X } from "three/addons/..."` in room3d.js"""
+    """[(name, specifier)] for every `import { X, Y } from "three/addons/..."` in room3d.js (one pair a name: N348's two-name line
+    left mergeVertices's file out of the import map, so the page never started and the bake timed out)"""
     src = room3d_src.js()
-    return re.findall(r'^import \{ (\w+) \} from "(three/addons/[^"]+)";', src, flags=re.M)
+    return [(n.strip(), s) for ns, s in re.findall(r'^import \{ ([\w, ]+) \} from "(three/addons/[^"]+)";', src, flags=re.M) for n in ns.split(",")]
 
 
 def lazy():
