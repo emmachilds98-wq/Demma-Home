@@ -663,3 +663,11 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **Sizes:** 44 × 44 to touch, 16 px buttons, 15 px chips, 13 px labels; a phone counts by its width too (`(max-width: 599px)` beside
   `(pointer: coarse)`: headless Chromium reports a fine pointer). `check_site.py` PHONEUI checks it at 375 × 812 (the house, bedroom 2,
   a wall's card, Settings). A closed `<details>`' contents still have boxes in Chrome: a check skips them.
+
+### N348 (2 Dec 2026): thin rounded boxes tear
+- A box thinner than twice its material's `ROUND` (20_4) turns inside out at its bevel: the hall tapestry's 0.5 strips with a 0.6 round
+  tore. Its strips also left slits between folds, and a `whole` texture (u from z) streaks on faces along z. A cloth is one prism
+  (axis "y", its folds in plan), `SMOOTH` in 20_4's prismGeo; never strips of boxes.
+- A prism with a tag taps (08 pickable). A storage spot's back can lean on the tapestry's prism (storage_ideas `fixed`).
+- The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
+

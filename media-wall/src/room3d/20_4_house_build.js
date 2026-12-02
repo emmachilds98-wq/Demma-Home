@@ -38,7 +38,7 @@ function buildHouse() {
       m.clippingPlanes = []; m.userData.hk = "stairpaint"; m.onBeforeCompile = paintGrain; m.customProgramCacheKey = () => "paintwall"; return m; };   // N172: its emulsion as the walls   // V2.8, the client: "first floor landing west wall should match the living room west wall and act as one wall": never the landing's palette
     /* the pieces that give light: their glow (V3.76 a bulb, N345 a shade and a glass dome round theirs, V2.48 the office's lamp, v60 the LEDs, v61 the PC, screens) */
     const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
-      dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45] };
+      dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : k === "mirror" ? 0.25 : 0, transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* V1.13: clear (0.3 tinted the outside blue-green); V2.40: frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
         emissive: GLOWS[k] ? GLOWS[k][0] : "#000000", emissiveIntensity: GLOWS[k] ? GLOWS[k][1] : 0 }));
@@ -173,7 +173,7 @@ function buildHouse() {
       for (const [mk, list] of Object.entries(F.boxes)) { const bt = (F.bt || {})[mk] || [];
         list.forEach(([x0, y0, z0, x1, y1, z1], i) => { const r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1)); }); }
       SHARED = new Set();
-      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7 };   // V2.46 (N6): the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
+      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7 }, SMOOTH = { tapestry: 1 };   // V2.46 (N6): the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
       const prismGeo = P => {                         // a profile extruded: along x the profile is (z, y), along z it is (x, y)
         const r = SMALL && !GOOD_PHONE ? 0 : Math.min(PSOFT[P.m] ?? (P.m.startsWith("cloth") ? PSOFT.cloth : 0), (P.b - P.a) / 2 - 0.1);
         const g = new THREE.ExtrudeGeometry(new THREE.Shape(P.pts.map(([u, w]) => new THREE.Vector2(u * M, w * M))), r > 0
@@ -186,6 +186,8 @@ function buildHouse() {
         g.applyMatrix4(mx);
         if (P.axis === "z") { const A = Object.values(g.attributes);   // V1.31 (U6): mirrored (x flipped), so its faces turned inside out: wound back
           for (let i = 0; i + 2 < g.attributes.position.count; i += 3) for (const a of A) for (let c = 0; c < a.itemSize; c++) { const t = a.array[(i + 1) * a.itemSize + c]; a.array[(i + 1) * a.itemSize + c] = a.array[(i + 2) * a.itemSize + c]; a.array[(i + 2) * a.itemSize + c] = t; } }
+        if (SMOOTH[P.m]) {   // N348: a cloth's folds shade smooth (worldUV maps it after)
+          g.deleteAttribute("normal"); g.deleteAttribute("uv"); const s = mergeVertices(g, 0.001); g.dispose(); s.computeVertexNormals(); return s; }
         return g; };
       for (const P of F.prisms) add(cur, P.m, prismGeo(P));
       for (const L of F.lathes || []) { const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // v70: the suite's turned shapes (pans, seats, bowls); V2.15: a room's light's in its group

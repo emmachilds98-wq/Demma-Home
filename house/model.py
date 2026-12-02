@@ -2647,11 +2647,13 @@ def hall(o):
     zt0, ze = t["z"] if t["z"] else (hz0 + 2.5, ze)                            # v81: the whole wall, the hall's back corner to the end (27 Nov: clear of the living door's architrave)
     tw, ya, yb = ze - zt0, y + t["y"][0], y + t["y"][1]
     o.box("chrome", xs - 2.0, yb, zt0 + 0.5, xs - 0.2, yb + 1, ze + 1)     # the hanging wire's clips
-    n = max(10, round(tw / 15))
-    for k in range(n):                                                         # soft folds: strips a little in and out, 1.5 off the wall (27 Nov, the client: the wall showed through)
-        za, zb = zt0 + tw * k / n, zt0 + tw * (k + 1) / n
-        dx = 1.5 + 0.9 * (k % 2)
-        o.box("tapestry", xs - dx - 0.5, ya + (k % 3) * 0.8, za, xs - dx, yb, zb)
+    # N348 (Emma, 2 Dec: "make the tapestry not glitch again as there's some tearing"): one cloth, not strips. The strips (0.5 thick, rounded
+    # 0.6 a side: the bevel turned them inside out) left slits between folds and their step faces took one column of the picture, stretched:
+    # the tearing. Now a single smooth prism, its folds a gentle wave in plan (1.0 to 2.6 off the wall), its back 0.6 off the wall (never
+    # in the wall's plane), smooth-shaded in the viewer (20_4 SMOOTH), the picture mapped once across it (20_2 worldUV "whole")
+    n = max(24, round(tw / 3.5)); lam = tw / max(6, round(tw / 32))           # a fold about every 32 cm, a whole number across the cloth
+    front = [(xs - 1.0 - 0.8 * (1 - math.cos(2 * math.pi * (zt0 + tw * k / n - zt0) / lam)), zt0 + tw * k / n) for k in range(n + 1)]
+    o.prism("tapestry", "y", ya, yb, front + [(xs - 0.6, ze), (xs - 0.6, zt0)])
     # the print (its border, the black tree, roots, leaves and birds on the mottled orange) is the cloth's own picture, stretched across
     # the folds once (20_1_house_materials tapestryArt, 20_2 worldUV): one draw, no ink pieces
     o.item("hall.mirror", "The hall mirror", "hall", src="client's photo + E", data=("HALL", "mirror"), axis="z")
@@ -2676,38 +2678,57 @@ def hall(o):
     o.box("check", bx1 - 7, y + b["h"], zc1 + 1.5, bx1 - 0.5, y + b["h"] + 26, zc2 - 1.5)   # its back cushion
     for sz_, sm in ((zc1 + 11, "shoe_white"), (zc1 + 27, "shoe_black")):
         o.lathe(sm, (bx0 + bx1) / 2 - 2, y + 10, sz_, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
-    for r in Hh["racks"]:
-        i_ = Hh["racks"].index(r) + 1
-        x0, x1, z0, z1, h = r["x"][0], r["x"][1], r["z"][0], r["z"][1], r["h"]
-        if r.get("kind") == "cabinet":                                         # 27 Nov: the tall wooden shoe cabinet left of the door, its tip-out doors to the hall
-            o.item(f"hall.rack{i_}", "The wooden shoe cabinet", "hall", src="client + E (42 × 26 × 170)", data=("HALL", "racks"), axis="x")
-            t_ = 1.8
-            o.box("oak", x0, y, z0 + 1, x0 + t_, y + h, z1); o.box("oak", x1 - t_, y, z0 + 1, x1, y + h, z1)     # its sides
-            o.box("oak", x0, y + h - t_, z0, x1, y + h, z1); o.box("oak", x0 + t_, y, z1 - 1, x1 - t_, y + h, z1)  # the top, the back
-            o.box("oak", x0 + t_, y, z0 + 2.5, x1 - t_, y + 8, z0 + 4)                                          # the plinth, set back
-            nd = 4
-            for k in range(nd):                                                # the doors, a hair apart, each with its knob
-                ya_, yb_ = y + 8.3 + k * (h - 8.3 - t_) / nd, y + 8.3 + (k + 1) * (h - 8.3 - t_) / nd - 0.4
-                o.box("oak", x0 + t_ + 0.2, ya_, z0 + 0.2, x1 - t_ - 0.2, yb_, z0 + 2.0)
-                o.box("chrome", (x0 + x1) / 2 - 1.5, yb_ - 5, z0 - 1.2, (x0 + x1) / 2 + 1.5, yb_ - 3.5, z0 + 0.2)
+    SHOE = [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)]                  # a trainer, turned and stretched long
+    BOOT = [(0, 0), (4.6, 0), (4.8, 1.5), (4.6, 4), (4.2, 9), (4.2, 22), (3.9, 25), (0, 25)]           # a tall boot (the top shelf's)
+    SHOES = ("shoe_black", "shoe_white", "shoe_grey", "shoe_black", "shoe_tan", "shoe_white")
+    for i_, r in enumerate(Hh["racks"], 1):
+        x0, x1, z0, z1, h, nt = r["x"][0], r["x"][1], r["z"][0], r["z"][1], r["h"], r["tiers"]
+        po = 1.3                                                               # the black steel tube's side
+        if r.get("kind") == "tall":
+            # N348 (Emma's photo of 2 Dec, the hall to the front door): left of the door a tall narrow black metal rack, ten shelves, a pair
+            # on each, toes out to the hall; its posts a little over its top shelf
+            o.item(f"hall.rack{i_}", "The tall shoe rack", "hall", src="client's photo (2 Dec) + E (42 × 26 × 170)", data=("HALL", "racks"), axis="x")
+            for xx in (x0, x1 - po):
+                for zz in (z0, z1 - po):
+                    o.box("black", xx, y, zz, xx + po, y + h, zz + po)
+            for k in range(nt):
+                yy = y + 3 + k * (h - 6) / (nt - 1)
+                for zr in (z0 + 0.2, z1 - po - 0.2):                           # a rail front and back
+                    o.box("black", x0 + po, yy, zr, x1 - po, yy + 1.1, zr + 1.1)
+                for q in range(1, 3):                                          # two rods along between
+                    zq = z0 + q * (z1 - z0) / 3
+                    o.box("black", x0 + po, yy + 0.2, zq - 0.4, x1 - po, yy + 1.0, zq + 0.4)
+                if k == nt - 1 and nt > 6:
+                    continue                                                   # the top shelf as the photo: one pair under it, none on it
+                sm = SHOES[(k * 2 + 1) % len(SHOES)]
+                for dx in (-5.2, 5.2):
+                    o.lathe(sm, (x0 + x1) / 2 + dx, yy + 1.1, (z0 + z1) / 2, SHOE, 1.0, min(2.4, (z1 - z0 - 2) / 9.2))
             continue
-        o.item(f"hall.rack{i_}", "The shoe rack", "hall", src="client's photo + E (63 × 31 × 130)", data=("HALL", "racks"), axis="z")   # 27 Nov: the plastic rack, along the party wall
-        for xx in (x0, x1 - 1.6):
-            for zz in (z0, z1 - 1.6):
-                o.box("black", xx, y, zz, xx + 1.6, y + h, zz + 1.6)
-        n = 7
-        for k in range(n):
-            yy = y + 4 + k * (h - 6) / n
-            for xr in (x0 + 1.6, x1 - 3.0):                                    # each tier: a rail front and back, three rods between
-                o.box("black", xr, yy, z0 + 1.6, xr + 1.4, yy + 1.4, z1 - 1.6)
-            for q in range(1, 4):
-                xq = x0 + 1.6 + q * (x1 - x0 - 4.6) / 4
-                o.box("black", xq, yy + 0.3, z0 + 1.6, xq + 0.9, yy + 1.2, z1 - 1.6)
-            for p_ in range(2):                                                # two pairs a tier, toes out
-                sm = ("shoe_black", "shoe_white", "shoe_tan", "shoe_grey")[(k + p_) % 4]
+        # N348 (Emma's photos of 2 Dec): on the party wall a wider black metal rack, eight shelves of tubes (each shelf tipped a little
+        # toward the hall, the back rod higher), two pairs a shelf, boots on top, its posts standing over the top shelf; a canvas tote
+        # hangs from its post at the front door's end
+        o.item(f"hall.rack{i_}", "The shoe rack", "hall", src="client's photos (2 Dec) + E (31 × 63 × 130)", data=("HALL", "racks"), axis="z")
+        top = h - 6                                                            # the top shelf; the posts go on 6 over it
+        for xx in (x0, x1 - po):
+            for zz in (z0, z1 - po):
+                o.box("black", xx, y, zz, xx + po, y + h, zz + po)
+        for k in range(nt):
+            yy = y + 4 + k * (top - 4) / (nt - 1)
+            for zz in (z0, z1 - po):                                           # the end bars
+                o.box("black", x0 + po, yy - 1.0, zz, x1 - po, yy, zz + po)
+            for q in range(4):                                                 # four tubes from the hall's side to the wall's, stepping up
+                xq = x0 + 1.4 + q * (x1 - x0 - 4.2) / 3
+                o.box("black", xq, yy + q * 0.7, z0 + po, xq + 1.3, yy + q * 0.7 + 1.3, z1 - po)
+            for p_ in range(2):                                                # two pairs a shelf, toes to the hall
+                sm = SHOES[(k + 3 * p_) % len(SHOES)]
                 zc_ = z0 + (z1 - z0) * (0.27 + 0.46 * p_)
-                for dz in (-4.8, 4.8):
-                    o.lathe(sm, (x0 + x1) / 2, yy + 1.4, zc_ + dz, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], min(2.3, (x1 - x0 - 3) / 9.2), 1.0)
+                prof = BOOT if k == nt - 1 else SHOE
+                for dz in (-5.0, 5.0):
+                    o.lathe(sm, (x0 + x1) / 2, yy + 1.6, zc_ + dz, prof, min(2.4, (x1 - x0 - 3) / 9.2), 1.0)
+        bz = z1 - 21.0                                                         # the tote (38 wide, 48 deep) from the top rail on the hall's side, near the door's end
+        for sz in (bz - 11, bz + 9):                                           # its two straps over the rail
+            o.box("canvas", x0 - 0.8, y + h - 3, sz, x0, y + h + 0.6, sz + 2); o.box("canvas", x0 - 6.5, y + h - 30, sz, x0 - 0.8, y + h - 2.4, sz + 2)
+        o.prism("canvas", "z", bz - 19, bz + 19, [(x0 - 9.0, y + h - 78), (x0 - 1.0, y + h - 78), (x0 - 0.8, y + h - 30), (x0 - 7.5, y + h - 30)])   # the bag, full at the foot
     o.item("hall.radiator", "The hall radiator", "hall", kind="radiator", src="client's photo + E", data=("HALL", "radiator"), axis="z")
     r = Hh["radiator"]
     radiator(o, "z", D.WALL_HALL, 1, r["z"][0], r["z"][1], y + r["y"][0], y + r["y"][1])   # v69: on the moved wall
@@ -2850,6 +2871,18 @@ def pendants(o, floor):
         o.item("light." + rid, "The ceiling light", rid, kind="light", src="E" if st else "client's photos", data=("PENDANTS", rid), measure=False)
         # V1.24 (Q6): turned, not boxes: a round ceiling rose, the flex, a lampholder and a pear-shaped bulb (E: a standard GLS, 60 dia.)
         o.lathe("upvc", px, y - 2, pz, [(0, 0), (4, 0), (5, 0.6), (5, 1.7), (0, 1.7)])
+        if st == "bar":                                            # N348: the hall's black Annuschka: two arms from its plate (survey_data.HALL_LIGHT)
+            HL = D.HALL_LIGHT
+            o.lathe("black", px, y - 3.5, pz, [(0, 0), (6.5, 0), (6.5, 3.5), (0, 3.5)])               # the round plate
+            o.lathe("black", px, y - HL["drop"], pz, [(0, 0), (2.2, 0), (2.2, HL["drop"] - 3.5), (0, HL["drop"] - 3.5)])   # its hub
+            for ang in HL["angles"]:                                       # each arm: 0° toward the front door (+z), turning toward +x
+                a = math.radians(ang); dz, dx = math.cos(a), math.sin(a); nx_, nz_ = dz, -dx   # along, and across (x, z)
+                def arm(w, l0, l1):
+                    return [(px + dx * l0 + nx_ * w, pz + dz * l0 + nz_ * w), (px + dx * l1 + nx_ * w, pz + dz * l1 + nz_ * w),
+                            (px + dx * l1 - nx_ * w, pz + dz * l1 - nz_ * w), (px + dx * l0 - nx_ * w, pz + dz * l0 - nz_ * w)]
+                o.prism("black", "y", y - HL["drop"] + 0.4, y - HL["drop"] + 3.4, arm(1.6, 1.5, HL["arm"]))
+                o.prism("bar_lit", "y", y - HL["drop"], y - HL["drop"] + 0.4, arm(1.1, 3.0, HL["arm"] - 1.5))   # its lit diffuser underneath
+            continue
         if st == "flush":                                          # N269: a flush glass dome on its white base
             o.lathe("upvc", px, y - 3.5, pz, [(0, 0), (14, 0), (14, 1.5), (0, 1.5)])
             o.lathe("dome_lit", px, y - 12, pz, [(0, 0), (6, 0.4), (10.5, 2.2), (13, 5.5), (13.5, 8.5), (0, 8.5)])   # N345: the dome lit from inside
@@ -2984,7 +3017,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "carpet_grey": ("#6f6f73", 1.0), "red_gloss": ("#c8201e", 0.15), "red_back": ("#9d1714", 0.4), "cat": ("#bdbcb8", 1.0), "sisal": ("#cdb88f", 0.9),
     # N276: the shops' woven and painted pieces in textured finishes (rattan: the hessian photo's weave; pnt_*: painted timber, joinery's grain tinted)
     "rattan": ("#cdb88f", 0.85), "pnt_green": ("#3c5a3a", 0.45), "pnt_beige": ("#d9cfb8", 0.45), "pnt_grey": ("#6c7072", 0.45), "pnt_red": ("#b25a43", 0.45), "pnt_navy": ("#2c3b63", 0.45), "pnt_tan": ("#b8873d", 0.45),
-    "pink": ("#e8607a", 0.8), "bathmat": ("#1c1c1e", 0.97), "pine": ("#c99a55", 0.55), "pine_dark": ("#7a5a30", 0.6), "knob": ("#7a5a30", 0.45), "shoe_black": ("#1b1b1d", 0.45), "shoe_white": ("#ecebe6", 0.5), "shoe_tan": ("#8a5a34", 0.55), "shoe_grey": ("#6b6e73", 0.75), "newel": ("#f4f3ef", 0.35), "rail_white": ("#f4f3ef", 0.35), "handle_black": ("#151517", 0.4), "bin_white": ("#f1f1ef", 0.3), "paper": ("#f7f6f2", 0.9), "monitor_back": ("#202124", 0.45), "mouse": ("#1a1a1c", 0.35), "key_dark": ("#2b2c30", 0.55), "key_pink": ("#f6cddb", 0.5),
+    "pink": ("#e8607a", 0.8), "bathmat": ("#1c1c1e", 0.97), "pine": ("#c99a55", 0.55), "pine_dark": ("#7a5a30", 0.6), "knob": ("#7a5a30", 0.45), "shoe_black": ("#1b1b1d", 0.45), "shoe_white": ("#ecebe6", 0.5), "shoe_tan": ("#8a5a34", 0.55), "shoe_grey": ("#6b6e73", 0.75), "canvas": ("#d6cdb9", 0.95), "bar_lit": ("#fff4e6", 0.3), "newel": ("#f4f3ef", 0.35), "rail_white": ("#f4f3ef", 0.35), "handle_black": ("#151517", 0.4), "bin_white": ("#f1f1ef", 0.3), "paper": ("#f7f6f2", 0.9), "monitor_back": ("#202124", 0.45), "mouse": ("#1a1a1c", 0.35), "key_dark": ("#2b2c30", 0.55), "key_pink": ("#f6cddb", 0.5),
     "book0": ("#7a2f2f", 0.8), "book1": ("#2f4a6b", 0.8), "book2": ("#d9cfb8", 0.85), "book3": ("#3c5a3a", 0.8), "book4": ("#1f1f22", 0.7), "book5": ("#b8873d", 0.8), "wardrobe": ("#f2f1ec", 0.35), "duvet": ("#efede8", 0.95), "leather": ("#1f1d1d", 0.45), "check": ("#7d7e86", 0.95),
     # N183: the sanitaryware glazed (sanitary, primrose, the porcelain `fitting`: vitreous china and enamel, a sharp highlight)
     # V3.66 (N113): the whites a hair below white (gloss, sanitary, the porcelain `fitting`; the bedding's colour now tints its cotton photo) so a phone shows their folds and edges
@@ -3004,6 +3037,11 @@ def room_lights(floor):
             out += [dict(room=rid, x=round(sum(D.BATTENS["x"]) / 2, 1), y=round(y - 2, 1), z=zc, drop=12) for zc in D.BATTENS["z"]]   # flush: lit 12 under
             continue
         px, pz = D.PENDANTS.get(rid, ((r["x0"] + r["x1"]) / 2, (r["z0"] + r["z1"]) / 2))
+        if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the arms' middle, just under them, at its dimmed step
+            HL = D.HALL_LIGHT; a = [math.radians(t) for t in HL["angles"]]
+            mx_ = px + sum(math.sin(t) for t in a) * HL["arm"] / 4; mz_ = pz + sum(math.cos(t) for t in a) * HL["arm"] / 4
+            out.append(dict(room=rid, x=round(mx_, 1), y=round(y - HL["drop"], 1), z=round(mz_, 1), drop=2, dim=round(0.5 + 0.5 * HL["step"] / HL["steps"], 2)))
+            continue
         out.append(dict(room=rid, x=round(px, 1), y=round(y - (2 if floor != "first" else 2), 1), z=round(pz, 1)))
     return out
 

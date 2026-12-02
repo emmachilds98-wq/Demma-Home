@@ -290,8 +290,11 @@ ARTEX = ["kitchen", "kitchen_1", "kitchen_2", "lower_landing"]
 # (photo_hall_racks_frame_30oct): on the left of the door a tall wooden shoe cabinet (E: 42 × 26 × 170, tip-out doors); on the party
 # wall from the front corner the black plastic rack, its long side along the wall (E: 63 × 31 × 130, seven tiers); then the shoe bench
 # (E: a 27 cube, a 34 padded seat with a back cushion, a taller 30 cube under the mirror: 91, from the stair box's end), the mirror over its far cube.
+# N348, the client's photos of 2 Dec ("You have a photo of my real shoe racks"): left of the door a tall narrow black metal rack (ten
+# shelves, a pair on each; was drawn as a wooden cabinet), on the party wall a wider black metal rack (eight shelves of tubes, two pairs a
+# shelf, boots on top, a canvas tote hanging from it). Sizes E from the photos (the door's leaf for scale).
 HALL = dict(door=(386.0, 452.0), door_leaf=False, mirror=dict(z=(264.0, 298.0), y=(60.0, 195.0)), bench=dict(x=(437.0, 467.0), z=(264.0, 355.0), h=45.0),
-            racks=[dict(x=(306.0, 348.0), z=(394.0, 420.0), h=170.0, kind="cabinet"), dict(x=(435.0, 466.0), z=(356.0, 419.0), h=130.0, kind="rack")],
+            racks=[dict(x=(306.0, 348.0), z=(394.0, 420.0), h=170.0, kind="tall", tiers=10), dict(x=(435.0, 466.0), z=(356.0, 419.0), h=130.0, kind="rack", tiers=8)],
             radiator=dict(z=(276.4, 364.4), y=(15.0, 72.0)), switch_z=368.0, tapestry=dict(z=None, y=(3.0, 233.0)),
             src="client's photos (what goes where) + standard sizes (E)")
 # the landing: a white post-and-rail balustrade along the stairwell, the loft hatch, a pendant and a smoke alarm, the bathroom door's fanlight.
@@ -308,7 +311,14 @@ PENDANTS = {"hall": (345.0, 355.0), "landing": (378.0, 138.0), "bed3": (372.0, 4
 # N269 (the review: the master, bedroom 2 and the lower landing had no light fitting): E, the room's middle clear of the furniture; a linen
 # drum shade in the bedrooms, a flush glass dome on the lower landing (PENDANT_STYLE); the master dressed (MASTER_DRESS: E, options later)
 PENDANTS.update({"master": (110.0, 300.0), "bed2": (175.0, -150.0), "lower_landing": (421.0, -84.0)})
-PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush"}
+PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "hall": "bar"}
+# N348, the client, 2 Dec: the black Annuschka ceiling light (QAZQA, 150.8 long, LED, three-step dimmable, adjustable) "in the entrance
+# hallway and configure its adjustment in how you think would be best": on the hall's ceiling point (no new wiring), its two 75 arms
+# from the round plate. Straight, it would hit the front wall (along the hall) or the side wall (across it), so one arm runs down the hall
+# toward the living room's door, the other swings 45° over the bench toward the front door's corner: the walk lit end to end and the
+# racks and the mirror lit from the front. Dimmed to its middle step (warm, soft: the house's lights stay gentle). E: the arms' section
+# 3.2 × 3, hung 10 under the ceiling (the listing's 10.2 high), the plate 13 across.
+HALL_LIGHT = dict(arm=75.4, angles=(180.0, 45.0), drop=10.2, step=2, steps=3, src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 cm) + E")
 MASTER_DRESS = dict(curtains=dict(x=((48.0, 74.0), (217.0, 250.0)), pole=(48.5, 251.0), y=(78.0, 212.0)),   # sill-length, clear of the radiator
                     rug=dict(x=(45.0, 185.0), z=(158.0, 238.0)), print=dict(z=(296.0, 356.0), y=(154.0, 210.0)),
                     src="E (a 140 × 80 rug, a 60 × 56 framed print, a pole and lined curtains)")
