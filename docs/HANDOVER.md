@@ -2,6 +2,7 @@
 
 ## Next team: the plan to finish (27 Nov 2026, late evening)
 **Done:** main's speed budget (V4.122: the gardens' plain pieces joined, 250 to 201 draws, budget 222 and the PC's first shaders 31, why in `tools/perf_budget.json`) and the seven stream PRs merged in order (V4.123–V4.129: #397 N324, #403 N326, #396 N263, #400 N321, #401 N322, #404 N320, #405 N323). Read main's CI once and fix a red from its log.
+0. **First: main's CI is red since V5 (run 46934308761):** "Bake the light" timed out waiting for `R3D.ready` (house/bake.py export). Likely a runtime error from N348's viewer changes (09 bulbHalos lamp/LED glow cards, 20_4 prismGeo SMOOTH + mergeVertices for the tapestry, 08 pickable prisms): load `index.html?nobake` and read the console; fix from that.
 0. **Next (2 Dec, Emma): N349, swap the hall's light between three**: the plan is `docs/HALL_LIGHT_OPTIONS_PLAN.md` (claim N349 first). V5 (N348) is on main.
 1. **The stairs walk:** done (N347): the kitchen flight's foot and the run up it. If Emma still falls by the office wall, ask where she starts and on what device.
 2. **Then the leftovers:** N327's last 8 empty catches and N328's last 6 store uses, N329 version tags out of comments, N330 design tokens, N339 lighter docs. RTX `draws_landing` (over before #389) its own row. S7 options (N340–N344) wait for Emma.
