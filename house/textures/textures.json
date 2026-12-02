@@ -251,5 +251,11 @@
   "size": 0.4,
   "url": "",
   "licence": "ours"
+ },
+ "pine_old": {
+  "asset": "made by build_textures.pine_old (drawn)",
+  "size": 2.4,
+  "url": "",
+  "licence": "ours"
  }
 }

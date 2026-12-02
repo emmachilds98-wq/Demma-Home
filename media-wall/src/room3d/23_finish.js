@@ -76,7 +76,8 @@ const FIN_NAMES = ["back", "front", "east", "west", "ceiling", "floor"];
 /* F4: the floors: the house's own floor photos; each swatch the photo's mean colour */
 const FIN_FLOORS = [["carpet_grey", "Grey carpet"], ["carpet", "Oatmeal carpet"], ["laminate", "Laminate"], ["oak", "Oak boards"], ["pine", "Pine boards"],
   ["tile_f", "Pale tiles"], ["marble", "Black marble"], ["quarry", "Quarry tiles"],
-  ["herring", "Herringbone oak"], ["lvt_grey", "Grey oak LVT"], ["porcelain", "Stone porcelain"]];   // N56: upgrades to try (fit.SOURCES upfloors)
+  ["herring", "Herringbone oak"], ["lvt_grey", "Grey oak LVT"], ["porcelain", "Stone porcelain"],   // N56: upgrades to try (fit.SOURCES upfloors)
+  ["pine_old", "Original pine, restored"]];   // N372: the house's own boards sanded (fit.SOURCES pineold)
 const FIN_FLOOR_KEYS = new Set([...FIN_FLOORS.map(([k]) => k), "board", "concrete", "vinyl", "earth"]);
 const finFloorCol = k => { const pm = ((R.HOUSE3 || {}).photo_meta || {})[k]; return (pm && pm.avg) || ((((R.HOUSE3 || {}).mats || {})[k]) || ["#999999"])[0]; };
 let FIN_LAID = [];

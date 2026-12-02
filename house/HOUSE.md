@@ -156,6 +156,9 @@ the dormer stops, the pitched roof comes into bedroom 2 as a sloping ceiling (th
 
 The living room measured: 467 wide along the window, 347 from the window to the alcove's back wall, ceiling 235 (cm; the client's sketch).
 
+**Under the carpet** (the client's photos, 2 Dec 2026; taken in 2021, kept out of the repo): the original narrow pine floorboards, about
+10 cm wide (E), square-edged and nailed, worn and paint-spattered, on the landing and upstairs. Shown restored as a Floors option (N372).
+
 ## The living room, measured (the client's sketch, `media-wall/inputs/room_sketch_accurate_mm.png`; it overrides every earlier guess)
 
 The window wall is north, the media wall south (shared with the hall and the garage); the TV alcove at the east end, the stairs box and
