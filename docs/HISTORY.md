@@ -556,3 +556,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.20** (2 Dec 2026): the app picks up a new version by itself when you open it
 - **V5.21** (2 Dec 2026): picking another hall light takes the old one away
 - **V5.22** (2 Dec 2026): the Be there figure answers a tap
+- **V5.23** (2 Dec 2026): the hall light card shows just its three lights

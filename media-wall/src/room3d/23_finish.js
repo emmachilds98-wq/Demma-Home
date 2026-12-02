@@ -179,7 +179,8 @@ const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pr
 const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
   const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
-  return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", [["", "The plan's"], ...FIN_FITS.filter(([v]) => hall || !FIT_OPT.has(v))], now, "Light fitting")
+  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
+  return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
     + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "");
 }
