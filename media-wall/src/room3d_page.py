@@ -25,13 +25,13 @@ CSS = """
 .r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
 html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, oklch(0.48 0.14 300)); outline-offset: -3px; box-shadow: none; }   /* V2.97 (N42): the 3D's ring inside its edge (it fills the screen) */
 .r3d-stage canvas:active { cursor: grabbing; }
-.r3d-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #f4efe6; font-size: 15px; text-shadow: 0 1px 4px #000; }
+.r3d-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #f4efe6; font-size: var(--fs-m); text-shadow: 0 1px 4px #000; }
 .r3d-msg a { color: oklch(0.9 0.08 70); }
 .r3d-msg[hidden] { display: none; }
 .r3d-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .75; pointer-events: none; }
 .r3d.ready .r3d-poster, .r3d-poster:not([src]) { display: none; }
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: 22px; line-height: 1; display: inline-block;
+.ms { font-family: "Material Symbols Rounded"; font-weight: normal; font-style: normal; font-size: var(--fs-xxl); line-height: 1; display: inline-block;
   font-variation-settings: "FILL" 1, "wght" 500; -webkit-font-smoothing: antialiased; text-transform: none; letter-spacing: 0; white-space: nowrap; direction: ltr; }
 /* the stickers on the room and the popover under the one you tap */
 .r3d-stickers { position: absolute; inset: 0; pointer-events: none; }
@@ -50,7 +50,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-welcome h2 { margin: 0 0 14px; font: 600 24px/1.15 Fredoka, system-ui, sans-serif; }
 .r3d-welcome ol { list-style: none; margin: 0 0 18px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .r3d-welcome li { display: grid; justify-items: center; gap: 6px; font: 600 13.5px/1.2 Figtree, system-ui, sans-serif; }
-.r3d-welcome li > .ms { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: var(--ink); }
+.r3d-welcome li > .ms { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-xxl); color: var(--ink); }
 .r3d-welcome li:nth-child(1) > .ms { background: var(--peach); } .r3d-welcome li:nth-child(2) > .ms { background: var(--mint); } .r3d-welcome li:nth-child(3) > .ms { background: var(--lilac); }
 .r3d-wbtns { display: flex; gap: 8px; }
 .r3d-wbtns button { flex: 1; justify-content: center; font: 600 15px Figtree, system-ui, sans-serif; border: 0; border-radius: var(--r-pill); padding: 11px 14px; cursor: pointer; background: var(--chip); color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
@@ -63,25 +63,25 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-pop::before { content: ""; position: absolute; top: -7px; left: var(--ax, 50%); width: 16px; height: 16px; background: var(--cream); transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
 .r3d-pop h3 { margin: 0 34px 8px 0; font: 600 19px Fredoka, system-ui, sans-serif; }
 .r3d-pop .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
-.r3d-pop .facts li { background: oklch(0.92 0.06 var(--h)); border-radius: var(--r-pill); padding: 5px 11px; font-size: 13px; font-weight: 600; }
+.r3d-pop .facts li { background: oklch(0.92 0.06 var(--h)); border-radius: var(--r-pill); padding: 5px 11px; font-size: var(--fs-s); font-weight: 600; }
 .r3d-pcs { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
 .r3d-pcs button { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; gap: 8px; align-items: center; min-height: 44px; padding: 6px 8px 6px 14px; border: 0; border-radius: var(--r-s); background: oklch(0.95 0.04 var(--h)); color: var(--ink); font: 600 14.5px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; }
 .r3d-pcs small { font-weight: 500; color: var(--mut); white-space: nowrap; }
-.r3d-pcs .ms { font-size: 20px; }
+.r3d-pcs .ms { font-size: var(--fs-xl); }
 .r3d-pop .acts { display: flex; gap: 8px; }
 .r3d-pop .acts button { flex: 1; min-height: 44px; border: 0; border-radius: var(--r-pill); font: 600 14px Fredoka, system-ui, sans-serif; cursor: pointer; background: var(--soft); color: var(--ink); }
 .r3d-pop .acts button.go { background: oklch(0.8 0.11 var(--h)); }
 .r3d-pop .x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 /* v30: the card for an item you tap in the room: what it is, how it is now, and its controls */
 .r3d-act { width: 300px; --h: 50; }
-.r3d-act .st { margin: -2px 34px 12px 0; font-size: 13.5px; color: var(--mut); }
+.r3d-act .st { margin: -2px 34px 12px 0; font-size: var(--fs-s); color: var(--mut); }
 .r3d-act .acts { flex-wrap: wrap; }
 .r3d-act .acts button { flex: 1 1 calc(50% - 4px); padding: 0 12px; }
 .r3d-act .acts button[aria-pressed=true] { background: var(--ink); color: var(--cream); }
 .r3d-act .acts { max-height: min(56vh, 420px); overflow-y: auto; }
 .r3d-act .acts button.sm { flex: 1 1 calc(33.3% - 6px); }
-.r3d-act .acts button.q { flex: 1 1 calc(25% - 6px); padding: 0; font-size: 18px; }
-.r3d-actsep { flex: 1 1 100%; margin: 6px 0 -2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
+.r3d-act .acts button.q { flex: 1 1 calc(25% - 6px); padding: 0; font-size: var(--fs-xl); }
+.r3d-actsep { flex: 1 1 100%; margin: 6px 0 -2px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
 .r3d-act.above::before { top: auto; bottom: -7px; }
 .r3d-act.beside::before { top: var(--ay, 50%); left: auto; right: -7px; transform: translateY(-50%) rotate(45deg); }   /* V3.88 (N146): beside the piece, its arrow at it */
 .r3d-act.beside.onright::before { right: auto; left: -7px; }
@@ -113,13 +113,13 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-actfields .stp { display: flex; align-items: center; gap: 4px; }
 .r3d-actfields .stp button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font: 600 18px Fredoka, system-ui, sans-serif; cursor: pointer; }
 .r3d-actfields input { width: 68px; height: 36px; border: 1.5px solid #0002; border-radius: var(--r-s); background: #fff; color: var(--ink); font: 600 16px Figtree, system-ui, sans-serif; text-align: center; }
-.r3d-actfields .note { margin: 2px 0 0; font-size: 12.5px; color: var(--mut); }
-.r3d-act:has(.r3d-actfields) { z-index: 32; }
+.r3d-actfields .note { margin: 2px 0 0; font-size: var(--fs-s); color: var(--mut); }
+.r3d-act:has(.r3d-actfields) { z-index: var(--z-card); }
 .r3d-actfields input { appearance: textfield; -moz-appearance: textfield; }
 .r3d-actfields input::-webkit-inner-spin-button, .r3d-actfields input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 /* the tools and their panel. v32, client: "make tools always appear in 3D view": the six buttons are always on the room, in a pill;
    tapping one opens its panel, tapping it again closes it */
-.r3d-dock { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: 30;
+.r3d-dock { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; z-index: var(--z-dock);
   padding: 6px 12px 4px; border-radius: var(--r-pill); background: color-mix(in oklab, var(--cream) 92%, transparent); box-shadow: var(--shade); }
 .r3d-toolsbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 22px 0 16px; border: 0; border-radius: var(--r-pill); background: var(--cream); color: var(--ink);
   font: 600 17px Fredoka, system-ui, sans-serif; box-shadow: var(--shade); cursor: pointer; transition: transform .3s var(--spring); }
@@ -131,13 +131,13 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-bub:hover i { transform: translateY(-3px) scale(1.06); }
 .r3d-bub[aria-selected=true] i, .r3d-bub[aria-pressed=true] i { background: oklch(0.8 0.11 var(--h)); }
 .r3d-panel { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(430px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 140px));
-  display: flex; flex-direction: column; overflow: hidden; background: var(--cream); color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shade); z-index: 29; }
+  display: flex; flex-direction: column; overflow: hidden; background: var(--cream); color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shade); z-index: var(--z-dock); }
 .r3d-panel[hidden] { display: none; }
 /* v26: the title and the foot stay put; only the middle scrolls (and it starts at the top on every tab) */
 .r3d-pscroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 18px 8px; scrollbar-width: thin; }
 .r3d-panel h2 { position: sticky; top: 0; z-index: 2; margin: 0 -18px 2px; padding: 16px 60px 10px 18px; background: var(--cream); font: 600 20px Fredoka, system-ui, sans-serif; }
 @media (max-width: 899px) {
-  .stk { font-size: 12.5px; gap: 6px; padding: 4px 11px 4px 4px; min-height: 40px; white-space: nowrap; } .stk b { width: 28px; height: 28px; flex: none; } }
+  .stk { font-size: var(--fs-s); gap: 6px; padding: 4px 11px 4px 4px; min-height: 40px; white-space: nowrap; } .stk b { width: 28px; height: 28px; flex: none; } }
 .r3d-px { position: absolute; top: 10px; right: 10px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .r3d-px:hover { background: #e9dfcc; }
 .r3d-panel .r3d-gal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
@@ -157,7 +157,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-views { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .r3d-views .chip { background: oklch(0.92 0.06 235); text-align: left; }
 .r3d-views .chip[aria-pressed=true] { background: oklch(0.8 0.11 235); color: var(--ink); font-weight: 700; }
-.r3d-hint2, .r3d-ui .caption { font-size: 13px; color: var(--mut); }
+.r3d-hint2, .r3d-ui .caption { font-size: var(--fs-s); color: var(--mut); }
 .r3d-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .r3d-gal figure { margin: 0; }
 .r3d-gal button { padding: 0; border: 0; border-radius: var(--r-s); overflow: hidden; cursor: zoom-in; background: #0c0a10; display: block; width: 100%; }
@@ -174,16 +174,16 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak, o
 .r3d-tiles button[aria-pressed=true] { background: oklch(0.8 0.11 95); box-shadow: inset 0 0 0 2px var(--ink); }
 .r3d-tiles button.adjusted b::after { content: " · adjusted"; font: 500 12px Figtree, system-ui, sans-serif; color: var(--mut); }
 .r3d-tiles button:hover { transform: translateY(-2px); }
-.r3d-boost { margin: 0; padding: 8px 12px; border-radius: var(--r-m); background: oklch(0.92 0.06 50); font-size: 13.5px; }
+.r3d-boost { margin: 0; padding: 8px 12px; border-radius: var(--r-m); background: oklch(0.92 0.06 50); font-size: var(--fs-s); }
 .r3d-boost[hidden] { display: none; }
-details.r3d-more > summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 6px 0; list-style: none; }
+details.r3d-more > summary { cursor: pointer; font-weight: 600; font-size: var(--fs-m); padding: 6px 0; list-style: none; }
 details.r3d-more > summary::before { content: "+ "; }
 details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-lvs { display: grid; gap: 10px; }
 .r3d-lv { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab out" "range range" "cols cols"; gap: 2px 10px; align-items: center; min-width: 0; }
-.r3d-lv label { grid-area: lab; font-size: 13.5px; }
+.r3d-lv label { grid-area: lab; font-size: var(--fs-s); }
 .r3d-lv input[type=range] { grid-area: range; width: 100%; accent-color: oklch(0.7 0.13 95); }
-.r3d-lv output { grid-area: out; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--mut); }
+.r3d-lv output { grid-area: out; font-variant-numeric: tabular-nums; font-size: var(--fs-s); color: var(--mut); }
 .r3d-lv .r3d-cols { grid-area: cols; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .r3d-lv .r3d-cols:empty { display: none; }
 .r3d-ui input[type=color] { width: 40px; height: 32px; padding: 0; border: 0; border-radius: var(--r-s); background: none; cursor: pointer; }
@@ -198,9 +198,9 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-decrow { display: grid; gap: 4px; }
 .r3d-anycol { display: inline-flex; align-items: center; gap: 8px; }
 .r3d-anycol input { width: 28px; height: 24px; }
-.r3d-decrow > span { font-size: 13px; color: var(--mut); font-weight: 600; }
-.r3d-picklist { margin: 0; font-size: 14px; }
-.r3d-cost { font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.r3d-decrow > span { font-size: var(--fs-s); color: var(--mut); font-weight: 600; }
+.r3d-picklist { margin: 0; font-size: var(--fs-m); }
+.r3d-cost { font-size: var(--fs-s); color: var(--mut); font-variant-numeric: tabular-nums; }
 .r3d.nogl .r3d-dock, .r3d.nogl .r3d-panel { display: none; }
 /* Edit room: the bar, the add list and the selection panel over the canvas, as cream pills */
 .r3d-edit { position: absolute; top: 84px; left: 0; right: 0; margin: 0 auto; width: min(760px, calc(100% - 24px)); display: grid; gap: 8px; justify-items: center; pointer-events: none; z-index: 5; }   /* V3.87: no transform, so its sheet sits over the dock */
@@ -208,7 +208,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-editmore { position: relative; } .r3d-editmore > summary { list-style: none; min-height: 40px; min-width: 44px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--soft); cursor: pointer; font: 600 18px Figtree, system-ui, sans-serif; }
 .r3d-editmore > summary::-webkit-details-marker { display: none; }
 .r3d-editmore[open] > div { position: absolute; top: calc(100% + 8px); right: 0; display: grid; gap: 6px; background: var(--cream); padding: 8px; border-radius: var(--r-l); box-shadow: var(--shade); white-space: nowrap; z-index: 6; }
-.r3d-edit .r3d-sel { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: 96px; width: max-content; max-width: min(760px, calc(100% - 24px)); z-index: 31; }
+.r3d-edit .r3d-sel { position: fixed; left: 0; right: 0; margin: 0 auto; bottom: 96px; width: max-content; max-width: min(760px, calc(100% - 24px)); z-index: var(--z-float); }
 .r3d-turnh { position: fixed; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50% !important; padding: 0 !important; display: grid; place-items: center; background: var(--ink) !important; color: var(--cream) !important; box-shadow: var(--shade); touch-action: none; cursor: grab; z-index: 7; }
 .r3d-turnh[hidden], .r3d-selmeas[hidden] { display: none; }
 .r3d-selmeas { position: fixed; transform: translate(-50%, -100%); margin-top: -8px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--cream); color: var(--ink); font: 600 13px Figtree, system-ui, sans-serif; font-variant-numeric: tabular-nums; box-shadow: var(--shade); pointer-events: none !important; white-space: nowrap; z-index: 7; }
@@ -219,11 +219,11 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-edit button:disabled { opacity: .5; cursor: default; }
 .r3d-editbar, .r3d-sel, .r3d-addlist { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; background: var(--cream); color: var(--ink); padding: 8px; border-radius: var(--r-xl); box-shadow: var(--shade); max-width: 100%; }
 .r3d-editbar[hidden], .r3d-sel[hidden], .r3d-addlist[hidden], .r3d-sel [hidden] { display: none; }
-.r3d-hint { color: var(--mut); font-size: 12.5px; line-height: 1.3; max-width: 34em; }
+.r3d-hint { color: var(--mut); font-size: var(--fs-s); line-height: 1.3; max-width: 34em; }
 .r3d-sel b { font: 600 16px Fredoka, system-ui, sans-serif; margin: 0 4px 0 8px; }
-.r3d-sel label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.r3d-sel label { font-size: var(--fs-s); display: inline-flex; gap: 6px; align-items: center; }
 .r3d-sel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-.r3d-size { font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.r3d-size { font-size: var(--fs-s); color: var(--mut); font-variant-numeric: tabular-nums; }
 .r3d.editing canvas { cursor: pointer; }
 @media (min-width: 900px) {
   .r3d-panel { left: auto; right: 16px; top: 16px; bottom: auto; transform: none; width: min(420px, 38vw); max-height: calc(100dvh - 200px); }   /* V3.27: as tall as it needs */
@@ -249,19 +249,19 @@ details.r3d-more[open] > summary::before { content: "– "; }
   .r3d-pop { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 76px) !important; z-index: 7; }
 }
 /* v28: the tour's card, the link's toast, the versions */
-.r3d-tour { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); z-index: 32; background: var(--cream); color: var(--ink);
+.r3d-tour { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); width: min(520px, calc(100vw - 24px)); z-index: var(--z-card); background: var(--cream); color: var(--ink);
   border-radius: var(--r-xl); padding: 14px 18px 16px; box-shadow: var(--shade); display: grid; gap: 6px; }
 .r3d-tour[hidden] { display: none; }
 .r3d-tourn { font: 600 12.5px Figtree, system-ui, sans-serif; color: var(--mut); }
 .r3d-tour h3 { margin: 0; font: 600 20px Fredoka, system-ui, sans-serif; }
-.r3d-tour p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.r3d-tour p { margin: 0; font-size: var(--fs-m); line-height: 1.4; }
 .r3d-tour .acts { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
 .r3d-tour .acts button { min-width: 44px; min-height: 44px; border: 0; border-radius: var(--r-pill); background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; font: 600 14px Fredoka, system-ui, sans-serif; }
 .r3d-tour .acts button.end { margin-left: auto; padding: 0 16px; background: oklch(0.8 0.11 235); }
 .r3d-tourbar { display: block; height: 5px; border-radius: var(--r-pill); background: var(--soft); overflow: hidden; }
 .r3d-tourbar b { display: block; height: 100%; width: 0; background: oklch(0.8 0.11 235); }
 .r3d.touring .r3d-dock { visibility: hidden; }
-.r3d-toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 40; background: var(--ink); color: var(--cream); border-radius: var(--r-pill); padding: 10px 18px;
+.r3d-toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: var(--z-sheet); background: var(--ink); color: var(--cream); border-radius: var(--r-pill); padding: 10px 18px;
   font: 600 14px Fredoka, system-ui, sans-serif; box-shadow: var(--shade); max-width: calc(100vw - 24px); }
 .r3d-toast[hidden] { display: none; }
 .r3d-sub { margin: 6px 0 -4px; font: 600 16px Fredoka, system-ui, sans-serif; color: var(--ink); }
@@ -285,24 +285,24 @@ details.r3d-more[open] > summary::before { content: "– "; }
 #r3d-dp-extras .chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 #r3d-dp-extras .chip .ms { vertical-align: 0; }
 .r3d-allrow { margin-top: 2px; }
-.r3d-moments button .ms, .r3d-ui .chip .ms { font-size: 18px; vertical-align: -4px; }
+.r3d-moments button .ms, .r3d-ui .chip .ms { font-size: var(--fs-xl); vertical-align: -4px; }
 /* v31: the camera: its height, and the move buttons on the room (hold one to keep moving) */
-.r3d-eyerow { display: grid; grid-template-columns: auto 1fr 5.5em; gap: 10px; align-items: center; font-size: 14px; }
+.r3d-eyerow { display: grid; grid-template-columns: auto 1fr 5.5em; gap: 10px; align-items: center; font-size: var(--fs-m); }
 .r3d-eyerow input { width: 100%; accent-color: oklch(0.55 0.12 235); }
 .r3d-eyerow output { font-variant-numeric: tabular-nums; color: var(--mut); text-align: right; }
-.r3d-pad { position: fixed; left: 16px; bottom: 22px; z-index: 30; display: grid; grid-template-columns: repeat(3, 44px) 44px; gap: 6px; padding: 8px;
+.r3d-pad { position: fixed; left: 16px; bottom: 22px; z-index: var(--z-dock); display: grid; grid-template-columns: repeat(3, 44px) 44px; gap: 6px; padding: 8px;
   border-radius: var(--r-l); background: color-mix(in oklab, var(--cream) 88%, transparent); box-shadow: var(--shade); touch-action: none; user-select: none; }
 .r3d-pad[hidden] { display: none; }
 .r3d-pad button { width: 44px; height: 44px; border: 0; border-radius: var(--r-s); background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 .r3d-pad button:nth-child(4), .r3d-pad button:nth-child(8) { background: oklch(0.92 0.06 235); }
 .r3d-pad button:active { background: var(--ink); color: var(--cream); }
-.r3d-pad .ms { font-size: 22px; }
+.r3d-pad .ms { font-size: var(--fs-xxl); }
 @media (min-width: 900px) { .r3d-pad { bottom: 104px; } }
 @media (max-width: 899px) { .r3d-pad { left: 10px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 84px); } .r3d.tools-open .r3d-pad { display: none; } }
 .r3d.editing .r3d-pad { display: none; }
 @media (max-width: 899px) { .r3d-toast { top: 132px; max-width: calc(100vw - 32px); text-align: center; } }   /* v32: under the Menu button too */   /* v30: under the brand pill and the labels switch on a phone */
-.r3d-tourgo .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 16px; }
-.r3d-ui .chip .ms, .r3d-ui .btn .ms { font-size: 19px; vertical-align: -4px; }
+.r3d-tourgo .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: var(--fs-l); }
+.r3d-ui .chip .ms, .r3d-ui .btn .ms { font-size: var(--fs-xl); vertical-align: -4px; }
 .r3d-svars [hidden] { display: none; }
 .r3d-planbox { display: grid; gap: 8px; margin: 4px 0 10px; }
 .r3d-planbox[hidden], .r3d-setups[hidden] { display: none; }
@@ -312,7 +312,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-planbox textarea { resize: vertical; min-height: 140px; white-space: pre-wrap; }
 .r3d-planinc { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .r3d-planinc legend { width: 100%; padding: 0; }
-.r3d-planinc label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; }
+.r3d-planinc label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: var(--fs-m); }
 .r3d-linkbox { width: 100%; margin-top: 4px; min-height: 40px; border: 0; border-radius: var(--r-s); padding: 6px 10px; background: var(--soft); color: var(--ink); font: 500 13px Figtree, system-ui, sans-serif; }
 @media (max-width: 899px) { .r3d-tour { left: 12px; right: 12px; transform: none; width: auto; bottom: 92px; } }
 
@@ -363,7 +363,7 @@ body.bare .r3d-mini > :not(#r3d-menu) { display: none !important; }
 body.bare .r3d .r3d-mini > .r3d-menu { display: flex; position: static; padding: 0; min-width: 0; background: none; box-shadow: none; }
 body.bare .r3d-menu > :not(#r3d-pick) { display: none !important; }
 body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); color: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
-.r3d-hrooms button { min-height: 30px; padding: 0 10px; font-size: 12.5px; }
+.r3d-hrooms button { min-height: 30px; padding: 0 10px; font-size: var(--fs-s); }
 .r3d-floors button { min-height: 32px; padding: 0 11px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--ink, #1d2a22); font: 600 13px Figtree, system-ui, sans-serif; cursor: pointer; }
 .r3d-floors button[aria-pressed="true"] { background: var(--ink, #1d2a22); color: #fff; }
 /* N331: a computer that is also touch gets 40 px pills, as a finger needs */
@@ -371,8 +371,8 @@ body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); 
 /* v71, the client: three ways to see a room, small and smooth (icons only on a phone) */
 .r3d-rmode { flex-wrap: nowrap; border-radius: var(--r-pill); }
 .r3d-rmode button { display: inline-flex; align-items: center; gap: 5px; transition: background .2s, color .2s; }
-.r3d-rmode .ms { font-size: 17px; }
-.r3d-mini { position: fixed; top: max(72px, calc(env(safe-area-inset-top) + 60px)); right: 16px; z-index: 31; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: min(980px, calc(100vw - 32px)); transition: right .3s; }
+.r3d-rmode .ms { font-size: var(--fs-l); }
+.r3d-mini { position: fixed; top: max(72px, calc(env(safe-area-inset-top) + 60px)); right: 16px; z-index: var(--z-float); display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; max-width: min(980px, calc(100vw - 32px)); transition: right .3s; }
 /* V2.66 (N20): two rows at most under the brand, on a phone and a computer: the view's buttons (Angled · Overhead, or a room's four
    ways), the floors (sliding sideways), Whole house, Hide; then a floor's rooms */
 .r3d-mini > #r3d-fview, .r3d-mini > #r3d-rmode { order: 1; } .r3d-mini > #r3d-floors { order: 2; flex: 1 1 0; min-width: 0; max-width: max-content; }
@@ -390,7 +390,7 @@ body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); 
 body:not(.bare) .r3d .r3d-mini .r3d-menu button, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; min-height: 42px;
   padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink, #1d2a22); font: 600 14px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: rgba(0,0,0,.06); }
-body:not(.bare) .r3d .r3d-mini .r3d-menu .ms { width: 22px; font-size: 20px; text-align: center; }
+body:not(.bare) .r3d .r3d-mini .r3d-menu .ms { width: 22px; font-size: var(--fs-xl); text-align: center; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: var(--ink, #1d2a22); color: #fff; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu .t { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: inherit; }
 .r3d .r3d-mini:has(#r3d-now[aria-pressed=true]) > #r3d-more { background: var(--ink); color: var(--cream); }   /* As it is on: ⋯ says so */
@@ -401,7 +401,7 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-
   background: color-mix(in oklab, var(--cream) 92%, transparent); color: var(--ink); font: 600 13px Figtree, system-ui, sans-serif; box-shadow: var(--shade); cursor: pointer; transition: transform .25s var(--spring); }
 .r3d .r3d-mini .r3d-minib:hover { transform: scale(1.05); }
 .r3d .r3d-mini .r3d-minib[hidden] { display: none; }
-.r3d .r3d-mini .r3d-minib .ms { font-size: 18px; }
+.r3d .r3d-mini .r3d-minib .ms { font-size: var(--fs-xl); }
 .r3d.nogl .r3d-mini, .r3d.editing .r3d-mini { display: none; }
 .r3d.touring .r3d-mini { visibility: hidden; }
 @media (min-width: 900px) { .r3d.tools-open .r3d-mini { right: calc(min(420px, 38vw) + 32px); max-width: calc(100vw - min(420px, 38vw) - 48px); } }
@@ -411,13 +411,13 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-
 /* V1.2, the client: "too many lists and menus": on a phone the floors and a floor's rooms are one row each, sliding sideways, not blocks */
 /* V1.32 (U7): the walk's stick on a phone */
 /* V1.53: the drop-in figure (bottom right): drag it onto the house to stand there; while dragged, a ghost of it and the room's name */
-.r3d-peg { position: fixed; right: 18px; bottom: 30px; z-index: 30; width: 56px; height: 56px; border: 0; border-radius: 50%; background: oklch(0.86 0.12 85); color: var(--ink);
+.r3d-peg { position: fixed; right: 18px; bottom: 30px; z-index: var(--z-dock); width: 56px; height: 56px; border: 0; border-radius: 50%; background: oklch(0.86 0.12 85); color: var(--ink);
   box-shadow: var(--shade); cursor: grab; display: grid; place-items: center; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }   /* iOS: no callout or selection on a long press */
 .r3d-peg .ms { font-size: 32px; }
 /* N331: the person button's word under it, as the dock's buttons have */
 .r3d-peg .t { position: absolute; top: calc(100% + 3px); left: 50%; transform: translateX(-50%); padding: 1px 7px; border-radius: var(--r-pill); background: var(--cream); color: var(--ink); font: 600 11px Figtree, system-ui, sans-serif; white-space: nowrap; box-shadow: var(--shade); pointer-events: none; }
 .r3d.pegging .r3d-peg { opacity: .35; cursor: grabbing; }
-.r3d-pegghost { position: absolute; z-index: 40; pointer-events: none; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; }
+.r3d-pegghost { position: absolute; z-index: var(--z-sheet); pointer-events: none; transform: translate(-50%, -100%); display: grid; justify-items: center; gap: 2px; }
 .r3d-pegghost .ms { font-size: 44px; color: oklch(0.62 0.02 85); filter: drop-shadow(0 3px 6px #0008); }
 .r3d-pegghost.ok .ms { color: oklch(0.86 0.12 85); }
 .r3d-pegghost b { font: 600 13px Figtree, system-ui, sans-serif; color: var(--ink); background: var(--cream); border-radius: var(--r-pill); padding: 3px 10px; white-space: nowrap; box-shadow: var(--shade); }
@@ -425,7 +425,7 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-
 @media (max-width: 899px) { .r3d-peg { right: 12px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 100px); width: 48px; height: 48px; } .r3d.tools-open .r3d-peg { display: none; } }
 body.bare .r3d-peg, .r3d.editing .r3d-peg { display: none; }
 /* V3.56 (N117): a thin ring, not a grey disc over the picture; the knob shows only while held, a small dot marks the middle */
-.r3d-stick { position: fixed; left: 16px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 96px); z-index: 31; width: 112px; height: 112px; border-radius: 50%;
+.r3d-stick { position: fixed; left: 16px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 96px); z-index: var(--z-float); width: 112px; height: 112px; border-radius: 50%;
   border: 2px solid color-mix(in oklab, var(--cream, #fbf7ef) 85%, transparent); box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.14), inset 0 0 0 1px rgba(0,0,0,.10);
   background: rgba(0,0,0,.04); touch-action: none; transition: background .15s; }
 .r3d-stick::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
@@ -463,7 +463,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 @media (max-width: 899px) { .r3d-floors:not(.r3d-rmode) { max-width: calc(100vw - 24px); } }
 .ms-row { display: grid; grid-template-columns: minmax(0, 1fr) 84px 44px; gap: 8px; align-items: center; padding: 8px 8px 8px 12px; border-radius: var(--r-m); background: #fff; }
 .ms-row .t { font: 600 14px Figtree, system-ui, sans-serif; color: var(--ink); }
-.ms-row small { display: block; font-weight: 500; font-size: 12.5px; color: var(--mut); }
+.ms-row small { display: block; font-weight: 500; font-size: var(--fs-s); color: var(--mut); }
 .ms-row input[type=number] { box-sizing: border-box; min-width: 0; width: 100%; min-height: 44px; border: 0; border-radius: var(--r-s); padding: 0 10px; background: var(--soft); color: var(--ink); font: 600 16px Figtree, system-ui, sans-serif; text-align: right; }
 .ms-row.done { background: oklch(0.95 0.05 150); }
 .ms-cam { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--soft); color: var(--ink); cursor: pointer; }
@@ -474,7 +474,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 .ms-erow .ms-ego { border: 0; padding: 0; background: none; text-align: left; cursor: pointer; }
 .ms-erow .btn { min-height: 44px; }
 .ms-go { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; }
-.ms-go .ms { font-size: 16px; }
+.ms-go .ms { font-size: var(--fs-l); }
 @keyframes r3dLost { 50% { box-shadow: 0 0 0 6px oklch(0.8 0.12 85 / .55), var(--shade); } }
 .r3d-back { position: absolute; left: 16px; top: max(84px, calc(env(safe-area-inset-top) + 72px)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--cream); color: var(--ink); font: 700 14px Figtree, system-ui, sans-serif; box-shadow: var(--shade); cursor: pointer; }
 .r3d-back[hidden] { display: none; }
@@ -526,7 +526,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 .r3d-toast.act[hidden] { display: none; }
 .r3d-toast button, .r3d-theirs button { font: 600 14px Fredoka, system-ui, sans-serif; background: var(--cream); color: var(--ink); border: 0; border-radius: var(--r-pill); padding: 8px 14px; min-height: 44px; cursor: pointer; }
 /* N222: a look shown over yours (a link, The plan): its name, Keep it · Back to mine; the toasts under it */
-.r3d-theirs { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 41; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px;
+.r3d-theirs { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: var(--z-over); display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px;
   background: var(--ink); color: var(--cream); border-radius: var(--r-pill); font: 600 14px Fredoka, system-ui, sans-serif; box-shadow: var(--shade); max-width: calc(100vw - 32px); white-space: nowrap; }
 .r3d-theirs[hidden] { display: none; } @media (min-width: 900px) { .r3d-theirs { top: 78px; } .r3d.theirs .r3d-toast { margin-top: 112px; } }   /* N266: under the view's rows */ .r3d-theirs b { font-weight: 600; margin-right: 4px; overflow: hidden; text-overflow: ellipsis; }
 .r3d.theirs .r3d-toast { margin-top: 54px; }
@@ -552,7 +552,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
    till More or a drag up. 44 px to touch, 16 px to read, 13 px labels. A computer keeps its floating card and its rows */
 .r3d-planb { display: none; }
 body.bare .r3d-gear { display: none !important; }
-.r3d-setshare { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: 16px; }
+.r3d-setshare { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; font-size: var(--fs-l); }
 @media (max-width: 899px) {
   .hnav { display: none !important; } .r3d-planb { display: grid; }   /* Plan · Build · Buy: the dock's Plan (the sheet has the three) */
   .r3d-theirs { top: calc(max(12px, env(safe-area-inset-top)) + 116px); }
@@ -560,25 +560,25 @@ body.bare .r3d-gear { display: none !important; }
   .r3d-act > :not(.x) { flex: 0 0 100%; min-width: 0; }
   #r3d-acts { display: contents; }
   .r3d-act .grab { height: 5px; margin: 0 0 2px; border-radius: 0; background: linear-gradient(90deg, transparent calc(50% - 20px), #0002 0 calc(50% + 20px), transparent 0); }
-  #r3d-act-h { margin: 6px 52px 0 0; font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #r3d-act-st { margin: -4px 52px 2px 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .r3d-act .acts button, .r3d-act .r3d-actmore > summary { min-height: 48px; font-size: 16px; }
+  #r3d-act-h { margin: 6px 52px 0 0; font-size: var(--fs-xl); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #r3d-act-st { margin: -4px 52px 2px 0; font-size: var(--fs-m); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .r3d-act .acts button, .r3d-act .r3d-actmore > summary { min-height: 48px; font-size: var(--fs-l); }
   .r3d-act .r3d-actmore { flex: 1 1 calc(50% - 4px); margin: 0; } .r3d-act .r3d-actmore[open] { flex-basis: 100%; }
-  .r3d-act .r3d-actmore > summary { font-size: 0; } .r3d-act .r3d-actmore > summary::before { content: "More"; font-size: 16px; } .r3d-act .r3d-actmore > summary::after { font-size: 14px; margin-left: 6px; }
+  .r3d-act .r3d-actmore > summary { font-size: 0; } .r3d-act .r3d-actmore > summary::before { content: "More"; font-size: var(--fs-l); } .r3d-act .r3d-actmore > summary::after { font-size: var(--fs-m); margin-left: 6px; }
   .r3d-act .r3d-fin, .r3d-act .r3d-actfields { margin: 0; }
   .r3d-finsc { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; } .r3d-finsc::-webkit-scrollbar { display: none; }
-  .r3d-finsc button { flex: none; font-size: 15px; padding: 0 14px; white-space: nowrap; }
-  .r3d-fintray .sw { width: 66px; font-size: 13px; } .r3d-fintray .sw span { max-width: 66px; }
+  .r3d-finsc button { flex: none; font-size: var(--fs-m); padding: 0 14px; white-space: nowrap; }
+  .r3d-fintray .sw { width: 66px; font-size: var(--fs-s); } .r3d-fintray .sw span { max-width: 66px; }
   .r3d-fintray .sw i, .r3d-fintray .sw.any input { width: 44px; height: 44px; } .r3d-fintray .sw.hex input { height: 44px; }
-  .r3d-finlab, .r3d-actsep, .r3d-actfields .note { font-size: 13px; } .r3d-ixwhy { font-size: 14px; }
+  .r3d-finlab, .r3d-actsep, .r3d-actfields .note { font-size: var(--fs-s); } .r3d-ixwhy { font-size: var(--fs-m); }
 }
 @media (max-width: 599px) {
   .r3d-mini { top: calc(max(12px, env(safe-area-inset-top)) + 60px); left: 12px; right: 12px; max-width: none; justify-content: flex-start; gap: 8px; }
-  .r3d .r3d-mini .r3d-minib.r3d-bare .t, .r3d-floors button { font-size: 14px; } .r3d-floors:not(.r3d-rmode) button { padding: 0 8px; }
-  .stk { font-size: 14px; min-height: 44px; }
-  .r3d-bub { font-size: 13px; } .r3d-bub i { width: 44px; height: 44px; } body.hv .r3d-bubbles { gap: 12px; }
-  .r3d-tiles { display: flex; overflow-x: auto; scrollbar-width: none; } .r3d-tiles button { flex: 0 0 136px; min-height: 84px; font-size: 13px; }
-  .r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn { font-size: 15px; }
+  .r3d .r3d-mini .r3d-minib.r3d-bare .t, .r3d-floors button { font-size: var(--fs-m); } .r3d-floors:not(.r3d-rmode) button { padding: 0 8px; }
+  .stk { font-size: var(--fs-m); min-height: 44px; }
+  .r3d-bub { font-size: var(--fs-s); } .r3d-bub i { width: 44px; height: 44px; } body.hv .r3d-bubbles { gap: 12px; }
+  .r3d-tiles { display: flex; overflow-x: auto; scrollbar-width: none; } .r3d-tiles button { flex: 0 0 136px; min-height: 84px; font-size: var(--fs-s); }
+  .r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn { font-size: var(--fs-m); }
   .r3d-toast.tips .tip { display: block; white-space: nowrap; }
 }
 """
