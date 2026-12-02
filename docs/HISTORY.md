@@ -554,3 +554,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.18** (2 Dec 2026): on a phone, Undo no longer covers a card's buttons
 - **V5.19** (2 Dec 2026): a new version reaches the site straight away, not through a queue
 - **V5.20** (2 Dec 2026): the app picks up a new version by itself when you open it
+- **V5.21** (2 Dec 2026): picking another hall light takes the old one away
