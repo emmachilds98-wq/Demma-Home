@@ -23,8 +23,7 @@ function lazyVis(o, build, merge = false) {
 }
 /* from outside, a lazily built piece is put away as livingFromOutside does (else 8 more shaders, ~90 draws in the house's picture) */
 function lazyApply() {
-  lazyQ = false; const was = GS.cabSnap, out = GS.livOut; GS.cabSnap = true;
-  if (out) { GS.livOut = false; for (const o of LIVING) if (o.userData.livWas !== undefined) { o.visible = o.userData.livWas; delete o.userData.livWas; } }
+  lazyQ = false; const was = GS.cabSnap, out = livShow(); GS.cabSnap = true;   // livShow clears N322's key, so the living room goes away again
   try { applyState(); } finally { GS.cabSnap = was; if (out) livingFromOutside(); }
 }
 /* a mirror's glass: no live reflection (it would draw the room twice); a soft daylight sheen with two diagonal highlights reads as one */
