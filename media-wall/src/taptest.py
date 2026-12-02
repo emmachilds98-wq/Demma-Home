@@ -26,6 +26,8 @@ def run(w, h):
             pg.wait_for_function("""() => { const c = R3D._dbg.camera.position, k = c.x.toFixed(4) + c.y.toFixed(4) + c.z.toFixed(4);
               window.__camn = window.__camk === k ? (window.__camn || 0) + 1 : 0; window.__camk = k; return window.__camn >= 3; }""", polling=400, timeout=20000)   # still for three readings 0.4 s apart: under load frames can be 0.25 s apart
         def settled():   # V1: on a slow CI machine the camera can still be moving after 20 s: tap anyway rather than stop the run
+            try: pg.wait_for_function("() => !R3D._dbg.flying", polling=400, timeout=120000)   # N371: CI's view flight can outlast 20 s (a tap mid-flight hit the plant stand, not the drinks cabinet)
+            except Exception: pass
             try: settle()
             except Exception: print("   (the camera hadn't settled in 20 s)")
         def tap(pt, label):
