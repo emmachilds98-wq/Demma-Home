@@ -1,87 +1,53 @@
-# Handover (2 Dec 2026, V5.25: start here)
+# Handover: start here
 
-## Next team: the plan to finish (27 Nov 2026, late evening)
-**Done:** main's speed budget (V4.122: the gardens' plain pieces joined, 250 to 201 draws, budget 222 and the PC's first shaders 31, why in `tools/perf_budget.json`) and the seven stream PRs merged in order (V4.123–V4.129: #397 N324, #403 N326, #396 N263, #400 N321, #401 N322, #404 N320, #405 N323). Read main's CI once and fix a red from its log.
-0. **Done (2 Dec): main's red bake.** N348's `import { mergeGeometries, mergeVertices }` named two add-ons on one line; `vendor.addons()` read one, so `BufferGeometryUtils` was missing from the import map and the page never started. It reads every name now.
-0. **Next (2 Dec, Emma): N349, swap the hall's light between three**: the plan is `docs/HALL_LIGHT_OPTIONS_PLAN.md` (claim N349 first). V5 (N348) is on main.
-1. **The stairs walk:** done (N347): the kitchen flight's foot and the run up it. If Emma still falls by the office wall, ask where she starts and on what device.
-2. **Then the leftovers:** N327, N328 and N329 done (2 Dec); left: N330's colours (sizes and layers done); N339 done. RTX `draws_landing` (over before #389) its own row. S7 options (N340–N344) wait for Emma.
-3. A stray branch `s397` (the same commits as #397, merged) can be deleted.
+Emma and Dave's whole house in 3D, in its upgraded state, to plan and track the upgrades. Live: https://emmachilds98-wq.github.io/Demma-Home/.
+It must run well on an iPhone 15 Pro and an RTX 5070 PC (and Dave's iPhone 16 and RTX 3060). The version is in `VERSION`.
 
-## Now (2 Dec 2026, V5.25: start here)
-The client, 25 Nov: "another team is going to build it from another session so make sure the repo has everything they will need".
+## Read first (in this order, then stop)
+1. `CLAUDE.md`: the client's rules. **Privacy first: the address is never written anywhere.** Furniture and layouts are finished.
+2. This page.
+3. `docs/REAL_PLAN.md`: "Open rows" and the newest section. That is the open work; claim a row before building it.
+4. `docs/STATE.md`: what's true now, a line a feature. `docs/HISTORY.md`: the last versions.
+5. `docs/NOTES.md`: its "Short top", then only the section for the part you touch.
 
-**Read first:** `CLAUDE.md` (the client's rules; **privacy first: the address is never written anywhere**), this block, then
-`docs/REAL_PLAN.md` **section 34** (the next build), `docs/NOTES.md` section 5's "Section 34 ... where to start" (the code it changes),
-`docs/DESIGN.md` (the design rules, cited) and `docs/DECISIONS.md` ("Ideas that belong", her words). Older plans: `docs/archive/`.
+Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `docs/DESIGN.md` (design rules, cited; the page's words),
+`docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
+Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-1. **Main's CI first** (N252: a red main is fixed first, from one log read). N284 (V4.83, merged 25 Nov) fixed main's red (the IDEAS
-   step, the phone's `first_visit_mb`, the `shaders_first` budgets) without raising a budget; read main's run for V4.83 and fix what's red.
-2. **The full product review (27 Nov): `docs/REVIEW.md` and `docs/REAL_PLAN.md` section 36 (N320–N344).** Seven streams, each a
-   thread side by side: S1 smooth on every device, S2 a lighter first visit, S3 leaner code, S4 design system and access, S5 one way to
-   change things (N263 undo first), S6 build, CI and repo, S7 Ideas (options: Emma picks). Each stream owns its files (REVIEW §3).
-   Section 34 below is built (N286–N292 done).
-2b. **Build section 34, "Ideas that belong" (N286–N292).** Emma: Ideas drops furniture into the wrong rooms; give each room places where
-   furniture makes sense, the shops' best for each, made-to-measure pieces in the house's style where shops fall short, and better design
-   and suggestions first. Order: N286 (every room's places, in `house/places.py`, checked) → N287 (Ideas places a piece only where it
-   belongs: the wrong-room fix) with N292 (its check) → N288 (shops per place) and N289 (made to measure) side by side → N290 (fewer,
-   better set-ups) and N291 (places on screen). Claim each row first (`tools/claim.py N286`). Options only: no build steps or buy rows
-   till she picks.
-3. **Done lately:** N307 (27 Nov) no mint box down the lower stairs, the living room's ceiling steady seen from the hall; N306 (27 Nov) the stairwells' walls one smooth painted face each side, no floor line, the office's wall at the top of the stairs one face (it flickered); N305 (27 Nov) the mint stair walls over the lower stairs really gone, the studio's reflections everywhere on a real card; N303 (27 Nov) the stairwell in its own paint, the house lit only by its own lights on a real card, no shade and glow switching while moving; N301 (27 Nov) the lower flight open under the living room's stairs, no green box at the top of its flight, one evening reflection everywhere on a real card; N300 (27 Nov) the house's join inside on the PC too, CI's HD paths on `?hd`; N299 (27 Nov) a real card lights and draws the whole house at once (`WHOLE`, `?pool` the old way); N298 (27 Nov) the page lands at the front door and walks into the hall (`?house` for the old start), the view buttons cut to one row and a ⋯ list; N297 (27 Nov) a slow browser steps HD down and says why, `?perf` Copy; N296 (27 Nov) the PC: a pixel budget and about 72 pictures a second at most (fan, walk); N295 (26 Nov) the living room's strip and spots seen lit from the hall and landing; N294 (26 Nov) a room looks the same through a doorway as from inside it (the living room and the hall, the landing: REAL_PLAN section 35).  N285 (V4.82) the phone's buttons and cards: Settings by the brand (Share, quality, labels, help), one row of pills,
-   Plan in the dock, a card a bottom sheet; the PHONEUI check. Section 32's rows: see each row's state.
-4. **Waiting on Emma:** her storage picks, `?perf` → Send from her PC (N240's real cause), the tape round (N235, N275), the master's
-   sliding-door gap, lighting "later" (N228, N270).
+## How the work runs
+- Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
+- Per change: `python3 tools/checks.py --quick` and `python3 house/privacy_check.py`, at most one quick look; push every commit at once.
+  CI runs the browser checks (about 10 to 15 minutes a PR). No long local Playwright runs, no polling CI.
+- In the PR: tick the row in `REAL_PLAN.md`, update `STATE.md`'s lines for what changed. Not `VERSION` or `HISTORY.md`.
+- Ship: `python3 tools/ship.py "words"`: merges main, takes the next free version, writes `VERSION` and one `HISTORY.md` line (only it
+  writes those), quick checks, pushes, merges. Main's CI red? Fix it first, from one read of the failing job's log.
+- If main changed the same code, keep main's change and build on it. Tell the coordinator when you change a file another running
+  thread also edits (the 3D's `20_*.js`, the lighting and HD files).
+- Visual changes: before and after screenshots at phone and PC size in the project files.
 
-**Superseded branches, kept only for reference (not to merge):** `claude/trusting-gauss-gra6z6-pr322`, `-n224`, `-n225`, `-n226`, `-n232`,
-`-win` (a parallel session's versions of the same rows are on main); `-n237` (its commit is on main under another id); `-old-n224-kitchen`, `-old-n220-living`, `-old-shaders` (earlier helpers' unfinished work, saved at handover; the same rows are on main). Every other
-`claude/trusting-gauss-gra6z6-*` branch is merged.
-
-**The client's standing rules:** check lightly; nothing stays local; don't wait for CI (merge on the quick checks, then fix from main's
-CI); do everything that doesn't need her; options only until she picks. All in CLAUDE.md.
-
-## What it is
-Emma and Dave's whole house in 3D, in its upgraded state, to plan and track the upgrades. The 3D fills the screen and is the site;
-everything floats over it as pills and panels (the old design: no dashboards, side menus or lists of rooms). It must run well on an
-iPhone 15 Pro and an RTX 5070 PC (and Dave's iPhone 16 and RTX 3060). Live: https://emmachilds98-wq.github.io/Demma-Home/.
-
-**The rules in force:** privacy first (the address never written); the old design (the 3D is the site, floating pills and panels);
-the light the same in every room, cosy; smooth on the iPhone 15 Pro and the RTX 5070 inside `tools/perf_budget.json`; walls smooth,
-ceilings white artex; say less.
-
-## Architecture (one line a part)
+## Architecture (a line a part)
 - `house/survey_data.py` (every size, with its source) → `house/model.py` (geometry, each piece an `o.item`) → `house/export_house.py`
-  (the house file, `house.schema.json`). Facts: `HOUSE.md`, `EVIDENCE.md` (what each size rests on), `SURVEY.md`, `measure.py` (guesses).
-- `media-wall/src/build_viewer.py` builds the one page: brand, Plan · Build · Buy sheets (in `sheets.<hash>.json`, built on first need),
-  landing, offline (`sw.js`), photos a file each (`split_photos`). `page.css`, `room3d_page.py` (the dock and panels).
-- `media-wall/src/room3d/`: the 3D, 28 parts joined in order into one scope by `room3d_src.py` (a new top-level name can clash), then
-  minified by esbuild. Renderer and warm-up `01`, textures `02`, materials `03`, catalogue `08`, house views `09`, walk `14`, cards and
-  costs `16`, render loop `17`, keys `19_controls`, view controls `19_view_controls`, the house's materials `20_1`, outside `20_2`,
-  shade and joins `20_3`, the house build and bake `20_4`, start `20_5`, finishes `23_finish`.
-- The living room is the media wall project (`geometry.py`, `fit.py`, renders and PDFs); every size is in `fit.SOURCES`.
-- three.js 0.187 from npm, bundled at build. Photos: `house/textures/` (CC0, made here) and `media-wall/inputs/` (the client's, EXIF stripped).
-- The baked light: `house/bake.py` (Blender as `bpy`), baked by the workflow into `_site/data/bake.json` and its maps. KTX2: the colour
-  photos also encoded at build by npm's `ktx2-encoder` (`vendor.ktx2`), for the iPhones.
-- `tools/compare.py` and `camfit.py` put the client's photos beside the 3D; `tools/gallery.py` shoots fixed views for before/after.
+  (the house file, `house.schema.json`). New guesses get a Measure row (`house/measure.py`).
+- `media-wall/src/build_viewer.py` builds the one page; `page.css`, `room3d_page.py` (the dock and panels), `measure.js`.
+- `media-wall/src/room3d/`: the 3D, 34 parts joined in order into one scope by `room3d_src.py` (a new top-level name can clash), minified
+  by esbuild. Renderer `01`, textures `02`, materials `03`, catalogue `08`, house views `09`, walk `14`, cards `16`, render loop `17`,
+  controls `19_*`, the house's materials `20_1`, outside `20_2`, shade `20_3`, build `20_4`, start `20_5`, finishes `23`, Ideas `24`,
+  dock `25`.
+- The living room is the media wall project (`geometry.py`, `fit.py` with every source, `build_doc.py` the PDFs).
+- The baked light: `house/bake.py` (Blender's `bpy`), baked by CI when the house or its build changed.
+- three.js 0.187 from npm, bundled at build. Photos: `house/textures/` (made here or CC0), `media-wall/inputs/` (the client's, EXIF stripped).
 
 ## Run, check, deploy
 ```bash
 npm ci && python3 -m pip install -r media-wall/requirements.txt
 python3 tools/build.py          # everything into _site/ (--fast skips renders and PDFs)
-python3 tools/checks.py         # every check (--quick: no browser; --only site); paste its lines in the PR
+python3 tools/checks.py --quick # the checks without a browser (about 15 s)
 python3 house/privacy_check.py  # before every commit
 ```
-**Sandbox:** jsDelivr is blocked: for the browser checks set `THREE_LOCAL` to `node_modules/three` (after `npm ci`). Playwright is
-pinned at 1.63.0 in `requirements.txt` to match `/opt/pw-browsers` (`PLAYWRIGHT_BROWSERS_PATH`). More in `docs/NOTES.md` section 1.
-Nothing built is committed. `.github/workflows/build.yml` on every push to `main` and every PR: build, quick checks, the bake (only
-when the house or its build changed; about 8 minutes), four browser jobs (site, hitch, page, taps; skipped when only docs changed),
-then on `main` the Pages deploy (about 35 minutes in all). A `v*` tag puts that version's PDFs on a Release.
+Sandbox: jsDelivr is blocked: set `THREE_LOCAL=node_modules/three` for a browser run; Playwright is pinned to match `/opt/pw-browsers`
+(`docs/NOTES.md` section 1). Nothing built is committed: `.github/workflows/build.yml` builds, checks and publishes Pages on every push
+to `main` (only the newest merge's run carries on). Cloud sessions: `gh pr` is refused there; `claim.py` and `ship.py` use `gh api`.
 
-## How the work runs
-- Claim a row first: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
-- Per change: `python3 tools/checks.py --quick` and `python3 house/privacy_check.py`; push every commit at once.
-- Ship with `python3 tools/ship.py "words"`: it merges main, takes the next free version and writes VERSION, HISTORY, STATE's and this
-  page's version lines (only it does), then merges. Don't wait for CI; read main's CI after and fix a red main first.
-- PR titles and branches name the row, never a version. The client's words at the top of the PR (`.github/pull_request_template.md`).
-- New guesses get a Measure row (`house/measure.py`); new pieces an `o.item(...)`; every size a cited source (`fit.SOURCES`).
-- Branches: `python3 tools/branches.py` (merged, stale, live); deleting waits on the owner's OK.
-- Older handover blocks, the old waiting list and the old thread rules: `docs/archive/HANDOVER_to_V4.65.md`.
+## Waiting on Emma
+Her storage picks (N229), `?perf` → Send from her iPhone and PC (N234), the tape round (N235, N275), lighting "later" (N228, N270),
+the S7 options (N340–N344), the questions in `docs/STATE.md` "Open with the client".

@@ -467,3 +467,72 @@ The old rounds, one line each, oldest first (they were the repo `DIY`; every com
 - **V4.63** (24 Nov 2026): N246–N248: a conflict-markers check, claim.py, ship.py
 - **V4.64** (24 Nov 2026): N249, N251: the shared docs are the lead's; the shop catalogues in house/data
 - **V4.65** (24 Nov 2026): N252: main's last CI in the handover; branches.py
+
+## V4.66 to V4.129, one line each (moved from `docs/HISTORY.md` by N371, 2 Dec 2026)
+
+- **V4.66** (24 Nov 2026): N250: a start a new team can read (one Start pointer, one Now block, the old plans archived)
+- **V4.67** (24 Nov 2026): the finish code made simpler: one table for the slots, one card kit, a wall's card one chip row, plainer words
+- **V4.68** (24 Nov 2026): checks.py runs the customisation check and the test door's names (N257's hooks)
+- **V4.69** (24 Nov 2026): the house: radiators, skirting, the lower stairs, the outside weathered with a lived-in (made-up) street, the pine bed better made, the master dressed
+- **V4.70** (24 Nov 2026): N250 done (NOTES folded); ship.py takes main's version lines on a clash
+- **V4.71** (24 Nov 2026): Ideas in bedroom 2 no longer puts a piece in the walk to the desk
+- **V4.72** (24 Nov 2026): G5: the customisation checks in their own CI job, waits not sleeps, a test-hooks check, one CI setup, main's runs never cancelled
+- **V4.73** (24 Nov 2026): the house back under its speed budget
+- **V4.74** (24 Nov 2026): more shop pieces in Ideas, and cane and painted pieces in real textures
+- **V4.75** (24 Nov 2026): more ideas: TV units, hall, bathroom pieces and a wool rug
+- **V4.76** (24 Nov 2026): more ideas: floor lamps with linen shades, desks and dining tables
+- **V4.77** (24 Nov 2026): dining chairs and kitchen trolleys in Ideas
+- **V4.78** (24 Nov 2026): the garden in Ideas: garden tables, chairs and sofas
+- **V4.79** (24 Nov 2026): the shops' pieces load in Ideas
+- **V4.80** (24 Nov 2026): Ideas that fit and look better: room to use each piece, a colour scheme each set-up
+- **V4.81** (24 Nov 2026): The living room's design check and an oak lamp table to make, in Build
+- **V4.82** (25 Nov 2026): The phone's buttons and cards refurbished: Settings by the brand holds Share; one row of pills; Plan in the dock; cards open as sheets
+- **V4.83** (25 Nov 2026): Main green again: Ideas' card keeps its set-ups and + Add storage; lighter first visit and fewer shader programs, within the speed budgets
+- **V4.84** (25 Nov 2026): Every room has its places: where a piece belongs, what never goes there and why (the base for Ideas that belong)
+- **V4.85** (25 Nov 2026): Every place in the house has the shops' best pieces for it, ranked by fit, style and price, and its gap where nothing fits
+- **V4.86** (25 Nov 2026): Made-to-measure oak pieces drawn for the places the shops can't fill: over-door shelves, an under-slope cupboard, under-stairs pull-outs, a hall bench and more, each with a rough cost
+- **V4.87** (25 Nov 2026): Ideas puts a piece only where it belongs: each set-up and + Add use the room's places, + Add says what it adds, a moved piece snaps to a place or says why; a check runs every room's set-ups
+- **V4.88** (25 Nov 2026): On a phone, Back to my plan in Try options sits under the view pills, so it can be tapped
+- **V4.89** (25 Nov 2026): Ideas: fewer, better set-ups (the best three, Made to fit); each room's places glow, Places shows what fits each
+- **V4.90** (26 Nov 2026): Rooms look the same through a doorway: the living room, hall and landing lit as from inside
+- **V4.91** (26 Nov 2026): The living room's strip and spotlights seen lit through the doorways
+- **V4.92** (27 Nov 2026): The PC smoother and quieter: fewer pixels and pictures a second on a big screen
+- **V4.93** (27 Nov 2026): A slow browser steps down to Fast and says why; Copy in the speed numbers
+- **V4.94** (27 Nov 2026): Lands at the front door and walks into the hall; fewer view buttons, the rest under ⋯
+- **V4.95** (27 Nov 2026): Lighting steady room to room on the PC: every light on and the whole house drawn at once
+- **V4.96** (27 Nov 2026): Whole house drawn faster inside on the PC
+- **V4.97** (27 Nov 2026): Stairs open both ways and the living room's light steady
+- **V4.98** (27 Nov 2026): CI's hitch walk in the pool
+- **V4.99** (27 Nov 2026): Stairwell in its own paint, lighting smooth on the PC
+- **V4.100** (27 Nov 2026): doorway thresholds; the top-floor radiator in the boiler cupboard
+- **V4.101** (27 Nov 2026): The bottom buttons work in every room: Room opens the room you're in, View its lights, Look its walls, Measure its sizes first
+- **V4.102** (27 Nov 2026): Walk out onto the drive and into the back garden; neighbours off by default
+- **V4.103** (27 Nov 2026): The mint stair walls really gone, neutral reflections
+- **V4.104** (27 Nov 2026): The hall tapestry's print drawn sharp across the whole cloth
+- **V4.105** (27 Nov 2026): the stairwells' walls smooth, the office's wall one face
+- **V4.106** (27 Nov 2026): no box down the lower stairs, the living room's ceiling steady from the hall
+- **V4.107** (27 Nov 2026): The hall: the tapestry off the wall; the wooden shoe cabinet, the plastic rack and the shoe bench as they are
+- **V4.108** (27 Nov 2026): No silent failures: a caught error is counted and named in ?perf
+- **V4.109** (27 Nov 2026): The old living-room stills only the page used are gone (9 MB); the PDFs keep theirs
+- **V4.110** (27 Nov 2026): Lighter phone PDFs: the Plan's phone copy 7.9 to 4.1 MB
+- **V4.111** (27 Nov 2026): Faster checks: the taps run a width a machine
+- **V4.112** (27 Nov 2026): One store for what the 3D keeps on a device
+- **V4.113** (27 Nov 2026): Fits every device: the walking stick on touch screens only (a computer once you walk), Be there under the figure, Building the house till the first picture
+- **V4.114** (27 Nov 2026): Safer code: the checks stop new over-long lines
+- **V4.115** (27 Nov 2026): Faster checks: a newer push stops the older browser checks
+- **V4.116** (27 Nov 2026): Screen readers: a hidden heading and a polite line when the place changes
+- **V4.117** (27 Nov 2026): The same words everywhere: The plan's, Take it out, and a word list the page is checked against
+- **V4.118** (27 Nov 2026): The lights show real glowing bulbs; shades and the glass dome glow softly
+- **V4.119** (27 Nov 2026): The page's look and Measure as their own files, kept between visits: the page itself 290 to 166 KB
+- **V4.120** (27 Nov 2026): Every room's light has a lit fitting, each bulb a soft glow
+- **V4.121** (27 Nov 2026): Top floor walls smooth: one wall between rooms, doorframes on both faces, each wall in its own room's paint
+- **V4.122** (27 Nov 2026): Gardens drawn in fewer pieces; the speed budget set for the rest
+- **V4.123** (27 Nov 2026): Only the three.js the first picture needs
+- **V4.124** (27 Nov 2026): Plan, Build, Buy and Ideas each their own file
+- **V4.125** (27 Nov 2026): One undo for every change
+- **V4.126** (27 Nov 2026): The 3D rests when nothing moves
+- **V4.127** (27 Nov 2026): Per-frame lists cached
+- **V4.128** (27 Nov 2026): One quality governor
+- **V4.129** (27 Nov 2026): The tier by speed, not by name
+- **V4.130** (27 Nov 2026): State and handover brought to now
+- **V4.131** (27 Nov 2026): Walking the stairs: up from the kitchen without hitting a wall, and running up never falls through them
