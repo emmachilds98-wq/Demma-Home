@@ -454,15 +454,16 @@ window.PICKS = (() => {
 PICKS.paint();
 
 /* ---------- V2.83: the version in Plan is a button: the home-screen app has no reload, so this fetches the newest page past every cache */
-document.addEventListener("click", async e => {   // N285: Settings has one too
-  const v = e.target.closest(".ver"); if (!v) return;
-  const have = v.dataset.v || v.textContent;
+async function verGet(have, auto) {   // the site's version against the page's; a newer one fetched and the page reloaded
   let now = ""; try { now = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim(); } catch (_) {}
-  if (!now && location.protocol !== "file:") return tell(`Offline: this is ${have}`);
-  if (now === have) return tell(`Up to date: ${have}`);
-  tell(now ? `Getting ${now}…` : "Reloading…");
+  if (!now) return auto || location.protocol === "file:" ? null : tell(`Offline: this is ${have}`);
+  if (now === have) return auto ? null : tell(`Up to date: ${have}`);
+  tell(`Getting ${now}…`);
   try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (_) {}
   try { for (const k of await caches.keys()) if (k !== "demma-keep") await caches.delete(k); } catch (_) {}   // the photos (named by contents) stay
   try { await fetch(location.href.split("#")[0], { cache: "reload" }); } catch (_) {}
+  location.reload();
+}
+document.addEventListener("click", e => { const v = e.target.closest(".ver"); if (v) verGet(v.dataset.v || v.textContent); });   // N285: Settings has one too } catch (_) {}
   location.reload();
 });

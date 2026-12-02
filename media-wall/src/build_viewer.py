@@ -1426,6 +1426,17 @@ def site():
             '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%239a6634%22/%3E%3C/svg%3E">\n'
             + head + "</style>\n</head>\n<body>" + rest
             + "<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});</script>\n"
+            # Emma, 2 Dec ("Version on my phone shows 5.01"): a phone kept the old page (the home-screen app resumes it). The page checks
+            # version.txt on opening and each time it comes back to the front (at most every 5 minutes) and takes a newer one at once,
+            # never with a card or the edit bar open; the photos (named by contents) stay kept
+            + "<script>(() => { let at = 0; const go = async () => { if (location.protocol !== 'https:' || document.hidden || Date.now() - at < 300000) return; at = Date.now();"
+              " if (document.querySelector('#r3d-act:not([hidden]), .r3d-edit:not([hidden])')) return; let now = '';"
+              " try { now = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); } catch (_) { return; }"
+              f" if (!now || now === {json.dumps(LABEL)}) return; try {{ if (sessionStorage.getItem('verTried') === now) return; sessionStorage.setItem('verTried', now); }} catch (_) {{ return; }}"   # once a version: never a loop
+              " try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (_) {}"
+              " try { for (const k of await caches.keys()) if (k !== 'demma-keep') await caches.delete(k); } catch (_) {}"
+              " try { await fetch(location.href.split('#')[0], { cache: 'reload' }); } catch (_) {} location.reload(); };"
+              " setTimeout(go, 4000); document.addEventListener('visibilitychange', go); })();</script>\n"
             + "</body>\n</html>\n")
 
 
