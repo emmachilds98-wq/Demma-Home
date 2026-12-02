@@ -107,6 +107,7 @@ function pickSync() {
   const pk = qs("#r3d-pick"); if (!pk) return;
   const bare = document.body.classList.contains("bare"), [ic, t] = bare ? ["visibility", "Show"] : labelsOn ? ["label_off", "Hide labels"] : ["visibility_off", "Hide buttons"];
   pk.setAttribute("aria-pressed", String(bare)); pk.title = t; pk.querySelector(".ms").textContent = ic; pk.querySelector(".t").textContent = t;
+  press("labels", labelsOn ? "on" : "off");   // N361: Settings' Show · Hide say which
 }
 function setBare(on) {
   if (on && labelsOn) { setLabels(false); return; }

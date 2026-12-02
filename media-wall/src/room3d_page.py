@@ -387,12 +387,12 @@ body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink, #1d2a22); 
   padding: 6px; border-radius: 20px; background: var(--surface, #fbf8f1); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .r3d .r3d-mini.more > .r3d-menu { display: flex; }
 .r3d-mgrp { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; margin-bottom: 2px; border-bottom: 1px solid rgba(0,0,0,.08); } .r3d-mgrp[hidden] { display: none; }
-body:not(.bare) .r3d .r3d-mini .r3d-menu button, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare { display: flex; align-items: center; gap: 10px; width: 100%; height: auto; min-height: 42px;
+body:not(.bare) .r3d .r3d-mini .r3d-menu button, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: auto; min-height: 42px;
   padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink, #1d2a22); font: 600 14px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: rgba(0,0,0,.06); }
 body:not(.bare) .r3d .r3d-mini .r3d-menu .ms { width: 22px; font-size: var(--fs-xl); text-align: center; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: var(--ink, #1d2a22); color: #fff; }
-body:not(.bare) .r3d .r3d-mini .r3d-menu .t { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: inherit; }
+body:not(.bare) .r3d .r3d-mini .r3d-menu .t, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare .t { position: static; width: auto; height: auto; overflow: visible; clip: auto; font: inherit; }
 .r3d .r3d-mini:has(#r3d-now[aria-pressed=true]) > #r3d-more { background: var(--ink); color: var(--cream); }   /* As it is on: ⋯ says so */
 body.hv:not(.hroom) .r3d-mini > #r3d-home, body.hv:not(.hroom) .r3d-mini > #r3d-ideas:not([aria-pressed=true]) { display: none; }   /* the house: Outside is home; Ideas in a room */
 .r3d-mini > .r3d-break { display: none; flex-basis: 100%; height: 0; order: 6; } .r3d-mini:has(> #r3d-hrooms:not([hidden])) > .r3d-break { display: block; }

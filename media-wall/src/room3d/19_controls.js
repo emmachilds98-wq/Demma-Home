@@ -341,6 +341,7 @@ root.addEventListener("click", e => {
   else if (d.scopen) { S.scopen = d.scopen === "open"; applyState(); }                             // the stair curtain                                // v37: the drawers in the bottom steps
   else if (d.foot) { S.foot = d.foot === "on"; if (S.foot) { S.site = "C"; S.dining = "folded"; } applyState(); }
   else if (d.pad) S.pad = d.pad === "on", applyPad(), store.set(KEY, S);
+  else if (d.labels) { setLabels(d.labels === "on"); return; }   // N361: Settings' Labels Show · Hide (they did nothing)
   else if (d.quality) S.quality = d.quality, S.picked = true, applyLight(), store.set(KEY, S);
   else if (b.id === "r3d-full") { const st = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen?.())?.catch?.(() => {}); return; }
   else if (d.paintcustom) (lookWall === "all" ? (S.custom = d.paintcustom, S.paint = "custom") : setWall(lookWall, d.paintcustom)), repaint(), updateCaption(), store.set(KEY, S), dirty();   // Deep green, a ready-made custom colour
