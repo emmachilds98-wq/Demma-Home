@@ -54,8 +54,7 @@ function ixRoom() {   // the house's room you're in (not the living room: its ow
   if (!R.HOUSE3 || !ROOMV()) return null; const r = (GS.RMODE === "stand" && GS.hereRoom) || VIEW_ROOM[S.view];
   return r && r !== LIVR && (R.HOUSE3.rooms || {})[r] ? r : null;
 }
-function ixPill() {
-  const b = qs("#r3d-ideas"); if (!b) return; b.hidden = !ixRoom(); b.setAttribute("aria-pressed", String(ixOn()));
+function ixPill() {   // N366: no pill of its own any more (the dock's Room or Garden opens Ideas): its card and glow follow
   if (!ixOn() && /^ix(p|pl)?:/.test(GS.actId || "")) closeAct();
   ixGlow(ixOn() ? ASIDE.ix : null);
 }
@@ -199,7 +198,6 @@ function ixNext(room) {   // N287: + Add's next piece, [key, spot, n] in a free 
     for (const q of ixCands(kind, null, new Set(), room).slice(0, 8)) { const sp = ixSpot(room, q, cam[0], cam[1], r[4], null); if (sp) return [q, sp, n]; } }
   return null;
 }
-qs("#r3d-ideas")?.addEventListener("click", () => { const rm = ixRoom(); if (rm) ixOpen(rm); });
 if (act) act.addEventListener("click", e => {   // the cards' own buttons (before 16_cards' handler)
   const b = e.target.closest("[data-ixset],[data-ixadd],[data-ixkeep],[data-ixgo],[data-ixcol],[data-ixpl],[data-ixput]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); const d = b.dataset;
   if (d.ixset) { const [room, x] = d.ixset.split(":"), n = (IX.L || []).length; if (!n || !ixOn()) return; ixShow(room, ((+x % n) + n) % n); GS.actId = "ix:" + room; renderAct(); return; }

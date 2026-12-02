@@ -57,7 +57,7 @@ root.addEventListener("click", e => {   // the panels' This room buttons: View's
   const b = e.target.closest("[data-herecard]"); if (!b) return; const room = dockRoom(); if (!room || room === LIVR) return;
   const k = b.dataset.herecard; dockOpen(k === "lit" ? "hlit:" + room : `fin:${room}:${k}`);
 });
-if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups, as the Ideas pill
+if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups (N366: the one way in, with the dock's Garden)
   const b = e.target.closest("[data-hereix]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); ixOpen(b.dataset.hereix);
 }, true);
 window.addEventListener("demma-tools", () => { const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
