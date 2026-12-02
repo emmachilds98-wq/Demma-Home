@@ -433,8 +433,8 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
   (mottled orange, black tree of life, roots, birds); a straight-on photo of it would make it exact. N348 (2 Dec): drawn as one cloth
   with soft folds (it tore where thin strips met).
 - **The hall's ceiling light (2 Dec, the client's pick):** the black Annuschka LED light (150.8 long, three-step dimmable, adjustable) on
-  the hall's ceiling point: one arm down the hall toward the living room, the other turned 45° toward the front door's corner (straight,
-  it would hit a wall), on its middle step. The hall's socket (Emma, 2 Dec): on the party wall to the right of the bench and the
+  the hall's ceiling point: one end on its plate there, one long bar (three telescoping sections, 150.8 at full stretch) down the
+  hall toward the living room, its far end held by a wire to the ceiling (Emma, 2 Dec, from the listing), on its middle step. The hall's socket (Emma, 2 Dec): on the party wall to the right of the bench and the
   mirror, by the stairs.
   Options beside it (N349, not picked): Paulmann CorDuo cup spots on a cable down the corridor, the Purry Home turning light bar (on
   the point moved to the hall's middle), and a lamp: a paper lantern or a cordless lamp on the bench's tall cube, or a wall light.

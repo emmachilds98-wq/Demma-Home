@@ -313,12 +313,13 @@ PENDANTS = {"hall": (345.0, 355.0), "landing": (378.0, 138.0), "bed3": (372.0, 4
 PENDANTS.update({"master": (110.0, 300.0), "bed2": (175.0, -150.0), "lower_landing": (421.0, -84.0)})
 PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "hall": "bar"}
 # N348, the client, 2 Dec: the black Annuschka ceiling light (QAZQA, 150.8 long, LED, three-step dimmable, adjustable) "in the entrance
-# hallway and configure its adjustment in how you think would be best": on the hall's ceiling point (no new wiring), its two 75 arms
-# from the round plate. Straight, it would hit the front wall (along the hall) or the side wall (across it), so one arm runs down the hall
-# toward the living room's door, the other swings 45° over the bench toward the front door's corner: the walk lit end to end and the
-# racks and the mirror lit from the front. Dimmed to its middle step (warm, soft: the house's lights stay gentle). E: the arms' section
-# 3.2 × 3, hung 10 under the ceiling (the listing's 10.2 high), the plate 13 across.
-HALL_LIGHT = dict(arm=75.4, angles=(180.0, 45.0), drop=10.2, step=2, steps=3, src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 cm) + E")
+# hallway and configure its adjustment in how you think would be best": on the hall's ceiling point (no new wiring), its middle step.
+# N349 (Emma, 2 Dec: "one end attached to the ceiling and it's one long extendable and adjustable bar that has a wire attaching it"): as
+# the listing, one bar, not two arms: the 13 × 13 × 3.5 plate on the ceiling point at one end, the bar out of it in three telescoping
+# sections (the listing's "3 lights") to 150.8 at full stretch, 10.5 under the ceiling, its far end held by a thin wire to the ceiling.
+# Turned down the hall toward the living room (angle 180°: the walk lit end to end, clear of both walls). E: the sections' widths.
+HALL_LIGHT = dict(length=150.8, angle=180.0, sections=((5.0, 3.0), (4.4, 2.6), (3.8, 2.2)), drop=10.2, step=2, steps=3,
+                  src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 × 13 × 10.5, plate 13 × 13 × 3.5) + Emma's description + E")
 # N349 (the client, 2 Dec: the hall's light swapped between three, docs/HALL_LIGHT_OPTIONS_PLAN.md): the two others' set-ups, options only.
 # corduo: Paulmann's CorDuo cable (two wires 16 apart, 10 under the ceiling, Cup spots 58 Ø × 124: 94468) down the corridor's middle,
 # each cup (z, tilt°, toward +x or +z) aimed at what it lights; at about 0.9 of a pendant (five 445 lm, 2700 K lamps, 28758). rotabar:

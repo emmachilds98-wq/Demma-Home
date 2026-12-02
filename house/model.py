@@ -2871,17 +2871,21 @@ def pendants(o, floor):
         o.item("light." + rid, "The ceiling light", rid, kind="light", src="E" if st else "client's photos", data=("PENDANTS", rid), measure=False)
         # V1.24 (Q6): turned, not boxes: a round ceiling rose, the flex, a lampholder and a pear-shaped bulb (E: a standard GLS, 60 dia.)
         o.lathe("upvc", px, y - 2, pz, [(0, 0), (4, 0), (5, 0.6), (5, 1.7), (0, 1.7)])
-        if st == "bar":                                            # N348: the hall's black Annuschka: two arms from its plate (survey_data.HALL_LIGHT)
-            HL = D.HALL_LIGHT
-            o.lathe("black", px, y - 3.5, pz, [(0, 0), (6.5, 0), (6.5, 3.5), (0, 3.5)])               # the round plate
-            o.lathe("black", px, y - HL["drop"], pz, [(0, 0), (2.2, 0), (2.2, HL["drop"] - 3.5), (0, HL["drop"] - 3.5)])   # its hub
-            for ang in HL["angles"]:                                       # each arm: 0° toward the front door (+z), turning toward +x
-                a = math.radians(ang); dz, dx = math.cos(a), math.sin(a); nx_, nz_ = dz, -dx   # along, and across (x, z)
-                def arm(w, l0, l1):
-                    return [(px + dx * l0 + nx_ * w, pz + dz * l0 + nz_ * w), (px + dx * l1 + nx_ * w, pz + dz * l1 + nz_ * w),
-                            (px + dx * l1 - nx_ * w, pz + dz * l1 - nz_ * w), (px + dx * l0 - nx_ * w, pz + dz * l0 - nz_ * w)]
-                o.prism("black", "y", y - HL["drop"] + 0.4, y - HL["drop"] + 3.4, arm(1.6, 1.5, HL["arm"]))
-                o.prism("bar_lit", "y", y - HL["drop"], y - HL["drop"] + 0.4, arm(1.1, 3.0, HL["arm"] - 1.5))   # its lit diffuser underneath
+        if st == "bar":                                            # N349: the hall's black Annuschka: one telescoping bar from its plate, a wire at its end
+            HL = D.HALL_LIGHT; a = math.radians(HL["angle"]); dz, dx = math.cos(a), math.sin(a); nx_, nz_ = dz, -dx   # along, across (x, z)
+            def run(w, l0, l1):
+                return [(px + dx * l0 + nx_ * w, pz + dz * l0 + nz_ * w), (px + dx * l1 + nx_ * w, pz + dz * l1 + nz_ * w),
+                        (px + dx * l1 - nx_ * w, pz + dz * l1 - nz_ * w), (px + dx * l0 - nx_ * w, pz + dz * l0 - nz_ * w)]
+            yb, L_, n = y - HL["drop"], HL["length"], len(HL["sections"])
+            o.box("black", px - 6.5, y - 3.5, pz - 6.5, px + 6.5, y, pz + 6.5)                         # the square plate
+            o.box("black", px - 1.2, yb + 3, pz - 1.2, px + 1.2, y - 3.5, pz + 1.2)                     # its hinge down to the bar
+            for i, (w, h) in enumerate(HL["sections"]):                    # each section a little slimmer, sliding out of the one before
+                l0, l1 = max(0.0, i * L_ / n - 2), (i + 1) * L_ / n
+                o.prism("black", "y", yb + 0.4, yb + 0.4 + h, run(w / 2, l0, l1))
+                o.prism("bar_lit", "y", yb, yb + 0.4, run(w / 2 - 0.6, l0 + 1.5, l1 - 1.5))           # its lit diffuser underneath
+            ex, ez = px + dx * (L_ - 1.5), pz + dz * (L_ - 1.5)            # the wire from the bar's end up to the ceiling, a small cap there
+            o.box("black", ex - 0.1, yb + 2, ez - 0.1, ex + 0.1, y - 0.8, ez + 0.1)
+            o.lathe("black", ex, y - 0.8, ez, [(0, 0), (1.5, 0), (1.5, 0.8), (0, 0.8)])
             continue
         if st == "flush":                                          # N269: a flush glass dome on its white base
             o.lathe("upvc", px, y - 3.5, pz, [(0, 0), (14, 0), (14, 1.5), (0, 1.5)])
@@ -3037,9 +3041,9 @@ def room_lights(floor):
             out += [dict(room=rid, x=round(sum(D.BATTENS["x"]) / 2, 1), y=round(y - 2, 1), z=zc, drop=12) for zc in D.BATTENS["z"]]   # flush: lit 12 under
             continue
         px, pz = D.PENDANTS.get(rid, ((r["x0"] + r["x1"]) / 2, (r["z0"] + r["z1"]) / 2))
-        if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the arms' middle, just under them, at its dimmed step
-            HL = D.HALL_LIGHT; a = [math.radians(t) for t in HL["angles"]]
-            mx_ = px + sum(math.sin(t) for t in a) * HL["arm"] / 4; mz_ = pz + sum(math.cos(t) for t in a) * HL["arm"] / 4
+        if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the bar's middle, just under it, at its dimmed step
+            HL = D.HALL_LIGHT; a = math.radians(HL["angle"])                # the bar's middle
+            mx_ = px + math.sin(a) * HL["length"] / 2; mz_ = pz + math.cos(a) * HL["length"] / 2
             out.append(dict(room=rid, x=round(mx_, 1), y=round(y - 2, 1), z=round(mz_, 1), drop=round(HL["drop"], 1), dim=round(0.5 + 0.5 * HL["step"] / HL["steps"], 2),
                             pt=[px, pz], opt=D.HALL_LIGHTS, lamps=D.HALL_LAMPS))     # N349: y the ceiling's as every other light (A's light 12.2 under it, as before)
             continue
