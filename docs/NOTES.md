@@ -670,4 +670,4 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   (axis "y", its folds in plan), `SMOOTH` in 20_4's prismGeo; never strips of boxes.
 - A prism with a tag taps (08 pickable). A storage spot's back can lean on the tapestry's prism (storage_ideas `fixed`).
 - The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
-
+- **One import line, one name (2 Dec, V5.01):** `vendor.addons()` builds the import map from `import { X } from "three/addons/..."` lines; it now reads several names on a line, but a red "Bake the light" (waiting for `R3D.ready`) is first a page that never started: load `index.html?nobake` and read the page errors.

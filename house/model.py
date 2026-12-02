@@ -3040,7 +3040,8 @@ def room_lights(floor):
         if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the arms' middle, just under them, at its dimmed step
             HL = D.HALL_LIGHT; a = [math.radians(t) for t in HL["angles"]]
             mx_ = px + sum(math.sin(t) for t in a) * HL["arm"] / 4; mz_ = pz + sum(math.cos(t) for t in a) * HL["arm"] / 4
-            out.append(dict(room=rid, x=round(mx_, 1), y=round(y - HL["drop"], 1), z=round(mz_, 1), drop=2, dim=round(0.5 + 0.5 * HL["step"] / HL["steps"], 2)))
+            out.append(dict(room=rid, x=round(mx_, 1), y=round(y - 2, 1), z=round(mz_, 1), drop=round(HL["drop"], 1), dim=round(0.5 + 0.5 * HL["step"] / HL["steps"], 2),
+                            pt=[px, pz], opt=D.HALL_LIGHTS, lamps=D.HALL_LAMPS))     # N349: y the ceiling's as every other light (A's light 12.2 under it, as before)
             continue
         out.append(dict(room=rid, x=round(px, 1), y=round(y - (2 if floor != "first" else 2), 1), z=round(pz, 1)))
     return out

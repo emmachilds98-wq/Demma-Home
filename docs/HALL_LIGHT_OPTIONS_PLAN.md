@@ -1,5 +1,7 @@
 # Plan: switch the hall's ceiling light between three (N349)
 
+**Built 2 Dec (options):** `survey_data.HALL_LIGHTS` / `HALL_LAMPS`, carried on the hall's light (`opt`, `lamps`); drawn in `23_finish.js` `finOptDraw` / `finLampDraw`; set-up slot 98, lamp slot 99; one point light still. Not built yet: dragging the run's ends and each cup (the chips set the set-ups). Asked Emma: which CorDuo set, what the bar's 4 m covers.
+
 Emma, 2 Dec 2026: "Put a plan in the repo for the next team to build an option to exchange lights in the entrance way between the one
 we just built and the two attached". Plan only: build it as its own row (`python3 tools/claim.py N349`). Options only: one line each,
 no buy rows or build steps in the PDF until Emma picks one.
