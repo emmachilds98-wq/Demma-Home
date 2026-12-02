@@ -54,7 +54,7 @@ const DEF = { site: "C", dining: "folded",   // the dining cabinet is the plan
               quality: SMALL ? "fast" : "hd", view: "room",   // the whole room first
               // every light on a slider (the scenes fill them in), the smart bars and the lamp in any colour, ceiling and skirting paints
               lv: null, master: 100, warm: 25, col: { strips: WARM, bar1: WARM, bar2: WARM, lamp0: R.LAMP_RGB[0], lamp1: R.LAMP_RGB[1], lamp2: R.LAMP_RGB[2] },
-              ceil: "match", skirt: "match", laser: false, lbox: true, curtains: false, pc: true, ideas: {},   // ideas all off
+              ceil: "#f2efe8", skirt: "match", laser: false, lbox: true, curtains: false, pc: true, ideas: {},   // ideas all off
               // the plant stand and the record shelf's layout, your own moves (edit mode) and the things you've added; the grow lights
               plants: R.PLANT_LAYOUT || "breast", layout: {}, added: [], grow: true,
               chairs: "cupboard",   // the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
@@ -81,7 +81,9 @@ if (!S.v45) {   // v45, client: "stipple ceiling as default and cosy lighting": 
 if (!S.v46) {   // v46, client: "default view could balance lighting throughout the room using all fixtures": once, a saved room moves to Evening
   S.v46 = 1; S.scene = "evening"; S.lv = null; S.master = 100; }
 if (!S.v51) {   // v51, client: their phone plan is the main plan, "Switch to the pale mint": once, a saved room moves to it
-  S.v51 = 1; S.paint = "mint"; S.walls = {}; S.ceil = "match"; S.skirt = "match"; S.ideas = Object.assign({}, S.ideas, DEF.ideas); }
+  S.v51 = 1; S.paint = "mint"; S.walls = {}; S.ceil = DEF.ceil; S.skirt = "match"; S.ideas = Object.assign({}, S.ideas, DEF.ideas); }
+if (!S.v525) {   // N370, the client 2 Dec: "the ceilings should be white unless I change them via the menu": once, the old default (the walls' colour) goes white; a colour picked stays
+  S.v525 = 1; if (S.ceil === "match") S.ceil = DEF.ceil; }
 if (!S.v314) {  // V3.14, client: "It's now definite I also want the plant shelf on the chimney breast and records on the left of the living room window": once, a saved room moves to it
   S.v314 = 1; S.plants = DEF.plants; for (const k of ["plants", "records"]) if (S.layout && S.layout[k]) delete S.layout[k]; if (S.sugg) S.sugg.alcoveshelves = false; }
 if (!S.v373 && R.SOFABED && R.SOFABED.default) {   // V3.73, client: "make the new green version the main version showing in the room": once, a saved room moves to it

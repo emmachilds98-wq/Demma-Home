@@ -72,6 +72,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
+- The hall's light: the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
+- Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
 - The artex finer and softer (V3.76). Floors and tiles made here: laminate planks, marble, metro, herringbone, LVT, porcelain.
 - Doors' painted grain, gloss brush strokes, uPVC's peel. Frosted glass glows by day. Mirrors reflect the room in HD standing still.

@@ -318,8 +318,12 @@ PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "ha
 # the listing, one bar, not two arms: the 13 × 13 × 3.5 plate on the ceiling point at one end, the bar out of it in three telescoping
 # sections (the listing's "3 lights") to 150.8 at full stretch, 10.5 under the ceiling, its far end held by a thin wire to the ceiling.
 # Turned down the hall toward the living room (angle 180°: the walk lit end to end, clear of both walls). E: the sections' widths.
-HALL_LIGHT = dict(length=150.8, angle=180.0, sections=((5.0, 3.0), (4.4, 2.6), (3.8, 2.2)), drop=10.2, step=2, steps=3,
-                  src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 × 13 × 10.5, plate 13 × 13 × 3.5) + Emma's description + E")
+HALL_LIGHT = dict(length=287.0, angle=180.0, bars=3, bar=(2.4, 2.4), joint=3.6, drop=10.2, lit=75.4, step=2, steps=3,
+                  src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 × 13 × 10.5, plate 13 × 13 × 3.5: three slim LED bars hinged end "
+                      "to end, a short leg to the ceiling at the far end) in its 300 cm length (ManoMano) so it runs the whole hall + E (the bars' 2.4 section)")
+# N370 (the client, 2 Dec: "the bar light is not the same as the source long pole light that would go across the whole hall"): drawn as its
+# listing's picture, three slim black bars, lit underneath, hinged end to end, laid straight down the corridor from the plate to the living
+# room's door (z 355 to 68: 287, E, so it stops clear of the shelf's place over that door; the 300 one's last hinge takes up the rest); its one light where it was (lit: 75.4 along, the 150.8 one's middle), so the hall stays lit as before.
 # N349 (the client, 2 Dec: the hall's light swapped between three, docs/HALL_LIGHT_OPTIONS_PLAN.md): the two others' set-ups, options only.
 # corduo: Paulmann's CorDuo cable (two wires 16 apart, 10 under the ceiling, Cup spots 58 Ø × 124: 94468) down the corridor's middle,
 # each cup (z, tilt°, toward +x or +z) aimed at what it lights; at about 0.9 of a pendant (five 445 lm, 2700 K lamps, 28758). rotabar:

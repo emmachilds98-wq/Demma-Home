@@ -61,7 +61,7 @@ function lookOf() {
   for (const k of Object.keys(LOOK_STR)) o[k] = S[k];
   for (const k of LOOK_BOOL) if (S[k] !== DEF[k]) o[k] = S[k] ? 1 : 0;
   if (S.paint === "custom") o.custom = S.custom;
-  if (S.ceil !== "match") o.ceil = S.ceil;
+  if (S.ceil !== DEF.ceil) o.ceil = S.ceil;
   const ws = Object.fromEntries(Object.entries(S.walls).filter(([k, v]) => k in WALL_NAME && HEX.test(v || ""))); if (Object.keys(ws).length) o.walls = ws;   // v38
   if (S.skirt !== "match") o.skirt = S.skirt;
   const dd = {}; for (const k of Object.keys(DEF.decor)) if (S.decor[k] !== DEF.decor[k]) dd[k] = S.decor[k];
@@ -143,7 +143,7 @@ function applyLook(tok, title = "Emma's look") {   // N222: a title: shown, not 
   for (const k of LOOK_BOOL) if (k in o) S[k] = !!o[k];
   if (HEX.test(o.custom || "")) S.custom = o.custom;
   S.walls = {}; if (o.walls && typeof o.walls === "object") for (const [k, v] of Object.entries(o.walls)) if (k in WALL_NAME && HEX.test(v || "")) S.walls[k] = v;   // v38
-  S.ceil = HEX.test(o.ceil || "") ? o.ceil : "match"; S.skirt = HEX.test(o.skirt || "") ? o.skirt : "match";
+  S.ceil = HEX.test(o.ceil || "") || o.ceil === "match" ? o.ceil : DEF.ceil; S.skirt = HEX.test(o.skirt || "") ? o.skirt : "match";
   S.decor = Object.assign({}, DEF.decor); if (o.decor && typeof o.decor === "object") for (const k of Object.keys(DEF.decor)) if (typeof o.decor[k] === "string") S.decor[k] = o.decor[k];
   const set = a => Object.fromEntries((Array.isArray(a) ? a : []).filter(k => typeof k === "string").map(k => [k, true]));
   S.sugg = set(o.sugg); S.ideas = set(o.ideas);
