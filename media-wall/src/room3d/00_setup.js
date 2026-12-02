@@ -26,7 +26,7 @@ const qs = s => root.querySelector(s), qsa = s => [...root.querySelectorAll(s)];
 const msg = qs("#r3d-msg");
 
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode or full: not kept */ } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; /* private mode or full: not kept */ } },
                 raw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },   // N328: a plain string kept as it is ("1", "on", a picture)
                 put(k, s) { try { localStorage.setItem(k, s); } catch (e) { /* private mode or full: not kept */ } } };   // the one way the 3D keeps anything on this device
 const CAUGHT = { n: 0, at: [] };   // N327: a caught error that needn't stop the page is counted here (?perf, Send), listed in the console under ?debug

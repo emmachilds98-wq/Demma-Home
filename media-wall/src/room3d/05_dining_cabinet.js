@@ -438,7 +438,7 @@ function placeWork() {      // v34
   // the trolley parks behind the table door's line: back it goes once the door has shut (the open door lies over its spot)
   if (WORK.trolley) {
     if (S.beside !== "trolley") twTo(WORK.trolley, 0, 0);
-    else if (!GS.cabSnap && S.site === "C" && cabDoors().table && cabP() && cabP().doorT.p > 0.02) {}   // the door's over its spot: it waits (a still or a link just puts it there)
+    else if (!GS.cabSnap && S.site === "C" && cabDoors().table && cabP() && cabP().doorT.p > 0.02) { /* waits */ }   // the door's over its spot: it waits (a still or a link just puts it there)
     else twTo(WORK.trolley, S.trolley === "out" ? 1 : 0, 3200, Math.max(0, cabStill - performance.now()));
   }
 }

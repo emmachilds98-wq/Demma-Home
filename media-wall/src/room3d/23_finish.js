@@ -643,7 +643,7 @@ let FIN_COPY = null;   // V2.13 (F6): Copy / Paste a room's look
    copy), nothing saved till Keep it; Back to mine (or Esc) puts it back as it was */
 const FSK = "dh-fin-schemes", LOOK_MAX = 8;
 let ASIDE = null, LOOK_PREV = null;
-function finSchemes() { try { const L = JSON.parse(localStorage.getItem(FSK) || "[]"); return Array.isArray(L) ? L.filter(x => x && typeof x.name === "string" && x.fin && typeof x.fin === "object") : []; } catch (e) { return []; } }
+function finSchemes() { const L = store.get(FSK, []); return Array.isArray(L) ? L.filter(x => x && typeof x.name === "string" && x.fin && typeof x.fin === "object") : []; }
 const heRow = q => { if (!Array.isArray(q)) return null; const [item, field, value, room, x, z, y] = q, v = field === "add" ? { item, field, value, room, x, z, y } : { item, field, value }; return heOk(v) ? v : null; };
 const heOf = () => DS() ? Object.values(DS().rows("edits") || {}).filter(heOk).map(v => [v.item, v.field, v.value, ...(v.field === "add" ? [v.room, v.x, v.z, v.y] : [])]).sort((a, b) => `${a[0]}~${a[1]}` < `${b[0]}~${b[1]}` ? -1 : 1) : [];
 function heWear(a, ds) {   // the house's edits rows as the look has them: the page's own rows it lacks taken out, its rows put in
@@ -730,7 +730,7 @@ function finSchDraw() {
 function finSchSave() {
   const inp = qs("#r3d-finschname"), name = ((inp && inp.value.trim()) || `Look ${finSchemes().length + 1}`).slice(0, 24);
   const L = finSchemes().filter(x => x.name !== name); L.push(Object.assign({ name }, lookNow()));
-  try { localStorage.setItem(FSK, JSON.stringify(L.slice(-LOOK_MAX))); } catch (e) { toast("That didn't save: this device is full"); return; }
+  if (!store.set(FSK, L.slice(-LOOK_MAX))) { toast("That didn't save: this device is full"); return; }
   if (inp) inp.value = ""; finSchDraw(); toast(`Saved: ${name}`);
 }
 function finSchUse(i) {   // one tap wears it; Put back on the toast for what was on before
@@ -905,7 +905,7 @@ for (const ev of ["pointerup", "pointercancel"]) document.addEventListener(ev, (
   if (LOOK_HOLD.on) { LOOK_HOLD.skip = true; lookMine(); setTimeout(() => { LOOK_HOLD = null; }, 0); } else LOOK_HOLD = null; });
 qs("#r3d-finschl")?.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
   if (LOOK_HOLD && LOOK_HOLD.skip) { LOOK_HOLD = null; return; }
-  if (b.dataset.finschdel) { const L = finSchemes(); L.splice(+b.dataset.finschdel, 1); try { localStorage.setItem(FSK, JSON.stringify(L)); } catch (er) {} finSchDraw(); }
+  if (b.dataset.finschdel) { const L = finSchemes(); L.splice(+b.dataset.finschdel, 1); store.set(FSK, L); finSchDraw(); }
   else if (b.dataset.finsch) finSchUse(+b.dataset.finsch);
   else if (b.dataset.lookas === "now") nowMode(!NOWV); else if (b.dataset.lookas === "plan") lookPlan(); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-lookkeep],[data-lookmine],[data-lookback]"); if (!b) return;   // N221, N222: the pill, the toast's Put back

@@ -718,7 +718,7 @@ function drawSetups() {
   box.hidden = !L.length;
   const esc = t => String(t || "").replace(/[<&"]/g, "");
   box.innerHTML = '<span class="label">Your saved plans</span>' + L.map(([id, d]) => {
-    let when = ""; try { when = new Date(d.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); } catch (e) {}
+    let when = ""; try { when = new Date(d.at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); } catch (e) { /* a bad date: no date shown */ }
     return `<button type="button" class="chip" data-setup="${esc(id)}">${esc(d.name) || "A plan"}${when ? ` · ${when}` : ""}</button>`; }).join("");
 }
 qs("#r3d-setups")?.addEventListener("click", e => { const b = e.target.closest("[data-setup]"); if (!b) return; const d = SETUPS[b.dataset.setup];
@@ -727,7 +727,7 @@ function shareStatus() {
   const st = qs("#r3d-sharest"), use = qs("#r3d-useshared"); if (!st) return;
   use.disabled = !sharedDoc;
   if (!sharedDoc) { st.textContent = "No shared layout yet."; return; }
-  let when = ""; try { when = new Date(sharedDoc.at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) {}
+  let when = ""; try { when = new Date(sharedDoc.at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { /* a bad date: no date shown */ }
   st.textContent = `Shared layout saved ${when}.`;
 }
 function shareLayout() {
