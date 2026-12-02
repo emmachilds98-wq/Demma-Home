@@ -303,6 +303,6 @@ buttons, the rest under More), Ideas. What got in the way, and the fix:
 |---|---|---|---|---|
 | N360 | **The cards' ‹ › small.** They took two of a card's three buttons (Ideas: Back to mine was hidden under More); a toast repeated the set-up the card and its banner name | `16_cards.js`, `24_ideas.js`, `room3d_page.py` | | Done (V5.10) |
 | N361 | **⋯ and Settings fixed.** Hide labels in ⋯ showed only its icon, As it is centred; Settings' Labels Show · Hide did nothing (no handler) and never showed which | `room3d_page.py`, `19_controls.js`, `15_tour_link_stickers.js` | N360 | Done (V5.11) |
-| N362 | **A room's lights one tap away.** The room card's first three: Ideas, Add a piece, Lights (the hall's light options there); Your own piece under More | `25_dock.js` | N360 | Claimed (`claude/project-thread-xpv1ns`) |
-| N363 | **Labels inside the screen.** A label past the screen's edge is cut ("…arden") | `15_tour_link_stickers.js` | | Open |
+| N362 | **A room's lights one tap away.** The room card's first three: Ideas, Add a piece, Lights (the hall's light options there); Your own piece under More | `25_dock.js` | N360 | Done (V5.12) |
+| N363 | **Labels inside the screen.** A room or garden name past the screen's side is cut ("…arden"): it steps aside as an overlapping one does | `17_render_loop.js` | | Claimed (`claude/project-thread-xpv1ns`) |
 | N364 | **N330's colours as variables** (left by the hall light thread): the same look | `page.css`, `room3d_page.py` | | Open |
