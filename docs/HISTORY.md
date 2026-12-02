@@ -543,3 +543,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.07** (2 Dec 2026): the docs lighter to start from
 - **V5.08** (2 Dec 2026): the hall's Annuschka as its listing: one bar, a wire at its end
 - **V5.09** (2 Dec 2026): one chip row for the cards
+- **V5.10** (2 Dec 2026): the cards' arrows small, so their own buttons show
