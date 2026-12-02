@@ -551,3 +551,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.15** (2 Dec 2026): no walking stick over the whole house on a phone
 - **V5.16** (2 Dec 2026): one way into Ideas, from the dock
 - **V5.17** (2 Dec 2026): Edit and Move a piece in every room
+- **V5.18** (2 Dec 2026): on a phone, Undo no longer covers a card's buttons
