@@ -2,4 +2,4 @@
 import js from "@eslint/js";
 import globals from "globals";
 export default [js.configs.recommended, { languageOptions: { ecmaVersion: "latest", sourceType: "module", globals: { ...globals.browser, PIECEP: "readonly", DemmaTools: "readonly" } },
-  rules: { "no-unused-vars": "off", "no-empty": "off" } }];
+  rules: { "no-unused-vars": "off", "no-empty": "error" } }];

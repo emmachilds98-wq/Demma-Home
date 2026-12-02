@@ -152,7 +152,7 @@ function tick(now) {
   if (GS.need === 0 && !active && !SH && probe === 0 && now - preT > 120 && now - PRE.idleT > 400) {   // v35: hidden parts' shaders, off screen
     if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // V3.57 (N107): a mirror's room, a face a still frame
     else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // V3.23: rooms first, then the hidden parts, built beside the page
-    else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) {} if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
+    else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) { /* each step its own */ } if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
     preT = now; }   // V2.42: a room's visit only after a real pause   // v39: as many as fit in 10 ms, sooner
   if (glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween)) return;   // v35: nothing drawn behind the Plan's sheets (the last picture stays)
   if (GS.need > 0 && !(probe > 0) && now - (frame.drawn || 0) < (Q.slow ? Q.T.slowGap : Q.T.gap)) return;   // N296: a slow computer at most about 33 a second (it ran flat out, fans loud)   // N296: at most about 72 pictures a second on a fast screen (144 Hz drew 144, the card flat out)

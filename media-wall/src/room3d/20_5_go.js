@@ -46,7 +46,7 @@ function start() {
     requestAnimationFrame(() => { preDraw(); requestAnimationFrame(frame); requestAnimationFrame(() => { msg.hidden = true; setTimeout(loadPhotos, 30); }); });   // N331: "Building the house" until the first picture is drawn   // V2.66 (N13): the shadows a frame ahead   // V1.9: the photos once the first picture is up
     if (!/[?&]nocompile\b/.test(location.search)) setTimeout(() => (window.requestIdleCallback || (f => f()))(warmRest, { timeout: 4000 }), 1500); };   // V2.72 (N14): the rest after
   /* V2.72 (N14): only what the landing shows is built first (the living room put away), the rest after the first picture, in parallel */
-  const warmRest = () => { const was = gl.getRenderTarget(); try { if (postLive() && PRE.rtAO) gl.setRenderTarget(PRE.rtAO); compileClipped(camera); } catch (e) {} finally { gl.setRenderTarget(was); } };
+  const warmRest = () => { const was = gl.getRenderTarget(); try { if (postLive() && PRE.rtAO) gl.setRenderTarget(PRE.rtAO); compileClipped(camera); } catch (e) { caught(e, "warm the rest"); } finally { gl.setRenderTarget(was); } };
   precompile();                                                                         // v35: hidden parts' shaders, while the room's idle (listed before the living room is put away)
   livingFromOutside();                                                                  // V2.72 (N14): what the landing hides, hidden before its shaders are built
   if (gl.compileAsync && !/[?&]nocompile\b/.test(location.search)) {

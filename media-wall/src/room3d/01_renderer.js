@@ -196,7 +196,8 @@ function postWarm() {                 // the composer's own shaders, in parallel
   const scr = new THREE.Scene(), tgt = new THREE.Scene(), geo = new THREE.PlaneGeometry(2, 2).deleteAttribute("normal"), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const fake = { outputColorSpace: gl.outputColorSpace, toneMapping: gl.toneMapping, setRenderTarget() {}, render() {}, clear() {}, getRenderTarget: () => null };
   for (const p of AO.c.passes) {
-    if (p instanceof OutputPass) { try { p.render(fake, null, AO.c.readBuffer); } catch (e) {} scr.add(new THREE.Mesh(geo, p.material)); continue; }   // its defines are set as it first draws
+    if (p instanceof OutputPass) {   // its defines are set as it first draws
+      try { p.render(fake, null, AO.c.readBuffer); } catch (e) { caught(e, "warm output pass"); } scr.add(new THREE.Mesh(geo, p.material)); continue; }
     for (const v of Object.values(p)) for (const m of [].concat(v)) if (m && m.isShaderMaterial) tgt.add(new THREE.Mesh(geo, m));
   }
   if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
@@ -208,7 +209,8 @@ function postWarm() {                 // the composer's own shaders, in parallel
 function texWarm() {                  // every texture onto the chip in slices of 8 ms while the shaders build (none in the first frame)
   const T = new Set();
   scene.traverse(o => { for (const m of [].concat(o.material || [])) for (const k in m) { const t = m[k]; if (t && t.isTexture && !t.isRenderTargetTexture && t.image) T.add(t); } });
-  const L = [...T], step = () => { const t0 = performance.now(); while (L.length && performance.now() - t0 < 8) { try { gl.initTexture(L.pop()); } catch (e) {} } if (L.length) setTimeout(step, 0); };
+  const L = [...T], step = () => { const t0 = performance.now();
+    while (L.length && performance.now() - t0 < 8) { try { gl.initTexture(L.pop()); } catch (e) { caught(e, "warm texture"); } } if (L.length) setTimeout(step, 0); };
   step();
 }
 const GEO_DONE = new WeakSet(), GEO_Q = []; let geoT = 0, geoH = null;   // V3.51 (N103): a room's shapes uploaded after its warm-up's shaders, a few between frames, drawn 1 × 1 in one plain material
@@ -223,7 +225,7 @@ function geoStep() {
   const fresh = GEO_Q.filter(o => !GEO_C.has(o));
   if (fresh.length) { fresh.forEach(o => GEO_C.add(o)); geoP.children = fresh.filter(o => !o.isSkinnedMesh && !o.isBatchedMesh).map(o => { const m = o.isInstancedMesh ? new THREE.InstancedMesh(o.geometry, geoH.overrideMaterial, 1) : new THREE.Mesh(o.geometry, geoH.overrideMaterial); if (o.instanceColor) m.instanceColor = o.instanceColor; m.matrixAutoUpdate = false; m.matrixWorldAutoUpdate = false; m.matrixWorld.copy(o.matrixWorld); m.receiveShadow = o.receiveShadow; m.layers.mask = o.layers.mask; return m; });   // as it's drawn: a mirrored shape's own variant
     const was = gl.getRenderTarget(); let job = Promise.resolve();
-    try { gl.setRenderTarget(PRE.rt); job = gl.compileAsync(geoP, camera); } catch (e) {} finally { gl.setRenderTarget(was); geoP.children = []; }
+    try { gl.setRenderTarget(PRE.rt); job = gl.compileAsync(geoP, camera); } catch (e) { caught(e, "precompile"); } finally { gl.setRenderTarget(was); geoP.children = []; }
     geoT = -1; job.catch(() => {}).then(() => { geoT = setTimeout(geoStep, 0); }); return; }
   const was = gl.getRenderTarget(), su = gl.shadowMap.needsUpdate, au = gl.shadowMap.autoUpdate, ar = gl.info.autoReset, t0 = performance.now();
   try { gl.shadowMap.autoUpdate = false; gl.info.autoReset = false; gl.setRenderTarget(PRE.rt);

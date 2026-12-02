@@ -113,7 +113,7 @@ const UPC = { walls: [40, 80], wall: [15, 35], ceil: [20, 40], skirt: [15, 35], 
   plant: { plant: [35, 90], snake: [15, 40], monstera: [30, 90], olive: [60, 160] },   // N40: each plant in its pot, as big as the catalogue's
   paper: [10, 200], panel: [40, 300] };   // N57: on top of the packs: glue, caulk, paint, up to a carpenter's day   // N40: on top of the rolls (the tray's count and price): paste and a brush, up to a decorator's day
 const UPK = "dh-done";
-const upDone = () => { try { return JSON.parse(localStorage.getItem(UPK) || "{}") || {}; } catch (e) { return {}; } };
+const upDone = () => store.get(UPK, {}) || {};
 const upNm = (L, k) => (L.find(r => r[0] === k) || [0, k])[1];
 const upCat = (key, C) => C.own ? [0, 0] : C.pr ? C.pr : C.shop ? [C.p, C.p] : UPC.piece[key] || C.k === "plant" && UPC.plant[key] || UPC.kind[C.k];   // N219: a shop's own price; hers, none
 function roomUps(room, noEd) {   // [{k, t, lo, hi}]: what's changed in a room (N231 noEd: not the device's pieces)
@@ -498,7 +498,7 @@ if (act) {
       if (!optOn(it)) optPick(g.k, it.v); GS.actId = `opt:${pl}:${i}`; renderAct(); return; }
     if (d.optkeep) { closeAct(); return; }
     if (d.updone && GS.actId && GS.actId.startsWith("ups:")) { const D = upDone(), k = GS.actId.slice(4) + "|" + decodeURIComponent(d.updone); if (D[k]) delete D[k]; else D[k] = 1;   // N23: a change done, or not yet
-      try { localStorage.setItem(UPK, JSON.stringify(D)); } catch (er) {} renderAct(); return; }
+      store.set(UPK, D); renderAct(); return; }
     if (d.upsall) { closeAct(); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "plan" } })); const u = document.getElementById("ups"); if (u) { u.open = true; setTimeout(() => u.scrollIntoView({ block: "start" }), 80); } return; }
     if (d.actopen) { GS.actId = d.actopen; renderAct(); if (d.actopen.startsWith("hsize:")) { const f = qs(".r3d-actfields input"); if (f) f.focus({ preventScroll: true }); } return; }
     if (d.hstep && GS.actId) { const k = GS.actId.split(":")[1], f = d.hstep, v = clampF(f, cmR(pieceNow(k)[f] + +d.by)), inp = qs(`.r3d-actfields [data-hfield="${f}"]`);   // V1.50

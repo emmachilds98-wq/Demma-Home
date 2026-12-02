@@ -177,7 +177,7 @@ function ixPieceCard(k) {   // the house piece's card for a set-up's piece: ‹ 
 }
 function ixKeep(room) {   // Keep this: the set-up as one of Your looks (her colours and pieces with it), to hold and compare from hers
   const name = `${IX.L[IX.i].n}, ${roomName(room)}`.slice(0, 24), L = finSchemes().filter(x => x.name !== name); L.push(Object.assign({ name }, lookNow()));
-  try { localStorage.setItem(FSK, JSON.stringify(L.slice(-LOOK_MAX))); } catch (e) { toast("That didn't save: this device is full"); return; }
+  if (!store.set(FSK, L.slice(-LOOK_MAX))) { toast("That didn't save: this device is full"); return; }
   finSchDraw(); toast(`Kept in Your looks: ${name}`);
 }
 function ixAdd(room) {   // + Add storage: the room's nearest storage idea not shown (the plan's), else a storage piece in the nearest free spot
