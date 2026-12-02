@@ -99,7 +99,7 @@ const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Glob
 const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
-   down), C (N371: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
+   down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
   rotabar: [["", "Up the ceiling"], ["90", "To the tapestry"], ["down", "Down"]] };
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
@@ -138,7 +138,7 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       white.push(rod(O.x, py, wy, z0), fitPut(new THREE.CylinderGeometry(2.4 * M, O.cup[0] * M, 7 * M, 20).translate(0, -3.5 * M, 0), q, O.x, py, z0));
       glow.push(fitPut(new THREE.CylinderGeometry(2.6 * M, 2.6 * M, 0.3 * M, 20).translate(0, -7.2 * M, 0), q, O.x, py, z0));
       fitGlow(into, H, v3(O.x, py, z0).add(new THREE.Vector3(0, -9 * M, 0).applyQuaternion(q)), 18); } }
-  else {   // N371: one long pole down the hall, its strip turned about it (toward the tapestry +)
+  else {   // N373: one long pole down the hall, its strip turned about it (toward the tapestry +)
     const [z0, z1] = O.z, x = O.x, py = cy - O.under, len = z1 - z0, zm = (z0 + z1) / 2, sg = /^\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : O.turn;
     const r = -sg * Math.PI / 180, pole = (g, ly = 0) => fitPut(g.translate(0, ly * M, 0).rotateZ(r), null, x, py, zm);
     by.black.push(fitPut(new THREE.CylinderGeometry(O.dia / 2 * M, O.dia / 2 * M, len * M, 12).rotateX(Math.PI / 2), null, x, py, zm));
