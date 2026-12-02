@@ -548,3 +548,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.12** (2 Dec 2026): a room's lights one tap from its card
 - **V5.13** (2 Dec 2026): no names cut by the screen's side
 - **V5.14** (2 Dec 2026): the page's colours as named tokens, the same look
+- **V5.15** (2 Dec 2026): no walking stick over the whole house on a phone
