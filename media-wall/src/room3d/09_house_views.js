@@ -100,6 +100,7 @@ function lightAt(l, L, day, hd) {   // one light, as its own room has it
   const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? L.drop : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;   // the kitchen's battens are flush
   l.distance = roomReach(L.room);
   l.position.copy(v3(L.x, L.y - drop, L.z)); l.intensity = (day ? 3 : hd ? 8.6 : 5.4) * LK * ks * fb.lux * (L.drop != null ? 0.6 : 1);   // two battens share the room's light; LK: the neighbours on too, each a little less (as bright as one room lit alone)
+  if (L.dim) l.intensity *= L.dim / 0.6;   // N348: the hall's bar at its dimmed step
   if (fb.k) l.color.set(kelvinHex(+fb.k)); else l.color.copy(warmColour());   // V3.19: the living room's bulbs' colour (one Warmth for the house) unless the room's own
 }
 /* V3.76 (N116): a lit bulb's faint warm glow on the ceiling round it: one shared additive disc a pendant, in the room's pendant group;
@@ -131,13 +132,24 @@ function bulbHalos() {
     const k = c.isMesh && c.material && c.material.userData.hk; if (k !== "bulb" && k !== "dome_lit") continue;
     c.geometry.computeBoundingSphere(); const me = glowCard(HALO.glow, k === "bulb" ? 24 : 44, c.geometry.boundingSphere.center);
     me.userData.halo = true; me.visible = false; g.add(me); HALO.gs.push(me); }
+  /* N348 (Emma, 2 Dec: "make the lamps and LEDs appear from another room while looking in"): each lamp a soft glow in its own colour (by
+     evening, as it's lit) and each LED piece (the kitchen's battens, the bathroom's mirror light) a soft white one, on its floor, so a lit
+     lamp or strip reads as lit through a doorway; the walls hide them as anything else, and no light or shader is added */
+  HALO.ls = [];
+  for (const [fk, F] of Object.entries(R.HOUSE3.floors)) { const g = HFLOOR[fk]; if (!g) continue;
+    for (const L of F.lamps || []) { const m = HALO.glow.clone(); m.userData.col = L.col; const me = glowCard(m, 46, v3(L.x, L.y, L.z));
+      me.userData.halo = true; me.userData.lamp = true; me.visible = false; g.add(me); HALO.ls.push(me); }
+    for (const [x0, y0, z0, x1, y1, z1] of (F.boxes || {}).led || []) {
+      const cm = Math.min(90, Math.max(30, Math.max(x1 - x0, z1 - z0) * 0.9)), me = glowCard(HALO.glow, cm, v3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2));
+      me.userData.halo = true; me.visible = false; g.add(me); HALO.ls.push(me); } }
   return HALO;
 }
 function haloShow() {
   const h = bulbHalos(); if (!h) return;
   const on = (!!ROOMV() && (GS.RMODE === "in" || GS.RMODE === "stand") || WHOLE && S.view === "livstand") && !(HMATS && HMATS.ceiling && !HMATS.ceiling.visible), day = S.tod === "day";
-  for (const me of [...h.ms, ...h.gs]) me.visible = on; if (!on) return;
+  for (const me of [...h.ms, ...h.gs, ...h.ls]) me.visible = on; if (!on) return;
   h.mat.color.copy(warmColour()); h.mat.opacity = day ? 0.1 : 0.26; h.glow.color.copy(h.mat.color); h.glow.opacity = day ? 0.12 : 0.42;   // N346: soft, never a glare
+  for (const me of h.ls) if (me.userData.lamp) { me.visible = !day; me.material.color.set(me.material.userData.col); me.material.opacity = 0.5; }   // N348: by evening
 }
 /* N239 (the client, 23 Nov: "all lights should appear as they do in the room even from a distance ... im not changing lights"): the set
    holds the lights of the rooms seen first (the room's own, then those seen from it), then their neighbours'; walking into a room whose

@@ -90,6 +90,9 @@ function pickable(fk, F) {
     boxes.forEach((b, i) => { if (bt[i] >= 0) list.push({ id: tags[bt[i]], b: wbox(b) }); }); }
   for (const L of F.lathes || []) if (L.t >= 0) { const r = Math.max(...L.p.map(q => q[0])), h = Math.max(...L.p.map(q => q[1]));
     list.push({ id: tags[L.t], b: wbox([L.c[0] - r * L.s[0], L.c[1], L.c[2] - r * L.s[1], L.c[0] + r * L.s[0], L.c[1] + h, L.c[2] + r * L.s[1]]) }); }
+  for (const P of F.prisms || []) if (P.t >= 0) {   // N348: a profile's piece (the tapestry, a light's arms) taps too
+    const us = P.pts.map(q => q[0]), ws = P.pts.map(q => q[1]), u0 = Math.min(...us), u1 = Math.max(...us), w0 = Math.min(...ws), w1 = Math.max(...ws);
+    list.push({ id: tags[P.t], b: wbox(P.axis === "x" ? [P.a, w0, u0, P.b, w1, u1] : P.axis === "y" ? [u0, P.a, w0, u1, P.b, w1] : [u0, w0, P.a, u1, w1, P.b]) }); }
   for (const P of Object.values(F.parts || {})) for (const [m, boxes] of Object.entries(P.boxes)) { const bt = (P.bt || {})[m] || [];
     boxes.forEach((b, i) => { if (bt[i] >= 0) { list.push({ id: tags[bt[i]], b: wbox(b) }); PARTED.add(tags[bt[i]]); } }); }
   PICK[fk] = list;

@@ -456,6 +456,11 @@ def _tester():
             L += [(q, f"{m} of {tags[t] if t >= 0 else 'the shell'}") for q, t in zip(B, F.get("bt", {}).get(m, [-1] * len(B)))]
         solid[fk] = L
     fixed = {fk: [q for q, _n in L] for fk, L in solid.items()}
+    for fk, F in e["floors"].items():                                   # N348: a hanging's cloth (the hall's tapestry, one profile) a face to lean on too
+        for P in F.get("prisms", []):
+            if P["m"] == "tapestry" and P["axis"] == "y":
+                us, ws = [q[0] for q in P["pts"]], [q[1] for q in P["pts"]]
+                fixed[fk].append([min(us), P["a"], min(ws), max(us), P["b"], max(ws)])
     fixed_items = [q for iid, q in _bb().items() if M.ITEMS.get(iid, {}).get("kind") == "fixed"]   # a boxed-in flight's side
     living = [([x[0], y[0], z[0], x[1], y[1], z[1]], n) for n, x, y, z in _living_pieces()]          # the living room's plan (its own scene)
 

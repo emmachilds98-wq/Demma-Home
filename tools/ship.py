@@ -1,7 +1,7 @@
 """N248 (A4): versions at merge only. Run on a row's branch (pushed, clean) when the row is ready; only this writes VERSION and the
 version lines, so two sessions never make the same version (two V4.59s were made).
 
-python3 tools/ship.py "one line, in the client's words" [--pr N] [--dry-run] [--no-merge]
+python3 tools/ship.py "one line, in the client's words" [--pr N] [--version 5.00] [--dry-run] [--no-merge]
 
 1. Merge origin/main into the branch (a conflict only in the version lines takes main's; any other stops: fix it, commit, run again).
 2. The next free version: main's VERSION + 0.01 (4.62 → 4.63).
@@ -33,7 +33,7 @@ def next_version(main_v):
 
 
 def label(v):
-    return "V" + (v[:-2] if v.endswith(".0") else v)
+    return "V" + re.sub(r"\.0+$", "", v)   # 5.00 → V5 (the next is 5.01)
 
 
 def write_lines(v, words):
@@ -51,8 +51,9 @@ def write_lines(v, words):
 
 
 def main(argv):
+    ver = argv[argv.index("--version") + 1] if "--version" in argv else None   # 2 Dec 2026, the client: "call this v5": a named version (--version 5.00 → V5)
     pr = argv[argv.index("--pr") + 1] if "--pr" in argv else None
-    words = next((a for a in argv if not a.startswith("--") and a != pr), None)
+    words = next((a for a in argv if not a.startswith("--") and a not in (pr, ver)), None)
     if not words:
         print(__doc__); return 2
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
@@ -71,7 +72,7 @@ def main(argv):
                 print("merging main hit a conflict: fix it, commit, run ship.py again"); return 1
             git("checkout", "--theirs", *clash); git("add", *clash)   # only the version lines: main's win, this branch takes the next
             git("commit", "-qm", "Merge main (its version lines kept; this branch takes the next)")
-        v = next_version(git("show", "origin/main:VERSION"))
+        v = ver or next_version(git("show", "origin/main:VERSION"))
         lab = write_lines(v, words)
         for args in ([sys.executable, "tools/checks.py", "--quick"], [sys.executable, "house/privacy_check.py"]):
             r = run(*args, check=False)
