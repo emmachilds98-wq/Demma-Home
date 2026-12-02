@@ -558,3 +558,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.22** (2 Dec 2026): the Be there figure answers a tap
 - **V5.23** (2 Dec 2026): the hall light card shows just its three lights
 - **V5.24** (2 Dec 2026): one card or panel at a time
+- **V5.25** (2 Dec 2026): the hall's pole light across the whole hall, ceilings white unless you pick a colour
