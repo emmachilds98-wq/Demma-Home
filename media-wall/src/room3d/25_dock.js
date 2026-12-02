@@ -40,7 +40,7 @@ function hereCard(room) {   // [title, how it is now, buttons]: a room's card fr
     ...(ds ? [btn("Add a piece", { hadd: room })] : []), btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
     ...(ds ? [btn("Your own piece", { hownadd: room })] : []),
     ...(outs.length ? [btn(`Taken out (${outs.length})`, { actopen: "hout:" + room })] : []), ...upsBtn(room),
-    btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }),
+    btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Move a piece", { hmovehint: room }),
     GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })]];
 }
 function litCard(room) {   // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
@@ -52,6 +52,10 @@ document.addEventListener("click", e => {   // Room in a house room or the garde
   const b = e.target.closest("#r3d-dt-room"); if (!b || !document.body.classList.contains("hv")) return;
   const room = dockRoom(); if (room === LIVR) return; e.stopImmediatePropagation(); e.preventDefault();
   if (room) { dockAt(room); dockOpen("here:" + room); } else if (dockYard()) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); ixOpen("garden"); }
+}, true);
+document.addEventListener("click", e => {   // N367: Edit (a computer's dock) or the room card's Move a piece in a house room: its pieces move from their own cards, so it says how (the living room keeps its edit mode)
+  if (!(e.target.closest("#r3d-editbtn") || e.target.closest("[data-hmovehint]")) || !document.body.classList.contains("dock-room")) return; e.stopImmediatePropagation(); e.preventDefault();
+  if (GS.actId) closeAct(); toast("Tap a piece to move, turn or swap it; a wall or the floor to paint it");
 }, true);
 root.addEventListener("click", e => {   // the panels' This room buttons: View's lights, Look's walls, ceiling and floor
   const b = e.target.closest("[data-herecard]"); if (!b) return; const room = dockRoom(); if (!room || room === LIVR) return;

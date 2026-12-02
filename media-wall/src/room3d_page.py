@@ -440,7 +440,8 @@ body.bare .r3d-peg, .r3d.editing .r3d-peg { display: none; }
 .r3d-stick { opacity: .4; transition: background .15s, opacity .3s; } .r3d-stick.held { opacity: 1; } @media (hover: hover) { .r3d-stick:hover { opacity: 1; } }
 .r3d.keyed .r3d-stick:not(.held):not(:hover) { opacity: 0; } .r3d:has(.r3d-pop:not([hidden])) .r3d-stick, body.sheet-open .r3d-stick { display: none; }
 /* V1.30 (U3): only the tools that work where you are (room3d.js brandPlace) */
-body.hv .r3d-lviews, body.hv .r3d-findgrp, body.dock-none #r3d-dt-room, body.hv #r3d-editbtn, body.hv #r3d-dp-look > :not(h2):not(#r3d-finsch):not(#r3d-lookhere) { display: none !important; }
+body.hv .r3d-lviews, body.hv .r3d-findgrp, body.dock-none #r3d-dt-room, body.hv:not(.dock-room) #r3d-editbtn, body.hv #r3d-dp-look > :not(h2):not(#r3d-finsch):not(#r3d-lookhere) { display: none !important; }
+@media (max-width: 899px) { body.dock-room #r3d-editbtn { display: none !important; } }   /* N367: a phone's dock has room for five: Move a piece is on the room card there */
 /* N304 (Emma, 27 Nov 2026: the bottom buttons "for every room and not just for the living room"): the dock follows where you are. In a
    house room Room opens that room's card (ideas, add, taken out, changes, colours, lights), View its lights, Look its walls, Measure its
    sizes first; outside Room is the garden's; the living room's own tools (its tour, its lights, its Room panel) only in the living room */
