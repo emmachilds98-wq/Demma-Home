@@ -245,15 +245,16 @@ IDEAS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {}
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
-  const pill = q('#r3d-ideas'); if (!pill || pill.hidden) return { err: 'no Ideas pill in bedroom 2' };
+  const room = q('#r3d-dt-room'); if (!room) return { err: 'no Room in the dock' };   // N366: Ideas from the dock's Room, the room card's Ideas
   const mine = () => Object.keys(H.items).filter(k => H.items[k].r === 'bed2' && (/^add[.]ix/.test(k) || /^idea[.]/.test(k)));
-  pill.click(); await wait(() => mine().length); await sl(600);   // past the card's 350 ms tap guard
+  room.click(); await wait(() => q('#r3d-act [data-hereix]')); await sl(400); const ix = q('#r3d-act [data-hereix]'); if (!ix) return { err: 'no Ideas on the room card' };
+  ix.click(); await wait(() => mine().length); await sl(600);   // past the card's 350 ms tap guard
   const card = String(D.actId).startsWith('ix:bed2'), line = q('#r3d-act-st').textContent, n0 = mine().length;
   const over = (p, k) => [0, 1, 2].every(j => p[j] < k[j + 3] - 1 && p[j + 3] > k[j] + 1), inway = mine().flatMap(k => (H.fit.keep || []).filter(([, c]) => over(H.items[k].b, c)).map(([w]) => k + ': ' + w));
   q('#r3d-act [aria-label="The next one"]').click(); await sl(600); const next = q('#r3d-act-st').textContent !== line;
   const n1 = mine().length; q('#r3d-act [data-ixadd]').click(); await wait(() => mine().length > n1); const more = mine().length > n1;
   q('#r3d-act [data-ixkeep]').click(); await sl(200); let kept = 0; try { kept = JSON.parse(localStorage.getItem('dh-fin-schemes') || '[]').length; } catch (e) {}
-  q('#r3d-theirs [data-lookmine]').click(); const back = await wait(() => !mine().length) && pill.getAttribute('aria-pressed') === 'false' && !D.actId;
+  q('#r3d-theirs [data-lookmine]').click(); const back = await wait(() => !mine().length) && !D.actId;
   try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {}
   return { card, line: /^[^·]+ · \\d+ pieces? · £\\d/.test(line), drawn: n0 > 0, inway, next, more, kept, back };
 }"""
