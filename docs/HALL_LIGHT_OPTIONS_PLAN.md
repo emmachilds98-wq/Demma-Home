@@ -61,13 +61,14 @@ draw it on the moved point and show the move as one line (an electrician, about 
 Where a lamp works in this hall, and a distinctive one for each place (rough cost; sizes from the makers):
 1. **The bench's tall cube by the mirror** (30 × 30 top, 55 high): a soft glow at sitting height, lighting your face in the mirror
    from the side. [Vitra Akari 1A](https://www.finnishdesignshop.com/en-gb/product/akari-1a-table-lamp), Isamu Noguchi's paper and
-   bamboo lantern (about 23 Ø × 34; about £250): its warm paper glow goes with the tree tapestry. Needs the socket by the bench.
+   bamboo lantern (about 23 Ø × 34; about £250): its warm paper glow goes with the tree tapestry. The socket is right beside it.
 2. **Or, cordless, the same cube:** [Flos Bellhop](https://flos.com/en/gb/bellhop/M-bellhop.html) by Barber Osgerby (about
    12.5 Ø × 21, rechargeable, dimmable; about £170), so no cable across the bench; brick red or matt black.
-3. **The corridor's dark end, on the wall facing the tapestry** (x 303.5, about z 150, 180 up, clear of the radiator and the switch):
+3. **A wall light by the stairs' end:** the hall's socket is on the party wall, to the right of the bench and the mirror by the stairs
+   (Emma, 2 Dec), so the wall light goes there and nothing crosses the hall: on the party wall over the socket, 180 up, its arm out
+   and its head turned back along the corridor onto the tapestry and toward the living room's door, its plug straight down.
    [Anglepoise Type 75 Mini wall light with plug](https://www.finnishdesignshop.com/en-gb/product/type-75-mini-wall-light-jet-black)
-   (jet black; about £200), its arm folded flat to the wall and its head turned onto the tapestry: lights the cloth and the walk
-   without anything on the floor. Ask Emma where the nearest socket on that wall is before drawing its cable.
+   (jet black; about £200). With lamp 1 or 2 on the cube, both share that socket (a double socket or a short extension).
 
 Not suggested: a floor lamp (the corridor is 76 wide and the front part is the shoes' and the door's), anything on the racks.
 Build: each one an Ideas piece for the hall (`house/places.py`), lit by evening as the house's other lamps (`survey_data.LAMPS`, a glow

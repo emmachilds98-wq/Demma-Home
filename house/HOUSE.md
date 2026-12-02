@@ -434,7 +434,8 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
   with soft folds (it tore where thin strips met).
 - **The hall's ceiling light (2 Dec, the client's pick):** the black Annuschka LED light (150.8 long, three-step dimmable, adjustable) on
   the hall's ceiling point: one arm down the hall toward the living room, the other turned 45° toward the front door's corner (straight,
-  it would hit a wall), on its middle step.
+  it would hit a wall), on its middle step. The hall's socket (Emma, 2 Dec): on the party wall to the right of the bench and the
+  mirror, by the stairs.
 - **The hall's shoe storage (the client, 27 Nov):** from the living room looking at the front door, a tall wooden shoe cabinet left of
   the door; on the right (party) wall from the front corner a black plastic shoe rack, its long side along the wall, then the shoe bench
   you can sit on (a cube, a padded seat, a taller cube) with the mirror over its far end. Sizes are estimates until measured. **2 Dec
