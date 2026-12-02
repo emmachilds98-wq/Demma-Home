@@ -4,7 +4,17 @@ What the agents learned while doing each task, so a new team doesn't find it aga
 the project's memory, outside GitHub. Facts about the house are in `house/HOUSE.md`, the client's choices in `docs/DECISIONS.md`,
 what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/reviews/` (the 6 Nov upgrade review and mobile audit, both at V2.44).
 
+## Short top (read this; the sections are for when you touch that part)
+- **Sandbox:** jsDelivr is blocked: `npm ci`, then `THREE_LOCAL=node_modules/three` for any browser run (section 1).
+- **CI red?** Read the failing job's log once. "Bake the light" timing out means the page never started: load `index.html?nobake` and read the page errors.
+- **The 3D is one scope:** 34 parts joined in order; a new top-level name can clash (`checks.py` `names`); no new line over 200 characters.
+- **No new lights or shaders** without the speed budget (`tools/perf_budget.json`); reuse `FIN.mat3` materials and glow cards (section 3).
+- **Finishes are slots** (`23_finish.js` `SLOTS`): a new choice is a row there, so Share, Send, undo and Changes carry it (section 6).
+- **Merging side by side:** claim the row, one row a PR, `ship.py` takes the version (section 2).
+- Contents: 1 the sandbox · 2 merging · 3 speed · 4 the house beside its photos · 5 the features, where they live · 6 finishes and furniture.
+
 ## 1. Working in the sandbox
+- **One import line, one name (2 Dec, V5.01):** `vendor.addons()` builds the import map from `import { X } from "three/addons/..."` lines; it now reads several names on a line, but a red "Bake the light" (waiting for `R3D.ready`) is first a page that never started: load `index.html?nobake` and read the page errors.
 - **three.js:** jsDelivr is blocked. `npm ci` gives the local bundle; for the browser checks set `THREE_LOCAL` to an unpacked
   `three` package (`node_modules/three` after `npm ci`). fonts.googleapis is reachable.
 - **Python:** `pip install -r media-wall/requirements.txt` (it pins `playwright==1.63.0` to match the browser in `/opt/pw-browsers`;
@@ -670,4 +680,3 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   (axis "y", its folds in plan), `SMOOTH` in 20_4's prismGeo; never strips of boxes.
 - A prism with a tag taps (08 pickable). A storage spot's back can lean on the tapestry's prism (storage_ideas `fixed`).
 - The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
-- **One import line, one name (2 Dec, V5.01):** `vendor.addons()` builds the import map from `import { X } from "three/addons/..."` lines; it now reads several names on a line, but a red "Bake the light" (waiting for `R3D.ready`) is first a page that never started: load `index.html?nobake` and read the page errors.
