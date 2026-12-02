@@ -543,3 +543,11 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.07** (2 Dec 2026): the docs lighter to start from
 - **V5.08** (2 Dec 2026): the hall's Annuschka as its listing: one bar, a wire at its end
 - **V5.09** (2 Dec 2026): one chip row for the cards
+- **V5.10** (2 Dec 2026): the cards' arrows small, so their own buttons show
+- **V5.11** (2 Dec 2026): the labels buttons in Settings work, Hide labels says so
+- **V5.12** (2 Dec 2026): a room's lights one tap from its card
+- **V5.13** (2 Dec 2026): no names cut by the screen's side
+- **V5.14** (2 Dec 2026): the page's colours as named tokens, the same look
+- **V5.15** (2 Dec 2026): no walking stick over the whole house on a phone
+- **V5.16** (2 Dec 2026): one way into Ideas, from the dock
+- **V5.17** (2 Dec 2026): Edit and Move a piece in every room

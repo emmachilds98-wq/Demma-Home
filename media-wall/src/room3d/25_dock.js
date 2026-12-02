@@ -37,26 +37,31 @@ function hereCard(room) {   // [title, how it is now, buttons]: a room's card fr
   if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room), ds = DS();
   return [roomName(room), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "The plan's", [
     ...(typeof ixRoom === "function" && ixRoom() === room ? [btn("Ideas", { hereix: room })] : []),
-    ...(ds ? [btn("Add a piece", { hadd: room }), btn("Your own piece", { hownadd: room })] : []),
+    ...(ds ? [btn("Add a piece", { hadd: room })] : []), btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
+    ...(ds ? [btn("Your own piece", { hownadd: room })] : []),
     ...(outs.length ? [btn(`Taken out (${outs.length})`, { actopen: "hout:" + room })] : []), ...upsBtn(room),
-    btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Lights", { actopen: "hlit:" + room }),
+    btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Move a piece", { hmovehint: room }),
     GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })]];
 }
-function litCard(room) {   // a room's lights: its bulbs (warm to daylight), how bright, its fitting
+function litCard(room) {   // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
   if (!R.HOUSE3 || !H3R(room)) return null; const fb = finBulb(room);
   return [`${roomName(room)}: the lights`, `${(FIN_BULBS.find(([v]) => v === (fb.k || "2700")) || [0, "Warm"])[1]} bulbs, ${((FIN_LUX.find(([v]) => +v === fb.lux) || [0, "normal"])[1]).toLowerCase()}`,
-    [btn("Back to the room", { actopen: "here:" + room })], null, `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(room)}${finFitTray(room)}</div>`];
+    [btn("Back to the room", { actopen: "here:" + room })], null, `<div class="r3d-fin">${finFitTray(room)}<span class="r3d-finlab">The bulbs</span>${finBulbTray(room)}</div>`];
 }
 document.addEventListener("click", e => {   // Room in a house room or the garden: its card, not the living room's panel (before DRAWER_JS's own)
   const b = e.target.closest("#r3d-dt-room"); if (!b || !document.body.classList.contains("hv")) return;
   const room = dockRoom(); if (room === LIVR) return; e.stopImmediatePropagation(); e.preventDefault();
   if (room) { dockAt(room); dockOpen("here:" + room); } else if (dockYard()) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); ixOpen("garden"); }
 }, true);
+document.addEventListener("click", e => {   // N367: Edit (a computer's dock) or the room card's Move a piece in a house room: its pieces move from their own cards, so it says how (the living room keeps its edit mode)
+  if (!(e.target.closest("#r3d-editbtn") || e.target.closest("[data-hmovehint]")) || !document.body.classList.contains("dock-room")) return; e.stopImmediatePropagation(); e.preventDefault();
+  if (GS.actId) closeAct(); toast("Tap a piece to move, turn or swap it; a wall or the floor to paint it");
+}, true);
 root.addEventListener("click", e => {   // the panels' This room buttons: View's lights, Look's walls, ceiling and floor
   const b = e.target.closest("[data-herecard]"); if (!b) return; const room = dockRoom(); if (!room || room === LIVR) return;
   const k = b.dataset.herecard; dockOpen(k === "lit" ? "hlit:" + room : `fin:${room}:${k}`);
 });
-if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups, as the Ideas pill
+if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups (N366: the one way in, with the dock's Garden)
   const b = e.target.closest("[data-hereix]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); ixOpen(b.dataset.hereix);
 }, true);
 window.addEventListener("demma-tools", () => { const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
