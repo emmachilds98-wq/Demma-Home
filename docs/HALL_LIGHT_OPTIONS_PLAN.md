@@ -10,7 +10,7 @@ no buy rows or build steps in the PDF until Emma picks one.
 
 | | Light | What the shop says | Drawn as (E where the shop is silent) |
 |---|---|---|---|
-| A | **QAZQA Annuschka**, black, 150.8 cm, LED, 3-step dimmable, adjustable ([Lampandlight](https://www.lampandlight.co.uk/ceiling-light-black-150-8-cm-incl-led-3-step-dimmable-adjustable-annuschka)) | The 300 cm one (ManoMano): 13 wide, 10.2 high, a 13 × 13 × 3.5 plate, warm white, steel | **Built (N348, the plan's light).** Two 75 arms from the plate on the ceiling point, one down the hall, one 45° to the front-door corner, middle step (`survey_data.HALL_LIGHT`, `model.pendants` "bar") |
+| A | **QAZQA Annuschka**, black, 150.8 cm, LED, 3-step dimmable, adjustable ([Lampandlight](https://www.lampandlight.co.uk/ceiling-light-black-150-8-cm-incl-led-3-step-dimmable-adjustable-annuschka)) | The 300 cm one (ManoMano): 13 wide, 10.2 high, a 13 × 13 × 3.5 plate, warm white, steel | **Built (N348, redrawn 2 Dec as Emma described it).** One bar from the plate on the ceiling point, three telescoping sections to 150.8, down the hall, its far end on a wire to the ceiling, middle step (`survey_data.HALL_LIGHT`, `model.pendants` "bar") |
 | B | **Paulmann CorDuo Cup** individual spot, GU5.3, max 10 W, 12 V, matt white/chrome, £28.95 each, no lamp ([Paulmann 94468](https://uk.paulmann.com/p/corduo-cable-system-cup-individual-spot-gu5-3-max.-10w-12v-matt-white-chrome/94468)) | 58 Ø, 124 × 100 × 58 mm, clips on a CorDuo two-wire cable (wires 160 mm apart), wall or ceiling; 12 V, so no wall dimmer; lamps sold apart (e.g. 28758, 6.5 W, 445 lm, 2700 K, 3-step dim, £10.95) | Needs the CorDuo cable set and its transformer (not on that page: E, ask Emma which set). Two wires 16 apart, about 10 under the ceiling, from the ceiling point down the hall's middle to about 30 short of the front wall; **four cups** (E) spaced along it, each tilted toward a wall it lights (the tapestry, the mirror, the racks, the front door) |
 | C | **Purry Home 360° Rotatable light bar**, black or white, warm white / white / dimmable, from £133.95 (4 m) ([Purry Home](https://purryhome.com/products/360-rotatable-light-bar)) | Aluminium and acrylic, flat, "hugs the ceiling", pivoting LED strips, 12 W and 100 lm a metre, hardwired; sizes "43 37 6 cm" (axes not said), 4/6/8/10 m of strip | A flat black frame 43 × 37 × 6 on the ceiling point with its strips turned (E: four bars, each turnable), warm white, the shortest (4 m). **Ask Emma** what the 4 m means before drawing it bigger |
 
@@ -52,7 +52,7 @@ z 356–419, the tall rack in the front-left corner, the radiator on the other w
 ## Where the ceiling point is, and whether to move it (Emma, 2 Dec: "only move it if it would really benefit the room")
 
 The hall's one ceiling point is at (345, 355): over the walk line (the corridor's middle is x 342) and 65 in from the front wall, in the
-wider part by the door (Emma's photo of 2 Dec shows the bare bulb there). **Keep it for A and B.** A's two arms and B's cable both reach
+wider part by the door (Emma's photo of 2 Dec shows the bare bulb there). **Keep it for A and B.** A's bar and B's cable both reach
 the corridor's far end from it, so moving it buys nothing and costs an electrician and a patched ceiling.
 **For C only, a move would help:** the bar is 43 long, so on this point the living room's end of the corridor (3 m away) stays dim.
 Moved to (342, 235), the middle of the hall's length (z 45–420) on the same walk line, it lights both ends evenly. So: if Emma picks C,
