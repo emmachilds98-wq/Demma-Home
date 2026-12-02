@@ -319,6 +319,23 @@ PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "ha
 # racks and the mirror lit from the front. Dimmed to its middle step (warm, soft: the house's lights stay gentle). E: the arms' section
 # 3.2 × 3, hung 10 under the ceiling (the listing's 10.2 high), the plate 13 across.
 HALL_LIGHT = dict(arm=75.4, angles=(180.0, 45.0), drop=10.2, step=2, steps=3, src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 cm) + E")
+# N349 (the client, 2 Dec: the hall's light swapped between three, docs/HALL_LIGHT_OPTIONS_PLAN.md): the two others' set-ups, options only.
+# corduo: Paulmann's CorDuo cable (two wires 16 apart, 10 under the ceiling, Cup spots 58 Ø × 124: 94468) down the corridor's middle,
+# each cup (z, tilt°, toward +x or +z) aimed at what it lights; at about 0.9 of a pendant (five 445 lm, 2700 K lamps, 28758). rotabar:
+# Purry Home's 360° light bar, a 43 × 37 × 6 frame (E: which axis the shop's 43 is) of four strips, on the point moved to the hall's
+# middle (an electrician's hour), turned along the hall, the outer strips 30° out to the walls; 4 m of strip at 100 lm a metre: 0.5.
+HALL_LIGHTS = dict(
+    corduo=dict(x=345.0, gap=16.0, under=10.0, z=(80.0, 395.0), cups=((105.0, 0.0, "x"), (175.0, 30.0, "x"), (245.0, 30.0, "x"),
+                (320.0, 35.0, "x"), (390.0, 25.0, "z")), cup=(2.9, 12.4), at=(345.0, 237.0), drop=14.0, lux=0.9,
+                src="Paulmann 94468 (Cup spot) and the CorDuo sets (94465 etc.) + E (the run and the aims)"),
+    rotabar=dict(at=(342.0, 235.0), size=(37.0, 43.0, 6.0), turn=0.0, strips=(30.0, 0.0, 0.0, 30.0), drop=6.0, lux=0.5,
+                 src="Purry Home, 360 Rotatable light bar (43 37 6 cm, 4 m) + E (the strips' layout, the point moved)"))
+# N349: the hall's lamps (options): on the bench's tall cube by the mirror, the Akari 1A (Vitra, about 23 Ø × 34) or the cordless Bellhop
+# (Flos, 12.5 Ø × 21); on the party wall just past the mirror over the socket (E: z 302, 180 up), the Anglepoise Type 75 Mini wall
+# light, its head turned back along the corridor. at (x, z, y up from the floor); lit only by a glow (no new light: the speed budget).
+HALL_LAMPS = dict(akari=dict(at=(451.5, 279.0, 55.0), size=(23.0, 34.0), src="finnishdesignshop.com, Vitra Akari 1A"),
+                  bellhop=dict(at=(451.5, 279.0, 55.0), size=(12.5, 21.0), src="flos.com, Bellhop"),
+                  type75=dict(at=(467.0, 302.0, 180.0), size=(27.0, 9.0), src="finnishdesignshop.com, Anglepoise Type 75 Mini wall light (E: placed over the socket)"))
 MASTER_DRESS = dict(curtains=dict(x=((48.0, 74.0), (217.0, 250.0)), pole=(48.5, 251.0), y=(78.0, 212.0)),   # sill-length, clear of the radiator
                     rug=dict(x=(45.0, 185.0), z=(158.0, 238.0)), print=dict(z=(296.0, 356.0), y=(154.0, 210.0)),
                     src="E (a 140 × 80 rug, a 60 × 56 framed print, a pole and lined curtains)")

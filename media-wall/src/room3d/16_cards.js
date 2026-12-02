@@ -105,7 +105,8 @@ const UPC = { walls: [40, 80], wall: [15, 35], ceil: [20, 40], skirt: [15, 35], 
   frames: [150, 600], door_out: [30, 150], door: [150, 500], window: [400, 1500],
   roller: [25, 90], roman: [45, 130], shut: [180, 300],   // N227: a window's (fit.SOURCES windress; shutters a m² of window, fitted)
   floor: { carpet_grey: [20, 45], carpet: [20, 45], laminate: [20, 40], oak: [50, 90], pine: [30, 60], tile_f: [35, 70], marble: [80, 150], quarry: [45, 85], herring: [70, 115], lvt_grey: [45, 75], porcelain: [60, 110] },   // a m², laid (N56: fit.SOURCES upfloors)
-  fit: { bare: [5, 15], drum: [20, 60], globe: [25, 70], dome: [15, 45], spots: [40, 120] },
+  fit: { bare: [5, 15], drum: [20, 60], globe: [25, 70], dome: [15, 45], spots: [40, 120], corduo: [180, 260], rotabar: [134, 230] },
+  hlamp: { akari: [230, 270], bellhop: [150, 190], type75: [180, 220] },   // N349: the hall's lamps   // N349: the CorDuo set and five lamps; the light bar (4 m) and an electrician's hour
   kind: { bed: [200, 550], wardrobe: [150, 450], chest: [60, 220], bedside: [30, 100], desk: [60, 220], shelves: [40, 160], seat: [100, 350], chair: [60, 200], rug: [40, 160], plant: [10, 45],
     table: [40, 300], unit: [60, 300], lamp: [25, 120], more: [25, 120] },
   piece: { sofa3: [449, 590], dresser: [155, 200], tvbench: [120, 185], desklong: [140, 155], markus: [159, 159], langfjall: [115, 115], stoense: [49, 49], lohals: [129, 129] },   // N58: each its own (fit.SOURCES hcmore2, hcswap), delivery in the top
