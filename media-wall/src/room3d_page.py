@@ -534,6 +534,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 @media (max-width: 599px) { .r3d-theirs { top: 118px; } }
 .r3d-theirs.r3d-hist { top: auto; left: auto; right: 16px; transform: none; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px); padding: 6px; }   /* N263: Undo · Redo after a change, over the dock's right end */
 .r3d-hist button:disabled { opacity: .45; cursor: default; }   /* under the floors, clear of the stick and the toasts (at the foot on a phone) */
+@media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist { display: none; } }   /* a card open on a phone: its buttons, not Undo over them (the taps check) */
 .r3d-nudge { display: inline-flex; gap: 2px; } .r3d-nudge button { min-width: 36px; padding-left: 0; padding-right: 0; }
 .r3d-nudge[hidden] { display: none; }
 @media (pointer: coarse), (max-width: 599px) {   /* N285: a phone by its width too */
