@@ -30,7 +30,23 @@ concurrency:   # a pull request's newer push replaces its run; on main every mer
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  newest:   # on main, a merge that a newer one has already replaced skips the rest (seconds, not a build): the site goes straight to
+    # the newest, whose run checks everything the older merges brought (Emma, 2 Dec: the site took an hour through a queue of builds)
+    runs-on: ubuntu-24.04
+    outputs:
+      go: ${{ steps.n.outputs.go }}
+    steps:
+      - id: n
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+            [ -n "$head" ] && [ "$head" != "${{ github.sha }}" ] && go=false; echo "main is at $head, this run ${{ github.sha }}"
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
   build:
+    needs: newest
+    if: needs.newest.outputs.go == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     outputs:
