@@ -174,14 +174,14 @@ function finFitApply() {
         const me = new THREE.Mesh(mergeGeometries(geos), mat); geos.forEach(q => q.dispose()); me.castShadow = false; me.userData.finFit = L.room; into.add(me); FIT_LAID.push(me); } } }
   dirty();
 }
+/* N349: one chip row for any card (the hall's light and lamp, and pieces' options): finChips(data key, [[value, label]], value now, label) */
+const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pressed="${on === v}">${t}</button>`;
+const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
-  const now = finGet(room, 8) || "", hall = !!finFitOpt(room), set = finGet(room, 98) || "";
-  const chip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pressed="${on === v}">${t}</button>`;
-  return `<span class="r3d-finlab">Light fitting</span><div class="r3d-finsc" role="group" aria-label="Light fitting">`
-    + [["", "The plan's"], ...FIN_FITS.filter(([v]) => hall || !FIT_OPT.has(v))].map(([v, t]) => chip("finfit", v, t, now)).join("") + `</div>`
-    + (hall ? `<span class="r3d-finlab">A lamp</span><div class="r3d-finsc" role="group" aria-label="A lamp">`
-      + [["", "None"], ...FIT_LAMPS].map(([v, t]) => chip("finlamp", v, t, finGet(room, 99) || "")).join("") + `</div>` : "")
-    + (FIT_SET[now] && hall ? `<div class="r3d-finsc" role="group" aria-label="Its set-up">` + FIT_SET[now].map(([v, t]) => chip("finfitset", v, t, set)).join("") + `</div>` : "");
+  const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
+  return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", [["", "The plan's"], ...FIN_FITS.filter(([v]) => hall || !FIT_OPT.has(v))], now, "Light fitting")
+    + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
+    + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "");
 }
 function finFloorApply() {   // every room with a floor chosen: a thin floor on its pieces, in that material (only then: nothing added otherwise)
   if (!finSetup() || !FIN.mat3 || !houseG) return;
