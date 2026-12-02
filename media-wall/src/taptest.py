@@ -46,6 +46,8 @@ def run(w, h):
             if pg.evaluate("() => document.getElementById('r3d-act').hidden"): raise RuntimeError(f"no card open to press {text!r} on")
             b = pg.locator("#r3d-act .acts button", has_text=text).first
             if not b.is_visible() and pg.locator("#r3d-act .r3d-actmore summary").count(): pg.locator("#r3d-act .r3d-actmore summary").first.click(); pg.wait_for_timeout(300)
+            if not b.count(): raise RuntimeError(f"no {text!r} on the card: {pg.evaluate('() => document.getElementById(\'r3d-act-h\').textContent')!r} "   # N371: say what was there, not a 2-minute wait
+                                                 f"{pg.evaluate('() => [...document.querySelectorAll(\'#r3d-act .acts button\')].map(b => b.textContent)')}")
             b.click(); pg.wait_for_timeout(900)
         def S(k): return pg.evaluate(f"() => R3D._dbg.S.{k}")
         def press_aria(a):
