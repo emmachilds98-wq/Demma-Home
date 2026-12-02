@@ -403,10 +403,10 @@ function renderAct() {
     const keep = sw >= 0 ? sw : chips.length > 1 ? chips[1] : kids.length, rest = kids.slice(keep + 1).filter(k => !k.classList.contains("r3d-finpic"));
     if (rest.length) { const w = document.createElement("div"); w.className = "r3d-fin"; w.append(...rest); fold().before(w); } }
   if (extra) { const w = document.createElement("div"); w.innerHTML = extra; fold().before(w.firstElementChild); }
-  for (const b of bs) {
+  for (const b of bs) {   // ‹ › (class q) are small and never take one of the three: a card's own buttons stay in sight
     const into = shownN >= 3 ? fold() : box;
     if (b.sep) { const h = document.createElement("span"); h.className = "r3d-actsep"; h.textContent = b.sep; into.appendChild(h); continue; }   // v38
-    shownN++;
+    if (b.cls !== "q") shownN++;
     const el = document.createElement("button"); el.type = "button"; el.textContent = b.label;
     for (const [k, v] of Object.entries(b.attrs)) el.dataset[k] = v;
     if (b.cls) el.className = b.cls; if (b.aria) { el.setAttribute("aria-label", b.aria); el.title = b.aria; }

@@ -142,7 +142,7 @@ function ixOpen(room) {   // the pill: the room's set-ups (made once a visit), t
   if (!IXD) { toast("Loading the shops' pieces…"); ixData().then(() => ixOpen(room)); return; }   // N245: the catalogue first (then as before, without it if the fetch failed)
   if (!(ixOn() && ASIDE.ix === room && IX.room === room)) {
     if (ASIDE) lookMine(); IX.p = "ix" + Math.random().toString(36).slice(2, 6); IX.room = room; IX.k = 0; IX.fit = null; IX.L = ixSetups(room);
-    ixShow(room, IX.L.length > 1 ? 1 : 0); if (!ixOn()) return; toast(IX.L.length > 1 ? `${IX.L[IX.i].n} · ‹ › for more` : "No set-ups fit here: + Add"); }
+    ixShow(room, IX.L.length > 1 ? 1 : 0); if (!ixOn()) return; if (IX.L.length < 2) toast("No set-ups fit here: + Add"); }   // N360: the card says which, no toast over it
   openAct("ix:" + room, [stage.clientWidth / 2, stage.clientHeight * 0.3]);
 }
 function ixNow(room) {   // what the set-up shown has in the room now: its pieces and rough cost
