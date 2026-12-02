@@ -535,3 +535,4 @@ The old rounds, one line each, oldest first (they were the repo `DIY`; every com
 - **V5.03** (2 Dec 2026): nothing fails quietly, one way to keep things on the device
 - **V5.04** (2 Dec 2026): the code's comments without old version numbers
 - **V5.05** (2 Dec 2026): the hall's cable spots are the Cup Basic Set
+- **V5.06** (2 Dec 2026): one set of text sizes and layers across the page

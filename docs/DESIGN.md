@@ -90,3 +90,4 @@ inside Measure.
 - Houzz, measurements for furniture layout and ergonomics: https://www.houzz.com.sg/ideabooks/109239110
 - Houzz, key elements for a great living room layout: https://www.houzz.co.uk/ideabooks/77167148/thumbs/key-elements-for-a-great-living-room-layout
 - Designing Idea, bedroom layout clearances: https://designingidea.com/bedroom-layout/
+- **Tokens (N330, 2 Dec):** a type size is one of `--fs-xs` 12, `--fs-s` 13, `--fs-m` 14, `--fs-l` 16, `--fs-xl` 19, `--fs-xxl` 22 (headings their own); a layer over the 3D is a `--z-*` name from `page.css` `:root`, never a new number.
