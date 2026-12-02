@@ -47,6 +47,32 @@ z 356–419, the tall rack in the front-left corner, the radiator on the other w
   Share, Send and the plan carry them; each change one undo step (N263's undo); the light follows (its point light moved to the
   lit middle, its glow cards with the cups and strips). The model's set-ups in `survey_data.HALL_LIGHTS` are the defaults "The plan's".
 
+## Where the ceiling point is, and whether to move it (Emma, 2 Dec: "only move it if it would really benefit the room")
+
+The hall's one ceiling point is at (345, 355): over the walk line (the corridor's middle is x 342) and 65 in from the front wall, in the
+wider part by the door (Emma's photo of 2 Dec shows the bare bulb there). **Keep it for A and B.** A's two arms and B's cable both reach
+the corridor's far end from it, so moving it buys nothing and costs an electrician and a patched ceiling.
+**For C only, a move would help:** the bar is 43 long, so on this point the living room's end of the corridor (3 m away) stays dim.
+Moved to (342, 235), the middle of the hall's length (z 45–420) on the same walk line, it lights both ends evenly. So: if Emma picks C,
+draw it on the moved point and show the move as one line (an electrician, about an hour); A and B stay where the point is now.
+
+## Lamps for the hall (options: one line each until Emma picks)
+
+Where a lamp works in this hall, and a distinctive one for each place (rough cost; sizes from the makers):
+1. **The bench's tall cube by the mirror** (30 × 30 top, 55 high): a soft glow at sitting height, lighting your face in the mirror
+   from the side. [Vitra Akari 1A](https://www.finnishdesignshop.com/en-gb/product/akari-1a-table-lamp), Isamu Noguchi's paper and
+   bamboo lantern (about 23 Ø × 34; about £250): its warm paper glow goes with the tree tapestry. Needs the socket by the bench.
+2. **Or, cordless, the same cube:** [Flos Bellhop](https://flos.com/en/gb/bellhop/M-bellhop.html) by Barber Osgerby (about
+   12.5 Ø × 21, rechargeable, dimmable; about £170), so no cable across the bench; brick red or matt black.
+3. **The corridor's dark end, on the wall facing the tapestry** (x 303.5, about z 150, 180 up, clear of the radiator and the switch):
+   [Anglepoise Type 75 Mini wall light with plug](https://www.finnishdesignshop.com/en-gb/product/type-75-mini-wall-light-jet-black)
+   (jet black; about £200), its arm folded flat to the wall and its head turned onto the tapestry: lights the cloth and the walk
+   without anything on the floor. Ask Emma where the nearest socket on that wall is before drawing its cable.
+
+Not suggested: a floor lamp (the corridor is 76 wide and the front part is the shoes' and the door's), anything on the racks.
+Build: each one an Ideas piece for the hall (`house/places.py`), lit by evening as the house's other lamps (`survey_data.LAMPS`, a glow
+card in 09 `bulbHalos`); no buy row until she picks.
+
 ## How to build the switch (for the next team)
 
 1. **Data** (`house/survey_data.py`): `HALL_LIGHTS = dict(annuschka=..., corduo=..., rotabar=...)` with each one's sizes, source and
