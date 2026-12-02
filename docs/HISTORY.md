@@ -531,3 +531,4 @@ The old rounds, one line each, oldest first (they were the repo `DIY`; every com
 - **V4.131** (27 Nov 2026): Walking the stairs: up from the kitchen without hitting a wall, and running up never falls through them
 - **V5** (2 Dec 2026): Version 5: the hall's real black metal shoe racks and tote, the tapestry one smooth cloth (no tearing), lamps and LEDs glowing through doorways, the black Annuschka light in the hall
 - **V5.01** (2 Dec 2026): the page starts again, so the light bakes
+- **V5.02** (2 Dec 2026): the hall's light swaps between the Annuschka, cable spots and a light bar, with a lamp
