@@ -99,9 +99,9 @@ const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Glob
 const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
-   down), C its turn (0, 45, 90) and "f" (the strips flat); slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
+   down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
-  rotabar: [["", "Along, to the walls"], ["f", "Along, flat"], ["45", "Turned 45°"], ["90", "Across"], ["90f", "Across, flat"]] };
+  rotabar: [["", "Up the ceiling"], ["90", "To the tapestry"], ["down", "Down"]] };
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -138,13 +138,14 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       white.push(rod(O.x, py, wy, z0), fitPut(new THREE.CylinderGeometry(2.4 * M, O.cup[0] * M, 7 * M, 20).translate(0, -3.5 * M, 0), q, O.x, py, z0));
       glow.push(fitPut(new THREE.CylinderGeometry(2.6 * M, 2.6 * M, 0.3 * M, 20).translate(0, -7.2 * M, 0), q, O.x, py, z0));
       fitGlow(into, H, v3(O.x, py, z0).add(new THREE.Vector3(0, -9 * M, 0).applyQuaternion(q)), 18); } }
-  else { const [w, l, h] = O.size, b = 1.6, [ax, az] = O.at, flat = set.endsWith("f"), turn = (/^\d+/.test(set) ? parseInt(set) : O.turn) * Math.PI / 180;
-    const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), turn), box = (x, y, z, X, Y, Z, r = 0, ly = 0) =>
-      fitPut(new THREE.BoxGeometry(x * M, y * M, z * M).translate(0, ly * M, 0).rotateZ(r).translate(X * M, Y * M, Z * M), q, ax, cy, az);
-    for (const [u, v, uw, vl] of [[-w / 2 + b / 2, 0, b, l], [w / 2 - b / 2, 0, b, l], [0, -l / 2 + b / 2, w, b], [0, l / 2 - b / 2, w, b]]) by.black.push(box(uw, h, vl, u, -h / 2, v));
-    O.strips.forEach((piv, i) => { const u = (i - 1.5) * (w - 2 * b) / 4, r = (flat ? 0 : piv) * Math.sign(u) * Math.PI / 180;   // each strip turned about its length
-      by.black.push(box(2.6, 1.2, l - 2 * b - 1, u, -h * 0.55, 0, r)); by.bar_lit.push(box(2, 0.3, l - 2 * b - 2, u, -h * 0.55, 0, r, -0.7));
-      fitGlow(into, H, v3(ax, cy - h * 0.6, az).add(new THREE.Vector3(u * M, 0, 0).applyQuaternion(q)), 26); }); }
+  else {   // N373: one long pole down the hall, its strip turned about it (toward the tapestry +)
+    const [z0, z1] = O.z, x = O.x, py = cy - O.under, len = z1 - z0, zm = (z0 + z1) / 2, sg = /^\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : O.turn;
+    const r = -sg * Math.PI / 180, pole = (g, ly = 0) => fitPut(g.translate(0, ly * M, 0).rotateZ(r), null, x, py, zm);
+    by.black.push(fitPut(new THREE.CylinderGeometry(O.dia / 2 * M, O.dia / 2 * M, len * M, 12).rotateX(Math.PI / 2), null, x, py, zm));
+    by.bar_lit.push(pole(new THREE.BoxGeometry(O.dia * 0.6 * M, 0.3 * M, (len - 2) * M), -O.dia / 2));
+    for (const zz of [z0 + 4, z1 - 4]) white.push(fitPut(new THREE.CylinderGeometry(0.2 * M, 0.2 * M, O.under * M, 5), null, x, cy - O.under / 2, zz));   // its two hanging wires
+    white.push(fitPut(new THREE.CylinderGeometry(0.3 * M, 0.3 * M, (cy - py) * M, 5), null, (x + L.pt[0]) / 2, (cy + py) / 2, L.pt[1]));   // the feed from the ceiling point
+    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x, py - 1, z0 + len * (i + 0.5) / 4), 30); }
   fitLay(into, by, L.room);
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
