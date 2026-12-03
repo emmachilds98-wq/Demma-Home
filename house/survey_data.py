@@ -320,7 +320,8 @@ PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "ha
 # Turned down the hall toward the living room (angle 180°: the walk lit end to end, clear of both walls). E: the sections' widths.
 HALL_LIGHT = dict(length=287.0, angle=180.0, bars=3, bar=(2.4, 2.4), joint=3.6, drop=10.2, lit=75.4, step=2, steps=3,
                   src="client's link (2 Dec, Lampandlight: Annuschka, 150.8 × 13 × 10.5, plate 13 × 13 × 3.5: three slim LED bars hinged end "
-                      "to end, a short leg to the ceiling at the far end) in its 300 cm length (ManoMano) so it runs the whole hall + E (the bars' 2.4 section)")
+                      "to end, a short leg to the ceiling at the far end) in its 300 cm length (ManoMano, checked 3 Dec: 300 × 13 × 10.2, plate 13 × 13 × 3.5, "
+                      "black steel, built-in LED, warm white, 2100 lm, three lights, IP20, 1.2 kg) so it runs the whole hall + E (the bars' 2.4 section)")
 # N370 (the client, 2 Dec: "the bar light is not the same as the source long pole light that would go across the whole hall"): drawn as its
 # listing's picture, three slim black bars, lit underneath, hinged end to end, laid straight down the corridor from the plate to the living
 # room's door (z 355 to 68: 287, E, so it stops clear of the shelf's place over that door; the 300 one's last hinge takes up the rest); its one light where it was (lit: 75.4 along, the 150.8 one's middle), so the hall stays lit as before.
@@ -331,9 +332,11 @@ HALL_LIGHT = dict(length=287.0, angle=180.0, bars=3, bar=(2.4, 2.4), joint=3.6, 
 HALL_LIGHTS = dict(
     corduo=dict(x=345.0, gap=16.0, under=10.0, z=(80.0, 395.0), cups=((105.0, 0.0, "x"), (175.0, 30.0, "x"), (245.0, 30.0, "x"),
                 (320.0, 35.0, "x"), (390.0, 25.0, "z")), cup=(2.9, 12.4), at=(345.0, 237.0), drop=14.0, lux=0.9,
-                set="Cup Basic Set GU5.3, 5 cups, chrome matt (94465, about £100)", src="Paulmann 94465, Emma's pick (2 Dec) + E (the run and the aims)"),
+                set="Cup Basic Set GU5.3, 5 cups, chrome matt (94465; the black 94469 £213)", src="Paulmann 94465 (checked 3 Dec: cups 58 Ø, 124 × 100 × 58; "
+                    "wires 160 apart on 10 m of cable, 5 m the longest span; 60 VA transformer 240 × 115 × 47; 12 V, no wall dimmer), Emma's pick (2 Dec) + E (the run and the aims)"),
     rotabar=dict(x=342.0, z=(68.0, 414.0), dia=3.0, under=6.0, turn=150.0, at=(342.0, 241.0), drop=6.0, lux=0.5,
-                 src="Purry Home, 360 Rotatable light bar (its photos: one slim black pole along a corridor's ceiling, its strip turning about it; "
+                 src="Purry Home, 360 Rotatable light bar (checked 3 Dec: aluminium and acrylic, built-in LED, 12 W and 100 lm a metre, 4 to 12 m, hardwired; "
+                     "its photos: one slim black pole along a corridor's ceiling, its strip turning about it; "
                      "sold by length, 4 m the shortest, made to size on request) + E (cut to the hall: the front wall to the shelf over the living room's door)"))
 # N373 (the client, 2 Dec: "The rotatable light bar is also still wrong it should be one long pole from front door end to the living room"):
 # one 3 Ø black pole hung 6 under the ceiling on two wires down the corridor's walk line, fed from the ceiling point; its LED strip turned

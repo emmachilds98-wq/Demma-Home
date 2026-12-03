@@ -73,6 +73,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
 - The hall's light: the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
+- The hall's lights checked against their shops (N378, 3 Dec); its lights, racks, mirror and bench drawn finer (round tubes, rounded bars, turned hinges, chrome cups).
 - The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the tapestry or down (N373).
 - Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).

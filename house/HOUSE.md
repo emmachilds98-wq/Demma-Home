@@ -440,6 +440,7 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
   picture), a short leg up to the ceiling at the far end, on its middle step. N370 (Emma, 2 Dec: "the source long pole light that would go
   across the whole hall"): in its 300 cm length, straight down the corridor from the plate to just short of the living room's door (287 drawn, E). The hall's socket (Emma, 2 Dec): on the party wall to the right of the bench and the
   mirror, by the stairs.
+  Checked 3 Dec (N378): the 300 one is 300 × 13 × 10.2, its plate 13 × 13 × 3.5, black steel, built-in LED (2100 lm, warm white, IP20).
   Options beside it (N349, not picked): Paulmann CorDuo cup spots on a cable down the corridor, the Purry Home turning light bar (N373: one long
   pole the hall's length, its strip turned up the ceiling), and a lamp: a paper lantern or a cordless lamp on the bench's tall cube, or a wall light.
 - **The hall's shoe storage (the client, 27 Nov):** from the living room looking at the front door, a tall wooden shoe cabinet left of

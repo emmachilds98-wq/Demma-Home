@@ -132,19 +132,27 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
   const O = L.opt[k], set = finGet(L.room, 98) || "", cy = L.y + 2, by = { black: [], bar_lit: [] };
   const wire = (x, y, z0, z1) => fitPut(new THREE.CylinderGeometry(0.15 * M, 0.15 * M, (z1 - z0) * M, 5).rotateX(Math.PI / 2), null, x, y, (z0 + z1) / 2);
   const rod = (x, y0, y1, z) => fitPut(new THREE.CylinderGeometry(0.35 * M, 0.35 * M, (y1 - y0) * M, 6), null, x, (y0 + y1) / 2, z);
-  if (k === "corduo") { const wy = cy - O.under, py = wy - 4;   // two wires down the corridor's middle, the transformer at the ceiling point, its feed onto them
-    for (const dx of [-O.gap / 2, O.gap / 2]) white.push(wire(O.x + dx, wy, ...O.z), ...O.z.map(zz => rod(O.x + dx, wy, cy, zz)));
-    white.push(fitPut(new THREE.BoxGeometry(11.5 * M, 4.7 * M, 24 * M), null, L.pt[0], cy - 2.4, L.pt[1]), rod(L.pt[0], wy, cy - 4.7, L.pt[1]));
+  if (k === "corduo") { const wy = cy - O.under, py = wy - 4, ch = by.chrome = [];   // two wires down the corridor's middle, the transformer at the ceiling point, its feed onto them
+    // N378 (Paulmann 94465, checked): matt chrome cups 58 Ø on the 160-apart wires, each on a clip across both, a ball joint, a recessed lens
+    for (const dx of [-O.gap / 2, O.gap / 2]) ch.push(wire(O.x + dx, wy, ...O.z), ...O.z.map(zz => rod(O.x + dx, wy, cy, zz)));
+    white.push(fitPut(new RoundedBoxGeometry(11.5 * M, 4.7 * M, 24 * M, 2, 0.6 * M), null, L.pt[0], cy - 2.4, L.pt[1]));
+    ch.push(rod(L.pt[0], wy, cy - 4.7, L.pt[1]));
+    const cup = new THREE.LatheGeometry([[0, 0.6], [2.4, 0.6], [2.6, 0], [2.9, 0], [2.9, 7.4], [2.5, 7.9], [0.6, 8.1], [0, 8.1]].map(([a, b]) => new THREE.Vector2(a * M, b * M)), 24);
     for (const [z0, t, ax] of O.cups) { const a = (set === "down" ? 0 : t) * Math.PI / 180, q = fitDown(v3(ax === "x" ? Math.sin(a) : 0, -Math.cos(a), ax === "z" ? Math.sin(a) : 0).normalize());
-      white.push(rod(O.x, py, wy, z0), fitPut(new THREE.CylinderGeometry(2.4 * M, O.cup[0] * M, 7 * M, 20).translate(0, -3.5 * M, 0), q, O.x, py, z0));
-      glow.push(fitPut(new THREE.CylinderGeometry(2.6 * M, 2.6 * M, 0.3 * M, 20).translate(0, -7.2 * M, 0), q, O.x, py, z0));
-      fitGlow(into, H, v3(O.x, py, z0).add(new THREE.Vector3(0, -9 * M, 0).applyQuaternion(q)), 18); } }
+      ch.push(fitPut(new THREE.CylinderGeometry(0.45 * M, 0.45 * M, (O.gap + 1.6) * M, 8).rotateZ(Math.PI / 2), null, O.x, wy, z0),   // the clip across both wires
+        rod(O.x, py + 0.9, wy, z0), fitPut(new THREE.SphereGeometry(1.1 * M, 12, 8), null, O.x, py, z0),   // its stem and ball joint
+        fitPut(cup.clone().translate(0, -9.2 * M, 0), q, O.x, py, z0));
+      glow.push(fitPut(new THREE.CylinderGeometry(2.4 * M, 2.4 * M, 0.2 * M, 20).translate(0, -8.75 * M, 0), q, O.x, py, z0));
+      fitGlow(into, H, v3(O.x, py, z0).add(new THREE.Vector3(0, -10 * M, 0).applyQuaternion(q)), 18); }
+    cup.dispose(); }
   else {   // N373: one long pole down the hall, its strip turned about it (toward the tapestry +)
     const [z0, z1] = O.z, x = O.x, py = cy - O.under, len = z1 - z0, zm = (z0 + z1) / 2, sg = /^\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : O.turn;
     const r = -sg * Math.PI / 180, pole = (g, ly = 0) => fitPut(g.translate(0, ly * M, 0).rotateZ(r), null, x, py, zm);
-    by.black.push(fitPut(new THREE.CylinderGeometry(O.dia / 2 * M, O.dia / 2 * M, len * M, 12).rotateX(Math.PI / 2), null, x, py, zm));
+    by.black.push(fitPut(new THREE.CylinderGeometry(O.dia / 2 * M, O.dia / 2 * M, len * M, 24).rotateX(Math.PI / 2), null, x, py, zm));   // N378: rounder
     by.bar_lit.push(pole(new THREE.BoxGeometry(O.dia * 0.6 * M, 0.3 * M, (len - 2) * M), -O.dia / 2));
-    for (const zz of [z0 + 4, z1 - 4]) white.push(fitPut(new THREE.CylinderGeometry(0.2 * M, 0.2 * M, O.under * M, 5), null, x, cy - O.under / 2, zz));   // its two hanging wires
+    for (const zz of [z0 + 4, z1 - 4]) white.push(fitPut(new THREE.CylinderGeometry(0.2 * M, 0.2 * M, O.under * M, 5), null, x, cy - O.under / 2, zz),   // its two hanging wires
+      fitPut(new THREE.CylinderGeometry(1.4 * M, 1.6 * M, 0.8 * M, 16), null, x, cy - 0.4, zz),   // N378: their ceiling cups and grips on the pole
+      fitPut(new THREE.CylinderGeometry(0.5 * M, 0.5 * M, 1.4 * M, 8), null, x, py + O.dia / 2 + 0.6, zz));
     white.push(fitPut(new THREE.CylinderGeometry(0.3 * M, 0.3 * M, (cy - py) * M, 5), null, (x + L.pt[0]) / 2, (cy + py) / 2, L.pt[1]));   // the feed from the ceiling point
     for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x, py - 1, z0 + len * (i + 0.5) / 4), 30); }
   fitLay(into, by, L.room);
