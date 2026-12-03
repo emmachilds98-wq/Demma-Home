@@ -186,8 +186,10 @@ function buildHouse() {
         g.applyMatrix4(mx);
         if (P.axis === "z") { const A = Object.values(g.attributes);   // U6: mirrored (x flipped), so its faces turned inside out: wound back
           for (let i = 0; i + 2 < g.attributes.position.count; i += 3) for (const a of A) for (let c = 0; c < a.itemSize; c++) { const t = a.array[(i + 1) * a.itemSize + c]; a.array[(i + 1) * a.itemSize + c] = a.array[(i + 2) * a.itemSize + c]; a.array[(i + 2) * a.itemSize + c] = t; } }
-        if (SMOOTH[P.m]) {   // N348: a cloth's folds shade smooth (worldUV maps it after)
-          g.deleteAttribute("normal"); g.deleteAttribute("uv"); const s = mergeVertices(g, 0.001); g.dispose(); s.computeVertexNormals(); return s; }
+        if (SMOOTH[P.m] || P.sm) {   // N348: a cloth's folds shade smooth (worldUV maps it after); N378: round tubes and rounded bars too
+          g.deleteAttribute("normal"); g.deleteAttribute("uv"); const s = mergeVertices(g, 0.001); g.dispose(); s.computeVertexNormals();
+          if (P.sm) s.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(s.attributes.position.count * 2), 2));   // merged with the material's boxes
+          return s; }
         return g; };
       for (const P of F.prisms) { const r = lid(P.t); add(r ? lgOf(r) : cur, P.m, prismGeo(P)); }   // N349: a light's profiles in its group too (the Annuschka's bar hid with it)
       for (const L of F.lathes || []) { const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
