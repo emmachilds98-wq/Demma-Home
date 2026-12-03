@@ -37,3 +37,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.31** (3 Dec 2026): The phone's first picture builds fewer shaders: the gardens share the house's
 - **V5.32** (3 Dec 2026): The hall's lights checked against their shops; the lights, shoe racks, mirror and bench drawn finer
 - **V5.33** (3 Dec 2026): The PC's landing and the HD whole house back inside the speed budget
+- **V5.34** (3 Dec 2026): The taps check waits until the plant stand is clear of the drinks cabinet
