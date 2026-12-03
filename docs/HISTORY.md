@@ -559,3 +559,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.23** (2 Dec 2026): the hall light card shows just its three lights
 - **V5.24** (2 Dec 2026): one card or panel at a time
 - **V5.25** (2 Dec 2026): the hall's pole light across the whole hall, ceilings white unless you pick a colour
+- **V5.26** (3 Dec 2026): Main's browser checks mostly green again: the page parses, the whole house draws far less
