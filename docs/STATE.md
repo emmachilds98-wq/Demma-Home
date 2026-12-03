@@ -3,7 +3,7 @@
 Rewritten (not appended) by the lead at merge (N249; a row's PR leaves it alone), under 150 lines, a line a feature. What happened when is in `docs/HISTORY.md`;
 where each feature's code lives and what the threads learned is in `docs/NOTES.md`. The client's rules: `CLAUDE.md`.
 
-**Version:** V5.28 (3 Dec 2026): The hall's light bar is one long pole from the front door to the living room
+**Version:** V5.29 (3 Dec 2026): The house's own pine floorboards, restored, as a floor option in every room
 Earlier versions: `docs/HISTORY.md`. The version shows faintly by "Home Plan" top left and in Plan as a refresh button ("V4.129 ↻"): on the home-screen app, tap it to get the newest.
 
 **Work from:** `docs/HANDOVER.md` "Next team: the plan to finish". Done on 27 Nov: main's speed budget (V4.122, Gardens' pieces joined) and the seven S1/S2/S5 stream PRs (V4.123–V4.129: N324, N326, N263, N321, N322, N320, N323). The stairs walk fixed (N347). Next: the leftovers (N327's last empty catches, N328's last store uses, N329, N330, N339). S7 options (N340–N344) wait for Emma.
@@ -76,7 +76,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the tapestry or down (N373).
 - Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
-- The artex finer and softer (V3.76). Floors and tiles made here: laminate planks, marble, metro, herringbone, LVT, porcelain.
+- The artex finer and softer (V3.76). Floors and tiles made here: laminate planks, marble, metro, herringbone, LVT, porcelain, the house's own pine boards restored (N372, a Floors option in every room).
 - Doors' painted grain, gloss brush strokes, uPVC's peel. Frosted glass glows by day. Mirrors reflect the room in HD standing still.
 - Room views sit on the page's cream, not black.
 - Outside: a real sky with soft cloud (V3.92) that fades into the haze at the horizon, so the ground has no hard edge (V4.6), a patchwork lawn that evens out far off (V4.19), the back garden as its photos, trees with crowns darker inside and their bark (V4.19), a stand-in street out front

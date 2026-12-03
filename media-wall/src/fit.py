@@ -1336,6 +1336,11 @@ SOURCES["upfloors"] = ("Upgrade floors (Nov 2026; N56 draws them to these sizes,
                        "Van Gogh about £33 a m²; Concept Tiles, Evolution Stone porcelain 1200 × 600, £60–64 a m² (concepttiles.co.uk). "
                        "Laid costs add a fitter's (E)")
 ORDER.append("upfloors")
+SOURCES["pineold"] = ("The house's own floorboards restored (N372; an option to look at): Emma's photos under the carpet (2 Dec 2026) show narrow "
+                      "pine boards, about 10 cm (E, from the photos), square-edged, nailed over joists; drawn sanded and lacquered. Cost a m²: sanding and "
+                      "3 coats of clear lacquer from £14 (sandingfloor.co.uk/price-list), floor sanding £25 (kensington-floor-sanding.co.uk/prices), "
+                      "gaps filled and a board or two replaced on top: about £15–35 (E); the boards are there already")
+ORDER.append("pineold")
 SOURCES["windress"] = ("Window dressings (N227, read 23 Nov 2026; each window's own, options to look at, a rough cost a window): curtains as the "
                        "living room's (Dunelm, pencil pleat on a pole), £30–100; a roller blind: IKEA TRETUR block-out roller blind 100 × 195, "
                        "£45 (ikea.com/gb/en/p/tretur-block-out-roller-blind-light-grey-60380460), £25–90 by size and fabric; a Roman blind: "
