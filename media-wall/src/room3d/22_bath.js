@@ -8,7 +8,7 @@ const TILE_STYLES = [["metro", "White metro", 15, 7.5, "#f1f0ec", 0.5, 0, 23], [
   ["gsage", "Sage glass", 60, 75, "#95a38a", 0, 2, 231], ["gcream", "Cream glass", 60, 75, "#ebe3cf", 0, 2, 200], ["gblack", "Black glass", 60, 75, "#1e1f21", 0, 2, 178]];   // key, name, W × H cm, face, bond, handmade (2: a glass panel, the kitchen's), £ a m² (fit.SOURCES n225tiles, n224glass)
 const tileStyles = room => TILE_STYLES.filter(q => q[6] !== 2 || room === "kitchen");
 const TILE_GROUT = [["white", "White", "#ecebe6"], ["grey", "Grey", "#a3a29d"], ["charcoal", "Charcoal", "#4a4b4d"]], TILE_FIT = [20, 50], TILE_BAG = [10, 11];   // a tiler £ a m²; a bag of grout
-const TILE_TEX = {}, TILE0 = new WeakMap();   // the drawn maps by tile, grout and material; each material's own (not in userData: three copies that as JSON)
+const TILE_TEX = new Map(), TILE0 = new WeakMap();   // the drawn maps by tile, grout and material; each material's own (not in userData: three copies that as JSON)
 const tileOk = (room, k, v) => !!TILE_ROOMS[room] && (k === 90 ? tileStyles(room).some(([q]) => q === v) : k === 91 && TILE_GROUT.some(([q]) => q === v));
 function tileOf(room) { const st = tileStyles(room).find(([q]) => q === finGet(room, 90)); return st ? { st, g: TILE_GROUT.find(([q]) => q === finGet(room, 91)) || TILE_GROUT[0] } : null; }
 function tileAt(hit) {   // a tap on the tiles: their room's card
@@ -27,7 +27,7 @@ function tileUps(room, add) {   // Changes: the tiles by their area (+10% for cu
 /* a square of whole tiles about 60 cm a side, drawn at the tile's size as build_textures.tiles draws the plan's: the grout 2 mm and sunk,
    each tile's glazed edge rounded and a hair its own shade and level; the handmade ones wavier and more mottled */
 function tileTex(st, g, hk) {
-  const key = `${st[0]}.${g[0]}.${hk}`; if (TILE_TEX[key]) return TILE_TEX[key];
+  const key = `${st[0]}.${g[0]}.${hk}`, had = TILE_TEX.get(key); if (had) { TILE_TEX.delete(key); TILE_TEX.set(key, had); return had; }   // N259: the last used last
   const [, , tw0, th0, face, bond, hand] = st, glass = hand === 2, tw = glass ? 60 : tw0, th = glass ? 60 : th0, n = Math.max(1, Math.round(60 / tw)), span = n * tw, rows = Math.round(span / th);
   const px = SMALL ? 512 : 1024, cm = span / px, gw = glass ? 0.04 : 0.1, bev = hand ? 0.3 : 0.12, hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), F = hex(face), G = hex(g[2]);
   let s = 9 + st[0].length * 31; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -49,7 +49,7 @@ function tileTex(st, g, hk) {
     nrm[q] = (-gx / l + 1) * 127.5; nrm[q + 1] = (gy / l + 1) * 127.5; nrm[q + 2] = (1 / l + 1) * 127.5; nrm[q + 3] = 255; }
   const rep = ((houseTex(hk) || {}).size || [0.6, 0.6]).map(v => v * 100 / span);   // the photo's metres a repeat over the pattern's
   const tex = (a, srgb) => { const t = canvasTex(px, px, gc => gc.putImageData(new ImageData(a, px, px), 0, 0), srgb); t.repeat.set(rep[0], rep[1]); return t; };
-  return (TILE_TEX[key] = { map: tex(col, true), normalMap: tex(nrm, false), roughnessMap: tex(rgh, false) });
+  const T2 = { map: tex(col, true), normalMap: tex(nrm, false), roughnessMap: tex(rgh, false) }; TILE_TEX.set(key, T2); return T2;
 }
 function tileApply() {   // each tiled room's material: her tiles' maps, or its own (only the maps it has: no new program)
   if (!HMATS || !FIN.mat3) return;
@@ -58,6 +58,9 @@ function tileApply() {   // each tiled room's material: her tiles' maps, or its 
     const o = TILE0.get(m), q = !finHeld && tileOf(room), T = q && tileTex(q.st, q.g, hk);
     for (const f of ["map", "normalMap", "roughnessMap"]) if (o[f]) m[f] = T ? T[f] : o[f];
     m.roughness = T && o.roughnessMap ? 1 : o.roughness; }
+  // N259: the maps on show and the two last tried kept (each up to 12 MB), the rest let go
+  const live = new Set(Object.values(TILE_ROOMS).map(hk => (HMATS[hk] || FIN.mat3(hk) || {}).map)); let spare = 0;
+  for (const [k, T] of [...TILE_TEX].reverse()) if (!live.has(T.map) && ++spare > 2) { TILE_TEX.delete(k); Object.values(T).forEach(t => t.dispose()); }
   dirty();
 }
 function tileSet(room, style, grout) {   // her tile (null: the plan's, its grout with it), a grout with it

@@ -7,6 +7,12 @@ const CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e3), new THREE.Plane(
 const clipMat = m => { m.clippingPlanes = CLIP; m.clipIntersection = true; m.clipShadows = true; return m; };
 const glassLive = m => { if (m.transmission > 0) { m.userData.trans = m.transmission; m.transmission = 0; } return m; };   // no live transmission (it draws the room twice a frame); still() puts it back for saved pictures
 const reg = m => (MATS.push(clipMat(glassLive(grassy(m)))), m);
+/* N259: a dropped piece's materials let go two frames on (its rebuild holds the shaders by then): those nothing in the scene uses leave MATS and the GPU */
+function retire(mats) {
+  if (mats.size) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const used = new Set(); scene.traverse(o => [].concat(o.material || []).forEach(m => used.add(m)));
+    for (const m of mats) if (!used.has(m) && !m.userData.keep) { const i = MATS.indexOf(m); if (i >= 0) MATS.splice(i, 1); m.dispose(); } }));
+}
 /* N22: every lawn without its repeat: a slow patchwork picks the photo or its larger turned copy, a slower one shades it; one
    program ("grass"). N173: further off, the photo's average under a slower tone still */
 function grassy(m) {
