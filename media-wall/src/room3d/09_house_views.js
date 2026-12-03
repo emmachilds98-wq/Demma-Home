@@ -416,6 +416,14 @@ function applyFloors() {
         WELL.eye = null; }
     }
   }
+  if (INSIDE() && R.HOUSE3.rooms && WHOLE) {   // N376: a real card draws it all, the living room from upstairs only where seen down the stairwell
+    const rid = VIEW_ROOM[S.view], rr = R.HOUSE3.rooms[rid], bb = new THREE.Box3();   // (each draw from the eye; the shadows and lights keep it)
+    if (rr && String(rr[4]) === "260" && (rid === "landing" || roomSees([rid]).has("landing"))) { scene.updateMatrixWorld();
+      scene.children.forEach(o => { if (o !== houseG && o !== garden3d && o !== lightRig && !o.isLight && o !== view) o.traverse(m => {
+        if ((m.isMesh || m.isPoints || m.isLine) && !m.isInstancedMesh) { const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox();
+          if (inLiving(bb.copy(g.boundingBox).applyMatrix4(m.matrixWorld))) WELL.list.push(m); } }); });
+      WELL.eye = null; }
+  }
   if (houseG && R.HOUSE3 && S.view === "livstand") {   // standing in the living room with its door open: the ground floor through it
     /* looking up the stairs, the landing and its ceiling; the floors cut away below the landing over the room */
     const open = doorOpen(HPARTS["door.living_door"]); houseG.visible = true;

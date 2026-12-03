@@ -630,9 +630,9 @@ function buildIdeas() {
     for (const [k, tiers] of Object.entries(PRESETS)) {
       const fg = CASE_FILLS[k] = new THREE.Group();
       tiers.forEach((t, i) => TIER[t](fg, bases[i], tops[i] - bases[i], i));
-      fg.visible = k === "collect"; g.add(fg);
+      mergeStatic(fg); fg.visible = k === "collect"; g.add(fg);   // each fill one draw a material (it was 49 draws, seen from the landing too)
     }
-    shell.add(g); }
+    mergeStatic(g); shell.add(g); }
   { const g = IDEA_G.glass = new THREE.Group(); shell.add(g); lazyVis(g, () => { const GL = I.glass, [wx0, wx1] = GL.x, wz = R.WINDOW_Z, mid = (wx0 + wx1) / 2;   // 2. glass plant shelves across the window's reveal, on studs and a slim rod from the head
     for (const y of GL.ys) {
       ibox(g, wx0, y - GL.t, wz - GL.d, wx1 - wx0, GL.t, GL.d - 0.5, glassM, false);
