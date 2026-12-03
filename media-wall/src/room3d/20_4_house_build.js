@@ -189,7 +189,7 @@ function buildHouse() {
         if (SMOOTH[P.m]) {   // N348: a cloth's folds shade smooth (worldUV maps it after)
           g.deleteAttribute("normal"); g.deleteAttribute("uv"); const s = mergeVertices(g, 0.001); g.dispose(); s.computeVertexNormals(); return s; }
         return g; };
-      for (const P of F.prisms) add(cur, P.m, prismGeo(P));
+      for (const P of F.prisms) { const r = lid(P.t); add(r ? lgOf(r) : cur, P.m, prismGeo(P)); }   // N349: a light's profiles in its group too (the Annuschka's bar hid with it)
       for (const L of F.lathes || []) { const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
         g.scale(L.s[0], 1, L.s[1]); const c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); const r = lid(L.t); add(r ? lgOf(r) : cur, L.m, g); }
       for (const [g, o] of acc) for (const [mk, geos] of Object.entries(o)) { const me = put(g, geos, mat3(mk)); if (me && g === cur) me.userData.fm = fk; }

@@ -422,7 +422,7 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home { display: none; }   /* the house: Out
 .r3d-pegghost b { font: 600 13px Figtree, system-ui, sans-serif; color: var(--ink); background: var(--cream); border-radius: var(--r-pill); padding: 3px 10px; white-space: nowrap; box-shadow: var(--shade); }
 .r3d-pegghost b:empty { display: none; }
 @media (max-width: 899px) { .r3d-peg { right: 12px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 100px); width: 48px; height: 48px; } .r3d.tools-open .r3d-peg { display: none; } }
-body.bare .r3d-peg, .r3d.editing .r3d-peg { display: none; }
+body.bare .r3d-peg, .r3d.editing .r3d-peg, .r3d.standing .r3d-peg { display: none; }
 /* V3.56 (N117): a thin ring, not a grey disc over the picture; the knob shows only while held, a small dot marks the middle */
 .r3d-stick { position: fixed; left: 16px; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 96px); z-index: var(--z-float); width: 112px; height: 112px; border-radius: 50%;
   border: 2px solid color-mix(in oklab, var(--cream) 85%, transparent); box-sizing: border-box; box-shadow: 0 0 0 1px rgba(0,0,0,.14), inset 0 0 0 1px rgba(0,0,0,.10);
@@ -534,7 +534,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 @media (max-width: 599px) { .r3d-theirs { top: 118px; } }
 .r3d-theirs.r3d-hist { top: auto; left: auto; right: 16px; transform: none; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px); padding: 6px; }   /* N263: Undo · Redo after a change, over the dock's right end */
 .r3d-hist button:disabled { opacity: .45; cursor: default; }   /* under the floors, clear of the stick and the toasts (at the foot on a phone) */
-@media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist { display: none; } }   /* a card open on a phone: its buttons, not Undo over them (the taps check) */
+@media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist, body:has(.r3d-toast.act:not([hidden])) #r3d-hist { display: none; } }   /* a card open on a phone: its buttons, not Undo over them (the taps check) */
 .r3d-nudge { display: inline-flex; gap: 2px; } .r3d-nudge button { min-width: 36px; padding-left: 0; padding-right: 0; }
 .r3d-nudge[hidden] { display: none; }
 @media (pointer: coarse), (max-width: 599px) {   /* N285: a phone by its width too */

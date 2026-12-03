@@ -246,7 +246,7 @@ function syncButtons() {
   qsa("[data-decor]").forEach(b => { const [k, v] = b.dataset.decor.split(":"); b.setAttribute("aria-pressed", String(S.decor[k] === v)); });
   qs("#r3d-custom").value = lookWall === "all" ? S.custom : chHex("w:" + lookWall);
   qsa("[data-paintcustom]").forEach(b => b.setAttribute("aria-pressed", String(lookWall === "all" ? S.paint === "custom" && S.custom.toLowerCase() === b.dataset.paintcustom.toLowerCase() : wh === b.dataset.paintcustom.toLowerCase())));
-  if (S.ceil !== "match" && qs("#r3d-ceil")) qs("#r3d-ceil").value = S.ceil;
+  if (/^#[0-9a-f]{6}$/i.test(S.ceil) && qs("#r3d-ceil")) qs("#r3d-ceil").value = S.ceil;
   if (/^#[0-9a-f]{6}$/i.test(S.hceil || "") && qs("#r3d-hceil")) qs("#r3d-hceil").value = S.hceil;
   if (S.skirt !== "match" && qs("#r3d-skirt")) qs("#r3d-skirt").value = S.skirt;
   const warmWord = w => w < 25 ? "candle" : w < 45 ? "warm" : w <= 55 ? "warm white" : w < 80 ? "soft white" : "neutral";

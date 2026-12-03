@@ -5,9 +5,9 @@ let finScope = "room", finHeld = null, livHeld = null;
 /* N5 (F8): the living room on the house's rows, its colours where its Look keeps them: 0-3 walls, 4 ceiling, 11-16 its six named walls,
    17 the skirting, door and frame; so schemes, Undo, Copy, Paste and Send carry it */
 const LIVR = "living", LIV_W = WALLS.map(([k]) => k), LIV_HEX = /^#[0-9a-f]{6}$/i;
-const livChanged = () => S.paint !== DEF.paint || Object.keys(S.walls).length > 0 || S.ceil !== "match" || S.skirt !== "match" || S.decor.rug !== DEF.decor.rug || S.decor.curtains !== DEF.decor.curtains;
+const livChanged = () => S.paint !== DEF.paint || Object.keys(S.walls).length > 0 || S.ceil !== DEF.ceil || S.skirt !== "match" || S.decor.rug !== DEF.decor.rug || S.decor.curtains !== DEF.decor.curtains;
 function livRow() {
-  const o = {}, h = paintHex(); [0, 1, 2, 3].forEach(s => o[s] = h); if (LIV_HEX.test(S.ceil)) o[4] = S.ceil; if (LIV_HEX.test(S.skirt)) o[17] = S.skirt;
+  const o = {}, h = paintHex(); [0, 1, 2, 3].forEach(s => o[s] = h); if (S.ceil !== DEF.ceil) o[4] = LIV_HEX.test(S.ceil) ? S.ceil : h; if (LIV_HEX.test(S.skirt)) o[17] = S.skirt;
   LIV_W.forEach((k, i) => { if (LIV_HEX.test(S.walls[k] || "")) o[11 + i] = S.walls[k]; }); if (S.decor.rug !== DEF.decor.rug) o[18] = S.decor.rug; if (S.decor.curtains !== DEF.decor.curtains) o[19] = S.decor.curtains; return o;
 }
 function livBase(hex) {   // the walls' paint: one of the paints by its key, else your own colour; none: the plan's (pale mint)
@@ -15,11 +15,11 @@ function livBase(hex) {   // the walls' paint: one of the paints by its key, els
   if (!hex) S.paint = DEF.paint; else if (k) S.paint = k; else { S.paint = "custom"; S.custom = hex; }
 }
 function livSet(o) {   // a row back into the living room's own Look (none: it stays as it is)
-  if (!o) return; livBase([0, 1, 2, 3].map(s => o[s]).find(Boolean)); S.ceil = o[4] || "match"; S.skirt = o[17] || "match"; S.walls = {};
+  if (!o) return; livBase([0, 1, 2, 3].map(s => o[s]).find(Boolean)); S.ceil = o[4] || DEF.ceil; S.skirt = o[17] || "match"; S.walls = {};
   LIV_W.forEach((k, i) => { if (o[11 + i]) setWall(k, o[11 + i]); }); S.decor.rug = o[18] || DEF.decor.rug; S.decor.curtains = o[19] || DEF.decor.curtains; applyDecor(); repaint(); syncButtons(); updateCaption();
 }
 function livFin(slot, hex, one) {   // one surface of the living room to a colour (null: as the plan has it)
-  if (slot === 4) S.ceil = hex || "match"; else if (slot === 17) S.skirt = hex || "match";
+  if (slot === 4) S.ceil = hex || DEF.ceil; else if (slot === 17) S.skirt = hex || "match";
   else if (one && slot >= 11) setWall(LIV_W[slot - 11], hex || "match"); else { livBase(hex); S.walls = {}; }
   repaint(); syncButtons(); updateCaption();
 }
@@ -179,7 +179,8 @@ const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pr
 const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
   const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
-  return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", [["", "The plan's"], ...FIN_FITS.filter(([v]) => hall || !FIT_OPT.has(v))], now, "Light fitting")
+  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
+  return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
     + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "");
 }

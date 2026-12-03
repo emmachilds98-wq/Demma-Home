@@ -364,7 +364,7 @@ if (!COARSE) { addEventListener("keydown", e => { if (/^(Key[WASDQE]|Arrow)/.tes
   addEventListener("mousemove", e => { if (!root.classList.contains("keyed")) return; const r = STICK.getBoundingClientRect();
     if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < 170) root.classList.remove("keyed"); }); }
 function syncStick() {
-  const on = GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand"; STICK.hidden = !(COARSE && S.view !== "house" || on); root.classList.toggle("walking", on && COARSE);   // the stick on touch in a room or a view (N365: not over the whole house or a floor: a drag moves the map there); N331: on a computer only once you walk
+  const on = GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand"; STICK.hidden = !(COARSE && S.view !== "house" || on); root.classList.toggle("walking", on && COARSE); root.classList.toggle("standing", on);   // N368: standing, the figure steps aside   // the stick on touch in a room or a view (N365: not over the whole house or a floor: a drag moves the map there); N331: on a computer only once you walk
   if (on && !WALK.hinted) { WALK.hinted = true;   // N117: once on a device again, and short (V2.42 had it each visit)
     const seen = store.raw("demma-walkhint") === "1"; store.put("demma-walkhint", "1");
     if (!seen) setTimeout(() => toast(COARSE ? "Stick to walk, drag to look" : "W A S D to walk, drag to look"), 700); }
@@ -473,7 +473,7 @@ function startWalk() {                      // a walk key in a room's In it: sta
 }
 /* the figure: drag it over the house, a ring and the room's name show where it would put you down, let go to stand there */
 const PEG = document.createElement("button"); PEG.type = "button"; PEG.className = "r3d-peg"; PEG.id = "r3d-peg";
-PEG.innerHTML = '<span class="ms" aria-hidden="true">person</span><span class="t" aria-hidden="true">Be there</span>'; PEG.title = "Drag me to where you want to stand";
+PEG.innerHTML = '<span class="ms" aria-hidden="true">person</span><span class="t" aria-hidden="true">Be there</span>'; PEG.title = "Tap to stand in it, or drag me to where you want to stand";
 PEG.setAttribute("aria-label", "Drop in: drag the figure onto the house to stand there"); root.append(PEG);
 const PEGM = { id: null, moved: false, x0: 0, y0: 0, s: null, ghost: null, ring: null };
 let pegRaf = 0, pegEv = null;
@@ -501,12 +501,16 @@ PEG.addEventListener("pointermove", e => {
 });
 PEG.addEventListener("pointerup", e => {
   if (e.pointerId !== PEGM.id) return; PEGM.id = null;
-  if (!PEGM.moved) { toast("Drag the figure onto the house to stand there"); return; }
+  if (!PEGM.moved) { pegTap(); return; }
   if (PEGM.ghost) pegShow(e, true); const sp = PEGM.s; pegEnd();
   if (sp) goStand(sp.x, sp.fy, sp.z); else toast("Drop it on a room's floor");
 });
 PEG.addEventListener("pointercancel", e => { if (e.pointerId === PEGM.id) { PEGM.id = null; pegEnd(); } });
-PEG.addEventListener("click", e => { if (e.detail === 0) toast("Drag the figure onto the house to stand there, or double-click a floor"); });   // from the keyboard
+PEG.addEventListener("click", e => { if (e.detail === 0) pegTap(); });   // from the keyboard
+function pegTap() {   // N368: a tap stands you in the room you're looking at, or walks in at the front door over the house; a drag still drops you anywhere
+  const st = qs('#r3d-rmode:not([hidden]) [data-rmode="stand"]');
+  if (st) st.click(); else if (S.view === "house") goRoom("hall"); else toast("Drag the figure onto the house to stand there");
+}
 function walk(kind, k = 1) {        // about 15 cm a press on the floor plane; turns 10°; up and down 10 cm; k < 1 while a button's held
   if (GS.tween) return;
   if (!houseG && R.HOUSE && walking()) { buildHouse(); reshadow(); applyFloors(); }   // as walkTick

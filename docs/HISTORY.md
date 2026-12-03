@@ -554,3 +554,9 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **V5.18** (2 Dec 2026): on a phone, Undo no longer covers a card's buttons
 - **V5.19** (2 Dec 2026): a new version reaches the site straight away, not through a queue
 - **V5.20** (2 Dec 2026): the app picks up a new version by itself when you open it
+- **V5.21** (2 Dec 2026): picking another hall light takes the old one away
+- **V5.22** (2 Dec 2026): the Be there figure answers a tap
+- **V5.23** (2 Dec 2026): the hall light card shows just its three lights
+- **V5.24** (2 Dec 2026): one card or panel at a time
+- **V5.25** (2 Dec 2026): the hall's pole light across the whole hall, ceilings white unless you pick a colour
+- **V5.26** (3 Dec 2026): Main's browser checks mostly green again: the page parses, the whole house draws far less

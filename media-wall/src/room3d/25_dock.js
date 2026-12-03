@@ -64,5 +64,6 @@ root.addEventListener("click", e => {   // the panels' This room buttons: View's
 if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups (N366: the one way in, with the dock's Garden)
   const b = e.target.closest("[data-hereix]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); ixOpen(b.dataset.hereix);
 }, true);
-window.addEventListener("demma-tools", () => { const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
+window.addEventListener("demma-tools", e => { if (e.detail && GS.actId) closeAct();   // N369: one at a time: a panel opening closes the card (it already did the other way)
+  const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
 dockSync();
