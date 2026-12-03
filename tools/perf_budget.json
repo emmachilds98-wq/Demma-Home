@@ -25,7 +25,7 @@
   },
   "iphone": {
    "first_visit_mb": 15.0,
-   "shaders_first": 44,
+   "shaders_first": 60,
    "draws_house": 222,
    "draws_living": 273,
    "draws_landing": 239,
@@ -33,7 +33,7 @@
   },
   "rtx": {
    "first_visit_mb": 15.0,
-   "shaders_first": 44,
+   "shaders_first": 60,
    "draws_house": 222,
    "draws_living": 410,
    "draws_landing": 249,
