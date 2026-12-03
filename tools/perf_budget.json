@@ -1,5 +1,5 @@
 {
- "_": "The speed budget (each path's draws, shaders, MB, ms) the browser checks hold to; why each number is what it is: docs/HISTORY.md, 'The speed budget's note'.",
+ "_": "The speed budget (each path's draws, shaders, MB, ms) the browser checks hold to; why each number is what it is: docs/NOTES.md section 3, 'The speed budget's note'.",
  "files": {
   "page_mb": 2.25,
   "three_mb": 0.78,

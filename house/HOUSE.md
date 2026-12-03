@@ -156,6 +156,9 @@ the dormer stops, the pitched roof comes into bedroom 2 as a sloping ceiling (th
 
 The living room measured: 467 wide along the window, 347 from the window to the alcove's back wall, ceiling 235 (cm; the client's sketch).
 
+**Under the carpet** (the client's photos, 2 Dec 2026; taken in 2021, kept out of the repo): the original narrow pine floorboards, about
+10 cm wide (E), square-edged and nailed, worn and paint-spattered, on the landing and upstairs. Shown restored as a Floors option (N372).
+
 ## The living room, measured (the client's sketch, `media-wall/inputs/room_sketch_accurate_mm.png`; it overrides every earlier guess)
 
 The window wall is north, the media wall south (shared with the hall and the garage); the TV alcove at the east end, the stairs box and
@@ -437,8 +440,8 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
   picture), a short leg up to the ceiling at the far end, on its middle step. N370 (Emma, 2 Dec: "the source long pole light that would go
   across the whole hall"): in its 300 cm length, straight down the corridor from the plate to just short of the living room's door (287 drawn, E). The hall's socket (Emma, 2 Dec): on the party wall to the right of the bench and the
   mirror, by the stairs.
-  Options beside it (N349, not picked): Paulmann CorDuo cup spots on a cable down the corridor, the Purry Home turning light bar (on
-  the point moved to the hall's middle), and a lamp: a paper lantern or a cordless lamp on the bench's tall cube, or a wall light.
+  Options beside it (N349, not picked): Paulmann CorDuo cup spots on a cable down the corridor, the Purry Home turning light bar (N373: one long
+  pole the hall's length, its strip turned up the ceiling), and a lamp: a paper lantern or a cordless lamp on the bench's tall cube, or a wall light.
 - **The hall's shoe storage (the client, 27 Nov):** from the living room looking at the front door, a tall wooden shoe cabinet left of
   the door; on the right (party) wall from the front corner a black plastic shoe rack, its long side along the wall, then the shoe bench
   you can sit on (a cube, a padded seat, a taller cube) with the mirror over its far end. Sizes are estimates until measured. **2 Dec

@@ -78,9 +78,10 @@ def main(argv):
     git("commit", "-qam", f"{row} (claimed)\n\nClaimed with tools/claim.py on {branch}.")
     git("push", "-q", "-u", "origin", branch)
     if shutil.which("gh"):
-        r = subprocess.run(["gh", "pr", "create", "--draft", "--base", "main", "--head", branch, "--title", f"{row} (claimed)",
-                            "--body", f"Claims {row} (docs/REAL_PLAN.md). The row is built on this branch; this PR becomes its PR."],
-                           cwd=ROOT, capture_output=True, text=True)
+        # N375: REST, not `gh pr create` (GraphQL, which cloud sessions refuse)
+        r = subprocess.run(["gh", "api", f"repos/{repo_slug()}/pulls", "-f", "base=main", "-f", f"head={branch}", "-f", f"title={row} (claimed)",
+                            "-F", "draft=true", "-f", f"body=Claims {row} (docs/REAL_PLAN.md). The row is built on this branch; this PR becomes its PR.",
+                            "--jq", ".html_url"], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0:
             print(f"{row} claimed: {r.stdout.strip()}"); return 0
         print(f"pushed {branch}, but gh couldn't open the PR ({r.stderr.strip()[:120]})")

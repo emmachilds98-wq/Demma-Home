@@ -119,7 +119,7 @@ take one out (to `docs/HISTORY.md`) when they change their mind.
   you deem would fit and make sense to have furniture and design any bespoke furniture needed to fit our design if you can't find
   available furniture. This upgrade should make priority to make design and suggestion better." → REAL_PLAN section 34 (N286–N292).
 - "another team is going to build it from another session so make sure the repo has everything they will need" → HANDOVER's Now,
-  NOTES section 5 ("Section 34 ... where to start").
+  `docs/archive/NOTES_done_rows.md` ("Section 34 ... where to start").
 - The phone (24 Nov): "Share can be in settings and you should refurb the whole button and card structure" → N285, done V4.82.
 
 ## Where each round's plan was, in the client's words (moved from CLAUDE.md by N250)
@@ -138,4 +138,4 @@ The sections up to 28 are now in `docs/archive/REAL_PLAN_1-28.md`; the old plans
 - **The handover after the full upgrade (client, 21 Nov 2026: "stop working here and summarise where we are and any remaining plans in the github repo"):** `docs/HANDOVER.md` "Now", then `docs/REAL_PLAN.md` section 25 (N201–N206, in order; N201 needs Emma).
 - **Emma's review on the PC (client, 21 Nov 2026: the mouse look, floors, the stairwell, the ivy, storage and displays):** `docs/REAL_PLAN.md` section 26 (N207–N212), before section 25.
 - **Customisation (client, 21 Nov 2026: "first her own colours for any wall, and swapping and adding furniture per room"):** `docs/REAL_PLAN.md` section 27 (N213–N222, in her order; its questions for Emma first).
-- **2 Dec 2026, the hall's light options (N349):** the cable spots are Paulmann's CorDuo Cup Basic Set, 5 cups (94465); the light bar's "4 m" is 4 m of strip in all (the small 43 × 37 frame). Still options: none picked over the Annuschka.
+- **2 Dec 2026, the hall's light options (N349):** the cable spots are Paulmann's CorDuo Cup Basic Set, 5 cups (94465); the light bar's "4 m" is 4 m of strip in all (the small 43 × 37 frame). Still options: none picked over the Annuschka. Later (N373): the light bar is one long pole from the front door end to the living room, not a frame.

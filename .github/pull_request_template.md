@@ -14,5 +14,5 @@
 ## The plan
 
 - The row in docs/REAL_PLAN.md: (N-number, now "Done" or what's left)
-- VERSION, HISTORY and STATE: by `tools/ship.py` at merge, not by hand
+- STATE: its lines for what changed. VERSION and HISTORY: by `tools/ship.py` at merge, not by hand
 - `python3 house/privacy_check.py` passes

@@ -5,15 +5,18 @@ python3 tools/ship.py "one line, in the client's words" [--pr N] [--version 5.00
 
 1. Merge origin/main into the branch (a conflict only in the version lines takes main's; any other stops: fix it, commit, run again).
 2. The next free version: main's VERSION + 0.01 (4.62 → 4.63).
-3. VERSION; one HISTORY line; STATE's version line (the current version only); HANDOVER's two "start here" headings.
+3. VERSION and one HISTORY line (N375: nothing else, so no other doc's line clashes between branches).
 4. checks.py --quick and privacy_check.py; stops if either fails.
-5. One commit "V4.63: words", pushed; then the branch's PR merged with gh (--pr, or the open PR for this branch). If main moved
-   meanwhile, it starts again (up to 3 times). Without gh it prints what's left to do.
+5. One commit "V4.63: words", pushed; then the branch's PR (--pr, or the open PR for this branch) marked ready and merged through
+   `gh api` (REST: cloud sessions refuse `gh pr`). If main moved meanwhile, it starts again (up to 3 times). Without gh it prints
+   what's left to do.
 PR titles and branch names name the row (N248), never a version."""
 import datetime, pathlib, re, shutil, subprocess, sys
 
+from claim import repo_slug
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-LINES = {"VERSION", "docs/HISTORY.md", "docs/STATE.md", "docs/HANDOVER.md"}   # what only ship.py writes
+LINES = {"VERSION", "docs/HISTORY.md"}   # what only ship.py writes
 
 
 def run(*a, check=True):
@@ -42,12 +45,25 @@ def write_lines(v, words):
     (ROOT / "VERSION").write_text(v + "\n")
     hist = ROOT / "docs/HISTORY.md"
     hist.write_text(hist.read_text().rstrip() + f"\n- **{lab}** ({when}): {words}\n")
-    st = ROOT / "docs/STATE.md"
-    st.write_text(re.sub(r"(?m)^\*\*Version:\*\* .*$", lambda m: f"**Version:** {lab} ({when}): {words}", st.read_text(), count=1))
-    ho = ROOT / "docs/HANDOVER.md"
-    t = re.sub(r"(?m)^(# Handover|## Now) \([^)]*: start here\)", lambda m: f"{m.group(1)} ({when}, {lab}: start here)", ho.read_text(), count=2)
-    ho.write_text(t)
     return lab
+
+
+def merge_pr(pr, branch):
+    """N375: the PR marked ready and merged with REST calls only (`gh pr` needs GraphQL, which cloud sessions refuse). None when merged."""
+    slug = repo_slug()
+    if not slug:
+        return "no GitHub remote"
+    if not pr:
+        owner = slug.split("/")[0]
+        pr = run("gh", "api", f"repos/{slug}/pulls?head={owner}:{branch}&state=open", "--jq", ".[0].number", check=False).stdout.strip()
+        if not pr or pr == "null":
+            return f"no open PR for {branch}"
+    for ready in (["gh", "pr", "ready", pr], ["gh", "api", "-X", "POST", f"repos/{slug}/pulls/{pr}/ccr/ready_for_review"]):
+        if run("gh", "api", f"repos/{slug}/pulls/{pr}", "--jq", ".draft", check=False).stdout.strip() != "true":
+            break
+        run(*ready, check=False)
+    r = run("gh", "api", "-X", "PUT", f"repos/{slug}/pulls/{pr}/merge", "-f", "merge_method=merge", check=False)
+    return None if r.returncode == 0 else (r.stdout + r.stderr).strip()
 
 
 def main(argv):
@@ -88,9 +104,9 @@ def main(argv):
         git("push", "-q", "-u", "origin", branch)
         if "--no-merge" in argv or not shutil.which("gh"):
             print(f"{lab} pushed on {branch}: merge its PR now" + ("" if shutil.which("gh") else " (no gh here)")); return 0
-        r = run("gh", "pr", "merge", *([pr] if pr else []), "--merge", check=False)
-        if r.returncode:
-            print(f"{lab} pushed on {branch}, but gh couldn't merge: {r.stderr.strip()[:200]} (main moved? run ship.py again)"); return 1
+        err = merge_pr(pr, branch)
+        if err:
+            print(f"{lab} pushed on {branch}, but gh couldn't merge: {err[:200]} (main moved? run ship.py again)"); return 1
         print(f"{lab} merged from {branch}"); return 0
     print("main kept moving: try again"); return 1
 
