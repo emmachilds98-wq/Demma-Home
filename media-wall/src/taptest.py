@@ -13,6 +13,8 @@ BASE = f"http://127.0.0.1:{srv.server_address[1]}/"
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"]
 PROJ = """([x, y, z]) => { const { camera, THREE } = R3D._dbg; camera.updateMatrixWorld(); const v = new THREE.Vector3(-x / 100, y / 100, z / 100).project(camera);
   const r = document.querySelector('#r3d canvas').getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; }"""
+LAST = [""]   # N371: the last tap, for the error
+CAMQ = "() => { const { camera: c, controls: t } = R3D._dbg; return [c.position.x, c.position.y, c.position.z, t.target.x, t.target.z].map(v => Math.round(v * 100)); }"
 def run(w, h):
     errs = []
     with sync_playwright() as p:
@@ -26,6 +28,8 @@ def run(w, h):
             pg.wait_for_function("""() => { const c = R3D._dbg.camera.position, k = c.x.toFixed(4) + c.y.toFixed(4) + c.z.toFixed(4);
               window.__camn = window.__camk === k ? (window.__camn || 0) + 1 : 0; window.__camk = k; return window.__camn >= 3; }""", polling=400, timeout=20000)   # still for three readings 0.4 s apart: under load frames can be 0.25 s apart
         def settled():   # V1: on a slow CI machine the camera can still be moving after 20 s: tap anyway rather than stop the run
+            try: pg.wait_for_function("() => !R3D._dbg.flying", polling=400, timeout=120000)   # N371: CI's view flight can outlast 20 s (a tap mid-flight hit the plant stand, not the drinks cabinet)
+            except Exception: pass
             try: settle()
             except Exception: print("   (the camera hadn't settled in 20 s)")
         def tap(pt, label):
@@ -40,12 +44,14 @@ def run(w, h):
             vis = pg.evaluate("() => !document.getElementById('r3d-act').hidden")
             t = pg.evaluate("() => document.getElementById('r3d-act-h').textContent") if vis else None
             bs = pg.evaluate("() => [...document.querySelectorAll('#r3d-act .acts button')].map(b => b.textContent)") if vis else []   # v39: Details too
-            print(f"  tap {label} at ({x:.0f},{y:.0f}) -> {t!r} {bs} errs={errs[-3:]}")
+            print(f"  tap {label} at ({x:.0f},{y:.0f}) -> {t!r} {bs} errs={errs[-3:]}"); LAST[0] = f"{label} at {pt} -> ({x:.0f},{y:.0f}), cam {pg.evaluate(CAMQ)}"
             return t
         def press(text):   # v39: a card's buttons past the first three are under Details: open it first
             if pg.evaluate("() => document.getElementById('r3d-act').hidden"): raise RuntimeError(f"no card open to press {text!r} on")
             b = pg.locator("#r3d-act .acts button", has_text=text).first
             if not b.is_visible() and pg.locator("#r3d-act .r3d-actmore summary").count(): pg.locator("#r3d-act .r3d-actmore summary").first.click(); pg.wait_for_timeout(300)
+            if not b.count(): raise RuntimeError(f"no {text!r} on the card: {pg.evaluate('() => document.getElementById(\'r3d-act-h\').textContent')!r} "   # N371: say what was there, not a 2-minute wait
+                                                 f"{pg.evaluate('() => [...document.querySelectorAll(\'#r3d-act .acts button\')].map(b => b.textContent)')}; tapped {LAST[0]}")
             b.click(); pg.wait_for_timeout(900)
         def S(k): return pg.evaluate(f"() => R3D._dbg.S.{k}")
         def press_aria(a):

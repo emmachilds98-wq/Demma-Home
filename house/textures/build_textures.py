@@ -400,6 +400,70 @@ def floors():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
+# N372: the house's own floorboards restored (Emma's photos under the carpet, 2 Dec 2026: narrow pine boards, worn and spattered),
+# drawn as they'd be sanded and lacquered: about 10 cm boards (E, from the photos), long, tight square joints, pale honey pine with its
+# rings (flat-sawn arches and straight runs), a few small knots, the nails filled in rows over 40 cm joists. Made here (no photo):
+# key: (texture's size m, px, board w × l cm)
+PINE_OLD = {"pine_old": (2.4, 1024, (10, 240))}
+
+
+def pine_old():
+    """python3 house/textures/build_textures.py --pine   writes pine_old_map, _nor and _rough.jpg (drawn at twice the size, then halved)"""
+    import numpy as np
+    meta = json.loads((HERE / "textures.json").read_text())
+    oak = np.asarray(Image.open(HERE / "oak_map.jpg").convert("L"), np.float32); sp = oak.shape[0] / 100.0   # the veneer's fibres (ours)
+    for key, (size, px, (bw, bl)) in PINE_OLD.items():
+        rng = np.random.default_rng(372)
+        P = px * 2; cm = size * 100 / P
+        y, x = np.mgrid[0:P, 0:P].astype(np.float32) * cm
+        nr = int(round(size * 100 / bw)); row = np.floor(x / bw).astype(np.int64)
+        off = rng.random(nr) * bl; u = (y + off[row]) % bl; v = x - row * bw              # along the board (its end joint at u = 0), across it
+        def noise(a, b, f, seed):                                                          # smooth value noise along a board, wrapping at its length
+            r = np.random.default_rng(seed); n = max(int(bl * f), 1); g = r.random((nr, n + 1)); g[:, -1] = g[:, 0]
+            t = a / bl * n; i = np.floor(t).astype(np.int64) % n; w = t - np.floor(t); w = w * w * (3 - 2 * w)
+            return g[b, i] * (1 - w) + g[b, i + 1] * w
+        kn, kd = np.zeros_like(x), np.zeros_like(x)                                        # knots: a few, amber to brown, the rings swept round them
+        for b in range(nr):
+            m = row == b
+            for _ in range(rng.poisson(0.9)):
+                ku, kv, kr = rng.random() * bl, rng.uniform(2.5, bw - 2.5), rng.uniform(0.6, 1.5)
+                dd = np.sqrt((((u[m] - ku + bl / 2) % bl - bl / 2) / 1.5) ** 2 + (v[m] - kv) ** 2) / kr
+                kn[m] = np.maximum(kn[m], np.clip(1.4 - dd, 0, 1)); kd[m] += 2.2 * np.exp(-dd ** 2 / 6) * np.tanh((v[m] - kv) / kr)
+        c0 = rng.uniform(-8, 18, nr); k = rng.uniform(0.03, 0.14, nr); u0 = rng.random(nr) * bl   # each board's pith off its middle, its arches
+        du = (u - u0[row] + bl / 2) % bl - bl / 2
+        wob = (noise(u, row, 0.05, 1) - 0.5) * 2.4 + (noise(u, row, 0.3, 2) - 0.5) * 0.4 + kd
+        ph = np.sqrt((v - bw / 2 - c0[row] + wob) ** 2 + 30 + k[row] * np.abs(du) * 6)   # flat-sawn: rings as arches along the board
+        ph = ph / rng.uniform(0.5, 0.85, nr)[row]; ph = ph + 0.35 * np.sin(ph * 0.9 + row)          # rings unevenly spaced
+        ring = ph % 1
+        late = np.clip((ring - 0.7) / 0.16, 0, 1) ** 1.5 * np.clip((1 - ring) / 0.07, 0, 1)    # each ring's darker latewood, soft on the early side
+        fib = oak[((y * 0.7 + row * 37) * sp).astype(int) % oak.shape[0], ((v * 2.2 + row * 13) * sp).astype(int) % oak.shape[1]]
+        fib = (fib - fib.mean()) / (fib.std() or 1)                                         # the fibres' streaks, a few % either way
+        base = np.array([228, 199, 152], np.float32); dark = np.array([186, 134, 80], np.float32)
+        tone = 0.92 + 0.12 * rng.random(nr)[row] + (noise(u, row, 0.08, 3) - 0.5) * 0.07    # a board a shade apart, gently uneven
+        lw = late * (0.55 + 0.25 * rng.random(nr)[row])
+        col = (base * (1 - lw[..., None]) + dark * lw[..., None]) * (tone + fib * 0.025)[..., None]
+        col = col * (1 - 0.5 * kn[..., None] ** 1.3) + np.array([10, -6, -22], np.float32) * kn[..., None]
+        jy = (y % 40) - 20; nail = np.zeros_like(x)                                         # filled nails, two a board over each 40 cm joist
+        for vv in (1.8, bw - 1.8):
+            nail = np.maximum(nail, np.clip(1.3 - np.sqrt(jy ** 2 + (v - vv) ** 2) / 0.22, 0, 1))
+        col = col * (1 - 0.35 * nail[..., None])
+        d = np.minimum(np.minimum(u, bl - u), np.minimum(v, bw - v))                       # to the board's nearest edge (cm)
+        e = np.clip(d / 0.1, 0, 1); col = col * (0.5 + 0.5 * e)[..., None]
+        h = (1 - (1 - e) ** 2) * 0.08 - late * 0.004 - nail * 0.01
+        gy, gx = np.gradient(h, cm)
+        tl = rng.normal(0, 0.014, (nr * 2, 2)); pid = row * 2 + (u < bl / 2)                 # each board a hair off level, cupped a touch
+        gx = gx + tl[pid, 0] + (v / bw - 0.5) * 0.01; gy = gy + tl[pid, 1]
+        nrm = np.dstack([-gx, gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+        r = np.where(e < 1, 0.85, 0.5) + late * 0.05 + kn * 0.1 + (noise(u, row, 0.1, 4) - 0.5) * 0.08   # satin lacquer, the joints matt
+        save = lambda a, n, q, f: Image.fromarray(a).resize((px // f,) * 2, Image.LANCZOS if f == 1 else Image.BOX).save(HERE / f"{key}_{n}.jpg", quality=q, optimize=True)
+        save(np.clip(col, 0, 255).astype("uint8"), "map", 82, 1)
+        save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 2)
+        save((np.clip(r, 0, 1) * 255).astype("uint8"), "rough", 84, 4)
+        meta[key] = dict(asset="made by build_textures.pine_old (drawn)", size=size, url="", licence="ours")
+        print("pine_old", key, nr, "boards")
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+
+
 # V3.35 (N86): the laminate's planks read as planks: Poly Haven's normal map is all but flat, so the joints (its picture's dark 1-2 px lines:
 # a row every 128 px, each row's end joints) are cut into it as a micro-bevelled V (0.6 mm), and each plank laid a hair off level as real
 # boards are (the sheen breaks plank to plank, a step or two of the normal map's 8 bits). Once: textures.json notes it ("seams")
@@ -594,4 +658,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": finishes, "--floors": floors, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": finishes, "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()

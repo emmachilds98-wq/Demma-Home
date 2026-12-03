@@ -327,14 +327,17 @@ HALL_LIGHT = dict(length=287.0, angle=180.0, bars=3, bar=(2.4, 2.4), joint=3.6, 
 # N349 (the client, 2 Dec: the hall's light swapped between three, docs/archive/HALL_LIGHT_OPTIONS_PLAN.md): the two others' set-ups, options only.
 # corduo: Paulmann's CorDuo cable (two wires 16 apart, 10 under the ceiling, Cup spots 58 Ø × 124: 94468) down the corridor's middle,
 # each cup (z, tilt°, toward +x or +z) aimed at what it lights; at about 0.9 of a pendant (five 445 lm, 2700 K lamps, 28758). rotabar:
-# Purry Home's 360° light bar, a 43 × 37 × 6 frame (E: which axis the shop's 43 is) of four strips, on the point moved to the hall's
-# middle (an electrician's hour), turned along the hall, the outer strips 30° out to the walls; 4 m of strip at 100 lm a metre: 0.5.
+# Purry Home's 360° light bar, one long pole (N373); 100 lm a metre: 0.5.
 HALL_LIGHTS = dict(
     corduo=dict(x=345.0, gap=16.0, under=10.0, z=(80.0, 395.0), cups=((105.0, 0.0, "x"), (175.0, 30.0, "x"), (245.0, 30.0, "x"),
                 (320.0, 35.0, "x"), (390.0, 25.0, "z")), cup=(2.9, 12.4), at=(345.0, 237.0), drop=14.0, lux=0.9,
                 set="Cup Basic Set GU5.3, 5 cups, chrome matt (94465, about £100)", src="Paulmann 94465, Emma's pick (2 Dec) + E (the run and the aims)"),
-    rotabar=dict(at=(342.0, 235.0), size=(37.0, 43.0, 6.0), turn=0.0, strips=(30.0, 0.0, 0.0, 30.0), drop=6.0, lux=0.5,
-                 src="Purry Home, 360 Rotatable light bar (43 37 6 cm; 4 m of strip in all, Emma 2 Dec) + E (the strips' layout, the point moved)"))
+    rotabar=dict(x=342.0, z=(68.0, 414.0), dia=3.0, under=6.0, turn=150.0, at=(342.0, 241.0), drop=6.0, lux=0.5,
+                 src="Purry Home, 360 Rotatable light bar (its photos: one slim black pole along a corridor's ceiling, its strip turning about it; "
+                     "sold by length, 4 m the shortest, made to size on request) + E (cut to the hall: the front wall to the shelf over the living room's door)"))
+# N373 (the client, 2 Dec: "The rotatable light bar is also still wrong it should be one long pole from front door end to the living room"):
+# one 3 Ø black pole hung 6 under the ceiling on two wires down the corridor's walk line, fed from the ceiling point; its LED strip turned
+# about it, 150° (up, washing the ceiling and the tapestry's wall, as the listing's photo) by default.
 # N349: the hall's lamps (options): on the bench's tall cube by the mirror, the Akari 1A (Vitra, about 23 Ø × 34) or the cordless Bellhop
 # (Flos, 12.5 Ø × 21); on the party wall just past the mirror over the socket (E: z 302, 180 up), the Anglepoise Type 75 Mini wall
 # light, its head turned back along the corridor. at (x, z, y up from the floor); lit only by a glow (no new light: the speed budget).

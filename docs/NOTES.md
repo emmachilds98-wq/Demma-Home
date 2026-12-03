@@ -536,6 +536,8 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - **New floors** are made, not downloaded: `build_textures.py --floors` cuts the oak veneer's own grain into blocks or planks (a block's
   look keyed by its place in the repeat so the picture wraps: herringbone repeats every 2 × n × √2 × width); tiles by `tiles` (`TILED`,
   looks `veins`, `stone`, `lime`). A floor key needs a `model.MATS` row, `FIN_FLOORS`, `UPC.floor` and a `fit.SOURCES` row.
+  The restored pine (N372, `--pine`) is drawn, not cut from a photo: rings as arches round each board's pith, knots, nails; drawn at 2× then
+  halved (thin lines alias otherwise). Headless shots: a laid floor's photo lands 20–30 s after it's on screen (a 4 px stand-in till then).
 - **On a wall** (`23_finish.js`): `finWallRun(room, side)` gives the wall's face, ends, doors and windows and the ceiling over it; the
   wallpaper and the panelling (`finPanelApply`: real boxes, one draw a kind a room) both build on it. Look's rows 24–27.
 - **Seeing a finish without tapping:** `R3D.setFinishes({room: {slot: value}})` then a screenshot (views: `bed3` is `office`, `bathroom` is `bath`).

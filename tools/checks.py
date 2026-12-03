@@ -108,7 +108,7 @@ def parts_parse():
         return []
     bad = []
     with tempfile.TemporaryDirectory() as td:
-        for f in sorted((SRC / "room3d").glob("*.js")):
+        for f in sorted((SRC / "room3d").glob("*.js")) + sorted(SRC.glob("*.js")):   # N371: the page's scripts too (a merge left page.js unparseable)
             t = pathlib.Path(td) / (f.stem + ".mjs"); t.write_text(f.read_text())
             if subprocess.run(["node", "--check", str(t)], capture_output=True).returncode:
                 bad.append(f.name)
