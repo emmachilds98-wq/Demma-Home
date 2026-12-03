@@ -464,6 +464,4 @@ async function verGet(have, auto) {   // the site's version against the page's; 
   try { await fetch(location.href.split("#")[0], { cache: "reload" }); } catch (_) {}
   location.reload();
 }
-document.addEventListener("click", e => { const v = e.target.closest(".ver"); if (v) verGet(v.dataset.v || v.textContent); });   // N285: Settings has one too } catch (_) {}
-  location.reload();
-});
+document.addEventListener("click", e => { const v = e.target.closest(".ver"); if (v) verGet(v.dataset.v || v.textContent); });   // N285: Settings has one too
