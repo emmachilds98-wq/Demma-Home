@@ -536,9 +536,11 @@ def edit_drag(pg, w):   # V3.55: each step waits for the page to take it (the pr
 
 
 def stick_all(pg, w):
-    """V3.15: the phone's stick in every view: over the house it moves the map, in a room's Above too, in its In it it stands you there"""
+    """V3.15: the phone's stick in a room: in its Above it moves the map, in its In it it stands you there. N365: none over the whole house (a drag moves the map there)"""
     out, at = [], "() => { const t = R3D._dbg.controls.target, s = document.querySelector('.r3d-stick'); return [t.x, t.z, getComputedStyle(s).display, R3D._dbg.RMODE]; }"
-    for how, go in (("the house", "R3D.set({ view: 'house' })"), ("the hall's Above", "R3D.set({ view: 'hall' }); setTimeout(() => document.querySelector('[data-rmode=above]').click(), 1500)"),
+    pg.evaluate("() => R3D.set({ view: 'house' })"); pg.wait_for_timeout(4000)
+    if pg.evaluate(at)[2] != "none": out.append(f"{w}: the stick shows over the whole house (want none: a drag moves the map there)")
+    for how, go in (("the hall's Above", "R3D.set({ view: 'hall' }); setTimeout(() => document.querySelector('[data-rmode=above]').click(), 1500)"),
                     ("the hall's In it", "document.querySelector('[data-rmode=in]').click()")):
         pg.evaluate(f"() => {{ {go}; }}"); pg.wait_for_timeout(4000); a = pg.evaluate(at)
         x, y = pg.evaluate("() => { const r = document.querySelector('.r3d-stick').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }")

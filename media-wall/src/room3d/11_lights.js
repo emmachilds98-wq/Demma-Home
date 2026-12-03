@@ -135,7 +135,7 @@ const fixtures = new THREE.Group(); scene.add(fixtures);
 const white = new THREE.MeshStandardMaterial({ color: "#f2f0eb", roughness: 0.4 });
 const toppers = new THREE.MeshStandardMaterial({ color: "#d6a873", roughness: 0.5, map: OAK_TEX });
 const HEADS = {};
-function headMat(col) { return HEADS[col] || (HEADS[col] = reg(new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, side: THREE.DoubleSide }))); }
+function headMat(col) { return HEADS[col] || (HEADS[col] = reg(new THREE.MeshStandardMaterial({ color: col, roughness: 0.5, side: THREE.DoubleSide, userData: { keep: 1 } }))); }
 let BULB_GLOW = null;   // N345: one soft round glow, shared by every head's halo
 const bulbGlowTex = () => BULB_GLOW || (BULB_GLOW = canvasTex(64, 64, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
   r.addColorStop(0, "rgba(255,255,255,0.9)"); r.addColorStop(0.25, "rgba(255,255,255,0.35)"); r.addColorStop(0.6, "rgba(255,255,255,0.08)"); r.addColorStop(1, "rgba(255,255,255,0)");
