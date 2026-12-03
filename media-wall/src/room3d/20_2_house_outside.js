@@ -1,11 +1,14 @@
 /* world-sized UVs (metres over the texture's size), by the face's direction: floors and roofs from above, walls from the side; roof
    slopes measured along the slope (35°) so the tile rows keep their gauge */
+/* N377: the outside's materials carry the house's six cutting planes, all far off (09's NOCUT), so they share the house's shaders:
+   a count of 0 built its own set for each (the phone's first picture 29 programs, its budget 20) */
+const NOCUT6 = Array(6).fill(NOCUT), noCut = m => { m.clippingPlanes = NOCUT6; m.clipIntersection = false; return m; };   // reg() made it an intersection (clipMat)
 /* the gardens' plants (survey_data.PLANTS). A cordyline: a trunk forking into heads of long narrow leaves, the old ones arching
    down; one merged mesh for the trunks, one for the leaves */
 function buildPlants(grp) {
   const PL = (R.HOUSE3 && R.HOUSE3.plants) || []; if (!PL.length || !grp) return;
   const bark = reg(new THREE.MeshStandardMaterial({ map: barkTex("cordy"), roughness: 0.95 })), leaf = reg(new THREE.MeshStandardMaterial({ color: "#5b7a38", vertexColors: true, roughness: 0.6, side: THREE.DoubleSide }));   // N173: its corky bark; each leaf its own green
-  bark.clippingPlanes = []; leaf.clippingPlanes = [];
+  noCut(bark); noCut(leaf);
   let sd = 4242, s2 = 4243; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, rn2 = () => (s2 = (s2 * 16807) % 2147483647) / 2147483647;
   const Y = new THREE.Vector3(0, 1, 0);
   buildTrees(grp, PL.filter(P => P.kind !== "cordyline"));                        // the far end's trees
@@ -113,10 +116,10 @@ function buildTrees(grp, list) {
   }
   for (const [k, list2] of Object.entries(stems)) if (list2.length) {
     const m = new THREE.Mesh(mergeGeometries(list2), reg(new THREE.MeshStandardMaterial({ map: barkTex(k), roughness: 0.95 })));   // N173: their bark
-    m.material.clippingPlanes = []; m.castShadow = m.receiveShadow = true; m.raycast = () => {}; grp.add(m); }
+    noCut(m.material); m.castShadow = m.receiveShadow = true; m.raycast = () => {}; grp.add(m); }
   const o = new THREE.Object3D(), plane = new THREE.PlaneGeometry(1, 1);
   for (const [k, list2] of Object.entries(cards)) if (list2.length) {
-    const mt = reg(new THREE.MeshStandardMaterial({ map: sprayTex(k), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8 })); mt.clippingPlanes = [];
+    const mt = reg(new THREE.MeshStandardMaterial({ map: sprayTex(k), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8 })); noCut(mt);
     const im = new THREE.InstancedMesh(plane, mt, list2.length);
     list2.forEach(([x, y, z, sz, c], i) => { o.position.set(x, y, z); o.rotation.set((rnd() - 0.5) * 1.6, rnd() * Math.PI * 2, (rnd() - 0.5) * 1.6); o.scale.setScalar(sz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c); });
     im.castShadow = im.receiveShadow = true; im.raycast = () => {}; grp.add(im); }
@@ -128,10 +131,10 @@ function buildBeyond(grp, land) {
   if (grp && B.building) {
     const W = B.building, [xa, xb] = W.x, [za, zb] = W.z, n = W.bays || 1, d = (za - zb) / n;
     const wall = reg(new THREE.MeshStandardMaterial({ color: "#8e938b", roughness: 0.9 })), sheet = sheetTex(), trim = reg(new THREE.MeshStandardMaterial({ color: "#b9bab4", roughness: 0.8 }));   // grey-green cladding, a pale fascia
-    const roof = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: sheet, roughness: 0.7, side: THREE.DoubleSide })); wall.clippingPlanes = []; roof.clippingPlanes = [];
+    const roof = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: sheet, roughness: 0.7, side: THREE.DoubleSide })); noCut(wall); noCut(roof);
     const bx = new THREE.Mesh(new THREE.BoxGeometry((xb - xa) * M, (W.eave - W.y0) * M, (za - zb) * M), wall);
     bx.position.copy(v3((xa + xb) / 2, (W.y0 + W.eave) / 2, (za + zb) / 2)); bx.castShadow = bx.receiveShadow = true; grp.add(bx);
-    const fa = new THREE.Mesh(new THREE.BoxGeometry((xb - xa + 20) * M, 0.2, (za - zb + 20) * M), trim); fa.position.copy(v3((xa + xb) / 2, W.eave - 10, (za + zb) / 2)); grp.add(fa);   wall.clippingPlanes = trim.clippingPlanes = [];
+    const fa = new THREE.Mesh(new THREE.BoxGeometry((xb - xa + 20) * M, 0.2, (za - zb + 20) * M), trim); fa.position.copy(v3((xa + xb) / 2, W.eave - 10, (za + zb) / 2)); grp.add(fa);   noCut(wall); noCut(trim);
     for (let i = 0; i < n; i++) {                               // each bay a shallow ridge across, the gables at the ends
       const z0 = za - i * d, z1 = z0 - d, sh = new THREE.Shape([new THREE.Vector2(z0 * M, W.eave * M), new THREE.Vector2((z0 + z1) / 2 * M, W.ridge * M), new THREE.Vector2(z1 * M, W.eave * M)]);
       const g = new THREE.ExtrudeGeometry(sh, { depth: (xb - xa) * M, bevelEnabled: false });
@@ -151,7 +154,7 @@ function buildBeyond(grp, land) {
       uv.push(rad * r / 20000, (r + y * 4) / 16000); }      // the houses along the hill (a tile 200 m across), up its face
     for (let j = 0; j < NR; j++) for (let i = 0; i < NA; i++) { const k = j * (NA + 1) + i; idx.push(k, k + 1, k + NA + 1, k + 1, k + NA + 2, k + NA + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    const mt = reg(new THREE.MeshStandardMaterial({ map: townTex(), roughness: 1, side: THREE.DoubleSide })); mt.clippingPlanes = [];
+    const mt = reg(new THREE.MeshStandardMaterial({ map: townTex(), roughness: 1, side: THREE.DoubleSide })); noCut(mt);
     const m = new THREE.Mesh(g, mt); m.raycast = () => {}; m.name = "hill"; land.add(m);
   }
   if (land && B.trees) {                                        // the valley's trees between: clumps of big leaf cards, no trunks (too far to see)
@@ -164,7 +167,7 @@ function buildBeyond(grp, land) {
         to.push([v3(cx + Math.cos(b) * q * rr, (B.hill ? B.hill.base : -262) + h * 0.62 + u * rr * 0.7, cz + Math.sin(b) * q * rr), leafTint(rr / (h * 0.38) * (0.75 + 0.25 * u), 0.5 + u * 0.5)]); } }
     const plane = new THREE.PlaneGeometry(1, 1);
     for (const [k, pts] of Object.entries(list)) {
-      const mt = reg(new THREE.MeshStandardMaterial({ map: sprayTex(k), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 })); mt.clippingPlanes = [];
+      const mt = reg(new THREE.MeshStandardMaterial({ map: sprayTex(k), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 })); noCut(mt);
       const im = new THREE.InstancedMesh(plane, mt, pts.length);
       pts.forEach(([p, c], i) => { o.position.copy(p); im.setColorAt(i, c); o.rotation.set((rnd() - 0.5) * 1.2, rnd() * Math.PI * 2, (rnd() - 0.5) * 1.2); o.scale.setScalar(3.6 + rnd() * 2.4); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
       im.raycast = () => {}; land.add(im); }
@@ -252,7 +255,7 @@ function buildStreet(land) {
 }
 /* the gardens' things (survey_data.GARDEN_THINGS): ours with Gardens, next door's with Next door; and next door's lawns and
    fences for the living room's window */
-function thingMat(c, o) { const m = reg(new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.8 }, o || {}))); m.clippingPlanes = []; return m; }
+function thingMat(c, o) { const m = reg(new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.8 }, o || {}))); noCut(m); return m; }
 function buildThings(grp, own) {
   const L = ((R.HOUSE3 && R.HOUSE3.things) || []).filter(t => t.own === own); if (!L.length || !grp) return;
   const y0 = (R.HOUSE3.lawn ?? -260), add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.copy(v3(x, y, z)); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; o.raycast = () => {}; grp.add(o); return o; };
