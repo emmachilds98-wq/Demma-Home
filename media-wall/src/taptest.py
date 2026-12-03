@@ -119,7 +119,9 @@ def run(w, h):
         pg.evaluate("() => R3D.set({sugg: {barcase: true}, plants: 'corner', barflap: false, view: 'breast'})"); pg.wait_for_timeout(800)
         pg.wait_for_function("""() => { const p = R3D._dbg.MOV.plants.pivot, w = p.getWorldPosition(new R3D._dbg.THREE.Vector3()), k = w.toArray().map(v => v.toFixed(3)).join();
           window.__pln = window.__plk === k ? (window.__pln || 0) + 1 : 0; window.__plk = k; return window.__pln >= 3; }""", polling=400, timeout=60000)   # the plant stand slides to the corner past the cabinet's front: tap once it's there (CI hit it mid-slide)
-        if tap((lambda c: [c[0], 120, -20.5])(pg.evaluate(CEN, "SUGG_G.barcase")), "the drinks cabinet's front"): press("Open the bar"); print("   barflap:", S("barflap"))
+        bc = pg.evaluate(CEN, "SUGG_G.barcase")   # N379: from straight in front: the breast view looked past the plant stand in the corner, which hid the front's middle
+        pg.evaluate("c => R3D.set({aim: {eye: [c[0], 140, -190], at: [c[0], 110, -20], fov: 50}})", bc); pg.wait_for_timeout(800)
+        if tap([bc[0], 120, -20.5], "the drinks cabinet's front"): press("Open the bar"); print("   barflap:", S("barflap"))
         pg.evaluate("() => R3D.set({sugg: {}, lid: false, sofa: 'mine', aim: {eye: [300, 150, -60], at: [264, 30, -157], fov: 50}})"); pg.wait_for_timeout(800)
         if tap((lambda c: [c[0], 44, c[2]])(pg.evaluate(CEN, "MOV.pouf.pivot")), "the ottoman's lid"): press("Lift the lid"); print("   lid:", S("lid"))
         # V3.73: the room's sofa is the sofa bed: its chaise's lid, and its bed from its card
