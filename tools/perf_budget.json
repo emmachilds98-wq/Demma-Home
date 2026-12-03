@@ -11,7 +11,7 @@
   "_": "first_visit_mb: what a first visit fetches from the site (the icon font and the like from elsewhere aside); shaders_first: shader programs built by the first picture; draws_house, draws_living, draws_landing: a frame's draws while moving, the whole house as it opens, standing in the living room and on the landing (R3D.perf().calls, the shadows' redraw left out). phone: a phone without a strong chip (Fast, half-size photos); computer: no graphics card, 1920 wide (Fast); iphone: Apple graphics (HD); rtx: an NVIDIA RTX (HD, 1280 wide); shaders_spot (HD paths): shaders built on the spot going from the whole house into the living room, after the house's warm-up; hitches (rtx, N177): frames of a walk (hall, living room, landing, lower floor) that built a shader on the spot or sent a photo, on a 144 Hz clock after the warm-up.",
   "phone": {
    "first_visit_mb": 6.0,
-   "shaders_first": 30,
+   "shaders_first": 27,
    "draws_house": 222,
    "draws_living": 258,
    "draws_landing": 224
