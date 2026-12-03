@@ -31,7 +31,7 @@ function houseShade(H3, m3) {
     if (fk !== "first") for (const [a, b, n] of edges) for (const [p, q] of clear(WL.ceil, fy + (H3.ceil || 235), a, b, n, W * 0.8)) band(P.c[0], P.c[1], p, q, n, fy + (H3.ceil || 235) - 0.3, W * 0.8, false);   // flat ceilings (the first floor's: below)
   }
   for (const [fk, P] of Object.entries(per)) { mesh(P.f[0], P.f[1], matF, HFLOOR[fk]); mesh(P.c[0], P.c[1], matC, fk === "lower" ? HFLOOR.ground : HFLOOR[fk] === HFLOOR.ground ? (HFLOOR.first || HFLOOR.ground) : HFLOOR[fk]); }
-  if (H3.shade_ceil && HFLOOR.first) {   // V1.39 (Next 5): the first floor's ceiling where it's flat along the walls, the back slope's crease, the dormer's sides (model.ceiling_shade)
+  if (H3.shade_ceil && HFLOOR.first) {   // the first floor's ceiling where it's flat along the walls, the back slope's crease, the dormer's sides (model.ceiling_shade)
     const pc = [], uc = [], y = 260 + (H3.ceil || 235) - 0.3;
     for (const [ax, az, bx, bz, nx, nz] of H3.shade_ceil) band(pc, uc, [ax, az], [bx, bz], [nx, nz], y, 20, false);
     mesh(pc, uc, matC, HFLOOR.roof || HFLOOR.first); }

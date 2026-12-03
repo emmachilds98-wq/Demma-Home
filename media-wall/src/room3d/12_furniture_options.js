@@ -132,7 +132,7 @@ function buildSofaBed() {
     const i = WORK.hr.length; WORK.hr.push(anim(v => { if (side) hg.rotation.z = hup * v; else hg.rotation.x = hup * v; RS.hr[i] = v; sync(); })); };
   for (const [x0, x1] of [[mid, xa + 12], [xc, mid], [xi, xc]]) headrest((x0 + x1) / 2, -hd + t, x1 - x0, false);   // the arm seat's over the arm's back too
   for (const [z0, z1] of [[bz + bd / 2, hd - 0.5], [hd + 0.5, L - 1]]) headrest(xi, (z0 + z1) / 2, z1 - z0, true);
-  for (const [x, z, ry] of [[xi + 32, bz + 26, -0.7], [xa - 26, bz + 22, 0.15]]) {   // the two scatter cushions, plump, sat back against the backs (V3.74)
+  for (const [x, z, ry] of [[xi + 32, bz + 26, -0.7], [xa - 26, bz + 22, 0.15]]) {   // the two scatter cushions, plump, sat back against the backs
     const m = new THREE.Mesh(cushGeo(44, 44, 15, 0, 4.5, 9, 0.4), fab); m.position.copy(v3(x, sh + 20, z)); m.rotation.order = "YXZ"; m.rotation.y = ry; m.rotation.x = -0.26; g.add(shadow(m)); }
   tufts(g, tf, dimp);
   /* the pull-out bed: its fabric front under the seats; it pulls out on its castors past its rest (bed_over), its top lifts on the black
@@ -215,10 +215,10 @@ let built = {};
 function applyState() { const out = livShow(); try { setState(); } finally { if (out) livingFromOutside(); } }   // N37: from outside, a setting changed kept the living room shown (+91 draws)
 function setState() {
   solidDirty();
-  S.site = "C"; S.cab = "compact"; if (S.cabw !== "80") S.cabw = "90";   // v33, client: "the compact cabinet is our only choice for the table now"
+  S.site = "C"; S.cab = "compact"; if (S.cabw !== "80") S.cabw = "90";   // client: "the compact cabinet is our only choice for the table now"
   if (cab && cab.userData.w !== cabC().top[0]) rebuildCab();
   G.unit_in.visible = !S.drawers; G.unit_out.visible = S.drawers;
-  const b2k = fixKey("bar2"), b1k = fixKey("bar1");   // N120: bar 2's heads are the same whatever the table does (v17)
+  const b2k = fixKey("bar2"), b1k = fixKey("bar1");   // N120: bar 2's heads are the same whatever the table does
   if (built.bar2 !== b2k) { if (bar2) drop(bar2, lights.bar2); bar2 = buildBar(R.BAR2, lights.bar2, "bar2"); built.bar2 = b2k; }
   if (GS.bar1 && built.bar1 !== b1k) { drop(GS.bar1, lights.bar1); GS.bar1 = buildBar(R.BAR1, lights.bar1, "bar1"); }   // turned or aimed
   built.bar1 = b1k;
@@ -283,7 +283,7 @@ function envSoon() {
   else if (ENV.studio && scene.environment !== ENV.studio) { scene.environment = ENV.studio; envLevels(S.tod === "day"); }
 }
 let lastTod = null;   // the time of day applyLight last saw
-function blindsApply() { if (HMATS && HMATS.blind_cloth) HMATS.blind_cloth.visible = !!S.blinds; }   // V1.47, the client: "pull blinds up ... give ability to close them": rolled up unless pulled down
+function blindsApply() { if (HMATS && HMATS.blind_cloth) HMATS.blind_cloth.visible = !!S.blinds; }   // the client: "pull blinds up ... give ability to close them": rolled up unless pulled down
 function applyLight() {
   blindsApply(); bakeTod();
   placeRoomLights();                                          // a room of the house: its ceiling lights, day or evening
@@ -324,25 +324,25 @@ function applyLight() {
   for (const [k, g] of Object.entries(IDEA_G)) g.visible = k === "case" ? caseOn() : !!S.ideas[k];          // ideas, off by default
   if (G.frames) G.frames.visible = !caseBreast();                                                             // the case replaces the frames
   placeCorner();
-  if (G.frames) G.frames.position.y = S.site !== "A" && S.plants === "breast" ? 0.3 : 0;                        // v18.1: up 30 over the 158 plant stand
+  if (G.frames) G.frames.position.y = S.site !== "A" && S.plants === "breast" ? 0.3 : 0;                        // up 30 over the 158 plant stand
   if (ideaLed) ideaLed.color.set(day ? "#8a8578" : "#fff1d6");
   curtShut.visible = !!S.curtains; curtOpen.visible = !S.curtains;
-  win.intensity = day ? 70 : 11; win.color.set(day ? "#eef0f2" : "#7d89b8");   // v47.1: dusk light, not black (v50: a softer, less blue day)
+  win.intensity = day ? 70 : 11; win.color.set(day ? "#eef0f2" : "#7d89b8");   // dusk light, not black (v50: a softer, less blue day)
   view.material.color.set(day ? "#dfe6ec" : "#1d2535");   // a plain sky (by day V1.5 shows the modelled outside instead)
   // bounce light, standing in for the walls' relight, in proportion to what's on (v15: more, so the room reads evenly lit)
   const on = (L.strip * 1.0 + L.uprights * 0.3 + L.bar1 * 0.5 + L.bar2 * 0.5 + L.lamp * 0.35 + L.accent * 0.06 + (L.bias > 0 ? 8 : 0) + (S.lbox ? 4 : 0)) / 100;
   hemi.intensity = day ? 0.3 + (hd ? 0 : 0.25) : 0.04 + on * 0.26 + (hd ? 0 : (L.strip * 0.0075 + L.uprights * 0.0015 + (L.bias > 0 ? 0.08 : 0)));   // less bounce, more shape
   win.visible = hd || day;
   envLevels(day); bloomLevels(day);
-  if (sun) sun.intensity = sunLux();                                                      // v48 §6: the sun, by day in HD
+  if (sun) sun.intensity = sunLux();                                                      // the sun, by day in HD
   envSoon();
-  gl.toneMappingExposure = S.view === "house" && R.HOUSE3 ? 0.32 : day ? 0.4 : 0.58;   // V3.19, the client: "all lighting the same across the house": every room one exposure (the house's rooms had 0.32 by day), the outside a little lower
+  gl.toneMappingExposure = S.view === "house" && R.HOUSE3 ? 0.32 : day ? 0.4 : 0.58;   // the client: "all lighting the same across the house": every room one exposure (the house's rooms had 0.32 by day), the outside a little lower
   const outside = HOUSEV(S.view);                                                    // the built house in daylight
   /* N294 (Emma, 26 Nov: "light and walls change as I walk in"): the living room stood in with the house drawn round it takes the house
      rooms' fill, so a room looks the same through a doorway as from inside it (its own 36 lights aren't in a house room's set: 09
      livStand stands in for them) */
   const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv;
-  skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // V3.19: Fast's living room (no window light) as bright as the other rooms
+  skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
   const inK = !!ROOMV();                                                                // in a room of the house, light off its pale floor and walls,
   const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");   // the rooms' fill the living room's tint (it was the sky's blue); the living room's own lights stay upstairs
   if (inK && !WHOLE) scene.traverse(l => { if (l.isLight && l !== skyFill && l !== sun && !l.userData.houseLight) l.intensity = 0; });   // every light of the living room's, the spots too

@@ -56,7 +56,7 @@ def speed(raw):
     ms = lambda k: f"{g(k)} ms" if num(p.get(k)) is not None else "not yet"
     gpu, view, draws = w("gpu"), w("view"), num(p.get("draws"))
     kind = "iphone" if re.search(r"apple", gpu, re.I) else "rtx" if re.search(r"[rg]tx|radeon|arc", gpu, re.I) else "phone" if p.get("phone") is True else "computer"
-    key = "draws_house" if view == "house" else "draws_living" if view in LIVING else "draws_landing" if view == "landing" else None   # V4.27 (N188)
+    key = "draws_house" if view == "house" else "draws_living" if view in LIVING else "draws_landing" if view == "landing" else None
     cap = json.loads((ROOT / "tools/perf_budget.json").read_text())["paths"].get(kind, {}).get(key) if key else None
     line = (f"{w('v') or '?'} · {gpu or '?'} ({kind}) · {w('q').upper() or '?'} at {g('ratio')}× · moving {ms('move')}, still {ms('still')}"
             f" · {g('draws')} draws ({view or '?'}{f', budget {cap}' if cap else ''}{', OVER' if cap and draws and draws > cap else ''}) · {g('shaders')} shaders")
@@ -188,8 +188,8 @@ def plan(raw, when):
         along0 = round(a0 - room["box"][k], 1) if room else a0
         val = lambda key, base: num(f[key]) if key in f and num(f[key]) is not None else base
         dA, dW, dH, dU = val("along", along0) - along0, val("w", s["w"]) - s["w"], val("h", s["h"]) - s["h"], val("up", s["up"]) - s["up"]
-        dO = 0 if it.get("opening") else val("out", 0)   # V2.32: moved out from its wall (across the other way on the floor)
-        turned = int(num(f.get("turn")) or 0) % 4 if "turn" in f else 0   # V2.33: turned in the app, a quarter each press
+        dO = 0 if it.get("opening") else val("out", 0)   # moved out from its wall (across the other way on the floor)
+        turned = int(num(f.get("turn")) or 0) % 4 if "turn" in f else 0   # turned in the app, a quarter each press
         if turned:
             questions.append(f"{it['name']} ({it['room']}): turned {turned * 90}° in the app: fold it in by hand (which way it faces is the model's)")
         if not any((dA, dW, dH, dU, dO)):
@@ -241,7 +241,7 @@ def plan(raw, when):
                 elif dU: left.append("its height off the floor")
         if left:
             questions.append(say + ": " + " and ".join(left) + " can't be set from the app yet: fold it in by hand")
-    # V2.46 (REAL_PLAN N7): a piece swapped for another of its kind, or one added, from the page's catalogue: for the next round to fold in
+    # a piece swapped for another of its kind, or one added, from the page's catalogue: for the next round to fold in
     import re
     cat = dict(re.findall(r'^  (\w+): \{ n: "([^"]+)"', (ROOT / "media-wall/src/room3d/08_house_catalogue.js").read_text(), re.M))
     sys.path.insert(0, str(ROOT / "media-wall/src")); import fit   # N219: the shops' pieces, by their key
@@ -301,7 +301,7 @@ def main(argv):
         if not src:
             print(__doc__); return 2
         raw = json.loads(pathlib.Path(src).read_text())
-    fin = finishes(raw)   # V2.11 (FINISHES F6): the house's colours, floors and bulbs
+    fin = finishes(raw)   # the house's colours, floors and bulbs
     if fin and "--dry-run" not in argv:
         FIN = HOUSE / "client_finishes.json"
         FIN.write_text(json.dumps({"from": f"the client, in the app, {when}", "rooms": fin}, indent=1, ensure_ascii=False) + "\n")

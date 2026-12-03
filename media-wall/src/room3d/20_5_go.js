@@ -1,4 +1,4 @@
-let started = false, sun;   // v14.1: built the first time the room is on screen (start); the sun (buildSun)
+let started = false, sun;   // built the first time the room is on screen (start); the sun (buildSun)
 function buildSun() {
   const SN = R.SUN || { az: -12, el: 45 }, az = SN.az * Math.PI / 180, el = SN.el * Math.PI / 180;
   const wc = [(R.WINDOW_X[0] + R.WINDOW_X[1]) / 2, 120, R.WINDOW_Z], L = 700;
@@ -36,14 +36,14 @@ function start() {
   syncButtons();
   scene.traverse(o => { if (o.isMesh || o.isPoints || o.isLine) [].concat(o.material).forEach(m => m && !m.clippingPlanes && clipMat(m)); });   // the cutaway
   tm("state"); setView(S.view, true); tm("view");
-  applyCam(S.cam === "look"); applyPad();                                               // v31
+  applyCam(S.cam === "look"); applyPad();
   sizeRenderer();
   // no gl.compile here: before the cutaway's clipping it built programs the first frame never used
   root.classList.add("ready");
   /* U4: the shaders built first with compileAsync (in parallel where KHR_parallel_shader_compile is), then the first frame; after
      the cutaway's clipping is set and into the composer's kind of target when it's on. Never more than 8 s */
   const first = () => { if (first.done) return; first.done = true; START_MS.compiled = Math.round(performance.now() - t0);
-    requestAnimationFrame(() => { preDraw(); requestAnimationFrame(frame); requestAnimationFrame(() => { msg.hidden = true; setTimeout(loadPhotos, 30); }); });   // N331: "Building the house" until the first picture is drawn   // N13: the shadows a frame ahead   // V1.9: the photos once the first picture is up
+    requestAnimationFrame(() => { preDraw(); requestAnimationFrame(frame); requestAnimationFrame(() => { msg.hidden = true; setTimeout(loadPhotos, 30); }); });   // N331: "Building the house" until the first picture is drawn   // N13: the shadows a frame ahead   // the photos once the first picture is up
     if (!/[?&]nocompile\b/.test(location.search)) setTimeout(() => (window.requestIdleCallback || (f => f()))(warmRest, { timeout: 4000 }), 1500); };   // N14: the rest after
   /* N14: only what the landing shows is built first (the living room put away), the rest after the first picture, in parallel */
   const warmRest = () => { const was = gl.getRenderTarget(); try { if (postLive() && PRE.rtAO) gl.setRenderTarget(PRE.rtAO); compileClipped(camera); } catch (e) { caught(e, "warm the rest"); } finally { gl.setRenderTarget(was); } };
@@ -54,7 +54,7 @@ function start() {
     const go = () => { const was = gl.getRenderTarget();
       try {
         if (postLive()) { if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }); gl.setRenderTarget(PRE.rtAO); }
-        texWarm(); Promise.race([Promise.all([compileClipped(camera, true), postWarm()]), new Promise(r => setTimeout(r, 8000))]).then(first, first);   // N13: the shade's and glow's too; the textures meanwhile   // V2.64: by cutting planes (01_renderer)
+        texWarm(); Promise.race([Promise.all([compileClipped(camera, true), postWarm()]), new Promise(r => setTimeout(r, 8000))]).then(first, first);   // N13: the shade's and glow's too; the textures meanwhile   // by cutting planes (01_renderer)
       } catch (e) { first(); } finally { gl.setRenderTarget(was); } };
     go();
   } else first();

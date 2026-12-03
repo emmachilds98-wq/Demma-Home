@@ -52,8 +52,8 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && tourSt) { 
 /* ---------------------------------------------------------------- v28: "copy link to this view": the look as #look-<base64url JSON>,
    always the GitHub Pages address */
 const LOOK_STR = { site: ["A", "B", "C"], dining: ["folded", "four", "six"], chairs: null, plants: null, seat: ["off", "up", "down"], scene: null, tod: ["evening", "day"], paint: null, lamp: null, cab: ["compact", "sliding"], cabw: ["90", "80"], beside: null,
-                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed"] };   // the sofa   // v30: which cabinet; beside it; the blind, the trolley
-const LOOK_BOOL = ["drawers", "curtains", "lbox", "laser", "pc", "grow", "tdoor", "foot", "lp", "lid", "barflap", "ctop", "sdraw", "scopen", "sbed", "stools", "made"];   // the step drawers   // v31: the open table's floor; a record lifted out
+                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed"] };   // the sofa   // which cabinet; beside it; the blind, the trolley
+const LOOK_BOOL = ["drawers", "curtains", "lbox", "laser", "pc", "grow", "tdoor", "foot", "lp", "lid", "barflap", "ctop", "sdraw", "scopen", "sbed", "stools", "made"];   // the step drawers   // the open table's floor; a record lifted out
 const HEX = /^#[0-9a-f]{6}$/i;
 const cm = v => [-v.x / M, v.y / M, v.z / M].map(n => Math.round(n));
 function lookOf() {
@@ -62,7 +62,7 @@ function lookOf() {
   for (const k of LOOK_BOOL) if (S[k] !== DEF[k]) o[k] = S[k] ? 1 : 0;
   if (S.paint === "custom") o.custom = S.custom;
   if (S.ceil !== DEF.ceil) o.ceil = S.ceil;
-  const ws = Object.fromEntries(Object.entries(S.walls).filter(([k, v]) => k in WALL_NAME && HEX.test(v || ""))); if (Object.keys(ws).length) o.walls = ws;   // v38
+  const ws = Object.fromEntries(Object.entries(S.walls).filter(([k, v]) => k in WALL_NAME && HEX.test(v || ""))); if (Object.keys(ws).length) o.walls = ws;
   if (S.skirt !== "match") o.skirt = S.skirt;
   const dd = {}; for (const k of Object.keys(DEF.decor)) if (S.decor[k] !== DEF.decor[k]) dd[k] = S.decor[k];
   if (Object.keys(dd).length) o.decor = dd;
@@ -142,7 +142,7 @@ function applyLook(tok, title = "Emma's look") {   // N222: a title: shown, not 
   for (const k of Object.keys(LOOK_STR)) if (ok(k, o[k])) S[k] = o[k];
   for (const k of LOOK_BOOL) if (k in o) S[k] = !!o[k];
   if (HEX.test(o.custom || "")) S.custom = o.custom;
-  S.walls = {}; if (o.walls && typeof o.walls === "object") for (const [k, v] of Object.entries(o.walls)) if (k in WALL_NAME && HEX.test(v || "")) S.walls[k] = v;   // v38
+  S.walls = {}; if (o.walls && typeof o.walls === "object") for (const [k, v] of Object.entries(o.walls)) if (k in WALL_NAME && HEX.test(v || "")) S.walls[k] = v;
   S.ceil = HEX.test(o.ceil || "") || o.ceil === "match" ? o.ceil : DEF.ceil; S.skirt = HEX.test(o.skirt || "") ? o.skirt : "match";
   S.decor = Object.assign({}, DEF.decor); if (o.decor && typeof o.decor === "object") for (const k of Object.keys(DEF.decor)) if (typeof o.decor[k] === "string") S.decor[k] = o.decor[k];
   const set = a => Object.fromEntries((Array.isArray(a) ? a : []).filter(k => typeof k === "string").map(k => [k, true]));
@@ -151,13 +151,13 @@ function applyLook(tok, title = "Emma's look") {   // N222: a title: shown, not 
   if (o.lv && typeof o.lv === "object") { S.lv = Object.assign({}, SCENES[S.scene].levels); for (const k of LAYERS) if (Number.isFinite(+o.lv[k])) S.lv[k] = Math.max(0, Math.min(100, +o.lv[k])); S.master = Number.isFinite(+o.master) ? Math.max(0, Math.min(100, +o.master)) : 100; }
   else { S.lv = Object.assign({}, SCENES[S.scene].levels); S.master = 100; }
   if (o.col && typeof o.col === "object") for (const k of Object.keys(DEF.col)) if (HEX.test(o.col[k] || "")) S.col[k] = o.col[k];
-  S.fix = {}; if (o.fix && typeof o.fix === "object") for (const k of Object.keys(FIX_NAME)) if (Number.isFinite(+o.fix[k])) S.fix[k] = Math.max(-180, Math.min(180, +o.fix[k]));   // v38
+  S.fix = {}; if (o.fix && typeof o.fix === "object") for (const k of Object.keys(FIX_NAME)) if (Number.isFinite(+o.fix[k])) S.fix[k] = Math.max(-180, Math.min(180, +o.fix[k]));
   S.head = {}; if (o.head && typeof o.head === "object") for (const [k, h] of Object.entries(o.head)) {
     if (!/^(bar1|bar2|lamp):[0-5]$/.test(k) || !h || typeof h !== "object") continue;
     const c = {}; if (h.on === false) c.on = false;
     for (const [f, lo, hi] of [["lv", 0, 100], ["yaw", -90, 90], ["tilt", -60, 60]]) if (Number.isFinite(+h[f])) c[f] = Math.max(lo, Math.min(hi, +h[f]));
     if (HEX.test(h.col || "")) c.col = h.col; if (Object.keys(c).length) S.head[k] = c; }
-  if (Number.isFinite(+o.warm)) S.warm = Math.max(0, Math.min(100, +o.warm)); else S.warm = DEF.warm;   // v50
+  if (Number.isFinite(+o.warm)) S.warm = Math.max(0, Math.min(100, +o.warm)); else S.warm = DEF.warm;
   {   // the furniture moved or added in Edit room (N222: none, none shown)
     const ID = /^[a-z0-9_:-]{1,40}$/i, lay = {}, add = [];
     if (o.layout && typeof o.layout === "object") for (const [id, L] of Object.entries(o.layout)) { if (!ID.test(id) || !L || typeof L !== "object") continue;
@@ -289,7 +289,7 @@ function openPop(id) {
 }
 function closePop() { if (popId && stickEls[popId]) stickEls[popId].setAttribute("aria-expanded", "false"); popId = null; if (pop) pop.hidden = true; try { syncPlaces(); } catch (e) { caught(e, "syncPlaces"); } }
 qsa(".stk").forEach(b => b.addEventListener("click", e => { e.stopPropagation();
-  if (tryOpts && placeOpts(b.dataset.hot).length) { const r = stage.getBoundingClientRect(), q = b.getBoundingClientRect(); openAct(`opt:${b.dataset.hot}:${placeIx(b.dataset.hot)}`, [q.left + q.width / 2 - r.left, q.bottom - r.top]); return; }   // v39
+  if (tryOpts && placeOpts(b.dataset.hot).length) { const r = stage.getBoundingClientRect(), q = b.getBoundingClientRect(); openAct(`opt:${b.dataset.hot}:${placeIx(b.dataset.hot)}`, [q.left + q.width / 2 - r.left, q.bottom - r.top]); return; }
   popId === b.dataset.hot ? closePop() : openPop(b.dataset.hot); }));
 if (pop) pop.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;

@@ -14,7 +14,7 @@ def shots(jobs):
         b = _launch(p)
         for job in jobs:
             src, out, w, h, scale = job[:5]
-            clear = len(job) > 5 and job[5]       # a transparent overlay (v13.2)
+            clear = len(job) > 5 and job[5]       # a transparent overlay
             pg = b.new_page(viewport={"width": int(w), "height": int(h)}, device_scale_factor=float(scale))
             pg.goto(pathlib.Path(src).resolve().as_uri())
             pg.wait_for_timeout(300)

@@ -12,14 +12,14 @@ function fullRatio() {   // N320: the tier's cap (TIERS.ratio), stepped by Q (th
    about 4.2 million pixels (2560 x 1600; a 4K screen at 1.5x was 8.3 million: twice the shading of every light, the shade and the
    glow), never under 0.75x; ?px=N for another budget (millions) */
 const PX_BUDGET = (+(location.search.match(/[?&]px=([\d.]+)/) || [])[1] || 4.2) * 1e6;
-function pxCap() { const a = Math.max(1, canvas.clientWidth * canvas.clientHeight); return Math.max(0.75, Math.sqrt(PX_BUDGET / a)); }   // a real card at the screen's own sharpness, as a game (4× anti-aliasing smooths the edges; it drew 1.5× on top: 2.25 times the pixels)   // v39: phones at their own sharpness; a real graphics card draws HD at 1.5–2×; Fast on a PC at full size (was 0.85×)
+function pxCap() { const a = Math.max(1, canvas.clientWidth * canvas.clientHeight); return Math.max(0.75, Math.sqrt(PX_BUDGET / a)); }   // a real card at the screen's own sharpness, as a game (4× anti-aliasing smooths the edges; it drew 1.5× on top: 2.25 times the pixels)   // phones at their own sharpness; a real graphics card draws HD at 1.5–2×; Fast on a PC at full size (was 0.85×)
 const fitFov = (fov, asp = camera.aspect) => asp >= 16 / 9 ? fov : Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * (asp < 0.8 ? 1.45 : 16 / 9) / asp) * 180 / Math.PI);   // narrower screens widen the field of view to take in as much of the room as at 16:9 (v33: portrait, tighter)
 function sizeRenderer(sharp) {   // sharp: only the sharpness changed (N240: a lens you set stays)
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
   if (!started) { start(); return; }
-  // v14.1: while you drag, the picture renders at a lower resolution; it sharpens again as soon as you stop
-  gl.setPixelRatio(Q.low && !dragLite() ? (BIG_GPU ? Math.max(0.75, fullRatio() * 0.6) : Math.max(0.5, fullRatio() * 0.5)) : fullRatio());   // N240: a card measured slow a little less soft   // V2.64: a phone in HD keeps its sharpness (aoLive)
+  // while you drag, the picture renders at a lower resolution; it sharpens again as soon as you stop
+  gl.setPixelRatio(Q.low && !dragLite() ? (BIG_GPU ? Math.max(0.75, fullRatio() * 0.6) : Math.max(0.5, fullRatio() * 0.5)) : fullRatio());   // N240: a card measured slow a little less soft   // a phone in HD keeps its sharpness (aoLive)
   gl.setSize(w, h, false);
   if (sharp === true) { dirty(); return; }
   camera.aspect = w / h; if (!GS.tween) camera.fov = fitFov(GS.baseFov); applyShift(); dirty();
@@ -58,7 +58,7 @@ function livingFromOutside() {
   const k = camera.position.x + "," + camera.position.z + S.view + GS.hfloor + !GS.tween + !!R.HOUSE3;   // N322: only when the eye or the view moved
   if (k === livingFromOutside.k) return false; livingFromOutside.k = k;
   const x = -camera.position.x / M, z = camera.position.z / M, wx = (R.WINDOW_X[0] + R.WINDOW_X[1]) / 2;
-  const want = !!R.HOUSE3 && S.view === "house" && GS.hfloor === "all" && !GS.tween && !(z < R.WINDOW_Z - 20 && Math.hypot(x - wx, z - R.WINDOW_Z) < 4000);   // V1.47, the client: "see in and out of the windows at all times": from anywhere behind the house (the garden is 25 m; was 14)
+  const want = !!R.HOUSE3 && S.view === "house" && GS.hfloor === "all" && !GS.tween && !(z < R.WINDOW_Z - 20 && Math.hypot(x - wx, z - R.WINDOW_Z) < 4000);   // the client: "see in and out of the windows at all times": from anywhere behind the house (the garden is 25 m; was 14)
   if (want === GS.livOut) return false;
   GS.livOut = want;
   for (const o of LIVING) { if (o === view) continue; if (want) { o.userData.livWas = o.visible; o.visible = false; } else if (o.userData.livWas !== undefined) { o.visible = o.userData.livWas; delete o.userData.livWas; } }
@@ -132,7 +132,7 @@ function tick(now) {
   if (cabTween(now)) GS.need = 2;                                    // the cabinet's doors swinging or sliding
   if (liftTick(now)) GS.need = 2;                                    // Lift the bed
   if (showTick(now)) GS.need = 2;                                    // "Watch it open"
-  const walked = walkSteps(Math.min(0.25, gap)) | lookTick(dt); if (walked) { GS.need = 2; syncEye(); }   // and a mouse's look round, let out frame by frame   // U7   // V2.30: dt to 100 ms (it held each step to 50: a slow frame slowed the walk)
+  const walked = walkSteps(Math.min(0.25, gap)) | lookTick(dt); if (walked) { GS.need = 2; syncEye(); }   // and a mouse's look round, let out frame by frame   // U7   // dt to 100 ms (it held each step to 50: a slow frame slowed the walk)
   if (!GS.tween && !freeAbove() && !walking() && (clampRoom(camera.position) | clampRoom(controls.target, true) | collide())) GS.need = 2;   // never outside the room; nor in the furniture
   const active = GS.moving || changed || !!GS.tween || walked;   // N17: a walk too
   if (active) LOOP.busyT = now;
@@ -153,7 +153,7 @@ function tick(now) {
     if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: a mirror's room, a face a still frame
     else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // rooms first, then the hidden parts, built beside the page
     else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) { /* each step its own */ } if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
-    preT = now; }   // a room's visit only after a real pause   // v39: as many as fit in 10 ms, sooner
+    preT = now; }   // a room's visit only after a real pause   // as many as fit in 10 ms, sooner
   if (glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween)) return;   // nothing drawn behind the Plan's sheets (the last picture stays)
   if (GS.need > 0 && !(probe > 0) && now - (frame.drawn || 0) < (Q.slow ? Q.T.slowGap : Q.T.gap)) return;   // N296: a slow computer at most about 33 a second (it ran flat out, fans loud)   // N296: at most about 72 pictures a second on a fast screen (144 Hz drew 144, the card flat out)
   if (GS.need > 0) {
@@ -184,7 +184,7 @@ function shStagEnd(ls) {
   for (const l of ls) l.shadow.autoUpdate = true;
   if (shStag.left) GS.need = Math.max(GS.need, 2);   // the next light next frame (2: this frame's own need-- follows)
 }
-let probe = 3; const probeT = [], PX = new Uint8Array(4);   // v14.1: if this device takes too long over a full HD frame, drop to Fast (unless you picked a quality yourself)
+let probe = 3; const probeT = [], PX = new Uint8Array(4);   // if this device takes too long over a full HD frame, drop to Fast (unless you picked a quality yourself)
 let preT = 0;
 const FT = []; FT.n = 0;   // the last 60 frames' times, for R3D.perf()
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(1) : null; };

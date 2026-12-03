@@ -57,7 +57,7 @@ function outdoor() {
   }
   if (OUT.ground && !OUT.hill && (room || S.hstreet)) { OUT.hill = true; buildBeyond(null, OUT.ground); }   // the hill opposite and the valley's trees; N181: built the first time they show (Gardens, or a room's windows)
   if (OUT.ground && !OUT.street && S.hstreet) OUT.street = buildStreet(OUT.ground);   // N81: the street out front (with the house's materials, once they're made); N181: the first time it shows (Next door, or a room's windows)
-  if (house && !OUT.skyEnv) {   // V1.13 (QUALITY_PLAN Q3): outside, the house reflects its own sky: an environment made from a sky like the
+  if (house && !OUT.skyEnv) {   // outside, the house reflects its own sky: an environment made from a sky like the
     // one shown, at the room reflection's size (so swapping them rebuilds no shaders), once
     const pm = new THREE.PMREMGenerator(gl), sk = new Sky(), sc = new THREE.Scene(), u = sk.material.uniforms, u0 = OUT.sky.material.uniforms;
     for (const k of ["turbidity", "rayleigh", "mieCoefficient", "mieDirectionalG"]) u[k].value = u0[k].value;

@@ -34,22 +34,22 @@ RECESS_W = 78.5       # breast to the stair box; V2.93, the client: "adjust the 
 # bannister properly rather than leaving a hole then adjust downstairs doorway to the living room": the flight as wide as the stairwell
 # they measured upstairs (85 from the party wall, V2.24), under its banister; it was 59 (104.5 here, about), which left a hole beside it
 STAIR_X = (BREAST_X[1] + RECESS_W, ROOM_W)  # 382 .. 467, the stair box in the south-west corner
-STAIR_STRING = 24.0                          # v23: the closed string's board, along the rake; below it the brick side wall (client)
+STAIR_STRING = 24.0                          # the closed string's board, along the rake; below it the brick side wall (client)
 STAIR_D = 79.0        # from the alcove's back-wall line into the room (to confirm)
 STAIR_RISE, STAIR_GOING = 19.5, 19.25     # typical UK domestic stair (Approved Document K: rise up to 22, going at least 22); v78b, the
 # client: "pull steps back slightly making more room on the landing, there is roughly at least double this amount of space to stand at
 # the top": the top step 33 back (z 196), so the treads 19.25 (a steep older stair, under ADK's 22: count the steps and measure one)
-# v38, client: "Make the stairs solid until the landing": one solid flight, 13 risers to a landing at the first floor (235 ceiling and
+# client: "Make the stairs solid until the landing": one solid flight, 13 risers to a landing at the first floor (235 ceiling and
 # about 18.5 of floor). A stand-in shape: the client says the stairs will change, and the count is to confirm.
 STAIR_N = 13
-# v41, client (23 Oct, photo inputs/photo_stairs_banister_23oct.jpg): "Stairs should have our bannister which is the two slat of wood
+# client (23 Oct, photo inputs/photo_stairs_banister_23oct.jpg): "Stairs should have our bannister which is the two slat of wood
 # going up from one end pole": a plain square newel post at the foot and two flat slats on edge raking up from it to the wall at the
 # top, no spindles, painted white like the capping of the low wall under them. Heights above the pitch line (the nosings).
 BANISTER = dict(slats=((90.0, 9.0), (52.0, 9.0)), slat_t=2.5, newel=9.0, newel_h=112.0, col=("#ece9e2", "#f7f5f0", "#cfcac0"))
-# v49: the sun through the living room window, for the 3D room by day: degrees round from straight out of the window towards +x (west:
+# the sun through the living room window, for the 3D room by day: degrees round from straight out of the window towards +x (west:
 # the left, looking out), and up. The back of the house faces 14° east of north (house/HOUSE.md), so the sun comes in only on spring and
 # summer mornings, low from the right: this is 7 am in June, the morning it reaches furthest in (from the sun's path at about 51.5 N).
-# v53: the back garden as ground, for the 3D room's views from above (house/HOUSE.md): the lawn 260 below the living room's floor, 25 m to
+# the back garden as ground, for the 3D room's views from above (house/HOUSE.md): the lawn 260 below the living room's floor, 25 m to
 # the far fence (the client), the house's width (the lawn runs the width of the house), the lawn up to the house (no patio: the agent's
 # photo of the back), the concrete path down the left (looking out) from the back door; a close-board fence 180 high on the left, a lower
 # slatted fence, about 120, on the right with a gate by the house. Sizes to confirm when the client measures.
@@ -57,7 +57,7 @@ GARDEN = dict(drop=260.0, length=2500.0, patio=0.0, path=90.0, fence=180.0, fenc
 FACING = 14.0                                # the window's outward direction, degrees east of north (OpenStreetMap)
 SUN = dict(az=-61.0, el=18.0)
 LANDING_Y = STAIR_N * STAIR_RISE             # 253.5
-LANDING_D = 65.0                             # v67 fitted: the top step's tread on to the first floor's landing (the hall photos put the door
+LANDING_D = 65.0                             # fitted: the top step's tread on to the first floor's landing (the hall photos put the door
                                              # down to the lower stairs about 1.3 m from the front door, where the plans' landing ends); was 90;
                                              # v78b 65 (was 32: the client, "at least double"), its end where it was
 DOOR_X = (BREAST_X[1] + 2.0, BREAST_X[1] + 69.0)    # 305.5 .. 372.5: V2.93, the room gives way to the wider flight (it was 315.5 .. 398.5):
@@ -79,7 +79,7 @@ WT = 3.0                                  # solid oak worktop
 WORKTOP = CARCASS_TOP + WT                # 76
 FILLER = 3.0
 BAY_W = 60.0
-# v38, client: "Move the vinyl and Xbox to the left side of the media cabinet so the tv is more centre to the sofa. Adjust the games to be
+# client: "Move the vinyl and Xbox to the left side of the media cabinet so the tv is more centre to the sofa. Adjust the games to be
 # in line with the tv and vinyls on the left with the player": MW_SWAP mirrors the wall. The turntable zone (the deck, the Series X over
 # it) goes to the side wall's end, the TV to the breast's end (its centre 67.75 -> 118.25, the sofa's middle at 135), and the bays follow:
 # bay 3's records under the turntable on the left, bays 1 and 2 (the consoles and the games) under the TV.
@@ -99,7 +99,7 @@ TV_CLEAR = 2.15                           # each side of the screen, inside the 
 TV_GAP = TV_W + 2 * TV_CLEAR              # 126.5 between the uprights
 UP_L = (0.0, UP_T)                        # the left upright is now a corner post against the side wall
 UP_R = (UP_T + TV_GAP, 2 * UP_T + TV_GAP) # 131 .. 135.5
-if MW_SWAP:                               # v38: the corner post at the breast's end, the TV's other upright beside the turntable zone
+if MW_SWAP:                               # the corner post at the breast's end, the TV's other upright beside the turntable zone
     UP_L = (ALC_W - 2 * UP_T - TV_GAP, ALC_W - UP_T - TV_GAP)   # 50.5 .. 55
     UP_R = (ALC_W - UP_T, ALC_W)                                # 181.5 .. 186
 TV_CX = UP_L[1] + TV_GAP / 2              # 67.75
@@ -114,7 +114,7 @@ UPRIGHT_LEN = CEIL - WORKTOP               # 159
 # the right-hand zone: the turntable on the worktop, the Series X on an oak shelf above it
 RZ = (UP_R[1], ALC_W)                      # 135.5 .. 186
 if MW_SWAP:
-    RZ = (0.0, UP_L[0])                    # v38: 0 .. 50.5, by the side wall
+    RZ = (0.0, UP_L[0])                    # 0 .. 50.5, by the side wall
 RZ_W = RZ[1] - RZ[0]                       # 50.5
 DECK = (45.2, 14.2, 35.2)                  # Audio-Technica AT-LP120XUSB, worst case (W, H with lid, D)
 DECK_X = (RZ[0] + (RZ_W - DECK[0]) / 2, RZ[0] + (RZ_W + DECK[0]) / 2)   # 138.15 .. 183.35
@@ -144,7 +144,7 @@ SUB = (21.4, 29.4, 30.4)                   # W, H, D  (Hisense AX5100G subwoofer
 TRAY_LOWER = (2.3, 3.5, 34.4)              # box underside, base top, sleeve tops
 TRAY_UPPER = (37.0, 38.2, 69.1)
 TRAY_TOP_PANEL = 71.2
-TRAY_LPS, TRAY_SINGLES = 90, 0             # v15 client: "vinyl large only, no extra small slot": LP-only trays (were 90 LPs + 120 singles each)
+TRAY_LPS, TRAY_SINGLES = 90, 0             # client: "vinyl large only, no extra small slot": LP-only trays (were 90 LPs + 120 singles each)
 LEDGE_LPS, WRAP_LPS = 4, 4
 
 # ---------------------------------------------------------------- the side (east) wall: the ledge wraps the corner, the PC above the sofa
@@ -159,30 +159,30 @@ PC_SCREEN_SLAT = (2.1, 1.2)                # v6.1's slatted screen: oak slats 2.
 KB_TRAY = dict(h=7.0, out=25.0, runners=30.0)   # v6.1's roll-out keyboard tray: 7 cm housing under the PC shelf, rolls 25 cm out
 SPINE = (6.0, 6.0)                          # slatted oak spine over the PC's cable drop: off the wall, along the wall
 RZ_SLATS = (2.5, 1.5, 2.2)                  # v12's slatted panel behind the turntable zone (gone in v13: PLAIN)
-PLAIN = True                                # v13, client: "less cladding all over the place": no slatted spine, PC screen,
+PLAIN = True                                # client: "less cladding all over the place": no slatted spine, PC screen,
                                             # turntable panel or sub box, no reeded table; cables chased into the solid walls
 
 # ---------------------------------------------------------------- the L-sofa (assumed until measured) and the sub
-SOFA_W, SOFA_D, SOFA_SEAT_D, SOFA_H = 266.0, 168.0, 95.0, 80.0   # v15 client: "my sofa goes to around 40cm before the end of the window" (window ends at 308, so 268 from the side wall: 266 long from x 2); the return along the side wall (168) still assumed
-DOOR_HINGE, DOOR_OPENS_IN = "breast", True  # v12.1 client: hinged on the chimney-breast side, opens into the room
+SOFA_W, SOFA_D, SOFA_SEAT_D, SOFA_H = 266.0, 168.0, 95.0, 80.0   # client: "my sofa goes to around 40cm before the end of the window" (window ends at 308, so 268 from the side wall: 266 long from x 2); the return along the side wall (168) still assumed
+DOOR_HINGE, DOOR_OPENS_IN = "breast", True  # client: hinged on the chimney-breast side, opens into the room
 SOFA_X = (2.0, 2.0 + SOFA_W)               # 2 .. 249 along the window wall
 SOFA_BACK_Z = WINDOW_Z + 13.0              # -296: v17 13 off the window wall (was 10), clear of the curtains at 11
 SOFA_FRONT_Z = SOFA_BACK_Z + SOFA_SEAT_D   # -204: the main run's front
 CHAISE_X = (SOFA_X[0], SOFA_X[0] + SOFA_SEAT_D)   # 2 .. 97 along the side wall
 CHAISE_END_Z = SOFA_BACK_Z + SOFA_D        # -131
-SUB_BOX = dict(x=(207.5, 259.5), z=(-30.0, 0.0), h=42.0)   # v12: slatted oak box over the sub and its riser, between the folded arms
-# v13.1, client: "a box with an open front or something that won't restrict the sound but stops people spilling on it or knocking
+SUB_BOX = dict(x=(207.5, 259.5), z=(-30.0, 0.0), h=42.0)   # slatted oak box over the sub and its riser, between the folded arms
+# client: "a box with an open front or something that won't restrict the sound but stops people spilling on it or knocking
 # it over". The AX5100G's driver fires out of its front and its port out of its back (Trusted/Expert Reviews), and it stands sideways
 # under the table, so the box is open at both ENDS (the driver and the port fire straight out), with a solid oak top (spill shield,
 # 1 cm overhang and a drip groove), a solid oak front (takes the kicks) and a base tray with a 2 cm lip; it hangs on a cleat on the breast.
 SUB_HOOD = dict(x=(214.0, 249.0), z=(-25.4, 0.0), h=37.4, top=2.0, front=0.0, back=1.5, base=2.0, feet=1.0, lip=2.0, over=1.0)
-# v13.2, client: "a sub box that has no sides, just a cover encasing": no front and no ends. A 1.5 cm oak backboard screwed to the
+# client: "a sub box that has no sides, just a cover encasing": no front and no ends. A 1.5 cm oak backboard screwed to the
 # breast carries a solid 2 cm oak top cantilevered over the sub (spill shield, drip groove) and a base tray with a 2 cm lip all round.
 # The top sits 3 cm over the sub, so the sub can't tip: rocking over its edge would lift its far corner about 7 cm, and the top stops it.
 SUB_PORT_MIN = 15.0                         # port to the nearest obstruction: 6–12 in (15–30 cm) for rear-ported subs (Klipsch guidance)
 SUB_BOX_SLAT = (2.0, 1.4, 1.5)             # slat width, gap, thickness: about 40% open on the front and both ends; solid oak top
-SUB_POS = dict(x=(216.3, 216.3 + SUB[2]), z=(-2.0 - SUB[0], -2.0))   # v13.1: standing sideways in its box, driver east, port west   # inside the box: driver east 7 cm from the slats, rear port 14.6 cm from them
-# v13.5, client: "adjust the media wall unit to still include the sub somewhere; the consoles' battery packs can be stored
+SUB_POS = dict(x=(216.3, 216.3 + SUB[2]), z=(-2.0 - SUB[0], -2.0))   # standing sideways in its box, driver east, port west   # inside the box: driver east 7 cm from the slats, rear port 14.6 cm from them
+# client: "adjust the media wall unit to still include the sub somewhere; the consoles' battery packs can be stored
 # behind, near the power cables". The Xbox bricks lie flat at the back of their rows (Microsoft: flat, on their pads, in a
 # ventilated space), the RetroTINK and the HDMI switch take the fronts those rows free, and the sub takes the lower left of
 # bay 2, under the TV, in its own column beside the PS2 and PS1. The dining wall keeps no sub (the oak cover goes).
@@ -208,7 +208,7 @@ BREADBOARD = 7.0                           # oak breadboard ends, each, pegged; 
 TABLE_CX = (BREAST_X[0] + BREAST_X[1]) / 2 # 244.75
 TABLE_X = (TABLE_CX - TABLE[0] / 2, TABLE_CX + TABLE[0] / 2)   # 189.75 .. 299.75
 TABLE_TOP = WORKTOP                        # 76 at the wall, on one line with the alcove worktop
-# v15, client: "an improved table design that could maybe stay attached to the wall and maybe even seat more people if possible":
+# client: "an improved table design that could maybe stay attached to the wall and maybe even seat more people if possible":
 # a FLIP-TOP GATE-LEG wall table. The 110 × 80 oak top stays on its hinges and brackets; a second 110 × 80 oak half is hinged to its
 # front edge on three brass flip-top hinges (Lee Valley 40574 narrow flip-top hinge, 1.27 × 7.0 cm, made for card and flip-top
 # tables; their wider 40208 needs a 30 mm edge and the top is 27) and flips out to make a 110 × 160 table
@@ -222,18 +222,18 @@ RAIL = (TABLE[0], 22.0, 3.0 + (FLIP_SPACER if TABLE_STYLE == "fliptop" else 0.0)
 RAIL_TOP = TABLE_TOP - TABLE[2]            # 73.3
 TABLE_Z = (-RAIL[2], -RAIL[2] - TABLE[1])  # -3 .. -83 when down at the wall
 FOLDED_TOP = RAIL_TOP + TABLE[1]           # 153.3: the folded table's top edge
-REED = (2.0, 1.0, 1.0)                     # v12: reeded underside, oak strips 2 wide, 1 apart, 1 thick, between the breadboard ends
-FOLDED_D = RAIL[2] + TABLE[2] + (0.0 if PLAIN else REED[2]) + 0.3   # v15 flip-top: about 13 off the breast (was 6)
+REED = (2.0, 1.0, 1.0)                     # reeded underside, oak strips 2 wide, 1 apart, 1 thick, between the breadboard ends
+FOLDED_D = RAIL[2] + TABLE[2] + (0.0 if PLAIN else REED[2]) + 0.3   # flip-top: about 13 off the breast (was 6)
 OPEN_Z = (TABLE_Z[0], TABLE_Z[1] - FLIP["leaf"][1])   # -10.3 .. -170.3: the table open, 160 long, out from the breast
 OPEN_LEN = OPEN_Z[0] - OPEN_Z[1]                 # 160
 GATE_LEG_H = TABLE_TOP - FLIP["leaf"][2]          # 73.3: the gate's legs, floor to the half's underside
 HEBGO = (58.0, 22.0)                       # Häfele Hebgo 287.43.428: arm 580, height 220; 500 kg a pair
 HEBGO_X = (TABLE_CX - 40.0, TABLE_CX + 40.0)   # 80 apart (Häfele: up to 800 between brackets)
-LEG_H = 71.0                               # v13.6: tapered oak legs, 71 long (the standard 710 dining leg), on M8 hanger bolts into brass inserts
-LEG = (4.5, 3.0)                           # v13.6: oak legs, 4.5 square at the top tapering to 3 at the foot (two inside faces)
+LEG_H = 71.0                               # tapered oak legs, 71 long (the standard 710 dining leg), on M8 hanger bolts into brass inserts
+LEG = (4.5, 3.0)                           # oak legs, 4.5 square at the top tapering to 3 at the foot (two inside faces)
 LEG_BOLT = 1.5                             # the M8 hanger bolt's exposed length when the leg is off
 LEAF = (60.0, 80.0, 2.7)                   # the extra leaf for six and eight, on four more legs
-# v13.6, client: "include legs on the table build ... store them as a part of the table's build, maybe in a box". The leaf
+# client: "include legs on the table build ... store them as a part of the table's build, maybe in a box". The leaf
 # carries all eight legs: a slim oak frame under it (it also stiffens the leaf), the legs lying side by side inside it, each
 # with its bolt in a hole in the frame's end rail and its foot in a sprung clip. Nothing extra on the folded table or in the room.
 LEAF_FRAME = dict(inset_x=3.0, inset_z=1.5, t=1.8, h=5.5)   # set in from the leaf's 60 and 80 edges; rails 1.8 thick, 5.5 deep
@@ -247,8 +247,8 @@ LEAF_LEG_IN = (7.5, 6.5)                    # the leaf's own four inserts: in fr
 CHAIR = (44.0, 51.0, 77.0, 46.0)           # W, D, H, seat height. v31: IKEA FRÖSVI in solid beech, slatted seat, no cushion (v15–v30: 43 × 49 × 78, seat 48: TERJE, and FRÖSVI's padded version)
 DINE_W = 60.0                              # table edge per diner (UK guide)
 CLEAR_MIN, CLEAR_OK, CLEAR_WALK = 60.0, 75.0, 100.0   # table edge to wall: tight minimum, aim, walk behind
-FREE_Z = (-75.0, -155.0)                   # v13.1: where the table stands for six or eight: 75 off the breast (the figure to aim for)
-SIX_LEAF = True                            # v13.1: six use the leaf too (170 × 80): 85 of edge each on the long sides, 80 at each end
+FREE_Z = (-75.0, -155.0)                   # where the table stands for six or eight: 75 off the breast (the figure to aim for)
+SIX_LEAF = True                            # six use the leaf too (170 × 80): 85 of edge each on the long sides, 80 at each end
 SIX_X = (232.0, 402.0)                     # clear of the sub's box (x 217–252) on the breast side, 65 to the west wall
 EIGHT_X = SIX_X                            # eight: the same 170 × 80, three a side
 
@@ -258,7 +258,7 @@ FRAMES_Y = 165.0                           # two framed LPs on the breast above 
 PEND_X = ALC_W / 2                         # the existing rose: straight out from the TV unit...
 PEND_Z = (BASE_FRONT_Z + SOFA_FRONT_Z) / 2 # ...halfway to the sofa: -106
 BAR = (84.0, 16.0, 22.4)                   # Wolston-style bar: length, depth, drop
-BAR2_X, BAR2_Z = 412.0, -143.0             # v14: the existing pendant point, from the client's photo (20 Oct): about 55 out from the west wall,
+BAR2_X, BAR2_Z = 412.0, -143.0             # the existing pendant point, from the client's photo (20 Oct): about 55 out from the west wall,
                                            # a quarter of the way along the 2 m shelf from its stair end (was 433, -80, assumed)
 EYES_FROM_WINDOW = 70.0
 EYE_HEIGHT = (105.0, 112.0)
@@ -266,7 +266,7 @@ SCREEN_FROM_WINDOW = ROOM_D - (ALC_D - TV_PANEL_Z[0])   # 335
 VIEW_DIST = SCREEN_FROM_WINDOW - EYES_FROM_WINDOW        # 265
 CHAISE_EYES_Z = CHAISE_END_Z - 60.0        # sitting up at the chaise's end
 SOCKET = dict(x=0.0, z=-22.0, y=30.0)      # on the east wall, just in front of bay 1
-# v23, client: "switchs are 1 in the corner in front of the left xbox game drawer. 2 behind the sofas shorter side slightly to the left
+# client: "switchs are 1 in the corner in front of the left xbox game drawer. 2 behind the sofas shorter side slightly to the left
 # and down of the PC. and 2 behind the plant shelf when its in the corner near the lamp not on chimney": the room's sockets (switched,
 # drawn at socket height, 30 up). The first is SOCKET above (one, which the plan swaps for a double); the other two are doubles.
 SOCKET2 = dict(x=0.0, z=-140.0, y=30.0)    # behind the sofa's return, a little nearer the media wall than the PC (-134 .. -179): the rears, the PC
@@ -307,11 +307,11 @@ if __name__ == "__main__":
 # the three-headed floor lamp and the record crate below. Scaled from the photo by the shelf's 2 m (about 4.5 px a cm on the wall):
 # the shelf starts about 41 cm past the stair box and stops about 16 cm short of the window corner, top about 200.
 STAIRS_WALL_Z = (ALC_D - STAIR_D, WINDOW_Z)        # -41 .. -309: the stair box's face to the window wall, 268 long
-# v16, client: "the small alcove in that exists on the edge of that wall, it's like 20x20 out, covers pipes, its hollow": the pipe boxing in
+# client: "the small alcove in that exists on the edge of that wall, it's like 20x20 out, covers pipes, its hollow": the pipe boxing in
 # the window corner (sketch: 230 along this wall, 220 out), floor to ceiling. The shelf can't run into it, so it stops 2 short of it, 200 long;
 # its top is put at 196 (the photo gave about 200) so the IKEA OBEGRÄNSAD panel (36 tall) stands on it under the 235 ceiling.
 PIPE_BOX = dict(x=(ROOM_W - NW_BOX[1], ROOM_W), z=(WINDOW_Z, WINDOW_Z + NW_BOX[0]), hollow=True)   # x 445 .. 467, z -309 .. -286
-# v37, client: "The shelf on the wall alongside the stairs must always end 10cm short of the right-hand wall, regardless of any other
+# client: "The shelf on the wall alongside the stairs must always end 10cm short of the right-hand wall, regardless of any other
 # sizing or positioning logic. It should never touch the right wall ... it reflects how the shelf is actually installed." Facing the
 # stairs wall, the right-hand wall at the shelf's height is the pipe boxing's side (z -286, your photo: the shelf and the hanging plant
 # end short of it). A hard constraint: the window end is the boxing's face plus SHELF_B_GAP, the 2 m shelf runs back from there, and
@@ -321,13 +321,13 @@ SHELF_B_LEN = 200.0                                                      # your 
 SHELF_B = dict(z=(PIPE_BOX["z"][1] + SHELF_B_GAP + SHELF_B_LEN, PIPE_BOX["z"][1] + SHELF_B_GAP), top=196.0, t=5.0, d=25.0, gap=SHELF_B_GAP)   # -76 .. -276
 assert SHELF_B["z"][1] - PIPE_BOX["z"][1] == SHELF_B_GAP == 10.0, "the black shelf ends 10 short of the right-hand wall (the pipe boxing), always"
 DINING_SITES = {"breast": "On the chimney breast", "stairs": "Under the shelf, by the stairs"}
-DINING_SITE = "stairs"                              # v16, client: "table by the stairs should be default view now": the plan's default
+DINING_SITE = "stairs"                              # client: "table by the stairs should be default view now": the plan's default
 TABLE_B_CZ = -180.0                                # the table's centre along the stairs wall: 84 to the stair box, 74 to the window
 TABLE_B_Z = (TABLE_B_CZ + TABLE[0] / 2, TABLE_B_CZ - TABLE[0] / 2)    # -125 .. -235
 TABLE_B_X = (ROOM_W - RAIL[2] - TABLE[1], ROOM_W - RAIL[2])          # the inner top, down
-TABLE_B_OPEN_X = (ROOM_W + OPEN_Z[1], ROOM_W + OPEN_Z[0])            # v15: 296.7 .. 456.7 open, out from the stairs wall
+TABLE_B_OPEN_X = (ROOM_W + OPEN_Z[1], ROOM_W + OPEN_Z[0])            # 296.7 .. 456.7 open, out from the stairs wall
 FLOOR_LAMP = dict(h=165.0, base=28.0, heads=3)      # the client's three-headed floor lamp (keeps; it can move): drawn, not measured
-FLOOR_LAMP_SPOTS = {"corner": ("By the window, west corner", (ROOM_W - 62.0, WINDOW_Z + 34.0)),   # v16: clear of the pipe box and the plant
+FLOOR_LAMP_SPOTS = {"corner": ("By the window, west corner", (ROOM_W - 62.0, WINDOW_Z + 34.0)),   # clear of the pipe box and the plant
                     "sofa": ("At the sofa's west end", (SOFA_X[1] + 20.0, SOFA_BACK_Z + 20.0)),
                     "breast": ("Beside the chimney breast", (BREAST_X[1] + 22.0, -22.0))}
 
@@ -338,12 +338,12 @@ FLOOR_LAMP_SPOTS = {"corner": ("By the window, west corner", (ROOM_W - 62.0, WIN
 SOFA_SEATS = 2                               # seat cushions on the long side, west of the corner seat
 SOFA_CORD = ("#34507f", "#40609a", "#283f68", "#1f3354")   # blue corduroy: face, top, side, the cord's channels
 SOFA_CUSHION = False                         # the white/grey cushion is gone
-SOFA_OTTOMAN = 20.0                          # v17, client: "the end sofa seat closest to the tv ... has the seat cushion wrap around the back
+SOFA_OTTOMAN = 20.0                          # client: "the end sofa seat closest to the tv ... has the seat cushion wrap around the back
                                              # at the end there and towards the wall making that ottoman 'feet out' type space. it then just has
                                              # no end open sofa about 20cm after that": the last 20 cm of the return has no back
 
 
-# v16, client: "vinyl drawer adjusted but lots of empty space in that drawer now ... a better use of space for something else. i want the
+# client: "vinyl drawer adjusted but lots of empty space in that drawer now ... a better use of space for something else. i want the
 # ideal media wall now you have the specs and info". Bay 3 splits in two with a 12 mm ply divider: on the right, under the turntable,
 # the LP column: two snug face-out LP crates (the 33 cm trough record shops use: 31.4 sleeves with a little play, flipped by their top
 # edges); on the left, a slim column of three drawers: two face-out game drawers (DVD-size cases, 13.5 wide) and a drawer for the pads
@@ -363,7 +363,7 @@ SLIM_DRAWERS = [dict(yb=2.3, kind="games", n=22), dict(yb=25.1, kind="games", n=
 SLIM_GAMES = sum(d["n"] for d in SLIM_DRAWERS if d["kind"] == "games")    # 44
 FACE_STILE = (B3_DIV[0] - 0.4, B3_DIV[1] + 0.4)            # the face frame's stile over the divider: 142.2 .. 144.2
 
-# v16: with the table by the stairs (the default), the chimney breast beside the turntable takes a "now playing" ledge: a 7 cm oak ledge
+# with the table by the stairs (the default), the chimney breast beside the turntable takes a "now playing" ledge: a 7 cm oak ledge
 # for the sleeve of what's on and the next two, under the two framed LPs
 NOW_LEDGE = dict(x=(BREAST_X[0] + 6.0, BREAST_X[1] - 6.0), top=104.0, d=7.0, t=2.4, lip=1.5, n=3)
 
@@ -402,21 +402,21 @@ def side_run_depth(z):
 CARPET_COL = "#8f9194"                      # soft cool grey
 RUG = dict(x=(100.0, 330.0), z=(-198.0, -38.0), border=8.0)   # 230 × 160: from the return's seat to past the breast, sofa front to 30 short of the base
 RUG_COLS = ("#efe7d8", "#c7643a", "#d9a441", "#2f4a6e", "#7a8a6a")   # cream ground, rust, ochre, deep blue (the sofa), sage
-# v39, client: "roughly 10cm above curtain pole so shift it down and ensure wall/radiator do not clip through and speakers sit infront
+# client: "roughly 10cm above curtain pole so shift it down and ensure wall/radiator do not clip through and speakers sit infront
 # at all times": the ceiling strip (CEIL - 0.6) runs 10 above the pole's top; the panels hang 0.5 in front of the radiator's face (their
 # folds 1.3 deep each way), and behind the rear speakers (REAR_STAND below)
 RADIATOR_Y = (15.0, 70.0)
 RADIATOR_FACE = WINDOW_Z + 3.0 + 7.0                                   # -299: 3 off the wall, 7 deep
 CURTAIN = dict(rail_y=CEIL - 0.6 - 10.0 - 2.8, drop_to=1.5, stack=44.0, ext=30.0, col="#b9a47f", folds=11, pole=2.8, finial=7.0, pole_col="#a9794b",
                amp=1.2, z=RADIATOR_FACE + 0.4 + 1.2)                  # rail 221.6 (9.6 over the window's head); panels -297.4, 0.2 behind the sofa
-# v17, client: "curtains should not render going through the window sill, i also have deep window sills that allow for lots of plants".
+# client: "curtains should not render going through the window sill, i also have deep window sills that allow for lots of plants".
 WINDOW_Y = (88.0, 212.0)                    # the window's opening, sill to head
 WINDOW_REVEAL = 22.0                        # the frame sits back in the wall: a deep reveal
-# v47.2, from the client's photo of the back of the house (inputs/photo_house_rear_24oct.jpg: "The middle window is the living room", on
+# from the client's photo of the back of the house (inputs/photo_house_rear_24oct.jpg: "The middle window is the living room", on
 # the first floor): white uPVC in three sections, the sides a quarter of the width each, a row of top lights over them, Georgian bars
 # (two panes across in each side, three in the middle, three down under the top lights). Proportions read off the photo
 WINDOW_DESIGN = dict(sections=(0.24, 0.52, 0.24), top=0.80, cols=(2, 3, 2), rows=3, frame=6.0, mullion=6.0, transom=5.0, bar=1.6)
-# v48: the garden through the window, seen from the living room (one storey above the lawn, house/HOUSE.md). garden_window.py (v48; in git history) made
+# the garden through the window, seen from the living room (one storey above the lawn, house/HOUSE.md). garden_window.py (v48; in git history) made
 # one picture from this eye (the window's middle, 150 up, 60 in from the glass), straight out and level, ±70° across, 40° up, 65° down
 # (tangents); room3d.js hangs it d out from the eye so it lines up from anywhere in the room
 GARDEN_VIEW = dict(eye=((WINDOW_X[0] + WINDOW_X[1]) / 2, 150.0, WINDOW_Z + 60.0), d=1000.0, tan=(2.747, 0.839, 2.145))
@@ -427,17 +427,17 @@ SILL = dict(nose=3.0, t=3.0, y=WINDOW_Y[0]) # a white sill across the reveal, 3 
                                             # 120-360 long, rings included, finials up to 8 more), running 30 past the window each side: a 300 pole
 # shelf B (the 2 m shelf on the stairs wall): "make the hanging plant on the wall shelf actually hang and add my small laser from the middle.
 # on the left of that shelf is my ikea light box"
-# v16, client: "lightbox is also black not white. it makes black and white print basic images in blocks like pharmacy LED ads": the IKEA
+# client: "lightbox is also black not white. it makes black and white print basic images in blocks like pharmacy LED ads": the IKEA
 # OBEGRÄNSAD LED wall lamp (black, 52 x 36 x 6, a 16 x 16 grid of white LEDs, five programmes), standing landscape at the left end
 LIGHTBOX = dict(z=(SHELF_B["z"][0] - 2.0, SHELF_B["z"][0] - 54.0), h=36.0, d=6.0, grid=16, name="IKEA OBEGRÄNSAD")
-LASER = dict(z=sum(SHELF_B["z"]) / 2, size=(9.0, 6.0, 9.0), on=False)   # v16: "the laser lights should not be on, i was just saying that it is on that shelf"
-PLANT_B = dict(z=SHELF_B["z"][1] + 9.0, pot=14.0, trail=(55.0, 110.0), strands=7)   # v16: "move plant to edge of the shelf": the window end
+LASER = dict(z=sum(SHELF_B["z"]) / 2, size=(9.0, 6.0, 9.0), on=False)   # "the laser lights should not be on, i was just saying that it is on that shelf"
+PLANT_B = dict(z=SHELF_B["z"][1] + 9.0, pot=14.0, trail=(55.0, 110.0), strands=7)   # "move plant to edge of the shelf": the window end
 # "either add my hat there or give it a wallstand or something to display it": an oak hat peg on the stairs wall by the lamp
-HAT_PEG = None                                       # v16: "youve put a random hat on the wall, ill resend the picture": off until the photo
-# v16, the client's photo ("Hat"): the hats hang on the red lamp: a black graduation cap on the pole's top, a navy baseball cap with a poem
+HAT_PEG = None                                       # "youve put a random hat on the wall, ill resend the picture": off until the photo
+# the client's photo ("Hat"): the hats hang on the red lamp: a black graduation cap on the pole's top, a navy baseball cap with a poem
 # printed under its peak hung on the pole below the top head
 HATS = dict(board=24.0, cap_y=FLOOR_LAMP["h"] - 26.0, cap_col="#1f2a44")
-# v37, client: "The hat on the red lamp currently looks like a beret ... It should be a baseball cap: a fitted, structured, rounded crown
+# client: "The hat on the red lamp currently looks like a beret ... It should be a baseball cap: a fitted, structured, rounded crown
 # with a flat, stiff brim that projects forward. Make the brim noticeably oversized (roughly 1.5-2x a normal proportion)", with a photo of
 # the cap (inputs/photo_cap_poem_22oct.webp: a green crown, a brown brim, the fishing poem embroidered in gold on both). A structured
 # six-panel cap's bill is about 7 cm (SanMar's spec sheet); this one is 1.8 times that. Crown: an oval about 61 round (a 58-60 head), 11.5 tall.
@@ -451,11 +451,11 @@ BAR1_HEADS = [(31.5, *SAGE, (40.0, 212.0, 30.0)),                 # (v15 aims, k
               (10.5, *BLUE, (TV_CX, 172.0, 34.0)),
               (-10.5, *PINK, (160.0, 95.0, 8.0)),
               (-31.5, *MUSTARD, (148.0, 45.0, -169.0))]
-# v17, client: "make all the ceilings lamps just face downward and give the room a general average lighting on the whole room as the default":
+# client: "make all the ceilings lamps just face downward and give the room a general average lighting on the whole room as the default":
 # every head straight down, spread a little along the bar, so the pools overlap into an even light
 HEAD_SPREAD = 1.6
 BAR1_HEADS = [(off, col, stem, (PEND_X, 0.0, PEND_Z + off * HEAD_SPREAD)) for off, col, stem, _ in BAR1_HEADS]
-# V3.73, client (11 Nov 2026): "What would you suggest on direction of the living room lights, put this suggestion into the main design".
+# client (11 Nov 2026): "What would you suggest on direction of the living room lights, put this suggestion into the main design".
 # Layered light (ambient, task, accent) rather than four pools on the floor: light the walls and the surfaces you use, never the screen or
 # a seated face. Bar 1 (between the TV and the sofa): sage washes the LPs and shelves left of the TV (beside the screen, not on it: no
 # reflection), blue is the record table's task light, pink washes the side wall over the chaise (above head height, so it lights the
@@ -476,9 +476,9 @@ def bar_head_xz(bx, bz, off):
 # ---------------------------------------------------------------- v18 (20 Oct): the client's plant stand and their 2 x 2 record shelf
 # "ive bought a plant shelf something very similar to this image" (a bamboo stand, two columns, four tiers, LED grow bars under the top two)
 # "and i could keep the vinyl shelf i have ... 4 trays in 2x2 square wood shelf". v18.1: both now from the listings the client sent.
-PLANT_STAND = dict(w=98.0, d=29.5, h=158.0, cols=(33.5, 31.0, 33.5), post=2.4, col="#8a5a36",   # v18.1: the client's listing, 98 x 29.5 x 158
+PLANT_STAND = dict(w=98.0, d=29.5, h=158.0, cols=(33.5, 31.0, 33.5), post=2.4, col="#8a5a36",   # the client's listing, 98 x 29.5 x 158
                    tower=(3.0, 41.0, 79.0, 117.0, 155.0), middle=(22.0, 98.0), lights=())       # five tiers each side, two in the open middle
-# v18.1: the "vinyl stand" from the client's listing: 70 x 32 x 78, a black steel frame and rustic wood; two face-out bays on top
+# the "vinyl stand" from the client's listing: 70 x 32 x 78, a black steel frame and rustic wood; two face-out bays on top
 # (32.3 each, split by a wooden divider, LPs leaning on a sloped back), a bottom shelf with four wire dividers 19.5 tall
 RECORD_SHELF = dict(w=70.0, d=32.0, h=78.0, bay=32.3, shelf_y=46.0, lip=10.0, frame_top=63.0, bottom_y=8.0, wire_h=19.5, wires=4,
                     col="#7a5232", steel="#1c1c1e", lps_top=50, lps_bottom=50)
@@ -488,15 +488,15 @@ PLANT_LAYOUTS = {
     "corner": dict(name="Plants in the window corner, vinyl stand on the breast", plants=(391.5, WINDOW_Z + 1.0 + PLANT_STAND["d"] / 2, 1),
                    records=(_BREAST_CX, -1.0 - RECORD_SHELF["d"] / 2, -1)),
     "breast": dict(name="Plants on the breast, vinyl stand and glass case left of the window", plants=(_BREAST_CX, -1.0 - PLANT_STAND["d"] / 2, -1),
-                   records=(391.5, WINDOW_Z + 1.0 + RECORD_SHELF["d"] / 2, 1)),   # V3.14: centred in the corner, under the glass case
+                   records=(391.5, WINDOW_Z + 1.0 + RECORD_SHELF["d"] / 2, 1)),   # centred in the corner, under the glass case
 }
-# V3.14, the client (8 Nov 2026): "It's now definite I also want the plant shelf on the chimney breast and records on the left of the
+# the client (8 Nov 2026): "It's now definite I also want the plant shelf on the chimney breast and records on the left of the
 # living room window, which means the display shelf would move to the left of the window too": the plan is "breast" (the glass case
 # hangs over the vinyl stand in the window corner, in the alcove shelves' place: ideas.CASE_CORNER). "corner" is the old layout, kept for
 # the drinks cabinet under the case (an option on the breast).
 PLANT_LAYOUT = "breast"
 CORNER_FRONT = PLANT_LAYOUTS["breast"]["records"][1] + RECORD_SHELF["d"] / 2   # -276: the vinyl stand's front in the window corner
-LAMP_DEFAULT = "sofa"            # v18: the window corner is taken either way, so the red lamp starts at the sofa's west end
+LAMP_DEFAULT = "sofa"            # the window corner is taken either way, so the red lamp starts at the sofa's west end
 
 # ---------------------------------------------------------------- v19 (20 Oct): LP totals and storing the dining chairs
 WALL_LPS = 2 * TRAY_LPS + LEDGE_LPS + WRAP_LPS + NOW_LEDGE["n"]   # 191 in the media wall, all face-out
@@ -505,19 +505,19 @@ ALL_LPS = WALL_LPS + STAND_LPS                                    # 291
 # The client: "chair storage can be added somewhere also for the dining chairs, optional not essential unless easily done to the original
 # table without many changes". The table isn't changed. The chairs are IKEA FRÖSVI (TERJE's UK successor, the same 43 x 49 x 78), which
 # fold flat and have a hole in the back made to hang on a hook; folded they're about 43 W x 9 D x 89 H (their flat-pack size).
-CHAIR_FOLDED = (44.0, 9.0, 89.0)            # v31: the beech FRÖSVI's flat pack, 44 × 9 × 89 (IKEA publishes no folded size: measure one)
-HOOK = (3.0, 20.0, 20.0)                     # v20: a 200 x 200 mm steel storage hook (Smith & Locke, Screwfix 8882J, 60 kg): two chairs on each
+CHAIR_FOLDED = (44.0, 9.0, 89.0)            # the beech FRÖSVI's flat pack, 44 × 9 × 89 (IKEA publishes no folded size: measure one)
+HOOK = (3.0, 20.0, 20.0)                     # a 200 x 200 mm steel storage hook (Smith & Locke, Screwfix 8882J, 60 kg): two chairs on each
 _hook_top = SHELF_B["top"] - SHELF_B["t"]    # the shelf's underside, 191
 CHAIR_STORE = dict(
     # the window end of the stairs wall: from the table's end (z -235) to the pipe boxing's face (z -286), two chairs one above the other
-    # v20, client: "ideally 6 folding chairs but 4 is fine": two chairs on each hook, one behind the other, so four hang here
+    # client: "ideally 6 folding chairs but 4 is fine": two chairs on each hook, one behind the other, so four hang here
     hooks=dict(z=(TABLE_B_Z[1], PIPE_BOX["z"][1]), x=ROOM_W, chairs=4, per_hook=2,
                chair_y=((3.0, 3.0 + CHAIR_FOLDED[2]), (96.0, 96.0 + CHAIR_FOLDED[2])), hook_y=(86.0, 179.0), under_shelf=_hook_top),
     # the stair end: from the shelf's start (z -84, past it the stair's foot has to stay clear) to the table's other end (z -125)
     stair_gap=(SHELF_B["z"][0], TABLE_B_Z[0]),
     # under the stairs, inside the room: the flight rises from z -35 to the door wall at z 39, so it's only about 78 tall there
     owned=(4, 6),                            # four on the wall; a fifth and sixth (for six at the table) in the garage, or under the stairs
-    # v20, client: "is it not possible to build the chair storage into the table setup. i want it to be a fully pack away setup": an oak
+    # client: "is it not possible to build the chair storage into the table setup. i want it to be a fully pack away setup": an oak
     # chair cupboard built in beside the table, in the same window-end gap, flush with the pipe boxing's face; the chairs hang inside it on
     # the two hooks, two deep; a door on the table's side closes it. The 31-deep version takes three deep: six chairs.
     cupboard=dict(z=(TABLE_B_Z[1], PIPE_BOX["z"][1]), d=PIPE_BOX["x"][1] - PIPE_BOX["x"][0], d6=31.0, h=SHELF_B["top"] - SHELF_B["t"] - 2.0,
@@ -534,7 +534,7 @@ BEHIND_TOP = dict(gap=22.0, hook=3.0, upstand=10.0, rail=RAIL[2] + 21.0)
 WALL_SEAT = dict(w=38.0, d=33.0, t=2.7, h=46.0, fold=5.0, z=(CHAIR_STORE["stair_gap"][0] - 1.5, CHAIR_STORE["stair_gap"][1] + 1.5))
 # client: "the sofa has a ottoman poufe type thing that is the size of a chair on the sofa, its square, blue corduroy matching the sofa"
 SOFA_POUF = dict(w=75.0, d=75.0, h=44.0, x=(200.5, 275.5), z=(-195.0, -120.0))   # on the rug beside the coffee table, a footrest
-# v34, client: "we'd like to get a new ottoman that is actually a storage ottoman, can you find one that is similar size to what we
+# client: "we'd like to get a new ottoman that is actually a storage ottoman, can you find one that is similar size to what we
 # have right now and would match the room or current sofa": navy velvet, a lift-off padded lid, 76 square (the nearest size made to
 # the 75 you have; sources istoolsott, opulent, zoe); the same spot. Its height and the box's depth inside: to confirm on the listing
 OTTOMAN = dict(w=76.0, d=76.0, h=45.0, lid=10.0, inner_h=28.0, wall=3.0, col="#273a63", pick="ISTOOLS Large Velvet Storage Ottoman")
@@ -542,12 +542,12 @@ SOFA_POUF = dict(SOFA_POUF, w=OTTOMAN["w"], d=OTTOMAN["d"], h=OTTOMAN["h"],
                  x=((SOFA_POUF["x"][0] + SOFA_POUF["x"][1] - OTTOMAN["w"]) / 2, (SOFA_POUF["x"][0] + SOFA_POUF["x"][1] + OTTOMAN["w"]) / 2),
                  z=((SOFA_POUF["z"][0] + SOFA_POUF["z"][1] - OTTOMAN["d"]) / 2, (SOFA_POUF["z"][0] + SOFA_POUF["z"][1] + OTTOMAN["d"]) / 2))
 
-# V3.71, client (11 Nov 2026): "i want to be able to interchange my current sofa and ottoman with this sofabed and ottoman combination im
+# client (11 Nov 2026): "i want to be able to interchange my current sofa and ottoman with this sofabed and ottoman combination im
 # thinking of buying, this will allow me to test sizing and fit"; "ill also have the blade green version". An option to look at (no buy
 # rows): Lovesofas Amelia, right hand (the chaise in your sofa's corner), 264 × 165 × 95 with the headrests up, seat 43 high and 53 deep
 # (fit.SOURCES "amelia"). The run's 100 depth is the listing's arm arrow; the arm, corner, chaise and stools are scaled off its photos.
 # The listing's drawing also says 230 along the chaise side, against 165 in its table and text: drawn 165, to confirm with the seller.
-# V3.73, client: "I want it to be an exact replica of the item I shared with you in look and size ... the motion of opening the sofa bed
+# client: "I want it to be an exact replica of the item I shared with you in look and size ... the motion of opening the sofa bed
 # looks right": from the listing's 14 photos. The 264 × 165 is the sofa's two main sections: the run (arm, two seats over the bed) and the
 # corner section, whose back runs 165 along the side with a seat facing in, in front of the corner seat; the loose storage chaise stands on
 # the end of that, 230 in all (the drawing's 230: both numbers hold). The bed: a 75-deep platform that pulls up and out on castors, lifts on
@@ -556,7 +556,7 @@ SOFABED = dict(name="Green corner sofa bed", pick="Lovesofas Amelia, Blade Green
                w=264.0, d=230.0, sec_d=165.0, h=95.0, seat_h=43.0, seat_d=53.0, run_d=100.0, back_h=78.0, back_t=20.0, arm=36.0, arm_h=62.0,
                corner=100.0, foot=8.0, bed_out=75.0, bed_over=8.0, heads=5, stool_out=42.0,
                chaise=dict(w=100.0, d=65.0, h=43.0, lid=11.0), stool=dict(w=38.0, d=42.0, h=40.0), cost=(700, 950), default=True)
-# V3.75, client (12 Nov 2026): "ensure sizings are accurate and the sofa matches the listing in the green with all its features. The
+# client (12 Nov 2026): "ensure sizings are accurate and the sofa matches the listing in the green with all its features. The
 # headrests look like they just flip upwards but current render has armed lifts on making the headrest lift with a gap in between it and
 # the sofa". From the listing's text (fit.SOURCES "amelia": 95 high, seat 43 high, 53 deep and 65 wide, back 50 above the seat, "Clic-Clac
 # Headrest") and its 14 photos: the 95 is to the headrests lying down (the drawing's arrow), on a back frame 81 high, 50 over the 43 seat with
@@ -574,7 +574,7 @@ SOFABED["head_up_h"] = round(SOFABED["back_h"] + (SOFABED["head"]["d"] - SOFABED
                              + SOFABED["head"]["t"] * _m.cos(_m.radians(SOFABED["head"]["up"])), 1)   # 106: the raised pads' top
 assert SOFABED["back_h"] + SOFABED["head"]["t"] == SOFABED["h"]                        # the drawing's 95, headrests down
 SOFABED["end_z"] = SOFA_BACK_Z + SOFABED["d"]                       # -66: the chaise's end
-# V3.73, client (11 Nov 2026): "make the new green version the main version showing in the room but keep ability to switch between designs.
+# client (11 Nov 2026): "make the new green version the main version showing in the room but keep ability to switch between designs.
 # Adjust the tables in front of the sofa however needed to make it fit with the new sofa as well as the lamp". The room opens on the sofa
 # bed (SOFABED["default"]); Room → The sofa still swaps your own back in. Around it, by the usual living-room rules (a coffee table 35–45
 # from the seats, two thirds of the seating's length, centred on the open seats; a reading lamp beside the arm, its light over the
@@ -594,14 +594,14 @@ SOFA_POUF = dict(SOFA_POUF, x=(COFFEE["x"][1] + 4.0, COFFEE["x"][1] + 4.0 + SOFA
 # of whoever sits at the arm end
 # its bottom (purple) head is the reading light: over the shoulder onto the seat at the arm end (the room's middle got it before)
 LAMP_READ = (_open[1] - (_open[1] - _open[0]) / 4, 50.0, SOFABED_FRONT_Z - SOFABED["seat_d"] / 2)   # 195, 50, -222.5
-# V3.74: the stools slide out of the arm's side (stool_out), so the lamp stands 4 past where they come to: 330, -280 (still the reading light:
+# the stools slide out of the arm's side (stool_out), so the lamp stands 4 past where they come to: 330, -280 (still the reading light:
 # 147 from the arm seat, and clear of the vinyl stand in the window corner)
 FLOOR_LAMP_SPOTS["sofa"] = ("At the sofa's arm end", (SOFABED_X[1] + 4.0 + SOFABED["stool_out"] + 4.0 + FLOOR_LAMP["base"] / 2, SOFA_BACK_Z + 16.0))
 
 
 # ---------------------------------------------------------------- v26 (20 Oct): option C, the dining cabinet; v27: the plan, for six
-# client (v26): "exploire other table config that looks more tidy and includes the chairs", "assess the max number of seatings you can fit".
-# client (v27): "use the cabinet version as our primary table model now and improve on its current design to have a seating of 6, i would
+# client: "exploire other table config that looks more tidy and includes the chairs", "assess the max number of seatings you can fit".
+# client: "use the cabinet version as our primary table model now and improve on its current design to have a seating of 6, i would
 # like the chairs to exist within the same thing the table is built into". One flush oak cabinet under your shelf (the stair's foot stays
 # clear), 24 deep like the pipe boxing:
 #  - at the stair end, the table bay: a 180 × 90 solid-oak top made of two 90 × 90 halves joined by flip-top hinges (v26's were 112.5 long,
@@ -612,7 +612,7 @@ FLOOR_LAMP_SPOTS["sofa"] = ("At the sofa's arm end", (SOFABED_X[1] + 4.0 + SOFAB
 #    shelf, with the shelf's front half free for the seat pads and the runner.
 _cb_z0, _cb_z1 = PIPE_BOX["z"][1] + 202.0, PIPE_BOX["z"][1] + 2.0   # -84 .. -284: the dining wall's line (v16's shelf ends; v37: the shelf moved to its 10 gap, the cabinet stays)
 OPTC = dict(
-    # v29, client: "i asked for a full upgrade of the tables design". Two oak sliding doors across the whole front (Häfele Slido Classic
+    # client: "i asked for a full upgrade of the tables design". Two oak sliding doors across the whole front (Häfele Slido Classic
     # 40 IF C, inset, bypassing): shut, it's one tidy run of oak with nothing on show; slide one over the other to open either bay.
     # Hinged doors can't work here: at the stair end there is nowhere for a door to fold back without standing in the first chair.
     # d: the wall to the doors' face (v27: 24, no doors on the table bay); slide: the doors' zone in front of the inside (two 18 mm doors
@@ -623,8 +623,8 @@ OPTC = dict(
     apron=4.6,                                                  # the frame under each half that the folded legs lie inside
     leg=(6.5, 4.5),                                             # oak legs, 6.5 × 4.5 (the folding brackets want 6.4 at the top)
     drawer_h=16.0,                                              # the drawer under the folded table
-    chairs=6,                                                   # v27: six (v26: eight)
-    shelf_chairs=2,                                             # v27: two of the six on the shelf, at the back; four on the floor
+    chairs=6,                                                   # six (v26: eight)
+    shelf_chairs=2,                                             # two of the six on the shelf, at the back; four on the floor
 )
 _c = OPTC
 OPTC["front"] = ROOM_W - _c["d"]                                # 442.2: the doors' face
@@ -642,7 +642,7 @@ OPTC["folded_top"] = OPTC["pivot"][1] + _c["top"][1]                            
 OPTC["flap"] = (OPTC["folded_top"] + 1.0 + _c["t"], _c["h"] - _c["t_top"])               # the linen shelf over the folded table (its floor's top face, the top's underside)
 OPTC["stack"] = 2 * _c["apron"] + 2 * _c["top"][2] + 0.3                                   # 14.9 deep folded
 OPTC["leg_h"] = TABLE_TOP - _c["top"][2] - _c["apron"]                                     # 68.7: floor to the apron's underside
-# v29: the two sliding doors. A (the stair end) runs on the front track, B (the window end) on the back one; they overlap 3 in the middle.
+# the two sliding doors. A (the stair end) runs on the front track, B (the window end) on the back one; they overlap 3 in the middle.
 # Shut: A over the table bay, B over the chair bay. The table: A slides over B. The chairs: B slides behind A.
 _lin = _c["z"][0] - _c["z"][1] - 2 * _c["t"]                    # 194.4 between the ends
 OPTC["door_w"] = (_lin + 3.0) / 2                               # 98.7
@@ -656,12 +656,12 @@ OPTC["open_c"] = (_za - OPTC["door_w"], _zb)                    # the chair bay'
 OPTC["chair_z"] = [round((OPTC["open_c"][0] + OPTC["open_c"][1]) / 2 + s * (CHAIR_FOLDED[0] / 2 + 1.0), 2) for s in (1, -1)]   # two across, centred in that opening
 OPTC["door_kg"] = OPTC["door_w"] * OPTC["door_h"] * _c["door"] * 0.70 / 1000      # oak-faced ply about 700 kg/m³
 del _c, _cb_z0, _cb_z1, _lin, _za, _zb
-DINE_COMFORT = 58.0                                             # v27: near the guide's 60: what we call "in comfort" here
+DINE_COMFORT = 58.0                                             # near the guide's 60: what we call "in comfort" here
 CHAIR_TUCK = 8.0                                                # chairs pushed 8 under the edge: their backs 41 behind it (as for A and B)
 # Legs and seats. The inner half's legs stand near the joint, 32 in from each side, so knees miss them; the outer half's pair in the far
 # end's corners. Seats: chairs centred 16.5 out from the edge (49 deep, tucked 8), facing the table, spread evenly along each side.
 _o = OPTC
-# v27: each leg stands inside its apron, against the end rail (the rails are 2 thick, 3 in from the ends and 4 in from the sides):
+# each leg stands inside its apron, against the end rail (the rails are 2 thick, 3 in from the ends and 4 in from the sides):
 # its centre 3 + 2 + 6.5 / 2 = 8.25 from the half's end; the outer pair in the corners (8.25 in from the sides), the inner pair 32 in.
 OPTC["leg_in"] = 3.0 + 2.0 + _o["leg"][0] / 2
 OPTC["legs"] = [(_o["joint_x"] + OPTC["leg_in"], _o["cz"] + s * 13.0) for s in (1, -1)] + \
@@ -687,7 +687,7 @@ del _o, _sz, _wz, _sl, _wl, _stair, _window
 # chair door and the bare wall beyond it; the chair door swings towards the stairs over the table door. The six seat pads hang on the
 # table door's back, so the folded table stands 4 back from it. 54 cm shorter than the sliding cabinet, 1.8 shallower; 56 cm of wall comes back by the
 # pipe boxing.
-# v33, client: "I'd also like these chairs or similar, make adjustments and decisions as required", then the listing's own words: "2PCS
+# client: "I'd also like these chairs or similar, make adjustments and decisions as required", then the listing's own words: "2PCS
 # Wooden Folding Dining Chair with Cushion, Padded Seat, Grey Breathable Linen Fabric, 6.5cm Thick Cushion, 110° Backrest, 168kg Capacity,
 # No Assembly ... a generously sized 47×47cm seat ... 90×10×47cm" (Brayden Studio on Wayfair UK). 90 × 10 × 47 is the chair folded: 90
 # tall, 10 thick, 47 wide. They're the plan's chairs now, and the cabinet is drawn round them; the FRÖSVI (CHAIR, CHAIR_FOLDED) stays for
@@ -700,7 +700,7 @@ CHAIR_PADDED = dict(w=47.0, d=61.0, h=78.7, seat_h=44.5, seat=(47.0, 47.0), cush
 def _make_cab(table_w=90.0):
     """v33: the compact cabinet built round a table table_w wide: 90 (the plan) or 80 (the more compact version, 10 shorter;
     its base is then too narrow for the two chairs lying on their sides, so four chairs go inside, not six)."""
-    _cf_w, _cf_t, _cf_len = CHAIR_PADDED["folded"]   # v33: the grey padded chairs, folded 47 × 10 × 90
+    _cf_w, _cf_t, _cf_len = CHAIR_PADDED["folded"]   # the grey padded chairs, folded 47 × 10 × 90
     CAB = dict(
         z0=OPTC["z"][0],              # -86: the stair end, where it always was (45 short of the stair box: the stairs' foot stays clear)
         d=23.4,                       # the wall to the doors' faces; v31: 22, flush with the pipe boxing (the FRÖSVI, 9 thick); v33: 23.4, two padded chairs (10) deep
@@ -710,8 +710,8 @@ def _make_cab(table_w=90.0):
         bay_t=table_w + 1.0,          # the table box inside: the top (90 in the plan) and 0.5 a side
         bay_c=49.0,                   # the chair box inside: v33, a 47 chair and 1 a side
         shelf_y=94.0,                 # the chair box's shelf (its top face 95.8): v33, a 90 chair under it and over it
-        pads=4.0,                     # v31: room for seat pads on the table door's back; v33: the chairs are padded, so it's the cloth bag's hook and some air
-        pad=(40.0, 40.0, 3.0),        # v31: Dunelm Esme tie-on seat pads (the beech FRÖSVI's); not needed with the padded chairs
+        pads=4.0,                     # room for seat pads on the table door's back; v33: the chairs are padded, so it's the cloth bag's hook and some air
+        pad=(40.0, 40.0, 3.0),        # Dunelm Esme tie-on seat pads (the beech FRÖSVI's); not needed with the padded chairs
     )
     _k = CAB
     CAB["front"] = ROOM_W - _k["d"]                                  # 444.0: the doors' faces and the carcass's front edges
@@ -735,10 +735,10 @@ def _make_cab(table_w=90.0):
     CAB["folded_top"] = CAB["pivot"][1] + _k["top"][1]                # 165.8
     CAB["stack"] = OPTC["stack"]                                      # 14.9 deep folded
     CAB["rail"] = (CAB["pivot"][1] - 7.0, CAB["pivot"][1])            # the hinge rail: 66.3 .. 73.3
-    CAB["rail_x"] = (CAB["inner"] + _k["pads"], ROOM_W - _k["back"])  # v31: its front set back with the folded table's, so the pads hang down past it
-    CAB["pad_zone"] = (CAB["rail"][0], _k["h"] - _k["t_top"])         # v31: where the pads hang on the door: 66.3 .. 187.2, three rows of 40
+    CAB["rail_x"] = (CAB["inner"] + _k["pads"], ROOM_W - _k["back"])  # its front set back with the folded table's, so the pads hang down past it
+    CAB["pad_zone"] = (CAB["rail"][0], _k["h"] - _k["t_top"])         # where the pads hang on the door: 66.3 .. 187.2, three rows of 40
     CAB["linen"] = (CAB["folded_top"] + 1.0 + _k["t"], _k["h"] - _k["t_top"])   # the linen shelf's top face .. the top's underside: 168.6 .. 187.2
-    CAB["linen_d"] = CAB["in_d"] - _k["pads"]                         # v31: the linen shelf set back behind the pads too
+    CAB["linen_d"] = CAB["in_d"] - _k["pads"]                         # the linen shelf set back behind the pads too
     CAB["base"] = (_k["plinth"], CAB["rail"][0])                      # under the hinge rail: 3 .. 66.3, two chairs lying on their sides
     CAB["leg_h"] = TABLE_TOP - _k["top"][2] - _k["apron"]             # 68.7
     # the doors, inset between the top and the floor: the table door one piece (two leaves can't fold flat over the chair door: the outer
@@ -754,7 +754,7 @@ def _make_cab(table_w=90.0):
     CAB["door_t_open"] = (CAB["door_t"][1] - _k["hinge_gap"], CAB["door_t"][1] - _k["hinge_gap"] - CAB["door_tw"])   # -178.8 .. -269.3
     CAB["door_t_face"] = CAB["front"] - 2 * _k["knuckle"] - _k["door"]                    # its room-side face lying open: x 441.7
     # the six chairs: two lying in the base, four standing in the chair bay, two deep on its floor and two deep on its shelf
-    CAB["chairs_base"] = 2 if _k["bay_t"] >= _cf_len + 1.0 else 0   # v33: a folded chair (90 long) lies across the base with 0.5 at each end: the 91 bay, not the 81
+    CAB["chairs_base"] = 2 if _k["bay_t"] >= _cf_len + 1.0 else 0   # a folded chair (90 long) lies across the base with 0.5 at each end: the 91 bay, not the 81
     CAB["chair_z"] = (CAB["bay_cz"][0] + CAB["bay_cz"][1]) / 2         # the standing chairs' centre line
     _cf = (_cf_w, _cf_t, _cf_len)
     CAB["chair_x"] = [ROOM_W - _k["back"] - 0.3 - _cf[1] * (j + 1) - 0.3 * j for j in range(2)]   # their room-side faces, back first
@@ -771,7 +771,7 @@ def _make_cab(table_w=90.0):
 
 
 CAB = _make_cab(90.0)                 # the plan: 144.2 long, six chairs inside
-CAB80 = _make_cab(80.0)               # v33, client: "the compact cabinet is our only choice ... or any upgraded more compact version": 134.2 long, four chairs inside
+CAB80 = _make_cab(80.0)               # client: "the compact cabinet is our only choice ... or any upgraded more compact version": 134.2 long, four chairs inside
 
 # ---------------------------------------------------------------- v31 (21 Oct): beside the compact cabinet
 # client: "explore what could go next to the dining cabinet in the compact version which is now our primary option". The wall from the
@@ -795,7 +795,7 @@ BESIDE["opts"] = {"clear": dict(name="Left clear (the plan)"), "mirror": dict(na
 # above the sofa's back (scaled against the 80 cm back in your photo).
 REAR_SPK = (9.0, 14.4, 10.9)                   # W, H, D
 REAR_STAND = dict(base=(11.0, 11.0, 1.5), pole=2.5, top=96.0)   # a weighted base, a pole, the speaker on a plate at 96
-# v39: the speakers sit in front of the curtains, open or drawn, and clear of the radiator: each pole stands in the 3 cm between the
+# the speakers sit in front of the curtains, open or drawn, and clear of the radiator: each pole stands in the 3 cm between the
 # radiator's face and the sofa's back (the drawn curtain slips behind it), its flat base slides under the radiator, and the speaker
 # sits over the sofa's back (80), 16 above it. REAR_SPOTS are the speakers' centres; the pole and base sit behind them.
 REAR_STAND["pole_z"] = round((RADIATOR_FACE + SOFA_BACK_Z) / 2, 2)                       # -297.5
@@ -855,7 +855,7 @@ BLANKETS = 5
 THROW_LONG = (47.0, 25.0, 8.5)
 BLANKET_BASKET = dict(w=29.0, d=51.0, h=59.0, wall=1.0, x=(2.0, 31.0),
                       z=(round(SOFA_BACK_Z + SOFA_D + 3.0 + 51.0, 1), round(SOFA_BACK_Z + SOFA_D + 3.0, 1)))   # -74 .. -125: 3 off the sofa's end
-# V3.73: the sofa bed's chaise reaches z -66, over the basket's place: it stands 4 past the chaise's end instead (with your sofa, where it was)
+# the sofa bed's chaise reaches z -66, over the basket's place: it stands 4 past the chaise's end instead (with your sofa, where it was)
 BLANKET_BASKET["z_old"] = BLANKET_BASKET["z"]
 if SOFABED.get("default"):
     BLANKET_BASKET["z"] = (round(SOFABED["end_z"] + 4.0 + BLANKET_BASKET["d"], 1), round(SOFABED["end_z"] + 4.0, 1))   # -11 .. -62
@@ -874,7 +874,7 @@ BESIDE["opts"]["rail"] = dict(name="An oak blanket rail")
 
 # more storage: 1, "liftcoffee": a lift-top coffee table in the coffee table's place (Homelife, 90 × 50 × 48; the top lifts to 53.5)
 LIFT_COFFEE = dict(w=90.0, d=50.0, h=48.0, lift=53.5, inside=12.0)
-# v38 (the plan): "recordtable", a record-browsing coffee table in the coffee table's 90 × 50: two IKEA KALLAX 42 × 42 cube units
+# "recordtable", a record-browsing coffee table in the coffee table's 90 × 50: two IKEA KALLAX 42 × 42 cube units
 # (41.5 × 39 × 40.7, open-backed) laid on their backs side by side on a 12 mm ply base on four 50 mm castors, an 18 mm oak lid 90 × 50 on
 # a piano hinge along the TV side, held open by two lid stays. Each cube is a 33 × 33 bin 39 deep: LPs (31.4 square) stand spine-up in
 # two rows of about 80, to flick through from the sofa with the lid up. The lift-top stays as the fallback (an option).
@@ -1003,18 +1003,18 @@ _sd2["front"] = (round((_ws["x"][1] - _ws["x"][0] - 3 * _sd2["gap"]) / 2, 2), ro
 _sd2["spare_d"] = round(_ws["inside"][1] - _sd2["runner"], 1)                                # 2.4 behind the runners
 del _sd2, _ws
 
-# v78, the client: "living room has no door going up the stairs. we're thinking of fitting a curtain there at the bottom of the steps
+# the client: "living room has no door going up the stairs. we're thinking of fitting a curtain there at the bottom of the steps
 # attached to the overhang ceiling there so maybe add as an option": a ceiling-fix track under the bulkhead over the bottom step (B&Q's
 # 90 cm, 35 wide, 21 deep with its gliders, cut to the opening) and one thermal pencil-pleat panel, 168 wide (2.5 times the track, so it
 # gathers) and 229 drop (B&Q, OHS): from the gliders 233 up it clears the floor by 4. Drawn across, 7 in front of the bottom riser.
 STAIR_CURTAIN = dict(x=(DOOR_X[1] + 1.5, ROOM_W - 0.5), z=ALC_D - STAIR_D, track_w=3.5, track_h=2.1, panel_w=168.0, drop=229.0)
 STAIR_CURTAIN["len"] = round(STAIR_CURTAIN["x"][1] - STAIR_CURTAIN["x"][0], 1)               # 67: the track cut to the opening
 STAIR_CURTAIN["floor_gap"] = round(CEIL - STAIR_CURTAIN["track_h"] - STAIR_CURTAIN["drop"], 1)   # 3.9
-# v81, the client: "can you make it a dual curtain in the living room that covers the open side and the bottom of the stairs": a second
+# the client: "can you make it a dual curtain in the living room that covers the open side and the bottom of the stairs": a second
 # track along the open side, from the corner by the bottom step back to the door's wall (1 short of the door's frame), the pair's other
 # panel on it; under the flat ceiling there (the stairwell opens over the flight only)
 STAIR_CURTAIN["side"] = (STAIR_CURTAIN["z"], BREAST_D_WEST - 2.5)
-# V1.18, the client: "stop the bannisters clipping through the curtain but they should remain there": the banister's newel (its west face
+# the client: "stop the bannisters clipping through the curtain but they should remain there": the banister's newel (its west face
 # 403.5, its front at the stair's front) and slats stood 0.5-1.5 inside the pleats (3.2 deep): both tracks move out to clear them by 0.8
 _bn_x = min(STAIR_X[0] - 3.0 - BANISTER["slat_t"] / 2, STAIR_X[0] - BANISTER["newel"] / 2)     # 403.5: the banister's room-side face
 _cl = 3.2 + 0.8                                                                              # the pleats' depth and the clearance
@@ -1030,21 +1030,21 @@ STAIR_CURTAIN["side_len"] = round(STAIR_CURTAIN["side"][1] - STAIR_CURTAIN["side
 # the black shelf, the shelf over the door, the lift-top coffee table, the sage-stripe rug; and, from the brief, "dining cabinet with bar
 # beside it". These are in the buy list, the build and the HD stills; every other choice is an option, only to look at (CLAUDE.md).
 FIRM = dict(
-    # V3.14: the alcove shelves came out: the glass case hangs in their place, over the vinyl stand
-    # V3.74, client (12 Nov 2026): "I want the storage coffee table fit into the room by default" (the lift-top, picked over the record
+    # the alcove shelves came out: the glass case hangs in their place, over the vinyl stand
+    # client (12 Nov 2026): "I want the storage coffee table fit into the room by default" (the lift-top, picked over the record
     # table, which is an option again): its top lifts to 53.5, storage inside
     sugg=["blanketbasket", "stairdrawers", "wallcabs", "shelfboxes", "doorshelf", "liftcoffee"],
     svar={"blanketbasket": "natural", "stairdrawers": "oak", "wallcabs": "walnut", "shelfboxes": "white",
           "doorshelf": "white", "liftcoffee": "oak"},
-    beside="bar", cabw="90", decor={"rug": "stripes", "ceiling": "stipple"},   # v45: the Artex stipple ceiling
-    # v43, client: "I want the c table in the current main plan"; V3.74, client (12 Nov 2026): "remove the c table over the end": out of
+    beside="bar", cabw="90", decor={"rug": "stripes", "ceiling": "stipple"},   # the Artex stipple ceiling
+    # client: "I want the c table in the current main plan"; V3.74, client (12 Nov 2026): "remove the c table over the end": out of
     # the plan, an option to look at again (ideas.IDEAS), off in the room
     ideas=[],
 )
-# v38 (the clash check): with the table out for six, the ottoman can't stay by the coffee table (the table's end reaches 7 into it, and
+# with the table out for six, the ottoman can't stay by the coffee table (the table's end reaches 7 into it, and
 # pushing it to the sofa doesn't clear that); its dinner spot is in front of the media wall, clear of the table, the chairs and the
 # vinyl stand. The 3D room moves it there while the table is out (unless you've placed it yourself).
-SOFA_POUF["dinner"] = dict(x=(106.0, 182.0), z=(COFFEE["z"][1] + 4.0, COFFEE["z"][1] + 80.0))   # V3.73: past the moved record table, in front of the TV (clear of the plant stand)
+SOFA_POUF["dinner"] = dict(x=(106.0, 182.0), z=(COFFEE["z"][1] + 4.0, COFFEE["z"][1] + 80.0))   # past the moved record table, in front of the TV (clear of the plant stand)
 
 
 # ---------------------------------------------------------------- v38: the door and the plant, and the bar to suit
@@ -1071,7 +1071,7 @@ for _k in ("glass_low", "glass_gap"):
 del _bb, _k
 
 
-# v38, client: "change each walls colour individually": each wall's paintable area (m²), less the window and the door, for the plan's
+# client: "change each walls colour individually": each wall's paintable area (m²), less the window and the door, for the plan's
 # paint table. The 3D room names the same six walls.
 WALL_NAMES = {"media": "Media wall", "breast": "Chimney breast", "door": "Door wall", "stairs": "Stairs wall", "window": "Window wall", "pc": "PC wall"}
 PAINT_COVER = 14.0      # m² a litre a coat (Farrow & Ball Estate Emulsion)

@@ -29,8 +29,8 @@ ROWS = [
     ("bath_vanity", "bathroom", "The vanity's width", "along its front", lambda: round(D.BATH["vanity"]["z"][1] - D.BATH["vanity"]["z"][0], 1), ("length", ("BATH", "vanity", "z"))),
     ("bath_cord", "bathroom", "The light's pull cord", "ceiling to the bob", lambda: D.PULL_CORDS[0]["drop"], ("set", ("PULL_CORDS", 0, "drop"))),
     ("wc_cord", "wc", "The WC light's pull cord", "ceiling to the bob", lambda: D.PULL_CORDS[1]["drop"], ("set", ("PULL_CORDS", 1, "drop"))),
-    ("bath_mirror", "bathroom", "The mirror's width", "outside the frame", lambda: round(D.BATH["mirror"]["z"][1] - D.BATH["mirror"]["z"][0], 1), ("length", ("BATH", "mirror", "z"))),   # V2.90 (N34)
-    ("bath_door_x", "landing", "The bathroom door's frame from the bath's wall", "inside the bathroom, wall to frame", lambda: round(D.FIT_DOORS["bath_door"][0] - next(r["x0"] for r in M.rooms("first") if r["id"] == "bathroom"), 1), None),   # V2.90 (N34): the photo puts the bath to the right of the doorway, the 3D across it
+    ("bath_mirror", "bathroom", "The mirror's width", "outside the frame", lambda: round(D.BATH["mirror"]["z"][1] - D.BATH["mirror"]["z"][0], 1), ("length", ("BATH", "mirror", "z"))),
+    ("bath_door_x", "landing", "The bathroom door's frame from the bath's wall", "inside the bathroom, wall to frame", lambda: round(D.FIT_DOORS["bath_door"][0] - next(r["x0"] for r in M.rooms("first") if r["id"] == "bathroom"), 1), None),   # the photo puts the bath to the right of the doorway, the 3D across it
     ("bath_bath", "bathroom", "The bath's length", "along its rim", lambda: D.BATH["bath"]["l"], ("set", ("BATH", "bath", "l"))),
     ("bath_door", "landing", "The bathroom door's width", "inside the frame", lambda: _door("bath_door"), ("length", ("FIT_DOORS", "bath_door"))),
     ("landing_gap", "landing", "Bedroom 2's frame to the master's", "along the wall", _landing_gap, None),
@@ -38,32 +38,32 @@ ROWS = [
     ("airing_door", "landing", "The boiler cupboard door's width", "inside the frame", lambda: _door("airing_door"), ("length", ("FIT_DOORS", "airing_door"))),
     ("master_door", "landing", "The master door's width", "inside the frame", lambda: _door("master_door"), ("length", ("FIT_DOORS", "master_door"))),
     ("hall_tapestry", "hall", "The tapestry's drop", "top to bottom", lambda: round(D.HALL["tapestry"]["y"][1] - D.HALL["tapestry"]["y"][0], 1), ("length", ("HALL", "tapestry", "y"))),
-    ("kitchen_radiator", "kitchen", "The radiator under the bar's width", "end to end", lambda: round(D.KITCHEN["radiator"]["z"][1] - D.KITCHEN["radiator"]["z"][0], 1), ("length", ("KITCHEN", "radiator", "z"))),   # V3.03 (N44)
-    ("hall_door_down", "hall", "The door down's width", "inside the frame", lambda: round(D.HALL["door"][1] - D.HALL["door"][0], 1), ("length", ("HALL", "door"))),   # V3.03 (N44)
-    ("lower_tread", "hall", "One lower stair tread's depth", "nose to nose", lambda: M.stair()["going"], None),   # V4.55 (N238): fitted to the door down
-    ("hall_bench", "hall","The bench's length", "along the wall", lambda: round(D.HALL["bench"]["z"][1] - D.HALL["bench"]["z"][0], 1), ("length", ("HALL", "bench", "z"))),   # V3.03 (N44)
-    ("wc_window", "wc", "The WC window's width", "inside the reveal", lambda: (lambda x: round(x[1] - x[0], 1))(next(o for o in D.OPENINGS if o["id"] == "wc_window")["x"]), ("length", ("OPENINGS", 2, "x"))),   # V3.10 (N49)
-    ("wc_basin", "wc", "The basin's far side from the back wall", "along the wall", lambda: round(D.WC["basin"]["z"][0] - D.INSIDE["back"], 1), None),   # V3.10 (N49)
+    ("kitchen_radiator", "kitchen", "The radiator under the bar's width", "end to end", lambda: round(D.KITCHEN["radiator"]["z"][1] - D.KITCHEN["radiator"]["z"][0], 1), ("length", ("KITCHEN", "radiator", "z"))),
+    ("hall_door_down", "hall", "The door down's width", "inside the frame", lambda: round(D.HALL["door"][1] - D.HALL["door"][0], 1), ("length", ("HALL", "door"))),
+    ("lower_tread", "hall", "One lower stair tread's depth", "nose to nose", lambda: M.stair()["going"], None),   # fitted to the door down
+    ("hall_bench", "hall","The bench's length", "along the wall", lambda: round(D.HALL["bench"]["z"][1] - D.HALL["bench"]["z"][0], 1), ("length", ("HALL", "bench", "z"))),
+    ("wc_window", "wc", "The WC window's width", "inside the reveal", lambda: (lambda x: round(x[1] - x[0], 1))(next(o for o in D.OPENINGS if o["id"] == "wc_window")["x"]), ("length", ("OPENINGS", 2, "x"))),
+    ("wc_basin", "wc", "The basin's far side from the back wall", "along the wall", lambda: round(D.WC["basin"]["z"][0] - D.INSIDE["back"], 1), None),
     ("hall_radiator", "hall", "The hall radiator's width", "end to end", lambda: round(D.HALL["radiator"]["z"][1] - D.HALL["radiator"]["z"][0], 1), ("length", ("HALL", "radiator", "z"))),
     ("master_radiator", "master", "The master's radiator's width", "end to end, or none", lambda: round(D.RADIATORS["master"]["x"][1] - D.RADIATORS["master"]["x"][0], 1), ("length", ("RADIATORS", "master", "x"))),   # N272: E, where too
     ("bed2_radiator", "bed2", "Bedroom 2's radiator's width", "end to end, or none", lambda: round(D.RADIATORS["bed2"]["z"][1] - D.RADIATORS["bed2"]["z"][0], 1), ("length", ("RADIATORS", "bed2", "z"))),   # N272: E, where too
     ("airing_radiator", "airing", "The boiler cupboard radiator's width", "end to end, or none", lambda: round(D.RADIATORS["airing"]["z"][1] - D.RADIATORS["airing"]["z"][0], 1), ("length", ("RADIATORS", "airing", "z"))),   # N272: E, where too
     ("wc_radiator", "wc", "The WC radiator's width", "end to end, or none", lambda: round(D.RADIATORS["wc"]["z"][1] - D.RADIATORS["wc"]["z"][0], 1), ("length", ("RADIATORS", "wc", "z"))),   # N272: E, where too
     ("bathroom_radiator", "bathroom", "The towel rail's width", "end to end, or none", lambda: round(D.RADIATORS["bathroom"]["x"][1] - D.RADIATORS["bathroom"]["x"][0], 1), ("length", ("RADIATORS", "bathroom", "x"))),   # N272: E, where too
-    ("master_bedside", "master", "A bedside's width", "across its top", lambda: round(D.MASTER["bedsides"][0][1] - D.MASTER["bedsides"][0][0], 1), None),   # V2.90 (N34)
+    ("master_bedside", "master", "A bedside's width", "across its top", lambda: round(D.MASTER["bedsides"][0][1] - D.MASTER["bedsides"][0][0], 1), None),
     ("master_front", "master", "Wardrobes' front to the front wall", "along the carpet", _master_front, None),
     ("master_alcove", "master", "The wardrobes' alcove width", "wall to wall", lambda: round(D.MASTER["alcove"][1] - D.MASTER["alcove"][0], 1), None),
     ("airing_bed2", "bed2", "How far the boiler cupboard sticks into the room", "from the wall beside it", lambda: D.AIRING["into_bed2"], ("set", ("AIRING", "into_bed2"))),
-    ("bed2_long", "bed2", "Bathroom wall to the wall behind the wardrobes", "along the carpet, the longest way", lambda: 388.0, None),   # V1.20: the wall 25 into the master
+    ("bed2_long", "bed2", "Bathroom wall to the wall behind the wardrobes", "along the carpet, the longest way", lambda: 388.0, None),   # the wall 25 into the master
     ("stairs_tread", "living", "One stair tread's depth", "nose to nose", lambda: __import__("model").Gm.STAIR_GOING, None),
-    ("stairs_width", "living", "The stairs' width in the living room", "wall to the banister, not counting it", lambda: (lambda g: g.STAIR_X[1] - g.STAIR_X[0])(__import__("model").Gm), None),   # V2.24: the first floor's stairwell measured 85; V2.93: the flight drawn 85 too
-    ("front_door", "hall", "The front door's width", "inside the frame", lambda: (lambda x: round(x[1] - x[0], 1))(next(o for o in D.OPENINGS if o["id"] == "front_door")["x"]), ("length", ("OPENINGS", next(i for i, o in enumerate(D.OPENINGS) if o["id"] == "front_door"), "x"))),   # V4 (N152): the sofa bed's way in
-    ("living_door", "living", "The living room door's width", "inside the frame", lambda: (lambda g: g.DOOR_X[1] - g.DOOR_X[0])(__import__("model").Gm), None),   # V2.93: fitted between the breast and the wider stairs
+    ("stairs_width", "living", "The stairs' width in the living room", "wall to the banister, not counting it", lambda: (lambda g: g.STAIR_X[1] - g.STAIR_X[0])(__import__("model").Gm), None),   # the first floor's stairwell measured 85; V2.93: the flight drawn 85 too
+    ("front_door", "hall", "The front door's width", "inside the frame", lambda: (lambda x: round(x[1] - x[0], 1))(next(o for o in D.OPENINGS if o["id"] == "front_door")["x"]), ("length", ("OPENINGS", next(i for i, o in enumerate(D.OPENINGS) if o["id"] == "front_door"), "x"))),   # the sofa bed's way in
+    ("living_door", "living", "The living room door's width", "inside the frame", lambda: (lambda g: g.DOOR_X[1] - g.DOOR_X[0])(__import__("model").Gm), None),   # fitted between the breast and the wider stairs
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
-    ("garage_box", "garage", "The chipboard box's depth", "out from the back wall", lambda: D.GARAGE_BOX["d"], ("set", ("GARAGE_BOX", "d"))),   # V1.26
-    ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),   # V2.89 (N30)
+    ("garage_box", "garage", "The chipboard box's depth", "out from the back wall", lambda: D.GARAGE_BOX["d"], ("set", ("GARAGE_BOX", "d"))),
+    ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),
     ("garden_border", "garden", "The bed by the path, fence to path", "across the bed", lambda: D.BACK_GARDEN["border"], ("set", ("BACK_GARDEN", "border"))),
     ("garden_lawn", "garden", "The lawn's length to the trees", "from the back wall", lambda: D.BACK_GARDEN["lawn_end"], ("set", ("BACK_GARDEN", "lawn_end"))),
     ("secret_pier", "secret", "The brick pier's length", "out from the back wall", lambda: D.SECRET["pier"]["d"], ("set", ("SECRET", "pier", "d"))),

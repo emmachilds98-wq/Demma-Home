@@ -139,7 +139,7 @@ def drawer():
         o.append(t(xx - 7, Y(h) + dy, lab, 9, "end", 400, MUTED))
     o.append(t(Z(18), oy + 18, "carcass 18 mm birch ply, 60 × 40 × 73, back open to the channel · crates 40 deep on 400 mm runners", 10, "middle", 400, MUTED))
     o.append(t(Z(18), oy + 32, "12 mm base, 9 mm sides, 5 cm oak lip · 2.6 and 2.1 cm finger room (top panel at 71.2)", 10, "middle", 400, MUTED))
-    # v16: bay 3 from above: the slim column, the divider, the LP crate
+    # bay 3 from above: the slim column, the divider, the LP crate
     k = 4.3
     px0, py0 = 560, 110
     b0 = G.B3_IN[0]
@@ -596,7 +596,7 @@ def front():
             o.append(t((X(x1) + X(x2)) / 2, cy + 11, sub, 8.5, "middle", 400, MUTED))
     P_ = g.PLINTH
     (b1a, b1b), (b2a, b2b), (b3a, b3b) = g.BAYS
-    pl0, pl1 = min(b1a, b2a) - g.FILLER, max(b1b, b2b) + (g.FILLER if g.MW_SWAP else 0)   # v38: the plinth under bays 1 and 2
+    pl0, pl1 = min(b1a, b2a) - g.FILLER, max(b1b, b2b) + (g.FILLER if g.MW_SWAP else 0)   # the plinth under bays 1 and 2
     o.append(f'<rect x="{X(pl0)}" y="{Y(P_)}" width="{(pl1 - pl0)*s}" height="{P_*s}" fill="#efece6" stroke="#bdb8ad"/>')
     pxa, pxb = g.PLINTH_DRAWER["x"]
     o.append(rect(X(pxa), Y(g.PLINTH_DRAWER["y"][1]), (pxb - pxa) * s, 6 * s, "#f6f5f2", "#9a958b", 1, 1, 'stroke-dasharray="3 2"'))
@@ -608,7 +608,7 @@ def front():
     cell(i1, i2, P_ + 1.6, P_ + 26.8, "Game drawer", "~48 games", "g")
     i1, i2 = b2a + 1.6, b2b - 1.6
     cell(i1, i2, P_ + 38.7, P_ + 62.4, "PS3 + controllers", "23.7 row", "g")
-    if inw:   # v13.5: the sub's column on the left, the PS2 over the PS1 on the right
+    if inw:   # the sub's column on the left, the PS2 over the PS1 on the right
         cell(g.SUB_COL[0], g.SUB_COL[1], g.SUB_COL_FLOOR, g.SUB_COL_TOP, "", "", "s")
         o.append(rect(X(g.SUB_IN["x"][0]), Y(g.SUB_IN["y"][1]), g.SUB[0] * s, g.SUB[1] * s, SND_F, SND_S, 2))
         o.append(f'<circle cx="{X((g.SUB_IN["x"][0] + g.SUB_IN["x"][1]) / 2):.1f}" cy="{Y((g.SUB_IN["y"][0] + g.SUB_IN["y"][1]) / 2):.1f}" r="{8.25 * s:.1f}" fill="none" stroke="{SND_S}" stroke-width="1.2"/>')
@@ -619,7 +619,7 @@ def front():
     else:
         cell(i1, i2, P_ + 20.4, P_ + 36.9, "PS2 + HDMI switch", "16.5 row", "g")
         cell(i1, i2, P_ + 1.6, P_ + 18.6, "PS1 + RetroTINK", "17 row", "g")
-    # v16: bay 3 split: the slim column (two game drawers, the pads drawer) and the LP column under the turntable
+    # bay 3 split: the slim column (two game drawers, the pads drawer) and the LP column under the turntable
     i1, i2 = g.REC_BOX_X[0] - g.RUN, b3b - 1.8
     cell(i1, i2, g.TRAY_UPPER[0], g.TRAY_TOP_PANEL, "LP crate", f"~{g.TRAY_LPS} face-out", "v")
     cell(i1, i2, 1.8, g.TRAY_UPPER[0] - 2, "LP crate", f"~{g.TRAY_LPS} face-out", "v")
@@ -633,7 +633,7 @@ def front():
     o.append(f'<rect x="{X(b3a)}" y="{Y(73)}" width="{60*s}" height="{73*s}" fill="none" stroke="#8f8a80" stroke-width="1.3"/>')
     for a, b, lab in [(b1a, b1b, "60 · BESTÅ"), (b2a, b2b, "60 · BESTÅ"), (b3a, b3b, "60 · ply: games | LPs")]:
         o.append(t((X(a) + X(b)) / 2, oy + 16, lab, 9.5, "middle", 400, MUTED))
-    # v16: the table is by the stairs (the default), so the breast takes the "now playing" ledge under the two framed LPs; option A's
+    # the table is by the stairs (the default), so the breast takes the "now playing" ledge under the two framed LPs; option A's
     # folded flip-top is dashed where it would go
     x0, x1 = g.TABLE_X
     o.append(f'<rect x="{X(x0)}" y="{Y(g.FOLDED_TOP)}" width="{g.TABLE[0]*s}" height="{(g.FOLDED_TOP - g.WORKTOP + 4)*s}" fill="none" stroke="{BLUE}" stroke-dasharray="5 3"/>')
@@ -680,7 +680,7 @@ def _room(o, k, ox, oy, xmin=0.0, label_walls=True, table=True):
     o.append('<polygon points="' + " ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts_) + f'" fill="#fbfaf6" stroke="{WALL}" stroke-width="3"/>')
     o.append(f'<rect x="{X(g.BREAST_X[1]):.1f}" y="{Y(0):.1f}" width="{g.BREAST_W*k:.1f}" height="{g.ALC_D*k:.1f}" fill="url(#brick3)" stroke="{WALL}" stroke-width="2"/>')
     o.append(f'<rect x="{X(g.ROOM_W):.1f}" y="{Y(sd):.1f}" width="{(g.ROOM_W - sx0)*k:.1f}" height="{(g.ALC_D - sd)*k:.1f}" fill="#efebe2" stroke="#9a958b"/>')
-    # v13: the stairs go UP to the first floor: treads, and an arrow up the flight (drawn rising away from the room; to confirm)
+    # the stairs go UP to the first floor: treads, and an arrow up the flight (drawn rising away from the room; to confirm)
     zz = sd + 6
     while zz < g.ALC_D:
         o.append(f'<line x1="{X(g.ROOM_W):.1f}" y1="{Y(zz):.1f}" x2="{X(sx0):.1f}" y2="{Y(zz):.1f}" stroke="#b9b4a8" stroke-width="1"/>')
@@ -703,7 +703,7 @@ def _room(o, k, ox, oy, xmin=0.0, label_walls=True, table=True):
         o.append(f'<rect x="{X(b):.1f}" y="{Y(g.ALC_D - g.UP_D):.1f}" width="{g.UP_T*k:.1f}" height="{g.UP_D*k:.1f}" fill="#b88a55"/>')
     o.append(f'<rect x="{X(g.TV_X[1]):.1f}" y="{Y(g.TV_PANEL_Z[0]):.1f}" width="{g.TV_W*k:.1f}" height="{max(g.TV_D*k, 2):.1f}" fill="#222"/>')
     o.append(f'<rect x="{X(g.DECK_X[1]):.1f}" y="{Y(g.DECK_Z[0]):.1f}" width="{g.DECK[0]*k:.1f}" height="{g.DECK[2]*k:.1f}" fill="{VIN_F}" stroke="{VIN_S}"/>')
-    # v16: the pipe boxing in the window's west corner (hollow, floor to ceiling)
+    # the pipe boxing in the window's west corner (hollow, floor to ceiling)
     pb = g.PIPE_BOX
     o.append(f'<rect x="{X(pb["x"][1]):.1f}" y="{Y(pb["z"][0]):.1f}" width="{(pb["x"][1] - pb["x"][0])*k:.1f}" height="{(pb["z"][1] - pb["z"][0])*k:.1f}" fill="url(#hatch3)" stroke="{WALL}" stroke-width="2"/>')
     # the table packed away: v29, the dining cabinet under the shelf by the stairs (the plan); the breast's "now playing" ledge
@@ -751,7 +751,7 @@ def living_plan():
     _sofa(o, X, Y, k)
     _side_wall(o, X, Y, k)
 
-    # v29: the dining cabinet is the plan: its table's open outline; the breast keeps the "now playing" ledge
+    # the dining cabinet is the plan: its table's open outline; the breast keeps the "now playing" ledge
     C = g.OPTC
     bx0, bx1 = C["tx"]
     z0, z1 = C["tz"]
@@ -761,7 +761,7 @@ def living_plan():
     o.append(t(X(g.ROOM_W) + 30, Y(sum(g.SHELF_B["z"]) / 2) - 50, "your shelf above", 8.5, "middle", 500, MUTED))
     pb = g.PIPE_BOX
     o.append(t(X(pb["x"][0]) - 4, Y(pb["z"][1]) + 12, "pipe boxing", 8.5, "end", 600, MUTED))
-    mwx = (g.BAYS[0][0] + g.BAYS[0][1]) / 2 if g.MW_SWAP else g.ALC_W / 2      # v38: clear of the sub
+    mwx = (g.BAYS[0][0] + g.BAYS[0][1]) / 2 if g.MW_SWAP else g.ALC_W / 2      # clear of the sub
     o.append(t(X(mwx), Y(g.BASE_FRONT_Z) + 22, "media wall, 46 deep", 9, "middle", 650, "#7a5130"))
     o.append(t(X(mwx), Y(g.BASE_FRONT_Z) + 34, ("TV in line with the sofa · deck left" if g.MW_SWAP else "TV 25 cm nearer the side wall · deck right"), 8.5, "middle", 400, "#7a5130"))
     o.append(t(X(g.TABLE_CX), Y(0) + 26, "breast · “now playing” ledge", 9.5, "middle", 650, "#8f5b45"))
@@ -774,7 +774,7 @@ def living_plan():
     cx, cz = g.COFFEE["x"], g.COFFEE["z"]
     o.append(rect(X(cx[1]), Y(cz[0]), (cx[1] - cx[0]) * k, (cz[1] - cz[0]) * k, "#f3efe6", "#c9c5bb", 6))
     o.append(t(X((cx[0] + cx[1]) / 2), Y((cz[0] + cz[1]) / 2) + 3, "coffee table", 8.5, "middle", 400, MUTED))
-    px_, pz_ = g.SOFA_POUF["x"], g.SOFA_POUF["z"]       # v23: the sofa's ottoman
+    px_, pz_ = g.SOFA_POUF["x"], g.SOFA_POUF["z"]       # the sofa's ottoman
     o.append(rect(X(px_[1]), Y(pz_[0]), (px_[1] - px_[0]) * k, (pz_[1] - pz_[0]) * k, "#c9d3e6", "#34507f", 6))
     o.append(t(X((px_[0] + px_[1]) / 2), Y((pz_[0] + pz_[1]) / 2) + 3, "your ottoman", 8.5, "middle", 600, "#34507f"))
     sx, sz = g.SUB_POS["x"], g.SUB_POS["z"]
@@ -787,7 +787,7 @@ def living_plan():
     # sockets
     o.append(rect(X(0) - 7, Y(g.SOCKET["z"]) - 8, 7, 16, "#fff", "#d0573b", 1))
     o.append(t(X(0) + 10, Y(g.SOCKET["z"]) + 4, "double socket", 9, "start", 600, "#d0573b"))
-    z2 = g.SOCKET2["z"]                    # v23: the client's sockets, as they are
+    z2 = g.SOCKET2["z"]                    # the client's sockets, as they are
     o.append(rect(X(0) - 7, Y(z2) - 8, 7, 16, "#fff", "#d0573b", 1))
     o.append(t(X(0) + 10, Y(z2) - 4, "double socket behind the sofa:", 8.5, "start", 600, "#d0573b"))
     o.append(t(X(0) + 10, Y(z2) + 7, "the rear speakers", 8.5, "start", 400, "#d0573b"))
@@ -879,7 +879,7 @@ def seating():
         o.append(t((X(x1s) + X(120)) / 2, Y((zb + zf) / 2) + 3, "sofa", 9, "middle", 600, MUTED))
         o.append(f'<rect x="{X(g.TABLE_X[1]):.1f}" y="{Y(-g.RAIL[2]):.1f}" width="{g.TABLE[0]*k:.1f}" height="{g.RAIL[2]*k:.1f}" fill="#d9b48a"/>')
         # the table and chairs
-        if mode in ("A4", "A6"):          # v15: the flip-top on the breast, open towards the window
+        if mode in ("A4", "A6"):          # the flip-top on the breast, open towards the window
             tx0, tx1 = g.TABLE_X
             tz0, tz1 = g.OPEN_Z[1], g.OPEN_Z[0]
             zm = (tz0 + tz1) / 2
@@ -942,7 +942,7 @@ def sound():
     o.append(t(X(g.TV_CX), Y(-7) - 6, "soundbar under the TV", 9.5, "middle", 600, SND_S))
     sx, sz = g.SUB_POS["x"], g.SUB_POS["z"]
     o.append(rect(X(sx[1]), Y(sz[0]), (sx[1] - sx[0]) * k, (sz[1] - sz[0]) * k, SND_F, SND_S, 3))
-    if g.SUB_IN_WALL:   # v13.5: in bay 2, under the TV, the driver facing the room
+    if g.SUB_IN_WALL:   # in bay 2, under the TV, the driver facing the room
         xm = (sx[0] + sx[1]) / 2
         o.append(arrow(X(xm), Y(sz[0]), X(xm), Y(sz[0] - 55), SND_S, 2))
         o.append(t(X(xm) - 14, Y(sz[0] - 30), "sub in bay 2, under the TV,", 9.5, "end", 600, SND_S))
@@ -1027,7 +1027,7 @@ def routes():
     o.append(t(X(g.TV_CX), Y(119), "TV", 11, "middle", 600, MUTED))
     o.append(rect(X(0), Y(g.HIGH_TOP), g.ALC_W * s, 4 * s, "#e9dccb", "#c9b79f", 1))
     dxd = (g.UP_R[0] if g.MW_SWAP else g.ALC_W) - 15
-    MX = (lambda x: g.ALC_W - x) if g.MW_SWAP else (lambda x: x)     # v38: the swapped wall's routes, mirrored
+    MX = (lambda x: g.ALC_W - x) if g.MW_SWAP else (lambda x: x)     # the swapped wall's routes, mirrored
     o.append(rect(X(dxd), Y(g.HIGH_TOP + 11.4), 11 * s, 11.4 * s, "#fff", LINE, 8))
     o.append(t(X(dxd + 5.5), Y(g.HIGH_TOP + 15), "Deco B", 9, "middle", 500))
     for (a, b) in (g.UP_L, g.UP_R):
@@ -1058,7 +1058,7 @@ def routes():
     DATA = BLUE; MAINS = VIN_S; DC = "#2fa47a"; AUD = "#b07a1f"
     o.append(rect(F(g.SOCKET["z"]) - 4, Y(34.3), 8 * s, 8.6 * s, "#fff", MAINS, 2))
     o.append(t(F(g.SOCKET["z"]), Y(34.3) - 4, "socket", 9, "middle", 600, MAINS))
-    z2 = g.SOCKET2["z"]                    # v23: the client's double socket behind the sofa's return
+    z2 = g.SOCKET2["z"]                    # the client's double socket behind the sofa's return
     o.append(rect(F(z2) - 7, Y(34.3), 14.6 * s, 8.6 * s, "#fff", MAINS, 2))
     o.append(t(F(z2) + 8, Y(34.3) - 15, "double socket behind the sofa:", 8.5, "middle", 600, MAINS))
     o.append(t(F(z2) + 8, Y(34.3) - 4, "the rear speakers", 8.5, "middle", 400, MAINS))
@@ -1126,7 +1126,7 @@ def pc_shelf():
     o.append(t(Xp(14), Yp(-152), "PC", 12, "middle", 650))
     o.append(f'<line x1="{Xp(25.5)}" y1="{Yp(g.PC_Z[0])}" x2="{Xp(25.5)}" y2="{Yp(g.PC_Z[1])}" stroke="#2fa47a" stroke-width="4"/>')
     o.append(t(Xp(30), Yp(-150), "glass to the room", 9.5, "start", 600, "#2fa47a"))
-    if g.PLAIN:   # v13: no screen; a brush grommet at the back corner, leads straight into conduit in the wall
+    if g.PLAIN:   # no screen; a brush grommet at the back corner, leads straight into conduit in the wall
         o.append(f'<circle cx="{Xp(3.4):.1f}" cy="{Yp(g.PC_SHELF_Z[1] + 4):.1f}" r="{2.4 * s:.1f}" fill="#3a3b3f"/>')
         o.append(t(Xp(30), Yp(g.PC_Z[1] - 3) + 4, "brush grommet: leads into the wall", 9.5, "start", 500, VIN_S))
     else:
@@ -1252,7 +1252,7 @@ def section():
     o.append(t(Q(g.RZ_SHELF_D - zs + 6) - 6, Y(150), "Series X", 9.5, "end", 600, GAME_S))
     o.append(t(Q(g.RZ_SHELF_D - zs + 6) - 6, Y(150) + 12, f"{_fmt(g.HIGH_UNDER - g.SX_TOP)} clear above", 9, "end", 400, MUTED))
     o.append(rect(Q(g.HIGH_D), Y(g.HIGH_TOP), g.HIGH_D * s, g.HIGH_T * s, "#e9dccb", "#c9a77a", 1))
-    if g.MW_SWAP:   # v38: over the turntable now, the framed 7-inch and the print lean on the wall; Deco B is at the breast end
+    if g.MW_SWAP:   # over the turntable now, the framed 7-inch and the print lean on the wall; Deco B is at the breast end
         o.append(rect(Q(1.6), Y(g.HIGH_TOP + 21.3), 1.6 * s, 21.3 * s, VIN_F, VIN_S, 1))
         o.append(t(Q(1.6) - 6, Y(g.HIGH_TOP + 10), "framed 7-inch and print", 9, "end", 600, VIN_S))
     else:
@@ -1292,7 +1292,7 @@ def storage():
     # A · bays 1 and 2, front view inside each frame
     x0, y0 = 0, 56
     panel(x0, y0, 440, 250, "Bays 1 and 2: inside each BESTÅ frame", "56.8 wide × 40 deep inside; rows as planned, front view")
-    if g.SUB_IN_WALL:   # v13.5: the bricks at the back of their rows (not seen from the front); the sub's column in bay 2
+    if g.SUB_IN_WALL:   # the bricks at the back of their rows (not seen from the front); the sub's column in bay 2
         bays_ = (("Bay 1 · Xbox", [(16, [(33.3, 7.9, DARK, "Xbox One"), (12.7, 2.5, "#55524c", "switch")]),
                                    (16, [(30.9, 8.3, "#e9e6df", "Xbox 360"), (20, 4.5, "#8a8a90", "RetroTINK")]),
                                    (25.2, [(54.3, 15, OAKF, "game drawer · ~48")])]),
@@ -1584,7 +1584,7 @@ def light_scene(key, table=False):
     X, Y = _room(o, k, 16, 74)
     _sofa(o, X, Y, k, label=False)
     _side_wall(o, X, Y, k)
-    if table:             # v29: the dining cabinet's table open (the plan), under bar 2
+    if table:             # the dining cabinet's table open (the plan), under bar 2
         ox0, ox1 = g.OPTC["tx"]
         za, zb = sorted(g.OPTC["tz"])
         o.append(f'<rect x="{X(ox1):.1f}" y="{Y(za):.1f}" width="{(ox1 - ox0)*k:.1f}" height="{(zb - za)*k:.1f}" fill="#d9b48a" stroke="#9c6a3f"/>')
@@ -1726,7 +1726,7 @@ def cab_elevation():
     ox, oy = 30, 110
     X = lambda z: ox + (z0 - z) * k
     Y = lambda y: oy + (g.CEIL - y) * k
-    cw, cdep, ch = g.CHAIR_PADDED["folded"]   # v33: your padded chairs
+    cw, cdep, ch = g.CHAIR_PADDED["folded"]   # your padded chairs
     o = [f'<rect x="{X(z0)}" y="{Y(g.CEIL)}" width="{(z0 - z1) * k}" height="{g.CEIL * k}" fill="#f4f1ea" stroke="{WALL}" stroke-width="2"/>']
     sz = g.STAIRS_WALL_Z[0]
     o.append(f'<rect x="{X(z0)}" y="{Y(g.CEIL)}" width="{(z0 - sz) * k}" height="{g.CEIL * k}" fill="#e6e0d3" stroke="#9a958b"/>')
@@ -1874,7 +1874,7 @@ def cab_section():
     o.append(f'<rect x="{X(C["rail_x"][0])}" y="{Y(py)}" width="{(C["rail_x"][1] - C["rail_x"][0]) * k}" height="{7 * k}" fill="{OAKS}"/>')   # the hinge rail (v31: set back behind the pads)
     o.append(f'<rect x="{X(C["inner"] + C["pads"])}" y="{Y(C["linen"][0])}" width="{C["linen_d"] * k}" height="{C["t"] * k}" fill="{OAKS}"/>')   # the linen shelf (the same)
     # the two chairs lying in the base, two deep
-    cw, cdep, ch = g.CHAIR_PADDED["folded"]   # v33: your padded chairs
+    cw, cdep, ch = g.CHAIR_PADDED["folded"]   # your padded chairs
     for j in range(2):
         x0 = C["inner"] + 0.3 + j * (cdep + 0.3)
         o.append(f'<rect x="{X(x0):.1f}" y="{Y(C["base"][0] + cw):.1f}" width="{cdep * k:.1f}" height="{cw * k:.1f}" rx="3" fill="#f3e7d2" stroke="{OAKD}" stroke-dasharray="4 2"/>')
@@ -1934,7 +1934,7 @@ def cab_plan():
     o.append(t(X((P_["x"][0] + P_["x"][1]) / 2), Y(P_["z"][0]) + 12, "ottoman: to the sofa", 8.5, "middle", 600, "#a3352b"))
     sz = g.STAIRS_WALL_Z[0]
     o.append(f'<rect x="{X(g.ROOM_W):.1f}" y="{Y(sz):.1f}" width="{(g.ROOM_W - g.STAIR_X[0]) * k:.1f}" height="{(sz - C["z"][0]) * k:.1f}" fill="#fbe7e1" fill-opacity="0.8"/>')
-    pl = g.PLANT_LAYOUTS[g.PLANT_LAYOUT]["records"]; PS = g.RECORD_SHELF   # V3.14: the vinyl stand left of the window
+    pl = g.PLANT_LAYOUTS[g.PLANT_LAYOUT]["records"]; PS = g.RECORD_SHELF   # the vinyl stand left of the window
     o.append(f'<rect x="{X(pl[0] + PS["w"] / 2):.1f}" y="{Y(pl[1] - PS["d"] / 2):.1f}" width="{PS["w"] * k:.1f}" height="{PS["d"] * k:.1f}" fill="#e6f0dc" stroke="#6f9a5a"/>')
     o.append(t(X(pl[0]), Y(pl[1]) + 4, "vinyl stand", 8.5, "middle", 600, "#3f6a2e"))
     # the two boxes, and the doors: the table door turned back flat, the chair door shut
@@ -1953,7 +1953,7 @@ def cab_plan():
     for lx, lz in C["legs"]:
         o.append(f'<rect x="{X(lx + C["leg"][0] / 2):.1f}" y="{Y(lz - C["leg"][1] / 2):.1f}" width="{C["leg"][0] * k:.1f}" height="{C["leg"][1] * k:.1f}" fill="{OAKD}"/>')
     o.append(t(X((tx0 + tx1) / 2), Y(C["cz"]) + 4, f"table {_fmt(C['len_open'])} × {_fmt(C['top'][0])}", 11, "middle", 700, "#5a3a20"))
-    cw, cd = g.CHAIR_PADDED["w"], g.CHAIR_PADDED["d"]   # v33: your padded chairs
+    cw, cd = g.CHAIR_PADDED["w"], g.CHAIR_PADDED["d"]   # your padded chairs
     for i, (x, z, f) in enumerate(C["seats"]["six"]):
         w_, d_ = (cd, cw) if f == "e" else (cw, cd)
         o.append(f'<rect x="{X(x + w_ / 2):.1f}" y="{Y(z - d_ / 2):.1f}" width="{w_ * k:.1f}" height="{d_ * k:.1f}" rx="4" fill="#fff" stroke="{BLUE}" stroke-width="1.4"/>')

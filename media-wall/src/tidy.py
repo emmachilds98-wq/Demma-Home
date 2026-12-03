@@ -8,7 +8,7 @@ Long captions on the plan page keep their first sentence; the rest folds behind 
 import re
 
 V = r"v\d{1,2}(?:\.\d)?"
-# a parenthesis that holds only round numbers: "(v16)", "(v18.1)", "(v21, v23)", "(new in v19)", "(since v16)", "(v19 follow-up)"
+# a parenthesis that holds only round numbers: "", "", "(v21, v23)", "(new in v19)", "(since v16)", "(v19 follow-up)"
 _PAREN = re.compile(rf"\s?\((?:new in |since |as of |from |changed in )?{V}(?:(?:,| and|,? then) {V})*(?: follow-ups?)?\)")
 # "v20: the chair cupboard ..." at the start of a sentence, caption or list item
 _PREFIX = re.compile(rf"(^|(?<=[>(])|(?<=[.!?:;] )|(?<=\n))\s*(?:New in |new in |Since |since )?{V}(?:(?:,| and) {V})*:\s+")

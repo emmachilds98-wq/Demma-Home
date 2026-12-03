@@ -237,7 +237,7 @@ function buildStorage() {
   // two of the same boxes on your black shelf, either side of the laser, 1 over its front
   if (R.SHELF_BOXES) { const g = SUGG_G.shelfboxes = new THREE.Group(); shell.add(g); lazyVis(g, () => { const K = R.KUGGIS, sb = R.SHELF_B, box = own("#ece8e0"); SVAR_MATS.shelfboxes = [box];
     for (const [, zb] of R.SHELF_BOXES) kuggis(g, W - K[1] - 0.5, sb.top, zb, K[0], K[1], K[2], box, true); }, true); }
-  buildStorage37(own);                                                                              // v37
+  buildStorage37(own);
   // the storage pieces merged as each is built (lazyVis; the step drawers' boxes nested, so they stay)
 }
 function cornerTaken() { return ["windowseat", "seatdrawers", "hallbench", "wardrobe"].some(k => S.sugg[k]); }   // the storage options; the window corner takes one of the seat, the bench or the cupboard (cornerTaken hides the stand there)
@@ -269,7 +269,7 @@ function buildStorage37(own) {
     for (const top of A.tops) { ibox(g, A.x[0], top - A.t, WZ, A.w, A.t, A.d, wood);
       let x = A.x[0] + 4;
       if (top === A.tops[0]) { while (x < A.x[0] + 46) { const bw = 2 + r() * 2.5, bh = 18 + r() * 6; ibox(g, x, top, WZ + 3, bw, bh, 15 + r() * 3, cols[Math.floor(r() * cols.length)]); x += bw + 0.2; } }
-      potPlant(g, A.x[1] - 18, top, WZ + 11, 6.5, top === A.tops[0] ? 6 : 9, top === A.tops[0] ? 3 : 0, r, own(top === A.tops[0] ? "#c46c45" : "#e9e4da"), null, { edgeZ: WZ + A.d });   // v40
+      potPlant(g, A.x[1] - 18, top, WZ + 11, 6.5, top === A.tops[0] ? 6 : 9, top === A.tops[0] ? 3 : 0, r, own(top === A.tops[0] ? "#c46c45" : "#e9e4da"), null, { edgeZ: WZ + A.d });
       if (top === A.tops[1]) { const vase = new THREE.Mesh(new THREE.CylinderGeometry(4 * M, 3 * M, 16 * M, 16), own("#2f4e6e")); vase.position.copy(v3(A.x[0] + 22, top + 8, WZ + 10)); g.add(shadow(vase)); } } }, true); }
   // the storage window seat: an oak box with a lift-up lid, a seat cushion, two back cushions against the window wall
   if (R.WINDOW_SEAT) { const g = SUGG_G.windowseat = new THREE.Group(); shell.add(g); lazyVis(g, () => { const S_ = R.WINDOW_SEAT, wood = oakOf("#c48c57"), cush = cloth("#d9a441"); SVAR_MATS.windowseat = [cush];
@@ -358,7 +358,7 @@ function buildStorage37(own) {
     ibox(g, x0 + 6, top - O.h - 42, zf - 7, 26, 36, 5, cloth("#b89a6c"));                                      // a canvas tote
     ibox(g, x0 + 35, top - O.h - 58, zf - 3.2, 9, 56, 1.4, cloth("#a65a38"));                                   // a scarf
     }, true); }
-  // v43, client: "suggest improvements and more item options": motors on the curtain pole, LP ledges on the side wall (options)
+  // client: "suggest improvements and more item options": motors on the curtain pole, LP ledges on the side wall (options)
   { const g = SUGG_G.curtainmotor = new THREE.Group(); shell.add(g); lazyVis(g, () => { const CU = R.CURTAIN, body = own("#efefec"), [wx0, wx1] = R.WINDOW_X; SVAR_MATS.curtainmotor = [body];
     for (const x of [wx0 - CU.ext + CU.stack, wx1 + CU.ext - CU.stack]) ibox(g, x - 3.65, CU.rail_y - 17.5, CU.z - 1, 7.3, 20.5, 8.4, body);   // SwitchBot Curtain 3, at each curtain's leading edge
     }); }
@@ -453,7 +453,7 @@ function buildSeatAndPouf() {
   WORK.lid = anim(v => { lidG.position.set(0.18 * Math.max(0, v - 0.4) / 0.6, 0.22 * Math.min(1, v / 0.4), 0); lidG.rotation.z = -0.28 * Math.max(0, v - 0.4) / 0.6; });   // up, then over to lean on its side
   movable("pouf", "Your storage ottoman", g, () => { const D_ = P_.dinner, d = D_ && tableOpen();   // while the table's out it moves clear (its dinner spot)
       return d ? { x: (D_.x[0] + D_.x[1]) / 2, z: (D_.z[0] + D_.z[1]) / 2, rot: 0 } : { x: (P_.x[0] + P_.x[1]) / 2, z: (P_.z[0] + P_.z[1]) / 2, rot: 0 }; }, P_.w, P_.d, [velvet], false,
-          { when: () => !(S.site === "C" && S.dining !== "folded") && S.sofa !== "bed" });   // the green sofa bed's chaise stands in for it   // v26: it moves aside while the cabinet's table is out
+          { when: () => !(S.site === "C" && S.dining !== "folded") && S.sofa !== "bed" });   // the green sofa bed's chaise stands in for it   // it moves aside while the cabinet's table is out
   // the soundbar's two rears on slim stands behind the sofa, movable in Edit room (AX5100G's published size)
   if (R.REAR_SPK) {
     const [sw, sh, sd] = R.REAR_SPK, ST = R.REAR_STAND, blk = reg(new THREE.MeshStandardMaterial({ color: "#1d1e21", roughness: 0.6 }));
@@ -474,8 +474,8 @@ function buildSeatAndPouf() {
 function applySuggest() {
   for (const k of ["art", "clock", "tray", "fairy", "hanger", "trail", "throw", "pclamp", "candles", "mirror", "shelfled", "blind", "cablights", "bartrolley"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];
   if (SUGG_G.barcase) SUGG_G.barcase.visible = !!S.sugg.barcase && caseBreast();                          // under the case
-  for (const k of ["barside", "doorshelf", "shelfboxes"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // v36
-  for (const k of ["stairdrawers", "alcoveshelves", "windowseat", "seatdrawers", "radshelf", "wardrobe", "wallcabs", "overdoor"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // v37
+  for (const k of ["barside", "doorshelf", "shelfboxes"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];
+  for (const k of ["stairdrawers", "alcoveshelves", "windowseat", "seatdrawers", "radshelf", "wardrobe", "wallcabs", "overdoor"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];
   for (const k of ["growlights", "curtainmotor", "lpledges", "cordlamp", "stairscurtain"]) if (SUGG_G[k]) SUGG_G[k].visible = !!S.sugg[k];   // the four new options; v78 the stair curtain
   if (SUGG_G.alcoveshelves && S.sugg.wardrobe) SUGG_G.alcoveshelves.visible = false;                  // the cupboard fills that corner
   if (SUGG_G.clock && S.sugg.doorshelf) SUGG_G.clock.visible = false;                                 // the shelf takes the clock's place
@@ -538,7 +538,7 @@ function applyCeiling(k) {
 }
 function applyDecor() {
   const D = S.decor;
-  if ((D.plants || "mix") !== FLORA_STYLE || (D.pots || "mine") !== FLORA_POTS) { FLORA_STYLE = D.plants || "mix"; FLORA_POTS = D.pots || "mine"; if (FLORA_SPOTS.length) floraRebuild(); }   // v40
+  if ((D.plants || "mix") !== FLORA_STYLE || (D.pots || "mine") !== FLORA_POTS) { FLORA_STYLE = D.plants || "mix"; FLORA_POTS = D.pots || "mine"; if (FLORA_SPOTS.length) floraRebuild(); }
   applyCeiling(D.ceiling);
   if (rugMesh) { rugMesh.visible = D.rug !== "none"; const top = rugMesh.material[2], t = rugTex(D.rug), edge = (RUG_LOOKS[D.rug] || {}).edge || R.RUG.cols[3];
     if (top.map !== t) { top.map = t; top.needsUpdate = true; } rugMesh.material.forEach((m, i) => { if (i !== 2) m.color.set(edge); }); }
@@ -572,7 +572,7 @@ function buildIdeas() {
   const steel = reg(new THREE.MeshStandardMaterial({ color: "#9a9ea3", metalness: 0.8, roughness: 0.35 }));
   const potM = reg(new THREE.MeshStandardMaterial({ color: "#e4ddcf", roughness: 0.7 })), potT = reg(new THREE.MeshStandardMaterial({ color: "#b5643f", roughness: 0.75 }));
   const r = rnd(41);
-  const plant = (grp, x, y, z, rad, trail) => { const t = r() < 0.5; potPlant(grp, x, y, z, rad, 6 + r() * 4, trail, r, t ? potT : potM, null, { terracotta: t }); };   // v40
+  const plant = (grp, x, y, z, rad, trail) => { const t = r() < 0.5; potPlant(grp, x, y, z, rad, 6 + r() * 4, trail, r, t ? potT : potM, null, { terracotta: t }); };
   { const g = IDEA_G.case = new THREE.Group(), C = I.case, [x0, x1] = C.x, [y0, y1] = C.y, d = C.d, f = C.frame, z0 = -d;   // 1. the tall glass display case on the breast (z = 0): v20, 85 tall, three glass shelves, five fills and three frames (Decor)
     caseFrameM = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
     ibox(g, x0, y0, -1, x1 - x0, y1 - y0, 1, caseFrameM);                            // the back

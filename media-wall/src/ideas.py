@@ -17,7 +17,7 @@ IDEAS = [
      "Your deep sill already takes a row of plants; two glass shelves above it make the window a green screen that still lets the light "
      "through. Studs into the reveal's sides, and a slim steel rod down from the head at the middle so a 235 span can't sag.",
      "Inside the window's 22 cm reveal, in front of the glass, clear of the curtains.", True),
-    ("ctable", "The oak C-table at the sofa's open end",   # V3.74: out of the plan, an idea again
+    ("ctable", "The oak C-table at the sofa's open end",   # out of the plan, an idea again
      "top 45 × 30 at 62, 12 over the seat", (8, 15),
      "The ottoman end has no arm for a drink. Its top reaches over the seat; its foot stands beside the sofa, weighed down by a steel "
      "plate. Oak from the second Snowdon board.",
@@ -52,16 +52,16 @@ IDEAS = [
 
 # where each 3D idea is drawn (room cm)
 CASE = dict(x=((G.BREAST_X[0] + G.BREAST_X[1]) / 2 - 45.0, (G.BREAST_X[0] + G.BREAST_X[1]) / 2 + 45.0), y=(137.0, 222.0), d=12.0, frame=2.0,
-            shelves=(158.0, 179.0, 200.0))   # v20, client: "make glass display cabinet on wall taller": 85 tall (was 50), three glass shelves
-# V3.14: the plan hangs it in the window corner over your vinyl stand, where the alcove shelves were (their 90 width, clear of the
+            shelves=(158.0, 179.0, 200.0))   # client: "make glass display cabinet on wall taller": 85 tall (was 50), three glass shelves
+# the plan hangs it in the window corner over your vinyl stand, where the alcove shelves were (their 90 width, clear of the
 # curtains' stack at 338 and the pipe boxing at 445); CASE["x"] stays the breast's, for the drinks cabinet option under it there
 CASE_CORNER = dict(CASE, x=G.ALCOVE_SHELVES["x"], z=G.WINDOW_Z)
 GLASS = dict(x=G.WINDOW_X, ys=(130.0, 170.0), d=18.0, t=1.0)
-# v43, client: "I want the c table in the current main plan". Your sofa sits flat on the floor, so no foot can slide under it (as a
+# client: "I want the c table in the current main plan". Your sofa sits flat on the floor, so no foot can slide under it (as a
 # bought C-table's does): the upright stands out past the sofa's end and a steel plate weighs the foot down. "over": how far the top
 # reaches over the seat; the foot runs from 3 under the sofa's edge (its plinth's inset) to the upright's outer face.
 CTABLE = dict(x=(40.0, 85.0), top=62.0, depth=30.0, over=12.0, t=1.8, plate=(40.0, 20.0, 0.6), felt=0.3, seat_top=52.0)
-SPOTS = dict(case=CASE, case_corner=CASE_CORNER, glass=GLASS, ctable=CTABLE)   # v18: the plant ladder is dropped: your new plant stand does its job
+SPOTS = dict(case=CASE, case_corner=CASE_CORNER, glass=GLASS, ctable=CTABLE)   # the plant ladder is dropped: your new plant stand does its job
 
 
 def idea_options():
@@ -75,7 +75,7 @@ def low_high():
 
 
 
-# v21, client: "i also want expansion of the suggested furniture and decor making sure i can choose to have it or not": pieces placed
+# client: "i also want expansion of the suggested furniture and decor making sure i can choose to have it or not": pieces placed
 # where they'd go, each its own on/off button in the 3D room (room3d.js SUGGEST, the same keys), all off until you turn them on.
 # (key, title, size, (low, high) £, why, where)
 SUGGEST = [
@@ -95,7 +95,7 @@ SUGGEST = [
 ]
 
 
-# v23, client: "add more suggestions with buttons to turn on and off of suggestions for the room"
+# client: "add more suggestions with buttons to turn on and off of suggestions for the room"
 SUGGEST += [
     ("fairy", "Warm fairy lights along the curtain pole", "about 4 m of warm-white micro LEDs on copper wire, USB", (12, 25),
      "A soft line of light over the window in the evening, on the same timer as the grow lights.", "Wound along the curtain pole, end to end."),
@@ -112,7 +112,7 @@ SUGGEST += [
 ]
 
 
-# v26, client: "expand more into the look section as well as extras": six more, each with its own button
+# client: "expand more into the look section as well as extras": six more, each with its own button
 SUGGEST += [
     ("candles", "LED pillar candles on your black shelf", "three, 7.5 across × 10, 12.5 and 15 tall, warm flicker, on a timer", (15, 30),
      "A warm glow by the table in the evening without a flame near the shelf's things.", "On your black shelf by the stairs, at the window end."),
@@ -129,7 +129,7 @@ SUGGEST += [
 ]
 
 
-# v32, client: "add anything else you haven't already suggested": three more, each from a product page (fit.SOURCES)
+# client: "add anything else you haven't already suggested": three more, each from a product page (fit.SOURCES)
 SUGGEST += [
     ("blind", "A blackout roller blind for the window", "made to measure (up to 240 × 210): here about 239 wide × 124 drop", (25, 70),
      "Film nights in daylight, and darker summer mornings; rolled up, it's a slim cassette under the curtain pole.",
@@ -137,7 +137,7 @@ SUGGEST += [
     ("cablights", "Lights inside the dining cabinet", "two 40 cm USB-rechargeable LED bars, warm white, motion sensing", (28, 40),
      "Each box lights as its door opens, so the chairs and the cloth are easy to find in the evening.", "Under the top of each box, at the front."),
 ]
-# v34: the picture lights went with the two framed LPs (the glass case takes their place, lit inside). Client: "maybe integrating a wall
+# the picture lights went with the two framed LPs (the glass case takes their place, lit inside). Client: "maybe integrating a wall
 # bar in here for drinks/spirits or whether another area could facilitate a bar of some kind and how id build it in": two ways
 # (geometry.DRINKS; the build in the plan's appendix, "A bar for drinks")
 SUGGEST += [
@@ -151,7 +151,7 @@ SUGGEST += [
      "Beside the dining cabinet (Layout, Beside the cabinet: the slim trolley), behind the open table door's line."),
 ]
 
-# v36, client: "explore any more bar ideas and where we could put it as well as more storage and where we could put it ... a small 10cm
+# client: "explore any more bar ideas and where we could put it as well as more storage and where we could put it ... a small 10cm
 # gap from wall shelf with the hanging plant from the right side wall. add storage solution options for our blankets also, around 5
 # blankets. make sure its clear how to manage all these options in the 3D room" (geometry v36; fit.storage_zone; OPTION_GROUPS below)
 SUGGEST += [
@@ -178,7 +178,7 @@ SUGGEST += [
 ]
 
 
-# v37, client: "more storage options in Extras ... under-stair drawers, alcove shelving, window seat with storage, wall-mounted cabinets,
+# client: "more storage options in Extras ... under-stair drawers, alcove shelving, window seat with storage, wall-mounted cabinets,
 # built-in wardrobes, shoe storage, a hallway bench with cubbies, and over-door racks" (geometry v37; fit.more_storage_zone). The bar
 # built in beside the cabinet and the shoe cabinets are "beside" options (geometry.BESIDE), not suggestions: one thing stands there at a time.
 _bb, _ws, _hb, _wd, _al, _wc, _sd, _od = G.BAR_BUILT, G.WINDOW_SEAT, G.HALL_BENCH, G.WARDROBE, G.ALCOVE_SHELVES, G.WALL_CABS, G.STAIR_DRAWERS, G.OVERDOOR
@@ -227,7 +227,7 @@ SUGGEST += [
 del _rs, _sd2
 del _bb, _ws, _hb, _wd, _al, _wc, _sd, _od
 
-# v43, client: "review the room and suggest improvements and more item options": four more, to look at in the 3D room (options, not
+# client: "review the room and suggest improvements and more item options": four more, to look at in the 3D room (options, not
 # the plan). Sizes and prices from their makers (fit.SOURCES: spiderglow, switchbotc3, mosslanda, habitatmush).
 SUGGEST += [
     ("growlights", "Grow-light bars under the plant stand's tiers", "four 30 cm bars, linkable, on a smart plug", (45, 60),
@@ -243,7 +243,7 @@ SUGGEST += [
      "A warm pool of light at the sofa's open end with no lead to trip over; it charges by USB.",
      "On the C-table's top, by its outer edge."),
 ]
-# v78, the client: "we're thinking of fitting a curtain there at the bottom of the steps attached to the overhang ceiling" (fit.SOURCES:
+# the client: "we're thinking of fitting a curtain there at the bottom of the steps attached to the overhang ceiling" (fit.SOURCES:
 # ceiltrack, ohspencil; geometry.STAIR_CURTAIN). v81: "a dual curtain ... that covers the open side and the bottom of the stairs"
 SUGGEST += [
     ("stairscurtain", "A curtain round the foot of the stairs", "two ceiling-fix tracks cut to 67 and 78, the thermal pencil-pleat pair (168 × 229 each)", (66, 72),
@@ -251,7 +251,7 @@ SUGGEST += [
      "Under the bulkhead over the bottom step, and along the open side back to the door's wall."),
 ]
 
-# v28, from the optimisation plan: "choices for each suggestion (two or three versions, like the decor rows)". The same piece in two or
+# from the optimisation plan: "choices for each suggestion (two or three versions, like the decor rows)". The same piece in two or
 # three finishes; the size and the price stay. key: [(value, name, [colours])]; the first is the default. room3d.js (SVAR_MATS) puts
 # colour i on the piece's material i.
 SUGG_VARS = {
@@ -274,18 +274,18 @@ SUGG_VARS = {
     "mirror": [("oak", "Oak frame", ["#c48c57"]), ("black", "Black frame", ["#2a2a2c"]), ("brass", "Brass frame", ["#b8913f"])],
     "shelfled": [("warm", "Warm white", ["#ffd59a", "#ffd29a"]), ("amber", "Amber", ["#ffb347", "#ffb347"]), ("cool", "Cool white", ["#eef3ff", "#eef3ff"])],
     "blind": [("oat", "Oatmeal", ["#cdbf9f"]), ("charcoal", "Charcoal", ["#3b3d40"]), ("sage", "Sage", ["#8b9878"])],
-    "barcase": [("oak", "Oak", ["#c48c57"]), ("green", "Card Room Green outside", ["#2d5a46"]), ("black", "Black outside", ["#2a2a2c"])],   # v34
+    "barcase": [("oak", "Oak", ["#c48c57"]), ("green", "Card Room Green outside", ["#2d5a46"]), ("black", "Black outside", ["#2a2a2c"])],
     "bartrolley": [("gin", "Gin and tonics", ["#3f6b3a"]), ("whisky", "Whisky and rum", ["#9a5a22"]), ("clear", "Vodka and clear spirits", ["#e8eef0"])],
     "cablights": [("warm", "Warm white", ["#ffd59a", "#ffd29a"]), ("natural", "Natural white", ["#fff1dc", "#fff1dc"])],
-    "barside": [("oak", "Oak", ["#c48c57"]), ("green", "Card Room Green outside", ["#2d5a46"]), ("black", "Black outside", ["#2a2a2c"])],   # v36
-    "blanketbasket": [("natural", "Natural water hyacinth", ["#9a7a50"])],                     # v38: Dibor's Lakelyn comes in one colour
+    "barside": [("oak", "Oak", ["#c48c57"]), ("green", "Card Room Green outside", ["#2d5a46"]), ("black", "Black outside", ["#2a2a2c"])],
+    "blanketbasket": [("natural", "Natural water hyacinth", ["#9a7a50"])],                     # Dibor's Lakelyn comes in one colour
     "cotswoldbasket": [("sea", "Natural seagrass", ["#b89a6c"])],
     "recordtable": [("oak", "Oak lid, grey-wood KALLAX", ["#c48c57", "#8d8780"]), ("white", "Oak lid, white KALLAX", ["#c48c57", "#ece8e0"]),
                     ("black", "Oak lid, black-brown KALLAX", ["#c48c57", "#3a312b"])],
     "liftcoffee": [("oak", "Oak effect", ["#b07d4f"]), ("black", "Black", ["#2c2a28"]), ("white", "White", ["#ece8e0"])],
     "doorshelf": [("white", "White boxes", ["#ece8e0"]), ("blue", "Black-blue boxes", ["#2a3346"]), ("grey", "Grey-beige boxes", ["#8f8a80"])],
     "shelfboxes": [("white", "White boxes", ["#ece8e0"]), ("blue", "Black-blue boxes", ["#2a3346"]), ("grey", "Grey-beige boxes", ["#8f8a80"])],
-    "stairdrawers": [("oak", "Oak fronts", ["#c48c57"]), ("green", "Card Room Green fronts", ["#2d5a46"]), ("white", "White fronts", ["#ece8e0"])],   # v37
+    "stairdrawers": [("oak", "Oak fronts", ["#c48c57"]), ("green", "Card Room Green fronts", ["#2d5a46"]), ("white", "White fronts", ["#ece8e0"])],
     "alcoveshelves": [("oak", "Oak", ["#c48c57"]), ("walnut", "Dark oak", ["#6e4a2e"]), ("white", "White-oiled", ["#efe6d6"])],
     "windowseat": [("mustard", "Mustard cushion", ["#d9a441"]), ("sage", "Sage cushion", ["#8b9878"]), ("blue", "Blue cord cushion", ["#34507f"])],
     "hallbench": [("oak", "Oak effect", ["#b07d4f"]), ("white", "White", ["#ece8e0"]), ("black", "Black", ["#2c2a28"])],
@@ -294,16 +294,16 @@ SUGG_VARS = {
     "overdoor": [("black", "Black", ["#2a2a2c"]), ("brass", "Brass", ["#b8913f"]), ("white", "White", ["#ece8e0"])],
     "radshelf": [("oak", "Oak", ["#c48c57"]), ("walnut", "Dark oak", ["#6e4a2e"]), ("white", "White-oiled", ["#efe6d6"])],   # N241
     "seatdrawers": [("mustard", "Mustard cushion", ["#d9a441"]), ("sage", "Sage cushion", ["#8b9878"]), ("blue", "Blue cord cushion", ["#34507f"])],
-    "growlights": [("warm", "Warm white", ["#ffe3b0"]), ("full", "Full spectrum (pink)", ["#ff9ad8"])],                     # v43
+    "growlights": [("warm", "Warm white", ["#ffe3b0"]), ("full", "Full spectrum (pink)", ["#ff9ad8"])],
     "curtainmotor": [("white", "White", ["#efefec"]), ("black", "Black", ["#2a2a2c"])],
     "lpledges": [("oak", "Oak effect", ["#c48c57"]), ("black", "Black", ["#2a2a2c"]), ("walnut", "Walnut effect", ["#6e4a2e"])],
     "cordlamp": [("taupe", "Taupe", ["#a99886"]), ("black", "Black", ["#2a2a2c"]), ("brass", "Brass", ["#b8913f"])],
-    "stairscurtain": [("beige", "Beige", ["#cbb994"]), ("silver", "Silver grey", ["#a9abad"]), ("charcoal", "Charcoal", ["#3e4044"])],   # v78: OHS's colours
+    "stairscurtain": [("beige", "Beige", ["#cbb994"]), ("silver", "Silver grey", ["#a9abad"]), ("charcoal", "Charcoal", ["#3e4044"])],   # OHS's colours
 }
 assert set(SUGG_VARS) == {k for k, *_ in SUGGEST}, "every suggestion has its versions"
 
 
-FIRM_SUGG = set(G.FIRM["sugg"])                    # v38: the client's picks are the plan (geometry.FIRM), not suggestions
+FIRM_SUGG = set(G.FIRM["sugg"])                    # the client's picks are the plan (geometry.FIRM), not suggestions
 
 
 def options():
@@ -317,7 +317,7 @@ def suggest_low_high():
 
 
 
-# v36, client: "make sure its clear how to manage all these options in the 3D room": the same suggestions, grouped by what they're for.
+# client: "make sure its clear how to manage all these options in the 3D room": the same suggestions, grouped by what they're for.
 # Extras opens on these rows; each picks or switches, flies the camera to it and says where it goes. (key, title, mode, note, items):
 # mode "one" picks one (or None), "any" switches each; an item is (value, label, what it sets in the room's state).
 OPTION_GROUPS = [
@@ -329,7 +329,7 @@ OPTION_GROUPS = [
     ("blankets", "Your blankets (about five)", "one", "The plan's basket, or one of two others; pick one.",
      [("blanketbasket", "The plan's basket (water hyacinth)", {"sugg": "blanketbasket"}), ("cotswoldbasket", "The lidded seagrass one", {"sugg": "cotswoldbasket"}),
       ("rail", "An oak rail beside the cabinet", {"beside": "rail"})]),
-    ("coffee", "The coffee table", "one", "The plan's lift-top with storage, or the record table; None is your own.",   # V3.74: the lift-top is the plan's
+    ("coffee", "The coffee table", "one", "The plan's lift-top with storage, or the record table; None is your own.",   # the lift-top is the plan's
      [("liftcoffee", "The lift-top with storage (the plan)", {"sugg": "liftcoffee"}), ("recordtable", "The record table", {"sugg": "recordtable"})]),
     ("corner", "The window corner", "one", "Your plant stand is here now. Pick one and it takes the corner.",
      [("windowseat", "A storage window seat", {"sugg": "windowseat"}), ("seatdrawers", "The seat with two drawers", {"sugg": "seatdrawers"}),

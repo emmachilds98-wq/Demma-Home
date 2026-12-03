@@ -129,7 +129,7 @@ function ixData() {
   return IXD || (IXD = fetch("data/ideas.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.v >= 1) ixLoad(j); return j && j.v >= 1 ? j : null; }).catch(() => null));
 }
 function ixLoad(j) {
-  if (Array.isArray(j.places)) HPL = j.places;   // N286's places (v2)
+  if (Array.isArray(j.places)) HPL = j.places;   // N286's places
   IXMADE = (j.made || []).filter(m => HCAT[m[2]]);   // N289: made to fit, drawn by its builder at its place's size
   for (const [id, pid, look, n, w, d, h, lo, hi, line] of IXMADE) if (!HCAT[id]) { HCAT[id] = Object.assign({}, HCAT[look], { n, w, d, h, pr: [lo, hi], src: line, made: pid }); }
   IXMADE = IXMADE.map(m => [m[0], m[1]]);

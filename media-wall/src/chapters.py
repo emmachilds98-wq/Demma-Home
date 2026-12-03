@@ -46,14 +46,14 @@ MAKE = [
     ("recordtable", "The record table", "Two KALLAX on their backs on a ply base with castors, under a hinged oak lid.",
      "render_v99_3d_sg_recordtable.png", [(14, ["The record table"])], ["The record table"], "½ day", "You"),
     ("ctable", "The C-table", "An oak top over the sofa's open end, an upright and a foot weighed down by a steel plate.",
-     "render_v99_3d_sg_cordlamp.png", [(14, ["The C-table"])], ["The C-table: a 400 × 200 × 6 mm steel plate"], "½ day", "You"),   # v44
+     "render_v99_3d_sg_cordlamp.png", [(14, ["The C-table"])], ["The C-table: a 400 × 200 × 6 mm steel plate"], "½ day", "You"),
     ("fitted", "Bought and fitted: cabinets, the door shelf", "The two wall cabinets and the shelf over the door with its boxes. Nothing to cut but the door shelf.",
      "render_v99_3d_sg_wallcabs.png", [(14, ["The wall cabinets", "Over the hall door"])],
      ["Two IKEA EKET wall cabinets", "An oak shelf over the hall door", "Two IKEA KUGGIS lidded boxes"],
      "1 day", "You + a helper"),
 ]
 MAKE = [m for m in MAKE if (m[0] != "ctable" or "ctable" in __import__("geometry").FIRM.get("ideas", []))
-        and (m[0] != "recordtable" or "recordtable" in __import__("geometry").FIRM["sugg"])]   # V3.74: the C-table and the record table out of the plan
+        and (m[0] != "recordtable" or "recordtable" in __import__("geometry").FIRM["sugg"])]   # the C-table and the record table out of the plan
 
 JOBS = [
     ("network", "The network", "The mesh up and the two switches, before any cables.", [(2, None)],

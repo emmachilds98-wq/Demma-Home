@@ -6,7 +6,7 @@ function rect(cx, cy, cz, w, h, normal, mat) {     // a wall patch w × h (cm) c
   const n = new THREE.Vector3(-normal[0], normal[1], normal[2]);
   m.lookAt(m.position.clone().add(n)); m.updateMatrix();
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 100, uv.getY(i) * h / 100);
-  bucket(g.applyMatrix4(m.matrix), mat, true);   // v48 §6: walls keep the sun out (it came through every wall but the window's)
+  bucket(g.applyMatrix4(m.matrix), mat, true);   // walls keep the sun out (it came through every wall but the window's)
 }
 let livShadeG = null;   // the house's soft shade where the living room's floor meets every wall, on every device; not the ceiling (the strip's glow)
 function livShade() {
@@ -40,7 +40,7 @@ function wall(axis, c, u0, u1, y0, y1, normal, mat, holes = []) {
     }
   }
 }
-const BUCKET = new Map();   // v14.1: the shell's fixed parts, merged into one mesh per material (V3.04, N47: walls, ceiling, curtain pole and stairs too)
+const BUCKET = new Map();   // the shell's fixed parts, merged into one mesh per material (V3.04, N47: walls, ceiling, curtain pole and stairs too)
 function bucket(g, mat, cast = true) {
   const k = mat.uuid + (cast ? "c" : "");
   if (!BUCKET.has(k)) BUCKET.set(k, { mat, cast, geos: [] });
@@ -107,7 +107,7 @@ function buildShell() {
   const white = reg(new THREE.MeshStandardMaterial({ color: "#f1efe9", roughness: 0.45 }));   // the window: white frame, glass, a sill, the view out
   const fw = 6, mid = (wx0 + wx1) / 2;
   const REV = R.WINDOW_REVEAL, FZ = WZ - REV;   // the frame sits back in a deep reveal (the jambs and head in the wall paint), with a deep white sill for the plants
-  const WD = R.WINDOW_DESIGN || { sections: [0.5, 0.5], top: 0.68, cols: [1, 1], rows: 1, frame: fw, mullion: 6, transom: 5, bar: 1.6 };   // v47.2, from the client's photo: three sections, top lights, white Georgian bars
+  const WD = R.WINDOW_DESIGN || { sections: [0.5, 0.5], top: 0.68, cols: [1, 1], rows: 1, frame: fw, mullion: 6, transom: 5, bar: 1.6 };   // from the client's photo: three sections, top lights, white Georgian bars
   const ww = wx1 - wx0, wh = wy1 - wy0, ty = wy0 + WD.top * wh;
   const parts = [[wx0, wy0, WD.frame, wh], [wx1 - WD.frame, wy0, WD.frame, wh], [wx0, wy0, ww, WD.frame], [wx0, wy1 - WD.frame, ww, WD.frame], [wx0, ty - WD.transom / 2, ww, WD.transom]];
   let sx = wx0; const secs = WD.sections.map(f => { const a = sx; sx += f * ww; return [a, sx]; });
@@ -180,7 +180,7 @@ function buildShell() {
     for (const [x, z] of [[-cw / 2 + 5, -cd / 2 + 5], [cw / 2 - 5, -cd / 2 + 5], [-cw / 2 + 5, cd / 2 - 5], [cw / 2 - 5, cd / 2 - 5]]) lb(pl, x, 0, z, 4, 38, 4, cofM);
     movable("coffee", "Coffee table", g, () => ({ x: (cof.x[0] + cof.x[1]) / 2, z: (cof.z[0] + cof.z[1]) / 2, rot: 0 }), cw, cd, [cofM]);
     const B_ = R.SOFABED, cofOut = B_ ? B_.cof_out ?? Math.max(0, R.SOFA.back + B_.run_d + B_.bed_out + 4 - cof.z[0]) : 0;   // just clear of the open bed (geometry: 34)
-    WORK.cof = anim(v => { g.position.z = cofOut * v * M; }); WORK.cof.out = cofOut; }   // towards the media wall while the sofa bed is out   // v27: it stays put (v26 moved it for an eighth seat)
+    WORK.cof = anim(v => { g.position.z = cofOut * v * M; }); WORK.cof.out = cofOut; }   // towards the media wall while the sofa bed is out   // it stays put (v26 moved it for an eighth seat)
   const RG = R.RUG, rugW = RG.x[1] - RG.x[0], rugD = RG.z[1] - RG.z[0];   // the rug, 230 × 160 in front of the sofa (geometry.RUG), with its design and a little thickness
   const rug = new THREE.Mesh(new THREE.BoxGeometry(rugW * M, 0.008, rugD * M),
     [0, 1, 2, 3, 4, 5].map(i => i === 2 ? reg(new THREE.MeshStandardMaterial({ map: RUG_TEX, roughness: 0.97, bumpMap: PILE, bumpScale: 0.35 }))
@@ -240,7 +240,7 @@ function buildShell() {
   laserDots = new THREE.Points(dg, new THREE.PointsMaterial({ size: 0.018, vertexColors: true, toneMapped: false, transparent: true, opacity: 0.9, depthWrite: false }));
   shell.add(laserDots);
   plantBG = new THREE.Group(); shell.add(plantBG);   // the hanging plant at the shelf's window end, its strands trailing down (its own group, plantBG)
-  floraSpot(plantBG, () => hangPlant(plantBG, Wd - sb.d / 2 - 1, sb.top, R.PLANT_B.z, [Wd - sb.d - 1], 4, R.PLANT_THROUGH_GAP ? [sb.z[1], R.PIPE_BOX.z[1]] : null));   // rebuilt with Look's plants   // v38: through the 10 cm gap
+  floraSpot(plantBG, () => hangPlant(plantBG, Wd - sb.d / 2 - 1, sb.top, R.PLANT_B.z, [Wd - sb.d - 1], 4, R.PLANT_THROUGH_GAP ? [sb.z[1], R.PIPE_BOX.z[1]] : null));   // rebuilt with Look's plants   // through the 10 cm gap
   // "either add my hat there or give it a wallstand": an oak peg on the stairs wall with the hat on it. off until the photo
   if (R.HAT_PEG) {
   const HP = R.HAT_PEG, oakM = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
@@ -282,7 +282,7 @@ function buildShell() {
   pcLit();
   buildIdeas();
   buildPlantsAndRecords();
-  buildCab(); buildBeside();                                                      // v26; the compact cabinet; beside it
+  buildCab(); buildBeside();                                                      // the compact cabinet; beside it
   for (const k of ["mirror", "dresser", "rail", "bar", "shoes"]) if (BES[k]) mergeStatic(BES[k]);   // fewer draws (doors and the trolley move: nested or left out)
   buildStairs();
   flushCubes(shell);

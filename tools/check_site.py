@@ -5,8 +5,7 @@ to _shots/ (the workflow keeps them with the run). V2.75 (N26): the speed budget
 first visit, the shaders built by the first picture and the draws for the house, the living room and the landing (V4.27); the numbers go to _shots/perf.json.
 
 python3 tools/check_site.py [site dir]      exits non-zero on any failure; THREE_LOCAL serves three.js where the CDN is blocked"""
-import http.server, json, pathlib, socketserver, sys, threading, time
-from functools import partial
+import json, pathlib, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media-wall/src")); sys.path.insert(0, str(ROOT / "house"))
@@ -17,7 +16,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]; HITCH = "--hitch" in
 FEATURES = "--features" in sys.argv   # N257: --features runs only the customisation scenarios (features()), on the phone: its own CI job
 SITE = pathlib.Path(ARGS[0] if ARGS else ROOT / "_site").resolve()
 SHOTS = ROOT / "_shots"
-# V1.38: a walk from the hall into the living room, up its stairs to the landing (feet at the first floor), back down and out to the hall
+# a walk from the hall into the living room, up its stairs to the landing (feet at the first floor), back down and out to the hall
 WALK = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), seen = [];
   const at = () => { const c = D.camera.position; return [-c.x * 100, c.z * 100]; };
   const go = async (x, z, n, done) => { for (let i = 0; i < n && !done(); i++) { const c = D.camera.position, dx = -x / 100 - c.x, dz = z / 100 - c.z, l = Math.hypot(dx, dz) || 1;
@@ -37,12 +36,12 @@ WALK = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   await go(430, 320, 30, () => at()[1] > 315); await go(430, -90, 160, () => D.WALK.feet < -250); const low = Math.round(D.WALK.feet); leg("lower");   // down the lower stairs: the lower floor
   await go(430, 330, 160, () => D.WALK.feet > -5 && at()[1] > 300); leg("back");
   return { seen, top: Math.round(top), stay, low, end: D.S.view, legs }; }"""
-# V1.43 (V1_PLAN phase 8, access): every visible control has a name; the 3D's label says where you are (the brand's second line)
+# every visible control has a name; the 3D's label says where you are (the brand's second line)
 ACCESS = """() => { const vis = el => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest("[hidden]"); };
   const noname = [...document.querySelectorAll("button, a[href], [role=button], input, select, textarea")].filter(el => vis(el) && !(el.getAttribute("aria-label") || el.getAttribute("title") || el.textContent || el.value || (el.labels && el.labels[0] && el.labels[0].textContent) || "").trim()).map(el => el.outerHTML.slice(0, 80));
   const c = document.querySelector(".r3d-stage canvas"), place = (document.getElementById("brand-place") || {}).textContent || "";
   return { noname: noname.slice(0, 4), label: c && c.getAttribute("aria-label").startsWith(place) ? "" : (c && c.getAttribute("aria-label")) }; }"""
-# V2.97 (N42): every control in the page, shut panels and a card's too: a name a screen reader can say (an icon's word isn't one); none
+# every control in the page, shut panels and a card's too: a name a screen reader can say (an icon's word isn't one); none
 # with a positive tabindex; on a PC Tab reads the top row before the 3D, and Esc shuts the top card, then the panel, the focus back on its bubble
 NAMES = r"""() => { const nm = el => { const l = el.getAttribute("aria-label"); if (l) return l;
     const lb = el.getAttribute("aria-labelledby"); if (lb) return lb.split(/\s+/).map(i => (document.getElementById(i) || {}).textContent || "").join(" ");
@@ -53,13 +52,13 @@ NAMES = r"""() => { const nm = el => { const l = el.getAttribute("aria-label"); 
   const all = [...document.querySelectorAll("button, [role=button], [role=tab], [role=switch], input:not([type=hidden]), select, textarea, summary, a[href]")];
   const bad = all.filter(el => (el.childNodes.length || vis(el)) && !/[\p{L}\p{N}]/u.test(nm(el)));   // an empty one hidden is filled as it opens
   return { n: all.length, bad: bad.slice(0, 5).map(el => el.outerHTML.slice(0, 120)), pos: [...document.querySelectorAll("[tabindex]")].filter(e => +e.getAttribute("tabindex") > 0).length }; }"""
-# V2.96 (N39): Back from a room brings you out to the house (one step, room to room taking its place), not off the site
+# Back from a room brings you out to the house (one step, room to room taking its place), not off the site
 BACK = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), out = [];
   const settle = async () => { await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(300); };
   R3D.set({ view: "kitchen" }); await settle(); R3D.set({ view: "master" }); await settle(); out.push(D.S.view, (history.state || {}).r3d);   // not history.length: an earlier step forward (PERF's) is counted till replaced
   history.back(); await settle(); out.push(D.S.view, location.pathname.endsWith("index.html") || location.pathname.endsWith("/"));
   return out; }"""
-# V1.53: the first floor from overhead fits the screen (flyTo had held it to 6 m), and the figure dropped on bedroom 3 stands you there
+# the first floor from overhead fits the screen (flyTo had held it to 6 m), and the figure dropped on bedroom 3 stands you there
 FIN3 = """async () => { const sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas'), out = {};   // V2.6 (FINISHES F3)
   const settle = async () => { await sl(300); for (let i = 0; i < 150 && R3D._dbg.flying; i++) await sl(200); await sl(600); };
   const tap = (x, y) => { const r = cv.getBoundingClientRect(), o = { clientX: r.left + x, clientY: r.top + y, bubbles: true, pointerId: 1, button: 0, isPrimary: true, pointerType: 'mouse' };
@@ -87,7 +86,7 @@ DROP = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   b.dispatchEvent(new PointerEvent('pointerup', o(c.left + x, c.top + y))); await settle();
   return { off, said, view: D.S.view, mode: D.RMODE, eye: Math.round(D.camera.position.y * 100) };
 }"""
-# V1.54: a phone's double-tap, sent as real touches: on the master bedroom's bed from overhead (the first tap opens the bed's card at the
+# a phone's double-tap, sent as real touches: on the master bedroom's bed from overhead (the first tap opens the bed's card at the
 # foot of the screen, its click mustn't press it, and the second tap still counts), then where it stood you
 TAPAT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas');
   const settle = async () => { await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(300); };
@@ -96,7 +95,7 @@ TAPAT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   return [c.left + (v.x + 1) / 2 * cv.clientWidth, c.top + (1 - v.y) / 2 * cv.clientHeight + 15]; }"""
 STOOD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)); await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(300);
   return { view: D.S.view, mode: D.RMODE, card: D.actId, eye: Math.round(D.camera.position.y * 100) }; }"""
-# V1.57: through every door between two rooms you stand in, both ways: you end in the far room's view at its floor (bedroom 3's chair
+# through every door between two rooms you stand in, both ways: you end in the far room's view at its floor (bedroom 3's chair
 # and three doorways' hairline floor gaps stopped a walk dead); the cupboards' doors aren't walked
 DOORS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), M = 0.01;
   const settle = async () => { await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(150); await sl(200); };
@@ -430,7 +429,7 @@ OFF = """() => { const W = document.documentElement.clientWidth, out = [];
   return out.slice(0, 5); }"""
 
 
-# V2.75 (N26), "nothing guards the gains": every resource kept, the first picture's shaders noted, and a graphics chip named (an iPhone's,
+# "nothing guards the gains": every resource kept, the first picture's shaders noted, and a graphics chip named (an iPhone's,
 # an RTX's) so software graphics take the client's own devices' paths (HD from the start)
 PERF_INIT = """performance.setResourceTimingBufferSize(4000);
 (() => { const gpu = %s; if (gpu) for (const C of [WebGLRenderingContext, WebGL2RenderingContext]) { const g = C.prototype.getParameter;
@@ -501,8 +500,8 @@ def over_budget(path, got):
     return [f"{path}: {k} {got.get(k)} over {v}" for k, v in want.items() if not k.startswith("_") and not 0 <= (got.get(k) or 0) <= v]
 
 
-# V3.07: Edit room on a phone, "Look round from here" on: a finger dragging the ottoman moves it, not the view (it turned the view too).
-# V3.73: the room's sofa is the green sofa bed, so the piece dragged is its storage chaise (the navy ottoman goes with your own sofa); the
+# Edit room on a phone, "Look round from here" on: a finger dragging the ottoman moves it, not the view (it turned the view too).
+# the room's sofa is the green sofa bed, so the piece dragged is its storage chaise (the navy ottoman goes with your own sofa); the
 # finger lands on the chaise's open end, clear of the C-table that reaches over its other end
 EDITPT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)); if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close();
   const fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // V3.55: frames, not fixed waits (CI's take seconds)
@@ -514,7 +513,7 @@ EDITPT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTim
 EDITAT = "() => { const D = R3D._dbg, c = D.camera.position, t = D.controls.target; return [c.x, c.y, c.z, t.x, t.y, t.z, D.MOV.chaise2.pivot.position.x, D.MOV.chaise2.pivot.position.z]; }"
 
 
-def edit_drag(pg, w):   # V3.55: each step waits for the page to take it (the press, then the drop saved), three tries
+def edit_drag(pg, w):   # each step waits for the page to take it (the press, then the drop saved), three tries
     cdp, got = pg.context.new_cdp_session(pg), None
     T = lambda t, X=0, Y=0: cdp.send("Input.dispatchTouchEvent", {"type": t, "touchPoints": [] if t == "touchEnd" else [{"x": X, "y": Y, "id": 1}]})
     sel = "() => document.getElementById('r3d-selname').textContent"
@@ -605,7 +604,7 @@ def features(pg, b, w, h, base):
     if sz.get("card") != "hitem:office.desk" or not sz.get("row") or not sz.get("ed") or not sz.get("listed") or sz.get("after") or not sz.get("gone"):
         fails.append(f"{w}: tapping the office desk and widening it: {sz} (want its card, a row of 223.9, the 3D changed, Measure listing it, then back as planned)")
     pg.screenshot(path=str(SHOTS / f"site-{w}-size.png"))
-    sw = pg.evaluate(SWAP)                          # V2.46 (N7): swap the master's chest for another, add a plant from the catalogue, both back
+    sw = pg.evaluate(SWAP)                          # swap the master's chest for another, add a plant from the catalogue, both back
     want = "Bedroom 2 · Grey carpet|carpet_grey|Bedroom 2 · Oak boards|oak|carpet_grey"   # N209: oak from the floor's card, then the plan's
     if sw != {"swapped": True, "added": True, "gone": True, "planted": True, "unplanted": True, "floor": want}:
         fails.append(f"{w}: swapping the master bedroom's chest, adding a plant, bedroom 2's plant and floor from Look: {sw} (want each drawn, then gone; floor {want})")
@@ -734,16 +733,11 @@ def dbg_names():
     return {k: sorted(v) for k, v in sorted(used.items())}, sorted(n for n in used if n not in have)
 
 
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
-
 
 def main():
     from playwright.sync_api import sync_playwright
     SHOTS.mkdir(exist_ok=True)
-    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(SITE))); httpd.daemon_threads = True
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = localcdn.serve(SITE)
     base = f"http://127.0.0.1:{httpd.server_address[1]}/"
     rows = len(json.loads((SITE / "data/house.json").read_text())["measure"])
     photos = len(json.loads((ROOT / "house/textures/textures.json").read_text()))
@@ -755,10 +749,10 @@ def main():
                 phone = w < 600
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=phone, has_touch=phone, service_workers="block")
                 ctx.add_init_script(PERF_INIT % ("null", "false"))
-                if phone: ctx.add_init_script("window.__r3dDblMs = 20000;")   # V1.54: this rig hands each touch on only after a slow frame (~0.5 s here, seconds on GitHub), so its double-tap and tap allow longer (only two taps are sent)
-                pg = ctx.new_page(); pg.set_default_timeout(300000); localcdn.route(pg); errs = []   # V1.5: CI's software graphics draw the whole house at 1920 in ~20 s a frame; a screenshot took over 120 s
+                if phone: ctx.add_init_script("window.__r3dDblMs = 20000;")   # this rig hands each touch on only after a slow frame (~0.5 s here, seconds on GitHub), so its double-tap and tap allow longer (only two taps are sent)
+                pg = ctx.new_page(); pg.set_default_timeout(300000); localcdn.route(pg); errs = []   # CI's software graphics draw the whole house at 1920 in ~20 s a frame; a screenshot took over 120 s
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
-                pg.on("console", lambda m: errs.append(m.text[:300]) if (m.type == "error" and "favicon" not in m.text and "fonts.g" not in m.text) or "INVALID_" in m.text else None)   # V1.12: and any WebGL error (a photo sent into a texture too small for it, V1.9-V1.11)
+                pg.on("console", lambda m: errs.append(m.text[:300]) if (m.type == "error" and "favicon" not in m.text and "fonts.g" not in m.text) or "INVALID_" in m.text else None)   # and any WebGL error (a photo sent into a texture too small for it, V1.9-V1.11)
                 pg.goto(base + "index.html"); pg.wait_for_function("window.R3D && window.R3D.ready", timeout=240000)
                 try: pg.wait_for_function(f"() => R3D.photos() >= {photos} && !R3D._dbg.flying", polling=250, timeout=60000)   # N257: the photos in, not a fixed 3 s
                 except Exception: pass
@@ -771,9 +765,9 @@ def main():
                 view, place = pg.evaluate("() => [R3D._dbg.S.view, (document.getElementById('brand-place') || {}).textContent]")
                 if view != "house": fails.append(f"{w}: opens on {view!r}, not the whole house")
                 if place != "The whole house": fails.append(f"{w}: the brand says {place!r}")
-                got = pg.evaluate("() => R3D.photos()")   # V1.9: the photos come after the first picture (their own file)
+                got = pg.evaluate("() => R3D.photos()")   # the photos come after the first picture (their own file)
                 if got != photos: fails.append(f"{w}: {got} of {photos} photo sets arrived")
-                name = "phone" if phone else "computer"                # V2.75 (N26): the budget, Fast's two paths (no graphics card)
+                name = "phone" if phone else "computer"                # the budget, Fast's two paths (no graphics card)
                 perf[name] = pg.evaluate(PERF); fails += over_budget(name, perf[name])
                 off = pg.evaluate(OFF)
                 if off: fails.append(f"{w}: off the right edge: {off}")
@@ -797,7 +791,7 @@ def main():
                 pg.click("#r3d-dt-measure"); wait_for(pg, "() => document.querySelectorAll('#r3d-dp-measure [data-measure]').length > 0", 800)
                 n = pg.evaluate("() => document.querySelectorAll('#r3d-dp-measure [data-measure]').length")
                 if n != rows: fails.append(f"{w}: Measure lists {n} sizes, the house file {rows}")
-                pg.fill("#r3d-dp-measure [data-measure]", "123")   # V2.75: wait for the save (a 600 ms debounce behind a frame that takes seconds in CI), not a fixed 1.2 s: it failed main's V2.74 run and four PRs
+                pg.fill("#r3d-dp-measure [data-measure]", "123")   # wait for the save (a 600 ms debounce behind a frame that takes seconds in CI), not a fixed 1.2 s: it failed main's V2.74 run and four PRs
                 try: pg.wait_for_function("() => { const r = JSON.parse(localStorage.getItem('demma-v1:measurements') || '{}'), f = document.querySelector('#r3d-dp-measure [data-measure]').dataset.measure; return r[f] && r[f].cm === 123; }", timeout=60000)
                 except Exception: pass
                 kept = pg.evaluate("() => JSON.parse(localStorage.getItem('demma-v1:measurements') || '{}')")
@@ -808,17 +802,17 @@ def main():
                 pg.screenshot(path=str(SHOTS / f"site-{w}-measure.png"))
                 if phone:                                           # Measure shut again (the customisation scenarios: features(), --features)
                     pg.click("#r3d-dt-measure"); pg.wait_for_timeout(500)
-                if not phone:                                       # V2.6 (FINISHES F3): tap a wall in three rooms, a colour, Undo
+                if not phone:                                       # tap a wall in three rooms, a colour, Undo
                     f3 = pg.evaluate(FIN3)
                     bad = {k: v for k, v in f3.items() if not v[0] or not v[1]}
                     if bad:
                         fails.append(f"{w}: tapping a wall and a colour in three rooms: {f3} (want each room's walls' card, the colour kept, then undone)")
-                if phone:                                           # V1.53: the floor from overhead, then the figure dropped in
+                if phone:                                           # the floor from overhead, then the figure dropped in
                     dr = pg.evaluate(DROP)
                     if dr.get("off") or dr.get("said") != "Bedroom 3" or dr.get("view") != "office" or dr.get("mode") != "stand" or abs(dr.get("eye", 0) - 420) > 15:
                         fails.append(f"{w}: the first floor from overhead and the figure dropped on bedroom 3: {dr} (want every room on screen, 'Bedroom 3', standing in the office at 420)")
                     pg.screenshot(path=str(SHOTS / f"site-{w}-drop.png"))
-                if phone:                                           # V1.54: a real double-tap stands you there, the bed's card notwithstanding
+                if phone:                                           # a real double-tap stands you there, the bed's card notwithstanding
                     x, y = pg.evaluate(TAPAT); cdp = ctx.new_cdp_session(pg)
                     for _ in range(2):
                         cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]}); cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}); time.sleep(0.12)
@@ -828,7 +822,7 @@ def main():
                 if phone:                                           # N285: the phone's controls at 375 wide
                     pg.set_viewport_size({"width": 375, "height": 812}); pu = pg.evaluate(PHONEUI); pg.set_viewport_size({"width": w, "height": h})
                     if pu["bad"] or not pu["share"]: fails.append(f"375: the phone's controls: {pu['bad']}, Share in Settings {pu['share']} (want each 44 px, none over another, one row of pills)")
-                if phone:                                           # V1.38: walk into the living room, up to the landing and back out (the small screen: quicker frames)
+                if phone:                                           # walk into the living room, up to the landing and back out (the small screen: quicker frames)
                     wk = pg.evaluate(WALK)
                     want = ["hall", "livstand", "landing", "livstand", "hall", "kitchen", "hall"]
                     got = [v for i, v in enumerate(wk["seen"]) if i == 0 or v != wk["seen"][i - 1]]
@@ -836,13 +830,13 @@ def main():
                     if wk.get("stay", 0) < 255: fails.append(f"{w}: heading for bedroom 2 from the top of the living room's stairs took the walk down them (feet {wk.get('stay')}); legs {wk['legs']}")
                     if got != want or wk["top"] < 255: fails.append(f"{w}: the walk into the living room went {got}, its feet up to {wk['top']} (want {want}, 260); legs {wk['legs']}")
                     pg.screenshot(path=str(SHOTS / f"site-{w}-walk.png"))
-                if phone:                                           # V1.57: every door, both ways (after the walk: it moves the walker by hand)
+                if phone:                                           # every door, both ways (after the walk: it moves the walker by hand)
                     dr = pg.evaluate(DOORS)
                     if dr.get("bad") or dr.get("n", 0) < 10: fails.append(f"{w}: walking through the doors ({dr.get('n')} walks): {dr.get('bad')}")
                 if errs: fails.append(f"{w}: errors: {errs[:4]}")
                 ctx.close()
         else:
-            for name, w, h, phone, gpu in HD_PATHS:                    # V2.75 (N26): the budget on the client's devices' paths, HD from the start; V4.27 (N188): in the hitch job (the site job was at its 40 min)
+            for name, w, h, phone, gpu in HD_PATHS:                    # the budget on the client's devices' paths, HD from the start; V4.27 (N188): in the hitch job (the site job was at its 40 min)
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=phone, has_touch=phone, service_workers="block")
                 ctx.add_init_script(PERF_INIT % (json.dumps(gpu), "true")); pg = ctx.new_page(); pg.set_default_timeout(600000); localcdn.route(pg); errs = []
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))

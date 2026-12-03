@@ -21,7 +21,7 @@ EVENING = dict(scene="cosy", tod="evening")
 SUGG_STATE = {"fairy": EVENING, "candles": EVENING, "shelfled": EVENING, "lantern": EVENING, "pclamp": EVENING, "barcase": dict(barflap=True, plants="corner", **EVENING), "bartrolley": dict(beside="trolley", trolley="out", dining="six", layout={"lamp": {"off": True}}, **EVENING),
               "runner": dict(dining="six"), "cablights": dict(tdoor=True, **EVENING), "hanger": {}, "blind": {},
               "barside": dict(barflap=True, **EVENING), "liftcoffee": dict(ctop=True), "recordtable": dict(ctop=True)}
-SUGG_STATE.update(stairdrawers=dict(sdraw=True))   # v37: the step drawers pulled out
+SUGG_STATE.update(stairdrawers=dict(sdraw=True))   # the step drawers pulled out
 IDEA_STATE = {"sync": dict(scene="film", tod="evening"), "plantlight": dict(scene="film", tod="evening"), "night": dict(scene="film", tod="evening")}
 
 # the cameras (room cm): eye, look-at, fov. Set by eye from test renders: the eye kept clear of the ottoman in the middle of the room
@@ -42,22 +42,22 @@ AIM = {
     "3d_sg_mirror": ([125, 150, -190], [32, 150, -305], 46), "3d_sg_shelfled": ([118, 205, -132], [444, 191, -184], 52),
     "3d_sg_barcase": ([245, 140, -130], [245, 115, 0], 48), "3d_sg_bartrolley": ([235, 165, -285], [345, 55, -245], 55), "3d_sg_blind": ([190, 150, -130], [190, 150, -305], 62),
     "3d_sg_cablights": ([300, 130, -110], [455, 140, -133], 50),
-    # v36: the third bar, the blankets' basket, more storage, the plant shelf
+    # the third bar, the blankets' basket, more storage, the plant shelf
     "3d_sg_barside": ([170, 140, -150], [0, 112, -44], 50), "3d_sg_blanketbasket": ([175, 130, -45], [24, 40, -102], 48),
     "3d_sg_liftcoffee": ([240, 135, -95], [148, 45, -166], 46), "3d_sg_recordtable": ([150, 150, -250], [148, 40, -160], 48),
     "3d_sg_cotswoldbasket": ([175, 130, -45], [24, 40, -102], 48), "3d_sg_doorshelf": ([330, 150, -150], [357, 212, 35], 50),
     "3d_sg_shelfboxes": ([320, 175, -200], [455, 205, -185], 50),
-    # v37: more storage (the window corner's three, the alcove shelves, the wall cabinets, the step drawers, the hook rail)
+    # more storage (the window corner's three, the alcove shelves, the wall cabinets, the step drawers, the hook rail)
     "3d_sg_stairdrawers": ([330, 115, -150], [437, 28, -30], 46), "3d_sg_alcoveshelves": ([290, 165, -150], [391, 185, -300], 52),
     "3d_sg_windowseat": ([290, 140, -160], [391, 40, -290], 50), "3d_sg_hallbench": ([290, 140, -160], [391, 40, -295], 50),
     "3d_sg_wardrobe": ([240, 150, -110], [390, 115, -285], 58), "3d_sg_wallcabs": ([185, 150, -140], [5, 175, -251], 50),
     "3d_sg_overdoor": ([335, 140, -110], [357, 180, 35], 50),
     "3d_sg_radshelf": ([292, 135, -255], [262, 72, -303], 50), "3d_sg_seatdrawers": ([290, 140, -160], [391, 30, -290], 50),   # N241
-    "3d_sg_growlights": ([391, 120, -170], [391, 95, -293], 50),   # v43
+    "3d_sg_growlights": ([391, 120, -170], [391, 95, -293], 50),
     "3d_sg_curtainmotor": ([190, 170, -150], [190, 200, -297], 60),
     "3d_sg_lpledges": ([140, 140, -210], [0, 120, -211], 55),
     "3d_sg_cordlamp": ([170, 125, -30], [62, 70, -128], 45),
-    "3d_sg_stairscurtain": ([280, 165, -175], [425, 115, -5], 68),     # v78: the curtain across the foot of the stairs; v81 and its open side
+    "3d_sg_stairscurtain": ([280, 165, -175], [425, 115, -5], 68),     # the curtain across the foot of the stairs; v81 and its open side
 }
 _LOOK = {"armchair": 40, "sidetable": 25, "plant": 45, "beanbag": 28, "footstool": 20, "cushion": 7, "crate": 16, "rattan": 40, "bench": 22,
          "arclamp": 95, "vase": 65, "pouffe": 20, "basket": 26, "lantern": 23}
@@ -101,6 +101,6 @@ def with_aim(stem, opts):
 def shots():
     """For shot3d.SHOTS: (stem, options, title for ../out)."""
     kind = {"idea": "IDEA (not in the plan)", "sugg": "SUGGESTED", "add": "EDIT ROOM, ADD"}
-    firm = set(__import__("geometry").FIRM["sugg"])                    # v38: the client's picks are the plan, not suggestions
+    firm = set(__import__("geometry").FIRM["sugg"])                    # the client's picks are the plan, not suggestions
     lab = lambda kd, k: "YOUR PLAN" if kd == "sugg" and k in firm else kind[kd]
     return [(stem, with_aim(stem, o), f"{lab(kd, k)} - {t.replace('“', '').replace('”', '')}") for stem, kd, k, t, o in items()]

@@ -1,4 +1,4 @@
-const HEDITS = {};     // V1 (Phase 3): the client's edits, {item id: {from: box, to: box, op?: the opening's old and new edges}}
+const HEDITS = {};     // the client's edits, {item id: {from: box, to: box, op?: the opening's old and new edges}}
 const mapAx = (v, f0, f1, t0, t1) => (f1 - f0 < 0.01 ? v + (t0 - f0) : t0 + (v - f0) * (t1 - t0) / (f1 - f0));
 /* a quarter turn (E.turn, 1-3) about the new box's centre; a profile's extrusion changes axis (turnPrism) */
 const turnBox = (b, cx, cz) => [cx - (b[5] - cz), b[1], cz + (b[0] - cx), cx - (b[2] - cz), b[4], cz + (b[3] - cx)].map(v => Math.round(v * 10) / 10);
@@ -75,7 +75,7 @@ function turnPrism(P, cx, cz) {   // a profile turned a quarter about (cx, cz)
 function mapPrism(P, f) {
   if (!f) return P;
   if (f.turn) { let Q = mapPrism(P, f.scale); for (let i = 0; i < f.turn; i++) Q = turnPrism(Q, f.cx, f.cz); return Q; }
-  if (P.axis === "y") { const pts = P.pts.map(([u, w]) => { const q = f([u, 0, w, u, 0, w]); return [q[0], q[2]]; }), ab = f([0, P.a, 0, 0, P.b, 0]);   // V1.14
+  if (P.axis === "y") { const pts = P.pts.map(([u, w]) => { const q = f([u, 0, w, u, 0, w]); return [q[0], q[2]]; }), ab = f([0, P.a, 0, 0, P.b, 0]);
       return Object.assign({}, P, { pts, a: ab[1], b: ab[4] }); }
     const pts = P.pts.map(([u, w]) => { const q = P.axis === "x" ? f([0, w, u, 0, w, u]) : f([u, w, 0, u, w, 0]); return P.axis === "x" ? [q[2], q[1]] : [q[0], q[1]]; });
     const ab = P.axis === "x" ? f([P.a, 0, 0, P.b, 0, 0]) : f([0, 0, P.a, 0, 0, P.b]); return Object.assign({}, P, { pts, a: P.axis === "x" ? ab[0] : ab[2], b: P.axis === "x" ? ab[3] : ab[5] });

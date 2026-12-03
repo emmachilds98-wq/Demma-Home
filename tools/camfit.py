@@ -5,8 +5,7 @@ camera for compare.CAMS, where the comparison then stands; what still misses aft
 view not in compare.CAMS is swept first (nine spots in the room, eight ways each) and the best three refined.
 
 python3 tools/camfit.py [view ...]      (the site built first; about a minute and a half a view in a test browser)"""
-import http.server, io, json, math, pathlib, socketserver, sys, threading
-from functools import partial
+import io, json, math, pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media-wall/src")); sys.path.insert(0, str(ROOT / "tools"))
@@ -15,25 +14,21 @@ import pw, localcdn, compare  # noqa: E402
 SITE = ROOT / "_site"
 MARGIN = {"hall": 6}
 BOX = {"hall": [310, 460, 15, 225, 50, 416],   # the hall's front part runs to the party wall (the mirror, the bench), past its view's box
-       "bath": [283, 382, 275, 485, -309, 60]}   # V2.90 (N34): the bathroom's photo is from the landing, through its door
-# V2.90 (N34): hand starts where the photos were taken (the sweep settles wrong in these), each from the photo's corners solved by hand
+       "bath": [283, 382, 275, 485, -309, 60]}   # the bathroom's photo is from the landing, through its door
+# hand starts where the photos were taken (the sweep settles wrong in these), each from the photo's corners solved by hand
 # (the window, the toilet, the mirror, the vanity, the door's hinge; the headboard and the ottoman's corners): the bathroom from the landing
 # just out of its door (open as far as the bath lets it), the master from past the bed's foot by the door, low, at the headboard
 START = {"bath": {"eye": [307.4, 384.5, 26.0], "at": [382.7, 417.7, -156.2], "fov": 90.9}, "master": {"eye": [268, 377, 240], "at": [89.4, 301.9, 288.8], "fov": 74},
-         # V3.03 (N44, compare.TRUE_FOV): the kitchen from the window end by the bar; the hall from the front
+         # the kitchen from the window end by the bar; the hall from the front
          # door and to it from beside the stairs' box (both the 0.5× lens, about 108°)
          "kitchen": {"eye": [240, -107, -305], "at": [255, -117, -106], "fov": 72},
          "hall": {"eye": [385, 155, 416], "at": [405, 85, 60], "fov": 108}, "hall_front": {"eye": [330, 150, 225], "at": [395, 105, 420], "fov": 108},
-         # V3.10 (N49): the office from its doorway (its front corners and the walls' tops); the landing from the office's doorway (the far
+         # the office from its doorway (its front corners and the walls' tops); the landing from the office's doorway (the far
          # end's corners, the banister's end, the fanlight and the master's switch); the WC from its door (its back wall's corners)
          "office": {"eye": [320.8, 439.3, 283.0], "at": [399.6, 397.0, 461.9], "fov": 90}, "landing": {"eye": [290.7, 370.0, 249.8], "at": [321.2, 378.4, 52.4], "fov": 106},
          "wc": {"eye": [410, -103, -138], "at": [410, -148, -333], "fov": 106}}
 STEP = dict(x=40.0, y=15.0, z=40.0, yaw=10.0, pitch=6.0, fov=8.0)
 
-
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
 
 
 def edges(im, W, H):
@@ -82,15 +77,14 @@ def start_of(v):
 def main(only):
     from playwright.sync_api import sync_playwright
     from PIL import Image, ImageOps
-    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(SITE))); httpd.daemon_threads = True
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = localcdn.serve(SITE)
     out = {}
     with sync_playwright() as p:
         b = pw.launch(p, pw.GL)
         for view, photo in compare.PAIRS:
             if only and view not in only or view in compare.OUTSIDE:
                 continue
-            room = view.split("_")[0]                         # V3.03 (N44): "hall_front" is the hall's second photo
+            room = view.split("_")[0]                         # "hall_front" is the hall's second photo
             ph = ImageOps.exif_transpose(Image.open(compare.IN / photo)).convert("RGB")
             W = 360; H = round(W * ph.height / ph.width)
             P = edges(ph, W, H); P4 = grow(P, 4)
@@ -134,7 +128,7 @@ def main(only):
                     step = {k: v / 2 for k, v in step.items()}
                 return c, best
             s0 = render(c); starts = [(s0, c)]
-            if view not in compare.CAMS and view not in START:   # V1.41: no start near the photo's spot: sweep the room first (its corners, edges'
+            if view not in compare.CAMS and view not in START:   # no start near the photo's spot: sweep the room first (its corners, edges'
                 for x in (bx[0], (bx[0] + bx[1]) / 2, bx[1]):   # middles and middle; eight ways each), then refine the best three
                     for z in (bx[4], (bx[4] + bx[5]) / 2, bx[5]):
                         for yw in range(0, 360, 45):

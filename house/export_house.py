@@ -18,7 +18,7 @@ HERE = pathlib.Path(__file__).parent
 G = M.Gm                                                          # the measured living room (media-wall/src/geometry.py)
 FLOOR_NAME = {"lower": "Lower", "ground": "Ground", "first": "First"}
 FRAME = 6.0                                                       # a door frame's width each side (model.walls_for)
-EDITABLE = {"furniture", "door", "window", "radiator", "appliance", "switch", "socket", "decor", "light", "fitting"}   # V1.50: what a tap in the 3D can resize
+EDITABLE = {"furniture", "door", "window", "radiator", "appliance", "switch", "socket", "decor", "light", "fitting"}   # what a tap in the 3D can resize
 
 
 def _bboxes(export):
@@ -43,7 +43,7 @@ def _bboxes(export):
                 us = [q[0] for q in P["pts"]]; vs = [q[1] for q in P["pts"]]
                 if P["axis"] == "x":
                     add(tags[P["t"]], P["a"], min(vs), min(us), P["b"], max(vs), max(us))
-                elif P["axis"] == "y":                               # V1.14: a plan shape (x, z) raised from a to b
+                elif P["axis"] == "y":                               # a plan shape (x, z) raised from a to b
                     add(tags[P["t"]], min(us), P["a"], min(vs), max(us), P["b"], max(vs))
                 else:
                     add(tags[P["t"]], min(us), min(vs), P["a"], max(us), max(vs), P["b"])
@@ -128,10 +128,10 @@ def living_items():
 
 
 def rooms():
-    sizes, surf = M.room_sizes(), surfaces.by_room()   # V2.4 (FINISHES_PLAN F1): each room's walls, ceiling and floor with their areas
+    sizes, surf = M.room_sizes(), surfaces.by_room()   # each room's walls, ceiling and floor with their areas
     out = [dict(id="living", name="Living room", floor="ground", use="the media wall project", box=[0.0, 0.0, G.WINDOW_Z, G.ROOM_W, G.CEIL, G.ALC_D],
                 w=G.ROOM_W, d=G.ROOM_D, ceil=G.CEIL, src="M", project="media-wall", pieces=[[0.0, G.WINDOW_Z, G.ROOM_W, G.ALC_D]],
-                shell=M.living_shell(), surfaces=surf.get("living"))]   # V1.44: its walls, floors and flight as data (model.living_shell)
+                shell=M.living_shell(), surfaces=surf.get("living"))]   # its walls, floors and flight as data (model.living_shell)
     for rid, r in sizes.items():
         if not r["name"]:
             continue

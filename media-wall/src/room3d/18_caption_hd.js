@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------- caption and HD save */
 let LIVE = true;   // false while still() draws a picture (01_renderer.js's lights)
 function updateCaption() {
-  try { updatePicks(); } catch (e) { caught(e, "updatePicks"); }   // v22
+  try { updatePicks(); } catch (e) { caught(e, "updatePicks"); }
   const sc = SCENES[S.scene];
   const site = S.cabw === "80" ? "The compact dining cabinet, its 80-wide table" : "The compact dining cabinet";   // the only table
   const cl = (cabC().len_open || cabC().len);
@@ -19,13 +19,13 @@ function still(w, h) {
   LIVE = false; syncRig();                                                                 // the lights as they always were, for the picture
   const was = gl.shadowMap.enabled, wasQ = S.quality; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
   if (wasQ !== "hd") { S.quality = "hd"; applyLight(); gl.shadowMap.enabled = true; }
-  const big = LOWD ? 1024 : BIG_GPU ? 4096 : 2048;   // a capable phone 2048   // v18: phones keep 1024 maps for the picture, and at most six spots cast shadows; 4096 on a real card
+  const big = LOWD ? 1024 : BIG_GPU ? 4096 : 2048;   // a capable phone 2048   // phones keep 1024 maps for the picture, and at most six spots cast shadows; 4096 on a real card
   Object.values(lights).flat().forEach(l => { if (l.isSpotLight && l.visible) { l.castShadow = true; l.shadow.mapSize.set(big, big); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } } });
   capShadows(Math.max(0, Math.min(6, (gl.capabilities.maxTextures || 16) - 11)));
   MATS.forEach(m => { m.needsUpdate = true; if (m.userData.trans) m.transmission = m.userData.trans; });   // real glass in the pictures
   updateCut(); reshadow();
-  roomEnv();                                                                              // v48 §3: the room's own reflections in every picture
-  const ss = SMALL ? 1 : 2;                                                               // v48 §7: drawn at twice the size, then halved: smoother edges
+  roomEnv();                                                                              // the room's own reflections in every picture
+  const ss = SMALL ? 1 : 2;                                                               // drawn at twice the size, then halved: smoother edges
   gl.setPixelRatio(ss); gl.setSize(w, h, false);
   const comp = aoComposer(w, h, ss); bloomLevels(S.tod === "day"); comp.render();         // ambient occlusion in every picture (v48: and the glow, set for this picture)
   MATS.forEach(m => { if (m.userData.trans) m.transmission = 0; });
@@ -47,7 +47,7 @@ function stillName() {
 }
 qs("#r3d-save").addEventListener("click", async () => {
   const st = qs("#r3d-savest");
-  const [sw, sh] = LOWD ? [2560, 1440] : [3840, 2160];   // a capable phone saves 4K too   // v18: phones save at 2560 × 1440 so the picture doesn't take the room down
+  const [sw, sh] = LOWD ? [2560, 1440] : [3840, 2160];   // a capable phone saves 4K too   // phones save at 2560 × 1440 so the picture doesn't take the room down
   st.textContent = `Rendering ${sw} × ${sh}…`;
   await new Promise(r => setTimeout(r, 30));
   const url = still(sw, sh);
@@ -61,7 +61,7 @@ qs("#r3d-save").addEventListener("click", async () => {
   } else st.textContent = "Saving isn’t available in this view.";
 });
 
-const MEAS = { on: false, a: null, d: 0, dh: 0, dv: 0, g: null };   // v39, UPGRADE_PLAN_v38 item 13 ("measure in 3D: tap two points to read the distance, so you can check a gap yourselves")
+const MEAS = { on: false, a: null, d: 0, dh: 0, dv: 0, g: null };   // UPGRADE_PLAN_v38 item 13 ("measure in 3D: tap two points to read the distance, so you can check a gap yourselves")
 function clearMeasure() { MEAS.a = null; MEAS.d = 0; if (MEAS.g) { scene.remove(MEAS.g); MEAS.g.traverse(o => o.geometry && o.geometry.dispose()); MEAS.g = null; } dirty(); }
 function endMeasure() { MEAS.on = false; clearMeasure(); root.classList.remove("measuring"); }
 function startMeasure() { if (window.DemmaTools) window.DemmaTools.close(); MEAS.on = true; clearMeasure(); root.classList.add("measuring");

@@ -6,13 +6,13 @@ section 8 and the viewer's scene buttons."""
 LAYERS = [("strip", "Ceiling LED strip", "its own controller"), ("uprights", "Uprights' grooves and the side shelf", "the strips' app (smart colour since v16)"),
           ("bias", "TV bias light", "comes on with the TV"), ("bar1", "Bar 1, between the TV and the sofa", "smart bulbs: the app"),
           ("bar2", "Bar 2, by the stairs", "smart bulbs: the app"), ("lamp", "Your red lamp", "its colour bulbs: the app"),
-          ("accent", "Accents: the glass case, the bar's strip, the PC", "their own switches or plugs")]   # v46
+          ("accent", "Accents: the glass case, the bar's strip, the PC", "their own switches or plugs")]
 
-# v25, Emma: "the presets aren't great". Three presets instead of six buttons; dinner and daytime become two rules (below).
+# Emma: "the presets aren't great". Three presets instead of six buttons; dinner and daytime become two rules (below).
 SCENES = [
-    # v46, client: "default view could balance lighting throughout the room using all fixtures and making a good setting": every fixture
+    # client: "default view could balance lighting throughout the room using all fixtures and making a good setting": every fixture
     # on, set so no part of the room is more than about three times as bright as another (measured in stills, HANDOFF round 41)
-    # v50, client: "make the natural default light a bit cosier and less overly light washed": the strip and the uprights down, the bars
+    # client: "make the natural default light a bit cosier and less overly light washed": the strip and the uprights down, the bars
     # a touch lower, the lamp up, warmer (Warmth 25), less stand-in bounce: measured in stills (HANDOFF round 45)
     ("evening", "Evening", "Every light on, low and warm: the walls, the shelves, the sofa and the table all read, nothing glares. The default.",
      {"strip": 40, "uprights": 50, "bias": 0, "bar1": 30, "bar2": 32, "lamp": 75, "accent": 70},
@@ -25,7 +25,7 @@ SCENES = [
       "The ceiling strip and the uprights fill the edges; the lamp adds a low warm layer.",
       "Turn the strip down first as the evening goes on: it's the flattest light in the room."]),
     ("cosy", "Cosy", "Low and warm, for records and quiet evenings: light on the deck and the shelves, the lamp's colours on.",
-     {"strip": 35, "uprights": 55, "bias": 0, "bar1": 45, "bar2": 40, "lamp": 75, "accent": 60},   # v45: the strip and bar 2 up a touch, so the room still reads
+     {"strip": 35, "uprights": 55, "bias": 0, "bar1": 45, "bar2": 40, "lamp": 75, "accent": 60},   # the strip and bar 2 up a touch, so the room still reads
      ["Bar 1's pink head on the turntable and the Series X, blue on the record ledge.",
       "The uprights' grooves up, washing the wall either side of the TV.",
       "The lamp up for reading sleeves on the sofa; the ceiling strip low."]),

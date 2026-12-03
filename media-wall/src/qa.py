@@ -3,16 +3,16 @@ label, the PDF links, every sheet and Plan chapter with every fold opened (anyth
 a scroller), step 11 open, the dining cabinet's states in the 3D room.
     python3 qa.py [screenshot folder]       serves the repo itself; prints a JSON report, "fails" and "errors" should be empty
 """
-import json, sys, threading, functools, http.server, pathlib, urllib.request
+import json, sys, pathlib, urllib.request
 from playwright.sync_api import sync_playwright
 import localcdn
 from build_doc import LABEL
 
-ROOT = pathlib.Path(__import__("os").environ.get("DEMMA_SITE") or pathlib.Path(__file__).resolve().parents[2] / "_site")   # V1: the built site (tools/build.py)
+ROOT = pathlib.Path(__import__("os").environ.get("DEMMA_SITE") or pathlib.Path(__file__).resolve().parents[2] / "_site")   # the built site (tools/build.py)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 BASE = ""
 CHAPTERS = ["c-room", "views", "wall", "records", "side", "joinery", "dining", "paint", "network", "fit", "downloads"]
-SHEETS = ["plan", "build", "buy", "ideas"]   # v30: the questions sheet is gone
+SHEETS = ["plan", "build", "buy", "ideas"]   # the questions sheet is gone
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"]
 
 OVER = """sel => { const el = sel ? document.querySelector(sel) : document.scrollingElement;
@@ -28,16 +28,16 @@ POKE = """sel => { const root = document.querySelector(sel); if (!root) return [
 
 def run(p, w, h):
     rep = {"viewport": f"{w}x{h}", "errors": [], "fails": [], "notes": []}
-    import clash                                              # v38: the plan's pieces never overlap, still or moving
+    import clash                                              # the plan's pieces never overlap, still or moving
     for kind, a, b_, d in clash.report():
         (rep["fails"] if kind == "clash" else rep["notes"]).append(f"{kind}: {a} × {b_}: {d}")
     b = __import__("pw").launch(p, ARGS)
     ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
-    pg = ctx.new_page(); pg.set_default_timeout(120000)   # V1: software graphics on a CI machine: a screenshot can pass 30 s
-    localcdn.route(pg)                                   # v34: three.js from THREE_LOCAL, if set
+    pg = ctx.new_page(); pg.set_default_timeout(120000)   # software graphics on a CI machine: a screenshot can pass 30 s
+    localcdn.route(pg)                                   # three.js from THREE_LOCAL, if set
     pg.on("pageerror", lambda e: rep["errors"].append("pageerror: " + str(e)[:200]))
     pg.on("console", lambda m: rep["errors"].append("console: " + m.text[:200]) if m.type == "error" else None)
-    pg.goto(BASE + "index.html")   # V1: the media wall's full page (N25: plan.html only points here)
+    pg.goto(BASE + "index.html")   # the media wall's full page (N25: plan.html only points here)
     pg.wait_for_function("window.R3D && window.R3D.ready", timeout=180000)
     pg.evaluate("() => window.DemmaSheets && DemmaSheets.load()")   # N25: the sheets are built on first use
     pg.wait_for_timeout(800)
@@ -50,7 +50,7 @@ def run(p, w, h):
     if sw > cw:
         fail(f"page scrolls sideways {sw} > {cw}")
     pg.screenshot(path=f"{OUT}/qa_{w}_room.png")
-    # v46: every place's label lists its pieces, and each piece's card opens (from the room, then from Plan's Build)
+    # every place's label lists its pieces, and each piece's card opens (from the room, then from Plan's Build)
     places = pg.evaluate("() => [...document.querySelectorAll('.stk[data-hot]')].map(s => s.dataset.hot)")
     for pl in places:
         got = pg.evaluate("""pl => { const s = document.querySelector('.stk[data-hot=' + pl + ']'); s.hidden = false; s.click();
@@ -61,7 +61,7 @@ def run(p, w, h):
             if not pg.evaluate("id => { window.openCard(id); const c = document.getElementById(id); const ok = !!(c && c.open && c.querySelector('[data-tab=build]')); if (c) c.open = false; return ok; }", cid):
                 fail(f"place {pl}: piece {cid} doesn't open")
     rep["notes"].append(f"places {len(places)}, pieces {pg.evaluate('() => document.querySelectorAll(\'details.mk[data-piece]\').length')}, tasks {pg.evaluate('() => document.querySelectorAll(\'input[data-task]\').length')}")
-    # v46.1, client: "I want plans and images to fit in my phone screen not scroll": on a phone nothing in a sheet scrolls sideways
+    # client: "I want plans and images to fit in my phone screen not scroll": on a phone nothing in a sheet scrolls sideways
     if w <= 640:
         wide = []
         for ch in pg.evaluate("() => ['plan', ...[...document.querySelectorAll('#sh-plan .chapter')].map(c => c.dataset.ch), 'build', 'buy']"):
@@ -120,8 +120,8 @@ def run(p, w, h):
         pg.evaluate("o => window.R3D.set(o)", opts)
         pg.wait_for_timeout(700)
     pg.screenshot(path=f"{OUT}/qa_{w}_room_six.png")
-    # v35: lighting changes never make new shaders (each quality has its fixed set of lights), and nothing went into the error trap
-    # v37: let the warm-up finish first (it compiles the hidden parts' shaders in quiet moments; with v37's twelve more pieces its queue
+    # lighting changes never make new shaders (each quality has its fixed set of lights), and nothing went into the error trap
+    # let the warm-up finish first (it compiles the hidden parts' shaders in quiet moments; with v37's twelve more pieces its queue
     # could still be running here, and a step landing in the loop below looked like a lighting change making shaders)
     for _ in range(90):
         if not pg.evaluate("() => R3D.perf().warm"):
@@ -138,7 +138,7 @@ def run(p, w, h):
     sw, cw = pg.evaluate(OVER, None)
     if sw > cw:
         fail(f"page scrolls sideways after the 3D states {sw} > {cw}")
-    # v33: one count (the Plan's ring and Buy agree), Decide and build day open on one screen
+    # one count (the Plan's ring and Buy agree), Decide and build day open on one screen
     cnt = pg.evaluate("() => [document.getElementById('d-buy').textContent, document.getElementById('t-done').textContent, document.getElementById('d-choice').textContent]")
     if cnt[0].split("/")[1] != cnt[1].split(" of ")[1]:
         fail(f"the counts disagree: plan {cnt[0]!r}, buy {cnt[1]!r}")
@@ -161,7 +161,7 @@ def run(p, w, h):
 def links():
     bad = []
     for f in (f"media-wall/out/Home_Plan_{LABEL}_Plan.pdf", f"media-wall/out/Home_Plan_{LABEL}_Build_Guide.pdf",
-              f"media-wall/out/Home_Plan_{LABEL}_Plan_phone.pdf", f"media-wall/out/Home_Plan_{LABEL}_Build_Guide_phone.pdf"):   # v46: the phone editions
+              f"media-wall/out/Home_Plan_{LABEL}_Plan_phone.pdf", f"media-wall/out/Home_Plan_{LABEL}_Build_Guide_phone.pdf"):   # the phone editions
         try:
             with urllib.request.urlopen(urllib.request.Request(BASE + f, method="HEAD")) as r:
                 if r.status != 200:
@@ -187,7 +187,7 @@ def no_assistant_names():
     return hits
 
 
-# v39 (UPGRADE_PLAN_v38 item 11, "say less"): every piece of text has a budget, and anything over it is listed so it gets cut:
+# every piece of text has a budget, and anything over it is listed so it gets cut:
 # a caption 20 words, a panel's note 30, a plan paragraph 80, a toast 10
 BUDGET = {"caption": 20, "figcaption": 20, "note": 30, "p": 80, "toast": 10}
 
@@ -223,7 +223,7 @@ def text_budget():
         def handle_data(self, d):
             if self.stack:
                 self.stack[-1][1][1].append(d)
-    pr = P(); pr.feed(re.sub(r"<script.*?</script>|<textarea.*?</textarea>|<svg.*?</svg>", "", page, flags=re.S))   # v39: the cutting list's copy box isn't a caption
+    pr = P(); pr.feed(re.sub(r"<script.*?</script>|<textarea.*?</textarea>|<svg.*?</svg>", "", page, flags=re.S))   # the cutting list's copy box isn't a caption
     import room3d_src
     js = room3d_src.js()
     for m in re.finditer(r'toast\(\s*"([^"]+)"', js):
@@ -235,12 +235,7 @@ def text_budget():
 
 
 if __name__ == "__main__":
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT)))
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    BASE = f"http://127.0.0.1:{srv.server_address[1]}/"
+    srv = localcdn.serve(ROOT); BASE = srv.base
     res = {"links": links(), "text": text_budget(), "names": no_assistant_names()}
     with sync_playwright() as p:
         res["runs"] = [run(p, 390, 844), run(p, 1280, 800)]

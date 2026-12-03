@@ -14,7 +14,7 @@ IMPORTMAP = ('<script type="importmap">' + json.dumps({"imports": {"three": THRE
 VIEWS = [("room", "The whole room"), ("house", "The whole house"), ("kitchen", "The kitchen"), ("office", "The office"), ("bed2", "Music room"), ("master", "Master bedroom"), ("bath", "Bathroom"), ("windowwall", "Out of the window"), ("window", "From the window"), ("wall", "The media wall"), ("sofa", "From the sofa"), ("door", "From the door"),
          ("stairs", "From the stairs"), ("dining", "The dining cabinet"), ("chairs", "Where the chairs live"), ("sit", "Sitting at the table"),
          ("beside", "Beside the cabinet"), ("breast", "The chimney breast"), ("corner", "Left of the window"),
-         ("pc", "The PC side wall"), ("plan", "Bird’s eye"), ("doll", "Dolls’ house")]   # v21: the whole room first; v31: sitting down, beside the cabinet
+         ("pc", "The PC side wall"), ("plan", "Bird’s eye"), ("doll", "Dolls’ house")]   # the whole room first; v31: sitting down, beside the cabinet
 
 CSS = """
 /* v25 (Demma, option 1c): the room is the home screen, full screen; one Tools pill holds every control; numbered stickers sit on
@@ -596,11 +596,11 @@ def rules_json():
 
 LIGHTS = [("strip", "Ceiling LED strip", None), ("uprights", "Upright grooves and the side shelf (smart colour strips)", "strips"), ("bias", "TV bias light", None),
           ("bar1", "Bar 1, TV to window (smart colour)", "bar1"), ("bar2", "Bar 2, by the stairs (smart colour)", "bar2"),
-          ("lamp", "Red lamp: top, middle, bottom", "lamp"), ("accent", "Accents: the glass case, the bar, the PC", None)]   # v46
-# v25: the five Tools tabs (were v22's drawers): (key, name, icon, hue)
-# v37, client: "Relocate the lights controls so they sit under 'View' in the main buttons menu": four tabs, the lights in Views
+          ("lamp", "Red lamp: top, middle, bottom", "lamp"), ("accent", "Accents: the glass case, the bar, the PC", None)]
+# the five Tools tabs (were v22's drawers): (key, name, icon, hue)
+# client: "Relocate the lights controls so they sit under 'View' in the main buttons menu": four tabs, the lights in Views
 DRAWERS = [("views", "View", "photo_camera", 235), ("room", "Room", "chair", 50), ("look", "Look", "palette", 165),
-           ("measure", "Measure", "straighten", 95)]   # V1.2: what's still a guess, to measure (measure.js saves it)
+           ("measure", "Measure", "straighten", 95)]   # what's still a guess, to measure (measure.js saves it)
 ROOM_NAMES = {"bed3": "Office", "airing": "Boiler cupboard", "porch": "Front door", "lower_landing": "Lower landing", "lower_stairs": "Lower stairs",
               "lower_store": "Store", "kitchen_cupboard": "Kitchen cupboard", "secret": "The secret room", "living": "Living room"}
 WALK_IN = {"living", "kitchen", "bed3", "bed2", "master", "bathroom", "landing", "hall", "garage", "wc"}   # room3d.js ROOM_VIEW: a room with its own view
@@ -631,12 +631,12 @@ def measure_panel():
                        f'<label class="ms-cam" title="Add a photo"><span class="ms" aria-hidden="true">photo_camera</span>'
                        f'<input type="file" accept="image/*" capture="environment" data-mphoto="{m["id"]}" aria-label="A photo of {what.lower()}"></label></div>')
         out.append("</div>")
-    out.append('<div class="grp" id="ms-edits" hidden><span class="label">Changed in the 3D</span><div class="ms-elist" id="ms-elist"></div></div>')   # V1.51: room3d.js fills it
+    out.append('<div class="grp" id="ms-edits" hidden><span class="label">Changed in the 3D</span><div class="ms-elist" id="ms-elist"></div></div>')   # room3d.js fills it
     out.append('<div class="grp" id="ms-takes" hidden><span class="label">What your colours and floors take</span><div class="ms-elist" id="ms-tlist"></div>'
-               '<p class="caption">Two coats, about 12 m² a litre (E); floors +10% for cuts. Rough until measured.</p></div>')   # V2.12 (F7): 23_finish.js fills it
+               '<p class="caption">Two coats, about 12 m² a litre (E); floors +10% for cuts. Rough until measured.</p></div>')   # 23_finish.js fills it
     out.append('<div class="grp"><span class="caption" id="ms-st" aria-live="polite">Saved as you type. Share, at the top, sends them.</span></div>')   # N261: one Share
     return "".join(out)
-# v39 (the redesign the client approved, 23 Oct): four dock buttons, View, Room, Look and Edit. Room holds Layout and Extras, grouped by
+# four dock buttons, View, Room, Look and Edit. Room holds Layout and Extras, grouped by
 # place; each panel opens on its main choices with everything else under a More fold
 # One Tools button holds every 3D control: the pill (on a laptop) or the bottom bar's Tools button (on a phone, [data-tools-toggle])
 # opens the bubble row; a bubble opens its panel. The last tab is remembered (mw22-drawer); Esc and the pill close it.
@@ -678,31 +678,31 @@ SUGG_SHORT = {"floorplant": "Tall floor plant", "sidetable": "Round side table",
               "shelfboxes": "Boxes on your shelf",
               "stairdrawers": "Drawers in the steps", "alcoveshelves": "Alcove shelves", "windowseat": "Storage window seat", "hallbench": "Bench with cubbies",
               "wardrobe": "Built-in cupboard", "wallcabs": "Wall cabinets, sofa", "overdoor": "Hook rail over the door", "radshelf": "Radiator shelf, drying rails", "seatdrawers": "Window seat, two drawers",
-              "growlights": "Grow lights, plant stand", "curtainmotor": "Curtain motors", "lpledges": "LP ledges, side wall", "cordlamp": "Lamp on the C-table", "stairscurtain": "Curtain round the stairs"}   # v43   # v37   # v36   # v32   # v26   # v23   # v21: the buttons' words for ideas.SUGGEST
+              "growlights": "Grow lights, plant stand", "curtainmotor": "Curtain motors", "lpledges": "LP ledges, side wall", "cordlamp": "Lamp on the C-table", "stairscurtain": "Curtain round the stairs"}   # # # # # # # the buttons' words for ideas.SUGGEST
 IDEA_SHORT = {"case": "Glass case on the breast", "glass": "Glass plant shelves", "ctable": "Sofa C-table", "sync": "TV backlight, picture sync",
               "cushions": "Cushions and a throw", "plantlight": "Uplight under the plants", "rugpad": "Rug pad (corner turned back)",
-              "button": "Scene button by the door", "night": "Stair nightlights", "clean": "Record-care caddy"}   # v32: every idea in the room
-# v20: decor to try in the 3D room (room3d.js S.decor; the keys match its RUG_LOOKS, CUSHION_COLS, CURTAIN_COLS, the case's PRESETS, CASE_FRAMES)
+              "button": "Scene button by the door", "night": "Stair nightlights", "clean": "Record-care caddy"}   # every idea in the room
+# decor to try in the 3D room (room3d.js S.decor; the keys match its RUG_LOOKS, CUSHION_COLS, CURTAIN_COLS, the case's PRESETS, CASE_FRAMES)
 DECOR = [("rug", "Rug", [("yours", "Arches (the plan's)"), ("jute", "Jute flatweave"), ("blue", "Deep blue"), ("stripes", "Sage stripes"), ("none", "No rug")]),
          ("cushions", "Sofa cushions", [("none", "None"), ("rust", "Rust and ochre"), ("blues", "Blues"), ("sage", "Sage and cream")]),
          ("curtains", "Curtains", [("hessian", "Your hessian"), ("linen", "White linen"), ("sage", "Sage"), ("blue", "Deep blue"), ("rust", "Rust")]),
          ("fill", "In the glass case", [("collect", "Collectibles"), ("games", "Retro games"), ("singles", "7-inch singles and tapes"), ("plants", "Plants and ceramics"), ("mixed", "A bit of each")]),
          ("frame", "The case's frame", [("oak", "Oak"), ("black", "Black"), ("white", "White")]),
-         # v26: more to try: the oak's finish (every new oak piece), the floor, your black shelf
+         # more to try: the oak's finish (every new oak piece), the floor, your black shelf
          ("oak", "The oak, on everything new", [("artisan", "Artisan oak (the plan)"), ("pale", "Pale, white-oiled"), ("smoked", "Smoked oak"), ("walnut", "Walnut")]),
          ("floor", "The floor", [("carpet", "Your grey carpet"), ("oatmeal", "Oatmeal carpet"), ("boards", "Oak floorboards")]),
          ("shelf", "Your shelf by the stairs", [("black", "Black (yours)"), ("oak", "Oak"), ("white", "White")]),
-         # v38 (item 12): ceiling designs to try, for later (an option, not the plan)
-         # v40: plants and pots to try (the plan keeps your mix)
+         # ceiling designs to try, for later (an option, not the plan)
+         # plants and pots to try (the plan keeps your mix)
          ("plants", "Plant style", [("mix", "Your mix (the plan)"), ("lush", "Lush"), ("easy", "Easy care")]),
          ("pots", "Pots", [("mine", "As they are"), ("terracotta", "Terracotta"), ("white", "White glazed"), ("black", "Matte black")]),
          ("ceiling", "Design", [("asis", "As it is"), ("smooth", "Smooth"), ("stipple", "Artex stipple"), ("swirl", "Artex swirl"), ("fan", "Artex fan"),
                                 ("basket", "Basket weave"), ("beams", "Oak-effect beams"), ("coffers", "Coffers"), ("cove", "LED cove")]),
 ]
-# v38: one line each on what a ceiling design takes and costs (fit.SOURCES: skimartex, artextest, pubeam, orac)
+# one line each on what a ceiling design takes and costs (fit.SOURCES: skimartex, artextest, pubeam, orac)
 CEIL_NOTE = ("Smooth £300–700; a pattern £200–600; beams about £1,050; coffers £450–900; an LED cove £750–850. "
-             "Test old Artex for asbestos first.")   # v33: the tie-on seat pads went with the FRÖSVI (your padded chairs need none)
-DECOR_GROUPS = [("Plants", ("plants", "pots")), ("Wood and floor", ("oak", "floor", "shelf")), ("Soft things", ("cushions", "curtains")), ("The glass case", ("fill", "frame"))]   # v39: the ceiling and the rug lead Look
+             "Test old Artex for asbestos first.")   # the tie-on seat pads went with the FRÖSVI (your padded chairs need none)
+DECOR_GROUPS = [("Plants", ("plants", "pots")), ("Wood and floor", ("oak", "floor", "shelf")), ("Soft things", ("cushions", "curtains")), ("The glass case", ("fill", "frame"))]   # the ceiling and the rug lead Look
 
 
 def tour():
@@ -720,7 +720,7 @@ def tour():
     ]
 
 
-PAGES_URL = "https://emmachilds98-wq.github.io/Demma-Home/plan.html"   # v28: "Copy link to this view" always gives a link anyone can open
+PAGES_URL = "https://emmachilds98-wq.github.io/Demma-Home/plan.html"   # "Copy link to this view" always gives a link anyone can open
 
 
 def svar_json():
@@ -742,15 +742,15 @@ def controls(gallery=""):
             cols = f'<input type="color" data-col="{col}" value="#ffe2b8" aria-label="{html.escape(lab)} colour"><button type="button" class="chip" data-colreset="{col}">Warm white</button>'
         rows.append(f'<div class="r3d-lv"><label for="lv-{k}">{html.escape(lab)}</label><input type="range" id="lv-{k}" min="0" max="100" step="1" data-lv="{k}">'
                     f'<output data-lvout="{k}">0%</output><span class="r3d-cols">{cols}</span></div>')
-    TILE_SUB = {"evening": "Every light, low and warm", "bright": "Everything up", "cosy": "Low and warm", "film": "Films and games"}   # v26: the tiles' second line, whole
+    TILE_SUB = {"evening": "Every light, low and warm", "bright": "Everything up", "cosy": "Low and warm", "film": "Films and games"}   # the tiles' second line, whole
     icons = {"evening": "wb_twilight", "bright": "light_mode", "cosy": "local_fire_department", "film": "movie"}
     tiles = "".join(f'<button type="button" data-scene="{k}" aria-pressed="false"><span class="ms" aria-hidden="true">{icons.get(k, "lightbulb")}</span><b>{html.escape(n)}</b>'
                     f'<span>{html.escape(TILE_SUB.get(k, d.split(":")[0].split(",")[0]))}</span></button>' for k, n, d, *_ in scenes.SCENES)
     lights = (f'<div class="r3d-livlights"><div class="grp"><span class="label">Presets (tap again to undo your changes)</span><div class="r3d-tiles" role="group" aria-label="Lighting presets">{tiles}</div></div>'
-              # v46: the whole room in two moves, before the light-by-light sliders
+              # the whole room in two moves, before the light-by-light sliders
               '<div class="r3d-lvs r3d-top"><div class="r3d-lv r3d-master"><label for="lv-master">Brightness</label><input type="range" id="lv-master" min="0" max="100" step="1" data-lv="master"><output data-lvout="master">100%</output><span></span></div>'
               '<div class="r3d-lv r3d-master"><label for="lv-warm">Warmth</label><input type="range" id="lv-warm" min="0" max="100" step="1" data-lv="warm" class="r3d-warm"><output data-lvout="warm">warm white</output><span></span></div></div>'
-              # v39, item 13: your own scenes, next to the presets (this device)
+              # item 13: your own scenes, next to the presets (this device)
               '<div class="grp" id="r3d-myscenes"><span class="label">Your own scenes</span><div class="seg" id="r3d-myscl"></div>'
               '<div class="seg r3d-find"><input type="text" id="r3d-myname" placeholder="Our evening" aria-label="Name for these lights" maxlength="24">'
               '<button type="button" class="chip" id="r3d-mysave">Save these lights</button></div></div>'
@@ -770,7 +770,7 @@ def controls(gallery=""):
                          for k, _t, size, *_ in ideas.idea_options() if k != "cushions")      # the cushions are Decor's
                + '</div></div>')
     dec = {k: (lab, opts) for k, lab, opts in DECOR}
-    MAIN_DECOR = (("ceiling", "The ceiling (to try, for later)"), ("rug", "The rug"))   # v39: Look opens on the walls, the ceiling and the rug
+    MAIN_DECOR = (("ceiling", "The ceiling (to try, for later)"), ("rug", "The rug"))   # Look opens on the walls, the ceiling and the rug
     decor_main = "".join(f'<div class="grp r3d-decor"><span class="label">{html.escape(t)}</span><div class="seg" role="group" aria-label="{html.escape(t)}">'
                          + "".join(f'<button type="button" data-decor="{k}:{v}" aria-pressed="false">{html.escape(n)}</button>' for v, n in dec[k][1]) + '</div>'
                          + (f'<p class="r3d-hint2">{html.escape(CEIL_NOTE)}</p>' if k == "ceiling" else "") + '</div>' for k, t in MAIN_DECOR)
@@ -778,7 +778,7 @@ def controls(gallery=""):
                + "".join(f'<div class="r3d-decrow"><span>{html.escape(dec[k][0])}</span><div class="seg" role="group" aria-label="{html.escape(dec[k][0])}">'
                          + "".join(f'<button type="button" data-decor="{k}:{v}" aria-pressed="false">{html.escape(n)}</button>' for v, n in dec[k][1]) + '</div></div>'
                          for k in keys) + (f'<p class="r3d-hint2">{html.escape(CEIL_NOTE)}</p>' if "ceiling" in keys else "") + '</div>' for title, keys in DECOR_GROUPS)
-    # v26: the ceiling and the skirting (with the door and its frame) back in Look: the walls' colour, white, or any colour
+    # the ceiling and the skirting (with the door and its frame) back in Look: the walls' colour, white, or any colour
     trims = "".join(f'<div class="grp"><span class="label">{lab}</span><div class="seg" role="group" aria-label="{lab}">'
                     f'<button type="button" data-{key}="match" aria-pressed="false">Same as the walls</button><button type="button" data-{key}="#f2efe8" aria-pressed="false">White</button>'
                     f'<label class="chip r3d-anycol">Any colour <input type="color" id="r3d-{key}" value="#f2efe8" aria-label="{lab}: any colour"></label></div></div>'
@@ -787,7 +787,7 @@ def controls(gallery=""):
               '<div class="seg r3d-grid" role="group" aria-label="Suggested furniture and decor">'
               + "".join(f'<button type="button" data-sugg="{k}" aria-pressed="false" title="{html.escape(size)}">{html.escape(SUGG_SHORT[k])}</button>' for k, _t, size, *_ in ideas.SUGGEST)
               + '</div><div class="seg r3d-allrow"><button type="button" class="chip" data-suggall="on">All on</button><button type="button" class="chip" data-suggall="off">All off</button></div></div>'
-              # v28: two or three versions of each, a row for every suggestion that's switched on
+              # two or three versions of each, a row for every suggestion that's switched on
               '<div class="grp r3d-svars" id="r3d-svars"><span class="label">Choose a version</span>'
               '<p class="caption" id="r3d-svnone">Switch one on to see its versions.</p>'
               + "".join(f'<div class="r3d-decrow" data-svrow="{k}" hidden><span>{html.escape(SUGG_SHORT[k])}</span><div class="seg r3d-grid r3d-grid-s" role="group" aria-label="{html.escape(SUGG_SHORT[k])}: version">'
@@ -797,9 +797,9 @@ def controls(gallery=""):
               '<div class="grp"><span class="label">Something of your own</span><div class="seg"><button type="button" class="chip" id="r3d-addfrom">'
               '<span class="ms" aria-hidden="true">add</span> Add a piece of furniture</button></div>'
               '<span class="caption">Then drag it where you like.</span></div>')
-    HOUSE_ROOMS = {"house", "kitchen", "office", "bed2", "master", "bath"}   # V3.27: reached through the 3D (the floors' row, a tap), not a list here
+    HOUSE_ROOMS = {"house", "kitchen", "office", "bed2", "master", "bath"}   # reached through the 3D (the floors' row, a tap), not a list here
     views = "".join(f'<button type="button" class="chip" data-view="{k}" aria-pressed="false">{v}</button>' for k, v in VIEWS if k not in HOUSE_ROOMS)
-    # v31, client: "explore what could go next to the dining cabinet in the compact version": the wall between it and the pipe boxing
+    # client: "explore what could go next to the dining cabinet in the compact version": the wall between it and the pipe boxing
     BESIDE_SEG = ('<h3 class="r3d-sub">Beside the cabinet</h3>'
                   + seg("beside", [(k, v["name"]) for k, v in G.BESIDE["opts"].items()], f"The {G.BESIDE['len']:.0f} cm of wall by the pipe boxing")
                   + '<p class="caption">The table door opens here: '
@@ -809,8 +809,8 @@ def controls(gallery=""):
              '<div class="seg"><button type="button" class="chip" id="r3d-pickcopy">Copy as a note</button>'
              '<button type="button" class="chip" id="r3d-picksave" hidden>Save for the next round</button><span class="r3d-hint2" id="r3d-pickst" aria-live="polite"></span></div></div>')
     paints = [(k, h, n.split(" No.")[0].split(" (")[0].replace("Farrow & Ball ", "").replace("Little Greene ", "")) for k, (h, n) in R.PAINTS.items()]
-    walls = [("all", "All walls"), ("media", "Media wall"), ("breast", "Chimney breast"), ("door", "Door wall"), ("stairs", "Stairs wall"), ("window", "Window wall"), ("pc", "PC wall")]   # v38
-    swatches = ('<div class="grp"><div class="r3d-painth"><span class="label">Paint</span>'   # v41: the paints first; one wall from the list
+    walls = [("all", "All walls"), ("media", "Media wall"), ("breast", "Chimney breast"), ("door", "Door wall"), ("stairs", "Stairs wall"), ("window", "Window wall"), ("pc", "PC wall")]
+    swatches = ('<div class="grp"><div class="r3d-painth"><span class="label">Paint</span>'   # the paints first; one wall from the list
                 '<select id="r3d-wallsel" class="r3d-wallsel" aria-label="Which wall">' + "".join(f'<option value="{k}">{n}</option>' for k, n in walls) + '</select>'
                 '<button type="button" class="chip" data-wallmatch="1" hidden>Same as the others</button></div>'
                 '<div class="r3d-swatches" role="group" aria-label="Wall paint">'
@@ -818,18 +818,18 @@ def controls(gallery=""):
                 + '<button type="button" data-paintcustom="#2c5643" aria-pressed="false"><i style="--c:#2c5643"></i>Deep green</button>'
                 '<label><i><input type="color" id="r3d-custom" value="#899081" aria-label="Any colour for the walls"></i>Any colour</label></div></div>')
     return {
-        # v39 (the approved redesign): Find flies to any piece or view, so nobody hunts through menus
+        # Find flies to any piece or view, so nobody hunts through menus
         "views": '<div class="grp r3d-find r3d-findgrp"><label class="label" for="r3d-find">Find something in the room</label><div class="seg">'
                  '<input type="search" id="r3d-find" list="r3d-findlist" placeholder="The record table, the bar, the lamp…" autocomplete="off">'
                  '<button type="button" class="chip" id="r3d-findgo">Go</button></div><datalist id="r3d-findlist"></datalist></div>'
                  + f'<div class="grp r3d-tourgo"><div class="seg"><button class="chip" type="button" id="r3d-tourbtn" title="{len(tour())} stops, about a minute"><span class="ms" aria-hidden="true">play_circle</span> Take the tour</button>'
                  '</div></div>'
                  + f'<div class="grp r3d-lviews"><span class="label">Where you look from</span><div class="r3d-views" role="group" aria-label="Camera">{views}</div></div>'
-                 # v37: the lights live here now (they were their own tab): the presets, daytime, every light's slider and colour, the quality
+                 # the lights live here now (they were their own tab): the presets, daytime, every light's slider and colour, the quality
                  + '<h3 class="r3d-sub" id="r3d-lightsh">Lights <span class="r3d-litst" id="r3d-litst"></span></h3>' + lights
                  + '<details class="r3d-more r3d-fold"><summary>More: moving round, pictures</summary>'
                  + '<h3 class="r3d-sub">Moving round</h3>'
-                 # v31, client: "make camera movement easier within the 3d render. being able to adjust height would be good"
+                 # client: "make camera movement easier within the 3d render. being able to adjust height would be good"
                  + '<div class="grp r3d-move"><span class="label">Move round</span>'
                  '<div class="r3d-eyerow"><label for="r3d-eye">Eye height</label><input type="range" id="r3d-eye" min="40" max="220" step="5" value="160">'
                  '<output id="r3d-eyeout" for="r3d-eye">160 cm</output></div>'
@@ -851,22 +851,22 @@ def controls(gallery=""):
                     + seg("quality", [("hd", "HD, with shadows"), ("fast", "Fast")], "Quality")
                     + seg("labels", [("on", "Show"), ("off", "Hide")], "Labels on the room")
                     + seg("pad", [("on", "Show"), ("off", "Hide")], "Move buttons on the room"),
-        # v31, client: "upgrade the views and layouts area of the site to ensure it reflects our recent upgrades": grouped, the compact cabinet
+        # client: "upgrade the views and layouts area of the site to ensure it reflects our recent upgrades": grouped, the compact cabinet
         # first, with what goes beside it, how it opens, the floor it needs, and ready-made set-ups to try
-        # v39: Room, by place (the approved redesign): the set-ups, then one main choice for each place; the rest under More
-        # V3.14, the client: "Adjust and optimise the living room menu": a set-up first, the three things you open and shut side by side,
+        # Room, by place (the approved redesign): the set-ups, then one main choice for each place; the rest under More
+        # the client: "Adjust and optimise the living room menu": a set-up first, the three things you open and shut side by side,
         # the plant stand's choice gone (it's decided), shorter words; Try options beside Save my plan at the foot
         "room": "".join([
             '<div class="grp"><span class="label">Set it for</span><div class="seg r3d-moments r3d-momrow" role="group" aria-label="Set the room for">'
             '<button type="button" data-moment="dinner">Dinner for six</button><button type="button" data-moment="film">Film night</button>'
             '<button type="button" data-moment="games">Games night</button><button type="button" data-moment="drinks">Drinks</button>'
             '<button type="button" data-moment="four">Lunch for four</button><button type="button" data-moment="morning">Morning</button></div></div>',
-            # V3.71, client: "interchange my current sofa and ottoman with this sofabed ... make the ui to switch between the sofa designs easy to find"
+            # client: "interchange my current sofa and ottoman with this sofabed ... make the ui to switch between the sofa designs easy to find"
             seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed")], "The sofa",
                 '<button type="button" class="chip" data-showopen="bed"><span class="ms" aria-hidden="true">play_arrow</span> Watch the bed open</button>'),
-            # V3.75, client: "Make sure anything that I can remove can be re added via the ui menu": what's out of the room, a tap each to put back
+            # client: "Make sure anything that I can remove can be re added via the ui menu": what's out of the room, a tap each to put back
             '<div class="grp r3d-outrow" id="r3d-outrow" hidden><span class="label">Taken out</span><div class="seg r3d-outl" id="r3d-outl"></div></div>',
-            # V3.89 (N148): the table, the media wall's drawers and the coffee table's top in one row of switches (V3.75: the lift-top's the plan's)
+            # the table, the media wall's drawers and the coffee table's top in one row of switches (V3.75: the lift-top's the plan's)
             '<div class="grp"><span class="label">The table, drawers and top</span><div class="seg r3d-switchrow" role="group" aria-label="The table, the drawers and the coffee table">'
             '<button type="button" data-dining="folded" aria-pressed="false">Folded</button><button type="button" data-dining="four" aria-pressed="false">Four</button>'
             '<button type="button" data-dining="six" aria-pressed="false">Six</button><button type="button" data-flip="drawers" aria-pressed="false">Drawers out</button>'
@@ -881,7 +881,7 @@ def controls(gallery=""):
             BESIDE_SEG,
             opts_html(), picks, ideas_g, sugg_g,
             '<p class="caption"><button type="button" class="chip" data-nav="ideas">Every idea, with pictures</button></p></details>',
-            # v39, item 13: "Save my plan"; v50, client: "Improve the save copy paste criteria and selection to get better info ... now
+            # item 13: "Save my plan"; v50, client: "Improve the save copy paste criteria and selection to get better info ... now
             # we have a lot of custom options": choose what goes in, read it, then share, copy or save it for us
             '<div class="grp r3d-tryrow"><button type="button" class="btn primary" data-myplan="1" aria-expanded="false" aria-controls="r3d-planbox"><span class="ms" aria-hidden="true">send</span> Save my plan</button>'
             '<button type="button" class="r3d-try" id="r3d-try" role="switch" aria-checked="false" title="What else could go in each place">Try options <i aria-hidden="true"></i></button>'
@@ -907,7 +907,7 @@ def controls(gallery=""):
                  '<button type="button" class="chip" id="r3d-finschsave">Save this look</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
                  '<button type="button" data-feature="breast">The breast in Green Smoke</button><button type="button" data-feature="media">The media wall in Green Smoke</button>'
                  '<button type="button" data-feature="none">All one colour</button></div></div>' + decor_main + '<details class="r3d-more r3d-fold"><summary>More: the oak, the floor, cushions, curtains</summary>' + trims + decor_g + '</details>'
-                 # V2.2: the house's ceilings, white or any colour (N265: here in Look, out of View)
+                 # the house's ceilings, white or any colour (N265: here in Look, out of View)
                  + seg("hceil", [("white", "White")], "The house's ceilings",
                        '<label class="chip r3d-anycol">Any colour <input type="color" id="r3d-hceil" value="#f4f3ef" aria-label="The house\'s ceilings: any colour"></label>'),
     }
@@ -922,7 +922,7 @@ def opts_json():
                       "On the wall beside the dining cabinet, under your black shelf: the open table door lies back over it while you eat."),
              "on": ("Your storage ottoman, the lid on", "76 × 76 × 45", None, "On the rug by the coffee table."),
              "off": ("Your storage ottoman, the lid off", f"{G.OTTO_GAMES['games']} square games and the cards inside", None, "On the rug by the coffee table."),
-             # v37: built in beside the cabinet, and the shoe cabinets in the same place
+             # built in beside the cabinet, and the shoe cabinets in the same place
              "barbeside": ("A bar built in beside the dining cabinet", f"{G.BAR_BUILT['w']:g} wide, an oak counter at {G.BAR_BUILT['counter']:g}, {G.BAR_BUILT['front']:g} deep; {G.BAR_BUILT['bottles']} bottles", (110, 200),
                            "Between the dining cabinet and the pipe boxing, fixed to the wall and the floor. Set the drinks out before you open the table: the open table door lies back over it."),
              "shoes": ("Two shoe cabinets beside the dining cabinet", f"two IKEA TRONES {G.TRONES[0]:g} × {G.TRONES[1]:g} × {G.TRONES[2]:g}, about eight pairs", (25, 30),
@@ -953,7 +953,7 @@ def opts_html():
                  f'<p class="caption" data-optcap="{key}" aria-live="polite">{html.escape(note)}</p></div>')
     return ('<div class="grp r3d-opts" id="r3d-opts"><span class="label">Storage and a bar: your options</span>'
             '<p class="caption r3d-opthow">Pick one and the room shows it; <b>None</b> takes it away. Your picks and their cost show below.</p>'
-            # v37: everything off in one go, back to the plan as it is
+            # everything off in one go, back to the plan as it is
             '<div class="seg r3d-optclear"><button type="button" class="chip" data-optclear="1"><span class="ms" aria-hidden="true">restart_alt</span> Clear all extras</button></div>'
             + rows + '</div>')
 
@@ -963,10 +963,10 @@ def picks_json():
     out = {"ideas": {k: [t, c[0], c[1]] for k, t, _s, c, *_ in ideas.IDEAS},
            "sugg": {k: [t, c[0], c[1]] for k, t, _s, c, *_ in ideas.SUGGEST},
            "decor": {k: [lab, dict(opts)] for k, lab, opts in DECOR},
-           "svar": {k: {v: n for v, n, _c in vs} for k, vs in ideas.SUGG_VARS.items()}}   # v28
-    import costs, build_doc                                                              # v39: the plan's total, for the plan bar
+           "svar": {k: {v: n for v, n, _c in vs} for k, vs in ideas.SUGG_VARS.items()}}
+    import costs, build_doc                                                              # the plan's total, for the plan bar
     ov = costs.overview(build_doc.TRACK); out["plan"] = [sum(r[1] for r in ov), sum(r[2] for r in ov)]
-    out["version"] = build_doc.VERSION                                                     # v50: named in a saved plan
+    out["version"] = build_doc.VERSION                                                     # named in a saved plan
     return json.dumps(out, separators=(",", ":"))
 
 
@@ -990,7 +990,7 @@ def hotspots():
     g = G
     pc_z = (g.PC_Z[0] + g.PC_Z[1]) / 2
     rug_w, rug_d = g.RUG["x"][1] - g.RUG["x"][0], g.RUG["z"][1] - g.RUG["z"][0]
-    # v46, client: "drill down into tasks for each piece of the room when I click on them": six places, each card lists its pieces
+    # client: "drill down into tasks for each piece of the room when I click on them": six places, each card lists its pieces
     import pieces as P, chapters as C
     out = []
     for pid, name, hue, at, nrm, cut, view, chapter in P.PLACES:
@@ -1020,7 +1020,7 @@ def section(gallery=""):
     stickers = "".join(f'<button type="button" class="stk" data-hot="{h["id"]}" style="--h:{h["hue"]};--tilt:0deg" aria-expanded="false" aria-controls="r3d-pop" aria-label="{html.escape(h["name"])}" hidden>'
                        f'<b aria-hidden="true"></b><span class="t">{html.escape(h["name"])}</span></button>' for h in hotspots())
     sc = json.loads((HERE / "scene3d.json").read_text())
-    photos = json.dumps((sc["room"].get("HOUSE3") or {}).pop("photo_tex", {}), separators=(",", ":"))   # V1.9: the photos after the first picture
+    photos = json.dumps((sc["room"].get("HOUSE3") or {}).pop("photo_tex", {}), separators=(",", ":"))   # the photos after the first picture
     data = json.dumps(sc, separators=(",", ":"))
     return f"""<div class="r3d" id="r3d">
   <div class="r3d-stage">

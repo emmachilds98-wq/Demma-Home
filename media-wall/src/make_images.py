@@ -6,7 +6,7 @@ import sys
 import pathlib, re
 from PIL import Image, ImageDraw, ImageFont
 import render as R, shot
-from build_doc import LABEL   # v30: the HD renders carry the plan's version (they were typed in by hand)
+from build_doc import LABEL   # the HD renders carry the plan's version (they were typed in by hand)
 try:
     import diagrams as D
 except Exception:      # diagrams mid-edit: renders can still be built with `renders`
@@ -16,7 +16,7 @@ HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent / "out"
 ART = HERE / "art"
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
-ART_SCALE = 1.5     # v13.5: the page's renders in HD, 3300 wide
+ART_SCALE = 1.5     # the page's renders in HD, 3300 wide
 
 
 def svgs():
@@ -42,7 +42,7 @@ def main(diagrams=True):
         ("v13_join_clean.svg", OUT / f"Media wall {LABEL} - artisan oak - pale mint, table by the stairs (HD).png", W, H, 2.0),
         ("v13_join_key.svg", OUT / f"Media wall {LABEL} - artisan oak - numbered key (HD).png", KW, H, 2.0),
         ("v13_join_dims.svg", OUT / f"Media wall {LABEL} - artisan oak - heights and widths (HD).png", W, H, 2.0),
-        # v33: the flip-top is set aside, so its two HD pictures are no longer made (its drawn views stay for the page's art)
+        # the flip-top is set aside, so its two HD pictures are no longer made (its drawn views stay for the page's art)
         ("v13_side.svg", OUT / f"Media wall {LABEL} - the PC side wall (HD).png", W, H, 2.0),
         ("v13_side.svg", "render_v13_side.png", W, H, 1.1),
         ("v13_drawers.svg", "render_v13_drawers.png", W, H, 1.1),
@@ -55,7 +55,7 @@ def main(diagrams=True):
     for k in R.SKIRT_OPTIONS:
         jobs.append((f"v13_skirt_{k}.svg", f"skirt_{k}.png", W, H, 1.0))
     jobs.append(("v13_join_key.svg", "art_key_join.png", KW, H, ART_SCALE))
-    for v in ("join", "four", "six", "drawers", "side"):      # v13.2: the light measurement overlays, transparent
+    for v in ("join", "four", "six", "drawers", "side"):      # the light measurement overlays, transparent
         jobs.append((f"v13_m_{v}.svg", f"dims_{v}.png", W, H, ART_SCALE, True))
     # plan diagrams as images for out/ and the viewer
     for name, label in (PLANS if diagrams else []):
@@ -94,7 +94,7 @@ def main(diagrams=True):
     strip.save(HERE / "skirting_options.png")
     strip.save(OUT / "Skirting options with the pale mint.png")
 
-    # viewer images, HD (v13.5): WebP at 1.5 x the render's 2200 width keeps each one near 100 KB
+    # viewer images, HD: WebP at 1.5 x the render's 2200 width keeps each one near 100 KB
     ART.mkdir(exist_ok=True)
     for p in HERE.glob("art_*.png"):
         Image.open(p).convert("RGB").save(ART / (p.stem.replace("art_key_", "key_") + ".webp"), "WEBP", quality=86, method=6)

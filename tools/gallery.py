@@ -6,26 +6,21 @@ python3 tools/gallery.py [site dir] --catalogue [k,k]  V3.02 (N45): each of Add 
                                                       from its front: _shots/catalogue.jpg; THREE_LOCAL as check_site.py
 python3 tools/gallery.py [site dir] --diff REF [--views k,k]   N190: the same views from REF (main's build) and the site, compared pixel by
                                                       pixel: a line a view (the share of pixels that moved), _shots/diff/<view>.jpg (REF | site | where)"""
-import http.server, pathlib, socketserver, sys, threading
-from functools import partial
+import pathlib, sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media-wall/src"))
 import pw, localcdn  # noqa: E402
 
 ARGS = [a for i, a in enumerate(sys.argv[1:]) if not a.startswith("--") and sys.argv[i] not in ("--diff", "--views")]
-TOD = "evening" if "--evening" in sys.argv else "day"   # V1.14: by evening too (the rooms' own lights)
+TOD = "evening" if "--evening" in sys.argv else "day"   # by evening too (the rooms' own lights)
 SITE = pathlib.Path(ARGS[0] if ARGS else ROOT / "_site").resolve()
 OUT = ROOT / "_shots" / "gallery"
 W, H, COLS = 1280, 800, 4
 
 
-class Quiet(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
 
-
-# V3.02 (N45): a piece added in the middle of the garage, seen from the garage's corner in front of it
+# a piece added in the middle of the garage, seen from the garage's corner in front of it
 CAT = """async (k) => { const D = R3D._dbg, ds = window.DemmaStore, sl = ms => new Promise(r => setTimeout(r, ms)), r = D.H3.rooms.garage, id = 'add.' + k.replace(/[^a-z0-9]/g, '').slice(0, 12);
   const gone = async () => { await Promise.all(Object.entries(ds.rows('edits')).filter(([, v]) => v && v.field === 'add').map(([q]) => ds.del('edits', q))); };
   await gone(); await ds.put('edits', id + '~add', { item: id, field: 'add', value: k, room: 'garage', x: (r[0] + r[1]) / 2, z: (r[2] + r[3]) / 2 - 20, y: r[4] });
@@ -46,8 +41,7 @@ def catalogue(only):
     from PIL import Image, ImageDraw
     keys = [k for k in re.findall(r'^  (\w+): \{ n: "', (ROOT / "media-wall/src/room3d/08_house_catalogue.js").read_text(), re.M) if not only or k in only]
     out = ROOT / "_shots" / "catalogue"; out.mkdir(parents=True, exist_ok=True)
-    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(SITE))); httpd.daemon_threads = True
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = localcdn.serve(SITE)
     shots = []
     with sync_playwright() as p:
         b = pw.launch(p, pw.GL)
@@ -71,8 +65,7 @@ def shoot(site, out, only=None):
     """Each fixed view of `site` by TOD in HD, a PNG each in `out`: [(file, name)]."""
     from playwright.sync_api import sync_playwright
     out.mkdir(parents=True, exist_ok=True)
-    httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Quiet, directory=str(site))); httpd.daemon_threads = True
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = localcdn.serve(site)
     shots = []
     with sync_playwright() as p:
         b = pw.launch(p, pw.GL)
