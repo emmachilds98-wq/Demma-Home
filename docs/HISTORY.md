@@ -33,3 +33,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.27** (3 Dec 2026): Dropped fittings let go of their memory; tile pictures kept to those on show
 - **V5.28** (3 Dec 2026): The hall's light bar is one long pole from the front door to the living room
 - **V5.29** (3 Dec 2026): The house's own pine floorboards, restored, as a floor option in every room
+- **V5.30** (3 Dec 2026): Lean docs to start from; no more version-line clashes between threads
