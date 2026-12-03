@@ -238,8 +238,23 @@ class Out:
         self.boxes.setdefault(m, []).append([round(v, 1) for v in (x0, y0, z0, x1, y1, z1)])
         self.bt.setdefault(m, []).append(self._t())
 
-    def prism(self, m, axis, a, b, pts):
-        self.prisms.append(dict(m=m, axis=axis, a=round(a, 1), b=round(b, 1), pts=[[round(u, 1), round(v, 1)] for u, v in pts], t=self._t()))
+    def prism(self, m, axis, a, b, pts, sm=False):
+        """sm (N378): shaded smooth in the viewer (a round tube, a rounded bar), not faceted."""
+        P = dict(m=m, axis=axis, a=round(a, 1), b=round(b, 1), pts=[[round(u, 2 if sm else 1), round(v, 2 if sm else 1)] for u, v in pts], t=self._t())
+        if sm:
+            P["sm"] = 1
+        self.prisms.append(P)
+
+    def tube(self, m, axis, a, b, cu, cv, r, n=10):
+        """N378: a round tube (a rack's rail, a pole) along axis from a to b, its middle at (cu, cv) in the prism's own section."""
+        self.prism(m, axis, a, b, [(cu + r * math.cos(2 * math.pi * k / n), cv + r * math.sin(2 * math.pi * k / n)) for k in range(n)], sm=True)
+
+    def rbar(self, m, axis, a, b, u0, v0, u1, v1, r, n=3):
+        """N378: a bar with rounded long edges (radius r, n steps a corner) along axis, its section u0..u1 × v0..v1."""
+        r = min(r, (u1 - u0) / 2 - 0.01, (v1 - v0) / 2 - 0.01); pts = []
+        for cu, cv, a0 in ((u1 - r, v1 - r, 0), (u0 + r, v1 - r, 90), (u0 + r, v0 + r, 180), (u1 - r, v0 + r, 270)):
+            pts += [(cu + r * math.cos(math.radians(a0 + 90 * k / n)), cv + r * math.sin(math.radians(a0 + 90 * k / n))) for k in range(n + 1)]
+        self.prism(m, axis, a, b, pts, sm=True)
 
     def lathe(self, m, cx, y0, cz, prof, sx=1.0, sz=1.0):
         """v70: a turned shape (a pan, a bowl, a seat): the profile [(radius, height)] from y0, turned about the upright through (cx, cz),
@@ -2658,8 +2673,13 @@ def hall(o):
     # the folds once (20_1_house_materials tapestryArt, 20_2 worldUV): one draw, no ink pieces
     o.item("hall.mirror", "The hall mirror", "hall", src="client's photo + E", data=("HALL", "mirror"), axis="z")
     m = Hh["mirror"]; xw = WIDTH + 1                                           # the party wall's plaster face (the hall's side)
-    o.box("steel", xw - 2.4, y + m["y"][0], m["z"][0], xw, y + m["y"][1], m["z"][1])
-    o.box("mirror", xw - 2.6, y + m["y"][0] + 3, m["z"][0] + 3, xw - 2.4, y + m["y"][1] - 3, m["z"][1] - 3)   # V1.17: was clear glass
+    my0, my1, mz0, mz1 = y + m["y"][0], y + m["y"][1], m["z"][0], m["z"][1]   # N378: a moulded frame, its edges rounded, the glass set in a little
+    o.box("steel", xw - 1.2, my0 + 2.5, mz0 + 2.5, xw, my1 - 2.5, mz1 - 2.5)                      # the backing board behind the glass
+    for ya_, yb_ in ((my0, my0 + 3), (my1 - 3, my1)):
+        o.rbar("steel", "z", mz0, mz1, xw - 2.6, ya_, xw, yb_, 0.8)
+    for za_, zb_ in ((mz0, mz0 + 3), (mz1 - 3, mz1)):
+        o.rbar("steel", "y", my0 + 2.9, my1 - 2.9, xw - 2.6, za_, xw, zb_, 0.8)
+    o.box("mirror", xw - 2.0, my0 + 2.6, mz0 + 2.6, xw - 1.2, my1 - 2.6, mz1 - 2.6)   # V1.17: was clear glass
     o.item("hall.bench", "The shoe bench", "hall", src="client's photo + E", data=("HALL", "bench"), axis="z")
     b = Hh["bench"]                                                            # 27 Nov: a low cube, a padded seat with a back cushion, a taller cube under the mirror
     bx0, bx1, bz0, bz1 = b["x"][0], b["x"][1] - 1.0, b["z"][0], b["z"][1]
@@ -2674,8 +2694,8 @@ def hall(o):
     o.box("black", bx0 + 2, y, zc1, bx1, y + b["h"] - 6, zc1 + 1.6); o.box("black", bx0 + 2, y, zc2 - 1.6, bx1, y + b["h"] - 6, zc2)   # the seat's frame
     o.box("black", bx0 + 2, y + 8, zc1 + 1.6, bx1, y + 10, zc2 - 1.6)                # its shoe shelf
     o.box("black", bx0 + 2, y + b["h"] - 8, zc1, bx1, y + b["h"] - 6, zc2)
-    o.box("check", bx0 + 1, y + b["h"] - 6, zc1 + 0.5, bx1 - 4, y + b["h"], zc2 - 0.5)   # the grey padded seat
-    o.box("check", bx1 - 7, y + b["h"], zc1 + 1.5, bx1 - 0.5, y + b["h"] + 26, zc2 - 1.5)   # its back cushion
+    o.rbar("check", "z", zc1 + 0.5, zc2 - 0.5, bx0 + 1, y + b["h"] - 6, bx1 - 4, y + b["h"], 2.2)   # the grey padded seat (N378: its edges plump)
+    o.rbar("check", "z", zc1 + 1.5, zc2 - 1.5, bx1 - 7, y + b["h"], bx1 - 0.5, y + b["h"] + 26, 2.6)   # its back cushion
     for sz_, sm in ((zc1 + 11, "shoe_white"), (zc1 + 27, "shoe_black")):
         o.lathe(sm, (bx0 + bx1) / 2 - 2, y + 10, sz_, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
     SHOE = [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)]                  # a trainer, turned and stretched long
@@ -2688,16 +2708,16 @@ def hall(o):
             # N348 (Emma's photo of 2 Dec, the hall to the front door): left of the door a tall narrow black metal rack, ten shelves, a pair
             # on each, toes out to the hall; its posts a little over its top shelf
             o.item(f"hall.rack{i_}", "The tall shoe rack", "hall", src="client's photo (2 Dec) + E (42 × 26 × 170)", data=("HALL", "racks"), axis="x")
-            for xx in (x0, x1 - po):
+            for xx in (x0, x1 - po):                                           # N378: round steel tubes, each post on a little foot
                 for zz in (z0, z1 - po):
-                    o.box("black", xx, y, zz, xx + po, y + h, zz + po)
+                    o.lathe("black", xx + po / 2, y, zz + po / 2, [(0, 0), (1.0, 0), (1.0, 0.8), (po / 2, 1.2), (po / 2, h - 0.4), (po / 2 - 0.2, h), (0, h)])
             for k in range(nt):
                 yy = y + 3 + k * (h - 6) / (nt - 1)
                 for zr in (z0 + 0.2, z1 - po - 0.2):                           # a rail front and back
-                    o.box("black", x0 + po, yy, zr, x1 - po, yy + 1.1, zr + 1.1)
+                    o.tube("black", "x", x0 + po / 2, x1 - po / 2, zr + 0.55, yy + 0.55, 0.55)
                 for q in range(1, 3):                                          # two rods along between
                     zq = z0 + q * (z1 - z0) / 3
-                    o.box("black", x0 + po, yy + 0.2, zq - 0.4, x1 - po, yy + 1.0, zq + 0.4)
+                    o.tube("black", "x", x0 + po / 2, x1 - po / 2, zq, yy + 0.6, 0.4, 8)
                 if k == nt - 1 and nt > 6:
                     continue                                                   # the top shelf as the photo: one pair under it, none on it
                 sm = SHOES[(k * 2 + 1) % len(SHOES)]
@@ -2709,16 +2729,16 @@ def hall(o):
         # hangs from its post at the front door's end
         o.item(f"hall.rack{i_}", "The shoe rack", "hall", src="client's photos (2 Dec) + E (31 × 63 × 130)", data=("HALL", "racks"), axis="z")
         top = h - 6                                                            # the top shelf; the posts go on 6 over it
-        for xx in (x0, x1 - po):
+        for xx in (x0, x1 - po):                                               # N378: round steel tubes, each post on a little foot
             for zz in (z0, z1 - po):
-                o.box("black", xx, y, zz, xx + po, y + h, zz + po)
+                o.lathe("black", xx + po / 2, y, zz + po / 2, [(0, 0), (1.0, 0), (1.0, 0.8), (po / 2, 1.2), (po / 2, h - 0.4), (po / 2 - 0.2, h), (0, h)])
         for k in range(nt):
             yy = y + 4 + k * (top - 4) / (nt - 1)
             for zz in (z0, z1 - po):                                           # the end bars
-                o.box("black", x0 + po, yy - 1.0, zz, x1 - po, yy, zz + po)
+                o.tube("black", "x", x0 + po / 2, x1 - po / 2, zz + po / 2, yy - 0.5, 0.5, 8)
             for q in range(4):                                                 # four tubes from the hall's side to the wall's, stepping up
                 xq = x0 + 1.4 + q * (x1 - x0 - 4.2) / 3
-                o.box("black", xq, yy + q * 0.7, z0 + po, xq + 1.3, yy + q * 0.7 + 1.3, z1 - po)
+                o.tube("black", "z", z0 + po / 2, z1 - po / 2, xq + 0.65, yy + q * 0.7 + 0.65, 0.65)
             for p_ in range(2):                                                # two pairs a shelf, toes to the hall
                 sm = SHOES[(k + 3 * p_) % len(SHOES)]
                 zc_ = z0 + (z1 - z0) * (0.27 + 0.46 * p_)
@@ -2878,7 +2898,22 @@ def pendants(o, floor):
                         (px + dx * l1 - nx_ * w, pz + dz * l1 - nz_ * w), (px + dx * l0 - nx_ * w, pz + dz * l0 - nz_ * w)]
             (bw, bh), j, n, L_ = HL["bar"], HL["joint"], HL["bars"], HL["length"]
             yb = y - HL["drop"]
-            o.box("black", px - 6.5, y - 3.5, pz - 6.5, px + 6.5, y, pz + 6.5)                         # the square plate
+            o.box("black", px - 6.5, y - 3.5, pz - 6.5, px + 6.5, y, pz + 6.5)                         # the square plate (13 × 13 × 3.5, the listing)
+            if abs(dx) < 1e-6:                                             # N378: down the hall (z): rounded steel bars, round hinge knuckles
+                o.lathe("black", px, yb + bh, pz, [(0, 0), (0.8, 0), (0.8, y - 3.5 - yb - bh - 0.6), (1.6, y - 3.5 - yb - bh - 0.3), (1.6, y - 3.5 - yb - bh), (0, y - 3.5 - yb - bh)])   # its stem, a collar at the plate
+                for i in range(n):                                         # each bar: black steel, its edges rounded, a lit diffuser set in underneath
+                    l0, l1 = i * L_ / n + (j / 2 if i else 0), (i + 1) * L_ / n - (j / 2 if i < n - 1 else 0)
+                    za, zb = sorted((pz + dz * l0, pz + dz * l1))
+                    o.rbar("black", "z", za, zb, px - bw / 2, yb + 0.35, px + bw / 2, yb + bh, 0.7)
+                    o.rbar("bar_lit", "z", za + 0.4, zb - 0.4, px - bw / 2 + 0.35, yb, px + bw / 2 - 0.35, yb + 0.5, 0.2, 2)
+                for i in range(n + 1):                                     # the hinges: a turned knuckle, its pin's cap on top
+                    l = min(max(i * L_ / n, j / 2), L_ - j / 2); cz_ = pz + dz * l
+                    o.lathe("black", px, yb - 0.2, cz_, [(0, 0), (j / 2 - 0.3, 0), (j / 2, 0.3), (j / 2, bh + 0.5), (j / 2 - 0.3, bh + 0.8), (0, bh + 0.8)])
+                    o.lathe("black", px, yb + bh + 0.8, cz_, [(0, 0), (0.6, 0), (0.6, 0.35), (0, 0.5)])
+                ez = pz + dz * (L_ - j / 2)                                # the leg from the bar's end up to the ceiling, a small cap there
+                o.lathe("black", px, yb + bh + 0.8, ez, [(0, 0), (0.45, 0), (0.45, y - 0.8 - yb - bh - 0.8), (0, y - 0.8 - yb - bh - 0.8)])
+                o.lathe("black", px, y - 0.8, ez, [(0, 0), (1.8, 0), (1.8, 0.5), (1.5, 0.8), (0, 0.8)])
+                continue
             o.box("black", px - 0.8, yb + bh, pz - 0.8, px + 0.8, y - 3.5, pz + 0.8)                    # its stem down to the first hinge
             for i in range(n):                                             # each bar, black over its lit strip, end to end
                 l0, l1 = i * L_ / n + (j / 2 if i else 0), (i + 1) * L_ / n - (j / 2 if i < n - 1 else 0)
