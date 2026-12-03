@@ -207,7 +207,7 @@ let bar2;
 /* ---------------------------------------------------------------- apply the options */
 function drop(group, list) {   // take a fixture and its lights out of the scene, freeing their GPU memory
   fixtures.remove(group);
-  group.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+  const mats = new Set(); group.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => mats.add(m)); }); retire(mats);
   list.forEach(l => { scene.remove(l, l.target); if (l.shadow && l.shadow.map) l.shadow.map.dispose(); });
   list.length = 0;
 }
