@@ -2,7 +2,7 @@
 
 python3 tools/round.py "what changed, in the client's words" [--rows rows.json | --link URL] [--fast]
 
-1. (N248) No version here any more: tools/ship.py takes the next free one at merge and writes VERSION, HISTORY and STATE's version line.
+1. (N248) No version here any more: tools/ship.py takes the next free one at merge and writes VERSION and the HISTORY line.
 2. Pull the client's edits and measurements from the app (tools/pull_edits.py; rows saved from the artifact's database with the
    ArtifactData tool, or a GitHub Pages share link).
 3. Build everything (tools/build.py; --fast keeps the renders and PDFs) and run every check (tools/checks.py).

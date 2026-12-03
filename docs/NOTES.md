@@ -212,6 +212,9 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   light map arriving after the warm-up) shows in `shaders_first` and `draws_house` on the Fast paths or the HD ones. Measure with the
   site and hitch checks before merging; CI is slower than a sandbox, so a race that passes locally can fail there.
 
+### The speed budget's note (why each number in `tools/perf_budget.json` is what it is)
+V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'site' (tools/check_site.py) measures the paths, 'sizes' the built files. Each number is V2.74's plus about 10%. Lower one when a round wins; raise one only on purpose, saying why in the PR. Measured numbers: _shots/perf.json. V2.87 (N35): shaders_first +1 for Fast (phone, computer): the speck that sets a group's cutting planes before its shaders are asked for (one tiny shader, no lights, kept), so none of the group's own is built on the spot. V2.98 (N37): draws_house lowered to the new numbers plus about 10% (188 phone and PC, 189 iPhone, 371 RTX). V3.04 (N46): the RTX's draws lowered to the new numbers plus about 10% (the shade reads the picture's depth: no second pass; 190 house, 387 living room); the iPhone path runs without the shade in software graphics, so its numbers stay. V3.09 (N54): shaders_spot, the HD paths' shaders built on the frame that first drew them, from the whole house into the living room once the house has warmed it (was 58 on the RTX path, 27 on the iPhone's; now 0). V3.12 (N47): draws_living to the new numbers plus about 10%, the living room's fixed parts one draw a material (a frame standing in it: phone 246 to 235, PC 364 to 350, iPhone 260 to 249, RTX 387 to 373). V3.58 (N109): photos_mb 9.5 to 8.7, six pictures no view needs at full size made 512 (the road, the lawn's, brick's, hessian's and cord's relief): 9.5 MB to 7.9. V4.2 (N166): the house on its own (V4.1, N157) draws about 187 on every path (it was about 204) and builds two shaders fewer first: draws_house 210 to 205 on each path; shaders_first phone 21 to 20, computer 22 to 21, iPhone and RTX 54 to 44. The living room's stay (CI reads them higher than a local run). V4.27 (N188): draws_landing, a frame's draws standing on the landing (the stairwell in view), new: the measured numbers plus about 10% (phone 229, PC 232, iPhone 244, RTX 250; it was about 380 before the stairwell's pieces were drawn only where seen). N196: ktx2_mb, the colour photos also as KTX2 (6.08 MB, plus about 10%), fetched instead of their JPEGs (photos_mb) where the chip takes them: a visit counts only the set it fetched (first_visit_mb); three_mb 0.95 to 0.96, the 4 KB of three's names the KTX2 loader takes from the one file (its own copy of them was 250 KB more). N193: draws_house and draws_landing to the new numbers plus about 10% (a door or lid at rest and the floors' shades in the house's join, the shades one pass, the lawn one draw, the cabinet's insides not drawn behind a shut door): house 196 to 146 phone and PC, 197 to 147 iPhone, 195 to 148 RTX; landing 233 to 204, 236 to 207, 247 to 217, 254 to 226 (a local run). The living room's fell under 10% and stay. V4.45 (N216): shaders_first +1 for Fast (phone 20 to 21, computer 21 to 22): each room's woodwork (skirting, doors, frames, radiators) reads the palette, one program the three share (finish3); the HD paths' 44 hold it. V4.49 (section 27): phone first_visit_mb 5.8 to 6.0: the page 60 KB bigger (1.16 to 1.22 MB) for the customisation Emma asked for (the 142 shop pieces' data 24 KB, swap, add, her own piece, saved looks, the living room's swaps); CI measured 5.86 on #318. Loading the shop data only when a card opens would save 24 KB: a row if the phone path needs it. N237: shaders_first back to phone 20, computer 21: the ceilings join the bedding's and the woodwork's program (one key, finish1; the white roughness map they lacked), measured 19 on the phone path (20 before, 21 for the computer before); first_visit_mb stays 6.0 (5.89 a local run, 5.87 CI): the customisation's code is read at the start (saved looks applied), so loading it on a card's first tap is a row of its own. N284: no budget raised; main had gone over in the V4.60-V4.72 burst (no browser run finished): N271's weathering built 3 programs at the first picture (4 on HD, the roof baked), now one (the garage's slab in it, the roof out of the bake): measured phone 20 to 19, computer 22 to 20, iPhone and RTX 47 to 44 (local, baked); the Plan's Sources list (121 KB) fetched when it comes into view: phone first_visit_mb 6.07 to 5.94. N310 (Emma, 27 Nov: Gardens on by default, her fences, drive and paths always there): the whole house drew 250 with Gardens on (160 off); the gardens' plain pieces now one draw a material (joinStill, 20_4): 201 measured; draws_house phone and computer 161 to 222 (201 plus about 10%); the computer's shaders_first 21 to 31 (CI read 30: the gardens' own materials at the first picture). The HD paths passed on CI and stay. N324: three_mb 0.96 to 0.78: the area lights' tables (247 KB) a file of their own, fetched only where an area light shows (HD); the one file 0.71 MB, 178 KB zipped (was 282).
+
 ## 4. The house beside its photos
 - `tools/compare.py` pairs a photo with a view (`PAIRS`; a second photo of a room is `<view>_<what>`, e.g. `hall_front`);
   `tools/camfit.py` fits the camera. A sweep can't find the bathroom or the master: they need hand starts (`camfit.START`, solved from
@@ -455,22 +458,6 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   `pointerup` on a card's button that a re-render has replaced never reaches the card: send it to `#r3d-act`. The view for the bathroom is
   `bath` (`ROOM_VIEW`).
 
-### Section 30, Emma's notes on V4.54 (V4.56)
-- **Seeing down a flight (N238):** a flight that "can't be seen" though its treads are drawn: check the sightline before the culling. With
-  the eye on the line through the nosings every tread lines up edge-on. Raycast a pixel column from the eye (`intersectObjects` honours
-  `roomCull`'s draw ranges) and list each hit's material and height. The lower flight's top step is at the hall's door down
-  (`model.hall_door_z()`), its goings fitted from the plan's foot (about 24.6, a Measure row `lower_tread`).
-- **The same light from a distance (N239):** in a house room the lights' set is kept while every room seen has its own on, swapped slot by
-  slot (`09` `poolPick`), ranked by doors away (`roomCost`), never by distance from your room alone; point and window lights cast no
-  shadows (`01_renderer` `adoptLight`), so a light lights next door through the wall. One sun over the house (`sunHouse`), never re-centred
-  per room: the front rooms lost their floor patch. `bake.py` used to collect the sun once a room (each re-centred sun a new light, the
-  same direction): it now multiplies the one sun by the rooms visited, so the bake stays as V4.35 tuned it (V4.59). To compare a room from outside
-  and inside: the same camera standing in the room behind, then in the room looked into; the mean picture difference under 1.
-- **A slow real PC (N240):** two helpers in two sessions found the same: no regression since V4.35 on the RTX path (draws, triangles, JS a
-  frame). The parallel session's fix is the one on main (V4.58: sharpness down while moving over 28 ms, the walk by the frame's real time);
-  this session's `claude/n240-speed` (a 1× step and the house's shade off; Send's worst gap) stays on its branch, not merged. To count
-  shadow redraws wrap `gl.shadowMap.render` and count only calls with `needsUpdate || autoUpdate`.
-
 ### N224's units (V4.55)
 - **Where:** `room3d/22_kitchen.js`; `house/model.py` draws the units, wall cupboards and their handles in `kunit` and `khandle` (the
   same colours as `gloss` and `handle_black`; `HTEX_AS.kunit = "gloss"`, `ROUND`), so the kitchen alone changes. Hooks: `finAt`
@@ -500,30 +487,6 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **N232 carried on:** its commit conflicted with N225 and N236 only where both added lines (the builders, `shop_row`'s looks, the
   piece card's tray); keeping both was right. The site's `PICK` is per floor (`lower`, `ground`, `first`): the WC and the kitchen are
   on the lower floor; a check that looks for a piece looks on every floor.
-
-#### The design, as researched (kept for reference)
-- **Found:** the bathroom's wall tiles are model material `stone` (60 × 30, `build_textures.TILED`, only the bathroom uses it), the WC's
-  splashback `tile_w` (15 × 15, one panel, `gridFrom`). Both are items of kind `finish` (`bath.tiles`, `wc.tiles`), not in the house file's
-  `items` (`export_house.EDITABLE`), so a tap on them opens no card today (`pickItem`: `HIT` misses, `finAt` skips non-palette keys).
-- **Tiles, the plan:** a new part `room3d/24_bath.js`. Slots `S.fin[room][90]` (style key) and `[91]` (grout key); they pass
-  `pull_edits.finishes` (two digits) and never clash with the walls' 30 + n. Draw a tile by swapping the material's own `map`,
-  `normalMap` and `roughnessMap` (only those it already has: adding one is a new program) for canvas textures drawn at the tile's size,
-  `texture.repeat` = the photo's metres over the pattern's (no new shader; check `gl.info.programs` before and after); `color` white while
-  shown, the originals kept for "The plan's". Hooks (one line each, merge-friendly): `finAt` (a hit on `stone`/`tile_w` → slot 90),
-  `finCard` (slot 90 → the tile card), `finClean` (a line before `if (ok)`), `finLook` (`|| tileLook(s, v)`), `finApplyAll` and `finHold`
-  (call the apply), `roomUps` (the cost: area from the house file's `stone`/`tile_w` boxes, two largest sides, × 1.1 × £/m² plus a
-  tiler's £20–50/m²). Card id `fin:<room>:90` so Undo, Hold to compare and Changes work as on a wall's card. ESLint's `no-func-assign`
-  rules out wrapping `finClean`.
-- **The WC's suite, the plan:** HCAT pieces of kinds `toilet` and `basin` (names via a non-enumerable `HCAT_KINDS` entry so the add card's
-  chips don't show them), `shop: "Wickes"`, `p`, `url` so `hcLine`, the shop link and `upCat` work as N219's. Hook `swapKind` (a first line:
-  `wc.toilet`, `bath.toilet` → toilet; `wc.basin`, `bath.vanity` → basin: the basin's `up` 64 fails its > 20 test) and `swapBox` (a line
-  after `b[4] = ...`: a floor piece from the floor, `it.b[1] - it.s[2]`; a hung basin's rim where the old one's was, 80 in the WC, 86 in
-  the bathroom (`survey_data`); a corner basin to the nearer end of its wall). `checks.py sizes` and `pull_edits` read the catalogue's
-  keys from `08_house_catalogue.js` only: add `24_bath.js` to both regexes. WC: x 374.6–467, z −309 to −134.6; its door's swing a quarter of
-  58 from the hinge at x 448 into the room (z to −191): a corner basin by the door hits it, by the back wall the toilet.
-- **Cited, read 23 Nov:** `fit.SOURCES` `n225tiles` (white metro 15 × 7.5 £23, square 10 × 10 £48, large 60 × 30 £16, sage metro
-  15 × 7.5 £21.33, zellige-look 10 × 10 £36.86; grout white, grey, charcoal; a tiler £20–50/m²) and `n225suites` (Portland, Cleveland,
-  Nuie Bliss back-to-wall, Siena wall-hung on a Duplo One 82 frame; Emma pedestal, Galeria semi-pedestal, Newport corner, compact vanity).
 
 ### N237 (23 Nov 2026): one palette program for the ceilings, bedding and woodwork
 - Two materials share a program only if three's parameters match too, not just `customProgramCacheKey`: the ceilings and the bedding
@@ -556,34 +519,6 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **Lessons:** `room_sizes()` has no living room (its own scene): `_tester` takes `living_shell()`'s box. The landing's fanlights sit
   in the wall's thickness, so a shelf over a landing door starts 2 in from the wall. A web research job returns some wrong rows (a
   bad URL, sizes swapped, a set's price): read each before it goes in.
-
-### Section 34 (N286–N292, 25 Nov 2026): where to start, for the team that builds it
-- **The cause of "furniture in the wrong rooms":** `ixSetups` and `ixAdd` (`media-wall/src/room3d/24_ideas.js`) pick a piece by kind
-  (`ixCands`: any `HCAT_ADD` piece of that `k`, its words first) and place it with `ixSpot` → `spotFor` (`08_house_catalogue.js` ~578):
-  every 5 cm along each of the four sides of `H3R(room)` (the room's box `[x0, x1, z0, z1, y]`, not its real outline), the first clear
-  of the room's pieces and `roomWhy` (walls, notches, eaves, roof). Nothing asks whether the piece suits that room or that wall. The only
-  guard is each `IX_THEMES` row's `only` / `no` regex on the room id; `+ Add storage` (`IX_STORE`: shelves, chest, shoes, wardrobe, unit)
-  has none. Rooms in two parts (`master` + `master_1`, `bathroom` + `bathroom_1`) and L shapes rest on `R.HOUSE3.fit.notch`.
-- **What to build on:** N243's spots (`house/storage_ideas.py`: `_spots()`, `fits_spot()`, `_tester()` the shared fit test, `reserves()`
-  the walks kept clear; `checks()` run by `check_model.py`) are storage nooks only; N286's places extend the same data (one list, one
-  tester), shipped in `data/ideas.json` (bump `v`, keep `ixLoad` reading v1 rows). The kinds' clearances are `DZ` (24_ideas.js) and
-  `docs/DESIGN.md` (cited): use one table for both, from Python into the JSON.
-- **Drawing a made-to-fit piece (N289):** `hcMake(kind, look, mat, mat2, count)` and the builders at the top of `08_house_catalogue.js`
-  (`hcChest` etc.) draw a box-built piece from W, H, D; the house's oak is the `woodwork` material (`house/model.py`, FIN kind 3). A
-  new builder that reuses existing materials adds no shader programs (`tools/perf_budget.json`'s `shaders_first`); a new material does.
-  Its cost rows and sources go in `media-wall/src/fit.py` (`SOURCES`), one line each, options only (no `UPC` build or buy rows).
-- **Moving a piece (N287):** the drag is in `13_edit_room.js`; `clashes(id)` and `roomWhy` say what it hits. Snap to a place there.
-- **Phones:** cards use N285's one structure (`renderAct` in `16_cards.js`: a bottom sheet, one sliding row of choices). Keep Ideas'
-  card to it; `check_site.py`'s PHONEUI step fails a control under 44 px or overlapping.
-- **Checks:** `check_site.py`'s IDEAS step (N284 fixed it) opens Ideas in bedroom 2; N292 adds IDEAS2 for every room.
-- **N290, N291 built:** `ixScore`, `ixMadeSetup`, `madeSpot` (24_ideas.js); made rows become HCAT entries keyed by their id (`pr` their price range, `upCat` reads it; `made` their place). `ixGlow(room)` the floor glow (one MeshBasicMaterial while Ideas is open), `ixPlaceCard` (card id `ixpl:room:i`), `ixPlaceSel` outlines with `selPiece`, `ixPut` puts a piece in a place. An under-slope piece is drawn square (its `ends` not used yet).
-- **N287 built:** `placeSpot(rid, key, ...)` (08_house_catalogue.js) is `spotFor` limited to `HPL` (N286's places, set by `ixLoad` from ideas.json v2); `syncAdds` backs a piece on its place's wall (`placeAt`), so an L-shaped room's inner wall works. The house's drag is in `08_house_edits.js` (`hdragEnd`), not 13_edit_room.js. `R3D._dbg` has `placeAt`, `roomWhy`, `HPL`, `HCAT`. Places are few in the full bedrooms (bed2, master: lamps and plants only): honest, they're furnished.
-- **N288, the shops' best (done):** `places.best(pid)` and `places.gaps()`; the catalogue is `places._cat()` (N219, N242, N243, N288 rows by
-  `fit.shop_key`, plus HCAT's own pieces read from `08_house_catalogue.js` by key, no price). A nook takes what `storage_ideas.spot_fits()`
-  says; a wall place what its `kinds` take at its size. Shop rows of kind "plant" have no `hcMake` builder: plants come from HCAT's four.
-- **N289, made to fit (done):** `bespoke.pieces()`; each piece's `look` is an HCAT builder (`st_*` reused, `mf_*` new, all `k: "idea"`, the
-  artisan oak). `mf_slope` takes a 6th argument `lo`, its height at u = 0 (its top rises to H at u = W); `made` rows carry `ends` (the
-  roof's height at the wall's low and high coordinate) so the placer can turn it. Nothing shows them yet: N290/N291 put them on screen.
 
 ### N347 (27 Nov 2026): walking the stairs
 - **Reproduce a walk bug with `walkMove` in the page, not with keys.** Headless frames take seconds, so held keys say little. Put the eye with

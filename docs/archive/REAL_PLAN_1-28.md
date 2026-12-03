@@ -1,6 +1,8 @@
 # REAL_PLAN sections 1–28 (5–23 Nov 2026), archived at V4.65 (N250)
 
-Moved whole from `docs/REAL_PLAN.md`; the rows' numbers and text are as they were. Sections 29 on stay in `docs/REAL_PLAN.md`.
+Moved whole from `docs/REAL_PLAN.md`; the rows' numbers and text are as they were. Sections 29–36: `REAL_PLAN_29-36.md`.
+
+**Not done or done in part there (28; each row's state as it was):** R4 (In part (V2.17–V2.22, V2.24, V2.44)); R5 (In part (V2.18, V2.19, V2.40, V2.41)); R8 (In part (V2.30, V2.31, V2.42, V2.43)); N155 (Against a decision: the client asked for smooth); N156 (Not the hall: its view faces the doorway down at); N9 (In part (V2.46)); N10 (Needs the client); N11 (In part (V2.60: the glide and the walk)); N12 (In part (V2.64: the photos a few at a time, the); N22 (In part (V2.68: the lawn; KTX2 is N31, WIP in); N31 (In progress: #133 (build side only, WIP); Emma); N32 (In PR (V2.82): the carpets, the blanket, the); N31 (Waits on the client); N86 (V3.35: the laminate's joints and planks (seams),); N31 (PR #133: paused, do not merge till Emma says yes); N141 (Half done V4.8 (the chenille made at build,); N160 (Open); N161 (Open); N163 (On hold (the client, 13 Nov 2026: "No time of day); N172 (Walls done (V4.15: in the walls' own shader, no); N181 (Open without Gardens and Next door on a phone and); N194 (Done in part V4.37: 20_go.js (110 KB, 1,017); N197 (Reviewed V4.32: already built as real pieces); N201 (Open Emma, 21 Nov: "we'll look at lighting later); N203 (Step 1 done V4.44. V4.39: the 14 top-level lets); N205 (Open (on hold)); N206 (Planned (22 Nov): section 27, N213–N222 (Emma, 21); N215 (Closed 22 Nov: Emma, "Code is enough" (the).
 
 ## 1. What we have today, and why the living room looks better
 

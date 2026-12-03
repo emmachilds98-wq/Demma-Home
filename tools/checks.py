@@ -117,7 +117,7 @@ def parts_parse():
 
 def lean():
     """N176: nothing the code doesn't use: the 3D's top-level functions and names, page.css's classes and house/model.py's MATS keys,
-    each found in the code that would use it (comments left out), and the 3D's comment share (the story is in docs/HISTORY.md)"""
+    each found in the code that would use it (comments left out), and the 3D's comment share (the story is in git and docs/HISTORY.md)"""
     esb = ROOT / "node_modules/.bin/esbuild"
     def nocom(t):   # the 3D without its comments (esbuild prints the code back, names kept); without esbuild, line comments only
         if esb.exists():
