@@ -1,10 +1,10 @@
 let houseG = null, HMATS = null;   // the whole house, drafted (The whole house view); its materials
-let HBUILD = null;     // V1: builds (or rebuilds, with edits) one floor of the house
+let HBUILD = null;     // builds (or rebuilds, with edits) one floor of the house
 function buildHouse() {
   const HS = R.HOUSE; if (!HS) return;
   houseG = new THREE.Group(); houseG.name = "houseG"; houseG.visible = false; scene.add(houseG);
   let cur = houseG;                                                               // each floor its own group (the floor picker)
-  const TK = R.HOUSE3 ? { "#5d6a44": "lawn", "#b4afa5": "concrete", "#c9c5bd": "paving", "#5b5b5e": "road", "#a7a299": "paving", "#9a5a43": "brick", "#6b5644": "fence" } : {};   // v59; V1.3 the fences' boards
+  const TK = R.HOUSE3 ? { "#5d6a44": "lawn", "#b4afa5": "concrete", "#c9c5bd": "paving", "#5b5b5e": "road", "#a7a299": "paving", "#9a5a43": "brick", "#6b5644": "fence" } : {};   // the fences' boards
   const mats = {}, mat = c => mats[c] || (mats[c] = (() => { const T = TK[c] && houseTex(TK[c]); const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint ? "#ffffff" : c, map: T ? T.map : null, normalMap: T && T.normal || null, roughness: 0.9 })); return noCut(m); })());   // N377: the house's six far planes, its shaders   // and the photo-textures' normals
   const box = (xa, xb, ya, yb, za, zb, c) => { const p = v3((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2), g = new THREE.BoxGeometry(Math.max(1, Math.abs(xb - xa)) * M, Math.max(1, Math.abs(yb - ya)) * M, Math.max(1, Math.abs(zb - za)) * M);
     if (TK[c]) worldUV(g, TK[c], p);
@@ -35,7 +35,7 @@ function buildHouse() {
     // the stair wall up to the landing in the living room's own stair-wall paint (a copy, so Look's colour follows it up the stairs)
     const stairMat = () => { const m = paintMat(lum("#2d5a46") / BASE_L, false, false, "w:stairs").clone(); paintMats.set("house:stairs", reg(m));
       const rk = (H3.depth_rank || {}).stairpaint ?? 2; m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -2 * rk;
-      m.clippingPlanes = []; m.userData.hk = "stairpaint"; m.onBeforeCompile = paintGrain; m.customProgramCacheKey = () => "paintwall"; return m; };   // N172: its emulsion as the walls   // V2.8, the client: "first floor landing west wall should match the living room west wall and act as one wall": never the landing's palette
+      m.clippingPlanes = []; m.userData.hk = "stairpaint"; m.onBeforeCompile = paintGrain; m.customProgramCacheKey = () => "paintwall"; return m; };   // N172: its emulsion as the walls   // the client: "first floor landing west wall should match the living room west wall and act as one wall": never the landing's palette
     /* the pieces that give light: their glow (V3.76 a bulb, N345 a shade and a glass dome round theirs, V2.48 the office's lamp, v60 the LEDs, v61 the PC, screens) */
     const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
@@ -43,7 +43,7 @@ function buildHouse() {
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : k === "mirror" ? 0.25 : 0, transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
         emissive: GLOWS[k] ? GLOWS[k][0] : "#000000", emissiveIntensity: GLOWS[k] ? GLOWS[k][1] : 0 }));
       m.envMapIntensity = 0.15;   // the reflections are the living room's (its LEDs tinted the kitchen's white walls pink)
-      const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // V1.47, the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
+      const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
       if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (V1.13: the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
@@ -57,7 +57,7 @@ function buildHouse() {
     { const P = R.HOUSE3.plan_finishes || {}; if (P.rooms && S.planFin !== P.v) { const c = finClean(P.rooms); delete c[LIVR]; S.fin = S.fin || {};   // N199: the plan's scheme under each room's own choices (once a version)
       for (const [r, sl] of Object.entries(c)) S.fin[r] = Object.assign({}, sl, S.fin[r]); S.planFin = P.v; store.set(KEY, S); } }   // the scheme kept in the repo, until this device picks its own
     HMATS = m3; FIN.mat3 = mat3; blindsApply(); hceilApply(); finApplyAll();
-    if (window.__finPending) { const p = window.__finPending; window.__finPending = null; finImport(p); }   // from a Send link opened before the 3D was ready   // V2.7: (mat3 for a floor laid by the tray)   // V2.6: the colours kept for the house's rooms
+    if (window.__finPending) { const p = window.__finPending; window.__finPending = null; finImport(p); }   // from a Send link opened before the 3D was ready   // (mat3 for a floor laid by the tray)   // the colours kept for the house's rooms
     /* N16: each piece's room, the one that holds it whole (shared pieces: none, always drawn); a floor's mesh keeps each room's
        pieces together, its span noted (userData.rooms: [room, first, count]), so the rest can be left out (roomCull) */
     const RVOL = Object.entries(H3.rooms || {}).map(([id, r], i) => [id, r[0] - 1, r[1] + 1, r[4] - 2, r[4] + (r[4] >= 260 ? 420 : (H3.ceil || 235) + 2), r[2] - 1, r[3] + 1, i + 1]);
@@ -85,7 +85,7 @@ function buildHouse() {
       black: 0.6, black_app: 1.2, worktop: 0.4, steel: 0.5, steel_dark: 0.5, chrome: 0.4, screen: 0.4, glass_dark: 0.3, pc_white: 0.8, panel: 0.5,
       rug: 0.8, bathmat: 0.8, recycle: 1, bin: 1, bin_white: 1, tapestry: 0.6, chalk: 0.3, mirror: 0.3, blind_cloth: 0.3 };
     const SOFT = { pillow: 4, mattress: 3, duvet: 3 };
-    const CLOTH = { lycksele: 1, leather: 1, pillow: 1, mattress: 1, duvet: 1, cloth0: 1, cloth1: 1, cloth2: 1, cloth3: 1, cloth4: 1, cloth5: 1, cloth6: 1 };   // drawn as cloth (clothBox)   // V1.20: the soft things' edges round in steps (one step read as a chamfer: slabs)
+    const CLOTH = { lycksele: 1, leather: 1, pillow: 1, mattress: 1, duvet: 1, cloth0: 1, cloth1: 1, cloth2: 1, cloth3: 1, cloth4: 1, cloth5: 1, cloth6: 1 };   // drawn as cloth (clothBox)   // the soft things' edges round in steps (one step read as a chamfer: slabs)
     /* a face exactly meeting a neighbour's showed edge-on as a bright hairline; the faces two square pieces share, from opposite sides: */
     const fkey = (ax, p, a0, a1, b0, b1) => ax + "|" + p + "|" + a0 + "|" + a1 + "|" + b0 + "|" + b1;
     const sharedFaces = F => { const lo = new Set(), hi = new Set();
@@ -156,7 +156,7 @@ function buildHouse() {
         pos[i] = -(cx + x) * M; pos[i + 1] = (cy + y) * M; pos[i + 2] = (cz + z) * M;
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-      g.setIndex(idx.map((v, i) => idx[i - (i % 3) + [0, 2, 1][i % 3]]));   // x is mirrored into the world (v3), so each face is wound back
+      g.setIndex(idx.map((v, i) => idx[i - (i % 3) + [0, 2, 1][i % 3]]));   // x is mirrored into the world, so each face is wound back
       g.computeVertexNormals(); g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); return g; };
     /* V1: a floor built again with the client's edits (editedFloor); it keeps its group, so what's shown stays as it was */
     HBUILD = (fk, F) => {
@@ -231,7 +231,7 @@ function buildHouse() {
     }
     for (const s of F.solids) box(s.x0, s.x1, F.y, F.y + WH + 20, s.z0, s.z1, "#4a463f");
     for (const f of F.fixtures || []) box(f.x0 + 2, f.x1 - 2, F.y, F.y + f.h, f.z0 + 2, f.z1 - 2, "#f4f3ef");   // the fittings the client marked
-    for (const s of F.slopes || []) {                                // v57, client: the roof comes into the room (rooms in the roof): low at the east wall
+    for (const s of F.slopes || []) {                                // client: the roof comes into the room (rooms in the roof): low at the east wall
       const b = box(s.x0, s.x1, F.y, F.y + WH + 20, s.z0, s.z1, "#cfc6b6"), pa = b.geometry.attributes.position, h = (WH + 20) * M;
       for (let i = 0; i < pa.count; i++) if (pa.getY(i) > 0 && pa.getX(i) > 0) pa.setY(i, -h / 2 + 40 * M);   // three's +x is the east (x flipped)
       pa.needsUpdate = true; b.geometry.computeVertexNormals();
@@ -289,7 +289,7 @@ function buildHouse() {
   label(["The alley", "stairs down to the garden"], (ax0 + ax1) / 2, 120, -40);
   joinStill(HFLOOR.out);   // N310: Gardens on by default drew ~90 pieces apart: the plain ones one draw a material
   cur = was; };
-  finFloorApply();   // V2.7 (FINISHES F4): the floors chosen in the tray, on their rooms
+  finFloorApply();   // the floors chosen in the tray, on their rooms
   bakeApply();
 }
 /* N255: what's laid on a floor once it's built again (her mirror, her floors and curtains, her doors), each by its name, set once (22_bath,

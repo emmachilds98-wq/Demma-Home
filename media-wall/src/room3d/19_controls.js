@@ -32,7 +32,7 @@ function optSet(it, on) {
   if (on && it.set.sugg === "bartrolley") S.beside = "trolley";                                    // the slim trolley, dressed as a bar
   if (on && it.set.beside && S.sugg.bartrolley) S.sugg = Object.assign({}, S.sugg, { bartrolley: false });   // the rail takes its place
   if (it.set.sugg === "barcase") S.plants = on ? "corner" : DEF.plants;                           // under the case on the breast; off, back to the plan
-  if (it.set.sugg) extrasRule("sugg", it.set.sugg, on); else if (it.set.beside) extrasRule("beside", it.set.beside, on);   // v37
+  if (it.set.sugg) extrasRule("sugg", it.set.sugg, on); else if (it.set.beside) extrasRule("beside", it.set.beside, on);
 }
 function optPick(gk, v) {
   const g = optGroup(gk); if (!g) return;
@@ -166,11 +166,11 @@ function setRmode(m, quiet) {
     if (GS.RMODE === "alone") planes.push(P(1, 0, 0, x1 + g), P(-1, 0, 0, -(x0 - g)), P(0, 1, 0, -(fy - 30)), P(0, 0, 1, -(z0 - g)), P(0, 0, -1, z1 + g)); }
   RPLANES = planes;
   for (const m_ of Object.values(HMATS || {})) houseClip(m_, planes, false);   // union: outside any plane goes (V2.64: padded to 6, the same shaders)
-  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // and the ceilings' shade   // v81: the roof's tiles off too (its low eaves lay over the bathroom's corner from above); v82 the ceilings and slopes below the cut (the bathroom's dormer ceiling)
+  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // and the ceilings' shade   // the roof's tiles off too (its low eaves lay over the bathroom's corner from above); v82 the ceilings and slopes below the cut (the bathroom's dormer ceiling)
   hidMode.forEach(o => o.visible = true); hidMode = []; applyFloors();
   if (rr && (GS.RMODE === "alone" || rr[4] < 0)) scene.children.forEach(o => { if (o !== houseG && o !== lightRig && !o.isLight && o !== (sun && sun.target) && o.visible) { o.visible = false; hidMode.push(o); } });
   if (rr && GS.RMODE === "alone") { const fk = { "-260": "lower", "0": "ground", "260": "first" }[String(rr[4])];   // only the room's own floor
-    for (const [k, g] of Object.entries(HFLOOR)) if (k !== fk && !(fk === "first" && k === "roof") && g.visible) { g.visible = false; hidMode.push(g); } }   // V2.10, the client: "walls are clipping out when not necessary": a first-floor room's walls under the roof (its gable, dormer cheeks, slopes) are in the roof's group: kept, the planes trim it
+    for (const [k, g] of Object.entries(HFLOOR)) if (k !== fk && !(fk === "first" && k === "roof") && g.visible) { g.visible = false; hidMode.push(g); } }   // the client: "walls are clipping out when not necessary": a first-floor room's walls under the roof (its gable, dormer cheeks, slopes) are in the roof's group: kept, the planes trim it
   rmodeDress(rr, rid); if (typeof haloShow === "function") haloShow();   // N116: the bulbs' glow only seen from in the room
   if (rr) { const [x0, x1, z0, z1, fy] = rr, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, w = x1 - x0, d = z1 - z0;
     // far enough that the room fills the screen, whatever its shape (a phone stands it up the screen's long side)
@@ -234,13 +234,13 @@ function syncButtons() {
   const wm = qs("[data-wallmatch]"); if (wm) { wm.hidden = lookWall === "all"; wm.disabled = !S.walls[lookWall]; }
   press("drawers", S.drawers ? "out" : "in"); press("quality", S.quality); press("view", S.view);
   press("ceil", S.ceil); press("skirt", S.skirt); press("hceil", S.hceil && S.hceil !== "white" ? "" : "white"); press("plants", S.plants); press("chairs", S.chairs); press("seat", S.seat);
-  press("cabw", S.cabw); press("tdoor", S.tdoor ? "open" : "shut"); press("sofa", S.sofa); press("sbed", S.sbed ? "out" : "in");   // V3.71                                   // v30
-  press("cam", S.cam); press("pad", S.pad ? "on" : "off"); press("foot", S.foot ? "on" : "off"); press("beside", S.beside); syncEye();   // v31
+  press("cabw", S.cabw); press("tdoor", S.tdoor ? "open" : "shut"); press("sofa", S.sofa); press("sbed", S.sbed ? "out" : "in");   //
+  press("cam", S.cam); press("pad", S.pad ? "on" : "off"); press("foot", S.foot ? "on" : "off"); press("beside", S.beside); syncEye();
   qsa("[data-tog]").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.tog])));
   qsa("[data-flip]").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.flip])));
   qsa("[data-idea]").forEach(b => b.setAttribute("aria-pressed", String(!!S.ideas[b.dataset.idea])));
   qsa("[data-sugg]").forEach(b => b.setAttribute("aria-pressed", String(!!S.sugg[b.dataset.sugg])));
-  qsa("[data-svar]").forEach(b => { const [k, v] = b.dataset.svar.split(":"); b.setAttribute("aria-pressed", String(svarOf(k) === v)); });   // v28
+  qsa("[data-svar]").forEach(b => { const [k, v] = b.dataset.svar.split(":"); b.setAttribute("aria-pressed", String(svarOf(k) === v)); });
   let anyOn = false; qsa("[data-svrow]").forEach(r => { const on = !!S.sugg[r.dataset.svrow]; r.hidden = !on; anyOn = anyOn || on; });
   const svn = qs("#r3d-svnone"); if (svn) svn.hidden = anyOn;
   qsa("[data-decor]").forEach(b => { const [k, v] = b.dataset.decor.split(":"); b.setAttribute("aria-pressed", String(S.decor[k] === v)); });
@@ -253,7 +253,7 @@ function syncButtons() {
   qsa("[data-lv]").forEach(i => { const k = i.dataset.lv, v = k === "master" ? S.master : k === "warm" ? (S.warm ?? 50) : (S.lv[k] ?? 0); i.value = v;
     qs(`[data-lvout="${k}"]`).textContent = k === "warm" ? warmWord(v) : `${Math.round(v)}%`; });
   qsa("[data-col]").forEach(i => { i.value = S.col[i.dataset.col] || WARM; });
-  syncOpts();                                                                                       // v36
+  syncOpts();
   outRow();                                                                                         // Room → Taken out
   if (GS.actId) renderAct();                                                                           // the item's card follows
 }
@@ -282,7 +282,7 @@ root.addEventListener("click", e => {
   else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
   else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed) S.sofa = "bed"; else S.made = false; applyState(); }
-  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // V3.71: its bed pulled out
+  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
   else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // the table 90 or 80 wide
   else if (d.tdoor) { S.tdoor = d.tdoor === "open"; if (S.tdoor && S.chairs === "open") S.chairs = "cupboard"; applyState(); }
   else if (d.scene) S.scene = d.scene, S.lv = Object.assign({}, SCENES[d.scene].levels), S.master = 100, applyLight(), updateCaption(), store.set(KEY, S);   // tapping the tile again resets it
@@ -307,7 +307,7 @@ root.addEventListener("click", e => {
     applyState(); }
   else if (d.optclear) {                                                                               // every extra off, back to the plan
     backToPlan(); closeAct(); toast("Back to your plan"); }                                            // your picks stay (they're the plan)
-  else if (d.svar) { const [k, v] = d.svar.split(":"); S.svar = Object.assign({}, S.svar, { [k]: v }); applySvar(); placeAll(); updateCaption(); store.set(KEY, S); dirty(); }   // v28
+  else if (d.svar) { const [k, v] = d.svar.split(":"); S.svar = Object.assign({}, S.svar, { [k]: v }); applySvar(); placeAll(); updateCaption(); store.set(KEY, S); dirty(); }
   else if (d.tour) { tourCtl(d.tour); return; }
   else if (b.id === "r3d-tourbtn") { tourStart(); return; }
   else if (b.id === "r3d-link") { copyLook(); return; }
@@ -319,7 +319,7 @@ root.addEventListener("click", e => {
   else if (d.plants) {           // the layout puts the stand and the shelf back on their spots for it
     S.plants = d.plants; for (const k of ["plants", "records"]) if (S.layout[k]) { delete S.layout[k].x; delete S.layout[k].z; delete S.layout[k].rot; }
     applyState(); }
-  else if (d.feature) {                                                                                // v39, item 13: feature-wall presets
+  else if (d.feature) {                                                                                // item 13: feature-wall presets
     S.walls = {}; if (d.feature !== "none") S.walls[d.feature] = "#5e6a5b"; repaint(); updateCaption(); store.set(KEY, S); dirty(); }
   else if (d.lookwall) lookWall = d.lookwall;                                                        // which wall the paints go on
   else if (d.wallmatch) setWall(lookWall, "match"), repaint(), updateCaption(), store.set(KEY, S), dirty();
@@ -329,16 +329,16 @@ root.addEventListener("click", e => {
   else if (d.chairs) { S.chairs = d.chairs; if (d.chairs === "open") S.tdoor = false; applyState(); }   // one door open at a time
   else if (d.seat) S.seat = d.seat, applyState();
   else if (d.cam) S.cam = d.cam, applyCam(), store.set(KEY, S);
-  else if (d.moment) { playMoment(d.moment); return; }                                              // v31
+  else if (d.moment) { playMoment(d.moment); return; }
   else if (d.showopen) { showOpen(d.showopen); return; }                                           // "bed", the sofa bed's
   else if (d.blind) { S.blind = d.blind; applyState(); }
   else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // the drinks cabinet's front
-  else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid                                          // v34
+  else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid
   else if (d.lp) { S.lp = d.lp === "out"; applyState(); }
   else if (d.trolley) { S.trolley = d.trolley; if (d.trolley === "out") { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; } applyState(); }
-  else if (d.beside) { S.beside = d.beside; if (d.beside !== "clear") { S.site = "C"; S.cab = "compact"; } extrasRule("beside", d.beside, true); applyState(); }   // v31; one thing per place
+  else if (d.beside) { S.beside = d.beside; if (d.beside !== "clear") { S.site = "C"; S.cab = "compact"; } extrasRule("beside", d.beside, true); applyState(); }   // one thing per place
   else if (d.sdraw) { S.sdraw = d.sdraw === "out"; applyState(); }
-  else if (d.scopen) { S.scopen = d.scopen === "open"; applyState(); }                             // the stair curtain                                // v37: the drawers in the bottom steps
+  else if (d.scopen) { S.scopen = d.scopen === "open"; applyState(); }                             // the stair curtain                                // the drawers in the bottom steps
   else if (d.foot) { S.foot = d.foot === "on"; if (S.foot) { S.site = "C"; S.dining = "folded"; } applyState(); }
   else if (d.pad) S.pad = d.pad === "on", applyPad(), store.set(KEY, S);
   else if (d.labels) { setLabels(d.labels === "on"); return; }   // N361: Settings' Labels Show · Hide (they did nothing)
@@ -358,7 +358,7 @@ root.addEventListener("input", e => {
   else if (t.id === "r3d-ceil") { S.ceil = t.value; press("ceil", ""); repaint(); dirty(); }
   else if (t.id === "r3d-hceil") { S.hceil = t.value; press("hceil", ""); hceilApply(); dirty(); }
   else if (t.id === "r3d-skirt") { S.skirt = t.value; press("skirt", ""); repaint(); dirty(); }
-  else if (t.id === "r3d-eye") { lift(+t.value); const o = qs("#r3d-eyeout"); if (o) o.textContent = `${t.value} cm`; return; }   // v31
+  else if (t.id === "r3d-eye") { lift(+t.value); const o = qs("#r3d-eyeout"); if (o) o.textContent = `${t.value} cm`; return; }
   else return;
   store.set(KEY, S);
 });

@@ -11,6 +11,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **No new lights or shaders** without the speed budget (`tools/perf_budget.json`); reuse `FIN.mat3` materials and glow cards (section 3).
 - **Finishes are slots** (`23_finish.js` `SLOTS`): a new choice is a row there, so Share, Send, undo and Changes carry it (section 6).
 - **Merging side by side:** claim the row, one row a PR, `ship.py` takes the version (section 2).
+- **Comments say what and why, not when:** no version tag at a comment's head (`lean` fails a new one); history is HISTORY and git. A headless run serves the site with `localcdn.serve(dir)`.
 - Contents: 1 the sandbox · 2 merging · 3 speed · 4 the house beside its photos · 5 the features, where they live · 6 finishes and furniture.
 
 ## 1. Working in the sandbox

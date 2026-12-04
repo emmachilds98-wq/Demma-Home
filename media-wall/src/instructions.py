@@ -5,7 +5,7 @@ build_doc.steps() merges these in: the PDF prints them after the order-of-work t
 each step's card."""
 import geometry as G
 import ideas
-CT = ideas.ctable_parts()   # v44: the C-table's parts
+CT = ideas.ctable_parts()   # the C-table's parts
 
 
 def n(x):
@@ -16,13 +16,13 @@ def full():
     g = G
     up_h = lambda y: n(y - g.WORKTOP)                       # a height on the wall, measured up an upright from its foot
     tenon = (g.RZ_SHELF_TOP - g.RZ_SHELF_T + (g.RZ_SHELF_T - 2.4) / 2, g.RZ_SHELF_TOP - (g.RZ_SHELF_T - 2.4) / 2)
-    # v27: the dining table's sizes (geometry.OPTC; the same table in v30's compact cabinet), for step 11
+    # the dining table's sizes (geometry.OPTC; the same table in v30's compact cabinet), for step 11
     C = g.OPTC
     tw, tl, tt = C["top"]
     ap = C["apron"]
     sub_col_w = g.SUB_COL[1] - g.SUB_COL[0]
     ps_w = g.PS_COL[1] - g.PS_COL[0]
-    # v30: the compact cabinet (geometry.CAB): two boxes, hinged doors; the table, its aprons, legs and joint are the sliding one's
+    # the compact cabinet (geometry.CAB): two boxes, hinged doors; the table, its aprons, legs and joint are the sliding one's
     K = g.CAB
     k_back = K["h"] - K["t_top"] - K["plinth"]                          # each back, between its box's floor and top
     k_sep = K["door_t"][1] - K["door_c"][0] - K["hinge_gap"]            # a point on one open door lands this much nearer the other's hinge
@@ -338,7 +338,7 @@ def full():
                     "Lay the magnetic dust filter on the PC's top exhaust; brush it off once a month.",
                 ]),
             ]),
-        11: dict(   # v27: the dining cabinet; v30: the compact one, two boxes with hinged doors (the sliding one is plan section 5's alternative)
+        11: dict(   # the dining cabinet; v30: the compact one, two boxes with hinged doors (the sliding one is plan section 5's alternative)
             parts=[f"Oak-faced ply, cut to size by the merchant, 18 mm: four ends {n(K['h'])} × {n(K['d'])}; the table box's top and floor {n(K['bay_t'])} × {n(K['d'])} and the chair box's {n(K['bay_c'])} × {n(K['d'])}; "
                    f"the linen shelf {n(K['bay_t'])} × {n(K['linen_d'])} and the chair shelf {n(K['bay_c'])} × {n(K['in_d'])}; the table door {n(K['door_tw'])} × {n(K['door_h'])} and the chair door {n(K['door_cw'])} × {n(K['door_h'])} (oak both sides, grain upright, all edges lipped)",
                    f"6 mm ply: the two backs, {n(K['bay_t'])} × {n(k_back)} and {n(K['bay_c'])} × {n(k_back)}",
@@ -480,7 +480,7 @@ def full():
             parts=["HDMI switch, RetroTINK, HDMI leads, optical and SCART cables, the active optical HDMI for the PC", "Stylus, preamp, RCA-to-3.5 mm lead, record brush", "Labels"],
             tools=["Phone with the Deco app", "Velcro ties"],
             draw=["av", "power", "network"]),
-        14: dict(   # v41: the client's picks, built and fitted
+        14: dict(   # the client's picks, built and fitted
             parts=["The bar's ply (the cutting list: ends, floor, shelf, doors, plinth front, back), its oak counter, an IKEA ENHET frame 40 × 15 × 75, a 3 mm acrylic mirror",
                    "Two IKEA KALLAX 42 × 42, a 12 mm ply base, an 18 mm oak lid 90 × 50, four castors, two hinges and two lid stays",
                    "Two IKEA EKET 35 × 35 × 35 with their rails; two oak floating shelves 90 × 23 with brackets; an oak shelf 91 × 27 on two brackets; four IKEA KUGGIS 35 × 26 × 15"],
@@ -488,13 +488,13 @@ def full():
             tools=["Detector", "SDS drill", "Drill-driver", "Spirit level", "Jigsaw or track saw", "Clamps"],
             draw=[],
             parts_full=[
-                *([("The C-table", [                                                   # v43: in the plan; its own chapter (v44)
+                *([("The C-table", [                                                   # in the plan; its own chapter
                     f"Cut the top {n(CT['top'][0])} × {n(CT['top'][1])}, the upright {n(CT['upright'][0])} × {n(CT['upright'][1])} and the foot {n(CT['foot'][0])} × {n(CT['foot'][1])} from the second 18 mm oak board; round the top's and the foot's outer corners (a 3 cm radius).",
                     "Glue and screw the upright to the top's outer edge with three 4 × 40 mm screws, counterbored and plugged, square to it; then the foot to the upright's bottom the same way.",
                     "Sand to 180 and give it two coats of hardwax oil.",
                     "Screw the 400 × 200 × 6 mm steel plate under the foot (four 4 × 20 mm screws through drilled holes), its back edge 1 cm in from the foot's; stick felt pads under the plate.",
                     f"Stand it at the sofa's open end, the foot's back edge just under the seat's edge, the top {n(ideas.CTABLE['over'])} over the seat. A full mug on the far edge mustn't make it rock.",
-                ])] if "ctable" in G.FIRM.get("ideas", []) else []),   # V3.74: out of the plan
+                ])] if "ctable" in G.FIRM.get("ideas", []) else []),   # out of the plan
                 ("The bar beside the cabinet", [
                     f"Measure the gap at the floor, at 45 and at 90: the cabinet's end to your shelf's end, less the 10 cm gap. Drawn: {n(g.BAR_BUILT['w'])} wide, {n(g.BAR_BUILT['d'])} deep.",
                     "Scribe the two ends to the cabinet's end and the wall, then glue and screw the floor, the shelf and the back between them; the plinth front set back 2.",
@@ -506,7 +506,7 @@ def full():
                     "Assemble the two KALLAX as IKEA shows, then lay them on their backs side by side and screw them together through the sides (4 × 30).",
                     f"Screw the 12 mm ply base to their open backs and the four castors to the base, 3 cm in from each corner.",
                     f"Hinge the oak lid ({n(g.RECORD_TABLE['w'])} × {n(g.RECORD_TABLE['d'])}) along one long side; fit both lid stays so it can't drop. Full of LPs it's about {n(g.RECORD_TABLE['kg'])} kg: roll it, don't lift it.",
-                ])] if "recordtable" in G.FIRM["sugg"] else []),   # V3.74: the lift-top is the plan's now (bought)
+                ])] if "recordtable" in G.FIRM["sugg"] else []),   # the lift-top is the plan's now (bought)
                 ("The wall cabinets", [
                     f"Mark the rail's line over the sofa's corner, the cabinets' bottoms at {n(g.WALL_CABS['y0'])}; detector first.",
                     "Screw IKEA's rail to the wall with 5 × 60 screws in brown plugs, level; hang the two EKET on it and tighten their fittings.",

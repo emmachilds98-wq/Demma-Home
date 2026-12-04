@@ -111,7 +111,7 @@ function restMerge(g, live, skip = []) {
   return set;
 }
 function movable(id, label, g, def, w, d, mats, _flat, extra = {}) {   // _flat: unread, kept by place for the callers
-  if (!extra.added && id !== "lamp") mergeStatic(g);   // v22
+  if (!extra.added && id !== "lamp") mergeStatic(g);
   const pivot = new THREE.Group(); pivot.add(g); pivot.userData.movId = id;
   movers.add(pivot);
   MOV[id] = Object.assign({ id, label, pivot, def, w, d, mats, base: mats.map(m => "#" + m.color.getHexString()) }, extra);
@@ -173,7 +173,7 @@ const GLOW_TEX = canvasTex(128, 128, (c, w, h) => { const gr = c.createRadialGra
 function buildPlantsAndRecords() {
   const r = rnd(73), PS = R.PLANT_STAND, RS = R.RECORD_SHELF;
   const pots = ["#ece6da", "#c9c2b4", "#b5643f", "#7f8f72", "#2f2f2f"].map(c => reg(new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 })));
-  // v18.1: the plant stand from the client's listing: 98 × 29.5 × 158, slatted wood, two five-tier towers and an open middle with two shelves
+  // the plant stand from the client's listing: 98 × 29.5 × 158, slatted wood, two five-tier towers and an open middle with two shelves
   { const g = new THREE.Group(), wood = reg(new THREE.MeshStandardMaterial({ color: PS.col, map: OAK_TEX, roughness: 0.6 })); wood.userData.noTint = true;
     const w = PS.w, d = PS.d, h = PS.h, [cl, , cr] = PS.cols, pt = PS.post;
     const xs = [-w / 2 + pt / 2, -w / 2 + cl, w / 2 - cr, w / 2 - pt / 2];                  // the four post lines across
@@ -219,7 +219,7 @@ function buildPlantsAndRecords() {
     const sp = new THREE.SpotLight("#ffd9a8", 22, 3, 0.7, 0.6, 2); sp.position.set(0, 0.12, -0.08); sp.target.position.set(0, 1.9, -0.32);
     sp.castShadow = true; sp.shadow.mapSize.set(512, 512); sp.shadow.bias = -0.0004; sp.shadow.camera.near = 0.04; upl.add(sp, sp.target);
     MOV.plants.pivot.add(upl); }
-  // v18.1: the client's vinyl stand (their listing): 70 × 32 × 78, black steel, rustic wood; two face-out bays on top, wires below
+  // the client's vinyl stand (their listing): 70 × 32 × 78, black steel, rustic wood; two face-out bays on top, wires below
   { const g = new THREE.Group(), wood = reg(new THREE.MeshStandardMaterial({ color: RS.col, map: OAK_TEX, roughness: 0.65 })); wood.userData.noTint = true;
     const steel = reg(new THREE.MeshStandardMaterial({ color: RS.steel, roughness: 0.45, metalness: 0.6 }));
     const w = RS.w, d = RS.d, h = RS.h, ft = RS.frame_top, p = 2, sy = RS.shelf_y, yb = RS.bottom_y;
@@ -754,7 +754,7 @@ function picks() {
 }
 const pickText = items => items.map(i => `${i.kind}: ${i.name}${i.hi ? ` (about £${i.lo}–${i.hi})` : ""}`).join("\n");
 function updatePicks() {
-  updatePlanBar();                                                        // v39
+  updatePlanBar();
   const el = qs("#r3d-picklist"); if (!el) return;
   const items = picks(), lo = items.reduce((a, i) => a + i.lo, 0), hi = items.reduce((a, i) => a + i.hi, 0);
   el.innerHTML = items.length ? items.map(i => `<b>${i.name}</b>${i.hi ? ` <span class="r3d-cost">£${i.lo}–${i.hi}</span>` : ""}`).join(" · ")

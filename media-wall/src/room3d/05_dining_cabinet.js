@@ -421,7 +421,7 @@ function buildBeside() {
   }
   clipGroup(beside);
 }
-function placeWork() {      // v34
+function placeWork() {
   twTo(WORK.blind, S.blind === "up" ? 0 : 1, 1800);
   twTo(WORK.barflap, S.barflap ? 1 : 0, 1400);
   twTo(WORK.barflap2, S.barflap ? 1 : 0, 1400);                                                    // the bar by the sofa opens with it
@@ -429,11 +429,11 @@ function placeWork() {      // v34
   if (WORK.rlid) twTo(WORK.rlid, S.ctop ? 1 : 0, 1200);                                          // the record table's lid
   twTo(WORK.barflap3, S.barflap ? 1 : 0, 1400);                                                    // the built-in bar's doors open with it
   twTo(WORK.sdraw, S.sdraw ? 1 : 0, 1500);
-  twTo(WORK.scurt, S.scopen ? 1 : 0, 1300);                                                        // the stair curtain drawn back or across                                                          // v37: the drawers in the bottom steps
+  twTo(WORK.scurt, S.scopen ? 1 : 0, 1300);                                                        // the stair curtain drawn back or across                                                          // the drawers in the bottom steps
   twTo(WORK.lid, S.lid ? 1 : 0, 1500);
   twTo(WORK.lid2, S.lid ? 1 : 0, 1500); twTo(WORK.stools, S.stools ? 1 : 0, 1400);           // the stools out; each headrest up
   (WORK.hr || []).forEach((a, i) => twTo(a, S.hr && S.hr[i] ? 1 : 0, 700)); twTo(WORK.sbed, S.sbed ? 1 : 0, 3200, S.sbed ? 500 : 0, true);   // out, up, back in three stages (their own easing)
-  twTo(WORK.cof, S.sbed && S.sofa === "bed" ? 1 : 0, 1200, S.sbed ? 0 : 1300);                     // the coffee table clear of it, back once it's in                  // V3.71: the sofa bed's chaise lid and its bed
+  twTo(WORK.cof, S.sbed && S.sofa === "bed" ? 1 : 0, 1200, S.sbed ? 0 : 1300);                     // the coffee table clear of it, back once it's in                  // the sofa bed's chaise lid and its bed
   twTo(WORK.lp, S.lp ? 1 : 0, 1300);
   // the trolley parks behind the table door's line: back it goes once the door has shut (the open door lies over its spot)
   if (WORK.trolley) {

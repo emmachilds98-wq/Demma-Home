@@ -12,7 +12,7 @@ SOFABED_PARTS = ("sofa bed", "sofa bed's corner section", "sofa bed's chaise", "
 ONE_PIECE = (("sofa seat", "sofa back", "chaise") + SOFABED_PARTS,)
 MEANT = {frozenset(("dining cabinet", "bar")): "a 3 mm shadow gap, scribed",
          frozenset(("chaise", "C-table's foot and upright")): "its foot slips 3 under the sofa's edge, on purpose"}   # gaps under 1 cm on purpose
-# v39: the rear speakers' poles stand in the 3 cm between the radiator and the sofa; their flat bases slide under the radiator
+# the rear speakers' poles stand in the 3 cm between the radiator and the sofa; their flat bases slide under the radiator
 for _i in (1, 2):
     for _p in ("base", "pole"):
         for _o in ("sofa seat", "sofa back", "chaise", "radiator", "curtains, drawn"):
@@ -22,7 +22,7 @@ for _i in (1, 2):
     MEANT[frozenset((f"rear speaker {_i}", "curtains, drawn"))] = "the speaker sits just in front of the curtains"
 for _o in ("sofa seat", "sofa back", "chaise") + SOFABED_PARTS:
     MEANT[frozenset((_o, "curtains, drawn"))] = "the curtains hang just behind the sofa"
-for _i in (1, 2):                                                       # V3.73: the sofa bed stands on the same line
+for _i in (1, 2):                                                       # the sofa bed stands on the same line
     for _p in ("base", "pole"):
         for _o in SOFABED_PARTS:
             MEANT[frozenset((f"rear speaker {_i}'s {_p}", _o))] = "the gap behind the sofa"
@@ -52,7 +52,7 @@ def pieces():
     b.append(box("PC", (0, g.PC_CASE[0]), (g.PC_SHELF_TOP, g.PC_SHELF_TOP + g.PC_CASE[1]), g.PC_Z))
     wc = g.WALL_CABS
     b.append(box("wall cabinets", (0, g.EKET[1]), (wc["y0"], wc["y0"] + g.EKET[2]), wc["z"]))
-    # V3.14: the chimney breast holds the plant stand (the "now playing" ledge off); left of the window, the vinyl stand under the glass case
+    # the chimney breast holds the plant stand (the "now playing" ledge off); left of the window, the vinyl stand under the glass case
     lay = g.PLANT_LAYOUTS[g.PLANT_LAYOUT]
     px, pz, _f = lay["plants"]; PS = g.PLANT_STAND
     b.append(box("plant stand", (px - PS["w"] / 2, px + PS["w"] / 2), (0, PS["h"]), (pz - PS["d"] / 2, pz + PS["d"] / 2)))
@@ -67,25 +67,25 @@ def pieces():
     b.append(box("sofa seat", (sx0, sx1), (0, 45), (g.SOFA_BACK_Z, g.SOFA_FRONT_Z)))
     b.append(box("sofa back", (sx0, sx1), (0, g.SOFA_H), (g.SOFA_BACK_Z, g.SOFA_BACK_Z + 20)))
     b.append(box("chaise", g.CHAISE_X, (0, 45), (g.SOFA_BACK_Z, g.CHAISE_END_Z)))
-    if getattr(g, "SOFABED", None):                               # V3.73: the green sofa bed (the room's sofa now), in the same corner
+    if getattr(g, "SOFABED", None):                               # the green sofa bed (the room's sofa now), in the same corner
         SB, fz = g.SOFABED, g.SOFABED_FRONT_Z
         b.append(box("sofa bed", g.SOFABED_X, (0, SB["h"]), (g.SOFA_BACK_Z, fz)))
-        xr = (g.SOFABED_X[0], g.SOFABED_X[0] + SB["corner"]); zs = g.SOFA_BACK_Z + SB["sec_d"]   # V3.73: the corner section runs on 165 down the side
+        xr = (g.SOFABED_X[0], g.SOFABED_X[0] + SB["corner"]); zs = g.SOFA_BACK_Z + SB["sec_d"]   # the corner section runs on 165 down the side
         b.append(box("sofa bed's corner section", xr, (0, SB["back_h"]), (fz, zs)))
         b.append(box("sofa bed's chaise", (g.SOFABED_X[0], g.SOFABED_X[0] + SB["chaise"]["w"]), (0, SB["chaise"]["h"] + 2), (zs, SB["end_z"])))
         st = SB["stool"]; zc = g.SOFA_BACK_Z + SB["run_d"] / 2
         b.append(box("sofa bed's stools", (g.SOFABED_X[1] - st["w"] + 4 - 0.1, g.SOFABED_X[1] + 4), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
-    b.append(box("record table", g.COFFEE["x"], (0, g.RECORD_TABLE["h"] if "recordtable" in g.FIRM["sugg"] else g.LIFT_COFFEE["h"]), g.COFFEE["z"]))   # v38: the plan's coffee table (V3.74: the lift-top; the name kept for the rules below)
-    import ideas as _I                                                                              # v43: the C-table, in the plan
-    T, ze = _I.CTABLE, (g.SOFABED["end_z"] if getattr(g, "SOFABED", {}).get("default") else g.CHAISE_END_Z)   # V3.73: at the shown sofa's open end
-    if "ctable" in g.FIRM.get("ideas", []):                                     # V3.74: only while it's in the plan
+    b.append(box("record table", g.COFFEE["x"], (0, g.RECORD_TABLE["h"] if "recordtable" in g.FIRM["sugg"] else g.LIFT_COFFEE["h"]), g.COFFEE["z"]))   # the plan's coffee table (V3.74: the lift-top; the name kept for the rules below)
+    import ideas as _I                                                                              # the C-table, in the plan
+    T, ze = _I.CTABLE, (g.SOFABED["end_z"] if getattr(g, "SOFABED", {}).get("default") else g.CHAISE_END_Z)   # at the shown sofa's open end
+    if "ctable" in g.FIRM.get("ideas", []):                                     # only while it's in the plan
         b.append(box("C-table's top", T["x"], (T["top"] - T["t"], T["top"]), (ze - T["over"], ze - T["over"] + T["depth"])))
         b.append(box("C-table's foot and upright", T["x"], (0, T["top"] - T["t"]), (ze - 3, ze - T["over"] + T["depth"])))
     po = g.SOFA_POUF
     b.append(box("ottoman", po["x"], (0, po["h"]), po["z"]))
     bb = g.BLANKET_BASKET
     b.append(box("blanket basket", bb["x"], (0, bb["h"]), bb["z"]))
-    ST, SP = g.REAR_STAND, g.REAR_SPK                            # v39: each rear speaker as its base, pole and speaker
+    ST, SP = g.REAR_STAND, g.REAR_SPK                            # each rear speaker as its base, pole and speaker
     for i, (x, z) in enumerate(g.REAR_SPOTS):
         b.append(box(f"rear speaker {i + 1}'s base", (x - ST["base"][0] / 2, x + ST["base"][0] / 2), (0, ST["base"][2]), ST["base_z"]))
         b.append(box(f"rear speaker {i + 1}'s pole", (x - ST["pole"] / 2, x + ST["pole"] / 2), (ST["base"][2], ST["top"]), (ST["pole_z"] - ST["pole"] / 2, ST["pole_z"] + ST["pole"] / 2)))
@@ -191,19 +191,19 @@ def moving_pieces():
         out.append(box(f"step drawer {i + 1}, out", (G.STAIR_X[0] + D["inset"], G.STAIR_X[1] - D["inset"]), (y, y + D["h"]),
                        (zr - (D["depth"] - 8), zr)))
     Rt, cf = G.RECORD_TABLE, G.COFFEE
-    # v38: the record table's lid, open on its piano hinge along the TV side (stood up about 80°, the stays' stop)
+    # the record table's lid, open on its piano hinge along the TV side (stood up about 80°, the stays' stop)
     if "recordtable" in G.FIRM["sugg"]:
         out.append(box("record table's lid, open", cf["x"], (Rt["h"], Rt["h"] + Rt["d"]), (cf["z"][1] - Rt["lid"] - 9.0, cf["z"][1])))
-    else:                                                          # V3.74: the lift-top's top up, its full size over the table
+    else:                                                          # the lift-top's top up, its full size over the table
         L = G.LIFT_COFFEE
         out.append(box("record table's top, lifted", cf["x"], (L["h"], L["lift"] + 2.0), cf["z"]))
-    if getattr(G, "SOFABED", None):                               # V3.73: the sofa bed's bed out, and the record table stepped aside for it
+    if getattr(G, "SOFABED", None):                               # the sofa bed's bed out, and the record table stepped aside for it
         SB, fz, x0 = G.SOFABED, G.SOFABED_FRONT_Z, G.SOFABED_X[0] + G.SOFABED["corner"]
         out.append(box("sofa bed, pulled out", (x0 + 1, G.SOFABED_X[1] - SB["arm"] - 1), (0, SB["seat_h"]), (fz, fz + SB["bed_out"] + SB["bed_over"])))   # as far as it goes
-        st, so_, zc = SB["stool"], SB["stool_out"], G.SOFA_BACK_Z + SB["run_d"] / 2   # V3.74: the stools slid out of the arm's side
+        st, so_, zc = SB["stool"], SB["stool_out"], G.SOFA_BACK_Z + SB["run_d"] / 2   # the stools slid out of the arm's side
         out.append(box("sofa bed's stools, out", (G.SOFABED_X[1] - st["w"] + 4 + so_, G.SOFABED_X[1] + 4 + so_), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
         out.append(box("record table, moved for the bed", cf["x"], (0, Rt["h"]), (cf["z"][0] + SB["cof_out"], cf["z"][1] + SB["cof_out"])))
-        H = SB["head"]; fr = G.SOFA_BACK_Z + SB["back_t"]                   # V3.75: the headrests flipped up on their hinge, over the back frame's front
+        H = SB["head"]; fr = G.SOFA_BACK_Z + SB["back_t"]                   # the headrests flipped up on their hinge, over the back frame's front
         out.append(box("sofa bed's headrests, up", G.SOFABED_X, (SB["back_h"] - 8.0, SB["head_up_h"]), (fr - H["t"] * 0.3, fr + H["t"])))
     return out
 
@@ -268,7 +268,7 @@ def report():
                 continue
             if in_sweep(p, sw):
                 out.append(("clash", sw[0], p[0], f"inside its {sw[2]:.1f} swing"))
-    for sw in bar_sweeps():                                     # v38: a turned bar clears the walls and anything up at its height
+    for sw in bar_sweeps():                                     # a turned bar clears the walls and anything up at its height
         clear = wall_room(*sw[1]) - sw[2]
         if clear < 0:
             out.append(("clash", sw[0], "a wall", f"{-clear:.1f} into it at some angles"))
@@ -277,7 +277,7 @@ def report():
         for p in P:
             if in_circle(p, sw):
                 out.append(("clash", sw[0], p[0], "inside it at some angles"))
-    for c in ceiling_pieces():                                  # v38: the ceiling designs clear the bars' circles and the pieces
+    for c in ceiling_pieces():                                  # the ceiling designs clear the bars' circles and the pieces
         for sw in bar_sweeps():
             if in_circle(c, sw):
                 out.append(("clash", c[0], sw[0], "inside it at some angles"))

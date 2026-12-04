@@ -12,48 +12,48 @@ SET = {"brick": ("red_brick_03", 1.05, 1.3, 1.22, 1.12),           # the front p
        "road": ("asphalt_02", 3.0, 0.8, 1.0, 1.0),
        "paving": ("rectangular_paving", 2.0, 0.6, 1.15, 1.0),       # the pavement
        "laminate": ("laminate_floor_02", 1.7, 0.25, 0.95, 1.0)}     # the WC's and the lower landing's grey wood-effect
-# v72 (B3): the carpets, from ambientCG (CC0; its _Color and _NormalGL saved as <asset>_diff / _nor): the pile tinted to the
+# the carpets, from ambientCG (CC0; its _Color and _NormalGL saved as <asset>_diff / _nor): the pile tinted to the
 # photos' colour (the grey of the bedrooms, landing, hall and stairs; the oatmeal elsewhere) so its light and shade stay, the hue is ours
 TINT = {"carpet_grey": ("Carpet012", 0.5, "#6f6f73"), "carpet": ("Carpet012", 0.5, "#cdbfa6"),
-        "lawn": ("sparse_grass", 2.0, "#5a7838"),   # V1.3: the lawn's light and shade in the back photo's green (the photo's own grass is mostly dry)
-        # V1.12, the client: "best textures": the rooms' own materials (house/model.py's names) get real grain and plaster in their colours;
+        "lawn": ("sparse_grass", 2.0, "#5a7838"),   # the lawn's light and shade in the back photo's green (the photo's own grass is mostly dry)
+        # the client: "best textures": the rooms' own materials (house/model.py's names) get real grain and plaster in their colours;
         # optional: how much steeper the relief (smooth plaster's is a hair, gone at the room's distance), then the photo's contrast (painted
         # plaster is all but even: its look is the relief; the pine's knots softened; the oak's fine grain brought up)
         "pine": ("coated_pine", 1.0, "#c99a55", 1, 0.55), "pine_dark": ("coated_pine", 1.0, "#7a5a30", 1, 0.55),
         "birch": ("white_maple_veneer", 0.8, "#dcc8a2", 1, 1.3), "oak": ("oak_veneer_01", 1.0, "#b9864f", 1, 1.6),
-        # V2.2, the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": no plaster photo (the walls flat
+        # the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": no plaster photo (the walls flat
         # emulsion, every ceiling the artex below)
-        "worktop": ("granite_tile_03", 0.6, "#26282a", 1, 1.4),   # V1.13 (QUALITY_PLAN Q2): the kitchen's black speckled worktop (one tile of it)
-        # V1.21 (Q1/Q6): the soft things' real weave in their colours (they were flat): the bedding cotton poplin (the pillows and mattresses
+        "worktop": ("granite_tile_03", 0.6, "#26282a", 1, 1.4),   # the kitchen's black speckled worktop (one tile of it)
+        # the soft things' real weave in their colours (they were flat): the bedding cotton poplin (the pillows and mattresses
         # share it: room3d.js), the curtains linen, bedroom 2's bed leather, the sofa-bed and the blanket wool
         "duvet": ("stretch_poplin", 0.25, "#e9e6df", 1, 0.6), "curtain": ("rough_linen", 0.4, "#f4f3ef", 1, 0.6),
         "leather": ("brown_leather", 0.5, "#1f1d1d", 1, 1.0), "lycksele": ("caban", 0.3, "#5b6b78", 1, 1.0), "check": ("jersey_melange", 0.3, "#7d7e86", 1, 1.0)}
-CROP = {"granite_tile_03": (0.02, 0.02, 0.31, 0.31)}   # V1.13: a part of the photo, as fractions (one tile, clear of the grout lines)
-# V1.13 (Q2): made here, not photographed: artex (stipple), the kitchen's and the lower landing's ceilings in the client's photos of 30 Oct:
+CROP = {"granite_tile_03": (0.02, 0.02, 0.31, 0.31)}   # a part of the photo, as fractions (one tile, clear of the grout lines)
+# made here, not photographed: artex (stipple), the kitchen's and the lower landing's ceilings in the client's photos of 30 Oct:
 # key: (real size m, colour); a height field of soft random peaks, its normal map and a faint shade in the hollows
 STIPPLE = {"artex": (0.5, "#f3f2ee")}
-# V3.76 (REAL_PLAN N110, from #232): the peaks finer and softer, nearer the kitchen's and the lower landing's photos of 30 Oct (a fine, low stipple):
+# the peaks finer and softer, nearer the kitchen's and the lower landing's photos of 30 Oct (a fine, low stipple):
 # 3x the peaks, a third smaller, rounded (no flat clipped tops), a little under half the slope; 768 px (0.65 mm, a 4K screen's pixel a
 # metre off): (px, peaks a pixel, blur as a share of px, gain, slope)
 STIPPLE_LOOK = dict(px=768, dens=1 / 10, blur=1 / 480, gain=2.0, k=2.5)
 SRC = {"Carpet012": "https://ambientcg.com/view?id=Carpet012"}
 PX = {}                                                          # sizes other than 1024 px (V1.11, the client: "i dont want these low res versions, best textures"; was 512)
-# V2.81 (REAL_PLAN N32): no finer than a pixel can show at the nearest a view comes, on a 4K screen (80° across 2160 px: 0.65 mm a metre
+# no finer than a pixel can show at the nearest a view comes, on a 4K screen (80° across 2160 px: 0.65 mm a metre
 # away): a floor is 1.6 m under the eye (1 mm), the soft things a metre off (0.65 mm). These were twice as fine (0.25-0.5 mm a pixel); the
 # rest stay, and the living room's oak keeps its 2048 (the client asked for it, V1.11)
 PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512)
-# V3.58 (REAL_PLAN N109): room in the photo budget: one picture of a key at a size of its own, where no view comes near enough to need
+# room in the photo budget: one picture of a key at a size of its own, where no view comes near enough to need
 # more (the road, never closer than the drive: 5.9 mm a pixel; the lawn's and the brick's relief, which a standing eye reads at 2-4 m;
 # the living room's curtain and sofa weave relief, a hair at a metre): key_kind: px
 PX.update(road_map=512, road_nor=512, lawn_nor=512, brick_nor=512, lr_hessian_nor=512, lr_cord_nor=512)
-# V4.4 (N141): the same for the soft things a view comes a metre from (0.65 mm a pixel there): bedroom 2's leather relief (0.5 m a copy) and
+# the same for the soft things a view comes a metre from (0.65 mm a pixel there): bedroom 2's leather relief (0.5 m a copy) and
 # the curtains' linen (0.4 m), 1024 to 768
 PX.update(leather_nor=768, curtain_map=768, curtain_nor=768)
-# V1.1: the living room's own surfaces, the photo as it is (room3d.js matches each to its drawn texture's average colour as it loads,
+# the living room's own surfaces, the photo as it is (room3d.js matches each to its drawn texture's average colour as it loads,
 # so the parts keep their colours and only the grain, weave and relief are real): key: (asset, real size m, map px, normal px, turn,
 # relief). The oak is turned a quarter so its grain runs along the boards, as the drawn oak's does; 0 px leaves that picture out. Veneer
 # and smooth plaster have only a hair of relief, gone at 256-512 px: relief scales it so it reads at the room's distance
-PLAIN = {"lr_oak": ("oak_veneer_01", 0.6, 2048, 1024, True, 6), "lr_hessian": ("hessian_380", 0.6, 1024, 1024, False, 1.5),   # V1.11: twice as sharp
+PLAIN = {"lr_oak": ("oak_veneer_01", 0.6, 2048, 1024, True, 6), "lr_hessian": ("hessian_380", 0.6, 1024, 1024, False, 1.5),   # twice as sharp
          "lr_cord": ("ribbed_corduroy", 0.6, 0, 1024, False, 1.5)}
 
 
@@ -170,7 +170,7 @@ def buff():
     share(meta)
 
 
-# V1.30 (U5, docs/UPGRADE_REVIEW.md): where a surface's shine varies (the wood's grain, a floor's wear, the worktop's speckle, the tiles'
+# where a surface's shine varies (the wood's grain, a floor's wear, the worktop's speckle, the tiles'
 # weathering), Poly Haven's roughness map of the same asset, 512 px grey (one number each before: every board shone the same all over).
 # room3d.js keeps each material's roughness on average (it divides by the map's mean, photo_meta "rough"); the same crop and turn as the photo
 # (asset, contrast round its mean: the laminate's and pine's wear is a few % as photographed, raised so it reads at a room's distance;
@@ -199,15 +199,15 @@ def rough():
         print("rough", key, aid)
 
 
-# V2.37 (REAL_PLAN R3): the client's tiles drawn at their real sizes (house/HOUSE.md): the bathroom's black marble-effect 60 × 60 floor and
+# the client's tiles drawn at their real sizes (house/HOUSE.md): the bathroom's black marble-effect 60 × 60 floor and
 # grey stone-effect 60 × 30 walls, the kitchen's black bevelled metro 20 × 10 in light grout (the photos); each with its relief (the grout
 # sunk, the metro's bevel) and its shine (glazed faces, matt grout). key: (texture's size m, px, tile w × h cm, face, grout, grout mm,
 # bevel mm, the face's look, face and grout roughness, every other row along by (V2.40: the bathroom's photo: its wall tiles stacked)
 TILED = {"marble": (1.2, 1024, (60, 60), "#141416", "#38383c", 2, 1, "veins", (0.1, 0.8), 0),
          "stone": (1.2, 1024, (60, 30), "#cbc6bd", "#9d978c", 2.5, 1, "stone", (0.4, 0.85), 0),
          "metro": (0.4, 512, (20, 10), "#131416", "#c9c5bd", 2, 5, "", (0.06, 0.85), 0.5),
-         "porcelain": (2.4, 1024, (120, 60), "#d6d0c4", "#b8b1a4", 2, 0.5, "lime", (0.5, 0.85), 0.5),   # V3.14 (N56): an upgrade floor
-         "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0)}   # V3.43 (N95): the WC's white 15 × 15 splashback (the photo), was a drawn canvas
+         "porcelain": (2.4, 1024, (120, 60), "#d6d0c4", "#b8b1a4", 2, 0.5, "lime", (0.5, 0.85), 0.5),   # an upgrade floor
+         "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0)}   # the WC's white 15 × 15 splashback (the photo), was a drawn canvas
 
 
 def fbm(px, seed, base=4, octaves=5, stretch=1):
@@ -237,7 +237,7 @@ def tiles():
         ti = (row * 7 + col * 3) % 11                                          # each tile its own
         c0 = np.array([int(face[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
         yi, xi = np.mgrid[0:px, 0:px]
-        if look == "veins":                                                    # V3.32 (N84): the photo's Nero Marquina look: hairline white veins
+        if look == "veins":                                                    # the photo's Nero Marquina look: hairline white veins
             sh = lambda f, s=1: f[(yi + (ti * 89 * s).astype(int)) % px, (xi + (ti * 53 * s).astype(int)) % px]   # each tile its own run
             def line(n, w):                                                    # a level line of soft noise, w px wide whatever its slope
                 gy_, gx_ = np.gradient(n); return np.exp(-(np.abs(n - 0.5) / (np.hypot(gx_, gy_) + 1e-4) / w) ** 2)
@@ -254,20 +254,20 @@ def tiles():
             halo = line(main, 7) * 0.06                                        # a faint grey bloom beside the big vein, not a glow
             k = 0.86 + 0.32 * cloud + ((ti % 5) - 2) * 0.02                    # charcoal clouds, a shade apart tile to tile
             col_ = c0[None, None] * k[..., None] + np.clip(vein + halo, 0, 1)[..., None] * (np.array([226, 226, 230]) - c0)
-        elif look == "stone":                                                  # V2.40 (the photo): a travertine look: bands of thin grey
+        elif look == "stone":                                                  # a travertine look: bands of thin grey
             sh = lambda f: f[(yi + (ti * 97).astype(int)) % px, xi]           # each tile its own run of the stone
             m, st = fbm(px, 21, 6, 5), sh(fbm(px, 22, 3, 6, 24))               # fine streaks along the tile, a shade apart tile to tile
             ln = (1 - np.abs(st * 2 - 1)) ** 12 * np.clip((sh(fbm(px, 23, 3, 4, 8)) - 0.35) * 2.5, 0, 1)   # and thin darker veins in them
             k = 1 + (st - 0.5) * 0.15 + (m - 0.5) * 0.05 + ((ti % 5) - 2) * 0.015 - ln * 0.14
             col_ = c0[None, None] * k[..., None]; h = h + np.where(inG, 0, (m - 0.5) * 0.02)
-        elif look == "lime":                                                   # V3.14: a limestone print: soft clouds, fine specks, each tile its own
+        elif look == "lime":                                                   # a limestone print: soft clouds, fine specks, each tile its own
             sh = lambda f: f[(yi + (ti * 131).astype(int)) % px, (xi + (ti * 57).astype(int)) % px]
             m, f2, sp = sh(fbm(px, 61, 3, 6)), sh(fbm(px, 62, 8, 4)), sh(fbm(px, 63, 64, 2))
             k = 1 + (m - 0.5) * 0.09 + (f2 - 0.5) * 0.04 - np.clip(sp - 0.82, 0, 1) * 0.6 + ((ti % 5) - 2) * 0.01
             col_ = c0[None, None] * k[..., None]
-        else:                                                                  # V3.32 (N84): glazed, each tile a hair its own shade
+        else:                                                                  # glazed, each tile a hair its own shade
             col_ = c0[None, None] * (0.95 + 0.06 * fbm(px, 31, 4, 3) + ((ti % 5) - 2) * 0.025)[..., None]
-        # V3.32 (N84): a glazed or polished face is never quite flat: each tile laid a hair off level (lippage) and its glaze a little
+        # a glazed or polished face is never quite flat: each tile laid a hair off level (lippage) and its glaze a little
         # wavy, so the reflections break tile to tile as in the photos (a step or two of the normal map's 8 bits; the metro's handmade
         # wave most); the joint's shadow under the tile's lip, and the grout's sand
         rs = np.random.default_rng(len(key) * 31); tilt = rs.normal(0, 1, (11, 2)) * (0.012 if look else 0.02)
@@ -278,7 +278,7 @@ def tiles():
         col_ = np.where(inG[..., None], gc * ((0.94 + 0.08 * fbm(px, 41, 16, 3)) * (0.82 + 0.18 * np.clip(d / g * 1.4, 0, 1)))[..., None], col_)
         gy, gx = np.gradient(h, cm)                                            # cm per cm, rows down the picture
         nrm = np.dstack([-gx, gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-        rface = rf * (0.8 + 0.4 * fbm(px, 72, 2, 4))                           # V3.32: the shine a little uneven (wear, a wipe), never patchy
+        rface = rf * (0.8 + 0.4 * fbm(px, 72, 2, 4))                           # the shine a little uneven (wear, a wipe), never patchy
         Image.fromarray(np.clip(col_, 0, 255).astype("uint8")).save(HERE / f"{key}_map.jpg", quality=84, optimize=True)
         Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / f"{key}_nor.jpg", quality=88, optimize=True)
         Image.fromarray((np.where(inG, rg, rface) * 255).astype("uint8")).resize((px // 2,) * 2, Image.BOX).save(HERE / f"{key}_rough.jpg", quality=88)
@@ -287,13 +287,13 @@ def tiles():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
-# V2.56 (REAL_PLAN R3, N8): the finishes no photo covers, made here (no download): key: (texture's size m, px, kind). uPVC's faint
+# the finishes no photo covers, made here (no download): key: (texture's size m, px, kind). uPVC's faint
 # orange peel; gloss paint's (the skirting, the doors, the newel and rail) orange peel with the brush's strokes along it; brushed metal's
 # grain (the steel); these three are white detail maps (the viewer keeps each material's own colour over them, 20_go.js TINT). The
 # dormer's cheeks, as the back photo: dark-stained timber weatherboards 15 high, each lapped over the one below, the grain along them.
 MADE = {"upvc": (0.5, 512, "peel"), "gloss": (0.5, 512, "paint"), "brushed": (0.3, 512, "brushed"), "hung": (0.6, 1024, "boards"),
         "joinery": (0.6, 512, "timber"),   # N111: the doors and their frames: painted timber, the grain's lines under the satin
-        "melamine": (0.4, 512, "foil")}    # N142 (V4.12): the white KALLAX-type units (MATS wardrobe): a melamine foil's fine pressed
+        "melamine": (0.4, 512, "foil")}    # N142: the white KALLAX-type units (MATS wardrobe): a melamine foil's fine pressed
                                            # stipple, a hair deep, and its sheen breaking up a little (they were flat, a drawn speckle)
 
 
@@ -343,14 +343,14 @@ def finishes():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
-# V3.14 (N56): three upgrade floors to try (23_finish.js FIN_FLOORS), made here from the oak veneer's own grain (no download), drawn to
+# three upgrade floors to try (23_finish.js FIN_FLOORS), made here from the oak veneer's own grain (no download), drawn to
 # real products' sizes (fit.SOURCES "upfloors"): key: (texture's size m, px, kind, block or plank w × l cm, tone (sat, bright, warm))
 # herring: 90 × 450 engineered oak blocks, 4V bevelled, laid herringbone at 45° (repeats every 2 × 9 × 5 × √2 cm along both ways);
 # lvt_grey: grey oak LVT planks 17.8 wide, micro-bevelled, ends staggered (each 124.6 long, 2% over 121.9, so the picture repeats in 7 rows);
 # porcelain (in TILED): 120 × 60 stone-effect porcelain, 2 mm grout, half-bond
 UPFLOORS = {"herring": (2 * 0.09 * 5 * 2 ** 0.5, 1024, "herring", (9, 45), (0.7, 1.12, -4)),
             "lvt_grey": (7 * 0.178, 1024, "planks", (17.8, 124.6), (0.12, 1.12, -6)),
-            "board": (1.2, 512, "boards", (15, 120), (0.35, 1.25, 2))}   # V3.53 (N105): the stores' and cupboards' floorboards (a drawn canvas): 15 cm pine-pale boards
+            "board": (1.2, 512, "boards", (15, 120), (0.35, 1.25, 2))}   # the stores' and cupboards' floorboards (a drawn canvas): 15 cm pine-pale boards
 
 
 def floors():
@@ -389,7 +389,7 @@ def floors():
         gr = (src[sy, sx].mean(-1) / 255)                                               # the grain's relief (brushed): darker sinks
         h = (1 - (1 - e) ** 2) * 0.1 + gr * 0.02
         gy, gx = np.gradient(h, cm)
-        tl = rng.normal(0, 0.012, (nb, 2)); gx = gx + tl[idx, 0]; gy = gy + tl[idx, 1]   # V3.35 (N86): each board a hair off level, its sheen its own
+        tl = rng.normal(0, 0.012, (nb, 2)); gx = gx + tl[idx, 0]; gy = gy + tl[idx, 1]   # each board a hair off level, its sheen its own
         nrm = np.dstack([-gx, gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
         r = np.where(e < 1, 0.8, 0.55 if kind == "herring" else 0.45) + (gr - 0.5) * 0.1
         Image.fromarray(np.clip(col, 0, 255).astype("uint8")).save(HERE / f"{key}_map.jpg", quality=84, optimize=True)
@@ -464,7 +464,7 @@ def pine_old():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
-# V3.35 (N86): the laminate's planks read as planks: Poly Haven's normal map is all but flat, so the joints (its picture's dark 1-2 px lines:
+# the laminate's planks read as planks: Poly Haven's normal map is all but flat, so the joints (its picture's dark 1-2 px lines:
 # a row every 128 px, each row's end joints) are cut into it as a micro-bevelled V (0.6 mm), and each plank laid a hair off level as real
 # boards are (the sheen breaks plank to plank, a step or two of the normal map's 8 bits). Once: textures.json notes it ("seams")
 SEAMS = {"laminate": (0.06, 0.012)}   # key: (groove cm, a plank's tilt)
@@ -503,7 +503,7 @@ def seams():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
-# V3.40 (N92): the kitchen's worktop is a polished black speckled laminate in the photos, not rough stone: the granite photo's relief
+# the kitchen's worktop is a polished black speckled laminate in the photos, not rough stone: the granite photo's relief
 # (steepened 1.4 for a room's distance, V1.13) broke every reflection into grit. Its relief kept at a quarter (a polished face's faint
 # ripple), and a roughness map from the speckle: the pale flecks glassier than the black between (the shine glints, as the photo's does).
 # Once: textures.json notes it ("polished"). key: (relief kept, roughness spread round its mean)
@@ -530,7 +530,7 @@ def polish():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
-# V3.43 (N95): the birch pieces (the music room's desk, the shelves and trays) read as flat beige: the maple veneer's photo, tinted, kept a
+# the birch pieces (the music room's desk, the shelves and trays) read as flat beige: the maple veneer's photo, tinted, kept a
 # 4-level spread round its mean (a real birch face shows its figure and its darker lines from across a room). Its light and shade steepened
 # round the mean, the darker lines a touch more amber (as lacquered birch yellows). Once: textures.json notes it ("contrast").
 # key: (steeper by, the darker lines' warmth)

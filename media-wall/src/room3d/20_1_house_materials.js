@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------- go: built the first time the room is on screen (v14.1) */
 /* v48 §6, the sun through the window casts the frame, bars and sill plants onto the sill, sofa and floor; its direction geometry.SUN
    (7 am in June, low from the right: the back faces 14° east of north). Always in the scene (no shader rebuilds), dark by night and in Fast */
-const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows read on the sofa, the ottoman and the rug, the floor not washed out; outside (V1.3), higher in the sky, half
+const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows read on the sofa, the ottoman and the rug, the floor not washed out; outside, higher in the sky, half
 /* each floor laid out from house/house.py round the real living room, the lower ground floor to the east and the first floor to the
    west at their own levels, the front drive and lawn */
 /* real surfaces drawn in the page, sized to the world (a brick a brick on every wall): brick, roof tiles, the dormer's hung tiles,
@@ -27,7 +27,7 @@ function hceilApply() {
    side from its normal; an empty pixel leaves it as drawn. R3D.finish(room, "walls" | side | "ceiling", "#hex" | null) writes one.
    N214: each wall as built its own (columns 8 on, WK a side; the house file's finish_walls in a small table, finWalls: its line and
    span), the slopes theirs (column 7) */
-const FIN = { W: 234, H: 404, WK: 6, cols: {}, map: null, pal: null, walls: null, rooms: [], kind: { paint: 0, ceiling: 1, artex: 1, duvet: 2, pillow: 2, skirting: 3, door_leaf: 3, woodwork: 3 }, inv: new THREE.Matrix4() };   // N5d: the bedding (palette slot 5; its room from where it is in the house, as a bed's lid moves)   // V2.8: not the stair wall: it's the living room's (Look)
+const FIN = { W: 234, H: 404, WK: 6, cols: {}, map: null, pal: null, walls: null, rooms: [], kind: { paint: 0, ceiling: 1, artex: 1, duvet: 2, pillow: 2, skirting: 3, door_leaf: 3, woodwork: 3 }, inv: new THREE.Matrix4() };   // N5d: the bedding (palette slot 5; its room from where it is in the house, as a bed's lid moves)   // not the stair wall: it's the living room's (Look)
 function finSetup() {
   if (FIN.map || !R.HOUSE3 || !R.HOUSE3.finish_pieces) return FIN.map;
   FIN.rooms = R.HOUSE3.finish_rooms;
@@ -144,7 +144,7 @@ function houseTex(k) {
   if (k === "paint") return (HTEX[k] = null);
   const rel = /^cloth\d$/.test(k) ? "check" : SOFT_REL[k];
   if (rel) { const J = houseTex(rel), W = houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
-    return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // V2.2, the client: "ensure walls are all smooth": flat emulsion, no plaster relief
+    return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // the client: "ensure walls are all smooth": flat emulsion, no plaster relief
   /* CC0 photos (house/SOURCES.md) and our own (build_textures.py) where we have them; the drawn ones below for the rest */
   const pkey = { party: "brick", soldier: "brick", pillow: "duvet", mattress: "duvet", ceiling: "artex", knob: "pine_dark", ...HTEX_AS }[k] || k, pm = PMETA[pkey];   // the bedding's one cotton
   if (pkey !== k && pm && pm.map) return (HTEX[k] = houseTex(pkey));   // one texture per finish, shared
@@ -203,7 +203,7 @@ function houseTex(k) {
   }
   if (!T[k]) return (HTEX[k] = null);
   const [sw, sh, draw] = T[k], px = !SMALL && HI_T.has(k) ? 1024 : 512, tex = canvasTex(px, px, (g, w, h) => { g.scale(w / 512, h / 512); draw(g, 512, 512); });   // B3: the surfaces seen close drawn at 1k on a computer (the same drawing, crisper), 512 on a phone
-  const BUMP = { door_wood: 0.4, rug: 1.5, storebox: 1.0, tile_w: 0.8 };   // v69
+  const BUMP = { door_wood: 0.4, rug: 1.5, storebox: 1.0, tile_w: 0.8 };
   return (HTEX[k] = { map: tex, size: [sw, sh], bump: BUMP[k] || 0 });
 }
 

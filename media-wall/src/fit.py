@@ -195,7 +195,7 @@ def zones():
                            + 8 * g.LEG_H * ((g.LEG[0] + g.LEG[1]) / 2) ** 2)
     cw, cd = g.CHAIR[0], g.CHAIR[1]
     six_cx = sum(g.SIX_X) / 2
-    SB = g.SUB_HOOD                                                      # v13.2: the sub's oak cover under the dining wall
+    SB = g.SUB_HOOD                                                      # the sub's oak cover under the dining wall
     import math
     tip_rise = math.hypot(g.SUB[0], g.SUB[1]) - g.SUB[1]                 # how far the sub's top corner rises before it tips
     over_sub = SB["h"] - SB["top"] - SB["feet"] - SB["base"] - g.SUB[1]  # the gap from the sub's top to the cover
@@ -205,7 +205,7 @@ def zones():
     box_front = -(SB["z"][0] - SB["over"])                               # the box's top overhang, out from the breast
     east_end = g.SIX_X[0] - cd                                           # the east-end diner's chair, pushed back
     cof_gap = (sum(g.FREE_Z) / 2 - cw / 2) - g.COFFEE["z"][1]             # that chair's side to the coffee table's near edge (z)
-    win_first = g.SIX_X[0] + (g.SIX_X[1] - g.SIX_X[0]) / 4               # v15: the first window-side chair's centre (two a side)
+    win_first = g.SIX_X[0] + (g.SIX_X[1] - g.SIX_X[0]) / 4               # the first window-side chair's centre (two a side)
     win_overlap = g.SOFA_X[1] - (win_first - cw / 2)                     # how far the sofa's end reaches past that chair's east edge
     port_gap = (g.HEBGO_X[1] - 1.4) - g.SUB_POS["x"][1]                  # the port (west end) to the west bracket arm
     drv_gap = g.SUB_POS["x"][0] - (g.HEBGO_X[0] + 1.4)                   # the driver (east end) to the east bracket arm
@@ -215,7 +215,7 @@ def zones():
     e_back = g.FREE_Z[0] + cd                                            # its back, at the table's edge
     sc = g.SUB_COL[1] - g.SUB_COL[0]
     pc_ = g.PS_COL[1] - g.PS_COL[0]
-    if g.SUB_IN_WALL:   # v13.5: the bricks at the back of their rows; the sub in bay 2's lower left
+    if g.SUB_IN_WALL:   # the bricks at the back of their rows; the sub in bay 2's lower left
         bay1 = ("Bay 1, Xbox (BESTÅ frame on the 9 cm plinth)", "56.8 wide inside, 40 deep; the bricks lie at the back of their rows", [
             ("Xbox One, original, + HDMI switch", "33.3 × 27.4 × 7.9; switch 12.7 × 5.9 × 2.5", ref("consoles", "ugreen"), "16 tall row", "8.1 above; the switch in the 23.5 beside it, at the front for its remote", PASS),
             ("Xbox 360, original, + RetroTINK-6X CE", "30.9 × 25.8 × 8.3; RetroTINK allowed 23 × 23 × 8 (no size published)", ref("consoles", "rt6x"), "16 tall row", "7.7 above; 25.9 beside it for the RetroTINK: measure it when it arrives", CHECK),
@@ -337,7 +337,7 @@ def zones():
              f"the bar's {r1(g.BAR_MAX_W)} W a lamp; 15 cm shades", f"{r1(g.BAR_MAX_W - g.BULB_E14['wiz'][1])} W under; the WiZ's 10.1 sits inside a 15 shade with its holder; if it shows below the rim, the Hue's 7.7 doesn't", PASS),
         ]),
     ]
-    if g.TABLE_STYLE == "fliptop":   # v15: the flip-top replaces the fold-down-and-lift-off table on both walls
+    if g.TABLE_STYLE == "fliptop":   # the flip-top replaces the fold-down-and-lift-off table on both walls
         za, zb_ = fliptop_zones()
         L = g.NOW_LEDGE
         gap = (L["x"][1] - L["x"][0] - L["n"] * g.LP) / (L["n"] + 1)
@@ -358,7 +358,7 @@ def zones():
             else:
                 out.append((title, space, rows))
         return out
-    if g.SUB_IN_WALL:   # v13.5: nothing under the dining wall now
+    if g.SUB_IN_WALL:   # nothing under the dining wall now
         gone = ("the sub's cover", "Sub under its oak cover", "The sound: no sides", "Spills", "Knocks: it can't", "Feet under the table")
         for zi_, (title, space, rows) in enumerate(zs):
             if title.startswith("The dining wall"):
@@ -377,7 +377,7 @@ def sources_html(extra=()):
     return "<ol class='sources'>" + "".join(f"<li>{s}</li>" for s in items) + "</ol>"
 
 
-# v18: the client's plant stand and vinyl stand, in either layout (v18.1: both from their listings)
+# the client's plant stand and vinyl stand, in either layout (v18.1: both from their listings)
 _zones_v17 = zones
 
 
@@ -415,7 +415,7 @@ def zones():
     return _zones_v17() + [plants_zone()]
 
 
-# v19: somewhere to keep the dining chairs, without changing the table
+# somewhere to keep the dining chairs, without changing the table
 SOURCES["frosvi"] = ("IKEA UK: FRÖSVI folding chair, beech, £20 (705.343.15): solid beech, a slatted seat with no cushion, 44 W × 51 D × 77 H, seat 38 × 33 "
                      "at 46 high, tested for 110 kg, a hanging hole in the back; its package 44 × 9 × 89 cm, 2.89 kg (no folded size is published). "
                      "The padded version, white with a Knisa cover (805.343.34, £30), is 43 × 49 × 78, seat 48 (ikea.com/gb product pages, 21 Oct 2026)")
@@ -470,7 +470,7 @@ def zones():
     return _zones_v18() + [chairs_zone()]
 
 
-# v23, client: "explore any further ways we can build the chairs into the table build"; "the sofa has a ottoman poufe type thing that is
+# client: "explore any further ways we can build the chairs into the table build"; "the sofa has a ottoman poufe type thing that is
 # the size of a chair on the sofa, its square, blue corduroy matching the sofa"
 SOURCES["fbracket"] = ("Buller Ltd: Folding Heavy Duty Bracket for Bench and Tables, 330 mm long, 82 mm wide, steel, grey primed, automatic lock "
                        "when raised, 50 mm proud of the wall folded, 150 kg per pair (75 kg each), brackets at most 800 mm apart (bullerltd.co.uk)")
@@ -526,7 +526,7 @@ def zones():
     return _zones_v20() + [chairs_built_in_zone(), pouf_zone()]
 
 
-# v26: option C, the dining cabinet, and how many can sit down (v27: the cabinet is the plan, for six)
+# option C, the dining cabinet, and how many can sit down (v27: the cabinet is the plan, for six)
 SOURCES["pianohinge"] = ("IronmongeryDirect: Altro continuous piano hinge, 1800 × 50 × 1.2 mm, satin 304 stainless steel, £16.00 (SKU 302829; "
                          "cut to length, screwed every 10 cm) (ironmongerydirect.co.uk)")
 SOURCES["legbracket"] = ("ManoMano UK: folding, self-locking table-leg brackets, 75 × 60 × 55 mm, set of four with screws, about £58: lock at 90°, "
@@ -536,7 +536,7 @@ SOURCES["foldtable"] = ("Clever (Italy): Slim fold-down table in a wall unit: fo
 SOURCES["hinge170"] = ("Blum CLIP top 170° full-overlay hinge, self-closing (71T6540; cabinetparts.com): doors open past flat, so they lie back "
                        "against the cabinet's front while you take the chairs out")
 ORDER.extend(["pianohinge", "legbracket", "foldtable", "hinge170"])
-# v29: the two sliding doors across the cabinet's front
+# the two sliding doors across the cabinet's front
 SOURCES["slido"] = ("Häfele UK catalogue 10.054, Slido Classic 40 IF C (files.hafele.co.uk/catalogfiles/www/16a10-54.pdf; NBS Source): two bypassing "
                     "wooden doors inset in the carcass, top hung; doors 16–19 mm thick, up to 40 kg, 2200 tall and 1250 wide; fitting set for two doors "
                     "with soft close 402.33.027; double top track for a 16 mm groove 402.33.652 (2.5 m, needs a top panel of 19 mm or more); bottom "
@@ -550,7 +550,7 @@ def optc_seats(C=None):
     g, C = G, (C or G.OPTC)
     stair_len = C["front"] - C["tx"][0]                         # the stair side: from the far end to the cabinet
     window_len = C["front"] - max(C["tx"][0], g.SOFA_X[1])      # the window side: stops at the sofa's arm
-    back = (g.CHAIR_PADDED["d"] if C is g.CAB or C is g.CAB80 else g.CHAIR[1]) - g.CHAIR_TUCK   # v33: the compact cabinet's padded chairs
+    back = (g.CHAIR_PADDED["d"] if C is g.CAB or C is g.CAB80 else g.CHAIR[1]) - g.CHAIR_TUCK   # the compact cabinet's padded chairs
     end_clear = C["tx"][0] - back - g.COFFEE["x"][1]            # an end chair's back to the coffee table
     n_s, n_w = int(stair_len // g.DINE_COMFORT), int(window_len // g.DINE_COMFORT)
     return dict(stair=(n_s, stair_len / n_s, stair_len), window=(n_w, window_len / n_w, window_len), end=1 if end_clear >= 0 else 0, end_clear=end_clear,
@@ -571,7 +571,7 @@ def optc_zone():
     in_d = C["in_d"]
     oc, ot = C["open_c"][0] - C["open_c"][1], C["open_t"][0] - C["open_t"][1]
     pb = g.PLANT_B
-    plant_face = g.CORNER_FRONT                                 # V3.14: the vinyl stand in the window corner
+    plant_face = g.CORNER_FRONT                                 # the vinyl stand in the window corner
     kg_half = C["top"][0] * C["top"][1] * C["top"][2] * 0.72 / 1000
     lo_top, up0 = C["plinth"] + ch, C["shelf_y"] + C["t"]
     n_floor = C["chairs"] - C["shelf_chairs"]
@@ -633,7 +633,7 @@ def zones():
     return zs[:i] + [optc_zone(), max_seats_zone()] + zs[i:]
 
 
-# v27: your rear speakers, standing behind the sofa (v27.1: from your photos and your answer)
+# your rear speakers, standing behind the sofa (v27.1: from your photos and your answer)
 SOURCES["rears27"] = ("Client, 20 Oct 2026: \"my surround speakers ... exist standing behind the sofa\", two photos of the room, and "
                       "\"they are directly behind the sofa on the left and right ends\": the AX5100G's own rears, one behind each end of the "
                       "sofa's long side, the speakers just above the sofa's back (scaled against its 80 cm in the photo); the stands' base "
@@ -675,7 +675,7 @@ SOURCES["piano32"] = ("IronmongeryDirect: Altro continuous piano hinge, 1800 × 
 SOURCES["solidwall"] = ("Client, 21 Oct 2026: \"the wall on the stairs is solid. electrics done ourselves\"; and \"i just need a smaller build "
                         "on the cabinet if we can\", \"they dont particularly need to be oak chairs\", \"show me both versions for the cabinet\"")
 ORDER.extend(["piano32", "solidwall"])
-# v31: the chairs' cushions, slimmer chairs looked at, and what could stand beside the compact cabinet
+# the chairs' cushions, slimmer chairs looked at, and what could stand beside the compact cabinet
 SOURCES["esme"] = ("Dunelm: Esme Washed Cotton Square Seat Pad, £9: 40 × 40 × 3 cm, ties, recycled polyester fill, 100% cotton cover, wipe clean; "
                    "Blue, Honey, Ivory, Olive or Rose Pink (dunelm.com, product 1000279425)")
 SOURCES["angsfraken"] = ("IKEA UK: ÄNGSFRÄKEN chair pad, £4: round, 36 cm across, 3.0 cm thick, an anti-slip back and a hanging loop (no ties), "
@@ -689,7 +689,7 @@ SOURCES["vasagle"] = ("VASAGLE 4-Tier Slim Kitchen Storage Trolley with Wheels, 
 SOURCES["nissedal"] = "IKEA UK: NISSEDAL mirror, 40 × 150 cm, black (906.054.82) or white (706.054.83), £25 (was £30) (ikea.com/gb)"
 SOURCES["plates"] = "Dinner plates: IKEA FÄRGKLAR plate 26 cm (ikea.lt, 904.781.77); IKEA 365+ dinner plate 27 cm (dimensions.com)"
 ORDER.extend(["esme", "angsfraken", "bramon", "habitatchair", "plia", "vasagle", "nissedal", "plates"])
-# v32: the three new suggestions (ideas.SUGGEST), each from its product page
+# the three new suggestions (ideas.SUGGEST), each from its product page
 SOURCES["piclight"] = ("Online Lighting: Slimline Medium Battery Operated LED Picture Light, satin nickel, £14.99 (166342): overall H 77 × W 279 × D 125 mm, "
                        "shade H 16 × W 279 × D 16 mm, back plate H 70 × W 106 mm, three AA cells (onlinelighting.co.uk)")
 SOURCES["blackout"] = ("The Range: Made to Measure Blackout Roller Blind, from £24.99: width 10–240 cm, drop 10–210 cm, made to the size given, "
@@ -702,7 +702,7 @@ ORDER.extend(["piclight", "blackout", "cablight"])
 def cab_zone():
     """The compact cabinet: the same table and six chairs as the sliding one, packed into two boxes 144 long with hinged doors."""
     g, C = G, G.CAB
-    cw, cdep, ch = g.CHAIR_PADDED["folded"]                 # v33: the grey padded chairs, folded 47 × 10 × 90
+    cw, cdep, ch = g.CHAIR_PADDED["folded"]                 # the grey padded chairs, folded 47 × 10 × 90
     st = optc_seats(C)
     back = g.CHAIR_PADDED["d"] - g.CHAIR_TUCK
     s_back, w_back = C["tz"][0] + back, C["tz"][1] - back
@@ -710,7 +710,7 @@ def cab_zone():
     under = g.SHELF_B["top"] - g.SHELF_B["t"]
     in_d, bay_t, bay_c = C["in_d"], C["bay_t"], C["bay_c"]
     pb = g.PLANT_B
-    plant_face = g.CORNER_FRONT                                 # V3.14: the vinyl stand in the window corner
+    plant_face = g.CORNER_FRONT                                 # the vinyl stand in the window corner
     kg_half = C["top"][0] * C["top"][1] * C["top"][2] * 0.72 / 1000
     base_h = C["base"][1] - C["base"][0]
     lo_top, up0, up_top = C["plinth"] + ch, C["shelf_y"] + C["t"], C["shelf_y"] + C["t"] + ch
@@ -752,10 +752,10 @@ def cab_zone():
          f"{r1((bay_c - cw) / 2)} each side, {r1(in_d - 2 * cdep)} deep; two on the floor ({r1(C['plinth'])}–{r1(lo_top)}, {r1(C['shelf_y'] - lo_top)} under the shelf), "
          f"two on the shelf ({r1(up0)}–{r1(up_top)}, {r1(C['h'] - C['t_top'] - up_top)} under the top)", TIGHT),
         ("Your trailing plant on the shelf", f"strands {r1(pb['trail'][0])}–{r1(pb['trail'][1])} long, through the shelf's {r1(g.SHELF_B_GAP)} gap", ref("photo20"),
-         "the open table door's swing", f"{r1(_strand_clear())} clear of it; the pot stands on the shelf, over the door's top", PASS),   # v41: since v38 the strands hang through the gap
+         "the open table door's swing", f"{r1(_strand_clear())} clear of it; the pot stands on the shelf, over the door's top", PASS),   # since v38 the strands hang through the gap
         ("Stair side: three chairs", f"{st['stair'][1]:.1f} of edge each", ref("dining", "padded", "costwaychair"), f"{r1(st['stair'][2])} from the far end to the cabinet",
          "55 is the squeeze, 60 the aim: three sit in comfort", PASS),
-        # v33: the padded chairs' depth isn't in the listing's words (drawn at a like-for-like chair's 61): the stair side's backs then reach
+        # the padded chairs' depth isn't in the listing's words (drawn at a like-for-like chair's 61): the stair side's backs then reach
         # into the door's swing while you sit; the deepest chair that clears it is the check
         ("Stair side: the stair's foot and the door", f"chair backs at z {r1(s_back)}", ref("room", "photo20", "padded", "costwaychair"), f"the stair box's face at {r1(g.STAIRS_WALL_Z[0])}; the door's edge reaches {r1(arc)}",
          (f"{r1(g.STAIRS_WALL_Z[0] - s_back)} from the stair box, {r1(arc - s_back)} from the door's swing: tuck the end chair in after a meal" if arc - s_back >= 0 else
@@ -807,7 +807,7 @@ def zones():
     return zs[:i] + [cab_zone(), beside_zone()] + zs[i:]
 
 
-# v33, client: "The compact cabinet is our only choice for the table now or any upgraded more compact version for this as we're trying to
+# client: "The compact cabinet is our only choice for the table now or any upgraded more compact version for this as we're trying to
 # optimise space": the sliding cabinet and the flip-top leave the fit proof; the compact cabinet with an 80-wide table is checked beside it.
 def cab80_zone():
     """The more compact version: the same cabinet round a 185 × 80 table, 10 shorter. Its base is too narrow for the two chairs lying in it."""
@@ -816,7 +816,7 @@ def cab80_zone():
     st = optc_seats(C)
     plate = 27.0
     mid80, mid90 = C["top"][0] - 2 * plate, P["top"][0] - 2 * plate
-    plant_face = g.CORNER_FRONT                                 # V3.14: the vinyl stand in the window corner
+    plant_face = g.CORNER_FRONT                                 # the vinyl stand in the window corner
     return ("The more compact version: an 80-wide table (an option)", f"the same two boxes, {r1(C['len'])} long, the table {r1(C['len_open'])} × {r1(C['top'][0])} open", [
         ("Its length", f"z {r1(C['z'][0])} to {r1(C['z'][1])}", ref("photo20", "room"), f"{r1(P['len'])} for the plan's",
          f"{r1(P['len'] - C['len'])} shorter: {r1(C['freed'])} of bare wall by the pipe boxing instead of {r1(P['freed'])}", PASS),
@@ -866,7 +866,7 @@ def zones():
     return out
 
 
-# v33, client: "I'd also like these chairs or similar, make adjustments and decisions as required"
+# client: "I'd also like these chairs or similar, make adjustments and decisions as required"
 SOURCES["padded"] = ("Wayfair UK (Brayden Studio), sent by you: \"2PCS Wooden Folding Dining Chair with Cushion, Padded Seat, Grey Breathable "
                      "Linen Fabric, 6.5cm Thick Cushion, 110° Backrest, 168kg Capacity, No Assembly\"; \"a generously sized 47×47cm seat paired with "
                      "a 6.5cm thick high-density sponge cushion. 90×10×47cm\" (folded: 90 tall, 10 thick, 47 wide); listing u111353306; "
@@ -1029,7 +1029,7 @@ SOURCES["kuggis"] = ("IKEA: KUGGIS box with lid, 26 × 35 × 15 cm, recycled PET
                      "(ikea.com.tr/en/p09610214)")
 SOURCES["oakdowel"] = ("Tools & Timber: oak dowels, 18 to 30 mm across, cut from 350 to 2400 mm long (toolsandtimber.co.uk/oak-dowels)")
 ORDER.extend(["ttr", "bicycle", "ofelia", "cotswold", "homelife", "kuggis", "oakdowel"])
-# v38: the better basket and the record table (UPGRADE_PLAN_v38 items 8 and 9)
+# the better basket and the record table (UPGRADE_PLAN_v38 items 8 and 9)
 SOURCES["lakelyn"] = ("Dibor: Lakelyn Water Hyacinth Lined Basket, large H59 × W51 × D29 cm (medium H48 × W41 × D21), water hyacinth with a "
                       "removable cotton lining, natural, £42 (dibor.co.uk/products/lakelyn-water-hyacinth-lined-basket); no lid listed")
 SOURCES["kallax"] = ("IKEA: KALLAX cube storage unit, 42 × 42 cm, grey wood effect (also white, black-brown, white stained oak effect): "
@@ -1276,14 +1276,14 @@ def zones():
 
 def measure_html():
     """v38: the measuring sheet: every CHECK in the plan's tables on one page, what we drew, and a box to write yours in."""
-    rows = [(t, item, sp, spare) for t, _s, rs in firm_zones() for item, _size, _src, sp, spare, st in rs if st == CHECK]   # v41: the plan's own checks
+    rows = [(t, item, sp, spare) for t, _s, rs in firm_zones() for item, _size, _src, sp, spare, st in rs if st == CHECK]   # the plan's own checks
     trs = "".join(f"<tr><td>{item}<br><span class='note'>{t}</span></td><td>{sp}</td><td>{spare}</td><td class='box'></td></tr>" for t, item, sp, spare in rows)
     return (f"<h3>Measuring sheet: {len(rows)} things to check before you buy</h3><p>One session with a tape: measure each, write it in, "
             "send us the page.</p><table class='fit measure'><tr><th>What</th><th>We drew</th><th>Why it matters</th><th>Yours (cm)</th></tr>"
             + trs + "</table>")
 
 
-# v38: safety, where it matters (the build guide and the plan's build section)
+# safety, where it matters (the build guide and the plan's build section)
 SAFETY = [
     ("Wall cabinets, shoe cabinets, the bar and the media wall", "fix each to the wall with the anti-tip fittings for a solid wall; IKEA's own listings say they must be anchored"),
     ("Drilling", "check for pipes and cables with a detector before every hole; the side wall carries the PC's leads"),
@@ -1292,7 +1292,7 @@ SAFETY = [
     ("Mains electrics", "the sockets and the light fittings: done to Part P, or by an electrician"),
     ("The dining table", "never swing it up or down with anything on it; check all four legs have clicked before you load it"),
     *([("The record table", "about 65 kg with its LPs: roll it, don't lift it, and fit both lid stays so the lid can't drop")] if "recordtable" in G.FIRM["sugg"] else
-      [("The lift-top coffee table", "keep fingers clear of its hinges as the top comes down; nothing heavy on the top as it lifts")]),   # V3.74
+      [("The lift-top coffee table", "keep fingers clear of its hinges as the top comes down; nothing heavy on the top as it lifts")]),
 ]
 
 
@@ -1308,7 +1308,7 @@ if __name__ == "__main__":
     print(counts())
 
 
-# v38 (item 12): the ceiling designs to try, for later (an option: Look → The ceiling)
+# the ceiling designs to try, for later (an option: Look → The ceiling)
 SOURCES["skimartex"] = ("Trade2Base, Plastering Costs UK 2026: skim coat £150–£350 a room, Artex removal (or skimming over it) £300–£700 a room, "
                         "plasterers' day rates about £180–£300 (trade2base.com/blog/plastering-costs-uk)")
 SOURCES["artextest"] = ("Supernova Asbestos Surveys: Artex asbestos testing kit, £34.99 with PPE, a UK-accredited lab's result in 48 hours; Artex made "
@@ -1360,7 +1360,7 @@ ORDER.append("panels")
 OPTION_ZONES = ("The more compact version", "Beside the compact cabinet", "A bar for drinks", "Storage and a bar", "More storage, and a bar")
 
 
-def _strand_clear():            # v41: how far the hanging plant's strands are from the table door's swing (clash.py's numbers)
+def _strand_clear():            # how far the hanging plant's strands are from the table door's swing (clash.py's numbers)
     import clash, math
     (_, (hx, hz), rad, _y) = clash.door_sweeps()[0]
     xs, zs = clash.strands_x(), clash.strands_z()
@@ -1414,8 +1414,8 @@ SOURCES["ceiltrack"] = ("B&Q: White Hidden Ceiling Fix Aluminium Curtain Hanging
                         "gliders, gliders and end covers included, £21.44 (diy.com, 5056388368183)")
 SOURCES["ohspencil"] = ("B&Q (OHS): Pencil Pleat Blackout Curtains, thermal, tape top, 66\" × 90\": each panel 168 × 229 cm, a pair, "
                         "£22.99; charcoal, silver grey, beige (diy.com, 5027434112784)")
-ORDER.extend(["ceiltrack", "ohspencil"])                                                  # v78: the stair curtain (an option)
-# V3.02 (N45): the "Add a piece" catalogue's pieces, each to a real product's size (options, to look at)
+ORDER.extend(["ceiltrack", "ohspencil"])                                                  # the stair curtain (an option)
+# the "Add a piece" catalogue's pieces, each to a real product's size (options, to look at)
 SOURCES["hcikea"] = ("IKEA UK (Nov 2026), assembled sizes W × D × H cm: MALM chests of 3 drawers 80 × 48 × 78, 6 drawers 160 × 48 × 78, "
                      "2 drawers 40 × 48 × 55 (MALM buying guide, Apr 2025); TARVA 5-drawer chest, pine, 76 × 40 × 127; PAX frame 100 × 58 × 201 "
                      "(202.145.66); PAX / MEHAMN/AULI sliding doors, oak effect and mirror glass, 150 × 66 × 201; MULIG clothes rack 99 × 46 × 151; "
@@ -1562,7 +1562,7 @@ ORDER.extend(["joinerday", "runners350", "madefit"])
 SOURCES["pulleyairer"] = SOURCES["pulleyairer"].replace("Pulley Maid wall radial airer, 120 × 60 open, 20 × 10 shut, £55.99 (pulleymaid.com)",
                                                         "Pulley Maid Modern Clothes Airer, rack ends 46 wide, 24 under the ceiling raised, from £129.99, "
                                                         "0.9 m laths £15 (pulleymaid.com/modern-clothes-airer.htm)")
-# V4 (N152): will the sofa bed go in? Its biggest box (166 × 101 × 68, SOURCES "amelia") carried on its side, the 166 first: it needs
+# will the sofa bed go in? Its biggest box (166 × 101 × 68, SOURCES "amelia") carried on its side, the 166 first: it needs
 # its 68 and 2 to spare (hands) across each opening on the way, the front door, the hall past the stair box and the living room door, in
 # line (no turn). A door left on its hinges, open flat, takes about its leaf's thickness (E: 4) more. The doors' widths are Measure's
 # rows (house/measure.py "front_door", "living_door"), so the line follows them when the client measures.
@@ -1613,6 +1613,6 @@ def ctable_zone():
 def zones():
     out = _zones_v42()
     i = next((i for i, z in enumerate(out) if z[0].startswith("Your picks")), len(out) - 1) + 1
-    if "ctable" in G.FIRM.get("ideas", []):                                     # V3.74: only while it's in the plan
+    if "ctable" in G.FIRM.get("ideas", []):                                     # only while it's in the plan
         out.insert(i, ctable_zone())
     return out

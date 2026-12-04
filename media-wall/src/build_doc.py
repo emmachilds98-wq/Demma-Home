@@ -9,7 +9,7 @@ from diagrams import (light_scene, drawer_layouts, storage, network, front, draw
                       cab_carcass, cab_section, cab_plan)
 
 HERE = pathlib.Path(__file__).parent
-VERSION = (pathlib.Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()   # V1: one file at the root ("1.0", "1.1" ...)
+VERSION = (pathlib.Path(__file__).resolve().parents[2] / "VERSION").read_text().strip()   # one file at the root ("1.0", "1.1" ...)
 LABEL = "V" + VERSION                                                                    # how it shows: "V2.0", "V2.1" (the client: "make this now V2.0")
 REVISION = "77: the bathroom's slope up to its beam, the lower ceiling over the toilet, the mirror"
 PDF_NAME = f"Home_Plan_{LABEL}_Plan.pdf"
@@ -29,9 +29,9 @@ DECK_ART = {"render_v13_join_clean.png": "art_join_mint", "render_v13_join_key_s
             "render_v39_3d_beside_trolley.png": "3d_beside_trolley", "render_v39_3d_beside_dresser.png": "3d_beside_dresser",
             "render_v39_3d_c80_folded.png": "3d_c80_folded", "render_v39_3d_c80_six.png": "3d_c80_six", "render_v39_3d_c80_tdoor.png": "3d_c80_tdoor", "render_v39_3d_c80_plan.png": "3d_c80_plan"}
 
-DECK_ART.update({f"render_v39_{k}.png": k for k in ("3d_sg_barside", "3d_sg_blanketbasket", "3d_beside_rail", "3d_sg_recordtable", "3d_sg_doorshelf")})   # v36
+DECK_ART.update({f"render_v39_{k}.png": k for k in ("3d_sg_barside", "3d_sg_blanketbasket", "3d_beside_rail", "3d_sg_recordtable", "3d_sg_doorshelf")})
 DECK_ART.update({f"render_v39_{k}.png": k for k in ("3d_beside_bar", "3d_beside_bar_open", "3d_beside_shoes", "3d_shelf_gap", "3d_lamp_cap", "3d_sg_windowseat",
-                                                       "3d_sg_hallbench", "3d_sg_wardrobe", "3d_sg_alcoveshelves", "3d_sg_wallcabs", "3d_sg_stairdrawers", "3d_sg_overdoor")})   # v37
+                                                       "3d_sg_hallbench", "3d_sg_wardrobe", "3d_sg_alcoveshelves", "3d_sg_wallcabs", "3d_sg_stairdrawers", "3d_sg_overdoor")})
 
 def latest(name):
     """v39, client: "we dont need the hd still i can take them in the site": no stills are rendered now, so a 3D picture is the newest
@@ -43,7 +43,7 @@ def latest(name):
     found = sorted(HERE.glob(f"render_v*_{m.group(1)}"), key=lambda q: int(re.match(r"render_v(\d+)_", q.name).group(1)))
     if found:
         return found[-1]
-    art = HERE / "art" / (m.group(1).rsplit(".", 1)[0] + ".webp")    # v44: else the page's own picture of it (a card picture)
+    art = HERE / "art" / (m.group(1).rsplit(".", 1)[0] + ".webp")    # else the page's own picture of it (a card picture)
     return art if art.exists() else p
 
 
@@ -53,7 +53,7 @@ def img(name, alt=""):
     p = latest(name)
     mime = "jpeg" if p.suffix.lower() in (".jpg", ".jpeg") else "png"
     data = p.read_bytes()
-    if name.startswith("render_v") and "_3d_" in name and mime == "png":   # v31: the 3D stills go in as JPEG, so the plan stays under 50 MB
+    if name.startswith("render_v") and "_3d_" in name and mime == "png":   # the 3D stills go in as JPEG, so the plan stays under 50 MB
         import io
         from PIL import Image
         buf = io.BytesIO(); Image.open(io.BytesIO(data)).convert("RGB").save(buf, "JPEG", quality=90); data, mime = buf.getvalue(), "jpeg"
@@ -75,7 +75,7 @@ def n(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
 
-LPS = G.ALL_LPS                                            # v19: 291, the wall's 191 and the vinyl stand's 100
+LPS = G.ALL_LPS                                            # 291, the wall's 191 and the vinyl stand's 100
 SINGLES = 2 * G.TRAY_SINGLES                               # 0 since v15: LPs only
 
 # ---------------------------------------------------------------- buy list and jobs, in build order
@@ -176,9 +176,9 @@ TRACK = [
     ("To buy", "A rug about 230 × 160 in front of the sofa: cream with deep blue, rust and ochre goes with the green, the oak and the blue sofa (the plan draws one as a guide) <b>(new in v15)</b>", "10 Finishing", "1", 120, 300),
 ]
 
-RT_IN, LC_IN = "recordtable" in G.FIRM["sugg"], "liftcoffee" in G.FIRM["sugg"]   # V3.74: the plan's coffee table: the lift-top (the record table an option)
-CT_IN = "ctable" in G.FIRM.get("ideas", [])   # V3.74: the C-table out of the plan (the client: "remove the c table over the end"): no buy, build or cut rows
-# v38: the client's picks (geometry.FIRM) are the plan now: each in the buy list and the build; the rest are options to look at
+RT_IN, LC_IN = "recordtable" in G.FIRM["sugg"], "liftcoffee" in G.FIRM["sugg"]   # the plan's coffee table: the lift-top (the record table an option)
+CT_IN = "ctable" in G.FIRM.get("ideas", [])   # the C-table out of the plan (the client: "remove the c table over the end"): no buy, build or cut rows
+# the client's picks (geometry.FIRM) are the plan now: each in the buy list and the build; the rest are options to look at
 TRACK += [
     ("To buy", "The bar beside the dining cabinet: 18 mm oak-faced ply for a cupboard 42.5 × 22 × 87 on a 3 cm plinth (two ends, a floor, a shelf, a back, two doors), a 27 mm oak counter 42.5 × 22.4, two pairs of soft-close hinges, two brass knobs", "6 Dining wall", "1 set", 70, 120),
     ("To buy", "Over the bar: an IKEA ENHET wall frame with shelves, 40 × 15 × 75, anthracite, a 3 mm acrylic mirror cut to 42 × 97, a warm white LED strip", "6 Dining wall", "1 set", 50, 80),
@@ -192,12 +192,12 @@ TRACK += [
     ("To buy", "The blanket basket at the sofa's open end: Dibor's Lakelyn water hyacinth lined basket, large, 59 × 51 × 29", "10 Finishing", "1", 36, 42),
     ("To buy", "The record table: two IKEA KALLAX 42 × 42, an 18 mm oak board 60 × 120 (the lid, 90 × 50), 12 mm ply for the base, four 50 mm castors, a piano hinge cut to 83, two lid stays", "10 Finishing", "1 set", 170, 210),
     ("To do", "Build the record table: the two KALLAX screwed together on their backs, the ply base and castors, the oak lid on its hinge and stays", "10 Finishing", "", None, None),
-    # v43, client: "I want the c table in the current main plan": oak from the Snowdon pack's second board, a steel plate under its foot
+    # client: "I want the c table in the current main plan": oak from the Snowdon pack's second board, a steel plate under its foot
     ("To buy", "The C-table: a 400 × 200 × 6 mm steel plate (PlazCutz), four felt pads, 4 × 40 mm screws and wood glue (the oak is the Snowdon pack's second board)", "10 Finishing", "1 set", 8, 15),
     ("To do", "Build the C-table: the top, the upright and the foot glued and screwed, corners rounded, oiled; the plate screwed under the foot, felt under that", "10 Finishing", "", None, None),
 ]
 TRACK = [r for r in TRACK if (CT_IN or "C-table" not in r[1]) and (RT_IN or "record table" not in r[1])]
-if LC_IN:   # V3.74: the plan's coffee table, bought
+if LC_IN:   # the plan's coffee table, bought
     TRACK += [("To buy", "The lift-top coffee table: Homelife's Lifting Traditional Coffee Table, 90 × 50 × 48, its top lifts to 53.5 on its hinges, storage inside, oak effect", "10 Finishing", "1", 39, 80),
               ("To do", "Build the lift-top coffee table (flat-pack) and stand it 40 in front of the sofa bed's seats, centred on the two over the bed", "10 Finishing", "", None, None)]
 PHASES = []
@@ -209,7 +209,7 @@ BIGGEST = {"1 Network, now": "two 8-port switches", "2 Cables and power": "the e
            "7 Lighting": "the eight smart bulbs", "8 TV, consoles and AV": "RetroTINK-6X CE", "9 Vinyl kit": "phono preamp", "10 Finishing": "the rug"}
 
 
-# v13.6, client: "make the build plan easy to tell how to find which part ie network/media wall/table etc".
+# client: "make the build plan easy to tell how to find which part ie network/media wall/table etc".
 # Every step and every buy-list phase carries one or more of these coloured part labels.
 PARTS = {"Prep": "#6b6862", "Network": "#2a73d9", "Power & cables": "#c4482c", "Paint": "#4f7a52",
          "Media wall": "#8a5a32", "Dining table": "#b0700f", "Lighting": "#8f7a00", "AV": "#7a4fb0", "Your picks": "#3f7f6a"}
@@ -349,22 +349,22 @@ def other_options_html():
         (f"An {n(C8['top'][0])}-wide table", "The dining cabinet", f"{n(C8['len'])} long; four chairs inside, not six", "about the same", sup("padded")),
         ("A smooth or patterned ceiling", "The ceiling (test the Artex first)", "the whole ceiling", "200–700", sup("skimartex", "artextest")),
         ("Oak-effect beams, coffers or an LED cove", "The ceiling", "12 × 12 beams; cove 2 m lengths", "450–1,050", sup("pubeam", "orac")),
-        ("Grow-light bars", "Under the plant stand's tiers", "four 30 cm bars", "45–60", sup("spiderglow")),            # v43: the room reviewed
+        ("Grow-light bars", "Under the plant stand's tiers", "four 30 cm bars", "45–60", sup("spiderglow")),            # the room reviewed
         ("Curtain motors (Film closes them)", "On the curtain pole", "two, 8.4 × 7.3 × 20.5", "160–200", sup("switchbotc3")),
         ("Two LP ledges, covers face-out", "Side wall over the sofa, 108 up", "two 55 × 12", "12–14", sup("mosslanda")),
         ("A cordless lamp", "On the C-table" + ("" if CT_IN else " (an idea too)"), "31 tall, 14 across", "20–25", sup("habitatmush")),
-        ("A curtain round the foot of the stairs", "Under the bulkhead over the bottom step, and along the open side", f"tracks {n(g.STAIR_CURTAIN['len'])} and {n(g.STAIR_CURTAIN['side_len'])}; a pair, {n(g.STAIR_CURTAIN['panel_w'])} × {n(g.STAIR_CURTAIN['drop'])} each", "66–72", sup("ceiltrack", "ohspencil")),   # v78; v81 two sides
+        ("A curtain round the foot of the stairs", "Under the bulkhead over the bottom step, and along the open side", f"tracks {n(g.STAIR_CURTAIN['len'])} and {n(g.STAIR_CURTAIN['side_len'])}; a pair, {n(g.STAIR_CURTAIN['panel_w'])} × {n(g.STAIR_CURTAIN['drop'])} each", "66–72", sup("ceiltrack", "ohspencil")),   # v81 two sides
         ("Easy-care plants (Look: Plants)", "The stand and the sill", "snake plants and pothos in 12 cm pots", "9–15 each", sup("snakeplant")),
         ("One pot finish for all (Look: Pots)", "The stand, the sill, the shelf", "about 23 pots, 12–24 cm", "3–8 each", sup("persillade")),
         ("Self-watering inserts", "The stand's bigger pots", "15 across, 1.2 litres, in a 16–17 pot", "7 each", sup("elhoinsert")),
-        ("The green corner sofa bed (Room, The sofa)", "The sofa's corner", f"{n(g.SOFABED['w'])} × {n(g.SOFABED['sec_d'])} × {n(g.SOFABED['h'])}", "700–950", sup("amelia")),   # V4 (N152)
+        ("The green corner sofa bed (Room, The sofa)", "The sofa's corner", f"{n(g.SOFABED['w'])} × {n(g.SOFABED['sec_d'])} × {n(g.SOFABED['h'])}", "700–950", sup("amelia")),
         (f"Decor to try ({len(deco)} pieces)", "Round the room", "typical shop sizes", f"{dlo:,}–{dhi:,} together", ""),
         (f"Small ideas ({len(ideas.idea_options())})", "Round the room", "drawn to the room", f"{ilo:,}–{ihi:,} together", ""),
     ]
     tr = "".join(f"<tr><td>{a}{s}</td><td>{b}</td><td>{c}</td><td class='num'>{d}</td></tr>" for a, b, c, d, s in rows)
     return ("<p>Not in the plan or the costs. Each one is a switch in the 3D room (Room, Try options); ask for a build by name.</p>"
             f"<table class='tight'><tr><th>Option</th><th>Where</th><th>Size (cm)</th><th class='num'>About £</th></tr>{tr}</table>"
-            f"<p class='note'>Will the sofa bed go in? {fit.sofabed_fit_line()}.</p>")   # V4 (N152)
+            f"<p class='note'>Will the sofa bed go in? {fit.sofabed_fit_line()}.</p>")
 
 
 OPT_OWN = {"barcase", "bartrolley", "barside", "cotswoldbasket", "liftcoffee", "windowseat", "hallbench", "wardrobe", "overdoor", "radshelf", "seatdrawers",
@@ -386,7 +386,7 @@ def cost_overview_html():
     """v32: every thing to buy, by piece, a short name and its estimate (costs.py), the subtotals and the total."""
     import costs
     ov = costs.overview(TRACK)
-    tabs = []   # v44: one small table per piece, two columns in print
+    tabs = []   # one small table per piece, two columns in print
     for p, lo, hi, items in ov:
         tabs.append(f"<table class='tight cost'><tr class='total'><td colspan='2'>{p}</td><td class='num'>£{money(lo, hi)}</td></tr>"
                     + "".join(f"<tr><td class='num'>{costs.qty(q)}</td><td>{nm}</td><td class='num'>£{money(a, b)}</td></tr>" for q, nm, a, b in items) + "</table>")
@@ -601,7 +601,7 @@ def steps():
                  "Network stage 2: plug each Cat6 run into its Deco, check Deco B and C show \"Ethernet\", and give the Series X and PC high priority.",
                  "Label both outlets of the double socket and each HDMI switch input; set the sub and rear levels from the sofa."],
              check="Everything on the network's \"done when\" list, and every source plays through the soundbar."),
-        # v41: the client's picks (geometry.FIRM) get their own step: they were in the buy list with no build
+        # the client's picks (geometry.FIRM) get their own step: they were in the buy list with no build
         dict(n=14, part=["Your picks"], title="Your picks: " + ("the C-table, " if CT_IN else "") + "the bar, " + ("the record table, " if RT_IN else "the lift-top coffee table, " if LC_IN else "") + "the shelves and cabinets", who="You + a helper", time="1–2 days", buy=[], see=[("dining", "The bar")],
              do=[*([f"The C-table: from the second oak board, a top {n(CT['top'][0])} × {n(CT['top'][1])}, an upright {n(CT['upright'][0])} × {n(CT['upright'][1])} and a foot {n(CT['foot'][0])} × {n(CT['foot'][1])}; glue and screw the upright into the top's and the foot's outer edges with 40 mm screws, round the corners, oil it; screw the steel plate under the foot, felt under that."] if CT_IN else []),
                  f"The bar: scribe its ply cupboard ({n(G.BAR_BUILT['w'])} × {n(G.BAR_BUILT['d'])} × {n(G.BAR_BUILT['counter'] - G.BAR_BUILT['top_t'])} on a {n(G.BAR_BUILT['plinth'])} plinth) between the cabinet and your shelf's end, keeping the 10 cm gap clear; fix it to the wall and the cabinet, then the counter and the ENHET frame over it, its bottom at {n(G.BAR_BUILT['enhet_y0'])}.",
@@ -615,18 +615,18 @@ def steps():
 
 DIAGRAMS = {"front": "front", "section": "section", "drawer_layouts": "drawer_layouts", "game_drawer": "game_drawer", "drawer": "drawer",
             "storage": "storage", "joints": "joints", "pc_shelf": "pc_shelf", "seating": "seating",
-            "av": "av", "power": "power", "network": "network", "routes": "routes", "optc_halves": "option_c_halves",   # v27
-            "cab_carcass": "cab_carcass", "cab_section": "cab_section", "cab_elevation": "cab_elevation", "cab_plan": "cab_plan"}   # v30: the compact cabinet
+            "av": "av", "power": "power", "network": "network", "routes": "routes", "optc_halves": "option_c_halves",
+            "cab_carcass": "cab_carcass", "cab_section": "cab_section", "cab_elevation": "cab_elevation", "cab_plan": "cab_plan"}   # the compact cabinet
 
 
-# v17: the build guide PDF stands alone. Each cut-list part belongs to one step (matched on the start of its name),
+# the build guide PDF stands alone. Each cut-list part belongs to one step (matched on the start of its name),
 # and each step's "see" link becomes the picture it pointed to in the plan.
 CUT_STEP = {"Uprights": 9, "High shelf": 9, "Series X shelf": 9, "Record ledge": 9, "“Now playing”": 9, "Wedges": 9, "Ledge lips": 9,
             "Side-wall run": 10, "Keyboard tray": 10, "Concealed brackets": 10, "Plinth drawer and keyboard": 8,
             "Worktop": 7, "Face frame": 6, "Bay 3 sides": 6, "Bay 3 top": 6, "Plinth rails": 6, "Plinth cross": 6,
             "Dining": 11, "Table top": 11, "Breadboard": 11, "Gate": 11, "Turn buttons": 11, "Häfele": 11, "Lift-off": 11, "Flip-top": 11,
             "Cabinet": 11, "Table halves": 11, "Apron": 11, "Table legs": 11, "Hinge rail": 11, "Piano": 11, "Leg brackets": 11, "Tabletop": 11, "Drawer box": 11,
-            "Door stops": 11, "Door hinges": 11, "Catches, magnets": 11, "Wall brackets (the cabinet)": 11}   # v27; v30: the compact cabinet's rows
+            "Door stops": 11, "Door hinges": 11, "Catches, magnets": 11, "Wall brackets (the cabinet)": 11}   # v30: the compact cabinet's rows
 
 
 def steps_table_html():
@@ -689,7 +689,7 @@ def cuts():
             ("“Now playing” ledge", f"{n(g.NOW_LEDGE['x'][1] - g.NOW_LEDGE['x'][0])} × 7 × 2.4, lip 1.5", "1", "Left of the window at 104, over the vinyl stand, two concealed brackets (V3.14)", "Media wall"),
             ("Follower blocks · Xbox One lift block", "19 × 12 × 2 · 15 × 12 × 2", "2 · 1", "Offcuts, felted underneath", "Media wall"),
             ("Wedges · pegs · dowels", "6 × 3, tapering · 10 mm dowel, 5 long · 10 mm dowel", "2 + spares · 6 + 6 · 8", "Glued", "Media wall"),
-            # v27: the dining cabinet's table (geometry.OPTC, the same in v30's compact cabinet): the halves, aprons and legs in solid oak
+            # the dining cabinet's table (geometry.OPTC, the same in v30's compact cabinet): the halves, aprons and legs in solid oak
             ("Table halves, centres", f"{n(G.OPTC['top'][1] - 14 + 5)} × {n(G.OPTC['top'][0])} × {n(G.OPTC['top'][2])}", "2", f"Edge-glued staves: {n(G.OPTC['top'][1] - 14)} between the shoulders, plus a 2.5 tongue each end", "Dining table"),
             ("Breadboard ends", f"{n(G.OPTC['top'][0])} × 7 × {n(G.OPTC['top'][2])}", "4", "Pegged with three 10 mm pegs each, in slotted holes", "Dining table"),
             ("Apron rails", f"outer half {n(G.OPTC['top'][1] - 6)} and {n(G.OPTC['top'][0] - 12)} · inner half {n(G.OPTC['top'][1] - 7.6)} and {n(G.OPTC['top'][0] - 12)}, all × {n(G.OPTC['apron'])} × 2",
@@ -698,7 +698,7 @@ def cuts():
             ("Hinge rail", f"{n(K['bay_t'])} × {n(K['rail_x'][1] - K['rail_x'][0])} × 7", "1", f"Across the table box, its top at {n(K['pivot'][1])}, its front {n(K['pads'])} behind the door's back (the cloth bag hangs past it); the table's piano hinge {n(K['pivot'][0] - K['rail_x'][0])} back from its front", "Dining table"),
             ("Door stops (the cabinet)", "8 × 2.5 × 1.2", "2", "Under each box's top, behind its door's free edge; a magnetic catch let into each", "Dining table"),
         ]),
-        # v30: the compact cabinet (geometry.CAB): two boxes side by side, the doors inset between each box's top and floor
+        # the compact cabinet (geometry.CAB): two boxes side by side, the doors inset between each box's top and floor
         ("Oak-faced ply, 18 mm (the dining cabinet and the bar)", "Ask the merchant to cut it to size and edge the visible edges with oak lipping", [
             ("Cabinet ends", f"{n(K['h'])} × {n(K['d'])}", "4", "Full height and depth, two for each box; the doors sit between them", "Dining table"),
             ("Cabinet tops · floors", f"{n(K['bay_t'])} × {n(K['d'])} · {n(K['bay_c'])} × {n(K['d'])}", "2 · 2", f"One of each per box, between its ends; the floors' top faces at {n(K['plinth'])}", "Dining table"),
@@ -861,7 +861,7 @@ def buy_first_html():
             f"<table class='tight'><tr><th>Piece</th><th>How</th><th>What</th></tr>{tr}</table>")
 
 
-CT = ideas.ctable_parts()   # v43: the C-table's parts
+CT = ideas.ctable_parts()   # the C-table's parts
 
 
 def _plan(deck=False):
@@ -874,7 +874,7 @@ def _plan(deck=False):
     css = (HERE / "doc.css").read_text()
     s = G.summary()
     g = G
-    sup = lambda *k: "<sup>" + ",".join(str(fit.ORDER.index(x) + 1) for x in k) + "</sup>"   # v34: the fit proof's source numbers
+    sup = lambda *k: "<sup>" + ",".join(str(fit.ORDER.index(x) + 1) for x in k) + "</sup>"   # the fit proof's source numbers
     RT_PAGE = (f"""<h3>The record table</h3>
 <p>Your coffee table's 90 × 50, from two IKEA KALLAX{sup("kallax")} on their backs: two bins of LPs, spine-up, about {g.RECORD_TABLE["per_bin"]} in each. An oak lid lifts on a piano hinge along the TV side; it rolls on castors. {n(g.RECORD_TABLE["h"])} high.</p>
 <figure class="render">{img("render_v39_3d_sg_recordtable.png", "The record table with its lid up")}
@@ -885,7 +885,7 @@ def _plan(deck=False):
 <li><b>The lid:</b> the oak cut to 90 × 50, corners rounded, oiled; hinged to the TV side's top edge, 3.5 over each end; a stay each end, stopping at about 80°.</li>
 <li><b>Check:</b> loaded, about {g.RECORD_TABLE["kg"]} kg; the castors take 200. The records stand on the ply, not the KALLAX shelves.</li>
 </ul>
-""" if RT_IN else "")   # V3.74: only while it's in the plan
+""" if RT_IN else "")   # only while it's in the plan
     CT_PAGE = (f"""<h3>The C-table</h3>
 <p>At the sofa's open end: an oak top {n(CT["top"][0])} × {n(CT["top"][1])} at {n(ideas.CTABLE["top"])}, reaching {n(ideas.CTABLE["over"])} over the seat. Your sofa sits on the floor, so no foot can slide under it as a bought one's does{sup("ctablebuy")}; a 6 mm steel plate{sup("plazcutz")} weighs its foot down instead. It holds about {ideas.ctable_tip_kg()} kg on its far edge{sup("oakdensity")}. About £8–15.</p>
 <ul>
@@ -893,7 +893,7 @@ def _plan(deck=False):
 <li><b>Make:</b> glue and screw the upright to the top's and the foot's outer edges (three 40 mm screws each, plugged); round the corners; hardwax oil. Screw the plate under the foot, felt under the plate.</li>
 <li><b>Check:</b> it stands square; with a full mug on the far edge it doesn't rock.</li>
 </ul>
-""" if CT_IN else "")   # V3.74: only while it's in the plan
+""" if CT_IN else "")   # only while it's in the plan
     html = f"""<!doctype html><html><head><meta charset="utf-8"><title>Home Network &amp; Media Wall Plan</title>
 <style>{css}</style></head><body>
 
@@ -1298,18 +1298,18 @@ def _plan(deck=False):
     if not deck:
         html = concise(html)
     DECK = False
-    html = tidy.strip_versions(html).replace("<!--keep-->", "").replace("<!--/keep-->", "")   # v24: no round markers in the text
+    html = tidy.strip_versions(html).replace("<!--keep-->", "").replace("<!--/keep-->", "")   # no round markers in the text
     return html, tl, th, c, css
 
 
-# v42 (client: "optimise PDFs in there to be more concise for what I need"): the plan PDF drops what the build guide now carries (how
+# (client: "optimise PDFs in there to be more concise for what I need"): the plan PDF drops what the build guide now carries (how
 # each thing's built, the cut lists, the wiring, the order of work) and the long reference pages; the plan page keeps them all
 PDF_DROP = ("Measuring sheet", "Console sizes", "The drawer layouts", "The game drawer", "How bay 3 works", "Storage options, to scale",
             "How it's built", "Joinery cut list", "Four lighting presets", "Cable routes", "The wiring plan", "Sound layout",
             "Buy and adapt first", "The order of work", "By phase",
-            "Electrics: your own job", "The sub in the media wall", "What it costs, piece by piece")   # v44: section 11 has the costs by piece; the guide's chapter B has the electrics; the sub's detail is on the page
-PDF_DROP4 = ("What each part does", "Stage 1", "Stage 2", "Socket by socket")   # v44: the network set-up and the sockets are the guide's chapters A and B
-PDF_BREAK = ("2 · ", "3 · ", "5 · ", "9 · ", "11 · ")   # v44: a new page only for these; the rest follow on
+            "Electrics: your own job", "The sub in the media wall", "What it costs, piece by piece")   # section 11 has the costs by piece; the guide's chapter B has the electrics; the sub's detail is on the page
+PDF_DROP4 = ("What each part does", "Stage 1", "Stage 2", "Socket by socket")   # the network set-up and the sockets are the guide's chapters A and B
+PDF_BREAK = ("2 · ", "3 · ", "5 · ", "9 · ", "11 · ")   # a new page only for these; the rest follow on
 
 
 def concise(html):
@@ -1319,7 +1319,7 @@ def concise(html):
         return "" if title.startswith(PDF_DROP) else m.group(0)
     html = re.sub(r"(<h3[^>]*>(.*?)</h3>.*?)(?=<h[23][ >]|</body>)", drop, html, flags=re.S)
     html = re.sub(r"(<h4[^>]*>(.*?)</h4>.*?)(?=<h[234][ >]|</body>)", lambda m: "" if re.sub(r"<[^>]+>", "", m.group(2)).startswith(PDF_DROP4) else m.group(0), html, flags=re.S)
-    html = re.sub(r'<div class="why"><b>[^<]*looked over again.*?</ul></div>', "", html, flags=re.S)   # v44: reviews, on the page
+    html = re.sub(r'<div class="why"><b>[^<]*looked over again.*?</ul></div>', "", html, flags=re.S)   # reviews, on the page
     html = re.sub(r'<h2 class="pb">(?!(?:' + "|".join(map(re.escape, PDF_BREAK)) + '))', "<h2>", html)
     html = re.sub(r"<!--fit-->.*?<!--/fit-->", lambda m: fit.summary_html(), html, flags=re.S)
     import re as _re
@@ -1415,9 +1415,9 @@ def pdf():
             pg.pdf(path=str(HERE.parent / "out" / out), format="A4", print_background=True, outline=True, tagged=True,
                    margin={"top": "16mm", "bottom": "18mm", "left": "18mm", "right": "18mm"},
                    display_header_footer=True, header_template="<div></div>", footer_template=footer(name))
-            # v46, client: "more optimised for viewing in mobile and pc": the same document on a phone-shaped page
+            # client: "more optimised for viewing in mobile and pc": the same document on a phone-shaped page
             pg.evaluate(PHONE_SHRINK_JS)
-            pg.evaluate(PHONE_LABEL_JS)      # v46.1: a wide table becomes a card per row, each value under its column's name
+            pg.evaluate(PHONE_LABEL_JS)      # a wide table becomes a card per row, each value under its column's name
             pg.add_style_tag(content="@page { size: 110mm 196mm; }" + PHONE_CSS)
             pg.wait_for_timeout(300)
             pg.pdf(path=str(HERE.parent / "out" / out.replace(".pdf", "_phone.pdf")), width="110mm", height="196mm", print_background=True, outline=True, tagged=True,

@@ -2,16 +2,12 @@
 group's path with its colour and size). The site check's phone path (393 x 852, Fast), its first picture's shaders too.
     python3 tools/draws.py [site dir]        needs the site built (tools/build.py) and THREE_LOCAL where jsDelivr is blocked
 Counts two frames (sum) against R3D.perf().calls (one frame): halve the tally."""
-import http.server, pathlib, socketserver, sys, threading, json
-from functools import partial
+import pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "_site").resolve()
 sys.path.insert(0, str(ROOT / "media-wall/src")); sys.path.insert(0, str(ROOT / "tools"))
 import pw, localcdn
-class Q(http.server.SimpleHTTPRequestHandler):
-    def log_message(self, *a): pass
-httpd = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Q, directory=str(SITE))); httpd.daemon_threads = True
-threading.Thread(target=httpd.serve_forever, daemon=True).start()
+httpd = localcdn.serve(SITE)
 COUNT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), gl = D.gl, rb = gl.renderBufferDirect.bind(gl);
   R3D.set({ view: "livstand" }); await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(3000);
   const tags = new Map(); for (const [k, g] of Object.entries(D.SUGG_G || {})) tags.set(g && g.isObject3D ? g : g && g.pivot, "sugg:" + k);

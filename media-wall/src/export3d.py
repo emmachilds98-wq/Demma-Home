@@ -20,13 +20,13 @@ URL_FILL = {"url(#glass)": "glass", "url(#art1)": "art", "url(#bayBack)": "#2a22
 
 
 
-def _house_draft():   # v54: the whole house, drafted from the client's corrected plans (house/house.py)
+def _house_draft():   # the whole house, drafted from the client's corrected plans (house/house.py)
     import sys, pathlib
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "house"))
     import house
     return house.draft(G.WINDOW_Z)
 
-# V2.67 (N15): a living-room photo scaled to its drawn texture's average (02_textures.js), so each part keeps its colour and only the
+# a living-room photo scaled to its drawn texture's average (02_textures.js), so each part keeps its colour and only the
 # grain, the weave and the pile are real. The oak's and the hessian's are their drawn textures' averages, measured; the carpets' are their fills
 TINT = {"lr_oak": (213.6, 202.1, 188.5), "lr_hessian": (200.5, 189.1, 166.6), "carpet_grey": G.CARPET_COL, "carpet": "#cdbfa8"}
 
@@ -37,46 +37,46 @@ def _tinted(f, want):
     im = Image.open(f).convert("RGB")
     want = ImageColor.getrgb(want) if isinstance(want, str) else want
     out = Image.merge("RGB", [b.point(lambda v, k=w / h: min(255, round(v * k))) for b, w, h in zip(im.split(), want, ImageStat.Stat(im).mean)])
-    buf = io.BytesIO(); out.save(buf, "JPEG", quality=78, optimize=True)   # V4.4 (N141): its source's own (76-78): 85 over a 76 made the oak 680 KB for nothing (was 85)
+    buf = io.BytesIO(); out.save(buf, "JPEG", quality=78, optimize=True)   # its source's own (76-78): 85 over a 76 made the oak 680 KB for nothing (was 85)
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def _house3():   # v58: the whole house built (house/model.py: walls, openings, floors, stairs, the roof), sizes deduced until measured
+def _house3():   # the whole house built (house/model.py: walls, openings, floors, stairs, the roof), sizes deduced until measured
     import sys, pathlib
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "house"))
     import model
     e = model.export()
-    import base64, json as _j                               # v70: the CC0 photo-textures (house/textures, made by build_textures.py), inline
+    import base64, json as _j                               # the CC0 photo-textures (house/textures, made by build_textures.py), inline
     td = pathlib.Path(model.__file__).resolve().parent / "textures"
     meta = _j.loads((td / "textures.json").read_text()) if (td / "textures.json").exists() else {}
     b64 = lambda f: "data:image/jpeg;base64," + base64.b64encode(f.read_bytes()).decode() if f.exists() else None
-    pic = lambda k, f: td / f"{k}_{f}.jpg" if (td / f"{k}_{f}.jpg").exists() or "like" not in meta[k] else td / f"{meta[k]['like']}_{f}.jpg"   # V2.81 (N32): a shared one
+    pic = lambda k, f: td / f"{k}_{f}.jpg" if (td / f"{k}_{f}.jpg").exists() or "like" not in meta[k] else td / f"{meta[k]['like']}_{f}.jpg"   # a shared one
     e["photo_tex"] = {k: dict(map=b64(pic(k, "map")), nor=b64(pic(k, "nor")), size=m["size"]) for k, m in meta.items()}
-    for k, t in e["photo_tex"].items():                     # V1.30 (U5): a roughness map where the shine varies (build_textures.ROUGH)
+    for k, t in e["photo_tex"].items():                     # a roughness map where the shine varies (build_textures.ROUGH)
         if pic(k, "rough").exists(): t["rough"] = b64(pic(k, "rough"))
-    for k, want in TINT.items():                            # V2.67 (N15): the living room's colour match, made here once (it was every pixel on the page's thread)
+    for k, want in TINT.items():                            # the living room's colour match, made here once (it was every pixel on the page's thread)
         if k in e["photo_tex"] and pic(k, "map").exists():
             e["photo_tex"][k]["map" if k.startswith("lr_") else "tmap"] = _tinted(pic(k, "map"), want)   # lr_: the living room's own
-    seen = {}                                               # V1.1: a picture two keys share (the carpets' pile) goes once; the other says "@key.map"
+    seen = {}                                               # a picture two keys share (the carpets' pile) goes once; the other says "@key.map"
     for k, t in e["photo_tex"].items():
         for f in ("map", "tmap", "nor", "rough"):
             if not t.get(f): continue
             if t[f] in seen: t[f] = "@" + seen[t[f]]
             else: seen[t[f]] = f"{k}.{f}"
-    from PIL import Image                                   # V1.9: what the 3D shows until the photos arrive: each one's size and mean colour
+    from PIL import Image                                   # what the 3D shows until the photos arrive: each one's size and mean colour
     avg = lambda f: "#%02x%02x%02x" % Image.open(f).convert("RGB").resize((1, 1), Image.Resampling.BOX).getpixel((0, 0))
     e["photo_meta"] = {k: dict(size=m["size"], map=pic(k, "map").exists(), nor=pic(k, "nor").exists(), tmap=bool(e["photo_tex"][k].get("tmap")),
                                avg=avg(pic(k, "map")) if pic(k, "map").exists() else None,
                                rough=round(Image.open(pic(k, "rough")).convert("L").resize((1, 1), Image.Resampling.BOX).getpixel((0, 0)) / 255, 3)
                                if pic(k, "rough").exists() else 0) for k, m in meta.items()}
-    # v71: each room's outline and floor level (the viewer's From above and On its own views cut the house to it)
+    # each room's outline and floor level (the viewer's From above and On its own views cut the house to it)
     e["rooms"] = {rid: [r["x0"], r["x1"], r["z0"], r["z1"], model.FLOOR_Y[r["floor"]]] for rid, r in model.room_sizes().items()}
     e["ceil"] = model.CEIL
-    # V2.5 (FINISHES_PLAN F2): each room's pieces by floor, for the palette's plan of the rooms (house/surfaces.py: the stairwell is the landing's)
+    # each room's pieces by floor, for the palette's plan of the rooms (house/surfaces.py: the stairwell is the landing's)
     import surfaces as _surf
     e["finish_rooms"] = sorted({rid for f in model.FLOOR_Y for rid, *_ in _surf.PIECES[f]})
     e["finish_pieces"] = {f: [[e["finish_rooms"].index(rid), x0, x1, z0, z1] for rid, x0, x1, z0, z1 in _surf.PIECES[f]] for f in model.FLOOR_Y}
-    def _floor_top(f, x0, x1, z0, z1):   # V2.7 (F4): the top of the floor a piece stands on (the garage's at the street's level), for a new floor laid on it
+    def _floor_top(f, x0, x1, z0, z1):   # the top of the floor a piece stands on (the garage's at the street's level), for a new floor laid on it
         cx, cz, best = (x0 + x1) / 2, (z0 + z1) / 2, None
         for G in e["floors"].values():
             for m, L in G["boxes"].items():
@@ -84,14 +84,14 @@ def _house3():   # v58: the whole house built (house/model.py: walls, openings, 
                 for b in L:
                     if b[0] <= cx <= b[3] and b[2] <= cz <= b[5] and abs(b[4] - model.FLOOR_Y[f]) <= 20: best = b[4] if best is None else max(best, b[4])
         return round(best if best is not None else model.FLOOR_Y[f], 1)
-    # V2.12 (F7): each room's surfaces' areas (m²), for what a choice takes: {room: {walls: {side: [m², finish]}, ceiling: m², floor: m²}}
+    # each room's surfaces' areas (m²), for what a choice takes: {room: {walls: {side: [m², finish]}, ceiling: m², floor: m²}}
     _br = _surf.by_room()
     e["finish_areas"] = {rid: dict(walls={w["side"]: [w["area"], w["finish"]] for w in s["walls"]}, ceiling=(s["ceiling"] or {}).get("area"), floor=(s["floor"] or {}).get("area"), fk=(s["floor"] or {}).get("finish"),   # N209: fk, the floor laid now
                               slope=(s["slope"] or {}).get("area")) for rid, s in _br.items() if rid != "living"}   # N214: its slopes
     e["finish_walls"] = {rid: s["faces"] for rid, s in _br.items() if s["faces"]}   # N214: each room's walls as built: [side, line from, to, along from, to, m²]
     _lw, _lc, _lf, _ln = _surf._living()   # N5 (REAL_PLAN R7): the living room's walls by name, for what its colours take
     e["finish_areas"]["living"] = dict(walls={k: [round(a / 1e4, 2), "living"] for k, a in _ln.items()}, ceiling=round(_lc / 1e4, 2), floor=round(_lf / 1e4, 2))
-    _cf = pathlib.Path(model.__file__).resolve().parent / "client_finishes.json"   # V2.11 (F6): the client's scheme, kept by pull_edits.py
+    _cf = pathlib.Path(model.__file__).resolve().parent / "client_finishes.json"   # the client's scheme, kept by pull_edits.py
     e["client_finishes"] = _j.loads(_cf.read_text()).get("rooms", {}) if _cf.exists() else {}
     _pf = _cf.parent / "plan_finishes.json"                                         # N199: the plan's scheme, under the client's own
     e["plan_finishes"] = {k: v for k, v in _j.loads(_pf.read_text()).items() if k in ("v", "rooms")} if _pf.exists() else {}
@@ -103,14 +103,14 @@ def _house3():   # v58: the whole house built (house/model.py: walls, openings, 
     import fit as fitsrc                                         # N242: each idea's real buys from the shops (house/data/N242_options.json)
     for i in e["storage"]:
         i["o"] = [opt_row(q) for q in fitsrc.opt_pieces() if i["id"] in q["spots"]]
-    e["plants"] = getattr(model.D, "PLANTS", [])                # V1.3: the gardens' plants (survey_data.PLANTS: where, how big, the source)
-    e["beyond"] = getattr(model.D, "BEYOND", None)               # V1.4: past the far fence (survey_data.BEYOND): the low building, the hill
-    e["garden"] = getattr(model.D, "BACK_GARDEN", None)          # V2.89 (N30): the back garden's lawn, path, borders and fences
-    e["things"] = getattr(model.D, "GARDEN_THINGS", [])          # V1.6: the table and chairs, next door's trampoline and sheds
-    st = e["floors"].get("street", {}).get("boxes", {})          # V1.6: next door's back lawns and fences, for the living room's window
+    e["plants"] = getattr(model.D, "PLANTS", [])                # the gardens' plants (survey_data.PLANTS: where, how big, the source)
+    e["beyond"] = getattr(model.D, "BEYOND", None)               # past the far fence (survey_data.BEYOND): the low building, the hill
+    e["garden"] = getattr(model.D, "BACK_GARDEN", None)          # the back garden's lawn, path, borders and fences
+    e["things"] = getattr(model.D, "GARDEN_THINGS", [])          # the table and chairs, next door's trampoline and sheds
+    st = e["floors"].get("street", {}).get("boxes", {})          # next door's back lawns and fences, for the living room's window
     lawn = model.D.LEVELS["lawn"]
     e["next_gardens"] = {k: [b for b in st.get(k, []) if b[1] <= lawn + 1 and b[4] <= lawn + 200] for k in ("lawn", "fence")}
-    import export_house as XH                                    # V1.50 (V1_PLAN phase 3): the pieces a tap can resize, as the house file has them
+    import export_house as XH                                    # the pieces a tap can resize, as the house file has them
     rbox = {r["id"]: r["box"] for r in XH.rooms()}
     e["items"] = {}
     for it in XH.items(e):
@@ -126,7 +126,7 @@ def _house3():   # v58: the whole house built (house/model.py: walls, openings, 
     e["fit"] = _fit(e)
     e.update(front=model.RO["s"], back=model.RO["n"], garage=[0.0, next(r["x1"] for r in model.rooms("ground") if r["id"] == "garage")], hall=[model.D.WALL_HALL, model.RO["w"]], drive=model.D.LEVELS["drive"], lawn=model.D.LEVELS["lawn"])
     # N280: the back garden as a place for Ideas (E: the lawn behind the house, clear of the back wall's path and the cordyline by the west fence)
-    e["yard"] = {"garden": [model.RO["e"] + 20, model.RO["w"] - 90, model.RO["n"] - 700, model.RO["n"] - 100, model.D.LEVELS["lawn"]]}   # V1.3: the ground beyond, at the street's and the garden's levels
+    e["yard"] = {"garden": [model.RO["e"] + 20, model.RO["w"] - 90, model.RO["n"] - 700, model.RO["n"] - 100, model.D.LEVELS["lawn"]]}   # the ground beyond, at the street's and the garden's levels
     return e
 
 def _fit(e):
@@ -219,22 +219,22 @@ def scene():
     state()
     fixed = []
     sk = ("#346650", "#3d7259", "#2b5643", "#2d5a46", "#3b6e56")
-    R.STAIRS_3D = True                                                                       # v38: the flight itself is built solid in 3D
+    R.STAIRS_3D = True                                                                       # the flight itself is built solid in 3D
     stairs = [i for i in encode(rec(R.west_end, sk)) if i[0] == "b" or i[2] != "#2c5643"]   # the stairs; the shell is built in 3D
     R.STAIRS_3D = False
-    for i in stairs:                                                                          # v26: flagged "s", so Look's oak finish leaves them be
+    for i in stairs:                                                                          # flagged "s", so Look's oak finish leaves them be
         i[-1] = (i[-1] or "") + "s"
     fixed += stairs
-    for fn in (R.high_shelf, R.tv, R.uprights, R.rz_shelf, R.worktop_items, R.wrap, R.wall_socket):   # v23: the sockets
+    for fn in (R.high_shelf, R.tv, R.uprights, R.rz_shelf, R.worktop_items, R.wrap, R.wall_socket):   # the sockets
         fixed += encode(rec(fn))
-    groups = {"fixed": fixed, "sofa": encode(rec(R.sofa_solid))}   # v19: the sofa is its own group, so edit mode can move it
+    groups = {"fixed": fixed, "sofa": encode(rec(R.sofa_solid))}   # the sofa is its own group, so edit mode can move it
     groups["unit_in"] = encode(rec(R.unit))
     state(game=30, rec_up=30, plinth=25, slim=30)
     groups["unit_out"] = encode(rec(R.unit))
     state()
     frames = encode(rec(R.breast_frames))
     groups["frames"] = frames
-    groups["now_ledge"] = encode(rec(R.now_playing))   # v16: with the table by the stairs, the breast's "now playing" ledge (v18: its own group)
+    groups["now_ledge"] = encode(rec(R.now_playing))   # with the table by the stairs, the breast's "now playing" ledge (v18: its own group)
 
     def bar(cx, cz, heads):
         return {"x": cx, "z": cz, "axis": G.BAR_AXIS, "heads": [{"dx": dx, "col": col, "stem": stem, "tgt": list(tgt)} for dx, col, stem, tgt in heads]}
@@ -253,35 +253,35 @@ def scene():
         "PAINTS": {k: {"hex": v[0], "name": v[1]} for k, v in R.PAINTS.items()},
         "BAR1": bar(G.PEND_X, G.PEND_Z, R.SPOT_HEADS), "BAR2": bar(G.BAR2_X, G.BAR2_Z, R.spot_heads2()),
         "LED_Y": G.CEIL - 0.6, "RZ": G.RZ, "HIGH_UNDER": G.HIGH_UNDER, "WORKTOP": G.WORKTOP,
-        # v15: the side run's front edge (for its LED strip), the soft furnishings and the stairs wall's things
+        # the side run's front edge (for its LED strip), the soft furnishings and the stairs wall's things
         "SIDE_RUN": {"under": G.LEDGE_TOP - G.SIDE_RUN_T,
                      "edge": [[round(G.side_run_depth(z), 2), z] for z in range(int(G.SIDE_RUN_Z[0]), int(G.SIDE_RUN_Z[1]) - 1, -4)]},
         "SOFA_CORD": G.SOFA_CORD, "CARPET": G.CARPET_COL, "RUG": {**G.RUG, "cols": G.RUG_COLS}, "CURTAIN": G.CURTAIN,
         "LIGHTBOX": G.LIGHTBOX, "LASER": G.LASER, "PIPE_BOX": G.PIPE_BOX, "PLANT_B": G.PLANT_B, "HAT_PEG": G.HAT_PEG, "HATS": G.HATS,
         "LAMP_BODY": G.LAMP_BODY, "LAMP_RGB": G.LAMP_HEADS_RGB,
     }
-    room_spec["OPTC"] = G.OPTC                 # v26: option C, the dining cabinet (v27: the plan) (built in the browser)
-    room_spec["CAB"] = G.CAB                   # v30: the compact dining cabinet, the plan (OPTC: the sliding one, the alternative)
-    room_spec["CAB80"] = G.CAB80   # v33: the more compact version, an 80-wide table
-    room_spec["CHAIR_PADDED"] = G.CHAIR_PADDED   # v33: the grey padded chairs, drawn at the table
-    room_spec["BESIDE"] = G.BESIDE             # v31: what could stand beside it
+    room_spec["OPTC"] = G.OPTC                 # option C, the dining cabinet (v27: the plan) (built in the browser)
+    room_spec["CAB"] = G.CAB                   # the compact dining cabinet, the plan (OPTC: the sliding one, the alternative)
+    room_spec["CAB80"] = G.CAB80   # the more compact version, an 80-wide table
+    room_spec["CHAIR_PADDED"] = G.CHAIR_PADDED   # the grey padded chairs, drawn at the table
+    room_spec["BESIDE"] = G.BESIDE             # what could stand beside it
     from build_doc import LABEL
-    room_spec["VERSION"] = LABEL             # v30: the plan's version, for the name of a picture saved from the 3D room
-    room_spec.update(REAR_SPK=G.REAR_SPK, REAR_STAND=G.REAR_STAND, REAR_SPOTS=G.REAR_SPOTS)   # v27: your rear speakers on their stands
+    room_spec["VERSION"] = LABEL             # the plan's version, for the name of a picture saved from the 3D room
+    room_spec.update(REAR_SPK=G.REAR_SPK, REAR_STAND=G.REAR_STAND, REAR_SPOTS=G.REAR_SPOTS)   # your rear speakers on their stands
     room_spec["CHAIR"] = G.CHAIR; room_spec["SOFA_POUF"] = G.SOFA_POUF
-    room_spec["OTTOMAN"] = G.OTTOMAN; room_spec["DRINKS"] = G.DRINKS   # v34: the storage ottoman; the drinks cabinet under the case
+    room_spec["OTTOMAN"] = G.OTTOMAN; room_spec["DRINKS"] = G.DRINKS   # the storage ottoman; the drinks cabinet under the case
     import fit as _fit
     room_spec["SHOP"] = [shop_row(q) for q in _fit.shop_pieces()]   # N219: the real pieces to swap or add (08_house_catalogue.js hcShop)
-    room_spec["SOFABED_IN"] = _fit.sofabed_fit_line()   # V4 (N152): will it go in (the doors' Measure rows)
-    room_spec["SOFABED"] = G.SOFABED; room_spec["LAMP_READ"] = G.LAMP_READ   # V3.73: the lamp's reading spot           # V3.71: the green corner sofa bed, to swap in for the sofa and ottoman
-    # v36: a third bar, the ottoman's games and cards, the blankets' basket, more storage, the plant shelf
+    room_spec["SOFABED_IN"] = _fit.sofabed_fit_line()   # will it go in (the doors' Measure rows)
+    room_spec["SOFABED"] = G.SOFABED; room_spec["LAMP_READ"] = G.LAMP_READ   # the lamp's reading spot           # the green corner sofa bed, to swap in for the sofa and ottoman
+    # a third bar, the ottoman's games and cards, the blankets' basket, more storage, the plant shelf
     for k in ("BAR_SIDE", "OTTO_GAMES", "GAME_BOX", "CARD_DECK", "THROW_FOLDED", "BLANKET_BASKET", "LIFT_COFFEE", "KUGGIS", "DOOR_SHELF", "SHELF_BOXES", "ARCHITRAVE",
-              "THROW_LONG", "BLANKET_COTSWOLD", "RECORD_TABLE", "KALLAX", "CEIL_DESIGNS"):   # v38: the better basket, the record table, the ceiling designs
+              "THROW_LONG", "BLANKET_COTSWOLD", "RECORD_TABLE", "KALLAX", "CEIL_DESIGNS"):   # the better basket, the record table, the ceiling designs
         room_spec[k] = getattr(G, k)
-    # v37: the built-in bar beside the cabinet, its glass rail, the shoe cabinets, the window corner's three, the alcove shelves, the
+    # the built-in bar beside the cabinet, its glass rail, the shoe cabinets, the window corner's three, the alcove shelves, the
     # wall cabinets, the step drawers, the over-door rail
     for k in ("BAR_BUILT", "BAR_RAIL", "BAR_GLASS_H", "TRONES", "CORNER", "WINDOW_SEAT", "HALL_BENCH", "WARDROBE", "ALCOVE_SHELVES", "EKET", "WALL_CABS",
-              "STAIR_DRAWERS", "OVERDOOR", "STAIR_CURTAIN", "FIRM", "ENHET", "PLANT_THROUGH_GAP", "RAD_SHELF", "SEAT_DRAWERS"):   # N241: the radiator shelf, the seat's drawers   # v38: FIRM, the client's plan
+              "STAIR_DRAWERS", "OVERDOOR", "STAIR_CURTAIN", "FIRM", "ENHET", "PLANT_THROUGH_GAP", "RAD_SHELF", "SEAT_DRAWERS"):   # N241: the radiator shelf, the seat's drawers   # FIRM, the client's plan
         room_spec[k] = getattr(G, k)
     return {"room": room_spec, "groups": groups}
 

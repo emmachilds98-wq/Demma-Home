@@ -8,12 +8,12 @@ const VIEWS = {
   hall:    { label: "Entrance hall", eye: [325, 165, 374], at: [372, 25, 110], fov: 68, box: [310, 398, 15, 225, 50, 416] },   // N170: down the hall from the front door's corner, the stairs down in view, the mirror at the edge
   garage:  { label: "Garage", eye: [272, 150, 488], at: [90, 70, 110], fov: 68, box: [8, 284, -10, 215, 52, 493] },          // from inside its door
   wc:      { label: "WC", eye: [390, -92, -141], at: [432, -168, -305], fov: 68, box: [380, 462, -255, -30, -304, -140] },      // from its door
-  bath:    { label: "Bathroom", eye: [300, 425, -50], at: [432, 335, -245], fov: 70, box: [288, 462, 275, 485, -282, -44] },   // v75/v76/v77: from its door (v77 in the corner)   // v65: from its door, as the client's photos
-  master:  { label: "Master bedroom", eye: [262, 428, 200], at: [20, 330, 300], fov: 82, box: [10, 266, 275, 485, 126, 494] },   // past the 1 m cupboard   // v63: from its door, the bed facing you
-  bed2:    { label: "Music room", eye: [44, 428, 30], at: [222, 318, -205], fov: 82, box: [12, 262, 275, 485, -280, 48] },   // bigger behind the master   // v66: the music room from over the day bed: the keyboard, the desk under the window, the guitars
-  office:  { label: "The office", eye: [298, 440, 282], at: [445, 340, 440], fov: 82, box: [290, 460, 275, 485, 282, 492] },   // 225 deep   // v61: bedroom 3 from its door, the new desk ahead
+  bath:    { label: "Bathroom", eye: [300, 425, -50], at: [432, 335, -245], fov: 70, box: [288, 462, 275, 485, -282, -44] },   // v75/v76/v77: from its door (v77 in the corner)   // from its door, as the client's photos
+  master:  { label: "Master bedroom", eye: [262, 428, 200], at: [20, 330, 300], fov: 82, box: [10, 266, 275, 485, 126, 494] },   // past the 1 m cupboard   // from its door, the bed facing you
+  bed2:    { label: "Music room", eye: [44, 428, 30], at: [222, 318, -205], fov: 82, box: [12, 262, 275, 485, -280, 48] },   // bigger behind the master   // the music room from over the day bed: the keyboard, the desk under the window, the guitars
+  office:  { label: "The office", eye: [298, 440, 282], at: [445, 340, 440], fov: 82, box: [290, 460, 275, 485, 282, 492] },   // 225 deep   // bedroom 3 from its door, the new desk ahead
   kitchen: { label: "The kitchen", eye: [222, -92, -298], at: [160, -135, 20], fov: 68, box: [8, 356, -245, -35, -300, 28] },   // where the client's wide photo was taken: the L, the fridge, the cubby, the door
-  house:   { label: "The whole house", eye: [-400, 1200, 1300], at: [230, 40, 40], fov: 50, above: true },   // from the front, the alley side   // v54: every floor and both gardens, a draft
+  house:   { label: "The whole house", eye: [-400, 1200, 1300], at: [230, 40, 40], fov: 50, above: true },   // from the front, the alley side   // every floor and both gardens, a draft
   // the window view moved to the window's middle, over the sofa's back (it stood behind your red lamp)
   window:  { label: "From the window", eye: [190, 192, -298], at: [214, 82, -10], fov: 68 },
   wall:    { label: "The media wall", eye: [140, 128, -285], at: [93, 108, 20], fov: 52 },
@@ -22,7 +22,7 @@ const VIEWS = {
   stairs:  { label: "From the stairs", eye: [438, 205, 4], at: [190, 70, -205], fov: 62 },
   dining:  { label: "The dining table", A: { eye: [250, 140, -262], at: [246, 88, 0] }, B: { eye: [250, 150, -150], at: [467, 112, -185] }, C: { eye: [196, 175, -232], at: [430, 78, -130] }, fov: 60 },   // back from the lamp
   unfold:  { label: "The table unfolding", C: { eye: [168, 200, -262], at: [392, 84, -138] }, eye: [168, 200, -262], at: [392, 84, -138], fov: 60 },   // "Watch it open", the whole table in view
-  chairs:  { label: "The chair cupboard", eye: [255, 200, -190], at: [460, 95, -262], C: { eye: [262, 170, -120], at: [462, 92, -200] }, fov: 54 },   // v20; v21 clear of the lamp; v30 the compact's chair bay
+  chairs:  { label: "The chair cupboard", eye: [255, 200, -190], at: [460, 95, -262], C: { eye: [262, 170, -120], at: [462, 92, -200] }, fov: 54 },   // clear of the lamp; v30 the compact's chair bay
   windowwall: { label: "Out of the window", eye: [236, 150, -70], at: [236, 120, -309], fov: 66 },   // for the ideas' stills
   breast:  { label: "The chimney breast", eye: [246, 140, -250], at: [246, 120, 0], fov: 54 },   // for the ideas' stills
   corner:  { label: "Left of the window", eye: [330, 140, -70], at: [392, 120, -309], fov: 56 },   // the vinyl stand, the ledge, the glass case
@@ -101,7 +101,7 @@ function polyNear(pts, u, w, r) {          // inside the outline, or within r of
   }
   return inside || d2 < r * r;
 }
-function hBlocked(x, y, z, r = EYE_R, all = false, head = true) {    // room cm; all: the floors not drawn too, and not the ceilings' skins (walking); head false: not the furnishings (V3.48)
+function hBlocked(x, y, z, r = EYE_R, all = false, head = true) {    // room cm; all: the floors not drawn too, and not the ceilings' skins (walking); head false: not the furnishings
   for (const S_ of Object.values(HSOLID)) {
     if (!S_.g || (!all && !shown(S_.g))) continue;
     const bx = !all ? S_.b : head ? S_.w : S_.wb, px = !all ? S_.p : head ? S_.pw : S_.pb;
@@ -135,7 +135,7 @@ const WALK = { keys: new Set(), stick: [0, 0], v: new THREE.Vector2(), feet: nul
 const walking = () => (GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand") && !GS.tween;   // and the living room's Be there
 /* the living room is drawn on its own (geometry.py), so a walk takes its walls, furniture and flight from that: in from the hall,
    round it, up its stairs to the landing and back */
-const LIV = () => R.HOUSE3.living;   // V1.44 (V1_PLAN phase 5): the living room's shell from the house file (house/model.py living_shell)
+const LIV = () => R.HOUSE3.living;   // the living room's shell from the house file (house/model.py living_shell)
 const FLIGHT = () => LIV().flight;
 const livSolids = () => livWalls().concat(livFurn());
 function livFurn() {                        // what stands in it (V3.48: only the head meets it on a walk)
@@ -227,7 +227,7 @@ const WALK_VIEW = { lower_landing: "kitchen", lower_stairs: "kitchen" };   // wa
 function walkRoom(x, feet, z) {             // walked into another room with its own view: be in it, where you stand
   const L = FLIGHT();
   // and only with your feet at its tread there: the flight climbs over the hall, and walking in the hall under it took you into the living room
-  if (x > L.x0 - 4 && x < L.x1 && z > L.z0 - 12 && z < L.zl1 && feet < 200 && feet > -60 && feet > L.r * Math.max(0, (z - L.z0) / L.g) - 45) {   // not from the kitchen under it   // V1.38: on the living room's flight: its room low down, the landing's view higher
+  if (x > L.x0 - 4 && x < L.x1 && z > L.z0 - 12 && z < L.zl1 && feet < 200 && feet > -60 && feet > L.r * Math.max(0, (z - L.z0) / L.g) - 45) {   // not from the kitchen under it   // on the living room's flight: its room low down, the landing's view higher
     const want = feet < 60 ? "livstand" : "landing"; if (want !== S.view) enterRoom(want); return; }
   const LB = LIV().box;
   if (x > LB[0] && x < LB[1] && z > LB[2] && z < LB[3] + 2 && feet < 120 && feet > -60) {   // in the living room (V1.53: not the kitchen under it)
@@ -272,7 +272,7 @@ function warmAt(key, go, back) {   // a visit off screen: go there, ask for the 
   let job = Promise.resolve(); const vis = [];
   try { go(); scene.traverseVisible(o => { if (o.isMesh) vis.push(o); }); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt); job = capWait(compileClipped(camera, true)); }
   finally { gl.setRenderTarget(was); back(); gl.shadowMap.needsUpdate = su; }
-  WARMP.set(key + S.quality, job); WARMB = job; job.then(() => { if (WARMB === job) WARMB = null; geoWarm(vis); });   // N103: then its shapes   // V3.23: the build's promise, so a room can wait for it
+  WARMP.set(key + S.quality, job); WARMB = job; job.then(() => { if (WARMB === job) WARMB = null; geoWarm(vis); });   // N103: then its shapes   // the build's promise, so a room can wait for it
   dirty(); return true;
 }
 /* where the browser builds shaders in parallel, a room picked before its shaders are ready is built first ("Opening ..." on a
@@ -334,7 +334,7 @@ function walkDoors(x, feet, z) {            // a shut door opens as you come up 
 function walkTick(dt) {
   if (!walking()) { WALK.feet = null; WALK.v.set(0, 0); return false; }
   if (!houseG && R.HOUSE && (WALK.keys.size || WALK.stick[0] || WALK.stick[1])) { buildHouse(); reshadow(); applyFloors(); }
-  outWalkSet();   // N310: the drive, the alley and the back garden to walk on   // V1.38: the living room opened on its own: the house to walk out into
+  outWalkSet();   // N310: the drive, the alley and the back garden to walk on   // the living room opened on its own: the house to walk out into
   const k = WALK.keys, f = (k.has("f") ? 1 : 0) - (k.has("b") ? 1 : 0) + WALK.stick[1], sd = (k.has("r") ? 1 : 0) - (k.has("l") ? 1 : 0) + WALK.stick[0];
   const want = new THREE.Vector2(sd, f); if (want.lengthSq() > 1) want.normalize();
   WALK.v.lerp(want, Math.min(1, dt * 12));   // eases in and out (V2.30: snappier, as a game's walk: was 8)
@@ -627,7 +627,7 @@ canvas.addEventListener("pointerdown", e => { if (e.pointerType === "touch") PIN
 canvas.addEventListener("pointermove", e => { if (!PINCH.has(e.pointerId)) return; PINCH.set(e.pointerId, [e.clientX, e.clientY]);
   if (pinch0 && PINCH.size === 2 && S.cam === "look" && (GS.RMODE === "stand" || S.view === "livstand")) { const [a, b] = [...PINCH.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d > 10) lens(pinch0[1] * pinch0[0] / d); } });
 ["pointerup", "pointercancel", "pointerleave"].forEach(t => canvas.addEventListener(t, e => { PINCH.delete(e.pointerId); if (PINCH.size < 2) pinch0 = null; }));
-["pointerdown", "pointermove", "keydown", "wheel"].forEach(t => root.addEventListener(t, e => { if (t !== "pointermove" || e.buttons) PRE.idleT = performance.now(); }, { passive: true, capture: true }));   // a mouse just moving over the room doesn't hold up the warm-up   // v35: the shader warm-up waits while you use the room
+["pointerdown", "pointermove", "keydown", "wheel"].forEach(t => root.addEventListener(t, e => { if (t !== "pointermove" || e.buttons) PRE.idleT = performance.now(); }, { passive: true, capture: true }));   // a mouse just moving over the room doesn't hold up the warm-up   // the shader warm-up waits while you use the room
 let padT = null;             // a move button held down keeps moving, in smaller steps
 const padStop = () => { if (padT) { if (padT.k) WALK.keys.delete(padT.k); clearTimeout(padT.t); clearInterval(padT.i); padT = null; } };
 root.addEventListener("pointerdown", e => {
@@ -663,16 +663,16 @@ function setView(name, instant, dur) {
   if (GS.RMODE !== "in") setRmode("in", true);                               // a new view starts in the room
   standLook(!!v.stand);                                                     // the living room's Be there looks round from where you stand
   let p = v[S.site] || v;
-  if (name === "house" && camera.aspect < 1.2 && !fitted) { const f = Math.min(0.95, 0.42 / camera.aspect) * 0.72 / freeFrame()[0];   // V2.74 (N18, left by N19): a tenth closer   // V2.46: and back by the share the buttons leave free (the roof was under the floors row)
+  if (name === "house" && camera.aspect < 1.2 && !fitted) { const f = Math.min(0.95, 0.42 / camera.aspect) * 0.72 / freeFrame()[0];   // a tenth closer   // and back by the share the buttons leave free (the roof was under the floors row)
       // a phone stands further back to take in every floor (V1.30: less far: the buttons take less room)
     p = { eye: p.at.map((a, i) => a + (p.eye[i] - a) * f), at: p.at }; }
   else if (name === "house" && !fitted) p = { eye: p.at.map((a, i) => a + (p.eye[i] - a) * 1.25), at: p.at };   // a computer a little further back, the roof clear of the rows
   flyTo(p.eye, p.at, v.fov, !!v.above, instant, dur);   // N170: each room its own lens (a floor of 82 bowed the small rooms)
   if (!houseG && R.HOUSE && HOUSEV(name)) { buildHouse(); reshadow(); }   // B6: built the first time (the living room starts without it)
   if (houseG) { houseG.visible = HOUSEV(name); view.visible = !v.above; applyFloors(); setAbove(!v.above); }   // the sky only from inside
-  if (wasHouse !== HOUSEV(name) && started) { applyLight(); sizeRenderer(); }   // V1: in the app the house is by day, its rooms as they are   // v58: the outside's daylight on or off; and the house's resolution
+  if (wasHouse !== HOUSEV(name) && started) { applyLight(); sizeRenderer(); }   // in the app the house is by day, its rooms as they are   // the outside's daylight on or off; and the house's resolution
   placeRoomLights();                                                        // the room's own lights, the sun's shadows over it
-  if (garden3d) garden3d.visible = HOUSEV(name) && !!S.hgarden;   // N310: in a room too, Gardens   // v64: in The whole house only when Gardens is on                             // v56: the garden ground only with the whole house (in the room's own views it read as a room clipped on) // v54: the whole house, a draft (the garden photo steps aside: the lawn and fences show it)
+  if (garden3d) garden3d.visible = HOUSEV(name) && !!S.hgarden;   // N310: in a room too, Gardens   // in The whole house only when Gardens is on                             // the garden ground only with the whole house (in the room's own views it read as a room clipped on) // the whole house, a draft (the garden photo steps aside: the lawn and fences show it)
   qsa("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
   syncRmode();                                                              // v78b: the living room's three too
   store.set(KEY, S); updateCaption(); brandPlace();

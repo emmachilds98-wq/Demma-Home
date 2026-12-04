@@ -27,7 +27,7 @@ def model():
 
 def zfight():
     code, out = sh(["zfight.py", "0"], HOUSE)
-    m = re.search(r"(\d+) pairs, (\d+) on the outside, (\d+) can be seen, (\d+) of them tied", out)   # V1.31 (U6): and none seen and tied
+    m = re.search(r"(\d+) pairs, (\d+) on the outside, (\d+) can be seen, (\d+) of them tied", out)   # and none seen and tied
     return bool(m) and m.group(2) == "0" and m.group(4) == "0", m.group(0) if m else out[-300:]
 
 
@@ -54,7 +54,7 @@ def repo():
     size = {f: (ROOT / f).stat().st_size for f in files if (ROOT / f).is_file()}
     big = [f for f, n in size.items() if n > 1.5 * 2 ** 20 and not f.startswith("media-wall/inputs/")]
     photos = sum(n for f, n in size.items() if f.startswith("media-wall/inputs/"))
-    # V1.36 (U11), the client: "clear the unwanted old data so we keep the repo under the max size": a budget for what's tracked and
+    # the client: "clear the unwanted old data so we keep the repo under the max size": a budget for what's tracked and
     # for git's history (GitHub asks repositories to stay under 1 GB; a shallow checkout counts what it has)
     hist = sum(int(l.split()[1]) for l in git("count-objects", "-v").splitlines() if l.split()[0] in ("size:", "size-pack:")) / 1024
     tracked = sum(size.values()) / 2 ** 20
@@ -80,19 +80,19 @@ def sizes():
     if not (SITE / "index.html").exists():
         return True, "no site built"
     mb = lambda f: f.stat().st_size / 1e6
-    tex = [f for f in SITE.glob("tex/*.jpg") if "_half." not in f.name]; half = [f for f in SITE.glob("tex/*_half.*.jpg")]; tj = next(SITE.glob("three.*.js"), None)   # V2.45: the photos, a file each
+    tex = [f for f in SITE.glob("tex/*.jpg") if "_half." not in f.name]; half = [f for f in SITE.glob("tex/*_half.*.jpg")]; tj = next(SITE.glob("three.*.js"), None)   # the photos, a file each
     k2 = list(SITE.glob("tex/*.ktx2"))   # N196: the colour photos as KTX2, fetched instead of their JPEGs where the chip takes them
     hj = json.loads((SITE / "data/house.json").read_text()) if (SITE / "data/house.json").exists() else {}
     msg = (f"page {mb(SITE / 'index.html'):.1f} MB, photos {sum(map(mb, tex)):.1f} MB in {len(tex)} files ({sum(map(mb, half)):.1f} MB at half size, {sum(map(mb, k2)):.1f} MB as KTX2), three.js " + (f"{mb(tj):.2f} MB own file" if tj else "from the CDN")
            + f", {len(hj.get('measure', []))} sizes to measure")
     bad = parts_parse()
-    # V3.02 (N45): every piece in the "Add a piece" catalogue names the fit.SOURCES row its size comes from
+    # every piece in the "Add a piece" catalogue names the fit.SOURCES row its size comes from
     sys.path.insert(0, str(SRC)); import fit
     refs = re.findall(r'^  (\w+): \{ n: "[^"]+".*?ref: "(\w+)"', (SRC / "room3d/08_house_catalogue.js").read_text(), re.M)
     cite = [f"catalogue {k}: no source {r}" for k, r in refs if r not in fit.SOURCES] + ([] if len(refs) >= 26 else [f"catalogue: {len(refs)} pieces cite a source"])
     shop = fit.shop_pieces() + fit.opt_pieces() + fit.cat_pieces()   # N219: each shop's piece its own row, with its size, price and page; N242: the storage ideas' buys; N243: the catalogue
     cite += [f"shop piece {q.get('name')}: no size, price or page" for q in shop if not (q.get("w") and q.get("d") and q.get("price") and str(q.get("url", "")).startswith("https://") and fit.shop_key(q) in fit.SOURCES)]
-    # V2.75 (N26): the speed budget's files (tools/perf_budget.json; the site check measures the paths): over it, the round fails
+    # the speed budget's files (tools/perf_budget.json; the site check measures the paths): over it, the round fails
     got = {"page_mb": mb(SITE / "index.html"), "three_mb": mb(tj) if tj else 0, "photos_mb": sum(map(mb, tex)), "half_mb": sum(map(mb, half)), "ktx2_mb": sum(map(mb, k2))}
     want = json.loads((ROOT / "tools/perf_budget.json").read_text())["files"]
     over = [f"{k} {got[k]:.2f} over {v}" for k, v in want.items() if got[k] > v]
@@ -164,6 +164,10 @@ def lean():
     add = [l[1:80] for l in d if l.startswith("+") and not l.startswith("+++") and len(l) > 201]
     if len(add) > sum(1 for l in d if l.startswith("-") and not l.startswith("---") and len(l) > 201):   # N329: no more long lines than main has
         unused += [f"more lines over 200 characters than main: {x}…" for x in add[:2]]
+    vt = lambda s: [l[1:80] for l in d if l.startswith(s) and not l.startswith(s * 3) and re.search(r"//\s*[Vv]\d+(?:\.\d+)?\b", l)]
+    newtag = vt("+")
+    if len(newtag) > len(vt("-")):   # N260: history goes in HISTORY and git, not a version tag at the head of a comment
+        unused += [f"a new version tag in a comment: {x}…" for x in newtag[:2]]
     msg = (f"the 3D {lines} lines, {com} of them comment ({100 * com / lines:.0f}%), {tail} with a comment after code, {tags} version tags,"
            f" {long_} over 200 characters; {len(cls)} page.css classes")
     return not unused, msg + (f"; nothing uses: {', '.join(unused[:12])}" if unused else ": every name, class and material used")
@@ -247,7 +251,7 @@ def main(argv):
     """python3 tools/checks.py [--quick | --only site,page,taps]"""
     quick = "--quick" in argv
     checks = [("model", model), ("flicker", zfight), ("clashes", clash), ("privacy", privacy), ("markers", markers), ("repo", repo), ("sizes", sizes), ("lean", lean), ("words", words), ("names", names), ("dbgnames", dbgnames)] + ([] if quick else [("site", site), ("features", features), ("hitch", hitch), ("page", qa), ("taps", taps)])
-    if "--only" in argv:                                         # V1.35 (U10): one or more by name (the workflow runs the browser checks side by side)
+    if "--only" in argv:                                         # one or more by name (the workflow runs the browser checks side by side)
         want = argv[argv.index("--only") + 1].split(",")
         checks = [c for c in [("model", model), ("flicker", zfight), ("clashes", clash), ("privacy", privacy), ("markers", markers), ("repo", repo), ("sizes", sizes), ("lean", lean), ("words", words), ("names", names), ("dbgnames", dbgnames), ("site", site), ("features", features), ("hitch", hitch), ("page", qa), ("taps", taps)] if c[0] in want]
     fails = 0

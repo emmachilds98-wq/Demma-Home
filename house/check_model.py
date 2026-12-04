@@ -84,17 +84,17 @@ check("front rooms full height", Mo.under_front(Mo.FRONT) >= Mo.FLOOR_Y["first"]
 
 # 9. v63: the client's two 1 m wardrobes in the alcove behind the airing cupboard
 W = D.MASTER["wardrobes"]
-have = next(r["x0"] for r in Mo.rooms("first") if r["id"] == "airing")      # v64: the alcove, fitted (survey_data.FIT)
+have = next(r["x0"] for r in Mo.rooms("first") if r["id"] == "airing")      # the alcove, fitted (survey_data.FIT)
 need = W["n"] * W["w"]
 check("master: the wardrobes fit the alcove", need <= have, f"they need {need:.0f}, the alcove (fitted) {have:.0f}: measure it to confirm")
 dep = next(r["z1"] for r in Mo.rooms("first") if r["id"] == "airing") - next(r["z0"] for r in Mo.rooms("first") if r["id"] == "master")
 # v78b, the client: the boiler cupboard's door "wider towards the bedroom 1": the cupboard 10 wider that way, so its end stands 10 past
 # the wardrobes' fronts (v65: "as deep as the kallax wardrobe and aligns with boiler cupboard"; measure which still holds)
-# v81, the client: the cupboard's door "to fit between the two bedrooms": the cupboard 15 wider again, its end 25 past them (measure)
-dep += D.AIRING["wall_master"]                                    # V1.20: its wall's face (in line with the wardrobes' fronts, the client)
+# the client: the cupboard's door "to fit between the two bedrooms": the cupboard 15 wider again, its end 25 past them (measure)
+dep += D.AIRING["wall_master"]                                    # its wall's face (in line with the wardrobes' fronts, the client)
 check("master: the wardrobes in the alcove, the boiler cupboard's end at most 25 past their fronts (client)", 0 <= dep - W["d"] <= 25,
       f"alcove {dep:.0f} deep (fitted), wardrobes {W['d']:.0f}: the cupboard's end {dep - W['d']:.0f} past their fronts")
-# v68: the master bedroom's storage for two; the office 2.25 m (the client)
+# the master bedroom's storage for two; the office 2.25 m (the client)
 MA = D.MASTER; bd = MA["bed"]; mrz = (next(r["z0"] for r in Mo.rooms("first") if r["id"] == "airing" or r["id"] == "master_b"), Mo.FRONT)
 sides = [s_ for s_ in MA["bedsides"] if s_[1] <= bd["z"][0] or s_[0] >= bd["z"][1]]
 check("master: a bedside each side of the bed", len(sides) == 2 and MA["bedsides"][0][1] <= bd["z"][0] and MA["bedsides"][1][0] >= bd["z"][1],
@@ -112,7 +112,7 @@ top = Mo.FLOOR_Y["first"] + MA["wardrobes"]["h"] + MA["wardrobes"]["top_boxes"]
 check("master: the boxes on the wardrobes under the ceiling", top <= Mo.FLOOR_Y["first"] + Mo.CEIL, f"to {top - Mo.FLOOR_Y['first']:.0f} of 235")
 b3 = next(r for r in Mo.rooms("first") if r["id"] == "bed3"); bw = next(p_ for p_ in D.OPENINGS if p_["id"] == "bed3_window")
 check("office: 2.25 m on the desk side (client)", abs(b3["z1"] - b3["z0"] - 225) < 1.5, f"{b3['z1'] - b3['z0']:.1f} (z {b3['z0']:.1f}–{b3['z1']:.1f})")
-fd = next(p_ for p_ in D.OPENINGS if p_["id"] == "front_door")   # V2.75, the client: "centered like the photo"
+fd = next(p_ for p_ in D.OPENINGS if p_["id"] == "front_door")   # the client: "centered like the photo"
 check("office: the window over the porch's middle (client, the front photo)", abs((bw["x"][0] + bw["x"][1]) / 2 - (fd["x"][0] + fd["x"][1]) / 2) < 1,
       f"the window's middle x {(bw['x'][0] + bw['x'][1]) / 2:.1f}, the porch's {(fd['x'][0] + fd['x'][1]) / 2:.1f}")
 check("office: the desk wall to wall", D.OFFICE["desk"]["z"][0] - b3["z0"] < 2 and b3["z1"] - D.OFFICE["desk"]["z"][1] < 2, f"z {D.OFFICE['desk']['z'][0]:.1f}–{D.OFFICE['desk']['z'][1]:.1f}")
@@ -121,34 +121,34 @@ ma = next(r for r in Mo.rooms("first") if r["id"] == "airing")
 check("master: past the alcove (the client's landing; the agent read 4.45)", 350 <= mr["z1"] - ma["z1"] <= 460, f"{mr['z1'] - ma['z1']:.0f} from the alcove's front to the front wall: smaller (client: 'rather wide')")
 b2_ = Mo.room_sizes()["bed2"]
 check("bedroom 2 bigger behind the master's wardrobes (client)", b2_["z1"] - b2_["z0"] > 350, f"{(b2_['x1'] - b2_['x0']) / 100:.2f} × {(b2_['z1'] - b2_['z0']) / 100:.2f} m at its longest (an L)")
-# V1.20: the client moved the wall between the bedrooms 25 into the master (V1.18, V1.20): with the wardrobes kept clear (their rule) the
+# the client moved the wall between the bedrooms 25 into the master (V1.18, V1.20): with the wardrobes kept clear (their rule) the
 # bed's side to the chest is the squeeze: a question for them (where the chest goes, the bedsides' size), not a fail
 gap_c = MA["chest"]["z"][0] - MA["bed"]["z"][1]
 check("master: a king bed (150 × 200) in its frame fits with 60 round it", MA["bed"]["z"][1] - MA["bed"]["z"][0] >= 160 and gap_c >= 60,
       f"the frame {MA['bed']['x'][1] - MA['bed']['x'][0]:.0f} × {MA['bed']['z'][1] - MA['bed']['z'][0]:.0f}" + ("" if gap_c >= 60 else f", {gap_c:.0f} to the chest: since the wall moved in (client), where does the chest go? (measure)"),
       warn=MA["bed"]["z"][1] - MA["bed"]["z"][0] >= 160 and gap_c >= 45)
-# v81, the client: the hall's radiator "shifted roughly half a meter to the left", its switch "above the rad slightly to the right between
+# the client: the hall's radiator "shifted roughly half a meter to the left", its switch "above the rad slightly to the right between
 # rad and shoe rack"; the bathroom's slope "actually cuts off and becomes straight again" (over the sink)
 Hh_ = D.HALL; rk_ = min(r_["z"][0] for r_ in Hh_["racks"] if r_["x"][0] < D.WALL_HALL + 10)
 check("hall: the radiator clear of the tall rack, its switch between them (client)", Hh_["radiator"]["z"][1] < Hh_["switch_z"] and Hh_["switch_z"] + 8.5 < rk_,
       f"radiator to {Hh_['radiator']['z'][1]:.0f}, switch {Hh_['switch_z']:.0f}–{Hh_['switch_z'] + 8.5:.0f}, the rack from {rk_:.0f}")
-# v82, their photo from the door: the slope stops at a beam across the room at the dormer's front; the dormer's ceiling at its underside
+# their photo from the door: the slope stops at a beam across the room at the dormer's front; the dormer's ceiling at its underside
 B_ = D.BATH; bw_ = next(p_ for p_ in D.OPENINGS if p_["id"] == "bath_window"); ms_ = B_["slope_y0"] + (B_["mirror"]["z"][0] - B_["box_z"]) * (B_["beam_y"] - B_["slope_y0"]) / (Mo.DORMER_BACK - B_["box_z"])
 check("bathroom: the slope up to the beam at the dormer's front, straight up from there; the dormer's ceiling over the window (client)",
       bw_["head"] + 5 <= B_["beam_y"] < Mo.CEIL - 10 and ms_ > B_["mirror"]["y"][1] + 5,
       f"the beam's underside {B_['beam_y']:.0f} (its face {Mo.CEIL - B_['beam_y']:.0f}), the window's head {bw_['head']:.0f}; over the mirror's far edge the slope at {ms_:.0f}")
-# v69, the client: the landing's doors in order from the bathroom corner
+# the client: the landing's doors in order from the bathroom corner
 L_ = next(r for r in Mo.rooms("first") if r["id"] == "landing"); dd = {d_["id"]: d_ for d_ in Mo.doors("first")}
 air_ = next(r for r in Mo.rooms("first") if r["id"] == "airing")
-AR_ = 6.0                                                          # v78: frame to frame (the model's architraves are 6 wide)
+AR_ = 6.0                                                          # frame to frame (the model's architraves are 6 wide)
 gaps = [dd["bed2_door"]["a"] - AR_ - L_["z0"], dd["airing_door"]["a"] - AR_ - (dd["bed2_door"]["b"] + AR_), dd["master_door"]["a"] - AR_ - (dd["airing_door"]["b"] + AR_)]
 endg = L_["z1"] - (dd["master_door"]["b"] + AR_)
-# V1.18: a standard door and out past the wardrobes' front (survey_data.AIRING). V1.8, the client: the cupboard out into both bedrooms, its end in the master at the wardrobes' front ("adjust as needed"): its door in
+# a standard door and out past the wardrobes' front (survey_data.AIRING). V1.8, the client: the cupboard out into both bedrooms, its end in the master at the wardrobes' front ("adjust as needed"): its door in
 # it, straight after bedroom 2's; the wall from it to the master's door plain (v81's frames meeting no longer holds)
 wf_ = next(r for r in Mo.rooms("first") if r["id"] == "master")["z0"] + D.MASTER["wardrobes"]["d"]
 check("landing: bedroom 2's door in the corner, the boiler cupboard's straight after it and within the cupboard, about 40 to the end (client)",
       gaps[0] <= 3 and 0 <= gaps[1] < 1 and gaps[2] >= 0 and air_["z0"] <= dd["airing_door"]["a"] and dd["airing_door"]["b"] <= air_["z1"]
-      and abs(air_["z1"] + D.AIRING["wall_master"] - wf_ - D.AIRING["into_master"]) < 1 and 25 <= endg <= 50,   # V1.18: out past the wardrobes' front
+      and abs(air_["z1"] + D.AIRING["wall_master"] - wf_ - D.AIRING["into_master"]) < 1 and 25 <= endg <= 50,   # out past the wardrobes' front
       f"gaps {', '.join(f'{g:.0f}' for g in gaps)}, the cupboard {air_['z1'] - air_['z0']:.0f}, {D.AIRING['into_master']:.1f} past the wardrobes' front, {endg:.0f} to the corridor's end")
 sw_ = D.SWITCHES_AT[("master_door", "landing")] + 4.25
 # v78b, the client: the master's door "slightly closer to the lightswitch": the switch stays, just right of the door's frame
@@ -158,20 +158,20 @@ check("landing: the master's switch just right of its frame, in the gap (client)
 for did, rid in (("bed2_door", "bed2"), ("airing_door", "airing"), ("master_door", "master_b")):
     r_ = next(r for r in Mo.rooms("first") if r["id"] == rid)
     n_ = next((r for r in Mo.rooms("first") if r["id"] == "bed2_1"), None)
-    if rid == "bed2" and n_ and abs(n_["z0"] - r_["z1"]) < 0.5:   # v75: with its door's nook (bed2_1) by the landing wall, if there is one
+    if rid == "bed2" and n_ and abs(n_["z0"] - r_["z1"]) < 0.5:   # with its door's nook (bed2_1) by the landing wall, if there is one
         r_ = dict(r_, z1=max(r_["z1"], n_["z1"]))
     check(f"landing: {did} opens into {rid}", r_["z0"] <= dd[did]["a"] and dd[did]["b"] <= r_["z1"], f"door {dd[did]['a']:.1f}–{dd[did]['b']:.1f}, the room {r_['z0']:.1f}–{r_['z1']:.1f}")
-# v77, the client's photos from the stairs and the office: the bathroom door in the corner beside bedroom 2's, the short wall the banister
+# the client's photos from the stairs and the office: the bathroom door in the corner beside bedroom 2's, the short wall the banister
 # ends at beside it, the stairwell open to the landing and a little further back than it (the bathroom's corner over the bottom step)
 rs_ = {r["id"]: r for r in Mo.rooms("first")}; bd_ = next(q for q in Mo.doors("first") if q["id"] == "bath_door")
 pier_ = rs_["landing"]["x1"] - (bd_["b"] + 6)
-# V2.24: the stairwell measured 85 wide (the client) leaves the short wall 18 (was 34, read off the photo with the door's 68 an estimate):
+# the stairwell measured 85 wide (the client) leaves the short wall 18 (was 34, read off the photo with the door's 68 an estimate):
 # the end post (8) must fit beside the door's frame; the door's width is in Measure
 check("landing: the bathroom door in the corner by bedroom 2's, the short wall beside it", 0 <= bd_["a"] - 6 - rs_["landing"]["x0"] <= 5 and D.LANDING["rail_x"][1] - D.LANDING["rail_x"][0] + 5 <= pier_ <= 50,
       f"{bd_['a'] - 6 - rs_['landing']['x0']:.1f} from the corner, the short wall {pier_:.1f}")
 check("landing: open to the stairwell, the stairwell from the bottom step", rs_["first_stairs"]["z0"] < rs_["landing"]["z0"] and rs_["first_stairs"]["z0"] == -41.0,
       f"the stairwell from {rs_['first_stairs']['z0']:.1f}, the landing from {rs_['landing']['z0']:.1f} (the living room's stair front -41)")
-# v69 (B7), the client: "only put in solutions that save or optimise space": nothing in a door's swing (each opens into its room)
+# the client: "only put in solutions that save or optimise space": nothing in a door's swing (each opens into its room)
 def _foot():
     MA_, Mu_, O_ = D.MASTER, D.MUSIC, D.OFFICE
     cb_ = Mu_["chairbed"]; kx_ = Mu_["kallax"]; dk_ = Mu_["desk"]
@@ -190,7 +190,7 @@ for did, pieces in _foot().items():
         swx, swz = (d_["a"], d_["b"]), (d_["line"] + 6, d_["line"] + 6 + w2)
     hit = [n for n, xr, zr in pieces if xr[0] < swx[1] and xr[1] > swx[0] and zr[0] < swz[1] and zr[1] > swz[0]]
     check(f"clear swing: {did}", not hit, ", ".join(hit) or f"x {swx[0]:.0f}–{swx[1]:.0f}, z {swz[0]:.0f}–{swz[1]:.0f} clear")
-# V1.26, the client: the bathroom door "hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door"
+# the client: the bathroom door "hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door"
 bd_ = next(q for q in Mo.doors("first") if q["id"] == "bath_door"); hb_ = Mo.hang("first", bd_, 1.75)
 lw_ = bd_["b"] - bd_["a"] - 1.6; edge_z = hb_["pivot"][2] + hb_["side"] * lw_ * _m.sin(_m.radians(abs(hb_["angle"])))
 bath_end = Mo.DM["face"] + Mo.DM["t"] + D.BATH["bath"]["l"]
@@ -198,10 +198,10 @@ check("bathroom: the door opens most of the way and stops on the bath (client)",
       f"open {abs(hb_['angle']):.0f}°, {D.BATH_DOOR_GAP:.0f} behind it; its edge to z {edge_z:.1f}, the bath's end {bath_end:.1f}")
 sq_ = next(r for r in Mo.rooms("lower") if r["id"] == "secret")
 check("secret room: square (client)", abs((sq_["x1"] - sq_["x0"]) - (sq_["z1"] - sq_["z0"])) < 1, f"{sq_['x1'] - sq_['x0']:.1f} × {sq_['z1'] - sq_['z0']:.1f}")
-# v70: "60 to pass" (the client: only things that save space): the main way through each furnished room
+# "60 to pass" (the client: only things that save space): the main way through each furnished room
 MA_, Mu_, O_ = D.MASTER, D.MUSIC, D.OFFICE
 mb_ = next(r for r in Mo.rooms("first") if r["id"] == "master_b"); b3_ = next(r for r in Mo.rooms("first") if r["id"] == "bed3")
-m1_ = next(r for r in Mo.rooms("first") if r["id"] == "master_1")   # v73: past the alcove the wall is 19 in
+m1_ = next(r for r in Mo.rooms("first") if r["id"] == "master_1")   # past the alcove the wall is 19 in
 foot_x = m1_["x1"] if MA_["bed"]["z"][1] > m1_["z0"] else mb_["x1"]
 ways = [("master: past the bed's foot to the window", foot_x - MA_["bed"]["x"][1]),
         ("master: from the wardrobes to the bedside", MA_["bedsides"][0][0] - (mz0 + MA_["wardrobes"]["d"])),
@@ -209,7 +209,7 @@ ways = [("master: past the bed's foot to the window", foot_x - MA_["bed"]["x"][1
         ("music room: past the chair-bed to the desk", 270.0 - Mu_["chairbed"]["x"][1]),
         ("office: from the chairs to the wall", O_["chair"][0] - 25 - b3_["x0"])]
 for n, w in ways:
-    own = n.startswith("master: past the bed's foot") or (n == "master: from the bed to the chest" and w >= 45)   # v73: the client's own bed in their own room: a question for them, not a fail (V1.20: the chest too, since the wall moved in)
+    own = n.startswith("master: past the bed's foot") or (n == "master: from the bed to the chest" and w >= 45)   # the client's own bed in their own room: a question for them, not a fail (V1.20: the chest too, since the wall moved in)
     check(f"60 to pass: {n}", w >= 60, f"{w:.0f} wide" + ("" if w >= 60 else ((": the wall moved in (client): where does the chest go? (measure)" if "chest" in n else ": the wall 19 in past the alcove (client): does the bed sit another way? (measure)") if own and w < 55 else ": tight, a person turns sideways (measure)")), warn=w >= 55 or own)
 # 10. v66: bedroom 2 as the music room: the day bed opens clear of the fixed pieces; the guitars and the amp move for a guest
 Mu = D.MUSIC; dk = Mu["desk"]; cb = Mu["chairbed"]; kx = Mu["kallax"]
@@ -233,16 +233,16 @@ headroom = Mo.headroom(Mu["amp"]["x"][0], Mu["amp"]["x"][1], (Mu["amp"]["z"][0] 
 check("music room: the amp fits in the corner", Mu["amp"]["h"] + 5 < headroom, f"{Mu['amp']['h']:.0f} high under a ceiling of {headroom:.0f}")
 check("music room: the Kallax in front of the low wall", kx["h"] <= D.BED2["low_wall"] and abs(kx["z0"] - D.BED2["block_z"]) < 1,
       f"{kx['h']:.0f} high against the {D.BED2['low_wall']:.0f} wall at z {D.BED2['block_z']:.1f}")
-# v68: the kitchen's left corner (the client)
+# the kitchen's left corner (the client)
 K_ = D.KITCHEN; kw = next(p_ for p_ in D.OPENINGS if p_["id"] == "kitchen_window"); dwp = next(p_ for p_ in K_["north"] if p_[0] == "dishwasher")
 check("kitchen: the dishwasher by the corner, the sink just left of it under the window (client)",
       K_["north"][0][0] == "corner" and K_["north"][1][0] == "dishwasher" and dwp[2] <= K_["sink"][0] < dwp[2] + 15 and kw["x"][0] <= K_["sink"][0] and K_["sink"][1] <= kw["x"][1],
       f"dishwasher x {dwp[1]}–{dwp[2]}, the sink {K_['sink'][0]}–{K_['sink'][1]}, the window {kw['x'][0]:.0f}–{kw['x'][1]:.0f}")
-# v66: the kitchen's cupboard in line with the fridge (the client)
+# the kitchen's cupboard in line with the fridge (the client)
 kc = next(r for r in Mo.rooms("lower") if r["id"] == "kitchen_cupboard")
 fr = next((a, b) for k_, a, b in D.KITCHEN["south"] if k_ == "fridge")
 check("kitchen: the cupboard in line with the fridge (client)", abs(kc["z0"] - (36.2 - 60.0)) < 1, f"its front at z {kc['z0']:.1f}, the fridge's at {36.2 - 60:.1f}")
-# v73, the client: the bar "in line across the wall", the boiler "in the corner next to the door above this table. it should not
+# the client: the bar "in line across the wall", the boiler "in the corner next to the door above this table. it should not
 # overlap the door", "no unit on left of washing machine"
 K_ = D.KITCHEN; kd_ = next(q for q in Mo.doors("lower") if q["id"] == "kitchen_door"); kr_ = next(r for r in Mo.rooms("lower") if r["id"] == "kitchen")
 check("kitchen: the bar flush on the door's wall (client)", abs(K_["bar"]["x"][1] - kr_["x1"]) < 0.5, f"its back at x {K_['bar']['x'][1]:.1f}, the wall {kr_['x1']:.1f}")
@@ -252,14 +252,14 @@ check("kitchen: the door's frame and swing clear the bar and the boiler", K_["ba
 lo_, hi_ = next(r for r in Mo.rooms("lower") if r["id"] == "lower_landing")["z0"], next(r for r in Mo.rooms("lower") if r["id"] == "lower_landing")["z1"]
 check("kitchen: the door opens onto the landing", lo_ <= kd_["a"] and kd_["b"] <= hi_ + 0.5, f"door {kd_['a']:.1f}–{kd_['b']:.1f}, the landing {lo_:.1f}–{hi_:.1f}")
 check("kitchen: the washing machine at the run's end (client: no unit left of it)", K_["north"][-1][0] == "washer", f"the run ends {K_['north'][-1][0]} at x {K_['north'][-1][2]:.0f}")
-# v73, the client: the back door "next to where that side board ends", the bar "a table along that whole wall", the boiler "on the corner
+# the client: the back door "next to where that side board ends", the bar "a table along that whole wall", the boiler "on the corner
 # of the room on the right end of the table if you're looking from the oven", the cupboards "flush with the wall bar around 5cm"
 OP_ = {o_["id"]: o_ for o_ in D.OPENINGS}; bd_, kw_ = OP_["back_door"], OP_["kitchen_window"]; wt_end = K_["north"][-1][2]
 check("kitchen: the back door next to the worktop's end, clear of the window and the bar", 0 <= bd_["x"][0] - wt_end <= 6 and bd_["x"][0] - kw_["x"][1] >= 5 and bd_["x"][1] <= K_["bar"]["x"][0],
       f"worktop to {wt_end}, door {bd_['x'][0]:.0f}–{bd_['x'][1]:.0f}, window to {kw_['x'][1]:.0f}, the bar from {K_['bar']['x'][0]:.1f}")
 check("kitchen: the bar along the whole wall, back wall to the door's frame", abs(K_["bar"]["z"][0] - kr_["z0"]) < 0.5 and 0 <= (kd_["a"] - 6) - K_["bar"]["z"][1] <= 3,
       f"z {K_['bar']['z'][0]:.1f} to {K_['bar']['z'][1]:.1f} ({K_['bar']['z'][1] - K_['bar']['z'][0]:.0f} long); the back wall {kr_['z0']:.1f}, the frame {kd_['a'] - 6:.1f}")
-# V3.03 (N44): the photo of 30 Oct has it about 28 out of the corner, its flue across into it
+# the photo of 30 Oct has it about 28 out of the corner, its flue across into it
 check("kitchen: the boiler by the back corner over the bar's far end", K_["boiler"]["z"][0] - kr_["z0"] <= 40 and K_["bar"]["z"][0] <= K_["boiler"]["z"][0],
       f"boiler z {K_['boiler']['z'][0]:.0f}–{K_['boiler']['z'][1]:.0f}")
 ek_ = [k for k, a, b in K_["east"]]; ci_ = ek_.index("cooker")
@@ -268,7 +268,7 @@ check("kitchen: one unit between the oven and the back corner, two to the front 
 check("kitchen: the wall cupboards: 2 left of the oven 5 from the wall, 3 right, 3 small towards the fridge (client)",
       wu_["east"][0][2] == 2 and abs(wu_["east"][0][0] - (kr_["z0"] + 5)) < 1 and wu_["east"][1][2] == 3 and wu_["south"][0][2] == 3,
       f"left {wu_['east'][0][0]}–{wu_['east'][0][1]} ×{wu_['east'][0][2]}, right {wu_['east'][1][0]}–{wu_['east'][1][1]} ×{wu_['east'][1][2]}, front ×{wu_['south'][0][2]}")
-# v66: the stairs and the hall line up with the living room's measured door and flight (the client)
+# the stairs and the hall line up with the living room's measured door and flight (the client)
 st = Mo.stair(); fs = next(r for r in Mo.rooms("first") if r["id"] == "first_stairs")
 check("stairs: the lower stairwell over the living room's flight; the first floor's stairwell 85 wide, the banister's posts 93 from the wall (the client measured)",
       st["x0"] == Gm.STAIR_X[0] and fs["x1"] - fs["x0"] == 85.0 and fs["x1"] - (D.LANDING["rail_x"][0] - 2) == 93.0,
@@ -276,7 +276,7 @@ check("stairs: the lower stairwell over the living room's flight; the first floo
 _top_tread = Gm.ALC_D - Gm.STAIR_D + 6 + (Gm.STAIR_N - 2) * Gm.STAIR_GOING
 _bed3 = next(r for r in Mo.rooms("first") if r["id"] == "landing_top")["z1"]
 check("stairs: 85 from the top tread to the office's wall (the client measured)", abs(_bed3 - _top_tread - 85) < 0.5, f"the top tread from z {_top_tread:.2f}, the wall at {_bed3:.1f}: {_bed3 - _top_tread:.1f}")
-# V2.24, the client: "bedroom 2 has a floating plugsocket": every socket on a wall's face, the room it serves on its side
+# the client: "bedroom 2 has a floating plugsocket": every socket on a wall's face, the room it serves on its side
 def _on_wall(f, axis, line, out, pos):
     for r in Mo.rooms(f):
         a0, a1, b0, b1 = (r["x0"], r["x1"], r["z0"], r["z1"]) if axis == "z" else (r["z0"], r["z1"], r["x0"], r["x1"])
@@ -299,12 +299,12 @@ check("entrance: a 240 L bin in the bin cupboard", b["w"] <= iw_, f"{iw_:.0f} wi
 import zfight
 ps = zfight.pairs()
 check("no flicker on the outside", not zfight.outside(ps), f"{len(zfight.outside(ps))} pairs on the outside faces, roof edges or street ({len(ps)} inside walls and floors, out of sight)")
-rk = Mo.depth_rank(); tied = [v for v in zfight.visible(ps) if rk.get(v[1][3]) == rk.get(v[1][5])]   # V1.31 (U6): seen and tied flickers
+rk = Mo.depth_rank(); tied = [v for v in zfight.visible(ps) if rk.get(v[1][3]) == rk.get(v[1][5])]   # seen and tied flickers
 check("no flicker that can be seen", not tied, f"{len(tied)} pairs seen and tied" + (": " + ", ".join(f"{k[3]}/{k[5]}" for _, k, _ in tied[:4]) if tied else " (model.depth_rank settles the rest)"))
 
 # --------------------------------------------------------------------- the drawings
 OUT = ROOT / "out"; OUT.mkdir(exist_ok=True)
-EV = ROOT / "evidence"; EV.mkdir(exist_ok=True)   # V1.36: only the overlays go here now (built, not kept)
+EV = ROOT / "evidence"; EV.mkdir(exist_ok=True)   # only the overlays go here now (built, not kept)
 for f in Mo.FLOOR_Y:
     rs = Mo.rooms(f); s = 0.8
     w, h = 560 * s, 900 * s
@@ -346,7 +346,7 @@ for f in Mo.FLOOR_Y:
     except Exception as e:                      # noqa: BLE001
         check(f"{f}: overlay drawn", False, str(e))
 
-# V1 (Phase 1): the house file: every named piece has an id, a name, a room that exists and a source; every open measurement a room
+# the house file: every named piece has an id, a name, a room that exists and a source; every open measurement a room
 import export_house as XH, re as _re
 _h = XH.house(); _rooms = {r["id"] for r in _h["rooms"]} | {"airing", "porch", "front_store_w", "front_store_e", "lower_store", "kitchen_cupboard"}
 _bad = [i["id"] for i in _h["items"] if not (_re.fullmatch(r"[a-z0-9_.]+", i["id"]) and i["name"] and i["src"] and i["room"] in _rooms)]
@@ -355,11 +355,11 @@ _dup = len(_h["items"]) - len({i["id"] for i in _h["items"]})
 check("house file: no two pieces share an id", not _dup, f"{_dup} repeated" if _dup else "all different")
 _need = [i["id"] for i in _h["items"] if i["kind"] in ("door", "window", "radiator") and i["room"] != "living" and not i.get("opening") and i["kind"] != "radiator"]
 check("house file: every door and window has its opening", not _need, ", ".join(_need) or "all")
-_mr = [m["id"] for m in _h["measure"] if m["room"] not in _rooms | {"garden"}]   # V2.89: the back garden is a place too
+_mr = [m["id"] for m in _h["measure"] if m["room"] not in _rooms | {"garden"}]   # the back garden is a place too
 check("house file: every open measurement is in a room", not _mr, ", ".join(_mr) or f"{len(_h['measure'])} rows")
 check("house file: the client's edits all applied", not _h["problems"], "; ".join(_h["problems"]) or "none waiting or all in")
 
-# V1.44 (V1_PLAN phase 5): the measured living room (model.living_shell) meets the house: its door is the hall's door, its flight runs
+# the measured living room (model.living_shell) meets the house: its door is the hall's door, its flight runs
 # under the first floor's stairwell, its top step reaches the first floor, and nothing of it stands over its ceiling (the rooms above)
 _L = Mo.living_shell(); _ld = next(d for d in Mo.doors("ground") if d["id"] == "living_door"); _fs = next(r for r in Mo.rooms("first") if r["id"] == "first_stairs")
 check("living room: its door is the hall's doorway", abs(_L["door"]["a"] - _ld["a"]) < 0.5 and abs(_L["door"]["b"] - _ld["b"]) < 0.5,
@@ -371,7 +371,7 @@ check("living room: its top step a step from the first floor", 0 <= Mo.FLOOR_Y["
 _hi = [q for q in _L["solids"] if q[4] > Mo.FLOOR_Y["first"] + 50 and q[0] < Mo.WIDTH - 1]
 check("living room: nothing of it over its ceiling (the first floor walks there)", not _hi, f"{len(_hi)} too high" if _hi else f'{len(_L["solids"])} solids, {len(_L["floors"])} floors')
 
-# V2.4 (docs/FINISHES_PLAN.md F1): every room's surfaces, each face in a room, and the areas fit the room (a ceiling and a floor about its
+# every room's surfaces, each face in a room, and the areas fit the room (a ceiling and a floor about its
 # outline's area; its walls about its outline's length times the ceiling's height)
 import surfaces as _S
 _sr, _sz = _S.by_room(), Mo.room_sizes()
@@ -389,7 +389,7 @@ for rid in _rooms:
     A = _area(rid)
     for k in ("floor", "ceiling"):
         if (rid, k) == ("lower_stairs", "ceiling"):
-            continue                                       # V2.93: the living room's flight's sloped underside (stair_soffit), a strip flat beside it
+            continue                                       # the living room's flight's sloped underside (stair_soffit), a strip flat beside it
         v = (_sr[rid].get(k) or {}).get("area")
         if v is not None and A > 0.2 and not (0.55 * A <= v <= 1.15 * A):
             _off.append(f"{rid} {k} {v} of {A:.2f}")

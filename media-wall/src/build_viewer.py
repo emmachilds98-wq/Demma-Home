@@ -11,14 +11,14 @@ from build_doc import TRACK, money, phase_totals, plan_sections, steps, GUIDE_TI
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent / "out"
-from build_doc import VERSION, LABEL   # v28: one version for the plan, the guide and the page (it had stuck at 26, so its PDF links broke)
-SITE = pathlib.Path(__import__("os").environ.get("DEMMA_SITE") or HERE.parents[1] / "_site")   # V1: everything a build makes for the site
-PAGES = "https://emmachilds98-wq.github.io/Demma-Home/"           # V1: main is built and published to GitHub Pages by the workflow
+from build_doc import VERSION, LABEL   # one version for the plan, the guide and the page (it had stuck at 26, so its PDF links broke)
+SITE = pathlib.Path(__import__("os").environ.get("DEMMA_SITE") or HERE.parents[1] / "_site")   # everything a build makes for the site
+PAGES = "https://emmachilds98-wq.github.io/Demma-Home/"           # main is built and published to GitHub Pages by the workflow
 GITHUB_OUT = PAGES + "media-wall/out/"
-LPS = G.ALL_LPS   # v19: 291, the wall's 191 and the vinyl stand's 100
+LPS = G.ALL_LPS   # 291, the wall's 191 and the vinyl stand's 100
 SINGLES = 2 * G.TRAY_SINGLES
 
-import room3d_page                 # v14: the room in 3D
+import room3d_page                 # the room in 3D
 from shot3d import SHOTS as SHOTS3D
 HAVE_ART = lambda k: (HERE / "art" / f"{k}.webp").exists()   # N336: the old stills kept are only those the PDFs use; a card without one shows its "in my room" button
 
@@ -27,15 +27,15 @@ def _plain(s):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s)).strip()
 
 
-# v25: rows whose words changed keep the id their old words made, so ticks and amounts saved against them still show
+# rows whose words changed keep the id their old words made, so ticks and amounts saved against them still show
 TRACK_KEEP_ID = {"Set up the smart bulbs in their app": "tdd8f66e8a569",
-                 # v29: the dining cabinet's rows reworded for the sliding doors; ticks and paid amounts stay
+                 # the dining cabinet's rows reworded for the sliding doors; ticks and paid amounts stay
                  "Solid oak for the table: two halves": "t8bc7f1b954e5", "The dining cabinet: oak-faced ply": "ta99476328449",
                  "Oak for the cabinet's hinge rail": "t660dd8fcee21", "The doors' sliding gear": "t551b3e289617",
                  "Build the dining cabinet: the carcass": "taae3dc4761a1", "One solid oak worktop, 300 × 62": "te9a6cd470663",
-                 # v30: the compact cabinet's rows; the sliding gear's row is gone (the doors' hinges are a new row)
+                 # the compact cabinet's rows; the sliding gear's row is gone (the doors' hinges are a new row)
                  "Build the dining cabinet: the two boxes": "taae3dc4761a1", "Open the table, level it at 76": "te78b64c0b588",
-                 # v31: the chairs' row names the beech FRÖSVI (the pads have their own row)
+                 # the chairs' row names the beech FRÖSVI (the pads have their own row)
                  "Folding chairs, IKEA FRÖSVI in solid beech": "tfcb4fc34fb91"}
 
 
@@ -474,7 +474,7 @@ def _drop_blocks(css, head):
         i = m + 1
 
 
-# v25: light only (no dark mode, no page looks); the v25 tokens and components go on the end
+# light only (no dark mode, no page looks); the v25 tokens and components go on the end
 STYLE_V25 = re.sub(r':root\[data-(?:theme="dark"|skin="[a-z]+")\][^{]*\{[^}]*\}', "", _drop_blocks(STYLE, "@media (prefers-color-scheme: dark)")).replace("</style>", (HERE / "page.css").read_text() + "</style>")
 
 
@@ -512,7 +512,7 @@ CAP3D = {"3d_room": "The whole room from above the window side, the window wall 
          "3d_beside_trolley": "Beside the cabinet, a slim trolley (VASAGLE, 20 deep) that pulls out for dinner to stand behind the window-side diners",
          "3d_beside_dresser": "Beside the cabinet, a low oak shelf in the cabinet's ply: plates on edge, glasses and bottles.",
          "3d_beside_rail": "Beside the cabinet, an oak blanket rail: five blankets over four oak rails, 12 off the wall.",
-         # v37: the bar built in beside the cabinet, the shoe cabinets, your black shelf's 10 cm gap, the red lamp's cap
+         # the bar built in beside the cabinet, the shoe cabinets, your black shelf's 10 cm gap, the red lamp's cap
          "3d_beside_bar": "Beside the cabinet, the bar built in: a cupboard for bottles, an oak counter at 90.",
          "3d_beside_bar_open": "The built-in bar open in the evening: its doors back, the bottles inside, glasses hanging from the rail",
          "3d_beside_shoes": "Beside the cabinet, two shoe cabinets (a suggestion): IKEA TRONES, 18 deep, behind the open table door's line",
@@ -526,9 +526,9 @@ CAP3D = {"3d_room": "The whole room from above the window side, the window wall 
          "3d_c80_plan": "Bird\u2019s eye, the more compact version open for six",
          "3d_look": "Look to try: walnut on every new oak piece, oak floorboards, your shelf in oak and white linen curtains."}
 import item_shots as IS
-import plan_ui as PU   # v33: one count, Decide, the shortlist, build day
+import plan_ui as PU   # one count, Decide, the shortlist, build day
 CAP3D.update({stem: {"idea": "Idea (not in the plan): ", "sugg": "Suggested: ", "add": "In Edit room's Add list: "}[kd] + t
-              for stem, kd, _k, t, _o in IS.items()})   # v32: a full render of every idea, suggestion and piece to add
+              for stem, kd, _k, t, _o in IS.items()})   # a full render of every idea, suggestion and piece to add
 
 
 def item_card(stem, kind, k, title, size, cost, why, where):
@@ -541,7 +541,7 @@ def item_card(stem, kind, k, title, size, cost, why, where):
     o["merge"] = True
     lab = "Add it to my room" if kind == "add" else "Show it in my room"
     addp = (f' <button type="button" class="btn addplan" data-short="{kind}:{k}" aria-pressed="false"><span class="ms" aria-hidden="true">add</span><span class="t">Add to plan</span></button>'
-            if kind in ("idea", "sugg") and cost else "")   # v33: the ideas shortlist
+            if kind in ("idea", "sugg") and cost else "")   # the ideas shortlist
     meta = " · ".join(x for x in (html.escape(size), f"about £{cost[0]}–{cost[1]}" if cost else "") if x)
     pic = f'<button type="button" class="g3d" data-full="{stem}"><img data-art="{stem}" alt="{html.escape(CAP3D[stem])}" loading="lazy"></button>' if HAVE_ART(stem) else ""
     return (f'<article class="opt" id="it-{kind}-{k}">{pic}'
@@ -553,7 +553,7 @@ def item_card(stem, kind, k, title, size, cost, why, where):
 def ideas_panel():
     """v17: the ideas for later (ideas.py), a card each. v32: every one has its own full render and is in the 3D room."""
     import ideas as I
-    cards = [item_card(f"3d_id_{k}", "idea", k, title, size, cost, why, where) for k, title, size, cost, why, where, _in3d in I.idea_options()]   # v43: the C-table is in the plan
+    cards = [item_card(f"3d_id_{k}", "idea", k, title, size, cost, why, where) for k, title, size, cost, why, where, _in3d in I.idea_options()]   # the C-table is in the plan
     lo, hi = I.low_high()
     return (f'<div class="qhead"><h2 class="ptitle">Ideas for later</h2><span class="caption">Suggestions only: not in the plan, the buy list or the costs</span></div>'
             f'<p class="caption">Each is off until you turn it on. All together about £{lo}–{hi}.</p>'
@@ -595,7 +595,7 @@ def decor_block():
             f'<div class="gallery">{figs}</div>{b}')
 
 
-# v44 (the design review): Build in one card per thing you make, the guide's chapters, each with Buy · Cut · Build tabs
+# Build in one card per thing you make, the guide's chapters, each with Buy · Cut · Build tabs
 def _tabs(key, panes):
     """[(label, html)] as a tab row and its panes, the first shown."""
     bt = "".join(f'<button type="button" role="tab" id="tb-{key}-{i}" aria-selected="{str(i == 0).lower()}" aria-controls="tp-{key}-{i}" data-tab="{lab.lower()}">{lab}</button>'
@@ -712,7 +712,7 @@ def _short_item(item):
     return html.escape(re.split(r"[:(]", t)[0].strip().rstrip(","))
 
 
-# v44: each cost piece's card in Build
+# each cost piece's card in Build
 HOW = {"The media wall": "mk-base", "The side wall and the PC": "mk-sidewall", "The dining cabinet": "mk-cabinet", "Left of the window": "mk-glasscase",
        "Lighting": "job-lighting", "Paint": "job-paint", "Network": "job-network", "Electrics (your own job)": "job-cables",
        "Power and cables": "job-cables", "TV, consoles and AV": "job-connect", "Vinyl kit": "job-connect"}
@@ -869,7 +869,7 @@ def uniq_svgs(html_):
 
 
 
-# V2.66 (N19), the client: "Review if any further improvements could be made on the way you land into the site ... minimise words":
+# the client: "Review if any further improvements could be made on the way you land into the site ... minimise words":
 # a cream first screen, the house's outline and a thin line filling, no words, until the first picture (the renderer's r3d-first);
 # then it fades and says demma-landed (the welcome waits for it). Automated browsers (the checks) skip it, unless ?landing
 LANDING_SVG = ('<svg viewBox="0 0 120 100" width="132" height="110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" '
@@ -957,7 +957,7 @@ def _ph(rows, *names):
     return f"£{money(lo, hi)}"
 
 
-# v25: the Plan sheet's chapters: (key, title, icon, hue, one line for the tile)
+# the Plan sheet's chapters: (key, title, icon, hue, one line for the tile)
 CHAPTERS = [("c-room", "The room", "home", 50, "Sizes, the door, the stairs, the window"),
             ("wall", "The media wall", "tv", 300, "Heights, the TV, the bays"),
             ("records", "Records & turntable", "album", 345, "LPs, crates, the vinyl stand"),
@@ -996,7 +996,7 @@ def chapter_facts(rows, fc, nfit):
                         f"Table <b>{g.CAB['len_open']:g} × {g.CAB['top'][0]:g}</b>: six in comfort, three a side", f"All <b>six</b> of your grey padded folding chairs inside it, folded 90 × 10 × 47",
                         f"Beside it, {g.BESIDE['len']:.0f} cm of wall: a mirror, a slim trolley or a low oak shelf (ideas)",
                         "Two hinged oak doors that turn right back; a linen shelf inside", f"Step 11 builds it, in {len(__import__('instructions').full()[11]['parts_full'])} stages", "Dining wall " + _ph(rows, "6 Dining wall"),
-                        f"Or the more compact version: an {g.CAB80['top'][0]:g}-wide table, {g.CAB80['len']:.1f} long, four chairs inside"),   # v27; v30: the compact cabinet; v33: the only table
+                        f"Or the more compact version: an {g.CAB80['top'][0]:g}-wide table, {g.CAB80['len']:.1f} long, four chairs inside"),   # v30: the compact cabinet; v33: the only table
         "paint": f'<ul class="facts">{paints}</ul>' + chips(*[f"<b>{n}</b> {html.escape(SC.COLOURS[k])}" for k, n, *_ in SC.SCENES])
                  + chips("Smart E14 bulbs in both bars, no dimmers", "Paint " + _ph(rows, "3 Paint"), "Lighting " + _ph(rows, "7 Lighting")),
         "network": chips("Virgin Hub 5 in modem mode", "Three Deco X1500s", "Two TL-SG108 switches", "Cat6 runs on step 3",
@@ -1069,13 +1069,13 @@ def _page(site=False):
             + "</li>" for r in items)
         when = f' · <a href="#build" data-go="build" data-step="{p["step"]}">before step {p["step"]}</a>' if p["step"] else ""
         cost = f"£{money(p['lo'], p['hi'])}" if p["hi"] else "jobs only"
-        if p["name"] == "6 Dining wall":   # v33: the buy list follows the pick (Decide)
+        if p["name"] == "6 Dining wall":   # the buy list follows the pick (Decide)
             lis = (f'<li class="picknote" data-picknote="cabw" hidden><span class="ms" aria-hidden="true">straighten</span><span>Your pick: the {G.CAB80["top"][0]:g}-wide table. The same rows with a little less oak and ply: '
                    f'the halves {G.CAB80["top"][0]:g} wide, the table box {G.CAB80["bay_t"]:g} inside, the cabinet {G.CAB80["len"]:.1f} long. Six chairs still to buy; four live inside.</span></li>'
                    + lis.replace("in Olive (or Honey or Ivory)", '<span data-pickpads>in Olive (or Honey or Ivory)</span>'))
         ph_html.append(f'<details class="phase" id="ph-{p["idx"]}" data-ph="{html.escape(p["name"])}"{" open" if p["idx"] == 0 else ""}><summary><span>{part_chip(PHASE_PART[p["name"]])} {html.escape(p["name"])}</span>'
                        f'<span class="pf"><span>{cost}{when}</span><span class="pd">0 of {len(items)} done</span></span></summary><ul class="items">{lis}</ul></details>')
-    places_html, STEP_CARD = piece_cards(rows)   # v46: the room by place, a card per piece
+    places_html, STEP_CARD = piece_cards(rows)   # the room by place, a card per piece
     places_html += project_places()   # N283: the room projects (the living room's design check first)
     step_cards = [
         f'<li class="step" id="step-{s["n"]}" data-s="{s["n"]}" data-parts="{html.escape("|".join(s["part"]))}"><div class="shead"><span class="sn">{s["n"]}</span>'
@@ -1085,7 +1085,7 @@ def _page(site=False):
     data = {"img": imgs, "track": [{k: r[k] for k in ("id", "phase", "lo", "hi", "done", "kind")} for r in rows],
             "phases": [{k: p[k] for k in ("name", "idx", "lo", "hi")} for p in phases], "top": 200 * -(-max(p["hi"] for p in phases) // 200),
             "steps": len(steps()), "tabs": [t for t, _ in TABS],
-            # v33: one count, Decide, the shortlist, build day (plan_ui.py)
+            # one count, Decide, the shortlist, build day (plan_ui.py)
             "plan": [lo_tot, hi_tot], "decide": PU.decisions(), "short": PU.shortlist(), "bday": PU.buildday(steps()), "stepcard": STEP_CARD}
     base = "media-wall/out/" if site else GITHUB_OUT
     TILE_ID = {"views": "tb-views", "wall": "tb-wall", "dining": "tb-dining", "paint": "tb-paint", "network": "tb-network", "fit": "tb-checks"}
@@ -1096,7 +1096,7 @@ def _page(site=False):
         return (f'<section class="chapter" id="ch-{k}" data-ch="{k}" style="--h:{h}" hidden><button type="button" class="chback" data-go="overview"><span class="ms" aria-hidden="true">arrow_back</span>All chapters</button>'
                 f'<div class="chhead"><i class="ms" aria-hidden="true">{ic}</i><h2>{html.escape(t)}</h2></div>{facts[k]}{inner}</section>')
     more = lambda body, lab="Read the full chapter": f'<details class="readmore"><summary>{lab} <span class="ms" aria-hidden="true">expand_more</span></summary>{body}</details>'
-    nav = [("plan", "Plan", "map", 300), ("build", "Build", "construction", 50), ("buy", "Buy", "shopping_bag", 165), ("ideas", "Ideas", "lightbulb", 95)]   # v30: no Ask sheet (every question answered or dropped)
+    nav = [("plan", "Plan", "map", 300), ("build", "Build", "construction", 50), ("buy", "Buy", "shopping_bag", 165), ("ideas", "Ideas", "lightbulb", 95)]   # no Ask sheet (every question answered or dropped)
     def sheet(k, title, ic, h, body):   # N25: the body is packed out of the page (pack_sheets) and built the first time it's needed
         return (f'<div class="sheet shut" id="sh-{k}" role="dialog" aria-modal="true" aria-labelledby="sh-{k}-h" aria-hidden="true" inert style="--h:{h}">'
                 f'<div class="shd"><span class="grab" aria-hidden="true"></span><h2 id="sh-{k}-h" class="sr-only">{title}</h2>'
@@ -1244,7 +1244,7 @@ def _page(site=False):
     <div class="block"><h2 class="ptitle">Suggestions in the room</h2><p class="caption">Each one switches the room too: close this to see them.</p>{sugg_chips}</div>
     {ideas_panel()}
   </section>"""
-    # V2.92: the fonts' stylesheets don't hold up the first screen: media="print" until they land (a script after a pending stylesheet
+    # the fonts' stylesheets don't hold up the first screen: media="print" until they land (a script after a pending stylesheet
     # waits for it: the landing's and the rest's start about 0.26 s later here); the landing covers the page meanwhile
     page = f"""<title>Home Plan</title>
 {room3d_page.IMPORTMAP}
@@ -1291,7 +1291,7 @@ const SITE = {json.dumps(site)};
 
 
 
-# v46: Build by place and piece. Each piece's card has a tick per task (this device: mw46-tasks) and per thing to buy (the buy list's own
+# Build by place and piece. Each piece's card has a tick per task (this device: mw46-tasks) and per thing to buy (the buy list's own
 # ticks, mirrored). A step ticks itself when all its tasks are done (and a step ticked before v46 ticks its tasks), so Plan's counts and
 # Build day keep working. window.PIECEP gives the room's labels and Plan each piece's progress.
 STEP_JS = r"""(() => {
@@ -1355,7 +1355,7 @@ STEP_JS = r"""(() => {
 })();"""
 
 
-# v46.1, client: "I want plans and images to fit in my phone screen not scroll ... I want to see full plans when images are involved or
+# client: "I want plans and images to fit in my phone screen not scroll ... I want to see full plans when images are involved or
 # tables / cad designs". Each table's cells carry their column's name (so a wide one can stack into a card per row on a phone), and a
 # tap on a drawing, a cutting layout or a picture opens it full screen, fitted, to pinch, drag or double-tap to zoom.
 FIT_JS = r"""(() => {
@@ -1420,7 +1420,7 @@ def site():
     head, rest = body.split("</style>", 1)
     return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-            # v39, item 13 ("quicker on phones: the room as an installable page, works offline, opens fast"): a manifest, an icon and a service worker
+            # item 13 ("quicker on phones: the room as an installable page, works offline, opens fast"): a manifest, an icon and a service worker
             '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#2f4a3c">\n<link rel="apple-touch-icon" href="media-wall/src/art/icon-180.png">\n'
             '<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Home Plan">\n'
             '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%223%22 fill=%22%239a6634%22/%3E%3C/svg%3E">\n'
@@ -1457,7 +1457,7 @@ def pwa_files():
         "name": "Home Plan", "short_name": "Home Plan", "start_url": "./", "scope": "./", "display": "standalone",
         "background_color": "#fbf6ec", "theme_color": "#2f4a3c",
         "icons": [{"src": f"media-wall/src/art/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]}, indent=1))
-    (root / "version.txt").write_text(LABEL)   # V2.83: the version button compares the page with this
+    (root / "version.txt").write_text(LABEL)   # the version button compares the page with this
     (root / "sw.js").write_text(f"""// v40: the page opens from the device after the first visit (network first for the page, so a new round shows, but N43: no more than
 // WAIT ms on a weak signal, then the kept copy, the new one saved for next time; cache first for the rest: three.js from its CDN, the fonts
 // and the pictures). V2.46: a file named by its contents (tex/<photo>.<hash>.jpg, three.<hash>.js, a
@@ -1506,7 +1506,7 @@ def split_photos(html_):
                 data = base64.b64decode(v.split(",", 1)[1])
                 name = f"{k}_{f}.{hashlib.sha256(data).hexdigest()[:10]}.jpg"
                 (out / name).write_bytes(data); made.add(name); t[f] = "tex/" + name; f in ("map", "tmap") and jobs.append((t, f, k, data))
-                im = Image.open(io.BytesIO(data))   # V2.55 (REAL_PLAN N3): a half-size copy for a phone without a strong chip (LOWD)
+                im = Image.open(io.BytesIO(data))   # a half-size copy for a phone without a strong chip (LOWD)
                 if im.width > 512:
                     b = io.BytesIO(); im.resize((im.width // 2, im.height // 2), Image.Resampling.LANCZOS).save(b, "JPEG", quality=88, optimize=True)
                     small = f"{k}_{f}_half.{hashlib.sha256(b.getvalue()).hexdigest()[:10]}.jpg"
@@ -1608,10 +1608,10 @@ if __name__ == "__main__":
     doc_images()
     SITE.mkdir(parents=True, exist_ok=True)
     import vendor
-    vmap = vendor.bundle(SITE)                                               # V1.31 (U4): three.js in one file of its own, if Node is here
-    html_ = split_sheets(split_photos(site()))                               # V1.2: the site's front door
+    vmap = vendor.bundle(SITE)                                               # three.js in one file of its own, if Node is here
+    html_ = split_sheets(split_photos(site()))                               # the site's front door
     if vmap: html_ = html_.replace(room3d_page.IMPORTMAP, vmap, 1)
-    html_ = vendor.minify(html_)                                              # V2.50 (speed): the 3D's script and the CSS minified
+    html_ = vendor.minify(html_)                                              # the 3D's script and the CSS minified
     html_ = split_app(html_)                                                  # N256: the 3D's script and scene, files named by their contents
     (SITE / "index.html").write_text(html_)
     (SITE / "plan.html").write_text(PLAN_REDIRECT)                            # N25: old links, the view's query and hash kept

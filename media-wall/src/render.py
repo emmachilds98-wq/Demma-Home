@@ -19,7 +19,7 @@ VY = Y0 - EYE_Y * S
 D = 505.0           # camera distance in front of the breast face, cm
 
 XOFF = YOFF = ZOFF = 0.0   # offsets applied by P(), used to place whole groups
-REC = None                 # v14: a list while recording boxes for the 3D viewer (see export3d.py)
+REC = None                 # a list while recording boxes for the 3D viewer (see export3d.py)
 CAM_DEFAULT = (EYE_X, X0, S, SHIFT)
 
 
@@ -32,7 +32,7 @@ def camera(eye_x, x0, s, shift):
     VY = Y0 - EYE_Y * S
 
 
-# v12: the default view pulls back (4.15 -> 3.4 px/cm) so the whole south wall fits, from the PC on the side wall to the
+# the default view pulls back (4.15 -> 3.4 px/cm) so the whole south wall fits, from the PC on the side wall to the
 # second spot bar by the door and the stairwell; v11's tighter framing is CAM_V11.
 CAM_DEFAULT = (120.0, 290.0, 3.4, 150)
 camera(*CAM_DEFAULT)
@@ -41,7 +41,7 @@ CEIL, ALC_W, ALC_D = G.CEIL, G.ALC_W, G.ALC_D
 WORKTOP = G.WORKTOP
 RAISE = G.PLINTH     # bays 1-2 stand on a 9 cm plinth
 UP_L, UP_R = G.UP_L, G.UP_R
-# v38: MW_SWAP mirrors the upper wall (MX, about the alcove's middle) and moves bays 1 and 3 whole (B1X, B3X)
+# MW_SWAP mirrors the upper wall (MX, about the alcove's middle) and moves bays 1 and 3 whole (B1X, B3X)
 MX = (lambda x: ALC_W - x) if G.MW_SWAP else (lambda x: x)
 B1X = G.BAYS[0][0] - G.FILLER
 B3X = G.BAYS[2][0] - G.FILLER - 2 * G.BAY_W
@@ -53,7 +53,7 @@ BOX_X = UP_L[1] + 65.0 if G.MW_SWAP else 70.0
 PRINT_X = G.RZ[0] + 27.0 if G.MW_SWAP else 106.0
 BX1 = G.BREAST_X[1]  # west edge of the chimney breast
 STYLE = "joinery"    # the artisan oak wall (the slat wall alternative was drawn till V2.74)
-STAIRS_3D = False    # v38: export3d sets it while recording the stairwell (the 3D room builds the flight itself)
+STAIRS_3D = False    # export3d sets it while recording the stairwell (the 3D room builds the flight itself)
 
 
 def place(dx, dy, dz, fn, *a, **kw):
@@ -121,7 +121,7 @@ def box(x, y, z, w, h, d, front, top=None, side=None, bottom=None, extra=""):
     side = side or front
     bottom = bottom or side
     gx, gy, gz = x + XOFF, y + YOFF, z + ZOFF
-    if REC is not None:   # v14: the 3D viewer's scene is every box the renderer draws, in room coordinates
+    if REC is not None:   # the 3D viewer's scene is every box the renderer draws, in room coordinates
         REC.append((round(gx, 2), round(gy, 2), round(gz, 2), round(w, 2), round(h, 2), round(d, 2), front, top, side, extra))
     cx, cy, cz = cam_pos()
     out = []
@@ -157,7 +157,7 @@ def art_on(q, blocks):
         bx_ = bl[0] + (br[0] - bl[0]) * u; by_ = bl[1] + (br[1] - bl[1]) * u
         tx_ = tl[0] + (tr[0] - tl[0]) * u; ty_ = tl[1] + (tr[1] - tl[1]) * u
         return (bx_ + (tx_ - bx_) * v, by_ + (ty_ - by_) * v)
-    if REC is not None and all(isinstance(p_, P3) for p_ in q):   # v14.1: the 3D export gets the sleeve art too
+    if REC is not None and all(isinstance(p_, P3) for p_ in q):   # the 3D export gets the sleeve art too
         bl, br, tr, tl = (p_.w for p_ in q)
         nx = [(br[i] - bl[i]) for i in range(3)]; ny = [(tl[i] - bl[i]) for i in range(3)]
         nrm = [nx[1] * ny[2] - nx[2] * ny[1], nx[2] * ny[0] - nx[0] * ny[2], nx[0] * ny[1] - nx[1] * ny[0]]
@@ -611,7 +611,7 @@ def _cone(apex, d, length, r0, r1, n=28):
 
 def plate(title, sub, x=24, y=None, w=640):
     """Label plate on the plain renders."""
-    w = max(w, round(40 + 7.0 * len(sub)), round(40 + 10.5 * len(title)))   # v12: grows with the caption so it never runs past the box
+    w = max(w, round(40 + 7.0 * len(sub)), round(40 + 10.5 * len(title)))   # grows with the caption so it never runs past the box
     title, sub = title.replace("&", "&amp;"), sub.replace("&", "&amp;")
     y = H - 24 - 66 if y is None else y
     return (f'<rect x="{x}" y="{y}" width="{w}" height="66" rx="10" fill="#f4efe4" opacity="0.94"/>'
@@ -707,7 +707,7 @@ PAINT_OLD = ["#16271f", "#1d3d30", "#21443a", "#22432f", "#244a38", "#244a39", "
              "#2a5340", "#2b5643", "#2c5643", "#2d5a44", "#2d5a46", "#2f5b46", "#315c48", "#335f4a", "#33604a",
              "#346650", "#3a6b53", "#3a6d55", "#3b6e56", "#3d7259", "#447a60"]
 
-PAINT = "soft"          # "soft" (v8) or "deep" (v7)
+PAINT = "soft"          # "soft" or "deep"
 
 SOFT_HUE, SOFT_S, SOFT_L = 98 / 360, 0.135, 0.505   # base wall, lit, in evening light
 
@@ -720,16 +720,16 @@ def set_paint(hexcode, sat_boost=1.4, light=0.95):
     h, l, s = colorsys.rgb_to_hls(r, g, b)
     SOFT_HUE, SOFT_S, SOFT_L, PAINT = h, s * sat_boost, l * light, "soft"
     global SOFT_RGB
-    SOFT_RGB = (r, g, b) if l > 0.6 else None   # v51: a pale paint is shaded by darkening its own colour (HSL at full saturation went neon)
+    SOFT_RGB = (r, g, b) if l > 0.6 else None   # a pale paint is shaded by darkening its own colour (HSL at full saturation went neon)
 
 PAINTS = {   # approximate screen colours (pontata.com)
-    "mint": ("#dbffc8", "Your pale mint (#dbffc8), Valspar mixed at B&Q"),   # v51, the client's own colour (their saved plan)
+    "mint": ("#dbffc8", "Your pale mint (#dbffc8), Valspar mixed at B&Q"),   # the client's own colour (their saved plan)
     "card_room": ("#899081", "Farrow & Ball Card Room Green No. 79"),
     "treron": ("#8b8a77", "Farrow & Ball Treron No. 292"),
     "sage": ("#77815c", "Little Greene Sage Green No. 80"),
 }
 
-MAIN_PAINT = "mint"   # v51, client: their phone plan, "Switch to the pale mint" (v9 to v50: card_room)
+MAIN_PAINT = "mint"   # client: their phone plan, "Switch to the pale mint" (v9 to v50: card_room)
 
 SOFT_RGB = None
 
@@ -737,7 +737,7 @@ def _soft(h):
     import colorsys
     r, g, b = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
     _, l, s = colorsys.rgb_to_hls(r, g, b)
-    if SOFT_RGB:   # v51: the old shade's lightness, as a fraction of the paint's own, in evening light (0.62 to 0.92)
+    if SOFT_RGB:   # the old shade's lightness, as a fraction of the paint's own, in evening light (0.62 to 0.92)
         k = min(0.92, 0.62 + 0.3 * (l / 0.36))
         return "#%02x%02x%02x" % tuple(round(c * k * 255) for c in SOFT_RGB)
     nl = min(0.80, SOFT_L * (l / 0.25) ** 0.8)
@@ -784,7 +784,7 @@ def face_frame(x1, x2, holes, top=73.0):
         h = [P(a, yb, 0), P(b, yb, 0), P(b, top - 2.0, 0), P(a, top - 2.0, 0)]
         d += " M" + " L".join(f"{p[0]:.1f},{p[1]:.1f}" for p in h) + " Z"
     fill = OAK
-    if REC is not None:   # v14: the face frame, with its openings, for the 3D viewer
+    if REC is not None:   # the face frame, with its openings, for the 3D viewer
         REC.append(("frame", round(x1 + XOFF, 2), round(x2 + XOFF, 2), round(top + YOFF, 2), round(ZOFF, 2),
                     [(round(a + XOFF, 2), round(b + XOFF, 2), round(yb + YOFF, 2)) for a, b, yb in holes], fill))
     return (f'<path d="{d}" fill="{fill}" fill-rule="evenodd" {GH}/>'
@@ -839,7 +839,7 @@ def room():
     o.append(quad_front(BX1, 0, zr, RW, CEIL, G_RECESS))
     o.append(poly([P(BX1, 0, 0), P(far, 0, 0), P(far, 0, zr), P(BX1, 0, zr)], "#77797c"))
     dx1, dx2, dh = G.DOOR_X[0], G.DOOR_X[1], 198
-    # v20, client: "door of room is also white": the door and its frame stay white (not drenched in the wall colour), in the recess's shade
+    # client: "door of room is also white": the door and its frame stay white (not drenched in the wall colour), in the recess's shade
     o.append(quad_front(dx1 - 6, 0, zr - 0.2, (dx2 - dx1) + 12, dh + 6, "#dedbd3"))
     o.append(quad_front(dx1, 0, zr - 0.4, dx2 - dx1, dh, "#d3cfc6"))
     for (py1, py2) in ((112, 186), (14, 98)):
@@ -886,23 +886,23 @@ def west_end(sk):
     zb = G.BREAST_D_WEST                        # the recess back wall line
     wx = G.ROOM_W
     rise, going = G.STAIR_RISE, G.STAIR_GOING
-    o.append(poly([P(wx, 0, zb), P(wx, CEIL, zb), P(wx, CEIL, -470), P(wx, 0, -470)], "url(#rightwall)"))   # v17: one wall, right back to the recess line
-    zw = G.WINDOW_Z                             # v65: the skirting stops at the window wall (it ran on to -470 and out through the 3D house)
+    o.append(poly([P(wx, 0, zb), P(wx, CEIL, zb), P(wx, CEIL, -470), P(wx, 0, -470)], "url(#rightwall)"))   # one wall, right back to the recess line
+    zw = G.WINDOW_Z                             # the skirting stops at the window wall (it ran on to -470 and out through the 3D house)
     o.append(poly([P(wx, 0, sz), P(wx, sh_ := G.SKIRT_H, sz), P(wx, sh_, zw), P(wx, 0, zw)], sk[3]))
     # beyond the recess wall line the flight is in the hall: seen only through the stairwell opening (the gap in the
     # recess wall over the stair, and the opening in the ceiling above it), so that part is clipped to those openings
     far_z = sz + 6 + 11 * going
-    land_z = sz + 6 + (G.STAIR_N - 1) * going + G.LANDING_D    # v38: the stairwell's walls run on to the landing's far end
+    land_z = sz + 6 + (G.STAIR_N - 1) * going + G.LANDING_D    # the stairwell's walls run on to the landing's far end
     hole = [P(sx0, 0, zb), P(sx1, 0, zb), P(sx1, CEIL, zb), P(sx0, CEIL, zb)]
-    # v13.2, client: the opening to upstairs starts just after the door, over the banister, and runs to the west wall
+    # client: the opening to upstairs starts just after the door, over the banister, and runs to the west wall
     hx0 = G.DOOR_X[1] + 1.5
     ceil_hole = [P(hx0, CEIL, sz), P(sx1, CEIL, sz), P(sx1, CEIL, far_z), P(hx0, CEIL, far_z)]
     cid = f"well{abs(hash((round(VX), round(S * 100), VIEW))) % 100000}"
     o.append(f'<clipPath id="{cid}"><polygon points="{pts(*hole)}"/><polygon points="{pts(*ceil_hole)}"/></clipPath>')
     near, far = [], []
-    wh = G.LANDING_Y + 6.0                                    # v38: the stairwell's walls run up past the landing
+    wh = G.LANDING_Y + 6.0                                    # the stairwell's walls run up past the landing
     far.append(quad_front(sx0, 0, land_z, sx1 - sx0, wh, "#1d3d30"))
-    # v17, client: "up the wall of the stairs is all one wall with no turns ... it should have the same colour making one wall clear": the
+    # client: "up the wall of the stairs is all one wall with no turns ... it should have the same colour making one wall clear": the
     # west wall carries on up the stairwell in the colour its room part ends in (the 3D room paints it with the walls)
     far.append(poly([P(sx1, 0, zb), P(sx1, wh, zb), P(sx1, wh, land_z), P(sx1, 0, land_z)], "#2a5141"))
     far.append(poly([P(sx0, 0, zb), P(sx0, wh, zb), P(sx0, wh, land_z), P(sx0, 0, land_z)], "#244a38"))
@@ -916,7 +916,7 @@ def west_end(sk):
     near.append(quad_front(hx0, CEIL, far_z, sx1 - hx0, up - CEIL, "#244a38"))                               # the far wall, painted
     # the living room's ceiling stops here: its edge shows as a shallow lip (the floor's depth) where it cuts off the view up the stairs
     near.append(quad_front(hx0, CEIL, sz + 0.1, sx1 - hx0, 22.0, "#33604a"))
-    # v23, client: "at the top of the stairs you have a random placed bannister end that floats above the room, remove that": the
+    # client: "at the top of the stairs you have a random placed bannister end that floats above the room, remove that": the
     # landing's balusters and handrail (drawn above the ceiling, with no landing floor in the 3D room) are gone
     near.append('</g>')
     near.append(_line(ceil_hole[0], ceil_hole[1], "#264c3a", 1.4))
@@ -924,11 +924,11 @@ def west_end(sk):
     WOOD, WOOD_T, WOOD_S = "#b07a46", "#c89060", "#8a5c33"
     for i in reversed(range(G.STAIR_N - 1)):       # far, higher steps first (v38: all twelve treads to the landing)
         if STAIRS_3D:
-            break                       # v38: the 3D room builds the flight as one solid
+            break                       # the 3D room builds the flight as one solid
         z0 = sz + 6 + i * going
         y1 = (i + 1) * rise
         tgt = far if z0 >= zb else near
-        tgt.append(box(sx0, 0, z0, sx1 - sx0, y1 - 2.2, going, "#2d5a46", "#c48c57", "#244a38"))     # v17: ends under the tread (no z-fight)
+        tgt.append(box(sx0, 0, z0, sx1 - sx0, y1 - 2.2, going, "#2d5a46", "#c48c57", "#244a38"))     # ends under the tread (no z-fight)
         tgt.append(box(sx0, y1 - 2.2, z0 - 1.5, sx1 - sx0, 2.2, going + 1.5, WOOD, WOOD_T, WOOD_S))
     # the closed string on the door side, raking up with the flight. v23, client: "i think its plasterboard under the stairs and bricks on
     # the side wall that support it": the string is a 24 cm board along the rake, and below it the flight stands on a brick side wall
@@ -937,8 +937,8 @@ def west_end(sk):
     ry = lambda z: max(rise, (z - za) / going * rise)
     sb = lambda z: max(0.0, ry(z) - G.STAIR_STRING)
     def string(z1, z2):
-        return poly([P(sx0 - 0.6, sb(z1), z1), P(sx0 - 0.6, sb(z2), z2), P(sx0 - 0.6, ry(z2), z2), P(sx0 - 0.6, ry(z1), z1)], G.BANISTER["col"][0])   # v41: painted white, as in your photo
-    # v27, client: "paint the bricking on the stairs it has wall infront": the brick is behind a wall, so it's painted like the room
+        return poly([P(sx0 - 0.6, sb(z1), z1), P(sx0 - 0.6, sb(z2), z2), P(sx0 - 0.6, ry(z2), z2), P(sx0 - 0.6, ry(z1), z1)], G.BANISTER["col"][0])   # painted white, as in your photo
+    # client: "paint the bricking on the stairs it has wall infront": the brick is behind a wall, so it's painted like the room
     def brick(z1, z2):
         return poly([P(sx0 - 0.5, 0, z1), P(sx0 - 0.5, 0, z2), P(sx0 - 0.5, sb(z2), z2), P(sx0 - 0.5, sb(z1), z1)], "url(#leftwall)")
     zbr = za + G.STAIR_STRING / rise * going        # where the string's underside leaves the floor
@@ -955,7 +955,7 @@ def west_end(sk):
     def side(x, yt, yb, z1, z2, col):           # a raking strip's side face at x, between two heights
         return poly([P(x, yb(z1), z1), P(x, yb(z2), z2), P(x, yt(z2), z2), P(x, yt(z1), z1)], col)
     BN = G.BANISTER; WH, WH_T, WH_S = BN["col"]; ht = BN["slat_t"] / 2
-    def rail(z1, z2):                            # v41, your photo: two flat slats on edge, white, no spindles between them
+    def rail(z1, z2):                            # your photo: two flat slats on edge, white, no spindles between them
         q = []
         for above, hh in BN["slats"]:
             top, bot = (lambda z, a=above: ry(z) + a), (lambda z, a=above, h_=hh: ry(z) + a - h_)
@@ -964,14 +964,14 @@ def west_end(sk):
     def base_rail(z1, z2):                       # the low wall's capping, white
         top, bot = (lambda z: ry(z) + 3.0), ry
         return [side(sx0 + 1.9, top, bot, z1, z2, WH_S), side(sx0 - 3.1, top, bot, z1, z2, WH), rake(sx0 - 3.1, sx0 + 1.9, top, z1, z2, WH_T)]
-    zt = sz + nw / 2                             # v45, client: "bannister does not connect to the bottom pole": the slats now start inside the post (they
+    zt = sz + nw / 2                             # client: "bannister does not connect to the bottom pole": the slats now start inside the post (they
                                                  # began 6 past its far face), and run up to the wall by the door, and stop there
     far += base_rail(zb, sz + 6 + (G.STAIR_N - 1) * going)
     near += base_rail(zt, zb)
     near += rail(zt, zb)
     o.append(f'<g clip-path="url(#{cid})">' + "\n".join(far) + '</g>')
     o.extend(near)
-    def newel(x, z, h):                          # v41, your photo: a plain square post, flat-topped, white
+    def newel(x, z, h):                          # your photo: a plain square post, flat-topped, white
         return box(x, 0, z, nw, h, nw, WH, WH_T, WH_S)
     o.append(newel(sx0 - nw / 2, sz, BN["newel_h"]))    # client: "i have no bannister or rail on wall side, only on the side closest into the room"
     return "\n".join(o)
@@ -1212,7 +1212,7 @@ def wrap():
     cw, ch, cd = G.PC_CASE
     cz1, cz0 = G.PC_Z
     cx1 = 2.5
-    # v18, client: "PC internals still not visible, there is a clear side panel": the case is drawn as its five steel panels (wall side,
+    # client: "PC internals still not visible, there is a clear side panel": the case is drawn as its five steel panels (wall side,
     # top, bottom, the alcove end with the front fans, the rear) and a clear glass side to the room, so the parts inside show
     PCK = ("#121314", "#1d1f21", "#0d0e0f")
     o.append(box(cx1, st, cz0, 0.8, ch, cd, *PCK))                       # the wall side
@@ -1232,14 +1232,14 @@ def wrap():
     o.append(f'<ellipse cx="{pc[0]:.1f}" cy="{pc[1]:.1f}" rx="{3.6 * S * k * squash:.1f}" ry="{4.2 * S * k:.1f}" fill="none" stroke="#8b7cf0" stroke-width="2.5"/>')
     o.append(_line(P(gx, st + 18, cz1 - 16), P(gx, st + 18, cz0 + 9), "#8b7cf0", 3))
     o.append(poly(side, "url(#glass)", 'stroke="#2c3b36" stroke-width="1.5"'))
-    # v13: a brush grommet at the shelf's back corner; the leads drop straight into a chased conduit
+    # a brush grommet at the shelf's back corner; the leads drop straight into a chased conduit
     o.append(ellipse_flat(3.4, st + 0.02, pb + 4.0, 2.4, 2.4, "#1d1e20"))
     # pad charging dock and two pads, beyond the screen
     dz = pb + 5.0
     o.append(box(4, st, dz, 9, 2.2, 18, "#2a2b2e", "#3a3b3f", "#1d1e20"))
     o.append(box(5.5, st + 2.2, dz + 2, 4.5, 6, 6.5, "#1c1d1f", "#2a2b2e"))
     o.append(box(5.5, st + 2.2, dz + 10, 4.5, 5.5, 6.5, "#e8e6e1", "#f5f3ee", "#cfccc5"))
-    # v13: no spine and no trunking: the leads run in conduit chased into the solid wall, plastered and painted over
+    # no spine and no trunking: the leads run in conduit chased into the solid wall, plastered and painted over
     return "\n".join(o)
 
 
@@ -1276,7 +1276,7 @@ def _unit():
         q.append(bay_interior(1.6, 58.4, 1.6, 62.4))
         q.append(poly([P(1.6, 62.4, 2), P(58.4, 62.4, 2), P(58.4, 40, 2), P(1.6, 40, 2)], "url(#warmpool)", 'opacity="0.9"'))
         q.append(ply_shelf(1.6, 58.4, 26.8)); q.append(ply_shelf(1.6, 58.4, 44.6))
-        # v13.5: the bricks lie flat at the back of their rows, by the power leads; the RetroTINK and the HDMI
+        # the bricks lie flat at the back of their rows, by the power leads; the RetroTINK and the HDMI
         # switch take the fronts they free
         q.append(box(36.5, 28.6, 27, 21, 6, 10, "#262628", "#333336", "#1a1a1c"))          # Xbox 360 brick, at the back
         q.append(xbox360(5, 28.6, 6))
@@ -1293,7 +1293,7 @@ def _unit():
         q = []
         q.append(bay_interior(61.6, 118.4, 1.6, 62.4))
         q.append(poly([P(61.6, 62.4, 2), P(118.4, 62.4, 2), P(118.4, 40, 2), P(61.6, 40, 2)], "url(#warmpool)", 'opacity="0.9"'))
-        # v13.5: bay 2's lower part splits: the sub's column on the left (under the TV), a 12 mm ply divider,
+        # bay 2's lower part splits: the sub's column on the left (under the TV), a 12 mm ply divider,
         # and the PS2 over the PS1 on a part shelf on the right
         c1 = G.SUB_COL[1] - G.FILLER
         p0, p1 = G.PS_COL[0] - G.FILLER, G.PS_COL[1] - G.FILLER
@@ -1332,7 +1332,7 @@ def _unit():
 
     (b1a, b1b), (b2a, b2b), _ = G.BAYS
     o.append(face_frame(0, ALC_W, [(b1a + 2.6, b1b - 2.6, 11.6), (b2a + 2.6, b2b - 2.6, 11.6), (b3a + 2.6, G.FACE_STILE[0], 2.6), (G.FACE_STILE[1], b3b - 2.6, 2.6)]))
-    o.append(_line(P(min(b1a, b2a) - G.FILLER, 9, -0.02), P(max(b1b, b2b) + G.FILLER, 9, -0.02), "#000", 1, 'stroke-opacity="0.2"'))   # v38: the plinth's line under bays 1 and 2
+    o.append(_line(P(min(b1a, b2a) - G.FILLER, 9, -0.02), P(max(b1b, b2b) + G.FILLER, 9, -0.02), "#000", 1, 'stroke-opacity="0.2"'))   # the plinth's line under bays 1 and 2
     # the hidden slim drawer in the plinth under bay 2: a push-to-open front in the bottom rail
     pxa, pxb = G.PLINTH_DRAWER["x"]
     pya, pyb = G.PLINTH_DRAWER["y"]
@@ -1346,7 +1346,7 @@ def _unit():
         o.append(slim_drawer(d, SLIM_OPEN) if (k == 1 and SLIM_OPEN > 0) else slim_drawer(d, 0, "lip"))
     o.append(worktop_top(0, ALC_W, G.BASE_D))
     # brush-lined cable slot behind the TV, and a grommet behind the deck
-    sl0, sl1 = G.TV_CX - 53.75, G.TV_CX + 52.25                              # v38: the slot follows the TV, the grommet the deck
+    sl0, sl1 = G.TV_CX - 53.75, G.TV_CX + 52.25                              # the slot follows the TV, the grommet the deck
     o.append(poly([P(sl0, 76.02, 41), P(sl1, 76.02, 41), P(sl1, 76.02, 44.5), P(sl0, 76.02, 44.5)], "#2a1f16", 'opacity="0.85"'))
     o.append(ellipse_flat((G.DECK_X[0] + G.DECK_X[1]) / 2, 76.02, 42.5, 3.0, 1.6, "#2a1f16", 'opacity="0.85"'))
     return "\n".join(o)
@@ -1470,7 +1470,7 @@ def fliptop_wall():
         o.append(box(x0, rt + 0.2, -3.0 - g_t - lt_, lw_, ld_, lt_, OAK, OAK_T, OAK_S, extra=GH))      # the half, flipped behind the top
         zt = -Dr - tt - 0.3
         o.append(box(x0, rt + 0.2, zt, tw, td, tt, OAK, OAK_T, OAK_S, extra=GH))                       # the top, folded up: its underside to the room
-        # v17: the breadboard joints, pegs and the hinge line as thin boxes (lines aren't carried into the 3D room)
+        # the breadboard joints, pegs and the hinge line as thin boxes (lines aren't carried into the 3D room)
         for xl in (x0 + bb, x1 - bb):
             o.append(box(xl - 0.15, rt + 0.4, zt - 0.06, 0.3, td - 0.8, 0.06, "#8f5e33"))
         for (ea, eb) in ((x0, x0 + bb), (x1 - bb, x1)):
@@ -1505,7 +1505,7 @@ def fliptop_wall():
     o.append(box(x0, rt, zj, tw, tt, -zj + z0, OAK, OAK_T, OAK_S, extra=GH))                            # the top
     o.append(box(x0, rt, z1, lw_, lt_, zj - z1, OAK, OAK_T, OAK_S, extra=GH))                           # the half
     top = rt + tt
-    # v17: the breadboard ends as thin boxes with their three pegs, the joint, and the three brass flip-top hinges showing on top across it
+    # the breadboard ends as thin boxes with their three pegs, the joint, and the three brass flip-top hinges showing on top across it
     for (za, zb_) in ((zj, z0), (z1, zj)):
         for (ea, eb) in ((x0, x0 + bb), (x1 - bb, x1)):
             o.append(box(ea, top, za, eb - ea, 0.05, zb_ - za, OAK_D, OAK_T, OAK_S, extra=GV))
@@ -1522,7 +1522,7 @@ def fliptop_wall():
     return "\n".join(o)
 
 
-SITE = G.DINING_SITE        # v16: "stairs" by default: the table on the stairs wall, the breast free
+SITE = G.DINING_SITE        # "stairs" by default: the table on the stairs wall, the breast free
 SITE_NOW = SITE
 
 
@@ -1599,7 +1599,7 @@ def record_shelf():
 def dining_wall():
     """An oak backboard on the breast carries a 110 × 80 solid oak top on lift-off hinges and two Hebgo folding
     brackets. Everyday it stands folded up against the breast; down, it seats four at the wall."""
-    if SITE_NOW == "stairs":            # v16: the table is on the stairs wall (out of these views): the breast has its ledge and frames
+    if SITE_NOW == "stairs":            # the table is on the stairs wall (out of these views): the breast has its ledge and frames
         return record_shelf() + "\n" + now_playing() + "\n" + breast_frames()
     return fliptop_wall()
 
@@ -1693,7 +1693,7 @@ def ceiling_leds():
     o = []
     y = CEIL - 0.6
     zr = G.BREAST_D_WEST
-    sx0, sz, wx = G.DOOR_X[1] + 1.5, ALC_D - G.STAIR_D, G.ROOM_W   # v13.2: the strip follows the stairwell opening's edge
+    sx0, sz, wx = G.DOOR_X[1] + 1.5, ALC_D - G.STAIR_D, G.ROOM_W   # the strip follows the stairwell opening's edge
     runs = [((0.8, -260), (0.8, ALC_D - 0.8)), ((0.8, ALC_D - 0.8), (ALC_W - 0.8, ALC_D - 0.8)),
             ((ALC_W - 0.8, ALC_D - 0.8), (ALC_W - 0.8, -0.8)), ((ALC_W - 0.8, -0.8), (BX1 + 0.8, -0.8)),
             ((BX1 + 0.8, -0.8), (BX1 + 0.8, zr - 0.8)), ((BX1 + 0.8, zr - 0.8), (sx0 - 0.8, zr - 0.8)),
@@ -1722,14 +1722,14 @@ def wall_shadows():
 
 
 # x offset on the bar, shade, stem, and what each head is aimed at (a point in the room)
-SPOT_HEADS = G.BAR1_HEADS   # v15: the bar runs from the TV towards the window; offsets are along it (see geometry.BAR1_HEADS)
+SPOT_HEADS = G.BAR1_HEADS   # the bar runs from the TV towards the window; offsets are along it (see geometry.BAR1_HEADS)
 
 
 def spot_heads2():
     """The second bar, on the existing pendant point by the stairs, running TV to window (v15): pink down onto the way in at its door
     end, sage on the framed LPs, blue and mustard on the table."""
-    # v17: straight down, spread a little along the bar, whatever the table is doing
-    # V3.73: the layered aims (geometry.LIGHT_AIMS); a head with none stays straight down
+    # straight down, spread a little along the bar, whatever the table is doing
+    # the layered aims (geometry.LIGHT_AIMS); a head with none stays straight down
     return [(off, *col, getattr(G, "LIGHT_AIMS", {}).get("bar2", [None] * 4)[i] or (G.BAR2_X, 0.0, G.BAR2_Z + off * G.HEAD_SPREAD))
             for i, (off, col) in enumerate(((31.5, G.PINK), (10.5, G.SAGE), (-10.5, G.BLUE), (-31.5, G.MUSTARD)))]
 
@@ -1741,11 +1741,11 @@ def spot_bar(cx, cz, spots):
     cam = cam_pos()
     for dx, col, stem, tgt in spots:
         c = P(*tgt)
-        rx, ry = (130, 95) if tgt[2] > -10 else (165, 62)   # v15: wider, fainter pools (the bulbs are smart and set softer)
+        rx, ry = (130, 95) if tgt[2] > -10 else (165, 62)   # wider, fainter pools (the bulbs are smart and set softer)
         o.append(f'<ellipse cx="{c[0]:.1f}" cy="{c[1]:.1f}" rx="{rx}" ry="{ry}" fill="#fff1d2" opacity="0.09" filter="url(#softer)"/>')
     o.append(ellipse_flat(cx, CEIL - 0.05, cz, 6.5, 6.5, "#f3f1ec", 'stroke="#d8d4cc" stroke-width="1"'))
     o.append(box(cx - 6, CEIL - 2.6, cz - 6, 12, 2.5, 12, "#efede8", "#f7f5f0", "#dcd8d0"))
-    if G.BAR_AXIS == "z":   # v15: the bar runs from the TV towards the window
+    if G.BAR_AXIS == "z":   # the bar runs from the TV towards the window
         o.append(box(cx - 1.1, CEIL - 3.8, cz - 42, 2.2, 1.3, 84, "#f2f0eb", "#fbfaf6", "#d9d5cc"))
     else:
         o.append(box(cx - 42, CEIL - 3.8, cz - 1.1, 84, 1.3, 2.2, "#f2f0eb", "#fbfaf6", "#d9d5cc"))
@@ -1830,7 +1830,7 @@ def services(show_hidden):
     o.append(path([(1.5, 4, G.SOCKET["z"] - 2), (1.5, 4, bf - 0.5), (1.5 if G.MW_SWAP else 4, 4, bf + 20), (1.5 if G.MW_SWAP else 4, 4, 35), (MX(14), 6, 35), (MX(14), 77, 33), gang], CORAL, 2.0))
     o.append(path([(1.5, 3, G.SOCKET["z"] + 2), (1.5, 3, bf - 0.5), (6, 3, 36), (MX(66) if not G.MW_SWAP else MX(44), 3, 36)], CORAL, 2.0))
     # the sub's mains from the 10-gang: down the slot, along the channel to bay 3's end, out at the reveal, along the breast's skirting
-    sx = (G.SUB_IN["x"][0] + G.SUB_IN["x"][1]) / 2     # v13.5: the sub's lead from the 10-gang, down the slot to the back of bay 2
+    sx = (G.SUB_IN["x"][0] + G.SUB_IN["x"][1]) / 2     # the sub's lead from the 10-gang, down the slot to the back of bay 2
     o.append(path([(MX(20), 77, 34), (MX(20), 4, 36), (sx, 4, 36), (sx, G.SUB_IN["y"][0] + 4, G.SUB_IN["z"][1] + 1)], CORAL, 1.8))
     # the 10-gang lying behind the TV; the retro 6-way in the channel (behind bay 1 now: bay 2's back is the sub's port)
     six = (10, 1, 44, 5.5, 36)
@@ -1942,7 +1942,7 @@ def measure_layer(kind):
         o.append(m3((px0, g.PLINTH_DRAWER["y"][1] + 0.5, pz - 0.8), (px1, g.PLINTH_DRAWER["y"][1] + 0.5, pz - 0.8), f"plinth drawer 52 × 34 × 5, out {PLINTH_OPEN:g}", dy=26))
         o.append(m3((-1, g.PLINTH + 2.6, bf), (-1, g.PLINTH + 2.6 + 15.5, bf), "11.6–27 up", dx=-42, dy=4, size=14))
         o.append(m3((g.BAYS[2][1] + 0.5, g.TRAY_LOWER[0], bf), (g.BAYS[2][1] + 0.5, g.TRAY_UPPER[0], bf), "crates at 2.3 and 37", dx=60, dy=4, size=14))
-    elif kind in ("four", "six"):   # v15: the flip-top, open
+    elif kind in ("four", "six"):   # the flip-top, open
         x0, x1 = g.TABLE_X; z0, z1 = g.OPEN_Z; top = g.TABLE_TOP
         o.append(m3((x0, top + 1, z1), (x1, top + 1, z1), f"table {g.TABLE[0]:g} wide", dy=-12))
         o.append(m3((x1 + 2, top, z1), (x1 + 2, top, z0), f"{g.OPEN_LEN:g} long: top 80 + half 80", dx=60))
@@ -2060,14 +2060,14 @@ def callouts(items):
 
 
 KEYW = 660
-INSET_DRAWER = (1840, 820) if G.MW_SWAP else (24, 905)   # v38: by the stairs, clear of the records bay
+INSET_DRAWER = (1840, 820) if G.MW_SWAP else (24, 905)   # by the stairs, clear of the records bay
 INSET_RECORD = (330, -127)
 
 
 CAM_SIX = (185.0, 180.0, 3.6, 120)   # the dining view: in line with the reveal, pulled back to show the west end
 
 
-CAM_DRAWERS = (93.0, 579.0, 5.6, 255)   # v13.2: in close on the base, every drawer out
+CAM_DRAWERS = (93.0, 579.0, 5.6, 255)   # in close on the base, every drawer out
 
 
 def build(*a, dining="folded", cam=None, **kw):
@@ -2086,9 +2086,9 @@ def _build(with_dims=True, numbered=False, game_open=0.0, rec_open=0.0, style="j
     global GAME_OPEN, REC_OPEN, STYLE, REC_OPEN_UP, DINING, SOFA_GHOST, PLINTH_OPEN, SLIM_OPEN, SITE_NOW
     REC_OPEN_UP, STYLE, GAME_OPEN, REC_OPEN, DINING, PLINTH_OPEN = rec_open_up, style, game_open, rec_open, dining, plinth_open
     SLIM_OPEN = slim_open
-    SITE_NOW = "breast" if dining != "folded" else SITE      # v16: the table's own renders are option A; the rest show the default site
+    SITE_NOW = "breast" if dining != "folded" else SITE      # the table's own renders are option A; the rest show the default site
     SOFA_GHOST = bool(ghost)
-    if measure:   # v13.2: only the light measurement layer, on a transparent page, to lay over the same view
+    if measure:   # only the light measurement layer, on a transparent page, to lay over the same view
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + defs()
                 + f'<g transform="translate(0,{SHIFT})">' + measure_layer(measure) + '</g></svg>')
     key = JOIN_KEY
@@ -2171,7 +2171,7 @@ def sofa_solid():
     o.append(poly([P(x0, 0.05, zb), P(mx1 + 6, 0.05, zb), P(mx1 + 6, 0.05, zf + 6), P(cx1 + 6, 0.05, zf + 6), P(cx1 + 6, 0.05, ze + 6), P(x0, 0.05, ze + 6)],
                   "#000", 'opacity="0.25" filter="url(#soft)"'))
     # the back along the side wall and along the window wall (frames), then the plinth
-    ott = G.SOFA_OTTOMAN                              # v17: the return's last 20 cm has no back: the seat wraps round to the wall
+    ott = G.SOFA_OTTOMAN                              # the return's last 20 cm has no back: the seat wraps round to the wall
     o.append(box(x0, ph, zb, bk, bh - ph, ze - ott - zb, C, T, SD))
     o.append(box(x0, ph, zb, mx1 - x0, bh - ph, bk, C, T, SD))
     o.append(box(x0 + 3, 0, zb + 3, mx1 - x0 - 6, ph, zf - zb - 6, "#111214"))
@@ -2181,7 +2181,7 @@ def sofa_solid():
     o.append(box(x0 + bk, ph, zf, cx1 - x0 - bk, sb - ph, ze - zf, C, T, SD))
     ribs_z(zf, cx1, mx1 - arm, ph, sb)
     ribs_x(cx1, zf, ze, ph, sb)
-    ribs_z(ze, x0 + bk, cx1, ph, sb)                     # v16: the open end, facing the TV
+    ribs_z(ze, x0 + bk, cx1, ph, sb)                     # the open end, facing the TV
     # the long side: the corner seat (x0+bk .. cx1), then two seats to the arm
     n = G.SOFA_SEATS
     seat_w = (mx1 - arm - cx1) / n
@@ -2216,7 +2216,7 @@ def curtains(far=480.0):
     """v15: the client's curtains: Dunelm hessian, pencil pleat, to the floor, on a 28 mm wooden pole with rings and ball finials just under
     the ceiling strip, running 30 cm past the window each side; drawn open, stacked either side of the window (geometry.CURTAIN)."""
     c = G.CURTAIN
-    wz = c["z"]                                  # v17: in front of the deep sill and the radiator
+    wz = c["z"]                                  # in front of the deep sill and the radiator
     wx0, wx1 = G.WINDOW_X
     y0, y1 = c["drop_to"], c["rail_y"]
     pc = c["pole_col"]
@@ -2253,7 +2253,7 @@ def side_room():
     wx0, wx1 = G.WINDOW_X
     o.append(poly([P(wx0, 88, wz0 + 0.2), P(wx0, 212, wz0 + 0.2), P(min(wx1, far), 212, wz0 + 0.2), P(min(wx1, far), 88, wz0 + 0.2)], "#d9e2dc"))
     o.append(poly([P(wx0, 88, wz0 + 0.3), P(wx0, 212, wz0 + 0.3), P(wx0 + 5, 212, wz0 + 0.3), P(wx0 + 5, 88, wz0 + 0.3)], "#f1efe9"))
-    o.append(box(wx0 - 4, G.SILL["y"] - G.SILL["t"], wz0, min(wx1, far) - wx0 + 8, G.SILL["t"], G.SILL["nose"], "#f1efe9", "#fbfaf6", "#d9d5cc"))   # v17: the deep sill's nose
+    o.append(box(wx0 - 4, G.SILL["y"] - G.SILL["t"], wz0, min(wx1, far) - wx0 + 8, G.SILL["t"], G.SILL["nose"], "#f1efe9", "#fbfaf6", "#d9d5cc"))   # the deep sill's nose
     rx0, rx1 = G.RADIATOR_X
     o.append(poly([P(rx0, 15, wz0 + 4), P(rx0, 70, wz0 + 4), P(min(rx1, far), 70, wz0 + 4), P(min(rx1, far), 15, wz0 + 4)], "#ece9e2"))
     o.append(curtains(far))
@@ -2285,7 +2285,7 @@ def media_end_on():
     o.append(tv())
     o.append(box(G.TV_CX - G.SOUNDBAR[0] / 2, WORKTOP, bf + 2, G.SOUNDBAR[0], G.SOUNDBAR[1], G.SOUNDBAR[2], "#1b1b1c", "#2a2a2c", "#121213"))
     o.append(box(UP_R[0], WORKTOP, zf, G.UP_T, CEIL - WORKTOP, G.UP_D, OAK, OAK_T, OAK_S, extra=GV))
-    o.append(box(RZ[0], G.HIGH_UNDER, zf, RZ[1] - RZ[0], G.HIGH_T, G.HIGH_D, OAK, OAK_T, OAK_S, extra=GH))   # v38: over the turntable zone
+    o.append(box(RZ[0], G.HIGH_UNDER, zf, RZ[1] - RZ[0], G.HIGH_T, G.HIGH_D, OAK, OAK_T, OAK_S, extra=GH))   # over the turntable zone
     o.append(rz_shelf())
     o.append(deck())
     return "\n".join(o)
@@ -2362,7 +2362,7 @@ def all_svgs():
     """Every render the plan and the viewer use."""
     global PAINT, SKIRT
     out = {}
-    from build_doc import LABEL   # v30: the labels carry the plan's version (they were typed in by hand)
+    from build_doc import LABEL   # the labels carry the plan's version (they were typed in by hand)
     set_paint(PAINTS[MAIN_PAINT][0])
     sub = PAINTS[MAIN_PAINT][1] + " · drawn to the measured room, evening light"
     six_sub = "The flip-top open on its gate leg, 110 × 160, still on the wall · both spot bars · three a side"

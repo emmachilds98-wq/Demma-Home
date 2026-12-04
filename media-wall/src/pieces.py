@@ -19,12 +19,12 @@ def _from(key, place):
 PIECES = [
     _from("base", "wall"), _from("worktop", "wall"), _from("uprights", "wall"),
     _from("sidewall", "side"),
-    _from("glasscase", "window"),   # V3.14: over the vinyl stand, left of the window
+    _from("glasscase", "window"),   # over the vinyl stand, left of the window
     dict(key="doorshelf", title="The shelf over the door and its boxes", place="breast", pic="render_v99_3d_sg_doorshelf.png",
          spec=[(14, ["Over the hall door"])], buy=["An oak shelf over the hall door", "Two IKEA KUGGIS lidded boxes"], cut="fitted",
          time="2 h", who="You", what="An oak shelf on two brackets over the hall door, two lidded boxes on it."),
     _from("cabinet", "dining"), _from("bar", "dining"),
-    *([_from("recordtable", "sofa")] if "recordtable" in G.FIRM["sugg"] else []), *([_from("ctable", "sofa")] if "ctable" in G.FIRM.get("ideas", []) else []),   # V3.74: the C-table out of the plan
+    *([_from("recordtable", "sofa")] if "recordtable" in G.FIRM["sugg"] else []), *([_from("ctable", "sofa")] if "ctable" in G.FIRM.get("ideas", []) else []),   # the C-table out of the plan
     dict(key="wallcabs", title="The wall cabinets", place="sofa", pic="render_v99_3d_sg_wallcabs.png",
          spec=[(14, ["The wall cabinets"])], buy=["Two IKEA EKET wall cabinets"], cut=None,
          time="2 h", who="You + a helper", what="Two glass-fronted cabinets on a rail over the sofa's corner."),
@@ -39,7 +39,7 @@ PLACES = [
     ("breast", "Chimney breast and door", 20, [(G.BREAST_X[0] + G.BREAST_X[1]) / 2, 175, -2], [0, -1], "wall", "breast", "records"),
     ("dining", "Dining wall and bar", 60, [G.ROOM_W - 12, 110, G.CAB["cz"]], [-1, 0], "stairs", "dining", "dining"),
     ("sofa", "The sofa", 250, [(G.SOFA_X[0] + G.SOFA_X[1]) / 2, 70, G.SOFA_BACK_Z + 55], None, "", "sofa", "c-room"),
-    ("window", "Window corner", 150, [G.WINDOW_X[1] + 60, 150, G.WINDOW_Z + 4], [0, 1], "", "corner", "records"),   # V3.14: the records and the glass case
+    ("window", "Window corner", 150, [G.WINDOW_X[1] + 60, 150, G.WINDOW_Z + 4], [0, 1], "", "corner", "records"),   # the records and the glass case
 ]
 PLACE_NAME = {p[0]: p[1] for p in PLACES} | {"whole": "The whole room"}
 

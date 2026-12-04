@@ -333,12 +333,12 @@ function glassTod(m) {
 const STREET_LIT = [];
 const streetTod = () => { const eve = S.tod !== "day"; for (const m of STREET_LIT) { m.emissive.set(m.userData.glowCol); m.emissiveIntensity = eve ? m.userData.glow : 0; } };
 const glassAll = () => { if (HMATS) for (const k of ["glass", "glass_frost"]) if (HMATS[k]) glassTod(HMATS[k]); streetTod(); };
-function houseEnvK(k) {   // V2.21 (REAL_PLAN R1): the house's reflections scaled (an evening in a room: its own light leads)
+function houseEnvK(k) {   // the house's reflections scaled (an evening in a room: its own light leads)
   if (!HMATS || k === HENVK) return; HENVK = k;
   for (const m of Object.values(HMATS)) if (m && m.envMap && "envMapIntensity" in m) m.envMapIntensity = m.userData.real ? 1 : finishEnv(m) * k;   // a mirror shows its room as it is
   for (const m of paintMats.values()) if (m && m.envMap && m.userData.hk) m.envMapIntensity = finishEnv(m) * k;
 }
-const FIN_PEND = {};   // V2.15 (FINISHES F5): each room's own ceiling light, its own group (20_go.js), for a fitting to stand in for it
+const FIN_PEND = {};   // each room's own ceiling light, its own group (20_go.js), for a fitting to stand in for it
 const HPARTS = {};     // the house's moving pieces (the master bedroom's ottoman lid), each its own group on its hinge
 /* the floor picker. All lifts the floors apart; First, Ground and Lower show the house up to that floor (Lower takes the living
    room off too); only the top floor's labels show, or every floor's in All */
@@ -388,8 +388,8 @@ function applyFloors() {
   if (HFLOOR.nextThings) HFLOOR.nextThings.visible = !!S.hstreet;
   qsa("[data-htog]").forEach(b => b.setAttribute("aria-pressed", String(!!S[b.dataset.htog])));
   const ht = qs("#r3d-htogs"); if (ht) ht.hidden = !(on && GS.hfloor === "all") && !INSIDE();   // N310: and standing in a room or outside   // N298: Gardens and Next door under ⋯, on Outside
-  const fv = qs("#r3d-fview"); if (fv) { fv.hidden = !on; qsa("[data-hfview]", fv).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hfview === GS.hfview))); }   // v74
-  syncRmode();   // v71
+  const fv = qs("#r3d-fview"); if (fv) { fv.hidden = !on; qsa("[data-hfview]", fv).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hfview === GS.hfview))); }
+  syncRmode();
   /* standing in a room, only what can be seen from it is drawn: its floor, the group with its ceiling, the floor its stairs lead to,
      the outside through its windows; the living room only from the landing (v81: down the stairwell) */
   if (INSIDE() && R.HOUSE3.rooms && !WHOLE) {   // Be there too (it drew the whole house); N299: a real card draws it all
@@ -643,7 +643,7 @@ function freeFrame(any) {   // N186: any, a PC's screen too
   return [Math.max(0.4, (H - top - bot) / H), (top - bot) / 2];
 }
 function fromAbove(cx, y, cz, dist, fov) {  // straight down on (cx, y, cz) from dist (cm) over it, into the free part of a phone's screen
-  const house = S.view === "house";       // over the house, measureShift's view offset already centres it between them (V1.30): kept up to date, the size only here
+  const house = S.view === "house";       // over the house, measureShift's view offset already centres it between them: kept up to date, the size only here
   if (house && typeof measureShift === "function") measureShift(!!(window.DemmaTools && window.DemmaTools.isOpen()));
   const [k, sh] = freeFrame(), D = dist / k, oz = house ? 0 : -sh * 2 * D * Math.tan(fitFov(fov) * Math.PI / 360) / Math.max(1, stage ? stage.clientHeight : 1);   // the screen's up is -z
   flyTo([cx, y + D, cz + 1 + oz], [cx, y, cz + oz], fov, true, REDUCE);
@@ -713,7 +713,7 @@ function drawRooms() {
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-hfloor]"); if (b) { GS.hfloor = b.dataset.hfloor; applyFloors(); floorCam(); return; }
-  const fvb = e.target.closest("[data-hfview]"); if (fvb) { GS.hfview = fvb.dataset.hfview; applyFloors(); floorCam(); return; }   // v74
+  const fvb = e.target.closest("[data-hfview]"); if (fvb) { GS.hfview = fvb.dataset.hfview; applyFloors(); floorCam(); return; }
   if (e.target.closest("#r3d-pick")) { setBare(!document.body.classList.contains("bare")); return; }
   const tg = e.target.closest("[data-htog]"); if (tg) { S[tg.dataset.htog] = !S[tg.dataset.htog]; store.set(KEY, S); applyFloors(); if (S.view === "house" && GS.hfloor === "all") setView("house"); return; }   // N171: and stand back for them
   const r = e.target.closest("[data-hroom]"); if (!r || !R.HOUSE3) return;

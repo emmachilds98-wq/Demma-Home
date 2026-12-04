@@ -55,7 +55,7 @@ PLANS = {
         ("kitchen", (420, 285, 985, 830)), ("wc", (262, 285, 405, 560)), ("lower_landing", (262, 565, 405, 715)),
         ("lower_stairs", (262, 715, 405, 900)), ("lower_store", (262, 900, 535, 1110)), ("lower_store_1", (405, 840, 535, 900)), ("secret", (555, 850, 985, 1515))],
         solids=[("kitchen_cupboard", (535, 700, 690, 830))],
-        fixtures=[],                                     # v57: the maroon mark, the WC's small sink; v67: modelled from the photo (model.wc)
+        fixtures=[],                                     # the maroon mark, the WC's small sink; v67: modelled from the photo (model.wc)
         windows=[(640, 960, "n"), (262, 405, "n")], doors=[(470, 590, "n")]),
     "ground": dict(scale=150.0, east=965, north=270, y=0.0, h=235.0, shift=0.0, title="Ground floor · the street level", rooms=[
         ("hall", (225, 830, 515, 1380)), ("front_store_w", (225, 1390, 290, 1495)), ("front_store_e", (420, 1390, 515, 1495)),
@@ -66,9 +66,9 @@ PLANS = {
         ("bathroom", (240, 295, 530, 650)), ("bed2", (550, 300, 975, 840)), ("landing", (380, 660, 530, 1195)),
         ("first_stairs", (240, 800, 380, 1050)), ("landing_top", (240, 1050, 380, 1195)), ("airing", (545, 860, 690, 1000)),
         ("master", (690, 860, 975, 1520)), ("master_b", (550, 1000, 690, 1520)), ("bed3", (240, 1215, 530, 1525))],
-        solids=[("bath_corner", (240, 295, 330, 380))],   # v77: "landing_wall" (the plan's black mark by the stairs) out: it's the bathroom's box (model BATH_1)
-        fixtures=[],                                     # v65: the bathroom's are modelled from the client's photos (model.bathroom)
-        slopes=[("bed2_slope", (820, 300, 975, 520))],   # v57, client: the black block is "the dormer roof": a sloping ceiling, low at the east
+        solids=[("bath_corner", (240, 295, 330, 380))],   # "landing_wall" (the plan's black mark by the stairs) out: it's the bathroom's box (model BATH_1)
+        fixtures=[],                                     # the bathroom's are modelled from the client's photos (model.bathroom)
+        slopes=[("bed2_slope", (820, 300, 975, 520))],   # client: the black block is "the dormer roof": a sloping ceiling, low at the east
         windows=[(310, 460, "n"), (560, 820, "n"), (700, 850, "s"), (310, 460, "s")], doors=[]),
 }
 NAMES = {"kitchen": ("Kitchen", ""), "wc": ("WC", ""), "lower_landing": ("Landing", ""), "lower_stairs": ("Stairs up", ""),

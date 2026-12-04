@@ -59,16 +59,10 @@ EXPORT = """async ([rooms, shell]) => {
 
 def export(site, tod):
     """The house's meshes and the scene's lights by `tod`, as the page builds them."""
-    import http.server, socketserver, threading
-    from functools import partial
     import pw, localcdn
     from playwright.sync_api import sync_playwright
 
-    class Q(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    h = socketserver.ThreadingTCPServer(("127.0.0.1", 0), partial(Q, directory=str(site))); h.daemon_threads = True
-    threading.Thread(target=h.serve_forever, daemon=True).start()
+    h = localcdn.serve(site)
     with sync_playwright() as p:
         b = pw.launch(p, pw.GL); pg = b.new_context(viewport={"width": 800, "height": 600}, service_workers="block").new_page(); localcdn.route(pg)
         pg.set_default_timeout(600000)
@@ -82,7 +76,7 @@ def export(site, tod):
                 k = (L["type"], *[round(c, 2) for c in L["p"]])
                 if k not in seen:
                     seen.add(k); lights.append(L)
-        # N239 (V4.56): the page's sun no longer moves with the room (one over the house): it's collected once, where each room's own
+        # N239: the page's sun no longer moves with the room (one over the house): it's collected once, where each room's own
         # was collected before (one a room, the same direction). The bake as V4.35 was tuned and Emma saw it ("Looks great at 4.50"):
         # the sun's bounce as before, once a room visited
         suns = [L for L in lights if L["sun"] and L["type"] == "DirectionalLight"]
