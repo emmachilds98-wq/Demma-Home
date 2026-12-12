@@ -82,3 +82,11 @@ No look, light or furniture changes.
 | N374 | **Lean docs to start from.** A new thread read about 270 KB of docs before working. HANDOVER one page (read-first order, how work runs); REAL_PLAN's sections 29–36 archived whole with their open rows kept here; HISTORY from V5 (older in the archive); NOTES' long-done row notes, REVIEW and the hall light plan archived | `docs/` | | Done at merge |
 | N375 | **No version-line clashes, PRs from cloud sessions.** `ship.py` wrote STATE's and HANDOVER's version lines, so every branch touched them; now only `VERSION` and one HISTORY line. `claim.py` and `ship.py` open, ready and merge PRs with `gh api` (REST): `gh pr` needs GraphQL, which cloud sessions refuse | `tools/ship.py`, `tools/claim.py` | | Done at merge |
 
+
+## 39. Two lamps to try round the house (12 Dec 2026)
+Emma, 12 Dec: "Add these two lamps in the house somewhere appropriate with ability to take them off, add back on and move around the house
+to test where it would be good to go." A furniture exception she asked for by name (like the stair curtain, V3.47, and the shoe pieces, V4.107).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N380 | **Two lamps: the wooden walking-figure floor lamp (TANGZON, 77 × 25 × 162) and the gold RPG-7 lava lamp (DrMussy's print, built on a cross stand).** Each a catalogue lamp (`HCAT`, drawn into its floor's merged meshes: no new draws where its materials are already on that floor), placed once by default as added pieces; the added piece's card does the rest: Move (drag, snaps where a lamp goes), Take it out, Undo, Add a piece here → Lamps to put one back in any room. Glow on its own shade or lava only, no light of its own (the rooms' light stays the same) | `08_house_catalogue.js`, `16_cards.js`, `fit.py` (`hclamps`) | S | Claimed (`claude/project-thread-e5ygo6`) |
