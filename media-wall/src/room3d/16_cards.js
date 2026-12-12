@@ -64,6 +64,7 @@ cardOn("[data-finundo]", id => /^(fin|win|hdoor):/.test(id), () => histUndo());
 /* N7: a swap's card (‹ › its kind's pieces) and an added piece's (‹ › the catalogue, its kinds to jump to); shown at once */
 const HCAT_ADD = ["plant", "snake", "monstera", "olive", "armchair", "sidetable", "floorlamp", "rug", "bookcase", "cubes", "ladder", "chest3", "chest6", "tallboy", "bsdrawer", "bswhite", "bslegs",
   "desklegs", "deskdrawers", "trestle", "bench", "pouffe", "wardrobe2", "sliding", "openrail", "divan", "oakbed", "metalbed", "markus", "langfjall", "stoense", "lohals", "desklong"];
+HCAT_ADD.splice(HCAT_ADD.indexOf("floorlamp") + 1, 0, "figlamp", "rpglamp");   // her two lamps
 HCAT_ADD.push(...Object.keys(HCAT).filter(q => HCAT[q].shop));   // N219: the shops' pieces too
 const hcAddOf = kind => HCAT_ADD.filter(q => HCAT[q].k === kind);
 const hcLine = (k, C, why = fitWhy(k)) => {   // N217: its size, whether it fits; N219: a shop's price and name, or hers (N220: the living room's why)

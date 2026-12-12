@@ -162,6 +162,33 @@ const HCAT = {
   floorlamp: { n: "Floor lamp, linen shade", k: "lamp", w: 45, d: 45, h: 155, ref: "hcmore", src: "Dunelm Marin, 155 tall, 45 shade",
     b: (W, H, D, B, L) => { L("black", W / 2, D / 2, 0, [[0, 0], [13, 0], [13, 2.5], [10, 4], [3, 5], [0, 5]]); L("black", W / 2, D / 2, 5, [[0, 0], [1.4, 0], [1, H - 30], [0, H - 30]]);
       L("shade_lit", W / 2, D / 2, H - 28, [[0, 0], [W / 2 - 0.5, 0], [W / 2 - 0.5, 28], [0, 28]]); } },
+  /* N380 (Emma, 12 Dec 2026): her two lamps to try round the house (fit.SOURCES hclamps) */
+  figlamp: { n: "Walking figure floor lamp, rubber wood", k: "lamp", w: 77, d: 25, h: 162, ref: "hclamps", src: "TANGZON humanoid lamp, 77 × 25 × 162, shade 25 × 28",
+    b: (W, H, D, B, L) => { const su = W / 77, sv = H / 162, c = D / 2, P = (u, v) => [u * su, v * sv];
+      const limb = (t, ...pts) => { for (let i = 1; i < pts.length; i++) {   // a wooden limb, stepped along its line
+        const [u0, v0] = P(...pts[i - 1]), [u1, v1] = P(...pts[i]), n = Math.ceil(Math.hypot(u1 - u0, v1 - v0) / 1.8);
+        for (let j = 0; j <= n; j++) { const u = u0 + (u1 - u0) * j / n, v = v0 + (v1 - v0) * j / n; B("oak", u - 1.5, v - 1.5, t - 1.5, u + 1.5, v + 1.5, t + 1.5); } } };
+      L("oak", W / 2, c, 0, [[0, 0], [W / 2 - 0.5, 0], [W / 2 - 0.5, 2.5], [W / 2 - 2, 3.2], [0, 3.2]], [1, 17 / 77]);   // the oval track
+      limb(c - 3.5, [38, 80], [29, 44], [20, 8]); limb(c + 3.5, [38, 80], [49, 45], [57, 8]);   // the legs, mid stride
+      B("oak", 15 * su, 3, c - 5, 27 * su, 6.5, c - 2); B("oak", 52 * su, 3, c + 2, 64 * su, 6.5, c + 5);   // the feet, on the track
+      for (const t of [c - 2.5, c, c + 2.5]) limb(t, [38, 78], [40, 104], [42, 126]);   // the body
+      limb(c - 5, [41, 122], [27, 101], [12, 90]); limb(c + 5, [41, 122], [58, 104], [70, 92]);   // the arms, one back, one out front
+      limb(c, [42, 126], [43, 133]); L("black", 43 * su, c, 132 * sv, [[0, 0], [1.6, 0], [1.6, 3], [0, 3]]);   // the neck and its E27 holder
+      L("shade_lit", 43 * su, c, H - 28 * sv, [[0, 0], [12.5, 0], [10, 28 * sv], [0, 28 * sv]]); } },   // the linen shade, its head
+  rpglamp: { n: "RPG-7 lava lamp, gold", k: "lamp", w: 36, d: 36, h: 104, ref: "hclamps", src: "DrMussy's RPG7 lava lamp print, 96 long, on its cross stand",
+    b: (W, H, D, B, L) => { const u = W / 2, t = D / 2, s = H / 104;
+      B("brass", u - 17, 2, t - 1.8, u + 17, 5, t + 1.8); B("brass", u - 1.8, 2, t - 17, u + 1.8, 5, t + 17);   // the cross stand
+      for (const [a, b] of [[-15, 0], [15, 0], [0, -15], [0, 15]]) B("oak", u + a - 2.5, 0, t + b - 2.5, u + a + 2.5, 2.5, t + b + 2.5);   // its wooden feet
+      L("brass", u, t, 2, [[0, 0], [4, 0], [4, 5], [2.2, 7], [0, 7]]);   // the hub
+      L("brass", u, t, 7, [[0, 0], [4.6, 0], [3.4, 5 * s], [1.6, 12 * s], [0, 12 * s]]);   // the venturi, flared at the foot
+      L("brass", u, t, 7, [[0, 0], [1.3, 0], [1.3, 70 * s], [0, 70 * s]]);   // the 25 mm tube
+      L("oak", u, t, 26 * s, [[0, 0], [2.5, 0], [2.5, 26 * s], [0, 26 * s]]);   // the wooden heat shield
+      B("oak", u - 1.4, 58 * s, t + 1, u + 1.4, 62 * s, t + 10); B("oak", u - 1.4, 68 * s, t + 1, u + 1.4, 72 * s, t + 9);   // the two grips
+      B("brass", u - 1, 61 * s, t + 1, u + 1, 64 * s, t + 5); B("brass", u - 1.5, 70 * s, t - 6, u + 1.5, 76 * s, t - 1);   // the trigger, the sight
+      L("brass", u, t, 77 * s, [[0, 0], [1.4, 0], [2.4, 3 * s], [4.6, 7 * s], [0, 7 * s]]);   // the warhead's cone
+      L("bulb", u, t, 84 * s, [[0, 0], [4.4, 0], [4.2, 5 * s], [0, 5 * s]]);   // its lava, glowing at the foot
+      L("lamp_purple", u, t, 89 * s, [[0, 0], [4.2, 0], [3.2, 6 * s], [1.8, 11 * s], [0, 11 * s]]);   // the purple bottle
+      L("brass", u, t, 100 * s, [[0, 0], [1.8, 0], [0.4, 4 * s], [0, 4 * s]]); } },   // the cap
   sidetable: { n: "Round side table, oak", k: "table", w: 50, d: 50, h: 56, ref: "hcikea", src: "IKEA LISTERBY, 50 across, 56 high",
     b: (W, H, D, B, L) => { L("oak", W / 2, D / 2, H - 3, [[0, 0], [W / 2, 0], [W / 2, 3], [0, 3]]); hcLegs("oak", W, D, H - 3, 1.8, 11)(B, L);
       for (const [u0, t0, u1, t1] of [[11, 10, W - 11, 12], [11, D - 12, W - 11, D - 10], [10, 11, 12, D - 11], [W - 12, 11, W - 10, D - 11]]) B("oak", u0, H - 9, t0, u1, H - 3, t1); } },
@@ -547,11 +574,21 @@ function withCatalogue(fk, F) {
   const shade = (F.shade || []).map(q => { const b = sb[q[0]]; return b ? [q[0], b[0], b[2], b[3], b[5], b[1], b[4] - b[1]] : q; });
   return Object.assign({}, F, { boxes, bt, lathes, prisms, tags: nt, shade });
 }
+/* N380: her two lamps, put in once on a device (a bedroom corner each, back to a wall where they fit); from then on their rows are hers:
+   Move, Take it out, Undo, or Add a piece here → Lamps for one in any room */
+const LAMPS_AT = [["add.figlamp", "figlamp", "master", 22, 474], ["add.rpglamp", "rpglamp", "bed2", 70, 61]];   // [id, piece, room, x, z]: the window corner; beside the guitars, clear of Ideas' spots
+function lampsOnce(ds) {
+  try { if (localStorage.getItem("demma-lamps")) return; localStorage.setItem("demma-lamps", "1"); } catch (e) { return; }
+  UNDO_H.quiet = Date.now() + 1500;   // not a step to undo
+  for (const [id, key, rm, x0, z0] of LAMPS_AT) { const r = H3R(rm); if (!r || !HCAT[key] || ds.rows("edits")[id + "~add"]) continue;
+    const [x, z] = addSpot(rm, key, x0, z0, r[4]);
+    ds.put("edits", id + "~add", { item: id, field: "add", value: key, room: rm, x: cmR(x), z: cmR(z), y: r[4] }).catch(() => {}); }
+}
 /* the added pieces, from Measure's rows: each a piece of the house (HIT) at the spot the floor was tapped, its back to the nearer wall */
 const ADDED = {}, ADDFK = {};   // ADDFK: each added piece's floor, kept once it's gone (its floor is drawn again)
 function syncAdds() {
   const ds = DS(), H3 = R.HOUSE3; if (!ds || !H3) return;
-  syncPlants(); syncIdeas();
+  syncPlants(); syncIdeas(); lampsOnce(ds);
   const rows = {}; for (const v of Object.values(ds.rows("edits") || {})) if (v && v.field === "add" && /^add\.[a-z0-9]{1,12}$/.test(v.item || "") && (HCAT[v.value] || hcOwn(v.value)) && H3R(v.room)) rows[v.item] = v;
     else if (v && v.field === "add" && /^sh[0-9a-f]{6}$/.test(v.value || "") && !HCAT[v.value] && typeof ixData === "function") ixData().then(j => j && storeEdits());   // N245: a piece from the ideas data, kept after a reload   // N219: her own too
   for (const id of Object.keys(ADDED)) if (!rows[id]) { delete H3.items[id]; delete ADDED[id]; }

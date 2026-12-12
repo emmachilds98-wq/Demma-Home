@@ -83,6 +83,14 @@ No look, light or furniture changes.
 | N375 | **No version-line clashes, PRs from cloud sessions.** `ship.py` wrote STATE's and HANDOVER's version lines, so every branch touched them; now only `VERSION` and one HISTORY line. `claim.py` and `ship.py` open, ready and merge PRs with `gh api` (REST): `gh pr` needs GraphQL, which cloud sessions refuse | `tools/ship.py`, `tools/claim.py` | | Done at merge |
 
 
+## 39. Two lamps to try round the house (12 Dec 2026)
+Emma, 12 Dec: "Add these two lamps in the house somewhere appropriate with ability to take them off, add back on and move around the house
+to test where it would be good to go." A furniture exception she asked for by name (like the stair curtain, V3.47, and the shoe pieces, V4.107).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N380 | **Two lamps: the wooden walking-figure floor lamp (TANGZON, 77 × 25 × 162) and the gold RPG-7 lava lamp (DrMussy's print, built on a cross stand).** Each a catalogue lamp (`HCAT`, drawn into its floor's merged meshes: no new draws where its materials are already on that floor), placed once by default as added pieces; the added piece's card does the rest: Move (drag, snaps where a lamp goes), Take it out, Undo, Add a piece here → Lamps to put one back in any room. Glow on its own shade or lava only, no light of its own (the rooms' light stays the same) | `08_house_catalogue.js`, `16_cards.js`, `fit.py` (`hclamps`) | S | Done: in master bedroom's window corner and bedroom 2 beside the guitars (clear of Ideas' storage spots); no new draws but `brass` on the first floor; pictures in the project files (`lamps/`) |
+
 ## 40. The office's bifold and folding table (12 Dec 2026)
 Emma, 12 Dec: "Some glitching on the office bifold door handle I think. The folding table should be 80cm wide by 60cm out from the wall."
 The table's size a furniture exception she asked for by name (like the stair curtain, V3.47, the shoe pieces, V4.107, and her lamps, N380).

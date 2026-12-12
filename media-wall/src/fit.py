@@ -1437,6 +1437,12 @@ SOURCES["hcmore2"] = ("IKEA UK (Nov 2026), assembled W × D × H cm: KIVIK three
                       "(ikea.com/gb, 794.828.35; shopbam.co.uk review, 3 Oct 2026); HEMNES dressing table with mirror, white, 100 × 50 × 159, £155 "
                       "(303.744.13); BESTÅ TV bench with doors, 180 × 42 × 38, £120–185 (ikea.com/gb)")
 ORDER.append("hcmore2")
+SOURCES["hclamps"] = ("N380, Emma's two lamps (read 12 Dec 2026): TANGZON rubber wood walking-figure floor lamp, natural, adjustable joints, "
+                      "base track 77 × 17, overall 25 × 77 × 162, linen shade 25 across, 28 high, E27, 40 W max (Amazon UK, B0CP42KZL6); "
+                      "RPG7 plasma or lava lamp, DrMussy's 3D print (cults3d.com, design 1231954), 122 × 962 × 270 mm on a 25 mm aluminium tube, "
+                      "built in gold on a four-footed cross stand with a lava lamp in the warhead (eBay UK 377707295977); the stand's 36 cm "
+                      "span read from that photo (E)")
+ORDER.append("hclamps")
 SOURCES["hcswap"] = ("IKEA UK, read 22 Nov 2026, W × D × H cm (N217: bedroom 2's desk chair and rug swap): MARKUS office chair, Vissle dark grey, "
                      "62 × 60, 129–140 high, seat 53 × 47 at 46–57, £159 (302.611.52, ikea.com/gb/en/p/markus-office-chair-vissle-dark-grey-30261152); "
                      "LÅNGFJÄLL conference chair, Gunnared beige/black, 68 × 68, 92 high at most, seat 43–53, £115 (695.671.56, "
