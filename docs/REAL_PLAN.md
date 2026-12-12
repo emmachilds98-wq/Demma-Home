@@ -82,3 +82,11 @@ No look, light or furniture changes.
 | N374 | **Lean docs to start from.** A new thread read about 270 KB of docs before working. HANDOVER one page (read-first order, how work runs); REAL_PLAN's sections 29–36 archived whole with their open rows kept here; HISTORY from V5 (older in the archive); NOTES' long-done row notes, REVIEW and the hall light plan archived | `docs/` | | Done at merge |
 | N375 | **No version-line clashes, PRs from cloud sessions.** `ship.py` wrote STATE's and HANDOVER's version lines, so every branch touched them; now only `VERSION` and one HISTORY line. `claim.py` and `ship.py` open, ready and merge PRs with `gh api` (REST): `gh pr` needs GraphQL, which cloud sessions refuse | `tools/ship.py`, `tools/claim.py` | | Done at merge |
 
+
+## 40. The office's bifold and folding table (12 Dec 2026)
+Emma, 12 Dec: "Some glitching on the office bifold door handle I think. The folding table should be 80cm wide by 60cm out from the wall."
+The table's size a furniture exception she asked for by name (like the stair curtain, V3.47, the shoe pieces, V4.107, and her lamps, N380).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N381 | **The bifold's knob and the folding table's size.** Found: the bifold's knob was drawn on both faces of its first panel by the fold; the landing-side one, 3 thick as the panel, sat inside the second panel once folded (faces level, so it flickered and poked through). Do: one knob, on the face it opens to (the office's; the other faces fold together, as a real bifold); the flip-up oak table 80 × 60 (`survey_data.OFFICE` flip `d` 60, was 40 E), folded down it reaches 14 above the floor | `house/model.py`, `house/survey_data.py` | — | Done: before and after at phone and PC size in the project files (`office-bifold-table/`) |

@@ -88,6 +88,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
   wallpaper, panelling. Look saves schemes. The living room is on the same rows.
 - The kitchen's units (a unit's card → Fronts and worktop): their colour, the handles' finish, the worktop (V4.55).
 - Tap a door: its leaf and handle, This door or All doors (V4.54).
+- The office: its bifold has one knob, on the office side (N381: the landing-side one flickered inside the folded panel); its flip-up oak table 80 × 60 (her size, 12 Dec).
 - Tap the kitchen's splashback: the same tiles, or a glass panel (V4.53). A saved look's chip in Look says its rough cost; hold it to compare with yours.
 - Tap the bathroom's or the WC's tiles: five tiles (white or sage metro, white square, zellige, large white) and a grout each, costed
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
