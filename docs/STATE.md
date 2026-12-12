@@ -52,6 +52,9 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **The shops' best (N288):** each place's best pieces from the catalogue, ranked by fit, style and price (`places.best()`), or its gap (`places.gaps()`: nothing fits well); in `data/ideas.json` (`best`, `gap`).
 - **Made to fit (N289):** `house/bespoke.py`, a piece drawn to each gap's place and the plan's named ones (over-door shelves, records unit, under-slope cupboard, pull-outs, hall bench, alcove units), costed; builders `mf_*` in `08_house_catalogue.js`; `data/ideas.json` `made`.
 - **Better set-ups, places on screen (N290, N291):** Ideas shows the plan's then the best three set-ups (scored on room to open, light, colours, the house's look; a "Made to fit" one); its places glow on the floor, Places on its card shows what fits each and puts it there.
+- **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
+  (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
+  Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
 - Back, Esc and Tab each go one layer at a time; every tap is 44 px on a touch screen; the panels are cream.
 
 **Moving round:**

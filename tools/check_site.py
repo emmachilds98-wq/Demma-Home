@@ -119,6 +119,12 @@ DOORS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   }
   return { n, bad };
 }"""
+LAMPS = """async () => { const D = R3D._dbg, ds = window.DemmaStore, sl = ms => new Promise(r => setTimeout(r, ms)), ids = ['add.figlamp', 'add.rpglamp'];   // N380
+  for (let i = 0; i < 100 && !ids.every(k => D.HEDITS[k]); i++) await sl(150); const put = ids.map(k => (D.HEDITS[k] || {}).add || null);
+  for (const k of ids) await ds.del('edits', k + '~add');   // taken out, as Take it out does: the scenarios after start from the plan
+  for (let i = 0; i < 100 && ids.some(k => D.HEDITS[k]); i++) await sl(150);
+  return { put, gone: !ids.some(k => D.HEDITS[k]) };
+}"""
 SIZE = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas');
   if (window.DemmaTools) window.DemmaTools.close();
   R3D.set({ view: 'office' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
@@ -600,6 +606,9 @@ def features(pg, b, w, h, base):
     """N257: the customisation scenarios (sections 27-31: sizes, swaps, colours, adds, looks, shops, storage, Ideas, windows, doors, the
     kitchen, the WC), on the phone, in their own CI job beside the site's (python3 tools/check_site.py site --features)"""
     fails = []
+    lm = pg.evaluate(LAMPS)                         # N380: her two lamps put in on a first visit, then taken out
+    if lm != {"put": ["figlamp", "rpglamp"], "gone": True}:
+        fails.append(f"{w}: her two lamps on a first visit, then taken out: {lm}")
     sz = pg.evaluate(SIZE)
     if sz.get("card") != "hitem:office.desk" or not sz.get("row") or not sz.get("ed") or not sz.get("listed") or sz.get("after") or not sz.get("gone"):
         fails.append(f"{w}: tapping the office desk and widening it: {sz} (want its card, a row of 223.9, the 3D changed, Measure listing it, then back as planned)")
