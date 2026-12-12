@@ -576,12 +576,12 @@ function withCatalogue(fk, F) {
 }
 /* N380: her two lamps, put in once on a device (a bedroom corner each, back to a wall where they fit); from then on their rows are hers:
    Move, Take it out, Undo, or Add a piece here → Lamps for one in any room */
-const LAMPS_AT = [["add.figlamp", "figlamp", "master", 0.08, 0.08], ["add.rpglamp", "rpglamp", "bed2", 0.92, 0.08]];   // [id, piece, room, along x, along z]
+const LAMPS_AT = [["add.figlamp", "figlamp", "master", 22, 474], ["add.rpglamp", "rpglamp", "bed2", 70, 61]];   // [id, piece, room, x, z]: the window corner; beside the guitars, clear of Ideas' spots
 function lampsOnce(ds) {
   try { if (localStorage.getItem("demma-lamps")) return; localStorage.setItem("demma-lamps", "1"); } catch (e) { return; }
   UNDO_H.quiet = Date.now() + 1500;   // not a step to undo
-  for (const [id, key, rm, fx, fz] of LAMPS_AT) { const r = H3R(rm); if (!r || !HCAT[key] || ds.rows("edits")[id + "~add"]) continue;
-    const [x, z] = addSpot(rm, key, r[0] + (r[1] - r[0]) * fx, r[2] + (r[3] - r[2]) * fz, r[4]);
+  for (const [id, key, rm, x0, z0] of LAMPS_AT) { const r = H3R(rm); if (!r || !HCAT[key] || ds.rows("edits")[id + "~add"]) continue;
+    const [x, z] = addSpot(rm, key, x0, z0, r[4]);
     ds.put("edits", id + "~add", { item: id, field: "add", value: key, room: rm, x: cmR(x), z: cmR(z), y: r[4] }).catch(() => {}); }
 }
 /* the added pieces, from Measure's rows: each a piece of the house (HIT) at the spot the floor was tapped, its back to the nearer wall */
