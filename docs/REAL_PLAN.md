@@ -90,3 +90,14 @@ to test where it would be good to go." A furniture exception she asked for by na
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N380 | **Two lamps: the wooden walking-figure floor lamp (TANGZON, 77 × 25 × 162) and the gold RPG-7 lava lamp (DrMussy's print, built on a cross stand).** Each a catalogue lamp (`HCAT`, drawn into its floor's merged meshes: no new draws where its materials are already on that floor), placed once by default as added pieces; the added piece's card does the rest: Move (drag, snaps where a lamp goes), Take it out, Undo, Add a piece here → Lamps to put one back in any room. Glow on its own shade or lava only, no light of its own (the rooms' light stays the same) | `08_house_catalogue.js`, `16_cards.js`, `fit.py` (`hclamps`) | S | Done: in master bedroom's window corner and bedroom 2 beside the guitars (clear of Ideas' storage spots); no new draws but `brass` on the first floor; pictures in the project files (`lamps/`) |
+
+
+## 40. The entrance hall designed (13 Dec 2026)
+Emma, 13 Dec: "I'm using the restored planks in the entrance hallway now for my main plan as well as the cable spots and I want you to help
+pick the paint and design for the rest of the room. You don't have to keep any furniture that currently exists including the tapestry."
+"Can you make stairs and upstairs hallways have the current carpet it has too."
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N385 | **The hall's plan.** Floor: original pine, restored; light: the CorDuo cable spots; Shaker panelling to 120 on the long garage-side wall in French Gray (F&B 18), School House White (F&B 291) on the rest; the peg rail and hat shelf over a made-to-fit shoe bench (oak top, two baskets), IKEA BISSA by the front door, a round black mirror (LINDBYN 60) over the radiator and its oak shelf, three black-framed prints on the stair box where the tapestry hung. The tapestry, both racks, the old bench and mirror gone. The landing's plan floor back to the stairs' grey carpet. `plan_finishes.json` carries the old values (`old`) for N390's update | `plan_finishes.json`, `survey_data.py`, `model.py`, `storage_ideas.py`, `fit.py`, `20_1`, `23_finish.js`, `14_views_walk.js` | | Done at merge |
+

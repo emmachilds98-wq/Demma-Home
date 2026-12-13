@@ -70,5 +70,17 @@
       "5": "porcelain",
       "6": "3000"
     }
+  },
+  "old": {
+    "hall": {
+      "0": "#ddd5c8",
+      "1": "#ddd5c8",
+      "2": "#ddd5c8",
+      "3": "#ddd5c8",
+      "5": "herring"
+    },
+    "landing": {
+      "5": "carpet"
+    }
   }
 }
