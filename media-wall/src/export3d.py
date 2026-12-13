@@ -94,7 +94,7 @@ def _house3():   # the whole house built (house/model.py: walls, openings, floor
     _cf = pathlib.Path(model.__file__).resolve().parent / "client_finishes.json"   # the client's scheme, kept by pull_edits.py
     e["client_finishes"] = _j.loads(_cf.read_text()).get("rooms", {}) if _cf.exists() else {}
     _pf = _cf.parent / "plan_finishes.json"                                         # N199: the plan's scheme, under the client's own
-    e["plan_finishes"] = {k: v for k, v in _j.loads(_pf.read_text()).items() if k in ("v", "rooms")} if _pf.exists() else {}
+    e["plan_finishes"] = {k: v for k, v in _j.loads(_pf.read_text()).items() if k in ("v", "rooms", "old")} if _pf.exists() else {}
     e["finish_floor_y"] = {f: [_floor_top(f, x0, x1, z0, z1) for rid, x0, x1, z0, z1 in _surf.PIECES[f]] for f in model.FLOOR_Y}
     # N5c (REAL_PLAN R7): the house's windows from inside, for curtains a room can try: [floor, side, x0, x1, sill, head] (cm, the floor's own)
     e["windows_in"] = [[op["floor"], op["side"], *op["x"], op["sill"], op["head"]] for op in model.D.OPENINGS if op["kind"] == "window" and not op.get("skip")]

@@ -1,6 +1,6 @@
 {
-  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today.",
-  "v": 3,
+  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today. old: an earlier plan's values per room; a device still on them takes the new plan's when v changes.",
+  "v": 4,
   "rooms": {
     "hall": {
       "0": "#ddd5c8",
@@ -35,12 +35,13 @@
       "6": "3000"
     },
     "bed2": {
-      "0": "#3f5778",
-      "1": "#d3d6da",
-      "2": "#d3d6da",
-      "3": "#d3d6da",
+      "0": "#2e4a48",
+      "1": "#d6cdbf",
+      "2": "#d6cdbf",
+      "3": "#d6cdbf",
       "5": "carpet_grey",
-      "6": "3000"
+      "6": "2700",
+      "29": "#d6cdbf"
     },
     "kitchen": {
       "0": "#efe9df",
@@ -64,6 +65,15 @@
       "2": "#cfd9d0",
       "3": "#cfd9d0",
       "5": "porcelain",
+      "6": "3000"
+    }
+  },
+  "old": {
+    "bed2": {
+      "0": "#3f5778",
+      "1": "#d3d6da",
+      "2": "#d3d6da",
+      "3": "#d3d6da",
       "6": "3000"
     }
   }
