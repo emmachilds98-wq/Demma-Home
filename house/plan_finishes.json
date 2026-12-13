@@ -1,6 +1,6 @@
 {
-  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today. N385 (13 Dec): the hall's plan: the house's pine boards restored, the CorDuo cable spots, Shaker panelling on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere, the peg rail over the bench and the radiator shelf; the landing on the stairs' grey carpet, as it is.",
-  "v": 4,
+  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today. old: an earlier plan's values per room; a device still on them takes the new plan's when v changes. N385 (13 Dec, v5): the hall's plan (pine restored, CorDuo spots, Shaker panelling in French Gray, School House White, the peg rail and radiator shelf); the landing on the stairs' grey carpet.",
+  "v": 5,
   "rooms": {
     "hall": {
       "0": "#e3ded0",
@@ -39,12 +39,13 @@
       "6": "3000"
     },
     "bed2": {
-      "0": "#3f5778",
-      "1": "#d3d6da",
-      "2": "#d3d6da",
-      "3": "#d3d6da",
+      "0": "#2e4a48",
+      "1": "#d6cdbf",
+      "2": "#d6cdbf",
+      "3": "#d6cdbf",
       "5": "carpet_grey",
-      "6": "3000"
+      "6": "2700",
+      "29": "#d6cdbf"
     },
     "kitchen": {
       "0": "#efe9df",
@@ -72,6 +73,13 @@
     }
   },
   "old": {
+    "bed2": {
+      "0": "#3f5778",
+      "1": "#d3d6da",
+      "2": "#d3d6da",
+      "3": "#d3d6da",
+      "6": "3000"
+    },
     "hall": {
       "0": "#ddd5c8",
       "1": "#ddd5c8",

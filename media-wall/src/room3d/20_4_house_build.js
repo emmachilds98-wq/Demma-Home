@@ -55,7 +55,8 @@ function buildHouse() {
       houseClip(m, [], false); m.userData.hk = k; return k === "concrete" ? garageFloor(m) : finPatch(m, k); })());   // 6 planes from the start (09_house_views)
     if (S.fin === undefined && R.HOUSE3.client_finishes && Object.keys(R.HOUSE3.client_finishes).length) finRestore(R.HOUSE3.client_finishes);
     { const P = R.HOUSE3.plan_finishes || {}; if (P.rooms && S.planFin !== P.v) { const c = finClean(P.rooms); delete c[LIVR]; S.fin = S.fin || {};   // N199: the plan's scheme under each room's own choices (once a version)
-      for (const [r, sl] of Object.entries(c)) S.fin[r] = Object.assign({}, sl, S.fin[r]); S.planFin = P.v; store.set(KEY, S); } }   // the scheme kept in the repo, until this device picks its own
+      for (const [r, sl] of Object.entries(c)) { const was = (P.old || {})[r] || {}, mine = Object.entries(S.fin[r] || {}).filter(([k, v]) => was[k] !== v);   // still the old plan's: the new
+        S.fin[r] = Object.assign({}, sl, Object.fromEntries(mine)); } S.planFin = P.v; store.set(KEY, S); } }   // the scheme kept in the repo, until this device picks its own
     HMATS = m3; FIN.mat3 = mat3; blindsApply(); hceilApply(); finApplyAll();
     if (window.__finPending) { const p = window.__finPending; window.__finPending = null; finImport(p); }   // from a Send link opened before the 3D was ready   // (mat3 for a floor laid by the tray)   // the colours kept for the house's rooms
     /* N16: each piece's room, the one that holds it whole (shared pieces: none, always drawn); a floor's mesh keeps each room's

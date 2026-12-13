@@ -331,6 +331,9 @@ wall as I put in the plans." Photo: `media-wall/inputs/photo_bedroom2_25oct.jpg`
   right wall's first reflection point (over the return), beside the chair, at the alcove end and two behind the chair over the chair-bed,
   in the records' colours; a 140 × 200 rust rug with a cream border under the chair; headphones on a hook at the return's end; a vocal mic
   on a boom arm at the desk's corner. All E (standard sizes), no new measurement.
+  N390 (13 Dec, the client: "improve the design but keep the carpet the original grey", the choices ours): walls warm stone with the
+  slopes, the window wall deep teal, 2700 K bulbs; oak slat acoustic panels on the front wall behind the chair-bed (in place of the two
+  panels there); the three reflection panels teal; the L desk in oak; the chair-bed charcoal. The grey carpet stays.
 
 ## The master bedroom (the client's photo, 25 Oct 2026: `media-wall/inputs/photo_master_bed_25oct.jpg`)
 
