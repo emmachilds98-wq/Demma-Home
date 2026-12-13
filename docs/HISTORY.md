@@ -41,3 +41,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.35** (4 Dec 2026): comments without old version tags, one local server helper
 - **V5.36** (12 Dec 2026): Two lamps to try round the house: the walking-figure floor lamp and the gold RPG-7 lava lamp
 - **V5.37** (13 Dec 2026): Bedroom 2's design: stone and deep teal walls, an oak slat acoustic wall, teal panels, an oak desk; grey carpet kept
+- **V5.38** (13 Dec 2026): The entrance hall designed: restored pine, the cable spots, French Gray Shaker panelling, a new shoe bench, cabinet, mirror and prints; the landing on the stairs' grey carpet
