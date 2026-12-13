@@ -1816,26 +1816,26 @@ def music(o):
     for za in (z0 + 6, z1 - 24):
         o.box("black", x0 + 2.5, y + 18.5, za, x1 - 2.5, y + 21, za + 2.5)               # the rails across
     q = [i * math.pi / 8 for i in range(5)]
-    o.prism("lycksele", "x", x0 + 2.5, x1 - 2.5, [(z0 + 8 - 6 * math.sin(a_), y + 27 - 6 * math.cos(a_)) for a_ in q]
+    o.prism("cloth5", "x", x0 + 2.5, x1 - 2.5, [(z0 + 8 - 6 * math.sin(a_), y + 27 - 6 * math.cos(a_)) for a_ in q]
             + [(z0 + 8 - 6 * math.cos(a_), y + 36 + 6 * math.sin(a_)) for a_ in q]
             + [(z1 - 25, y + 42), (z1 - 22, y + 39), (z1 - 22, y + 21)])               # the seat, its front rolled
-    o.prism("lycksele", "x", x0 + 2.5, x1 - 2.5, [(z1 - 23, y + 41), (z1 - 7.5, y + 41), (z1 - 1.5, y + h - 6), (z1 - 2, y + h - 2),
+    o.prism("cloth5", "x", x0 + 2.5, x1 - 2.5, [(z1 - 23, y + 41), (z1 - 7.5, y + 41), (z1 - 1.5, y + h - 6), (z1 - 2, y + h - 2),
                                                   (z1 - 4.5, y + h), (z1 - 8.5, y + h - 0.5), (z1 - 10.5, y + h - 3)])   # the back, leaning on the wall
     o.prism("pillow", "x", x0 + 9, x1 - 9, [(z1 - 35, y + 42), (z1 - 23.5, y + 42), (z1 - 19.5, y + 52), (z1 - 17.5, y + 61),
                                             (z1 - 20.5, y + 64.5), (z1 - 29, y + 63), (z1 - 34, y + 56), (z1 - 36, y + 47)])   # a cushion
     o.item("music.desk", "The L desk", "bed2", src="E (custom)", data=("MUSIC", "desk"), axis="x")
-    dk = Mu["desk"]; dx0, dx1 = dk["x"]; dz0, dz1 = dk["z"]; dy = y + dk["h"]        # the L desk in birch ply
+    dk = Mu["desk"]; dx0, dx1 = dk["x"]; dz0, dz1 = dk["z"]; dy = y + dk["h"]        # the L desk in oak, as the slats
     rt = dk["ret"]
-    o.box("birch", dx0, dy - dk["t"], dz0, dx1, dy, dz1)
-    o.box("birch", rt["x"][0], dy - dk["t"], rt["z"][0], rt["x"][1], dy, rt["z"][1])
-    o.box("birch", dx0, y, dz0, dx0 + 2, dy - dk["t"], dz1 - 2)                    # the end panel by the alcove
-    o.box("birch", rt["x"][0], y, rt["z"][1] - 2, rt["x"][1], dy - dk["t"], rt["z"][1])  # the return's end panel
-    o.box("birch", rt["x"][0], y, dz0, rt["x"][0] + 2, dy - dk["t"], dz0 + 8)      # a leg in the corner's front
-    o.box("birch", dx0 + 2, dy - dk["t"] - 8, dz0, dx1, dy - dk["t"], dz0 + 2)      # the modesty rail at the back
+    o.box("artisan", dx0, dy - dk["t"], dz0, dx1, dy, dz1)
+    o.box("artisan", rt["x"][0], dy - dk["t"], rt["z"][0], rt["x"][1], dy, rt["z"][1])
+    o.box("artisan", dx0, y, dz0, dx0 + 2, dy - dk["t"], dz1 - 2)                    # the end panel by the alcove
+    o.box("artisan", rt["x"][0], y, rt["z"][1] - 2, rt["x"][1], dy - dk["t"], rt["z"][1])  # the return's end panel
+    o.box("artisan", rt["x"][0], y, dz0, rt["x"][0] + 2, dy - dk["t"], dz0 + 8)      # a leg in the corner's front
+    o.box("artisan", dx0 + 2, dy - dk["t"] - 8, dz0, dx1, dy - dk["t"], dz0 + 2)      # the modesty rail at the back
     o.item("music.keyboard", "The 88-key on its tray", "bed2", src="E (88-key)", data=("MUSIC", "keyboard"), axis="x", on="music.desk")
     tr = dk["tray"]; kb = Mu["keyboard"]                                        # the pull-out tray, the 88-key on it, half out
     tz1 = dz1 + 18
-    o.box("birch", kb["x"][0] - 4, y + tr["y"], tz1 - tr["d"], kb["x"][1] + 4, y + tr["y"] + 2, tz1)
+    o.box("artisan", kb["x"][0] - 4, y + tr["y"], tz1 - tr["d"], kb["x"][1] + 4, y + tr["y"] + 2, tz1)
     for rx in (kb["x"][0] - 6, kb["x"][1] + 4):
         o.box("steel", rx, y + tr["y"], dz0 + 10, rx + 2, y + tr["y"] + 3, dz1)      # the runners
     ky0 = y + tr["y"] + 2
@@ -1940,13 +1940,21 @@ def music(o):
         o.box("black", gx - 6, y + 4, gz - 1, gx - 2, y + 60, gz + 1)                 # the stand's upright
     o.item("music.panels", "The acoustic panels", "bed2", kind="decor", src="E", data=("MUSIC", "panels"), measure=False)
     for kind, a1, a2, py, *mk in Mu["panels"]:                     # acoustic panels at the desk's side reflection points
-        m_ = mk[0] if mk else "panel"                              # each its own fabric (one already in the room: no new draw)
+        m_ = mk[0] if mk else "panel"
         if kind == "x":
             o.box(m_, a1 - 4, y + py, a2, a1 + 1, y + py + 60, a2 + 60)   # 5 deep on the wall (was 1.5: a panel that thin does nothing)
         elif kind == "z":                                          # on the back wall, behind the chair
             o.box(m_, a1, y + py, a2 - 5, a1 + 60, y + py + 60, a2)
         else:
             o.box(m_, a1, y + py, a2, a1 + 5, y + py + 60, a2 + 60)
+    if "slats" in Mu:                                              # oak slat acoustic panels on the front wall, behind the chair-bed
+        o.item("music.slats", "Oak slat acoustic panels", "bed2", kind="decor", src="B&Q oak slat panel (fit.SOURCES panels), cut to width",
+               data=("MUSIC", "slats"), measure=False)
+        sl = Mu["slats"]; zw = sl["z"]; ya, yb = y + SKIRT_H, y + CEIL - 0.5
+        o.box("black", sl["x"][0], ya, zw - 0.9, sl["x"][1], yb, zw)          # the felt
+        u = sl["x"][0] + 0.65
+        while u + 2.7 <= sl["x"][1]:
+            o.box("artisan", u, ya, zw - 2.1, u + 2.7, yb, zw - 0.9); u += 4.0
 
 
 def bathroom(o):
@@ -3051,7 +3059,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
     "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
-    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#3b4250", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
+    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored

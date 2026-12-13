@@ -531,14 +531,16 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
              # an equilateral triangle (the usual mixing rule: 110 apart, the chair 110 from each, its back to the room's length), centred
              # on the desk; each monitor on a foam wedge that tilts it up to the ear (pads, 4 high)
              monitors=[(122.5, -286.0), (232.5, -286.0)], pads=4.0,
-             chairbed=dict(x=(100.0, 180.0), z1=79.5, d=100.0, h=87.0, bed_l=188.0),
+             chairbed=dict(x=(100.0, 180.0), z1=77.0, d=100.0, h=87.0, bed_l=188.0),   # 2.5 off the wall: the slats behind it
              kallax=dict(x=(6.0, 83.0), z0=-219.5, d=39.0, h=147.0, cols=2, rows=4, drawers=4, drawer_d=33.0),
              amp=dict(x=(2.0, 26.0), z=(31.5, 78.5), h=43.0), guitars=[(60.0, -5.0), (60.0, 23.0)],
              # the panels where the sound first bounces: the side wall's first reflection point for the far monitor (z -251, over the
-             # desk's return), one further back beside the chair, the alcove end's, and two behind the chair over the chair-bed (the back
-             # wall's echo); fabric-faced in the room's colours (the records' burgundy, blue, green and ochre), not one grey
-             panels=[("x", 269.0, -281.0, 125.0, "book1"), ("x", 269.0, -150.0, 125.0, "book3"), ("c", 103.0, -262.0, 135.0, "book0"),
-                     ("z", 92.0, 79.5, 112.0, "book5"), ("z", 158.0, 79.5, 112.0, "book1")],
+             # desk's return), one further back beside the chair, the alcove end's; one fabric, the window wall's deep teal (N390)
+             panels=[("x", 269.0, -281.0, 125.0), ("x", 269.0, -150.0, 125.0), ("c", 103.0, -262.0, 135.0)],
+             # N390: the back wall's echo taken by oak slat acoustic panels on the front wall behind the chair-bed, clear of the socket
+             # (x 90) to the wall's step (202); the B&Q oak slat panel (fit.SOURCES panels: 240 × 60.8, slats 2.7 at 4.0 on 0.9 of felt),
+             # two cut to width, on the skirting to the ceiling
+             slats=dict(x=(104.0, 200.0), z=79.5),
              # a bigger, warmer rug (140 × 200, rust with a cream border) under the chair and out to the chair-bed: it softens the floor's
              # bounce and warms the white room
              rug=dict(x=(116.0, 256.0), z=(-215.0, -15.0), border=6.0), double_bed=dict(w=135.0, l=190.0),

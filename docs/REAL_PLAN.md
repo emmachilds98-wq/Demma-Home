@@ -90,3 +90,11 @@ to test where it would be good to go." A furniture exception she asked for by na
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N380 | **Two lamps: the wooden walking-figure floor lamp (TANGZON, 77 × 25 × 162) and the gold RPG-7 lava lamp (DrMussy's print, built on a cross stand).** Each a catalogue lamp (`HCAT`, drawn into its floor's merged meshes: no new draws where its materials are already on that floor), placed once by default as added pieces; the added piece's card does the rest: Move (drag, snaps where a lamp goes), Take it out, Undo, Add a piece here → Lamps to put one back in any room. Glow on its own shade or lava only, no light of its own (the rooms' light stays the same) | `08_house_catalogue.js`, `16_cards.js`, `fit.py` (`hclamps`) | S | Done: in master bedroom's window corner and bedroom 2 beside the guitars (clear of Ideas' storage spots); no new draws but `brass` on the first floor; pictures in the project files (`lamps/`) |
+
+## Bedroom 2's design (13 Dec 2026)
+Emma, 13 Dec: "help pick the paint and design for the rest of the room ... I'd like you to do this further for the spare room too bedroom 2
+and to improve the design but keep the carpet the original grey for now." She left the choices to us; the music room stays (DECISIONS).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N390 | **Bedroom 2: one scheme.** Walls warm stone (#d6cdbf) with the slopes, the window wall deep teal (#2e4a48), warm bulbs (2700 K), grey carpet kept; oak slat acoustic panels on the front wall behind the chair-bed (B&Q, `fit.SOURCES` panels, two cut to width; they take the two panels that were there); the three reflection panels in one teal fabric; the L desk in oak to match; the chair-bed's cover charcoal. A changed plan colour now reaches a device still on the old one (`plan_finishes.json` `old`) | `survey_data.py` `MUSIC`, `model.py` `music`, `plan_finishes.json`, `20_4_house_build.js`, `export3d.py` | S | Done: pictures in the project files (`bedroom2/`) |
