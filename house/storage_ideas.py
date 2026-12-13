@@ -122,12 +122,12 @@ def ideas():
         where="the landing, the end wall at the top of the stairs", src=f"{MADE}; toughened glass cut to size; a USB cabinet light",
         parts=[dict(cat="st_glass", box=[lt["x0"] + 15.0, y1 + 115.0, lt["z1"] - 12.0, lt["x0"] + 70.0, y1 + 195.0, lt["z1"]], back="z1")])
     # ---------------------------------------------------------------- the hall: coats over the bench, the keys over the radiator
-    hm, ra = _box("hall.mirror"), _box("hall.radiator")
-    hx = _room("hall")["x1"]
+    hb, ra = _box("hall.bench"), _box("hall.radiator")
+    hx, hz = _room("hall")["x1"], (hb[2] + hb[5]) / 2                     # N385: centred over the bench
     add(id="hooks", room="hall", n="Peg rail and a hat shelf", ref=["pegrail", "snowdonoak"], cost=oak(0.22, 35 + 5 * 2.75), size="79 × 22 × 30",
         what="a Shaker oak peg rail under an oak hat shelf, past the mirror: coats and bags on five pegs, hats and gloves on top",
         where="the hall, over the bench", src="Willow & Stone oak backplate cut to 79, five oak pegs; the shelf made to the spot",
-        parts=[dict(cat="st_pegshelf", box=[hx - 22.0, yg + 160.0, hm[5] + 2.0, hx, yg + 190.0, hm[5] + 81.0], back="x1")])
+        parts=[dict(cat="st_pegshelf", box=[hx - 22.0, yg + 160.0, hz - 39.5, hx, yg + 190.0, hz + 39.5], back="x1")])
     add(id="radshelf", room="hall", n="A shelf over the radiator", ref="floatshelf", cost=(25, 30), size="90 × 23",
         what="an oak floating shelf over the radiator: keys, post and a tray for the small things",
         where="the hall, over the radiator", src="B&Q oak floating shelf 90 × 23, £24.99",
@@ -178,7 +178,7 @@ NOW = {   # room: [(item id, what it holds)]: the model's storage pieces (their 
     "bed3": [("office.cubes1", "12 open cubes, artisan oak"), ("office.cubes2", "12 more"), ("office.shelf", "the shelf over the desk"),
              ("office.pegboard", "the pegboard")],
     "landing": [("airing.shelves", "the boiler cupboard's towel shelves"), ("airing.boxes", "its boxes on the floor")],
-    "hall": [("hall.rack1", "shoes"), ("hall.rack2", "shoes"), ("hall.bench", "a seat, shoes under")],
+    "hall": [("hall.shoes", "two tip-out tiers, eight pairs"), ("hall.bench", "a seat, two baskets and a shelf of shoes under")],
     "kitchen": [("kitchen.units", "the base units"), ("kitchen.wall_units", "the wall cupboards")],
 }
 
@@ -313,8 +313,8 @@ def _new_spots():
        ["boxes", "books", "display"])
     sp("hall_overliving", "hall", "Over the living room door", "over door", [h["x0"] + 2, hd("ground"), h["z0"], 376.0, top("ground"), h["z0"] + 20], "z0",
        ["books", "display", "boxes"])
-    # 27 Nov: the shoe bench now runs from the stair box's end (the spot past the mirror is its far cube)
-    sp("hall_stairside", "hall", "High along the stairs' side", "wall", [358.0, hd("ground"), 70.0, 376.0, top("ground"), 250.0], "x1", ["books", "display"])
+    # N385: on the stair box's face (the tapestry is gone), over the prints
+    sp("hall_stairside", "hall", "High along the stairs' side", "wall", [361.5, hd("ground"), 70.0, 379.5, top("ground"), 250.0], "x1", ["books", "display"])
     # ------------------------------------------------ the landing
     la, b3 = _room("landing"), _door("bed3_door")
     sp("land_overbath", "landing", "Over the bathroom door", "over door", [bd["a"], hd("first"), la["z0"] + 2, bd["b"], top("first"), la["z0"] + 22], "z0",

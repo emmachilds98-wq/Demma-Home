@@ -129,9 +129,10 @@ check("master: a king bed (150 × 200) in its frame fits with 60 round it", MA["
       warn=MA["bed"]["z"][1] - MA["bed"]["z"][0] >= 160 and gap_c >= 45)
 # the client: the hall's radiator "shifted roughly half a meter to the left", its switch "above the rad slightly to the right between
 # rad and shoe rack"; the bathroom's slope "actually cuts off and becomes straight again" (over the sink)
-Hh_ = D.HALL; rk_ = min(r_["z"][0] for r_ in Hh_["racks"] if r_["x"][0] < D.WALL_HALL + 10)
-check("hall: the radiator clear of the tall rack, its switch between them (client)", Hh_["radiator"]["z"][1] < Hh_["switch_z"] and Hh_["switch_z"] + 8.5 < rk_,
-      f"radiator to {Hh_['radiator']['z'][1]:.0f}, switch {Hh_['switch_z']:.0f}–{Hh_['switch_z'] + 8.5:.0f}, the rack from {rk_:.0f}")
+Hh_ = D.HALL
+check("hall: the switch just past the radiator (client), the mirror over the radiator (N385)", Hh_["radiator"]["z"][1] < Hh_["switch_z"]
+      and Hh_["radiator"]["z"][0] <= Hh_["mirror"]["z"][0] and Hh_["mirror"]["z"][1] <= Hh_["radiator"]["z"][1],
+      f"radiator {Hh_['radiator']['z'][0]:.0f}–{Hh_['radiator']['z'][1]:.0f}, switch {Hh_['switch_z']:.0f}, mirror {Hh_['mirror']['z'][0]:.0f}–{Hh_['mirror']['z'][1]:.0f}")
 # their photo from the door: the slope stops at a beam across the room at the dormer's front; the dormer's ceiling at its underside
 B_ = D.BATH; bw_ = next(p_ for p_ in D.OPENINGS if p_["id"] == "bath_window"); ms_ = B_["slope_y0"] + (B_["mirror"]["z"][0] - B_["box_z"]) * (B_["beam_y"] - B_["slope_y0"]) / (Mo.DORMER_BACK - B_["box_z"])
 check("bathroom: the slope up to the beam at the dormer's front, straight up from there; the dormer's ceiling over the window (client)",

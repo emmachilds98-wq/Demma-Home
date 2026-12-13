@@ -1,21 +1,25 @@
 {
-  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today.",
-  "v": 3,
+  "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today. N385 (13 Dec): the hall's plan: the house's pine boards restored, the CorDuo cable spots, Shaker panelling on the garage-side wall in Oval Room Blue (F&B 85), School House White (F&B 291) elsewhere, the peg rail over the bench and the radiator shelf; the landing on the stairs' grey carpet, as it is.",
+  "v": 4,
   "rooms": {
     "hall": {
-      "0": "#ddd5c8",
-      "1": "#ddd5c8",
-      "2": "#ddd5c8",
-      "3": "#ddd5c8",
-      "5": "herring",
-      "6": "2700"
+      "0": "#e3ded0",
+      "1": "#e3ded0",
+      "2": "#889b9b",
+      "3": "#e3ded0",
+      "5": "pine_old",
+      "6": "2700",
+      "8": "corduo",
+      "26": "shaker",
+      "27": "2",
+      "28": "hooks,radshelf"
     },
     "landing": {
       "0": "#ddd5c8",
       "1": "#ddd5c8",
       "2": "#ddd5c8",
       "3": "#ddd5c8",
-      "5": "carpet",
+      "5": "carpet_grey",
       "6": "2700"
     },
     "master": {

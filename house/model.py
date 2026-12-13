@@ -2369,7 +2369,7 @@ def contacts(o, floor):
         v = B["vanity"]; fp += [((WIDTH - v["d"], WIDTH), v["z"]), (B["bath"]["x"], (DM["face"] + DM["t"], DM["face"] + DM["t"] + B["bath"]["l"])),
                                 (B["toilet"]["x"], (DM["face"] + DM["t"] + 18, DM["face"] + DM["t"] + B["toilet"]["d"]))]
     elif floor == "ground":
-        H_ = D.HALL; fp += [(H_["bench"]["x"], H_["bench"]["z"])] + [(r["x"], r["z"]) for r in H_["racks"]]
+        H_ = D.HALL; fp += [(H_["bench"]["x"], H_["bench"]["z"]), (H_["shoes"]["x"], H_["shoes"]["z"])]
     elif floor == "lower":
         t = D.WC["toilet"]; fp += [(t["x"], (BACK + 12, BACK + t["d"]))]
     for (x0, x1), (z0, z1) in fp:
@@ -2651,104 +2651,41 @@ def garage_box(o):
 
 
 def hall(o):
-    """v67: the hall as the photos show it: the orange tapestry on the stairs' box (v69: hung, folds; its print a drawn picture), the mirror over the bench on the party wall, a shoe rack
-    each side of the front door, the radiator opposite."""
+    """N385 (Emma, 13 Dec): the plan's hall. On the party wall the made-to-fit shoe bench and the BISSA shoe cabinet by the front door;
+    a round black mirror over the radiator; three black frames down the stair box's side; the radiator and its switch as they are."""
     Hh, y = D.HALL, FLOOR_Y["ground"]
-    xs = Gm.STAIR_X[0] - 2.2
-    o.item("hall.tapestry", "The tapestry", "hall", kind="decor", src="client's photo + E (214 × 230)", data=("HALL", "tapestry"), axis="z")
-    t = Hh["tapestry"]                                                         # on the box's side, from the corner by the door down
-    ze = Gm.ALC_D - Gm.STAIR_D + 6 + (Gm.STAIR_N - 1) * Gm.STAIR_GOING + Gm.LANDING_D - 1.5   # the box's end (floors_and_fittings' zl1)
-    hz0 = next(r["z0"] for r in rooms("ground") if r["id"] == "hall")
-    zt0, ze = t["z"] if t["z"] else (hz0 + 2.5, ze)                            # the whole wall, the hall's back corner to the end (27 Nov: clear of the living door's architrave)
-    tw, ya, yb = ze - zt0, y + t["y"][0], y + t["y"][1]
-    o.box("chrome", xs - 2.0, yb, zt0 + 0.5, xs - 0.2, yb + 1, ze + 1)     # the hanging wire's clips
-    # N348 (Emma, 2 Dec: "make the tapestry not glitch again as there's some tearing"): one cloth, not strips. The strips (0.5 thick, rounded
-    # 0.6 a side: the bevel turned them inside out) left slits between folds and their step faces took one column of the picture, stretched:
-    # the tearing. Now a single smooth prism, its folds a gentle wave in plan (1.0 to 2.6 off the wall), its back 0.6 off the wall (never
-    # in the wall's plane), smooth-shaded in the viewer (20_4 SMOOTH), the picture mapped once across it (20_2 worldUV "whole")
-    n = max(24, round(tw / 3.5)); lam = tw / max(6, round(tw / 32))           # a fold about every 32 cm, a whole number across the cloth
-    front = [(xs - 1.0 - 0.8 * (1 - math.cos(2 * math.pi * (zt0 + tw * k / n - zt0) / lam)), zt0 + tw * k / n) for k in range(n + 1)]
-    o.prism("tapestry", "y", ya, yb, front + [(xs - 0.6, ze), (xs - 0.6, zt0)])
-    # the print (its border, the black tree, roots, leaves and birds on the mottled orange) is the cloth's own picture, stretched across
-    # the folds once (20_1_house_materials tapestryArt, 20_2 worldUV): one draw, no ink pieces
-    o.item("hall.mirror", "The hall mirror", "hall", src="client's photo + E", data=("HALL", "mirror"), axis="z")
-    m = Hh["mirror"]; xw = WIDTH + 1                                           # the party wall's plaster face (the hall's side)
-    my0, my1, mz0, mz1 = y + m["y"][0], y + m["y"][1], m["z"][0], m["z"][1]   # N378: a moulded frame, its edges rounded, the glass set in a little
-    o.box("steel", xw - 1.2, my0 + 2.5, mz0 + 2.5, xw, my1 - 2.5, mz1 - 2.5)                      # the backing board behind the glass
-    for ya_, yb_ in ((my0, my0 + 3), (my1 - 3, my1)):
-        o.rbar("steel", "z", mz0, mz1, xw - 2.6, ya_, xw, yb_, 0.8)
-    for za_, zb_ in ((mz0, mz0 + 3), (mz1 - 3, mz1)):
-        o.rbar("steel", "y", my0 + 2.9, my1 - 2.9, xw - 2.6, za_, xw, zb_, 0.8)
-    o.box("mirror", xw - 2.0, my0 + 2.6, mz0 + 2.6, xw - 1.2, my1 - 2.6, mz1 - 2.6)   # was clear glass
-    o.item("hall.bench", "The shoe bench", "hall", src="client's photo + E", data=("HALL", "bench"), axis="z")
-    b = Hh["bench"]                                                            # 27 Nov: a low cube, a padded seat with a back cushion, a taller cube under the mirror
-    bx0, bx1, bz0, bz1 = b["x"][0], b["x"][1] - 1.0, b["z"][0], b["z"][1]
-    zc1, zc2 = bz0 + 30, bz1 - 27                                              # the far cube to zc1, the seat to zc2, the near cube on to the rack
-
-    def cube(z0, z1, h):                                                       # an open black cube: top, sides, back, bottom
-        o.box("black", bx0, y, z0, bx1, y + 1.6, z1); o.box("black", bx0, y + h - 1.6, z0, bx1, y + h, z1)
-        o.box("black", bx0, y, z0, bx1, y + h, z0 + 1.6); o.box("black", bx0, y, z1 - 1.6, bx1, y + h, z1)
-        o.box("black", bx1 - 1.2, y, z0, bx1, y + h, z1)
-    cube(bz0, zc1, 55.0)
-    cube(zc2, bz1, 38.0)
-    o.box("black", bx0 + 2, y, zc1, bx1, y + b["h"] - 6, zc1 + 1.6); o.box("black", bx0 + 2, y, zc2 - 1.6, bx1, y + b["h"] - 6, zc2)   # the seat's frame
-    o.box("black", bx0 + 2, y + 8, zc1 + 1.6, bx1, y + 10, zc2 - 1.6)                # its shoe shelf
-    o.box("black", bx0 + 2, y + b["h"] - 8, zc1, bx1, y + b["h"] - 6, zc2)
-    o.rbar("check", "z", zc1 + 0.5, zc2 - 0.5, bx0 + 1, y + b["h"] - 6, bx1 - 4, y + b["h"], 2.2)   # the grey padded seat (N378: its edges plump)
-    o.rbar("check", "z", zc1 + 1.5, zc2 - 1.5, bx1 - 7, y + b["h"], bx1 - 0.5, y + b["h"] + 26, 2.6)   # its back cushion
-    for sz_, sm in ((zc1 + 11, "shoe_white"), (zc1 + 27, "shoe_black")):
-        o.lathe(sm, (bx0 + bx1) / 2 - 2, y + 10, sz_, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
-    SHOE = [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)]                  # a trainer, turned and stretched long
-    BOOT = [(0, 0), (4.6, 0), (4.8, 1.5), (4.6, 4), (4.2, 9), (4.2, 22), (3.9, 25), (0, 25)]           # a tall boot (the top shelf's)
-    SHOES = ("shoe_black", "shoe_white", "shoe_grey", "shoe_black", "shoe_tan", "shoe_white")
-    for i_, r in enumerate(Hh["racks"], 1):
-        x0, x1, z0, z1, h, nt = r["x"][0], r["x"][1], r["z"][0], r["z"][1], r["h"], r["tiers"]
-        po = 1.3                                                               # the black steel tube's side
-        if r.get("kind") == "tall":
-            # N348 (Emma's photo of 2 Dec, the hall to the front door): left of the door a tall narrow black metal rack, ten shelves, a pair
-            # on each, toes out to the hall; its posts a little over its top shelf
-            o.item(f"hall.rack{i_}", "The tall shoe rack", "hall", src="client's photo (2 Dec) + E (42 × 26 × 170)", data=("HALL", "racks"), axis="x")
-            for xx in (x0, x1 - po):                                           # N378: round steel tubes, each post on a little foot
-                for zz in (z0, z1 - po):
-                    o.lathe("black", xx + po / 2, y, zz + po / 2, [(0, 0), (1.0, 0), (1.0, 0.8), (po / 2, 1.2), (po / 2, h - 0.4), (po / 2 - 0.2, h), (0, h)])
-            for k in range(nt):
-                yy = y + 3 + k * (h - 6) / (nt - 1)
-                for zr in (z0 + 0.2, z1 - po - 0.2):                           # a rail front and back
-                    o.tube("black", "x", x0 + po / 2, x1 - po / 2, zr + 0.55, yy + 0.55, 0.55)
-                for q in range(1, 3):                                          # two rods along between
-                    zq = z0 + q * (z1 - z0) / 3
-                    o.tube("black", "x", x0 + po / 2, x1 - po / 2, zq, yy + 0.6, 0.4, 8)
-                if k == nt - 1 and nt > 6:
-                    continue                                                   # the top shelf as the photo: one pair under it, none on it
-                sm = SHOES[(k * 2 + 1) % len(SHOES)]
-                for dx in (-5.2, 5.2):
-                    o.lathe(sm, (x0 + x1) / 2 + dx, yy + 1.1, (z0 + z1) / 2, SHOE, 1.0, min(2.4, (z1 - z0 - 2) / 9.2))
-            continue
-        # N348 (Emma's photos of 2 Dec): on the party wall a wider black metal rack, eight shelves of tubes (each shelf tipped a little
-        # toward the hall, the back rod higher), two pairs a shelf, boots on top, its posts standing over the top shelf; a canvas tote
-        # hangs from its post at the front door's end
-        o.item(f"hall.rack{i_}", "The shoe rack", "hall", src="client's photos (2 Dec) + E (31 × 63 × 130)", data=("HALL", "racks"), axis="z")
-        top = h - 6                                                            # the top shelf; the posts go on 6 over it
-        for xx in (x0, x1 - po):                                               # N378: round steel tubes, each post on a little foot
-            for zz in (z0, z1 - po):
-                o.lathe("black", xx + po / 2, y, zz + po / 2, [(0, 0), (1.0, 0), (1.0, 0.8), (po / 2, 1.2), (po / 2, h - 0.4), (po / 2 - 0.2, h), (0, h)])
-        for k in range(nt):
-            yy = y + 4 + k * (top - 4) / (nt - 1)
-            for zz in (z0, z1 - po):                                           # the end bars
-                o.tube("black", "x", x0 + po / 2, x1 - po / 2, zz + po / 2, yy - 0.5, 0.5, 8)
-            for q in range(4):                                                 # four tubes from the hall's side to the wall's, stepping up
-                xq = x0 + 1.4 + q * (x1 - x0 - 4.2) / 3
-                o.tube("black", "z", z0 + po / 2, z1 - po / 2, xq + 0.65, yy + q * 0.7 + 0.65, 0.65)
-            for p_ in range(2):                                                # two pairs a shelf, toes to the hall
-                sm = SHOES[(k + 3 * p_) % len(SHOES)]
-                zc_ = z0 + (z1 - z0) * (0.27 + 0.46 * p_)
-                prof = BOOT if k == nt - 1 else SHOE
-                for dz in (-5.0, 5.0):
-                    o.lathe(sm, (x0 + x1) / 2, yy + 1.6, zc_ + dz, prof, min(2.4, (x1 - x0 - 3) / 9.2), 1.0)
-        bz = z1 - 21.0                                                         # the tote (38 wide, 48 deep) from the top rail on the hall's side, near the door's end
-        for sz in (bz - 11, bz + 9):                                           # its two straps over the rail
-            o.box("canvas", x0 - 0.8, y + h - 3, sz, x0, y + h + 0.6, sz + 2); o.box("canvas", x0 - 6.5, y + h - 30, sz, x0 - 0.8, y + h - 2.4, sz + 2)
-        o.prism("canvas", "z", bz - 19, bz + 19, [(x0 - 9.0, y + h - 78), (x0 - 1.0, y + h - 78), (x0 - 0.8, y + h - 30), (x0 - 7.5, y + h - 30)])   # the bag, full at the foot
+    xs = Gm.STAIR_X[0] - 2.2                                                   # the stair box's face, the hall's side
+    o.item("hall.prints", "Three framed prints", "hall", kind="decor", src="IKEA RIBBA 40 × 50 (fit.SOURCES hallpieces)", data=("HALL", "prints"), axis="z")
+    P = Hh["prints"]; n, w = P["n"], P["w"]; gap = (P["z"][1] - P["z"][0] - n * w) / (n - 1)
+    for k in range(n):                                                         # a black frame, a white mount, a print in the hall's colours
+        z0 = P["z"][0] + k * (w + gap); ya, yb = y + P["y"][0], y + P["y"][1]
+        o.box("black", xs - 2.2, ya, z0, xs, yb, z0 + w)
+        o.box("paper", xs - 2.4, ya + 2, z0 + 2, xs - 2.2, yb - 2, z0 + w - 2)
+        o.box(("pnt_navy", "pnt_tan", "pnt_green")[k % 3], xs - 2.5, ya + 9, z0 + 8, xs - 2.4, yb - 9, z0 + w - 8)
+    o.item("hall.mirror", "The round mirror", "hall", src="IKEA LINDBYN 60 Ø (fit.SOURCES hallpieces)", data=("HALL", "mirror"), axis="z")
+    m = Hh["mirror"]; xw = D.WALL_HALL                                         # over the radiator, on the garage wall
+    mz, my, r = (m["z"][0] + m["z"][1]) / 2, y + (m["y"][0] + m["y"][1]) / 2, (m["z"][1] - m["z"][0]) / 2
+    o.tube("black", "x", xw, xw + 2.4, mz, my, r, 24)                          # the slim black frame
+    o.tube("mirror", "x", xw + 2.4, xw + 2.6, mz, my, r - 1.6, 24)
+    o.item("hall.bench", "The shoe bench", "hall", src="made to fit (E: 100 × 35 × 45; fit.SOURCES hallpieces)", data=("HALL", "bench"), axis="z")
+    b = Hh["bench"]; bx0, bx1, bz0, bz1, h = b["x"][0], b["x"][1], b["z"][0], b["z"][1], b["h"]
+    o.rbar("oak", "z", bz0, bz1, bx0, y + h - 3, bx1, y + h, 0.8)             # the oak top, its edges eased
+    for z_ in (bz0, (bz0 + bz1) / 2 - 1, bz1 - 2):                             # three white sides
+        o.box("skirting", bx0 + 1, y + 4, z_, bx1, y + h - 3, z_ + 2)
+    o.box("skirting", bx0 + 1, y, bz0, bx1, y + 4, bz1)                        # its plinth
+    o.box("skirting", bx0 + 1, y + 20, bz0 + 2, bx1, y + 22, bz1 - 2)          # the shelf
+    for za, zb in ((bz0 + 2, (bz0 + bz1) / 2 - 1), ((bz0 + bz1) / 2 + 1, bz1 - 2)):
+        o.box("rattan", bx0 + 3, y + 22, za + 2, bx1 - 3, y + 40, zb - 2)      # a basket each (shoes), trainers on the shelf under
+        for k, sm in enumerate(("shoe_white", "shoe_black")):
+            o.lathe(sm, (bx0 + bx1) / 2, y + 4, za + 11 + k * 18, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
+    o.rbar("check", "z", bz0 + b["perch"], bz1 - 1, bx0 + 1, y + h, bx1 - 1, y + h + 5, 2.0)   # the grey cushion; its first 30 bare oak
+    o.item("hall.shoes", "The BISSA shoe cabinet", "hall", src="IKEA BISSA 49 × 28 × 93 (fit.SOURCES hallpieces)", data=("HALL", "shoes"), axis="z")
+    c = Hh["shoes"]; cx0, cx1, cz0, cz1, ch = c["x"][0], c["x"][1], c["z"][0], c["z"][1], c["h"]
+    o.box("skirting", cx0 + 2, y, cz0, cx1, y + ch, cz1)                       # white, on the floor by the front door, two tip-out doors
+    for k in range(2):
+        ya = y + 8 + k * (ch - 10) / 2
+        o.box("skirting", cx0, ya + 1, cz0 + 0.5, cx0 + 2, ya + (ch - 10) / 2 - 1, cz1 - 0.5)
+        o.box("black", cx0 - 0.8, ya + (ch - 10) / 2 - 8, (cz0 + cz1) / 2 - 6, cx0, ya + (ch - 10) / 2 - 6.5, (cz0 + cz1) / 2 + 6)   # its pull
     o.item("hall.radiator", "The hall radiator", "hall", kind="radiator", src="client's photo + E", data=("HALL", "radiator"), axis="z")
     r = Hh["radiator"]
     radiator(o, "z", D.WALL_HALL, 1, r["z"][0], r["z"][1], y + r["y"][0], y + r["y"][1])   # on the moved wall
