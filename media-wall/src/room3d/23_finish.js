@@ -102,7 +102,7 @@ const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14,
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
-  rotabar: [["", "Up the ceiling"], ["90", "To the tapestry"], ["down", "Down"]] };
+  rotabar: [["", "Up the ceiling"], ["90", "To the prints"], ["down", "Down"]] };
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -145,7 +145,7 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       glow.push(fitPut(new THREE.CylinderGeometry(2.4 * M, 2.4 * M, 0.2 * M, 20).translate(0, -8.75 * M, 0), q, O.x, py, z0));
       fitGlow(into, H, v3(O.x, py, z0).add(new THREE.Vector3(0, -10 * M, 0).applyQuaternion(q)), 18); }
     cup.dispose(); }
-  else {   // N373: one long pole down the hall, its strip turned about it (toward the tapestry +)
+  else {   // N373: one long pole down the hall, its strip turned about it (toward the stair box +)
     const [z0, z1] = O.z, x = O.x, py = cy - O.under, len = z1 - z0, zm = (z0 + z1) / 2, sg = /^\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : O.turn;
     const r = -sg * Math.PI / 180, pole = (g, ly = 0) => fitPut(g.translate(0, ly * M, 0).rotateZ(r), null, x, py, zm);
     by.black.push(fitPut(new THREE.CylinderGeometry(O.dia / 2 * M, O.dia / 2 * M, len * M, 24).rotateX(Math.PI / 2), null, x, py, zm));   // N378: rounder

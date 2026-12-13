@@ -5,7 +5,7 @@ const VIEWS = {
   livstand: { label: "Standing in the living room", eye: [372, 160, -6], at: [110, 150, -210], fov: STAND_FOV, stand: true },   // Be there, from the door
   livalone: { label: "The living room on its own", eye: [-170, 520, 230], at: [240, 40, -140], fov: 46, above: true },   // v78b: from the hall's corner, the ceiling off
   landing: { label: "Landing", eye: [298, 428, 254], at: [352, 352, -40], fov: 68, box: [288, 402, 275, 485, -72, 256] },     // from the top of the stairs
-  hall:    { label: "Entrance hall", eye: [325, 165, 374], at: [372, 25, 110], fov: 68, box: [310, 398, 15, 225, 50, 416] },   // N170: down the hall from the front door's corner, the stairs down in view, the mirror at the edge
+  hall:    { label: "Entrance hall", eye: [345, 165, 402], at: [372, 25, 110], fov: 68, box: [310, 398, 15, 225, 50, 416] },   // N170: down the hall from the front door's corner, the stairs down in view, the mirror at the edge
   garage:  { label: "Garage", eye: [272, 150, 488], at: [90, 70, 110], fov: 68, box: [8, 284, -10, 215, 52, 493] },          // from inside its door
   wc:      { label: "WC", eye: [390, -92, -141], at: [432, -168, -305], fov: 68, box: [380, 462, -255, -30, -304, -140] },      // from its door
   bath:    { label: "Bathroom", eye: [300, 425, -50], at: [432, 335, -245], fov: 70, box: [288, 462, 275, 485, -282, -44] },   // v75/v76/v77: from its door (v77 in the corner)   // from its door, as the client's photos

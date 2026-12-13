@@ -78,9 +78,10 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
-- The hall's light: the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
+- **The hall's plan (N385, 13 Dec):** the house's pine boards restored, the CorDuo cable spots (5 cups), Shaker panelling to 120 on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere; a made-to-fit shoe bench (oak top, baskets) with the peg rail over it, IKEA BISSA by the front door, a round black mirror over the radiator and its shelf, three black-framed prints down the stair box. The tapestry and the shoe racks gone. The landing and stairs keep their grey carpet.
+- The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
 - The hall's lights checked against their shops (N378, 3 Dec); its lights, racks, mirror and bench drawn finer (round tubes, rounded bars, turned hinges, chrome cups).
-- The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the tapestry or down (N373).
+- The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the prints or down (N373).
 - Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
 - The artex finer and softer (V3.76). Floors and tiles made here: laminate planks, marble, metro, herringbone, LVT, porcelain, the house's own pine boards restored (N372, a Floors option in every room).
@@ -163,7 +164,7 @@ Quality is under View → More (HD or Fast). `?perf` shows the speed in a box ab
 5. The sofa bed's price (about £700–950; the sandbox shows dollars). A microwave photo, if there is one.
 6. Still to measure (all in Measure): the bathroom door (about 61 in the photo, drawn 68), the boiler cupboard, the bathroom's ceiling
    over the toilet and its slope, the vanity, the bath (184), the hall's door down (66) and bench, the kitchen's radiator, the WC window
-   (63) and basin, the landing's doors, the tapestry's drop, the hall radiator, the master's length, the alcove, bedroom 2's length, a
+   (63) and basin, the landing's doors, the hall radiator, the master's length, the alcove, bedroom 2's length, a
    stair tread, the meter and bin cupboards, the living room's side-wall socket, the garage's chipboard box, the secret room's pier.
 7. Confirm: the kitchen's door frame has no door; the lower flight open to the lower landing; the bathroom cord's length; the living
    room door hinged at the breast's end, opening in. Decide where the side-wall socket goes. When happy, archive `DIY`.

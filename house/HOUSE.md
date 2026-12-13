@@ -74,6 +74,8 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
     mirror over a black bench on the party wall, a shoe rack each side of the front door, the radiator on the other wall, a pendant bulb.
     The front door from inside: cream, four panels and two small lights, a brass letterbox (modelled V1.16: the lights through the door, the
     letterbox in the rail between the panels).
+  - **The hall planned (N385, 13 Dec 2026):** the client's restored pine boards and cable spots; the tapestry, racks, old bench and mirror
+    go (her words: "You don't have to keep any furniture"). The stairs and the landing keep the grey carpet they have.
   - **The stairs (the photos):** the living room's flight runs straight up between a wall and a white newel and banister, grey carpet,
     an LED strip along it; the lower flight runs down under it between walls, grey carpet, a handrail on the left going down, laminate at
     the bottom. Fitted v67: the top landing ends where the hall's photo puts the door down (the plans' landing). **The lower flight's

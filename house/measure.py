@@ -37,7 +37,6 @@ ROWS = [
     ("bed2_door", "landing", "Bedroom 2's door width", "inside the frame", lambda: _door("bed2_door"), ("length", ("FIT_DOORS", "bed2_door"))),
     ("airing_door", "landing", "The boiler cupboard door's width", "inside the frame", lambda: _door("airing_door"), ("length", ("FIT_DOORS", "airing_door"))),
     ("master_door", "landing", "The master door's width", "inside the frame", lambda: _door("master_door"), ("length", ("FIT_DOORS", "master_door"))),
-    ("hall_tapestry", "hall", "The tapestry's drop", "top to bottom", lambda: round(D.HALL["tapestry"]["y"][1] - D.HALL["tapestry"]["y"][0], 1), ("length", ("HALL", "tapestry", "y"))),
     ("kitchen_radiator", "kitchen", "The radiator under the bar's width", "end to end", lambda: round(D.KITCHEN["radiator"]["z"][1] - D.KITCHEN["radiator"]["z"][0], 1), ("length", ("KITCHEN", "radiator", "z"))),
     ("hall_door_down", "hall", "The door down's width", "inside the frame", lambda: round(D.HALL["door"][1] - D.HALL["door"][0], 1), ("length", ("HALL", "door"))),
     ("lower_tread", "hall", "One lower stair tread's depth", "nose to nose", lambda: M.stair()["going"], None),   # fitted to the door down

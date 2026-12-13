@@ -98,3 +98,14 @@ and to improve the design but keep the carpet the original grey for now." She le
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N390 | **Bedroom 2: one scheme.** Walls warm stone (#d6cdbf) with the slopes, the window wall deep teal (#2e4a48), warm bulbs (2700 K), grey carpet kept; oak slat acoustic panels on the front wall behind the chair-bed (B&Q, `fit.SOURCES` panels, two cut to width; they take the two panels that were there); the three reflection panels in one teal fabric; the L desk in oak to match; the chair-bed's cover charcoal. A changed plan colour now reaches a device still on the old one (`plan_finishes.json` `old`) | `survey_data.py` `MUSIC`, `model.py` `music`, `plan_finishes.json`, `20_4_house_build.js`, `export3d.py` | S | Done: pictures in the project files (`bedroom2/`) |
+
+
+## 41. The entrance hall designed (13 Dec 2026)
+Emma, 13 Dec: "I'm using the restored planks in the entrance hallway now for my main plan as well as the cable spots and I want you to help
+pick the paint and design for the rest of the room. You don't have to keep any furniture that currently exists including the tapestry."
+"Can you make stairs and upstairs hallways have the current carpet it has too."
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N385 | **The hall's plan.** Floor: original pine, restored; light: the CorDuo cable spots; Shaker panelling to 120 on the long garage-side wall in French Gray (F&B 18), School House White (F&B 291) on the rest; the peg rail and hat shelf over a made-to-fit shoe bench (oak top, two baskets), IKEA BISSA by the front door, a round black mirror (LINDBYN 60) over the radiator and its oak shelf, three black-framed prints on the stair box where the tapestry hung. The tapestry, both racks, the old bench and mirror gone. The landing's plan floor back to the stairs' grey carpet. `plan_finishes.json` carries the old values (`old`) for N390's update | `plan_finishes.json`, `survey_data.py`, `model.py`, `storage_ideas.py`, `fit.py`, `20_1`, `23_finish.js`, `14_views_walk.js` | | Done at merge |
+

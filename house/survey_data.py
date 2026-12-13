@@ -293,10 +293,16 @@ ARTEX = ["kitchen", "kitchen_1", "kitchen_2", "lower_landing"]
 # N348, the client's photos of 2 Dec ("You have a photo of my real shoe racks"): left of the door a tall narrow black metal rack (ten
 # shelves, a pair on each; was drawn as a wooden cabinet), on the party wall a wider black metal rack (eight shelves of tubes, two pairs a
 # shelf, boots on top, a canvas tote hanging from it). Sizes E from the photos (the door's leaf for scale).
-HALL = dict(door=(386.0, 452.0), door_leaf=False, mirror=dict(z=(264.0, 298.0), y=(60.0, 195.0)), bench=dict(x=(437.0, 467.0), z=(264.0, 355.0), h=45.0),
-            racks=[dict(x=(306.0, 348.0), z=(394.0, 420.0), h=170.0, kind="tall", tiers=10), dict(x=(435.0, 466.0), z=(356.0, 419.0), h=130.0, kind="rack", tiers=8)],
-            radiator=dict(z=(276.4, 364.4), y=(15.0, 72.0)), switch_z=368.0, tapestry=dict(z=None, y=(3.0, 233.0)),
-            src="client's photos (what goes where) + standard sizes (E)")
+# N385 (Emma, 13 Dec: "I want you to help pick the paint and design for the rest of the room. You don't have to keep any furniture that
+# currently exists including the tapestry"): the plan's hall. The tapestry, the two shoe racks, the old bench and its mirror go. On the
+# party wall a made-to-fit shoe bench (an oak top, two baskets under, a cushion; its first 30 bare for a lamp or keys), the slim IKEA BISSA
+# by the front door; over the radiator a round black mirror (IKEA LINDBYN 60 Ø) over the radiator shelf (storage idea radshelf, plan);
+# three black frames down the stair box's side where the tapestry hung. The peg rail over the bench is the hooks idea (plan_finishes).
+HALL = dict(door=(386.0, 452.0), door_leaf=False, bench=dict(x=(432.0, 467.0), z=(268.0, 368.0), h=45.0, perch=30.0),
+            shoes=dict(x=(439.0, 467.0), z=(371.0, 420.0), h=93.0),
+            mirror=dict(z=(290.0, 350.0), y=(135.0, 195.0)), prints=dict(z=(78.0, 238.0), y=(128.0, 178.0), n=3, w=40.0),
+            radiator=dict(z=(276.4, 364.4), y=(15.0, 72.0)), switch_z=368.0,
+            src="client's photos (the door, radiator, switch) + N385's pieces (IKEA BISSA 49 × 28 × 93, LINDBYN 60 Ø, RIBBA 40 × 50; the bench made to fit, E)")
 # the landing: a white post-and-rail balustrade along the stairwell, the loft hatch, a pendant and a smoke alarm, the bathroom door's fanlight.
 # the client measured (M): "stairwell from ground to floor one, west wall to the outside edge of the bannister post is 93cm and the
 # stairwell itself is 85cm wide not including the bannister": the stairwell x 382-467 (85), the posts 8 square (x 374-382, their outside
@@ -340,13 +346,13 @@ HALL_LIGHTS = dict(
                      "sold by length, 4 m the shortest, made to size on request) + E (cut to the hall: the front wall to the shelf over the living room's door)"))
 # N373 (the client, 2 Dec: "The rotatable light bar is also still wrong it should be one long pole from front door end to the living room"):
 # one 3 Ø black pole hung 6 under the ceiling on two wires down the corridor's walk line, fed from the ceiling point; its LED strip turned
-# about it, 150° (up, washing the ceiling and the tapestry's wall, as the listing's photo) by default.
-# N349: the hall's lamps (options): on the bench's tall cube by the mirror, the Akari 1A (Vitra, about 23 Ø × 34) or the cordless Bellhop
+# about it, 150° (up, washing the ceiling and the stair box's wall, as the listing's photo) by default.
+# N349: the hall's lamps (options): on the bench's bare end (N385), the Akari 1A (Vitra, about 23 Ø × 34) or the cordless Bellhop
 # (Flos, 12.5 Ø × 21); on the party wall just past the mirror over the socket (E: z 302, 180 up), the Anglepoise Type 75 Mini wall
 # light, its head turned back along the corridor. at (x, z, y up from the floor); lit only by a glow (no new light: the speed budget).
-HALL_LAMPS = dict(akari=dict(at=(451.5, 279.0, 55.0), size=(23.0, 34.0), src="finnishdesignshop.com, Vitra Akari 1A"),
-                  bellhop=dict(at=(451.5, 279.0, 55.0), size=(12.5, 21.0), src="flos.com, Bellhop"),
-                  type75=dict(at=(467.0, 302.0, 180.0), size=(27.0, 9.0), src="finnishdesignshop.com, Anglepoise Type 75 Mini wall light (E: placed over the socket)"))
+HALL_LAMPS = dict(akari=dict(at=(449.5, 283.0, 45.0), size=(23.0, 34.0), src="finnishdesignshop.com, Vitra Akari 1A"),
+                  bellhop=dict(at=(449.5, 283.0, 45.0), size=(12.5, 21.0), src="flos.com, Bellhop"),
+                  type75=dict(at=(467.0, 395.0, 180.0), size=(27.0, 9.0), src="finnishdesignshop.com, Anglepoise Type 75 Mini wall light (E: over the shoe cabinet, N385)"))
 MASTER_DRESS = dict(curtains=dict(x=((48.0, 74.0), (217.0, 250.0)), pole=(48.5, 251.0), y=(78.0, 212.0)),   # sill-length, clear of the radiator
                     rug=dict(x=(45.0, 185.0), z=(158.0, 238.0)), print=dict(z=(296.0, 356.0), y=(154.0, 210.0)),
                     src="E (a 140 × 80 rug, a 60 × 56 framed print, a pole and lined curtains)")
