@@ -2659,9 +2659,9 @@ def hall(o):
     P = Hh["prints"]; n, w = P["n"], P["w"]; gap = (P["z"][1] - P["z"][0] - n * w) / (n - 1)
     for k in range(n):                                                         # a black frame, a white mount, a print in the hall's colours
         z0 = P["z"][0] + k * (w + gap); ya, yb = y + P["y"][0], y + P["y"][1]
-        o.box("black", xs - 2.2, ya, z0, xs, yb, z0 + w)
-        o.box("paper", xs - 2.4, ya + 2, z0 + 2, xs - 2.2, yb - 2, z0 + w - 2)
-        o.box(("pnt_navy", "pnt_tan", "pnt_green")[k % 3], xs - 2.5, ya + 9, z0 + 8, xs - 2.4, yb - 9, z0 + w - 8)
+        o.box("black", xs - 2.4, ya, z0, xs, yb, z0 + w)
+        o.box("paper", xs - 2.7, ya + 2, z0 + 2, xs - 2.4, yb - 2, z0 + w - 2)
+        o.box(("pnt_navy", "pnt_tan", "pnt_green")[k % 3], xs - 2.9, ya + 9, z0 + 8, xs - 2.7, yb - 9, z0 + w - 8)
     o.item("hall.mirror", "The round mirror", "hall", src="IKEA LINDBYN 60 Ø (fit.SOURCES hallpieces)", data=("HALL", "mirror"), axis="z")
     m = Hh["mirror"]; xw = D.WALL_HALL                                         # over the radiator, on the garage wall
     mz, my, r = (m["z"][0] + m["z"][1]) / 2, y + (m["y"][0] + m["y"][1]) / 2, (m["z"][1] - m["z"][0]) / 2

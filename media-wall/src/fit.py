@@ -1344,7 +1344,7 @@ ORDER.append("pineold")
 # N385 (Emma, 13 Dec 2026): the plan's hall, its new pieces (read 13 Dec 2026)
 SOURCES["hallpieces"] = ("The hall (N385): IKEA BISSA shoe cabinet with 2 compartments, white, 49 × 28 × 93 cm, £30 (ikea.com/gb 705.302.56); "
                          "IKEA LINDBYN round mirror, black, 60 cm, about £65; IKEA RIBBA frames 40 × 50 (ribba); the shoe bench made to fit, "
-                         "100 × 35 × 45, an oak top (snowdonoak), white carcass, two rattan baskets (E); paint: Farrow & Ball Oval Room Blue No. 85 "
+                         "100 × 35 × 45, an oak top (snowdonoak), white carcass, two rattan baskets (E); paint: Farrow & Ball French Gray No. 18 "
                          "on the panelled garage-side wall, School House White No. 291 elsewhere (pairings)")
 ORDER.append("hallpieces")
 SOURCES["windress"] = ("Window dressings (N227, read 23 Nov 2026; each window's own, options to look at, a rough cost a window): curtains as the "
