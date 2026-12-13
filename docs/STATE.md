@@ -55,6 +55,9 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **Bedroom 2's design (N390, 13 Dec 2026):** the music room in warm stone with a deep teal window wall, an oak slat acoustic wall
+  behind the chair-bed, teal panels, an oak L desk; grey carpet kept. A plan colour changed in `plan_finishes.json` (with its `old`) reaches
+  a device still on the old one.
 - Back, Esc and Tab each go one layer at a time; every tap is 44 px on a touch screen; the panels are cream.
 
 **Moving round:**
