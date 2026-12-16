@@ -53,7 +53,8 @@ BANISTER = dict(slats=((90.0, 9.0), (52.0, 9.0)), slat_t=2.5, newel=9.0, newel_h
 # the far fence (the client), the house's width (the lawn runs the width of the house), the lawn up to the house (no patio: the agent's
 # photo of the back), the concrete path down the left (looking out) from the back door; a close-board fence 180 high on the left, a lower
 # slatted fence, about 120, on the right with a gate by the house. Sizes to confirm when the client measures.
-GARDEN = dict(drop=260.0, length=2500.0, patio=0.0, path=90.0, fence=180.0, fence_r=120.0)
+GARDEN = dict(drop=260.0, length=2500.0,   # length: the page takes house/survey_data.GARDEN_DEPTH (export3d), this only a fallback
+              patio=0.0, path=90.0, fence=180.0, fence_r=120.0)
 FACING = 14.0                                # the window's outward direction, degrees east of north (OpenStreetMap)
 SUN = dict(az=-61.0, el=18.0)
 LANDING_Y = STAIR_N * STAIR_RISE             # 253.5

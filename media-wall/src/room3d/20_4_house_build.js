@@ -266,7 +266,7 @@ function buildHouse() {
   box(ge, ge1, B0, dr - 2, zf + 750, zf + 1250, "#5b5b5e");          // the road
   if (H3) { box(ge, ge1, -275, B0, zf, zf + 1250, "#6e5b45"); box(-120, -28, -275, B0, 100, zf, "#6e5b45"); }   // the ground the street stands on
   label(["The front garden", "the drive, the lawn · sizes to come"], (gx0 + hx1) / 2, 120, zf + 280);
-  label(["The back garden", "about 25 m"], 240, -260 + 160, -309 - 900);
+  label(["The back garden", `about ${Math.round(((R.GARDEN && R.GARDEN.length) || 2500) / 10) / 10} m`], 240, -260 + 160, -309 - 900);
   /* the alley down the east side between the two end walls (ours at -28, next door's at -125): level from the street, then
      stairs down to the garden's level, the gate at the bottom. Rough until measured */
   const ax0 = H3 ? -120 : -115, ax1 = H3 ? -28 : -15, zb = R.WINDOW_Z - 30, zTop = 100, zBot = -180, N = 13, yTop = dr;
