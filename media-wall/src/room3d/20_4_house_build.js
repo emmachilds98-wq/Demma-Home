@@ -317,20 +317,26 @@ function joinStill(root) {
     const j = new THREE.Mesh(geo, L[0].material); j.castShadow = L[0].castShadow; j.receiveShadow = L[0].receiveShadow; j.raycast = L[0].raycast; j.name = "outJoin";
     L.forEach(m => { m.parent.remove(m); m.geometry.dispose(); }); root.add(j); }
 }
-function bakeApply() {
-  if (!BAKE.use || BAKE.done) return;   // in hand before the house is built (start), never applied after
-  BAKE.done = true; const j = BAKE.use, ld = u => { const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };   // a fourth root of the light (bake.py write)
+function bakeInit() {   // the bake's maps and keys, once (the living room's shell first, at the start; the house's when it's built)
+  if (BAKE.at) return true; if (!BAKE.use) return false;
+  const j = BAKE.use, ld = u => { const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };   // a fourth root of the light (bake.py write)
   BAKE.day = ld(j.day); BAKE.eve = ld(j.eve); BAKE.mats = new Set();
   let off = 0; BAKE.at = {}; BAKE.pre = new Set(); for (const [k, n] of j.meshes) { BAKE.at[k] = [off, n]; off += n * 2; BAKE.pre.add(k.slice(0, k.lastIndexOf(":"))); }
-  houseG.updateMatrixWorld(true); bakeUV(houseG);
   BAKE.gain = Math.PI * j.scale * (j.gain || 1) * (+(location.search.match(/[?&]bake=([\d.]+)/) || [])[1] || 1);   // ?bake=N to try a level
+  return true;
+}
+function bakeApply() {
+  if (BAKE.done || !bakeInit()) return;   // in hand before the house is built (start), never applied after
+  BAKE.done = true; houseG.updateMatrixWorld(true); bakeUV(houseG);
   for (const mt of BAKE.mats) bakeMat(mt);
 }
+/* N270: the living room's walls, floor and ceiling baked as every other room's (its light changed at its door), at the start, before
+   its first picture, so its shaders are built once */
+function bakeLiving() { if (!bakeInit()) return; shell.updateMatrixWorld(true); bakeUV(shell); for (const mt of BAKE.mats) bakeMat(mt); }
 function bakeUV(root) {   // each shell under root found by its material, its corners and where they are (bake.py's key), not by order
   const j = BAKE.use, v = new THREE.Vector3();
   root.traverse(m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material) || !m.material.userData) return;
-    if (m.material.userData.hk === "stairpaint") return;   // the stair wall lit as the living room's own walls (unbaked), one colour up the stairs
-    const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, k0 = (m.material.userData.hk || "") + ":" + n; if (!BAKE.pre.has(k0)) return;
+    const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, k0 = (m.material.userData.bk || m.material.userData.hk || "") + ":" + n; if (!BAKE.pre.has(k0)) return;
     let sx = 0; for (let c = 0; c < n; c++) { v.fromBufferAttribute(P, I ? I.getX(c) : c).applyMatrix4(m.matrixWorld); sx += v.x + 2 * v.y + 3 * v.z; }
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
     const src = j.buf.subarray(e[0], e[0] + e[1] * 2), uv = new Uint16Array(P.count * 2);   // each corner's UVs onto its vertex (the mesh keeps its index)

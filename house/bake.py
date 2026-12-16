@@ -21,9 +21,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media-wall/src"))
 CACHE = ROOT / "_shots" / "bake"                                 # the last bake (not committed)
 SIGMA, GAP = 3.0, 10                                           # N202: the smoothing (texels) and the islands' gap: 3σ of blur inside the gap, so no island takes its neighbour's light
-SHELL = ("paint", "ceiling", "tile_", "carpet", "laminate", "vinyl", "lvt", "marble", "board", "lino", "floor", "artex")
+SHELL = ("paint", "stairpaint", "ceiling", "tile_", "carpet", "laminate", "vinyl", "lvt", "marble", "board", "lino", "floor", "artex")
 # not the skirting (N216: the woodwork shares the bedding's program; baked, it built its own on the iPhone's first picture), nor the concrete: in the living room's view it shares the photos' plain program (20_go garageFloor); baked, its own was built mid-walk;
-# nor the stair wall ("stairpaint", 16 Dec 2026): it is the living room's wall carried up the stairs, so it is lit as that room's own walls (never baked) or it reads lighter;
+# N270: the living room's walls, floor and ceiling baked too (their key `bk`, 04_living_shell), so the light no longer changes at its
+# door; the stair wall ("stairpaint", the living room's wall carried up the stairs) with them, one colour up the stairs;
 # nor the roof's tiles (N284: a key is matched by its start, and "tile" was the roof's too, outside, in the outside's one weathered program,
 # 03_materials outShade; baked, it built its own on the iPhone's first picture): "tile_" the rooms' tiles only
 
@@ -41,9 +42,10 @@ EXPORT = """async ([rooms, shell]) => {
   const avg = {}, avgOf = mt => { const im = mt.map && mt.map.image; if (!im || !im.width) return null; const k = mt.map.uuid; if (avg[k]) return avg[k];
     const c = document.createElement('canvas'); c.width = c.height = 8; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 8, 8); const d = g.getImageData(0, 0, 8, 8).data; let r = 0, gg = 0, bb = 0;
     for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; bb += d[i + 2]; } return (avg[k] = [r / 16320, gg / 16320, bb / 16320]); };
-  const meshes = [], v = new T.Vector3(); let i = -1;
-  G.traverse(m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material) || !m.material.userData || m.userData.span) return; i++;   // not the join (20_3 joinBuild): a copy of the floors' meshes, its uv1 theirs
-    const mt = m.material, hk = mt.userData.hk || ''; if (mt.transparent || mt.isMeshBasicMaterial || !m.geometry.attributes.position) return;
+  const meshes = [], v = new T.Vector3(); let i = -1, L = null; D.scene.traverse(o => { if (o.name === 'livShell') L = o; }); if (L) L.updateMatrixWorld(true);
+  const one = liv => m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material) || !m.material.userData || m.userData.span) return; i++;   // not the join (20_3 joinBuild): a copy of the floors' meshes, its uv1 theirs
+    const mt = m.material, hk = mt.userData.bk || mt.userData.hk || ''; if (mt.transparent || mt.isMeshBasicMaterial || !m.geometry.attributes.position) return;
+    if (liv && !mt.userData.bk) return;   // N270: of the living room, its walls, floor and ceiling only (its window's painted view out stays out of the bake)
     const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry, p = g.attributes.position, n = p.count, P = new Float32Array(n * 3);
     for (let j = 0; j < n; j++) { v.fromBufferAttribute(p, j).applyMatrix4(m.matrixWorld); P[j * 3] = v.x; P[j * 3 + 1] = v.y; P[j * 3 + 2] = v.z; }
     const c = mt.color.clone().convertLinearToSRGB(), a = avgOf(mt), col = a ? [c.r * a[0], c.g * a[1], c.b * a[2]] : [c.r, c.g, c.b];
@@ -53,7 +55,8 @@ EXPORT = """async ([rooms, shell]) => {
       const ny = e1.cross(e2).normalize().y; nu[f] = ceil ? ny < 0.5 : ny > -0.5; }
     let sx = 0; for (let j = 0; j < P.length; j++) sx += P[j] * ((j % 3) + 1);
     meshes.push({ i, key: hk + ':' + n + ':' + Math.round(sx), hk, n, col, seen: b64(nu), rough: mt.roughness ?? 1, emit: e && (e.r + e.g + e.b) > 0 ? [e.r, e.g, e.b] : null, shell: shell.some(s => hk.startsWith(s)), pos: b64(P) });
-    if (g !== m.geometry) g.dispose(); });
+    if (g !== m.geometry) g.dispose(); };
+  G.traverse(one(false)); if (L) L.traverse(one(true));
   return { meshes };
 }"""
 

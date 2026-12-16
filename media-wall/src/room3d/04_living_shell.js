@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------- the room's shell */
-const shell = new THREE.Group(); scene.add(shell);
+const shell = new THREE.Group(); shell.name = "livShell"; scene.add(shell);   // N270: bake.py finds it by name
 function rect(cx, cy, cz, w, h, normal, mat) {     // a wall patch w × h (cm) centred at (cx, cy, cz), facing `normal` (room coords)
   const m = new THREE.Object3D(), g = new THREE.PlaneGeometry(w * M, h * M);   // N47: into BUCKET, one draw a paint (it was a draw a patch)
   m.position.copy(v3(cx, cy, cz));
@@ -60,7 +60,8 @@ let garden3d = null;   // the back garden as ground, in the views from above
 let livLeaf = null;   // the living room door's leaf (turned with the house's door.living_door)
 let winGlass, view, ledMat, ceilGlow, ceilMat, lboxFace, laserDots, runLed, curtOpen, curtShut, plantBG = null;
 function buildShell() {
-  const wP = id => paintMat(lum("#2d5a46") / BASE_L, false, false, "w:" + id), rP = id => paintMat(lum("#264c3a") / BASE_L, false, false, "w:" + id);   // per wall
+  const bk = (m, k) => (m.userData.bk = k, m);   // N270: the bake's key (bake.py SHELL), apart from hk so nothing else reads it as a house finish
+  const wP = id => bk(paintMat(lum("#2d5a46") / BASE_L, false, false, "w:" + id), "paint_liv"), rP = id => bk(paintMat(lum("#264c3a") / BASE_L, false, false, "w:" + id), "paint_liv");   // per wall
   const wallP = wP("window"), ceilP = paintMat(lum("#33604a") / BASE_L, false, false, "ceil");
   const egg = paintMat(lum("#346650") / BASE_L, true, false, "trim");
   const C = R.CEIL, Wd = R.W, A = R.ALC_W, AD = R.ALC_D, [B0, B1] = R.BREAST_X, RZ = R.RECESS_Z, WZ = R.WINDOW_Z;
@@ -71,7 +72,7 @@ function buildShell() {
   cube(PX.x[0], 0, PX.z[0], PX.x[1] - PX.x[0], C, PX.z[1] - PX.z[0], wallP);
   // floor (carpet) and ceiling (painted, with the opening over the stairs)
   const LS = R.HOUSE3.living, [fx0, fz0, fx1, fz1] = LS.floor;   // the floor, the ceiling's pieces and the skirting from the house file
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry((fx1 - fx0) * M, (fz1 - fz0) * M), floorMat = reg(new THREE.MeshStandardMaterial({ map: CARPET, roughness: 1, bumpMap: PILE, bumpScale: 0.5 })));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry((fx1 - fx0) * M, (fz1 - fz0) * M), floorMat = bk(reg(new THREE.MeshStandardMaterial({ map: CARPET, roughness: 1, bumpMap: PILE, bumpScale: 0.5 })), "carpet_liv"));
   floor.rotation.x = -Math.PI / 2; floor.position.copy(v3((fx0 + fx1) / 2, 0, (fz0 + fz1) / 2)); floor.receiveShadow = true; shell.add(floor);
   const wx = R.WELL_X0, front = R.STAIR_FRONT;
   ceilGlow = canvasTex(512, 512, (g, w, h) => {     // the strip's glow on the ceiling, brightest at the edges
@@ -83,7 +84,7 @@ function buildShell() {
     }
   });
   ceilGlow.wrapS = ceilGlow.wrapT = THREE.ClampToEdgeWrapping;
-  ceilMat = ceilP.clone(); ceilMat.emissiveMap = ceilGlow; ceilMat.emissive = new THREE.Color("#ffe2c0"); ceilMat.userData = { ratio: ceilP.userData.ratio, ch: "ceil" };
+  ceilMat = ceilP.clone(); ceilMat.emissiveMap = ceilGlow; ceilMat.emissive = new THREE.Color("#ffe2c0"); ceilMat.userData = { ratio: ceilP.userData.ratio, ch: "ceil", bk: "ceiling_liv" };
   /* N307 (Emma: "when standing in the hallway entrance looking in the living room ... it glitches the ceiling"): the first floor's walls
      and the stairwell's paint stand on its plane from above (seen from the hall, the house drawn too): it wins */
   Object.assign(ceilMat, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
