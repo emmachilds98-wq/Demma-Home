@@ -1466,6 +1466,11 @@ SOURCES["amelia"] = ("Amazon UK (Nov 2026, B0HDC8WYBT): Lovesofas Amelia L-shape
                      "(the text says three, the photos show five pads that flip up on a hinge: drawn five), the 95 to the headrests lying down (the "
                      "drawing's arrow), black metal feet, a solid wood frame, 172 kg, four boxes (the largest 166 × 101 × 68). About £700–950, to check on the day")
 ORDER.append("amelia")
+SOURCES["btm"] = ("Amazon UK (Dec 2026, B0HKVYB6ZM; the listing's drawing, the client's screenshot): BTM L-shaped convertible sofa bed, "
+                  "model 6603G, grey chenille, left hand facing: L 261 × W 203 × H 88 cm, 105 kg; seats 44 high, 59 wide and 53 deep, back cushions 45 high and 11 thick; arms 12.5 wide, "
+                  "72.5 long and 60 high; a loose storage ottoman 61.5 × 61.5, 44 high on 8 cm legs; a pull-out 55 × 114.5 at the seats' 44; "
+                  "a fold-down tray with a cup hole and a reading light on the arm; three 40 × 40 cushions; the 2-seat pull-out goes either side. An option to look at, not bought")
+ORDER.append("btm")
 # N212 (21 Nov 2026): the storage ideas' pieces (house/storage_ideas.py), options to look at (IKEA UK listings read 22 Nov 2026)
 SOURCES["kallax24"] = ("IKEA UK: KALLAX shelving unit, white stained oak effect, W 77 × D 39 × H 147 cm, 13 kg a shelf, stands either way up, "
                        "£55 (ikea.com/gb, 003.245.18); with two door inserts £88; LPs: about 50 a cube (r/vinyl, \"1000 vinyl records\", 2025)")

@@ -862,7 +862,7 @@ def controls(gallery=""):
             '<button type="button" data-moment="games">Games night</button><button type="button" data-moment="drinks">Drinks</button>'
             '<button type="button" data-moment="four">Lunch for four</button><button type="button" data-moment="morning">Morning</button></div></div>',
             # client: "interchange my current sofa and ottoman with this sofabed ... make the ui to switch between the sofa designs easy to find"
-            seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed")], "The sofa",
+            seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed"), ("grey", "Grey corner")], "The sofa",   # N440: the BTM, to try
                 '<button type="button" class="chip" data-showopen="bed"><span class="ms" aria-hidden="true">play_arrow</span> Watch the bed open</button>'),
             # client: "Make sure anything that I can remove can be re added via the ui menu": what's out of the room, a tap each to put back
             '<div class="grp r3d-outrow" id="r3d-outrow" hidden><span class="label">Taken out</span><div class="seg r3d-outl" id="r3d-outl"></div></div>',

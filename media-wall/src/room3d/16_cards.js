@@ -300,7 +300,14 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
   if (id === "mov:sofa") return ["Your sofa", "Blue corduroy, as now", [   // the swap is on its card
-      btn("Try the green sofa bed", { sofa: "bed" }), btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })]];
+      btn("Try the green sofa bed", { sofa: "bed" }),
+      btn("Try the grey corner", { sofa: "grey" }), btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })]];
+  if (id === "mov:sofa3" || id === "mov:ott3") { const B = R.SOFABED2;   // N440: the BTM grey corner sofa bed, to try
+    if (id === "mov:ott3") return ["Its storage ottoman", `${B.ott.w} × ${B.ott.d}, ${B.ott.h} high · dark grey chenille`,
+      [btn("Move", { actedit: "ott3" }), btn("Take it out", { takeout: id }), btn("The sofa", { actopen: "mov:sofa3" })]];
+    return [B.name, S.sbed ? `Pulled out: ${B.pull.w} × ${B.pull.d} beside the side seats, at seat height` : `${B.w} × ${B.d}, ${B.h} high · seat ${B.seat_h} high, ${B.seat_d} deep · dark grey`, [
+      btn(S.sbed ? "Push the bed in" : "Pull the bed out", { sbed: S.sbed ? "in" : "out" }), btn("Move", { actedit: "sofa3" }), btn("Take it out", { takeout: id }),
+      btn("Back to my sofa", { sofa: "mine" }), btn("The green one", { sofa: "bed" }), btn("The listing", { actlink: B.link }), btn("From above", { view: "plan" })]]; }
   if (id === "mov:sofa2" || id === "mov:chaise2") { const B = R.SOFABED, ch = id === "mov:chaise2", up = Object.values(S.hr || {}).some(Boolean);
     /* what it does first (the bed, the headrests a row of their own, the stools), then the chaise, the show, moving it, taking it out, the listing */
     const heads = `<div class="r3d-fin"><span class="r3d-finlab">Headrests: tap one to flip it up or down</span><div class="r3d-finsc" role="group" aria-label="Headrests">${

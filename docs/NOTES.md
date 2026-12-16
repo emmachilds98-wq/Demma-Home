@@ -370,6 +370,8 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
   no colour draws black.
   V3.82 (N138): Make up the bed (`S.made`, `WORK.made.sync`, shown once `WORK.sbed.p` is 1; `restMerge` skips it and the chaise's `fold`).
   The chaise is hollow: a base and four 3.2-thick walls round the lining, the folded bedding on its floor.
+- **The grey corner sofa bed** (N440): `12` `buildSofaBed2`, movables `sofa3` and `ott3`, shown by `S.sofa === "grey"`; your sofa and the
+  navy ottoman by `sofaMine()` (not `S.sofa !== "bed"` any more: three values). Its pull-out is `WORK.sbed2`, on `S.sbed` (05).
 - **The iPhone path's `draws_living` once read 680** (#260, V3.87; budget 273): the same build gave 195 locally and main's run passed;
   a frame's count (`FT.calls`, `gl.info.render.calls` after the frame) takes in any shadows redrawn that frame, and after a room change
   `shStag` spreads those over the next frames; all three frames read carried some. V4.4 (N165) reads six and keeps the least.

@@ -596,6 +596,19 @@ COFFEE = dict(COFFEE, x=(_open[0] + 30.0, _open[0] + 30.0 + (COFFEE["x"][1] - CO
               z=(SOFABED_FRONT_Z + 40.0, SOFABED_FRONT_Z + 40.0 + (COFFEE["z"][1] - COFFEE["z"][0])))   # x 132–222, z -156..-106
 # with its bed pulled out (70 from the seats) the table steps towards the media wall, just clear of it
 SOFABED["cof_out"] = max(0.0, SOFABED_FRONT_Z + SOFABED["bed_out"] + SOFABED["bed_over"] + 2.0 - COFFEE["z"][0])   # 45: clear of it as it clips back
+# N440 (client, 16 Dec 2026: "add this sofa to the living room as another option to the current build, it shouldnt be the default ...
+# get the sizing and textures the same as the real product to scale in my living room so i know if it will fit"): the BTM L-shaped
+# convertible sofa bed, model 6603G (fit.SOURCES "btm", her screenshots of its drawing and table). 261 along the window, 203 down the side,
+# 88 high; seats 44 high, 53 deep in front of 11 back cushions on an 8.5 back frame (the run 72.5 deep, the arms' 72.5); arms 12.5 wide, 60 high; three seats along the run, the corner,
+# two down the side; a loose storage ottoman 61.5 square, 44 high on 8 legs, in front of the arm seat; the pull-out 55 × 114.5 at seat
+# height (44) slides out of the side run's base beside its seats; a fold-down walnut tray and a reading light on the long run's arm;
+# three 40 × 40 cushions; dark grey chenille. Its return in your sofa's corner, its back on the same line. An option: no buy rows
+SOFABED2 = dict(name="Grey corner sofa bed", pick="BTM L-shaped convertible sofa bed, grey chenille", col="#3a3c40",
+                w=261.0, d=203.0, h=88.0, seat_h=44.0, seat_d=53.0, back_t=8.5, back_cush=11.0, back_in=45.0, run_d=72.5, arm=12.5, arm_h=60.0, foot=8.0,
+                seats=3, side_seats=2, pull=dict(w=55.0, d=114.5), ott=dict(w=61.5, d=61.5, h=44.0, foot=8.0), pillow=40.0,
+                tray=dict(w=34.0, d=26.0, t=1.8), link="https://www.amazon.co.uk/dp/B0HKVYB6ZM")
+SOFABED2["end_z"] = SOFA_BACK_Z + SOFABED2["d"]                     # -93: the side run's end
+assert SOFABED2["seat_d"] + SOFABED2["back_cush"] + SOFABED2["back_t"] == SOFABED2["run_d"] == 72.5
 # your sofa's ottoman (when your sofa is shown) steps along to stay beside the table: 4 clear of it, as before
 SOFA_POUF = dict(SOFA_POUF, x=(COFFEE["x"][1] + 4.0, COFFEE["x"][1] + 4.0 + SOFA_POUF["w"]))
 # the red lamp beside the arm, behind the seat line: 12 clear of the stools' ends (they slide out of the arm towards it) and over the shoulder

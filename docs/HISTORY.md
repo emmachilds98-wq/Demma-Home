@@ -82,3 +82,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.74** (16 Dec 2026): Her two lamps are put in on a first visit again
 - **V5.75** (16 Dec 2026): Plan, Build and Buy load when opened, so the first visit is lighter
 - **V5.76** (16 Dec 2026): Internal: the bedroom 2 bookcase check finds bare floor
+- **V5.77** (16 Dec 2026): A grey corner sofa bed to try in the living room (Room, The sofa, Grey corner)

@@ -52,7 +52,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && tourSt) { 
 /* ---------------------------------------------------------------- v28: "copy link to this view": the look as #look-<base64url JSON>,
    always the GitHub Pages address */
 const LOOK_STR = { site: ["A", "B", "C"], dining: ["folded", "four", "six"], chairs: null, plants: null, seat: ["off", "up", "down"], scene: null, tod: ["evening", "day"], paint: null, lamp: null, cab: ["compact", "sliding"], cabw: ["90", "80"], beside: null,
-                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed"] };   // the sofa   // which cabinet; beside it; the blind, the trolley
+                   blind: ["down", "up"], trolley: ["park", "out"], sofa: ["mine", "bed", "grey"] };   // the sofa   // which cabinet; beside it; the blind, the trolley
 const LOOK_BOOL = ["drawers", "curtains", "lbox", "laser", "pc", "grow", "tdoor", "foot", "lp", "lid", "barflap", "ctop", "sdraw", "scopen", "sbed", "stools", "made"];   // the step drawers   // the open table's floor; a record lifted out
 const HEX = /^#[0-9a-f]{6}$/i;
 const cm = v => [-v.x / M, v.y / M, v.z / M].map(n => Math.round(n));

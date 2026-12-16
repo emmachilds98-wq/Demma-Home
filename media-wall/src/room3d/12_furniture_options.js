@@ -11,16 +11,17 @@ function buildFurniture() {
     const so = R.SOFA, cx = (so.x[0] + so.x[1]) / 2, cz = (so.back + so.end) / 2, g = G.sofa;
     buildCushions(g);                                                                // cushions to try (Decor), off by default
     scene.remove(g); g.position.set(cx * M, 0, -cz * M); g.visible = true; delete G.sofa;
-    movable("sofa", "Your sofa", g, () => ({ x: cx, z: cz, rot: 0 }), so.x[1] - so.x[0], so.end - so.back, [], false, { when: () => S.sofa !== "bed" });
+    movable("sofa", "Your sofa", g, () => ({ x: cx, z: cz, rot: 0 }), so.x[1] - so.x[0], so.end - so.back, [], false, { when: sofaMine });
   }
-  buildSofaBed();
+  buildSofaBed(); buildSofaBed2();
 }
 /* the room's sofa (S.sofa): yours, or the green corner sofa bed and its storage chaise in place of your sofa and the navy ottoman,
    its corner in your sofa's, its back on the same line; each part moves, turns and takes a colour in Edit. Sizes: geometry.SOFABED ("amelia") */
 /* upholstery: cushions swell and pinch at the seams (cushGeo), a chenille sheen, piping, button tufts, the headrests, pull loops,
    the bed's black frame, the chaise's struts. A group one draw a material (mergeStatic) */
 /* how much further the shown sofa's open end is than yours (the chaise 62): what stands there moves with it */
-function openEndShift() { return S.sofa === "bed" && R.SOFABED ? R.SOFABED.end_z - R.SOFA.end : 0; }
+const sofaMine = () => S.sofa === "mine" || !S.sofa;   // N440: your own sofa shown (not the green or the grey)
+function openEndShift() { const B = S.sofa === "bed" ? R.SOFABED : S.sofa === "grey" ? R.SOFABED2 : null; return B ? B.end_z - R.SOFA.end : 0; }
 /* N136: the cloth in the cushion's own shape (o): o.welt the piping round its top (o.bottom its foot) as a ridge, its seams a
    shade down; o.dim buttons' dimples [x, z] (cm from its middle) pressed in; each dimple's depth back in g.userData.dimY for its button */
 function cushGeo(w, h, d, crown = 1.2, bulge = 0.8, r = 3, lie = 0.25, o = {}) {   // cm: the top's crown, the sides' swell, the edges' radius, the cloth's lie
@@ -202,6 +203,75 @@ function buildSofaBed() {
   const setRest2 = restMerge(c, live2, [struts, fold]);   // N153: the chaise one draw a material with its lid shut
   WORK.lid2 = anim(v => { hinge.rotation.x = -1.5 * v; struts.visible = v > 0.85; fold.visible = v > 0.05; setRest2(!v); });
   movable("chaise2", "Its storage chaise", c, () => ({ x: so.x[0] + C.w / 2, z: so.back + B.sec_d + C.d / 2, rot: 0 }), C.w, C.d, [fabC], false, { when: () => S.sofa === "bed", follow: "sofa2", tints: [[seamC, 0.62], [dimpC, 0.8]] });
+}
+/* N440: the BTM grey corner sofa bed (R.SOFABED2, fit "btm"), a third sofa to try: the long run (lamp arm, three seats), the corner,
+   the side run (two seats, its arm) with the pull-out under it, the loose storage ottoman; the drawing's sizes, dark grey chenille */
+function buildSofaBed2() {
+  const B = R.SOFABED2, so = R.SOFA; if (!B || !so) return;
+  const chen = c => reg(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.94, sheen: 0.35, sheenRoughness: 0.5, sheenColor: new THREE.Color("#8d9096"),
+    map: CHENILLE, bumpMap: CHENILLE_B, bumpScale: 0.9, vertexColors: true }));
+  const fab = chen(B.col), seam = chen(new THREE.Color(B.col).multiplyScalar(0.62)), fabO = chen(B.col);
+  const black = reg(new THREE.MeshStandardMaterial({ color: "#151517", roughness: 0.55, metalness: 0.3 }));
+  const walnut = reg(new THREE.MeshStandardMaterial({ color: "#5a3a22", roughness: 0.6 }));
+  const lamp = reg(new THREE.MeshStandardMaterial({ color: "#fff4dc", emissive: "#ffe2a8", emissiveIntensity: 0.6, roughness: 0.4 }));
+  const W = B.w, D = B.run_d, hw = W / 2, hd = D / 2, F = B.foot, t = B.back_t, A = B.arm, sh = B.seat_h, cu = 15, base = sh - cu;
+  const L = -hd + B.d, xc = -hw + D, xa = hw - A, xi = -hw + t, zf = hd, zs = L - A;   // the corner's edge, the lamp arm's inside, the side back's face, the run's front, the side arm's inside
+  const leg = (grp, x, z, h) => { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.018, h * M, 12), black); l.position.copy(v3(x, h / 2, z)); grp.add(shadow(l)); };
+  const g = new THREE.Group(), WT = { welt: 0.5 }, foot = (x, z) => leg(g, x, z, F);
+  for (const x of [-hw + 5, xc, (xc + xa) / 2, hw - 5]) { foot(x, -hd + 5); foot(x, zf - 5); }
+  for (const z of [(zf + L) / 2, L - 5]) { foot(-hw + 5, z); foot(xc - 5, z); }
+  // the frame: the backs along the window and down the side, the bases, the two arms (12.5 wide, 60 high, tufted outsides as the photos)
+  const bh = B.h - 12;
+  cush(g, 0, F, -hd + t / 2, W, bh - F, t, fab, 0.6, 0.5, 3, WT);
+  cush(g, -hw + t / 2, F, (-hd + t + L) / 2, t, bh - F, L + hd - t, fab, 0.6, 0.5, 3, WT);
+  cush(g, (xc + xa) / 2, F, (-hd + t + zf) / 2, xa - xc, base - F, zf + hd - t, fab, 0, 0.5, 2);
+  cush(g, (xi + xc) / 2, F, (-hd + t + zs) / 2, xc - xi, base - F, zs + hd - t, fab, 0, 0.5, 2);
+  const tuft = { welt: 0.5, dim: [-0.3, 0, 0.3].flatMap(f => [[0, f * D]]) };
+  cush(g, hw - A / 2, F, 0, A, B.arm_h - F, D, fab, 1.2, 0.6, 4, tuft);
+  cush(g, -hw + D / 2, F, L - A / 2, D, B.arm_h - F, A, fab, 1.2, 0.6, 4, WT);
+  // the seats: three along the run, the corner, two down the side; the back cushions on them, 45 high, leaning back to the 88
+  const seat = (x0, x1, z0, z1) => cush(g, (x0 + x1) / 2, base, (z0 + z1) / 2, x1 - x0 - 1, cu, z1 - z0, fab, 1.8, 0.9, 3.5, { welt: 0.5, bottom: true });
+  const sw = (xa - xc) / B.seats, zc = hd;   // each seat along the run; the side run starts at the run's front
+  for (let i = 0; i < B.seats; i++) seat(xc + i * sw, xc + (i + 1) * sw, -hd + t, zf);
+  seat(xi, xc, -hd + t, zc);
+  const sideW = (zs - zc) / B.side_seats;
+  for (let i = 0; i < B.side_seats; i++) seat(xi, xc, zc + i * sideW, zc + (i + 1) * sideW);
+  const bk = B.back_cush, bkH = B.h - sh;
+  for (let i = 0; i < B.seats; i++) { const c = cush(g, xc + (i + 0.5) * sw, sh - 1, -hd + t + bk / 2, sw - 1.5, bkH, bk, fab, 2.4, 1.6, 6, WT); c.rotation.x = -0.12; }
+  { const c = cush(g, (xi + xc) / 2 + 4, sh - 1, -hd + t + bk / 2, xc - xi - 8, bkH, bk, fab, 2.4, 1.6, 6, WT); c.rotation.x = -0.12; }
+  for (let i = 0; i < B.side_seats; i++) { const c = cush(g, xi + bk / 2, sh - 1, zc + (i + 0.5) * sideW, bk, bkH, sideW - 1.5, fab, 2.4, 1.6, 6, WT); c.rotation.z = 0.12; }
+  // three 40 cushions, as the photos: the corner, the middle seat, the side's end
+  const P = B.pillow;
+  for (const [x, z, ry] of [[xi + 30, -hd + t + 26, -0.75], [xc + 1.5 * sw, -hd + t + 22, 0.1], [xi + 22, zs - 26, -1.4]]) {
+    const m = new THREE.Mesh(cushGeo(P, P, 13, 0, 4, 8, 0.4), fab); m.position.copy(v3(x, sh + P / 2 - 3, z)); m.rotation.order = "YXZ"; m.rotation.y = ry; m.rotation.x = -0.25; g.add(shadow(m)); }
+  // the lamp arm's fold-down walnut tray (a cup hole) and its reading light, a black gooseneck at the arm's back
+  const T = B.tray;
+  lb(g, xa - T.w / 2 + 2, B.arm_h - T.t, zf - T.d / 2 - 4, T.w, T.t, T.d, walnut);
+  { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 20), black); r.position.copy(v3(xa - T.w + 9, B.arm_h + 0.05, zf - T.d / 2 - 4)); g.add(r); }
+  { const pts = [[hw - A / 2, B.arm_h, -hd + 8], [hw - A / 2, B.arm_h + 18, -hd + 8], [hw - A / 2 - 4, B.arm_h + 26, -hd + 12], [hw - A / 2 - 10, B.arm_h + 27, -hd + 18]].map(q => v3(...q));
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.005, 6), black); g.add(tube);
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.05, 12), black); head.position.copy(pts[3]); head.rotation.z = 1.2; g.add(head);
+    const bulb = new THREE.Mesh(new THREE.CircleGeometry(0.013, 12), lamp); bulb.position.copy(pts[3]).add(new THREE.Vector3(0, -0.012, 0)); bulb.rotation.x = Math.PI / 2; g.add(bulb); }
+  // the pull-out: a platform 55 × 114.5 under the side run's seats; it slides out beside them and lifts level with them (44)
+  const PU = B.pull, pu = new THREE.Group(), top = new THREE.Group(); g.add(pu); pu.add(top);
+  const pz = (zc + zs) / 2, px = xc - PU.w / 2 - 2, top0 = base - 2;
+  cush(pu, xc + 0.5, 3, pz, 1.5, top0 - 3, PU.d - 2, fab, 0, 0.3, 0.6);            // its front panel, flush with the base
+  for (const dz of [-1, 1]) lb(pu, px, 0, pz + dz * (PU.d / 2 - 4), PU.w - 6, 3, 3, black);   // the runner bars on castors
+  cush(top, px, 4, pz, PU.w, top0 - 4, PU.d, fab, 1.2, 0.6, 3, { welt: 0.4 });
+  for (const dz of [-1, 1]) lb(top, px, 0, pz + dz * (PU.d / 2 - 8), PU.w - 10, 4, 2, black, false);   // the lifting frame's legs
+  mergeStatic(top); mergeStatic(pu);
+  const sm = k => k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
+  WORK.sbed2 = anim(v => { const a = sm(v / 0.6), b = sm((v - 0.6) / 0.4); pu.position.x = -(PU.w + 2) * a * M; top.position.y = (sh - top0) * b * M; });
+  const live = new THREE.Group(); while (g.children.length) live.add(g.children[0]); g.add(live); mergeStatic(live);
+  movable("sofa3", B.name, g, () => ({ x: so.x[0] + hw, z: so.back + hd, rot: 0 }), W, D, [fab], false, { when: () => S.sofa === "grey", tints: [[seam, 0.62]] });
+  // the loose storage ottoman, 61.5 square, 44 high on black legs, in front of the lamp arm's seat
+  const O = B.ott, c = new THREE.Group();
+  for (const dx of [-1, 1]) for (const dz of [-1, 1]) leg(c, dx * (O.w / 2 - 6), dz * (O.d / 2 - 6), O.foot);
+  cush(c, 0, O.foot, 0, O.w, O.h - O.foot - 10, O.d, fabO, 0, 0.6, 2.5);
+  cush(c, 0, O.h - 10, 0, O.w, 10, O.d, fabO, 1.4, 0.8, 3.5, { welt: 0.5, bottom: true });
+  mergeStatic(c);
+  const ox = so.x[0] + W - A - O.w / 2 - 0.5, oz = so.back + D + O.d / 2 + 0.5;
+  movable("ott3", "Its storage ottoman", c, () => ({ x: ox, z: oz, rot: 0 }), O.w, O.d, [fabO], false, { when: () => S.sofa === "grey", follow: "sofa3" });
 }
 let bar2;
 
