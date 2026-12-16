@@ -144,3 +144,4 @@ were kept here until V1.36 (5.9 MB); they're in git: `git show 7d8ec00:house/evi
 Measurements of every room but the living room; ceiling heights below and above; floor thickness; window and door sizes; the stairs;
 the outside heights; the alley; both gardens' widths; the kitchen and bathroom fittings; each room's finishes; photos of every room
 (the shot list in `SURVEY.md`), the sides of the house, the alley, the front garden from the house.
+| The kitchen boiler (16 Dec 2026) | The client: "kitchen boiler can move closer to the wall too and look more like the real boiler"; photo_kitchen_bar_boiler_30oct's badge: Alpha E-Tec Plus | 712 × 440 × 268 (boilerguide.co.uk), z −300 to −256 (9 from the back corner), its underside 140; the flue, copper pipe and valves as the photo |
