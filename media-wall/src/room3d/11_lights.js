@@ -106,8 +106,9 @@ function buildLights() {
   lights.strip.push(area(warm, R.STAIR_FRONT - WZ, 6, [Wd - 4, C - 4, (R.STAIR_FRONT + WZ) / 2], [Wd - 4, 0, (R.STAIR_FRONT + WZ) / 2]));
   lights.strip.push(area(warm, R.WELL_X0, 6, [R.WELL_X0 / 2, C - 4, -4], [R.WELL_X0 / 2, 0, -4]));
   lights.strip.forEach(l => { l.userData.k = 520; l.userData.warm = true; });
-  // the uprights' grooves wash the wall either side of the TV
-  for (const x of [(R.UP_L[0] + R.UP_L[1]) / 2, (R.UP_R[0] + R.UP_R[1]) / 2]) { const l = area("#ffcf96", 2, 112, [x, 134, 22], [x, 134, 40]); l.userData.k = 3500; l.userData.colKey = "strips"; lights.uprights.push(l); }
+  // the uprights' grooves wash the wall either side of the TV (the client, 16 Dec 2026: "make the bright light around my tv less harsh":
+  // a wider, dimmer source, so the wash spreads soft instead of two hot stripes)
+  for (const x of [(R.UP_L[0] + R.UP_L[1]) / 2, (R.UP_R[0] + R.UP_R[1]) / 2]) { const l = area("#ffcf96", 4, 112, [x, 134, 22], [x, 134, 40]); l.userData.k = 1100; l.userData.colKey = "strips"; lights.uprights.push(l); }
   // the side run's strip washes the side wall below it
   const SR = R.SIDE_RUN, zr0 = SR.edge[0][1], zr1 = SR.edge[SR.edge.length - 1][1];
   const sw = area("#ffcf96", zr0 - zr1, 3, [9, SR.under - 1, (zr0 + zr1) / 2], [0, SR.under - 60, (zr0 + zr1) / 2]); sw.userData.k = 260; sw.userData.colKey = "strips"; lights.uprights.push(sw);
@@ -119,14 +120,14 @@ function buildLights() {
   fillSpot([Wd / 2, C - 12, WZ + 45], [Wd / 2, 40, WZ], 75, "strip", null, 1.25);                                  // the window wall
   fillSpot([Wd - 45, C - 12, (R.STAIR_FRONT + WZ) / 2], [Wd, 40, (R.STAIR_FRONT + WZ) / 2], 60, "strip", null, 1.25);   // the stairs wall
   fillSpot([R.WELL_X0 / 2, C - 12, -45], [R.WELL_X0 / 2, 40, AD], 40, "strip", null, 1.25);                       // the media wall and the breast
-  fillSpot([R.ALC_W / 2, 200, -90], [R.ALC_W / 2, 125, AD], 85, "uprights", "strips", 1.0);                       // the uprights' wash
-  // bias light behind the TV, onto the wall
+  fillSpot([R.ALC_W / 2, 200, -90], [R.ALC_W / 2, 125, AD], 55, "uprights", "strips", 1.0);                       // the uprights' wash
+  // bias light behind the TV, onto the wall: a soft warm-white halo, not a cold blaze (16 Dec 2026)
   const [tx0, tx1] = R.TV_X, [ty0, ty1] = R.TV_Y;
-  const b = area("#e9efff", tx1 - tx0 - 10, ty1 - ty0 - 10, [(tx0 + tx1) / 2, (ty0 + ty1) / 2, R.TV_Z + 5], [(tx0 + tx1) / 2, (ty0 + ty1) / 2, 60]);
-  b.userData.k = 90; lights.bias.push(b);
+  const b = area("#fff2e4", tx1 - tx0 - 10, ty1 - ty0 - 10, [(tx0 + tx1) / 2, (ty0 + ty1) / 2, R.TV_Z + 5], [(tx0 + tx1) / 2, (ty0 + ty1) / 2, 60]);
+  b.userData.k = 50; lights.bias.push(b);
   // the TV's own light into the room when it's on
   const tvl = area("#ff9d7a", tx1 - tx0, ty1 - ty0, [(tx0 + tx1) / 2, (ty0 + ty1) / 2, R.TV_Z - 0.5], [(tx0 + tx1) / 2, (ty0 + ty1) / 2, -300]);
-  tvl.userData.k = 60; lights.tv.push(tvl);
+  tvl.userData.k = 40; lights.tv.push(tvl);
   // the window's daylight (north light, no sun) and the night sky's faint blue
   win = area("#dfe9ff", R.WINDOW_X[1] - R.WINDOW_X[0], R.WINDOW_Y[1] - R.WINDOW_Y[0], [(R.WINDOW_X[0] + R.WINDOW_X[1]) / 2, 150, WZ + 1], [(R.WINDOW_X[0] + R.WINDOW_X[1]) / 2, 140, 0]);
 }
