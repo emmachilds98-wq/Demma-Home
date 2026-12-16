@@ -44,3 +44,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.38** (13 Dec 2026): The entrance hall designed: restored pine, the cable spots, French Gray Shaker panelling, a new shoe bench, cabinet, mirror and prints; the landing on the stairs' grey carpet
 - **V5.39** (16 Dec 2026): The stairs no longer flicker through the hall's picture wall
 - **V5.40** (16 Dec 2026): Softer light round the TV: the uprights' wash wider and dimmer, the bias light warm and soft
+- **V5.41** (16 Dec 2026): The shelf over the living room door shortened to clear the stair curtain
