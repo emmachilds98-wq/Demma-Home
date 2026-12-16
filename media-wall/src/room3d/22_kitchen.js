@@ -11,13 +11,21 @@ const KIT_SHAPES = [["bar", "Bar", null], ["knob", "Knob", [3, 8]], ["cup", "Cup
 const KIT_HANDLES = [["black", "Matt black", "#151517", 0.0, 0.4], ["brass", "Brushed brass", "#b08d57", 0.85, 0.35], ["nickel", "Brushed nickel", "#a9a9a4", 0.85, 0.3], ["steel", "Stainless", "#c8cacc", 0.9, 0.22]];
 const KIT_TOPS = [["black", "Black granite-effect", 95], ["oakwood", "Solid oak", 190], ["quartz", "White quartz-effect", 160], ["cement", "Cement-effect", 190]];   // £ a 3 m length
 const KIT_HANDLE_P = [4, 10], KIT0 = new WeakMap(), KIT_TEX = {};
-const KIT_LISTS = { 92: KIT_FRONTS, 93: KIT_HANDLES, 94: KIT_TOPS, 106: KIT_SHAPES };
+/* N395: the kitchen's designs, options to pick (key, name, one line: what, size, rough cost, source fit.SOURCES n395cook; £ lo, hi) */
+const KIT_COOK = [["now", "As now", "Your electric cooker, 50 wide", [0, 0]],
+  ["gas50", "50 cm gas cooker", "Freestanding, twin cavity, black, 50 × 60 × 90 (Hotpoint HDG5GCB, Currys); a Gas Safe fit", [380, 520]],
+  ["raised", "Your oven raised", "Your single oven at eye height in a 60 tall housing where the fridge is; a 58 gas hob over pan drawers in the cooker's gap (Beko HIAW64225SX)", [650, 1150]]];
+const KIT_FRIDGE = [["now", "Where it is", "In its gap by the cupboard", [0, 0]],
+  ["larder", "In the larder", "On the larder's left wall past the door, a new socket; a 50 unit and worktop in its gap", [230, 420]]];
+const KIT_LISTS = { 92: KIT_FRONTS, 93: KIT_HANDLES, 94: KIT_TOPS, 106: KIT_SHAPES, 100: KIT_COOK, 101: KIT_FRIDGE };
 const kitOk = (room, k, v) => room === "bathroom" ? bathOk(room, k, v) : room === "kitchen" && !!KIT_LISTS[k] && KIT_LISTS[k].some(([q]) => q === v);
 const kitGet = k => finGet("kitchen", k) || slotPlan(k);   // the plan's: 23_finish.js SLOTS
 const kitNow = () => ({ f: kitGet(92), h: kitGet(93), t: kitGet(94), s: kitGet(106) });
 function kitAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "kunit" || hk === "khandle" || hk === "worktop" ? { room: "kitchen", slot: 92 } : null; }
 function kitCount() {   // [fronts, handles, the worktop's run in m] from the house file's kitchen boxes
-  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], B = (F && F.boxes) || {}, dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
+  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], off = F ? kitHidden(F) : {}, B = {},
+    dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
+  if (F) for (const m of ["kunit", "khandle", "worktop"]) B[m] = (F.boxes[m] || []).filter((b, i) => !off[(F.tags || [])[((F.bt || {})[m] || [])[i]]]);   // N395: not the designs not shown
   return [(B.kunit || []).filter(b => { const d = dims(b); return d[0] <= 2.2 && d[1] > 20; }).length, (B.khandle || []).length, (B.worktop || []).reduce((t, b) => t + dims(b)[2] / 100, 0)];
 }
 function kitUps(add) {   // Changes: new fronts a door each, the handles, the worktop by its 3 m lengths
@@ -45,7 +53,7 @@ function kitSwap(m, T) {   // a material's maps swapped (only those it has: no n
   m.roughness = T && T.rough != null ? (o.roughnessMap && T.roughnessMap ? 1 : T.rough) : o.roughness;
 }
 function kitApply() {   // the units' colour (an oak front its photo), the handles' finish, the worktop
-  if (!HMATS || !FIN.mat3) return; const q = finHeld ? { f: "white", h: "black", t: "black", s: "bar" } : kitNow(), U = HMATS.kunit || FIN.mat3("kunit"),
+  if (!HMATS || !FIN.mat3) return; kitOptSync(); const q = finHeld ? { f: "white", h: "black", t: "black", s: "bar" } : kitNow(), U = HMATS.kunit || FIN.mat3("kunit"),
     Hd = HMATS.khandle || FIN.mat3("khandle"), W = HMATS.worktop || FIN.mat3("worktop");
   if (U) { kitSwap(U, q.f === "oakwood" ? kitTex("oakwood", "kunit") : null); const o = KIT0.get(U);
     if (q.f === "white" || q.f === "oakwood") U.color.copy(q.f === "oakwood" ? new THREE.Color("#ffffff") : o.color); else capWhite(U.color.set((KIT_FRONTS.find(([k]) => k === q.f) || [])[2]));
@@ -98,7 +106,7 @@ function kitCard() {   // [title, now, buttons, -, the tray]: the fronts, the ha
   const hs = q.s === "none" ? "no handles" : upNm(KIT_HANDLES, q.h).toLowerCase() + (q.s === "bar" ? " handles" : " " + q.s + "s");
   const st = plan ? "The plan's: white gloss, black handles, black worktop"
     : [`${upNm(KIT_FRONTS, q.f)}${q.f === "white" ? "" : " wrap"}, ${hs}, ${upNm(KIT_TOPS, q.t).toLowerCase()} worktop`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
-  const bs = finButtons(!plan && ["The plan's", { kitplan: "1" }], "the units as planned", [btn("Splashback", { actopen: "fin:kitchen:90" })]);
+  const bs = finButtons(!plan && ["The plan's", { kitplan: "1" }], "the units as planned", [btn("Splashback", { actopen: "fin:kitchen:90" }), btn("Designs", { actopen: "fin:kitchen:100" })]);
   const topCol = { black: "#26282a", oakwood: "#b8844f", quartz: "#eeece6", cement: "#9c9a95" };
   return ["Kitchen: the units", st, bs, null, `<div class="r3d-fin">${finTray("Fronts: vinyl wrap", KIT_FRONTS.map(([k, t, c]) => finSwatch("kitf", k, t, c, q.f === k)).join(""))}`
     + finTray("Handle shape", KIT_SHAPES.map(([k, t]) => finSwatch("kits", k, t, k === "none" ? "#ebeae6" : (KIT_HANDLES.find(([h]) => h === q.h) || KIT_HANDLES[0])[2], q.s === k)).join(""))
@@ -108,3 +116,49 @@ function kitCard() {   // [title, now, buttons, -, the tray]: the fronts, the ha
 cardOn("[data-kitf],[data-kith],[data-kitt],[data-kits],[data-kitplan]", id => id === "fin:kitchen:92", d => {   // N254: through the cards' router
   if (d.kitplan) { finWrite("kitchen", { 92: null, 93: null, 94: null, 106: null }); toast("Kitchen: the plan's units"); }
   else if (d.kitf) kitSet(92, d.kitf); else if (d.kith) kitSet(93, d.kith); else if (d.kits) kitSet(106, d.kits); else kitSet(94, d.kitt); });
+
+/* N395 (REAL_PLAN section 43): the kitchen's designs. Each group a slot (100 cooking, 101 the fridge; 102-105 free for the bar, the boiler
+   cover, the larder and the cupboard), its options drawn in the house file as their own pieces (house/model.py kopt.*), off till picked:
+   editedFloor hides what isn't (kitHidden), a pick rebuilds the floors they're on. Raising her oven takes the fridge's gap, so the fridge
+   goes to the larder with it. The bake reads the page as planned, so the options stay out of it. Function declarations only: the first
+   build runs before this part's consts are set */
+function kitPicks() {   // what's shown: the plan's while it's held
+  let o = {}; try { o = finHeld ? {} : ((S.fin || {}).kitchen) || {}; } catch (e) { o = ((S.fin || {}).kitchen) || {}; }
+  const cook = ["gas50", "raised"].includes(o[100]) ? o[100] : "now", fridge = cook === "raised" || o[101] === "larder" ? "larder" : "now";
+  return { cook, fridge };
+}
+function kitHidden(F) {   // {item id: removed} for what the picks don't show, on this floor
+  const p = kitPicks(), show = new Set([...(p.cook === "gas50" ? ["kopt.cook.gas50"] : p.cook === "raised" ? ["kopt.cook.housing", "kopt.cook.hob"] : []),
+    ...(p.fridge === "larder" ? ["kopt.fridge.larder", "kopt.fridge.shelves", ...(p.cook === "raised" ? [] : ["kopt.fridge.gap"])] : [])]);
+  const off = [...(p.cook !== "now" ? ["kitchen.cooker"] : []), ...(p.cook === "raised" ? ["kitchen.over_fridge"] : []), ...(p.fridge === "larder" ? ["kitchen.fridge", "larder.shelves"] : [])];
+  const out = {}, tags = (F && F.tags) || [];
+  for (const id of tags) if ((/^kopt\.(cook|fridge)\./.test(id) && !show.has(id)) || off.includes(id)) out[id] = { from: [0, 0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0, 0], removed: true };
+  return out;
+}
+let KIT_OPT_AT = null;   // the picks the floors were last built with
+function kitOptSync() {   // a pick (or Undo, a shared look) rebuilds the floors with designs on them, once
+  const k = JSON.stringify(kitPicks()); if (KIT_OPT_AT === null) { KIT_OPT_AT = k; return; } if (k === KIT_OPT_AT || !houseG || !HBUILD || !R.HOUSE3) return; KIT_OPT_AT = k;
+  for (const [fk, F] of Object.entries(R.HOUSE3.floors)) if ((F.tags || []).some(t => /^kopt\.(cook|fridge)\./.test(t))) HBUILD(fk, editedFloor(fk, F));
+  solidDirty(); reshadow();
+}
+function kitOptUps(add) {   // Changes: the cooking, the fridge's move
+  const p = kitPicks(), c = KIT_COOK.find(([k]) => k === p.cook), f = KIT_FRIDGE[1];
+  if (p.cook !== "now") add(`100=${p.cook}`, `Cooking: ${c[1].toLowerCase()}`, c[3]);
+  if (p.fridge === "larder") add("101=larder", "Fridge: into the larder", p.cook === "raised" ? [100, 180] : f[3]);   // with the oven in its gap: only the socket
+}
+function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choices a group, the picked one's line under it
+  const p = kitPicks(), L = roomUps("kitchen").filter(u => /^10[01]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0),
+    plan = p.cook === "now" && p.fridge === "now";
+  const row = (lab, at, list, on, locked) => `<span class="r3d-finlab">${lab}</span><div class="r3d-finsc" role="group" aria-label="${lab}">`
+    + list.map(([k, t]) => `<button type="button" data-${at}="${k}" aria-pressed="${on === k}"${locked && k !== on ? " disabled" : ""}>${t}</button>`).join("") + `</div>`
+    + `<span class="r3d-finlab">${(list.find(([k]) => k === on) || list[0])[2]}</span>`;
+  const st = plan ? "The plan's: the cooker and fridge as now"
+    : [`${upNm(KIT_COOK, p.cook)}, fridge ${p.fridge === "larder" ? "in the larder" : "where it is"}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
+  return ["Kitchen: designs", st, finButtons(!plan && ["The plan's", { kitoplan: "1" }], "the kitchen as planned", [btn("The units", { actopen: "fin:kitchen:92" })]), null,
+    `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${row("The fridge", "kitr", KIT_FRIDGE, p.fridge, p.cook === "raised")}</div>`];
+}
+const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|kopt[.](cook|fridge)[.].+)$/.test(id);   // a tap on these: Designs on its card
+cardOn("[data-kitc],[data-kitr],[data-kitoplan]", id => id === "fin:kitchen:100", d => {
+  if (d.kitoplan) { finWrite("kitchen", { 100: null, 101: null }); toast("Kitchen: the plan's cooker and fridge"); return; }
+  if (d.kitc) { finWrite("kitchen", { 100: d.kitc }); toast(`Kitchen: ${upNm(KIT_COOK, d.kitc).toLowerCase()}${d.kitc === "raised" ? ", the fridge in the larder" : ""}`); }
+  else { finWrite("kitchen", { 101: d.kitr }); toast(`Kitchen: the fridge ${d.kitr === "larder" ? "in the larder" : "where it is"}`); } });
