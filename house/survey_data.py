@@ -127,7 +127,9 @@ OPENINGS = [
     dict(id="bed2_window", floor="first", side="n", x=(112.0, 262.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True),
     dict(id="bath_window", floor="first", side="n", x=(294.0, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True, frosted=True),   # frosted (the photos)
     dict(id="master_window", floor="first", side="s", x=(56.0, 239.0), sill=75.0, head=200.0, kind="window", design="casement", src="F"),
-    dict(id="bed3_window", floor="first", side="s", x=(337.0, 433.0), sill=75.0, head=200.0, kind="window", design="casement", src="F + P; V2.75, the client: \"centered like the photo\": over the porch's middle"),
+    # the client, 16 Dec: "wider and comes up to around the 40cm gap either side of the side walls and leaves maybe 25cm above. it is just
+    # above my desk height currently": 40 in from each side wall (x 263.7, 467), its head 25 under the 235 ceiling, its sill just over the desk (74)
+    dict(id="bed3_window", floor="first", side="s", x=(303.7, 427.0), sill=80.0, head=210.0, kind="window", design="casement", src="client, 16 Dec: 40 from each side wall, 25 under the ceiling, the sill just over the desk"),
 ]
 
 # Doors between rooms, read off the plans (P, pixels on that floor's plan): "h" a wall running east-west at plan y, "v" one running
@@ -513,7 +515,10 @@ DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", 
              # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
              # their chalkboard doors on hinges (photo_kitchen_cubby_doors_25oct: the store's lever on its left, so hinged on the right and
              # in; the cupboard's knob by the corner, hinged at its far end and out into the nook, clear of the store's)
-             "store_door": dict(hinge="b", side=1), "cupboard_door": dict(hinge="a", side=1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
+             "store_door": dict(hinge="b", side=1), "cupboard_door": dict(hinge="a", side=1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1),
+             # the client (16 Dec 2026): "doorknob on bifold door flickers when i look at it when open": folded flat, the inside knob sat
+             # in the other panel; it stops at 75° so the panels meet in a 30° V, clear of the knob (now 7–10 off the fold)
+             "bed3_door": dict(deg=75.0)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
 HEAD_CAP = {"bed2_door": "landing"}
@@ -633,7 +638,7 @@ GARAGE_BOX = dict(x0=186.0, d=39.0, t=1.8, src="client + the chimney breast's li
 
 
 # N272 (the upgrade review, 24 Nov 2026): the rooms that had none. Estimates (E) until the client says where theirs are: a single panel
-# under or near each window (a towel rail in the bathroom), standard sizes (60 high, 15 up; the towel ladder 50 × 100). axis: the wall
+# under or near each window, standard sizes (60 high, 15 up). axis: the wall
 # runs along x or z; each a Measure row (house/measure.py)
 RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # the front wall, right of the chest under the window
                  bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
@@ -641,5 +646,7 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
                  wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
-                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(20.0, 120.0)),  # a chrome towel ladder on the stairs' wall, past the vanity
-                 src="E (standard panel and towel-rail sizes; where: the upgrade review's guess)")
+                 # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
+                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
+                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
+                 src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")

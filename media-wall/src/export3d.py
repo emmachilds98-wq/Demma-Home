@@ -84,8 +84,8 @@ def _house3():   # the whole house built (house/model.py: walls, openings, floor
     e["ceil"] = model.CEIL
     # each room's pieces by floor, for the palette's plan of the rooms (house/surfaces.py: the stairwell is the landing's)
     import surfaces as _surf
-    e["finish_rooms"] = sorted({rid for f in model.FLOOR_Y for rid, *_ in _surf.PIECES[f]})
-    e["finish_pieces"] = {f: [[e["finish_rooms"].index(rid), x0, x1, z0, z1] for rid, x0, x1, z0, z1 in _surf.PIECES[f]] for f in model.FLOOR_Y}
+    e["finish_rooms"] = sorted({rid for f in model.FLOOR_Y for rid, *_ in _surf.MAP_PIECES[f]})
+    e["finish_pieces"] = {f: [[e["finish_rooms"].index(rid), x0, x1, z0, z1] for rid, x0, x1, z0, z1 in _surf.MAP_PIECES[f]] for f in model.FLOOR_Y}
     def _floor_top(f, x0, x1, z0, z1):   # the top of the floor a piece stands on (the garage's at the street's level), for a new floor laid on it
         cx, cz, best = (x0 + x1) / 2, (z0 + z1) / 2, None
         for G in e["floors"].values():
@@ -105,7 +105,7 @@ def _house3():   # the whole house built (house/model.py: walls, openings, floor
     e["client_finishes"] = _j.loads(_cf.read_text()).get("rooms", {}) if _cf.exists() else {}
     _pf = _cf.parent / "plan_finishes.json"                                         # N199: the plan's scheme, under the client's own
     e["plan_finishes"] = {k: v for k, v in _j.loads(_pf.read_text()).items() if k in ("v", "rooms", "old")} if _pf.exists() else {}
-    e["finish_floor_y"] = {f: [_floor_top(f, x0, x1, z0, z1) for rid, x0, x1, z0, z1 in _surf.PIECES[f]] for f in model.FLOOR_Y}
+    e["finish_floor_y"] = {f: [_floor_top(f, x0, x1, z0, z1) for rid, x0, x1, z0, z1 in _surf.MAP_PIECES[f]] for f in model.FLOOR_Y}
     # N5c (REAL_PLAN R7): the house's windows from inside, for curtains a room can try: [floor, side, x0, x1, sill, head] (cm, the floor's own)
     e["windows_in"] = [[op["floor"], op["side"], *op["x"], op["sill"], op["head"]] for op in model.D.OPENINGS if op["kind"] == "window" and not op.get("skip")]
     import storage_ideas                                         # N212: the storage ideas, options to look at (built in the 3D only once shown)
