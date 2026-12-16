@@ -1061,10 +1061,10 @@ def storage_zone():
          f"inside {r1(Gm['inner'])} square × {r1(O['inner_h'])} deep (drawn: check the real one)", f"square boxes {r1(g.GAME_BOX[0])} × {r1(g.GAME_BOX[2])}", CHECK),
         ("The ottoman: cards", f"a {r1(Gm['strip'])} strip along one side", ref("bicycle"), "decks 6.5 × 9.2 × 1.8, on edge",
          f"up to {Gm['decks']} decks (about 38 a row, 3 rows); or boxed card games", PASS),
-        ("Blankets: the tall basket", f"{r1(Bb['d'])} × {r1(Bb['w'])} × {r1(Bb['h'])}, {r1(Bb['inner'][0])} × {r1(Bb['inner'][1])} inside", ref("lakelyn", "ofelia"),
+        ("Blankets: the tall basket" + ("" if "blanketbasket" in g.FIRM["sugg"] else " (an option)"), f"{r1(Bb['d'])} × {r1(Bb['w'])} × {r1(Bb['h'])}, {r1(Bb['inner'][0])} × {r1(Bb['inner'][1])} inside", ref("lakelyn", "ofelia"),
          f"five throws, each folded long to {r1(g.THROW_LONG[0])} × {r1(g.THROW_LONG[1])} × {r1(g.THROW_LONG[2])}",
          f"flat, {n} use {r1(n * g.THROW_LONG[2])} of its {r1(Bb['inner'][2])} (about {Bb['litres']} litres)", PASS),
-        ("Blankets: the basket's corner", f"x {r1(Bb['x'][0])}–{r1(Bb['x'][1])}, z {r1(Bb['z'][0])} to {r1(Bb['z'][1])}", ref("room"),
+        ("Blankets: the basket's corner" + ("" if "blanketbasket" in g.FIRM["sugg"] else " (an option)"), f"x {r1(Bb['x'][0])}–{r1(Bb['x'][1])}, z {r1(Bb['z'][0])} to {r1(Bb['z'][1])}", ref("room"),
          f"the sofa's open end at z {r1(g.SOFA_BACK_Z + g.SOFA_D)}", f"3 off the sofa's end, {r1(Bb['w'])} out from the wall; it takes the floor plant suggestion's corner", PASS),
         ("Blankets: the lidded seagrass basket (an option)", f"{r1(g.BLANKET_COTSWOLD['w'])} × {r1(g.BLANKET_COTSWOLD['d'])} × {r1(g.BLANKET_COTSWOLD['h'])}", ref("cotswold", "ofelia"),
          f"five throws folded {r1(th[0])} × {r1(th[1])} × {r1(th[2])}", f"flat, {n} use {r1(n * th[2])} of about {r1(g.BLANKET_COTSWOLD['h'] - 4)}", PASS),
@@ -1078,7 +1078,7 @@ def storage_zone():
          "the ply base carries the records, not the KALLAX's shelves", PASS),
         ("The lift-top coffee table" + ("" if "liftcoffee" in g.FIRM["sugg"] else " (an option)"), f"{r1(g.LIFT_COFFEE['w'])} × {r1(g.LIFT_COFFEE['d'])} × {r1(g.LIFT_COFFEE['h'])}", ref("homelife"),
          "your coffee table's 90 × 50", "the same footprint; 6 taller, and the top lifts to 53.5", PASS),
-        ("The shelf over the door", f"{r1(Ds['x'][1] - Ds['x'][0])} × {r1(Ds['d'])}, from {r1(Ds['y'])}", ref("kuggis", "room"),
+        ("The shelf over the door" + ("" if "doorshelf" in g.FIRM["sugg"] else " (an option)"), f"{r1(Ds['x'][1] - Ds['x'][0])} × {r1(Ds['d'])}, from {r1(Ds['y'])}", ref("kuggis", "room"),
          f"the door's 198 and a {r1(g.ARCHITRAVE)} architrave", f"{r1(Ds['head'])} over a {r1(g.KUGGIS[2])}-high box; check your architrave", CHECK),
         ("Boxes on your black shelf", f"two {r1(g.KUGGIS[0])} × {r1(g.KUGGIS[1])} × {r1(g.KUGGIS[2])}", ref("kuggis"), "the shelf 25 deep, the laser in the middle",
          "1 over the shelf's front; either side of the laser", TIGHT),
@@ -1252,7 +1252,7 @@ def counts():
 
 
 # ---------------------------------------------------------------- v38: the client's picks (geometry.FIRM) are the plan: their rows counted
-FIRM_ROWS = ("Blankets: the tall basket", "Blankets: the basket's corner", "The record table" if "recordtable" in G.FIRM["sugg"] else "The lift-top coffee table", "The shelf over the door",
+FIRM_ROWS = (*(("Blankets: the tall basket", "Blankets: the basket's corner") if "blanketbasket" in G.FIRM["sugg"] else ()), "The record table" if "recordtable" in G.FIRM["sugg"] else "The lift-top coffee table", *(("The shelf over the door",) if "doorshelf" in G.FIRM["sugg"] else ()),
              "Boxes on your black shelf", "D", "The wall cabinets", "The step drawers")
 _zones_v37 = zones
 
@@ -1269,7 +1269,7 @@ def zones():
         else:
             out.append((title, space, rows))
     i = next(i for i, z in enumerate(out) if z[0].startswith("Your black shelf")) + 1
-    out.insert(i, ("Your picks (in the plan)", "the bar beside the cabinet, the wall storage, the step drawers, the basket, " + ("the record table" if "recordtable" in G.FIRM["sugg"] else "the lift-top coffee table"), firm))
+    out.insert(i, ("Your picks (in the plan)", "the bar beside the cabinet, the wall storage, the step drawers, " + ("the basket, " if "blanketbasket" in G.FIRM["sugg"] else "") + ("the record table" if "recordtable" in G.FIRM["sugg"] else "the lift-top coffee table"), firm))
     return out
 
 

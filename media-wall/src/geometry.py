@@ -1037,9 +1037,11 @@ FIRM = dict(
     # the alcove shelves came out: the glass case hangs in their place, over the vinyl stand
     # client (12 Nov 2026): "I want the storage coffee table fit into the room by default" (the lift-top, picked over the record
     # table, which is an option again): its top lifts to 53.5, storage inside
-    sugg=["blanketbasket", "stairdrawers", "wallcabs", "shelfboxes", "doorshelf", "liftcoffee"],
-    svar={"blanketbasket": "natural", "stairdrawers": "oak", "wallcabs": "walnut", "shelfboxes": "white",
-          "doorshelf": "white", "liftcoffee": "oak"},
+    # client (16 Dec 2026): "take out blanket basket by default in the living room but keep as an option"
+    # client (16 Dec 2026): "remove the over the door shelf in the livign room too": an option too
+    sugg=["stairdrawers", "wallcabs", "shelfboxes", "liftcoffee"],
+    svar={"stairdrawers": "oak", "wallcabs": "walnut", "shelfboxes": "white",
+          "liftcoffee": "oak"},
     beside="bar", cabw="90", decor={"rug": "stripes", "ceiling": "stipple"},   # the Artex stipple ceiling
     # client: "I want the c table in the current main plan"; V3.74, client (12 Nov 2026): "remove the c table over the end": out of
     # the plan, an option to look at again (ideas.IDEAS), off in the room
