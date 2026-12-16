@@ -396,7 +396,7 @@ function applyFloors() {
     const rid = VIEW_ROOM[S.view], rr = R.HOUSE3.rooms[rid];
     if (rr) {
       const fk = { "-260": "lower", "0": "ground", "260": "first" }[String(rr[4])];
-      const see = new Set([fk, { lower: "ground", ground: "first", first: "roof" }[fk], "out", "street", "nextThings"]);   // the outside by evening too, in the evening's light (V1.15 hid it: it stayed in daylight)
+      const see = new Set([fk, { lower: "ground", ground: "first", first: "roof" }[fk], "out", "street", "nextThings"]);   // the outside by evening too, in the evening's light (once hidden: it stayed in daylight)
       for (const k of ["street", "nextThings"]) if (HFLOOR[k]) HFLOOR[k].visible = !!S.hstreet;   // N310, the client: "remove neighbours by default": through the windows too only with Next door
       /* N101: a first-floor room with its door open onto the landing sees down the stairwell too, so it draws what the landing does */
       const well = rid === "landing" || (fk === "first" && roomSees([rid]).has("landing"));
@@ -697,7 +697,7 @@ function floorCam() {
   // overhead a long lens from high up (the walls straight); flyTo's fourth is "above" (REDUCE held the eye to 6 m)
   if (GS.hfview === "top") { fromAbove(cx, y, cz, 60 + fit(26, w, d), 26); return; }   // U2: flown, not cut
   const H = VIEWS.house, dir = new THREE.Vector3(H.eye[0] - H.at[0], H.eye[1] - H.at[1], H.eye[2] - H.at[2]).normalize();
-  const r = 0.5 * Math.hypot(w, d, 235), v = 25 * Math.PI / 180, hh = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.5 : 0.9) * r / Math.sin(Math.min(v, hh));   // the floors below show under it too (V1.53: a phone closer, now it's not held to 6 m)
+  const r = 0.5 * Math.hypot(w, d, 235), v = 25 * Math.PI / 180, hh = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.5 : 0.9) * r / Math.sin(Math.min(v, hh));   // the floors below show under it too (a phone closer, now it's not held to 6 m)
   flyTo([cx + dir.x * D, y + dir.y * D, cz + dir.z * D], [cx, y + 40, cz], 50, true, REDUCE);
 }
 function drawRooms() {

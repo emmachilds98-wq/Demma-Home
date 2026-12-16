@@ -32,6 +32,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 | `media-wall/src/` | The site: `build_viewer.py` (the page, the sheets, offline, icons), `page.css`, `room3d_page.py` (the dock, its panels, the stickers), `room3d/` (the 3D in 28 parts joined by `room3d_src.py`), `measure.js`; the living room's project (`geometry.py`, `fit.py` with every source, `build_doc.py` the PDFs, `clash.py`) |
 | `house/` | `survey_data.py` (sizes, sourced) → `model.py` (geometry, `MATS`) → `export_house.py` (the house file); `measure.py` (guesses: Measure's rows); `textures/` (made here or CC0); `HOUSE.md`, `EVIDENCE.md`, `SURVEY.md` |
 | `media-wall/inputs/` | The client's photos and plans (EXIF stripped) |
+| The 3D's comments | No version tags (history is in `HISTORY.md` and git; `lean` fails a new one); the device keeps things only through `store` in `00_setup.js` |
 | `tools/` | `build.py`, `checks.py`, `check_site.py`, `gallery.py` (every room's shot), `compare.py` and `camfit.py` (photos beside the 3D), `pull_edits.py`, `round.py` |
 | `docs/` | `HANDOVER.md` (start here), `REAL_PLAN.md` (the open rows), this file, `NOTES.md`, `DECISIONS.md`, `DESIGN.md`, `HISTORY.md`; `archive/` the old plans |
 | `_site/` (built, never committed) | `index.html`, `sheet.<plan|build|buy|ideas>.<hash>.html` and `sheetjs.<hash>.json` (N326), `sw.js`, `version.txt`, `three.<hash>.js`, `addon.<name>.<hash>.js` (KTX2 loader, the area lights' tables: fetched only when used), `tex/` (a photo a file), `data/`, the PDFs |

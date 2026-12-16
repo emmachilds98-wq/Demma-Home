@@ -3,7 +3,7 @@
 let sizeT = 0, lastTap = null;   // the size card's typing timer; the last tap on the floor (floorHop)
 const act = qs("#r3d-act");
 let actXY = null, tapDown = null, TAPAT = null;
-const clippedAt = h => [].concat(h.object.material).some(m => m && m.clippingPlanes === CLIP) && CLIP.every(pl => pl.distanceToPoint(h.point) < 0);   // the cutaway hides what's on the far side of both planes (V2.38: only what it cuts: from out front, the front door was let through to the hall behind)
+const clippedAt = h => [].concat(h.object.material).some(m => m && m.clippingPlanes === CLIP) && CLIP.every(pl => pl.distanceToPoint(h.point) < 0);   // the cutaway hides what's on the far side of both planes (only what it cuts: from out front, the front door was let through to the hall behind)
 const under = (o, g) => { if (!g) return false; for (; o; o = o.parent) if (o === g) return true; return false; };
 function pickItem(e) {
   ray.setFromCamera(ndc(e), camera);
@@ -281,7 +281,7 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id.startsWith("sg:") || id.startsWith("id:")) {
     const sg = id.startsWith("sg:"), k = id.slice(3), nm = ((sg ? PD.sugg : PD.ideas)[k] || [k])[0], it = sg && MOV["sg_" + k];
     if (!(sg ? S.sugg : S.ideas)[k]) return null;                        // taken away: the card closes
-    const firm = R.FIRM && (sg ? R.FIRM.sugg : R.FIRM.ideas || []).includes(k);   // the client's picks are the plan (v43: the C-table too)
+    const firm = R.FIRM && (sg ? R.FIRM.sugg : R.FIRM.ideas || []).includes(k);   // the client's picks are the plan (the C-table too)
     const C = it && HCAT[it.swk];   // N220: swapped
     return [C ? C.n : nm, C ? hcLine(it.id, C, livWhy(it.id)) : firm ? "In your plan" : sg ? "An option, not costed" : "An idea, not costed", [
       ...(firm && MAKE_CARD[k] ? [btn("How to make it", { actmk: MAKE_CARD[k] })] : []),   // its card in Build
@@ -551,7 +551,7 @@ if (act) {
   let lastPtr = "mouse";
   canvas.addEventListener("pointerdown", e => { lastPtr = e.pointerType; }, true);
   canvas.addEventListener("dblclick", e => { if (S.edit || MEAS.on || lastPtr !== "mouse") return; clearTimeout(tapT); e.preventDefault(); floorHop(e); });   // on a PC, a double-click stands you there (a phone's double-tap is the pointerup's: iOS can send a dblclick too)
-  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp]; if (GS.actId) closeAct(); });   // review after v48: the touch's own time, so a slow frame between down and up can't turn a tap into a long press
+  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp]; if (GS.actId) closeAct(); });   // the touch's own time, so a slow frame between down and up can't turn a tap into a long press
   canvas.addEventListener("pointerup", e => {
     const t = tapDown; tapDown = null;
     if (!t || S.edit || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 6 || e.timeStamp - t[2] > Math.max(600, DBL_MS)) return;
@@ -559,7 +559,7 @@ if (act) {
     const now = e.timeStamp, dbl = lastTap && now - lastTap.t < DBL_MS && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30;
     lastTap = dbl ? null : { t: now, x: e.clientX, y: e.clientY };
     const mouse = e.pointerType === "mouse"; clearTimeout(tapT);
-    if (dbl && (mouse || floorHop(e))) return;                               // a double-tap on the floor flies you there (V1.53: a mouse's double-click: dblclick)
+    if (dbl && (mouse || floorHop(e))) return;                               // a double-tap on the floor flies you there (a mouse's double-click: dblclick)
     let id = pickItem(e); if (!id) return;
     const r = stage.getBoundingClientRect(), xy = [e.clientX - r.left, e.clientY - r.top];
     const go = () => {
