@@ -164,3 +164,10 @@ Emma, 16 Dec: "the stools when tucked into the sofa bed in the living room overl
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N400 | **The stools fit under the arm.** The two footstools (38 × 42, scaled off the listing's photos) ran 13 into the back frame and 3 into the arm's inner panel. Sized from the arm's own bay instead (the listing gives no stool size): between the back frame and the arm's front panel, inside the inner panel, 2 proud of the arm's side | `geometry.py`, `12_furniture_options.js`, `clash.py` | | Done |
+
+## 45. The bathroom radiator (16 Dec 2026)
+Emma, 16 Dec: "my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall maybe. ill get more images soon but change this"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N401 | **A tall black radiator.** The chrome towel ladder (42 × 100, 20 up) gone; a black column radiator, two rows of tubes, 10 up and 120 high, 42 wide where it was (width and place E until her photos) | `survey_data.py`, `model.py`, `measure.py` | her photos | Done |

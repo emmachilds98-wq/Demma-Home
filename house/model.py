@@ -2821,28 +2821,28 @@ def radiator(o, axis, wall, out, a0, a1, y0, y1):
         put("chrome", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
 
 
-def towel_rail(o, axis, wall, out, a0, a1, y0, y1):
-    """N272: a chrome towel ladder (the bathroom's radiator): two round uprights, round rungs between, a bracket to the wall at each
-    corner. axis, wall and out as radiator()."""
-    d = wall + out * 6.0                                           # the ladder's line, 6 off the wall
+def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
+    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor: a vertical column radiator, two rows
+    of round tubes joined at the top and bottom, on two brackets, a black valve each end. axis, wall and out as radiator()."""
+    def put(m, p0, p1, d0, d1, ya, yb):
+        if axis == "x":
+            o.box(m, p0, ya, wall + out * d0, p1, yb, wall + out * d1)
+        else:
+            o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
     ring = lambda u, v, r, n=10: [(u + r * math.cos(i * 2 * math.pi / n), v + r * math.sin(i * 2 * math.pi / n)) for i in range(n)]
-    for p in (a0 + 1.5, a1 - 1.5):                                 # the uprights
-        cx, cz = (p, d) if axis == "x" else (d, p)
-        o.lathe("chrome", cx, y0, cz, [(0, 0), (1.6, 0), (1.6, y1 - y0), (0, y1 - y0)])
-        for yy in (y0 + 8, y1 - 8):                                # the brackets, a stem and a rose on the wall
-            if axis == "x":
-                o.box("chrome", p - 0.6, yy - 0.6, min(wall, d), p + 0.6, yy + 0.6, max(wall, d))
-                o.box("chrome", p - 2.2, yy - 2.2, wall + out * 0.6 - 0.3, p + 2.2, yy + 2.2, wall + out * 0.6 + 0.3)
-            else:
-                o.box("chrome", min(wall, d), yy - 0.6, p - 0.6, max(wall, d), yy + 0.6, p + 0.6)
-                o.box("chrome", wall + out * 0.6 - 0.3, yy - 2.2, p - 2.2, wall + out * 0.6 + 0.3, yy + 2.2, p + 2.2)
-    n = max(6, int((y1 - y0) / 8))
-    for k in range(n):                                             # the rungs, closer together at the top
-        yy = y0 + 4 + (y1 - y0 - 8) * (k / (n - 1)) ** 0.85
-        o.prism("chrome", axis, a0 + 3, a1 - 3, ring(d, yy, 1.1))
-    for p in (a0 + 1.5, a1 - 1.5):                                 # the valves under it
-        cx, cz = (p, d) if axis == "x" else (d, p)
-        o.lathe("chrome", cx, y0 - 9, cz, [(0, 0), (1.4, 0), (1.4, 5), (2.2, 5.5), (2.2, 9), (0, 9)])
+    n = max(4, int((a1 - a0) / 4.5))
+    for k in range(n):                                             # the columns, two rows deep
+        p = a0 + (a1 - a0) * (k + 0.5) / n
+        for d in (4.5, 8.0):
+            cx, cz = (p, wall + out * d) if axis == "x" else (wall + out * d, p)
+            o.lathe("black", cx, y0 + 1, cz, [(0, 0), (1.4, 0), (1.4, y1 - y0 - 2), (0, y1 - y0 - 2)])
+    put("black", a0, a1, 3.2, 9.3, y0, y0 + 2.5)                       # the bottom and top headers
+    put("black", a0, a1, 3.2, 9.3, y1 - 2.5, y1)
+    for yy in (y0 + 15, y1 - 15):                                  # the brackets
+        for p in (a0 + 4, a1 - 5):
+            put("black", p, p + 1, 0.0, 3.5, yy, yy + 1.5)
+    for p in (a0 - 4, a1 + 1):                                     # the valves
+        put("black", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
 
 
 def thresholds(o, floor):
@@ -2886,13 +2886,13 @@ def radiators(o, floor):
     elif floor == "first":   # 27 Nov: none at the top of the stairs; one low at the back of the boiler cupboard
         want = (("master", "The master's radiator", "master", FRONT - 3, -1), ("bed2", "Bedroom 2's radiator", "bed2", rs["bed2"]["x1"], -1),
                 ("airing", "The boiler cupboard radiator", "airing", rs["airing"]["x0"], 1),
-                ("bathroom", "The towel rail", "bathroom", rs["bathroom_1"]["z1"], -1))
+                ("bathroom", "The bathroom radiator", "bathroom", rs["bathroom_1"]["z1"], -1))
     else:
         return
     for key, name, room, wall, out in want:
         r = R[key]; ax = r["axis"]; a0, a1 = r["x" if ax == "x" else "z"]
         o.item(f"{room}.radiator", name, room, kind="radiator", src=R["src"], data=("RADIATORS", key), axis=ax)
-        (towel_rail if key == "bathroom" else radiator)(o, ax, wall, out, a0, a1, y + r["y"][0], y + r["y"][1])
+        (column_radiator if key == "bathroom" else radiator)(o, ax, wall, out, a0, a1, y + r["y"][0], y + r["y"][1])
         o.end()
 
 
