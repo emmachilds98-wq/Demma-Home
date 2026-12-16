@@ -182,6 +182,18 @@ KITCHEN = dict(
     # flat on the wall about 9 out of the back corner (its flue elbow runs across into that wall)
     boiler=dict(z=(-300.0, -256.0), y=(140.0, 211.2), d=26.8), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
     src="client's photos (positions) + standard sizes (E)")
+# N396, N397 (the client, 16 Dec 2026: "the breakfast bar is removable but you need to suggest good replacements. boiler cover ideas
+# would be great too"): options to pick (the page's Designs card), drawn off. The bar's wall (x 304.8 to 364.8, z -309 to -123):
+# slim, an oak counter 30 deep at 92 on three black brackets, the stools tucked under; round, a 70 Ø pedestal table for two (DESIGN.md:
+# 90 round it toward the units); tall, a 50 wide gloss larder unit at the door end (clear of the radiator, which ends at -174) and two
+# oak shelves over the radiator, clear of the boiler's cover. The covers keep the Alpha E-Tec Plus's service gaps (its manual, 2.3:
+# 5 mm each side, 150 below, 235 above with a horizontal flue, 450 in front: so the front lifts off), from the back wall to the
+# ceiling, 2 in front of the case; no vents needed (its manual, 4.2: no air vents for cooling in a cupboard).
+KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -128.0), stools=((322.0, -244.0), (322.0, -190.0))),
+                    round=dict(c=(300.0, -216.0), r=35.0, h=74.0, chairs=((300.0, -268.0, "+z"), (300.0, -164.0, "-z"))),
+                    tall=dict(z=(-173.0, -123.0), h=212.0, plinth=15.0, shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
+                    cover=dict(side=0.5, below=15.0, front=2.0, t=1.8, slat=(3.6, 1.4)),
+                    src="client (16 Dec 2026: replacements and covers wanted) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + E")
 # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and need
 # design also" (model.kitchen_stores). The larder (the store off the nook): birch ply shelves 30 deep on its kitchen-side wall, from past
 # the door's swing (it opens in, hinged on the stairs' side) to the washer dryer's corner (60 kept, HOUSE.md), five levels; the cupboard

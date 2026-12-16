@@ -12,7 +12,8 @@ const kitOk = (room, k, v) => room === "bathroom" ? bathOk(room, k, v) : room ==
 const kitNow = () => ({ f: finGet("kitchen", 92) || slotPlan(92), h: finGet("kitchen", 93) || slotPlan(93), t: finGet("kitchen", 94) || slotPlan(94) });   // the plan's: 23_finish.js SLOTS
 function kitAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "kunit" || hk === "khandle" || hk === "worktop" ? { room: "kitchen", slot: 92 } : null; }
 function kitCount() {   // [fronts, handles, the worktop's run in m] from the house file's kitchen boxes
-  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], B = (F && F.boxes) || {}, dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
+  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
+  const off = koptHidden(), tg = (F && F.tags) || [], B = {}; for (const [m, L] of Object.entries((F && F.boxes) || {})) B[m] = L.filter((b, i) => !off.has(tg[((F.bt || {})[m] || [])[i]]));   // N396: the designs not picked aren't counted
   return [(B.kunit || []).filter(b => { const d = dims(b); return d[0] <= 2.2 && d[1] > 20; }).length, (B.khandle || []).length, (B.worktop || []).reduce((t, b) => t + dims(b)[2] / 100, 0)];
 }
 function kitUps(add) {   // Changes: new fronts a door each, the handles, the worktop by its 3 m lengths
@@ -50,7 +51,7 @@ function kitSet(slot, v) {   // her choice (the plan's: none kept)
 function kitCard() {   // [title, now, buttons, -, the tray]: the fronts, the handles, the worktop; the splashback a tap away
   const q = kitNow(), plan = q.f === "white" && q.h === "black" && q.t === "black", L = roomUps("kitchen").filter(u => /^9[234]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0);
   const st = plan ? "The plan's: white gloss, black handles, black worktop" : [`${upNm(KIT_FRONTS, q.f)}, ${upNm(KIT_HANDLES, q.h).toLowerCase()} handles, ${upNm(KIT_TOPS, q.t).toLowerCase()} worktop`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
-  const bs = finButtons(!plan && ["The plan's", { kitplan: "1" }], "the units as planned", [btn("Splashback", { actopen: "fin:kitchen:90" })]);
+  const bs = finButtons(!plan && ["The plan's", { kitplan: "1" }], "the units as planned", [btn("Splashback", { actopen: "fin:kitchen:90" }), btn("Designs", { actopen: "fin:kitchen:102" })]);
   const topCol = { black: "#26282a", oakwood: "#b8844f", quartz: "#eeece6", cement: "#9c9a95" };
   return ["Kitchen: the units", st, bs, null, `<div class="r3d-fin">${finTray("Fronts", KIT_FRONTS.map(([k, t, c]) => finSwatch("kitf", k, t, c, q.f === k)).join(""))}`
     + finTray("Handles", KIT_HANDLES.map(([k, t, c]) => finSwatch("kith", k, t, c, q.h === k)).join(""))

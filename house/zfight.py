@@ -37,7 +37,7 @@ def _faces(ex):
 
 
 def pairs(ex=None, min_area=20.0):
-    ex = ex or Mo.export()["floors"]
+    ex = ex or Mo.export(opts=False)["floors"]
     hits, eg = collections.Counter(), {}
     for k, L in _faces(ex).items():
         for i in range(len(L)):
@@ -54,7 +54,7 @@ def pairs(ex=None, min_area=20.0):
 def visible(ps, ex=None):
     """V1.31 (U6, docs/UPGRADE_REVIEW.md): the pairs a camera can see: a pair is hidden when the space just in front of its overlap is
     inside another box (a wall's two halves meeting, a skin behind a skirting); 3 × 3 points over the overlap, 0.5 cm in front"""
-    ex = ex or Mo.export()["floors"]
+    ex = ex or Mo.export(opts=False)["floors"]
     allb = [b for F in ex.values() for lst in F["boxes"].values() for b in lst]
     def solid(x, y, z):
         return any(b[0] < x < b[3] and b[1] < y < b[4] and b[2] < z < b[5] for b in allb)

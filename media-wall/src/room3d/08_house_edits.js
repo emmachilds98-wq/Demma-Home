@@ -43,20 +43,21 @@ function followOps(b, ops) {   // a wall's pieces round an opening: their edges 
 }
 function editedFloor(fk, F) {
   F = withCatalogue(fk, F);   // N7: the pieces swapped and added (08_house_catalogue.js)
-  const tags = F.tags || [], ids = Object.keys(HEDITS).filter(id => tags.includes(id));
+  const HE = koptEdits();   // N396: the kitchen's designs not picked, taken out (22_kitopts.js)
+  const tags = F.tags || [], ids = Object.keys(HE).filter(id => tags.includes(id));
   if (!ids.length) return F;
-  const xf = {}; ids.forEach(id => { xf[tags.indexOf(id)] = editXf(HEDITS[id]); });
-  const ops = ids.map(id => HEDITS[id].op).filter(Boolean);
+  const xf = {}; ids.forEach(id => { xf[tags.indexOf(id)] = editXf(HE[id]); });
+  const ops = ids.map(id => HE[id].op).filter(Boolean);
   const mapList = (list, bt) => { const ob = [], ot = [];                    // the boxes and their tags, kept side by side
     list.forEach((b, i) => { const t = bt ? bt[i] : -1, nb = xf[t] ? xf[t](b) : ops.length ? followOps(b, ops) : b; if (nb) { ob.push(nb); ot.push(t); } });
     return [ob, ot]; };
   const boxes = {}, bt = {};
   for (const [m, list] of Object.entries(F.boxes)) [boxes[m], bt[m]] = mapList(list, (F.bt || {})[m]);
-  const lathes = (F.lathes || []).filter(L => !(xf[L.t] && HEDITS[tags[L.t]].removed)).map(L => { const f = xf[L.t]; if (!f) return L; const E = HEDITS[tags[L.t]];
+  const lathes = (F.lathes || []).filter(L => !(xf[L.t] && HE[tags[L.t]].removed)).map(L => { const f = xf[L.t]; if (!f) return L; const E = HE[tags[L.t]];
     const sx = (E.to[3] - E.to[0]) / Math.max(0.1, E.from[3] - E.from[0]), sz = (E.to[5] - E.to[2]) / Math.max(0.1, E.from[5] - E.from[2]);
     const c = f([L.c[0], L.c[1], L.c[2], L.c[0], L.c[1], L.c[2]]), s = [L.s[0] * sx, L.s[1] * sz];
     return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }); });
-  const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HEDITS[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
+  const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HE[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
   const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
     const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // a resized door swings from its hinge, its handle with it
     const pv = f ? f([P.pivot[0], P.pivot[1], P.pivot[2], P.pivot[0], P.pivot[1], P.pivot[2]]) : null;
