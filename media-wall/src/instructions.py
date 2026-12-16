@@ -511,10 +511,10 @@ def full():
                     f"Mark the rail's line over the sofa's corner, the cabinets' bottoms at {n(g.WALL_CABS['y0'])}; detector first.",
                     "Screw IKEA's rail to the wall with 5 × 60 screws in brown plugs, level; hang the two EKET on it and tighten their fittings.",
                 ]),
-                ("Over the hall door, and the boxes", [
+                *([("Over the hall door, and the boxes", [
                     f"The oak shelf's top at {n(g.DOOR_SHELF['top'])}, on two brackets above the architrave (check it's no more than {n(g.ARCHITRAVE)} wide).",
                     "A KUGGIS box on it; two on your black shelf, either side of the laser, 1 over its front.",
-                ]),
+                ])] if "doorshelf" in G.FIRM["sugg"] else [("The boxes", ["Two KUGGIS boxes on your black shelf, either side of the laser, 1 over its front."])]),
                 ("The step drawers", [
                     "With the new stairs: ask the joiner for three drawers in the bottom three risers, 51 × 14.5 oak fronts, boxes 35 deep on 350 mm runners, and a bearer under each tread.",
                 ]),

@@ -110,8 +110,9 @@ function buildSofaBed() {
   for (const z of [-hd + 3, hd - 3]) cush(g, ax, F, z, B.arm, B.arm_h - 20 - F + 2, 6, fab, 0, 0.5, 2);
   cush(g, xa + 2, F, 0, 4, B.arm_h - 20 - F + 2, D - 10, fab, 0, 0.3, 1);
   // the two stools slide out of the arm's side together; one group
-  const T_ = B.stool, tx = hw - T_.w / 2 + 3, stG = new THREE.Group(), stTf = []; g.add(stG);
-  for (const z of [-T_.d / 2 - 1, T_.d / 2 + 1]) { cush(stG, tx, 4, z, T_.w, T_.h - 4, T_.d, fab, 1.5, 0.7, 4, { welt: 0.45, bottom: true, dim: [[-0.22 * T_.w, 0], [0.22 * T_.w, 0]], tf: stTf });
+  const T_ = B.stool, tx = hw - T_.w / 2 + T_.proud, stG = new THREE.Group(), stTf = []; g.add(stG);
+  for (const z of [T_.z - T_.d / 2 - 1, T_.z + T_.d / 2 + 1]) {   // N400: in the arm's bay, clear of the back frame
+    cush(stG, tx, 4, z, T_.w, T_.h - 4, T_.d, fab, 1.5, 0.7, 4, { welt: 0.45, bottom: true, dim: [[-0.22 * T_.w, 0], [0.22 * T_.w, 0]], tf: stTf });
     for (const dx of [-1, 1]) for (const dz of [-1, 1]) lb(stG, tx + dx * (T_.w / 2 - 4), 0, z + dz * (T_.d / 2 - 4), 4, 4, 4, steel); }
   tufts(stG, stTf, dimp); mergeStatic(stG);
   WORK.stools = anim(v => { stG.position.x = -B.stool_out * v * M; RS.st = v; sync(); });
