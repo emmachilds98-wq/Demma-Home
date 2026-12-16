@@ -615,7 +615,7 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
              amp=dict(x=(2.0, 26.0), z=(31.5, 78.5), h=43.0), guitars=[(60.0, -5.0), (60.0, 23.0)],
              # the panels where the sound first bounces: the side wall's first reflection point for the far monitor (z -251, over the
              # desk's return), one further back beside the chair, the alcove end's; one fabric, the window wall's deep teal (N390)
-             panels=[("x", 269.0, -281.0, 125.0), ("x", 269.0, -150.0, 125.0), ("c", 102.0, -262.0, 38.0)],
+             panels=[("x", 269.0, -281.0, 125.0), ("x", 269.0, -150.0, 125.0)],   # N411: the alcove end's gone (behind the desk's end and half off the corner, no 60 × 60 fits there)
              # N390: the back wall's echo taken by oak slat acoustic panels on the front wall behind the chair-bed, clear of the socket
              # (x 90) to the wall's step (202); the B&Q oak slat panel (fit.SOURCES panels: 240 × 60.8, slats 2.7 at 4.0 on 0.9 of felt),
              # two cut to width, on the skirting to the ceiling
