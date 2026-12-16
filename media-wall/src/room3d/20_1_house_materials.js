@@ -8,14 +8,14 @@ const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows re
    lawn, concrete, paving, road, carpet, tiles, boards. Each: the canvas and the metres it covers */
 const HTEX = {}, HI_T = new Set(["tile_w", "tile_f", "door_wood", "chalk"]);
 /* R3: finishes without a photo take one of ours (build_textures.finishes), their own colour over a white detail map (TINT) */
-const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "upvc", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", wardrobe: "melamine",
+const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "composite", bin_door: "matchboard", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", wardrobe: "melamine",
   rattan: "lr_hessian", pnt_green: "joinery", pnt_beige: "joinery", pnt_grey: "joinery", pnt_red: "joinery", pnt_navy: "joinery", pnt_tan: "joinery",
   /* N392: the last flat or drawn surfaces get a made texture (build_textures.textiles): the rugs' wool, sisal's jute, the fabric boxes',
      canvases' and tapestry's weave, painted doors' timber, the eaves' and wardrobe backs' boards, the timber's grain */
   rug: "wool", sisal: "jute", storebox: "canvas", canvas: "canvas", tapestry: "canvas", door_navy: "joinery", door_red: "joinery", door_sage: "joinery",
   eaves: "upvc", wardrobe_back: "melamine", timber: "pine_dark", pegboard: "melamine" };   // N276: the shops' cane and painted pieces   // N142: the white units' foil
 // N392: the made weaves too
-const HTEX_TINT = new Set(["upvc", "gloss", "brushed", "joinery", "melamine", "wool", "jute", "canvas", "felt"]);   // N111: the doors' painted timber, its grain up the leaf (the skirting's strokes along it, gloss)
+const HTEX_TINT = new Set(["upvc", "gloss", "brushed", "joinery", "melamine", "wool", "jute", "canvas", "felt", "composite", "matchboard"]);   // N111: the doors' painted timber, its grain up the leaf (the skirting's strokes along it, gloss)
 const BED_TINT = new Set(["duvet", "pillow", "artisan"]);   // and artisan oak, a hair warmer than the oak it shares   // N113: the bedding's own colour over its cotton photo, a hair below white (it drew the photo at full white: clipped on a phone)
 /* N87: the soft things in their own colours over the cotton's white, each with a relief of its kind (blinds woven, felt knitted,
    mats' pile); the rugs, fabric boxes and tapestry their made weaves (N392) */
