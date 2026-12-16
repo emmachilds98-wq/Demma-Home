@@ -860,6 +860,7 @@ def stair_soffit(o, st, zl1):
     sof = lambda z: y0 + (z - st["z0"]) / going * rise - rise - 14 - 3   # the lower flight's boxed underside (stairs())
     zf = st["z0"] + (rise + 17) / rise * going
     side = [(st["z0"], y0), (zf, y0), (zl1, sof(zl1)), (zl1, top + 1), (ze, top + 1), (zs, lo + 1), (st["z0"], lo + 1)]
+    o.prism("paint", "y", y0, lo, [(lst["x0"], st["z0"] - 9.0), (xa + 0.4, st["z0"]), (lst["x0"], st["z0"])])   # N433: the landing's wall eases out to the flight's (7 further in): no square return, no second wall
     o.prism("paint", "x", WIDTH - 0.6, WIDTH, side)                          # the party wall's face
     o.prism("paint", "x", xa, xa + 0.6, side)                                # and the store's side
 
@@ -925,7 +926,7 @@ def first_floor_slopes(o):
     # the client's photo of bedroom 2: the block is the closed-off corner by the window (to z -166, 98 out from the side wall);
     # past it the slope is open, a sloping ceiling over the chest, the airer and the bed's head; the dormer's side drops to it
     bz, bx = D.BED2["block_z"], D.BED2["block_x"]
-    o.prism("eaves", "x", 0.0, bx, [(BACK, y), (BACK, under_back(BACK) - 2), (bz, under_back(bz) - 2), (bz, y)])   # just under the roof (no flicker)
+    o.prism("paint", "x", 0.0, bx, [(BACK, y), (BACK, under_back(BACK) - 2), (bz, under_back(bz) - 2), (bz, y)])   # just under the roof (no flicker); N411: the room's paint (it was the eaves' white, a clash with the walls)
     o.prism("ceiling", "x", 0.0, DM["x"][0] + DM["t"], [(bz, under_back(bz) - 3), (zc, under_back(zc) - 3), (zc, under_back(zc) + 1), (bz, under_back(bz) + 1)])   # on under the cheek (its underside showed as a dark line)   # up into the roof (no dark line at the cheek)
     # no plaster at the dormer's side here (it lay in the cheek's outside face and showed white from the garden; the cheek's own
     # plaster faces the room)
@@ -1802,27 +1803,30 @@ def office(o):
                         o.box("book%d" % ((i + r + n) % 6), xb - 16, y, zz, xb - 2, y + hb, zz + wb - 0.2); zz += wb
                 z += w + t
     F = O["flip"]; za, zb = F["z"]
-    o.item("office.flip", "The flip-up oak table (folded down)", "bed3", src=F["src"], axis="z")
+    o.item("office.flip", "The fold-down oak table, 80 × 60 (folded down)", "bed3", src=F["src"], axis="z")
     o.box("oak", xa, y0 + F["y"] - 1, za + 4, xa + 2.5, y0 + F["y"] + 4, zb - 4)                          # the oak batten it hinges from
     o.box("oak", xa + 2.5, y0 + F["y"] - F["d"], za, xa + 2.5 + F["t"], y0 + F["y"], zb)                  # the table, folded down, its top to the room
-    for z in (za + 10, zb - 13):                                                                          # its two lift-up arms, folded flat
-        o.box("black", xa, y0 + F["y"] - F["d"] + 4, z, xa + 2.5, y0 + F["y"] - 2, z + 3)
+    al, aw = F["arm"]                                                                                     # its two industrial folding brackets, folded flat
+    for z in (za + 8, zb - 8 - aw):
+        o.box("black", xa, y0 + F["y"] - al, z, xa + 2.5, y0 + F["y"] - 1, z + aw)                      # the wall plate
+        o.box("black", xa + 0.5, y0 + F["y"] - al - 1, z + 0.5, xa + 2.5, y0 + F["y"] - al + 3, z + aw - 0.5)   # its knuckle
     L = D.LAMPS["bed3"]                                                                                        # the purple lamp
     o.item("office.lamp", L["name"], "bed3", kind="light", src=L["src"], measure=False)
     o.lathe("black", L["x"], y0 + d["h"], L["z"], [(0, 0), (4.5, 0), (4.5, 1.2), (2, 2.4), (0, 2.4)])                 # its foot
     o.lathe("lamp_purple", L["x"], y0 + d["h"] + 2, L["z"], [(0, 0), (2.5, 0.4), (4.6, 1.8), (5.9, 4), (6, 6), (5.6, 8.2), (4.2, 10.3), (2.2, 11.6), (0, 12)])   # the glowing globe
-    o.item("office.pc2", "The glass PC", "bed3", src="E (mid-tower)", data=("OFFICE", "pc2"), axis="z")
+    o.item("office.pc2", "Gaming PC 2 (a standard mid-tower)", "bed3", src="Corsair 4000D Airflow (453 × 230 × 466)", data=("OFFICE", "pc2"), axis="z")
     p2 = O["pc2"]                                                                                             # its glass PC under the desk
     o.box("pc_white", p2["x"][0], y0, p2["z"][0], p2["x"][1], y0 + p2["h"], p2["z"][1])
     o.box("pc_glow", p2["x"][0] - 0.3, y0 + 3, p2["z"][0] + 2, p2["x"][0], y0 + p2["h"] - 3, p2["z"][1] - 2)
     o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zc + 25, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zc + 29)      # the mouse (V2.17: rounded)
-    o.item("office.pc", "The white PC", "bed3", src="E (mid-tower)", data=("OFFICE", "pc"), axis="z")
+    o.item("office.pc", "Gaming PC 1 (a standard mid-tower)", "bed3", src="Corsair 4000D Airflow (453 × 230 × 466)", data=("OFFICE", "pc"), axis="z")
     pc = O["pc"]
     o.box("pc_white", pc["x"][0], y0, pc["z"][0], pc["x"][1], y0 + pc["h"], pc["z"][1])
     o.box("pc_glow", pc["x"][0] - 0.3, y0 + 3, pc["z"][0] + 2, pc["x"][0], y0 + pc["h"] - 3, pc["z"][1] - 2)   # its glass side, lit
     for n_, (cx, cz) in enumerate((O["chair"], O["chair2"])):     # a desk chair at each setup, facing the desk (V1.14: a real swivel chair); N230: each its own
         o.item("office.chair" + ("" if not n_ else "2"), "Desk chair %d" % (n_ + 1), "bed3", src="E", measure=False, axis="z")
         desk_chair(o, cx, cz, y0, "+x")
+    office_fridges(o, O, y0, W, d)
     o.item("office.radiator", "The office radiator", "bed3", kind="radiator", src="F + E", data=("OFFICE", "radiator"), axis="x")
     r = O["radiator"]                                              # under the window, and the blind down
     radiator(o, "x", FRONT - 3, -1, r["x"][0], r["x"][1], y0 + r["y"][0], y0 + r["y"][1])
@@ -1830,6 +1834,22 @@ def office(o):
     op = next(p for p in D.OPENINGS if p["id"] == "bed3_window")
     o.box("blind_cloth", op["x"][0] + 4, y0 + op["sill"] + 20, FRONT - 1.5, op["x"][1] - 4, y0 + op["head"], FRONT - 0.5)   # shown when the blinds are down (rolled up to start)
     o.box("blind", op["x"][0] + 2, y0 + op["head"] - 2, FRONT - 6, op["x"][1] - 2, y0 + op["head"] + 6, FRONT - 0.5)
+
+
+def office_fridges(o, O, y0, W, d):
+    """N405 (the client, 16 Dec 2026): the mini fridge choices between the two seats, each its own piece `kopt.ofridge.<choice>`, hidden
+    by the page till picked on the office's Designs card (22_kitopts.js slot 107), so the bake never sees them. Two under the desk, their
+    backs a vent gap off the wall; the small one on the desk between the screens."""
+    Fr = O["fridges"]; zc, g = Fr["c"], Fr["gap"]
+    for key, name, body, under in (("pro15", "Mini fridge: Subcold Pro 15", "pc_white", True), ("dh57", "Mini fridge: Baridi 25 L", "black", True),
+                                   ("pro4", "Mini fridge: Subcold Pro 4, on the desk", "black", False)):
+        f = Fr[key]; yb = y0 if under else y0 + d["h"]
+        o.item("kopt.ofridge." + key, name, "bed3", kind="appliance", src=f["src"], data=("OFFICE", "fridges"), axis="z", measure=False)
+        x1 = W - g; x0 = x1 - f["d"]; c = f.get("c", zc); za, zb = c - f["w"] / 2, c + f["w"] / 2
+        o.box(body, x0 + 1.5, yb + 1, za, x1, yb + f["h"], zb)                                       # the body on its feet
+        o.box("black", x0 + 3, yb, za + 2, x0 + 6, yb + 1, zb - 2)
+        o.box(body, x0, yb + 1, za + 0.3, x0 + 1.5, yb + f["h"] - 0.3, zb - 0.3)                    # its door
+        o.box("steel", x0 - 1.2, yb + f["h"] * 0.35, zb - 3.5, x0, yb + f["h"] * 0.75, zb - 2.3)       # the handle at the free edge
 
 
 def keyboard(o, base, key, x0, x1, z0, z1, y):
@@ -2274,9 +2294,10 @@ def music(o):
         xx = kb["x"][0] + 3 + (kb["x"][1] - kb["x"][0] - 6) * k / 52
         o.box("black", xx - 0.3, ky0 + kb["h"] - 4, tz1 - 2 - 15, xx + 0.3, ky0 + kb["h"] - 3, tz1 - 8) if k % 7 not in (2, 6) else None
     o.item("music.monitors", "The riser and monitors", "bed2", src="E", data=("MUSIC", "monitors"), axis="x", on="music.desk")
-    o.box("black", dx0 + 2, dy + dk["riser"] - 2, dz0 + 1, dx1 - 2, dy + dk["riser"], dz0 + 26)   # the riser, the monitors, the screen
+    SH = Mu.get("pull", 0)                                         # N411: the riser, monitors and screen pulled forward off the window
+    o.box("black", dx0 + 2, dy + dk["riser"] - 2, dz0 + 1 + SH, dx1 - 2, dy + dk["riser"], dz0 + 26 + SH)   # the riser, the monitors, the screen
     for lx in (dx0 + 4, (dx0 + dx1) / 2 - 2, dx1 - 8):
-        o.box("black", lx, dy, dz0 + 3, lx + 4, dy + dk["riser"] - 2, dz0 + 24)
+        o.box("black", lx, dy, dz0 + 3 + SH, lx + 4, dy + dk["riser"] - 2, dz0 + 24 + SH)
     my = dy + dk["riser"]
     pd = Mu.get("pads", 0)                                         # each monitor on a foam pad, tweeter up towards the ear
     for mx, mz in Mu["monitors"]:
@@ -2287,7 +2308,7 @@ def music(o):
         o.box("ring", mx + 3, my + 4, mz + 22, mx + 14, my + 15, mz + 22.4)
         o.box("ring", mx + 6, my + 17, mz + 22, mx + 11, my + 22, mz + 22.4)
     cx_ = (dx0 + dx1) / 2
-    o.box("screen", cx_ - 28, my + 6, dz0 + 4, cx_ + 28, my + 38, dz0 + 6)
+    o.box("screen", cx_ - 28, my + 6, dz0 + 4 + SH, cx_ + 28, my + 38, dz0 + 6 + SH)
     o.box("black", cx_ - 22, dy, dz1 - 20, cx_ + 22, dy + 2.5, dz1 - 6)              # a computer keyboard
     o.item("music.interface", "The audio interface", "bed2", kind="decor", src="E", measure=False, on="music.desk")   # N217: its own, on the return
     o.box("red_gloss", rt["x"][0] + 20, dy, rt["z"][0] + 30, rt["x"][0] + 42, dy + 4.5, rt["z"][0] + 50)
@@ -2374,8 +2395,8 @@ def music(o):
             o.box(m_, a1 - 4, y + py, a2, a1 + 1, y + py + 60, a2 + 60)   # 5 deep on the wall (was 1.5: a panel that thin does nothing)
         elif kind == "z":                                          # on the back wall, behind the chair
             o.box(m_, a1, y + py, a2 - 5, a1 + 60, y + py + 60, a2)
-        else:
-            o.box(m_, a1, y + py, a2, a1 + 5, y + py + 60, a2 + 60)
+        else:                                                      # N411: on the closed-off corner's face (x 98), under its slope
+            o.box(m_, a1 - 4, y + py, a2, a1, y + py + 60, a2 + 60)
     if "slats" in Mu:                                              # oak slat acoustic panels on the front wall, behind the chair-bed
         o.item("music.slats", "Oak slat acoustic panels", "bed2", kind="decor", src="B&Q oak slat panel (fit.SOURCES panels), cut to width",
                data=("MUSIC", "slats"), measure=False)
@@ -3245,6 +3266,7 @@ def stair_wall(o):
     yl = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1) - 25
     y1, yc, yf = FLOOR_Y["first"] + CEIL, FLOOR_Y["ground"] + Gm.CEIL, FLOOR_Y["first"]
     o.item("landing.stair_wall", "The stair wall (the living room's paint)", "landing", kind="finish", src="client (5 Nov: one colour up the stairs)", axis="z")
+    rz -= 4                                                              # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam
     o.prism("stairpaint", "x", WIDTH - 0.3, WIDTH, [(fs["z0"], yc), (rz, yc), (rz, yl(rz)), (fs["z1"], yl(fs["z1"])), (fs["z1"], yf),
                                                      (top["z1"], yf), (top["z1"], y1), (fs["z0"], y1)])
 

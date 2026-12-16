@@ -56,6 +56,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **Bedroom 2's fixes (N411, 16 Dec 2026):** the closed-off corner by the window in the room's paint (was the eaves' white); the teal panel moved onto its face under the slope; the riser, monitors and screen 20 cm off the window (`MUSIC pull`).
 - **Bedroom 2's design (N390, 13 Dec 2026):** the music room in warm stone with a deep teal window wall, an oak slat acoustic wall
   behind the chair-bed, teal panels, an oak L desk; grey carpet kept. A plan colour changed in `plan_finishes.json` (with its `old`) reaches
   a device still on the old one.
@@ -100,6 +101,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The kitchen's units (a unit's card → Fronts and worktop): the fronts' colour as vinyl wrap on the gloss doors, the handles' shape (bar, knob, cup, none) and finish, the worktop (V4.55, N398).
 - The kitchen's designs (tap the cooker or fridge → Designs): cooking as now, a 50 cm gas cooker, or her own oven raised in a tall housing in the fridge's gap with a gas hob over pan drawers in the cooker's gap; the fridge where it is or in the larder (raising the oven moves it there), each with a line and a rough cost in Changes (N395).
 - Kitchen: designs (tap the bar or the boiler, or Units → Designs): the bar as it is, a slim oak counter, a round table for two or a tall larder unit with shelves; the boiler on show, or in oak slats, gloss white or chalkboard, each a lift-off front keeping its service gaps (N396, N397).
+- Office (bedroom 3): two standard mid-tower gaming PCs under the desk, one at each end (Corsair 4000D size, 45 × 23 × 47); the window on the right of the seats kept clear. Mini fridge (tap the desk or a PC → Mini fridge): none, Subcold Pro 15 or Baridi 25 L under the desk between the seats, or Subcold Pro 4 on the desk between the screens, each priced in Changes (N405). The fold-down table 80 × 60 on industrial folding brackets (N406).
 - Bedroom 1's designs (tap a wardrobe, a bedside, the chest or the print → Designs): wardrobe doors (open as now, white hinged, mirror sliders); inside (as now, a double rail in wardrobe 1, plus a drawer tower in wardrobe 2); bedsides (as now, taller pine, wall-hung oak with baskets); under the window (the chest, a lift-lid window seat, a long low chest); over the bed (the print, an oak shelf, wall cupboards). The bed and the two frames stay put; the plan is as it is (N410).
 - The kitchen's sink is their double-bowl inset with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394).
 - Tap a door: its leaf and handle, This door or All doors (V4.54).
@@ -107,6 +109,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Tap the bathroom's or the WC's tiles: five tiles (white or sage metro, white square, zellige, large white) and a grout each, costed
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
 - The WC (16 Dec): its rectangular basin by the door, a real low-level pan (pedestal, bowl, seat and lid), a slim mirror over the tiles.
+- Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N403); with its card open a press drags at once.
 - Tap a piece: its size, Move or resize (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
   back; the room's floor card lists what's out, a tap each to put back, V3.80; Measure's list too).
 - Tap a floor: Add a piece here (31 catalogue pieces, each a real product's size, cited, in its oak, cloth, weave or metal, V3.83).
@@ -177,3 +180,4 @@ Quality is under View → More (HD or Fast). `?perf` shows the speed in a box ab
    stair tread, the meter and bin cupboards, the living room's side-wall socket, the garage's chipboard box, the secret room's pier.
 7. Confirm: the kitchen's door frame has no door; the lower flight open to the lower landing; the bathroom cord's length; the living
    room door hinged at the breast's end, opening in. Decide where the side-wall socket goes. When happy, archive `DIY`.
+- The stairwell: no floor laid over it (a chosen landing floor skips the stairwell's piece), the stair wall's paint overlaps the living room's wall 4 cm (no seam), the downstairs landing's wall eases out to the flight's wall instead of a square return (N430-N433).

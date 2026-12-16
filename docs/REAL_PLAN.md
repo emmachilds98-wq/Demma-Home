@@ -194,17 +194,25 @@ These rows were being built in their own PRs when the session stopped; their ful
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | In progress, PR 495 |
+| N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | Done (section 50, PR 495) |
 | N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
 | N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 
-## 51. Picking up where the last team stopped (16 Dec 2026)
+## 50. Furniture dragged into place (16 Dec 2026)
+Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to use the current menu to adjust with the numbers"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N403 | **Hold a piece and drag it.** Press and hold any piece (about a third of a second) and it lifts: drag it over the floor, let go and it's there (snaps to a wall within 15 cm; an added piece to a spot that takes it). With its card open a press drags at once. A plain drag still looks round | `08_house_edits.js`, `room3d_page.py` | | Done |
+
+## 53. Picking up where the last team stopped (16 Dec 2026)
 Emma, 16 Dec: "continue from last team"; "write all work in plans first then work". The next batch, one thread each, written here before it starts:
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N413 | **Finish the open PRs.** PR 497 (N405, N406) and PR 495 (N403): main merged into each (bedroom 1's designs kept beside the mini fridge), shipped when CI is green; PR 465 (N381) closed, PR 497 has its table and V5.60 its knob | PRs 495, 497 | CI | In progress |
+| N413 | **Finish the open PRs.** PR 497 (N405, N406) and PR 495 (N403): main merged into each (bedroom 1's designs kept beside the mini fridge), shipped when CI is green; PR 465 (N381) closed, PR 497 has its table and V5.60 its knob | PRs 495, 497 | CI | Done (PRs 495, 497, V5.69, V5.70) |
 | N414 | **The last lean leftovers.** The 3D's last version tags out of comments, the lamps' one-off through `store` (N260's rest; section 36's deferred items otherwise done: no empty catches, N339 done) | `room3d/*.js` comments, `08_house_catalogue.js` | | Done (PR 498) |
 | N411 | Bedroom 2's fixes (section 48), its own thread | `model.py`, `23_finish.js` | | Starting |
 | N415 | **The same light through the living room's door** (N270's first part): the living room's shell baked like the rest of the house, so the light doesn't change at its door | `house/bake.py`, lighting files | | Starting |
+| N416 | **Main's red checks (found 16 Dec).** The page check failed on the chimney breast's empty place (fixed, PR 504, V5.68). The site check still fails: the phone's first visit is 6.54 MB against the 6.0 budget (photo sets 42 to 51 since 12 Dec). Cut photos or raise `tools/perf_budget.json` (her call: the photos budget) | `tools/perf_budget.json`, `house/textures/` | Emma | Waiting on her |
