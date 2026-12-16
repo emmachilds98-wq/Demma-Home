@@ -22,6 +22,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **Python:** `pip install -r media-wall/requirements.txt` (it pins `playwright==1.63.0` to match the browser in `/opt/pw-browsers`;
   set `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`). Test scripts use `localcdn.route(pg)` and `pw.launch(p, pw.GL)` from `media-wall/src`.
 - **Speed of a run:** the full `tools/checks.py` takes over 10 minutes here: run it in the background. CI takes about 35 minutes (8 of them the bake, when it runs).
+- **Merge to live (N396, 16 Dec):** main publishes in about 2 to 3 minutes with the newest kept bake (a changed shell takes the mean bounce), then the `bake` job bakes afresh (about 5 minutes) and `deploy-baked` publishes again. The speed budget (`sizes`) only warns on main: an overrun blocked every deploy from 13 to 16 Dec. A red bake or `sizes` on main never takes the site down; fix it from the log.
 - **Software graphics:** headless Chromium draws with SwiftShader, 0.25–3 s a frame, and has no `KHR_parallel_shader_compile` (the
   iPhone's Safari has it since 14.5). Frame times mean nothing; count shaders, uploads and draws a frame. Key tests count frames, not sleeps;
   to test frame-time logic, fake the rAF timestamp (+30 ms a frame) in an init script.
