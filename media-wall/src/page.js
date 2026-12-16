@@ -457,11 +457,18 @@ PICKS.paint();
 async function verGet(have, auto) {   // the site's version against the page's; a newer one fetched and the page reloaded
   let now = ""; try { now = (await (await fetch("version.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim(); } catch (_) {}
   if (!now) return auto || location.protocol === "file:" ? null : tell(`Offline: this is ${have}`);
-  if (now === have) return auto ? null : tell(`Up to date: ${have}`);
+  if (now === have) {   // 16 Dec ("get the latest button not working"): the site itself may not have the newest merge yet
+    if (auto) return null;
+    let main = ""; try { main = (await (await fetch("https://raw.githubusercontent.com/emmachilds98-wq/Demma-Home/main/VERSION?t=" + Date.now(), { cache: "no-store" })).text()).trim(); } catch (_) {}
+    const n = v => +String(v).replace(/[^\d.]/g, "") || 0;
+    return tell(n(main) > n(have) ? `${have} is the newest live. V${main} is on its way: try again in a few minutes` : `Up to date: ${have}`);
+  }
   tell(`Getting ${now}…`);
+  verFresh(now);
+}
+async function verFresh(now) {   // past every cache: the service worker's, the browser's and GitHub's (a new address each version)
   try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (_) {}
   try { for (const k of await caches.keys()) if (k !== "demma-keep") await caches.delete(k); } catch (_) {}   // the photos (named by contents) stay
-  try { await fetch(location.href.split("#")[0], { cache: "reload" }); } catch (_) {}
-  location.reload();
+  const u = new URL(location.href); u.searchParams.set("fresh", now); location.replace(u.href);
 }
 document.addEventListener("click", e => { const v = e.target.closest(".ver"); if (v) verGet(v.dataset.v || v.textContent); });   // N285: Settings has one too
