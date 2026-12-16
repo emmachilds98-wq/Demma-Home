@@ -167,9 +167,11 @@ KITCHEN = dict(
     # "it should be a table along that whole wall, boiler goes on the corner of the room on the right end of the table if you're
     # looking from the oven": from the back wall to the kitchen door's frame; the boiler in the back corner over its far end
     bar=dict(x=(304.8, 364.8), z=(-309.0, -123.0), h=92.0), chairs=[(276, -250), (276, -170)],
-    # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): the boiler about 28 out of the back corner,
-    # its underside at about 140; a white panel radiator under the bar (E: 900 × 600, 15 up)
-    boiler=dict(z=(-282.0, -242.0), y=(140.0, 215.0), d=30.0), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
+    # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): its underside at about 140; a white panel
+    # radiator under the bar (E: 900 × 600, 15 up). 16 Dec 2026, the client: "kitchen boiler can move closer to the wall too and look
+    # more like the real boiler": the photo's boiler is an Alpha E-Tec Plus (its badge), 712 × 440 × 268 (boilerguide.co.uk), hung
+    # flat on the wall about 9 out of the back corner (its flue elbow runs across into that wall)
+    boiler=dict(z=(-300.0, -256.0), y=(140.0, 211.2), d=26.8), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
     src="client's photos (positions) + standard sizes (E)")
 CHALK_DOORS = ["store_door", "cupboard_door", "airing_door"]
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2

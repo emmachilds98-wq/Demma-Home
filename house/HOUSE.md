@@ -259,6 +259,9 @@ newest: the laminate floor and the breakfast bar). And `photo_kitchen_cubby_door
   fix the side table on the wall": the bar fixed flush on the door's wall (legs on the room side), **the boiler** on that wall over the
   bar's door end (not upstairs: the boiler cupboard keeps its shelf), the window run ends at the washing machine, the door moved to the
   landing's stairs end (z −100.5 to −37.1) so its frame and swing clear the bar and the boiler.
+- **The boiler (16 Dec 2026, the client: "closer to the wall too and look more like the real boiler"):** an Alpha E-Tec Plus combi
+  (its badge in the photo), 71 × 44 × 27, flat on the wall about 9 out of the back corner; its flue elbow across into the back wall, a
+  copper pipe up its door side to the ceiling, the valves under it.
 - **The cubby:** in from the landing, on your right: the store's door (ahead) and the cupboard's (left), chalkboard black. The airing
   cupboard upstairs ("the top floor boiler cupboard") is chalkboard too.
 - Sizes: standard units, placed off the photos (`house/survey_data.py` `KITCHEN`); to measure.

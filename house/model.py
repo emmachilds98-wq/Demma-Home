@@ -1409,13 +1409,30 @@ def kitchen(o):
     o.box("handle_black", fx0 + 9, Y(TOP + 9), fz1 - 37, fx0 + 19, Y(TOP + 13), fz1 - 33)                         # the basket's handle
     for xf in (fx0 + 3, fx0 + 25):                                                                                 # its feet
         o.box("black", xf - 1.5, Y(TOP), fz1 - 30, xf + 1.5, Y(TOP + 1), fz1 - 3)
-    o.item("kitchen.boiler", "The boiler", "kitchen", kind="fitting", src="client v73 + E (combi)", data=("KITCHEN", "boiler"), axis="z")
-    bo = K["boiler"]; xw = B["x"][1]                                                    # the boiler over the bar, by the door
-    o.box("fitting", xw - bo["d"], Y(bo["y"][0]), bo["z"][0], xw, Y(bo["y"][1]), bo["z"][1])
-    o.box("glass_dark", xw - bo["d"] - 0.3, Y(bo["y"][0] + 40), (bo["z"][0] + bo["z"][1]) / 2 - 8, xw - bo["d"], Y(bo["y"][0] + 48), (bo["z"][0] + bo["z"][1]) / 2 + 8)
-    for dz in (-12, -4, 4, 12):                                                         # its pipes down the wall to the bar
-        zc = (bo["z"][0] + bo["z"][1]) / 2 + dz
-        o.box("chrome", xw - 4, Y(B["h"]), zc - 1, xw - 2, Y(bo["y"][0]), zc + 1)
+    o.item("kitchen.boiler", "The boiler", "kitchen", kind="fitting", src="client's photo (30 Oct) + Alpha E-Tec Plus 712 × 440 × 268 (boilerguide.co.uk)", data=("KITCHEN", "boiler"), axis="z")
+    bo = K["boiler"]; xw = B["x"][1]                                    # 16 Dec: hung flat on the wall over the bar, by the back corner
+    (za, zb), (ya, yb), d = bo["z"], bo["y"], bo["d"]; zm, xf = (za + zb) / 2, xw - d
+    fy = ya + 0.22 * (yb - ya)                                          # the line between the case and the fascia (the photo: a fifth up)
+    o.rbar("fitting", "y", Y(fy + 0.6), Y(yb), xf, za, xw, zb, 1.6)     # the white case, its edges rounded
+    o.box("gap", xf + 0.4, Y(fy), za + 0.4, xw - 0.4, Y(fy + 0.6), zb - 0.4)   # the shadow line under the case
+    o.rbar("pc_white", "y", Y(ya + 1.5), Y(fy), xf + 1.2, za + 0.6, xw, zb - 0.6, 1.2)   # the fascia, a touch back and matt
+    o.box("glass_dark", xf + 1.0, Y(fy - 4.5), zm - 7, xf + 1.2, Y(fy - 2.5), zm + 7)   # its display window
+    o.box("gap", xf + 1.0, Y(fy - 9.5), zm - 3.5, xf + 1.2, Y(fy - 8.5), zm + 3.5)       # the badge
+    o.box("pc_white", xf + 4, Y(ya), za + 3, xw, Y(ya + 1.5), zb - 3)  # the underside
+    # the flue: up out of the top, an elbow, then across into the back wall (the photo), its collar on the wall
+    fz, fyc, fr = za + 15, yb + 9.0, 5.0
+    o.tube("fitting", "y", Y(yb), Y(fyc), xf + 13.4, fz, fr, 16)
+    o.tube("fitting", "z", B["z"][0], fz + fr, xf + 13.4, Y(fyc), fr, 16)
+    o.tube("fitting", "z", B["z"][0], B["z"][0] + 1.2, xf + 13.4, Y(fyc), fr + 2.2, 16)
+    # the copper pipe up the wall on its left to the ceiling, the fused spur by the ceiling
+    o.tube("copper", "y", Y(ya + 20), Y(CEIL), xw - 3, zb + 4, 1.1, 8)
+    o.box("bin_white", xw - 4, Y(CEIL - 22), zb + 6, xw, Y(CEIL - 13), zb + 14)
+    # under it, the valves and pipes down to the bar (the photo: copper and brass)
+    for k_, dz in enumerate((-15, -7, 1, 9, 15)):
+        zc = zm + dz
+        o.tube("copper", "y", Y(B["h"]), Y(ya), xw - 6, zc, 1.1, 8)
+        o.tube("brass", "y", Y(ya - 14 - 4 * (k_ % 2)), Y(ya - 9 - 4 * (k_ % 2)), xw - 6, zc, 1.8, 8)
+        o.box("handle_black", xw - 9.5, Y(ya - 12.5 - 4 * (k_ % 2)), zc - 0.6, xw - 7.5, Y(ya - 10.5 - 4 * (k_ % 2)), zc + 0.6)
     o.item("kitchen.radiator", "The kitchen radiator", "kitchen", kind="radiator", src="client's photo (30 Oct) + E", data=("KITCHEN", "radiator"), axis="z")
     r_ = K["radiator"]; radiator(o, "z", xw, -1, r_["z"][0], r_["z"][1], Y(r_["y"][0]), Y(r_["y"][1]))   # under the bar
     for n_, (cx_, cz_) in enumerate(K["chairs"]):                   # bar stools, as the photos (they were low chairs); N230: each its own piece
@@ -2998,7 +3015,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
-    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
+    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
     "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
