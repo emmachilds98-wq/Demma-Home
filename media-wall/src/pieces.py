@@ -20,9 +20,9 @@ PIECES = [
     _from("base", "wall"), _from("worktop", "wall"), _from("uprights", "wall"),
     _from("sidewall", "side"),
     _from("glasscase", "window"),   # over the vinyl stand, left of the window
-    dict(key="doorshelf", title="The shelf over the door and its boxes", place="breast", pic="render_v99_3d_sg_doorshelf.png",
+    *([dict(key="doorshelf", title="The shelf over the door and its boxes", place="breast", pic="render_v99_3d_sg_doorshelf.png",
          spec=[(14, ["Over the hall door"])], buy=["An oak shelf over the hall door", "Two IKEA KUGGIS lidded boxes"], cut="fitted",
-         time="2 h", who="You", what="An oak shelf on two brackets over the hall door, a lidded box on it."),
+         time="2 h", who="You", what="An oak shelf on two brackets over the hall door, a lidded box on it.")] if "doorshelf" in G.FIRM["sugg"] else []),
     _from("cabinet", "dining"), _from("bar", "dining"),
     *([_from("recordtable", "sofa")] if "recordtable" in G.FIRM["sugg"] else []), *([_from("ctable", "sofa")] if "ctable" in G.FIRM.get("ideas", []) else []),   # the C-table out of the plan
     dict(key="wallcabs", title="The wall cabinets", place="sofa", pic="render_v99_3d_sg_wallcabs.png",
@@ -52,7 +52,7 @@ NEEDS = {"base": "The Cat6, the socket and the PC's conduits (Cables) and the pa
 
 # the plan's open checks (fit's CHECK rows), each to its piece: (the zone's start, the item's start or "", piece)
 CHECKS = [("The TV between", "", "uprights"), ("Bay 1", "", "base"), ("Bay 2", "", "base"), ("Bay 3", "", "base"),
-          ("The compact dining cabinet", "", "cabinet"), ("Your black shelf", "", "cabinet"), ("Your picks", "The shelf over the door", "doorshelf")]
+          ("The compact dining cabinet", "", "cabinet"), ("Your black shelf", "", "cabinet"), *([("Your picks", "The shelf over the door", "doorshelf")] if "doorshelf" in G.FIRM["sugg"] else [])]
 
 
 def checks(key):
