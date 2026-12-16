@@ -860,6 +860,7 @@ def stair_soffit(o, st, zl1):
     sof = lambda z: y0 + (z - st["z0"]) / going * rise - rise - 14 - 3   # the lower flight's boxed underside (stairs())
     zf = st["z0"] + (rise + 17) / rise * going
     side = [(st["z0"], y0), (zf, y0), (zl1, sof(zl1)), (zl1, top + 1), (ze, top + 1), (zs, lo + 1), (st["z0"], lo + 1)]
+    o.prism("paint", "y", y0, lo, [(lst["x0"], st["z0"] - 9.0), (xa + 0.4, st["z0"]), (lst["x0"], st["z0"])])   # N433: the landing's wall eases out to the flight's (7 further in): no square return, no second wall
     o.prism("paint", "x", WIDTH - 0.6, WIDTH, side)                          # the party wall's face
     o.prism("paint", "x", xa, xa + 0.6, side)                                # and the store's side
 
@@ -3246,6 +3247,7 @@ def stair_wall(o):
     yl = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1) - 25
     y1, yc, yf = FLOOR_Y["first"] + CEIL, FLOOR_Y["ground"] + Gm.CEIL, FLOOR_Y["first"]
     o.item("landing.stair_wall", "The stair wall (the living room's paint)", "landing", kind="finish", src="client (5 Nov: one colour up the stairs)", axis="z")
+    rz -= 4                                                              # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam
     o.prism("stairpaint", "x", WIDTH - 0.3, WIDTH, [(fs["z0"], yc), (rz, yc), (rz, yl(rz)), (fs["z1"], yl(fs["z1"])), (fs["z1"], yf),
                                                      (top["z1"], yf), (top["z1"], y1), (fs["z0"], y1)])
 
