@@ -623,7 +623,7 @@ GARAGE_BOX = dict(x0=186.0, d=39.0, t=1.8, src="client + the chimney breast's li
 
 
 # N272 (the upgrade review, 24 Nov 2026): the rooms that had none. Estimates (E) until the client says where theirs are: a single panel
-# under or near each window (a towel rail in the bathroom), standard sizes (60 high, 15 up; the towel ladder 50 × 100). axis: the wall
+# under or near each window, standard sizes (60 high, 15 up). axis: the wall
 # runs along x or z; each a Measure row (house/measure.py)
 RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # the front wall, right of the chest under the window
                  bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
@@ -631,5 +631,7 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
                  wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
-                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(20.0, 120.0)),  # a chrome towel ladder on the stairs' wall, past the vanity
-                 src="E (standard panel and towel-rail sizes; where: the upgrade review's guess)")
+                 # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
+                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
+                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
+                 src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")
