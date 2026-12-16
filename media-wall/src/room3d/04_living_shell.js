@@ -146,7 +146,7 @@ function buildShell() {
       return reg(new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95 })); };   // lawn and concrete, at their size
     const fence = (h, len = GD.length) => { const T = R.HOUSE3 && houseTex("fence"); if (!T) return mat("#6b5644"); const tx = texClone(T.map); tx.needsUpdate = true;   // boarded, each board 10 wide
       tx.repeat.set(len / 100 / T.size[0], h / 100 / T.size[1]); return reg(new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9 })); };
-    box(x0 - 4, x1 + 4, y0, y0 + GD.fence, z1, z1 - 4, fence(GD.fence, x1 - x0 + 8));   // the far fence, 25 m out (the view photos)
+    box(x0 - 4, x1 + 4, y0, y0 + GD.fence, z1, z1 - 4, fence(GD.fence, x1 - x0 + 8));   // the far fence (survey_data.GARDEN_DEPTH)
     if (BG) {   /* N30, as the photos (survey_data.BACK_GARDEN): looking out from the west fence, the border, the path, its muscari
                    strip, the lawn to the trees, leaf litter under them; the east bed; the pad from the back door to the path */
       const xb = x1 - BG.border, xp = xb - BG.path, xe = xp - BG.edge, xl = x0 + BG.border_e, zl = z0 - BG.lawn_end, zd = z0 - BG.pad.d, FW = BG.fence_w;
@@ -159,7 +159,7 @@ function buildShell() {
       flat(BG.pad.x0, xb, z0, zd, y0 + 1, texd("concrete", "#9b958a", xb - BG.pad.x0, BG.pad.d));  // the pad by the back door
       flat(xp, xb, zd, zl, y0 + 1, texd("concrete", "#9b958a", BG.path, BG.lawn_end));           // the path down the left (looking out)
       for (const [xa, xc, za] of [[xe, xp, zd], [xb, x1, z0], [x0, xl, z0]]) flat(xa, xc, za, zl, y0 + 0.5, at(PT, xc - xa, za - zl));   // the beds
-      flat(x0, x1, zl, z1, y0 + 0.3, at(LT, x1 - x0, zl - z1));                                    // under the trees
+      const zt = Math.min(z1, z0 - 2500); flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, on past our fence (they stand just beyond it) to the land behind
       box(x0 - 4, x0, y0, y0 + BG.fence_e, z0 - 100, z1, fence(BG.fence_e));                       // the east fence, lower, its gate by the house
       box(x1, x1 + 4, y0, y0 + FW.low, z0, z0 - FW.low_to, fence(FW.low, FW.low_to)); box(x1, x1 + 4, y0, y0 + FW.h, z0 - FW.low_to, z1, fence(FW.h, GD.length - FW.low_to));   // the west, low by the house
     } else {

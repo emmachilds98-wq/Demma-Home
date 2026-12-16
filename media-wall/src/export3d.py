@@ -41,6 +41,16 @@ def _tinted(f, want):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def _garden_depth():
+    """The back garden's depth, from the one value (house/survey_data.GARDEN_DEPTH); geometry's 2500 only if the house can't be read."""
+    import sys
+    try:
+        sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "house")); import survey_data
+        return float(survey_data.BACK_GARDEN["length"])   # GARDEN_DEPTH, or the client's Measure value over it
+    except Exception:
+        return G.GARDEN["length"]
+
+
 def _house3():   # the whole house built (house/model.py: walls, openings, floors, stairs, the roof), sizes deduced until measured
     import sys, pathlib
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "house"))
@@ -240,7 +250,7 @@ def scene():
         return {"x": cx, "z": cz, "axis": G.BAR_AXIS, "heads": [{"dx": dx, "col": col, "stem": stem, "tgt": list(tgt)} for dx, col, stem, tgt in heads]}
     room_spec = {
         "W": G.ROOM_W, "CEIL": G.CEIL, "ALC_W": G.ALC_W, "ALC_D": G.ALC_D, "BREAST_X": G.BREAST_X, "RECESS_Z": G.BREAST_D_WEST,
-        "DOOR_X": G.DOOR_X, "DOOR_H": 198.0, "STAIR_X": G.STAIR_X, "STAIR_FRONT": G.ALC_D - G.STAIR_D, "STAIR_RISE": G.STAIR_RISE, "STAIR_GOING": G.STAIR_GOING, "STAIR_N": G.STAIR_N, "BANISTER": G.BANISTER, "SUN": G.SUN, "GARDEN": G.GARDEN, "HOUSE": _house_draft(), "HOUSE3": _house3(), "LANDING_D": G.LANDING_D, "STAIR_STRING": G.STAIR_STRING,
+        "DOOR_X": G.DOOR_X, "DOOR_H": 198.0, "STAIR_X": G.STAIR_X, "STAIR_FRONT": G.ALC_D - G.STAIR_D, "STAIR_RISE": G.STAIR_RISE, "STAIR_GOING": G.STAIR_GOING, "STAIR_N": G.STAIR_N, "BANISTER": G.BANISTER, "SUN": G.SUN, "GARDEN": dict(G.GARDEN, length=_garden_depth()), "HOUSE": _house_draft(), "HOUSE3": _house3(), "LANDING_D": G.LANDING_D, "STAIR_STRING": G.STAIR_STRING,
         "WELL_X0": G.DOOR_X[1] + 1.5, "WINDOW_Z": G.WINDOW_Z, "WINDOW_X": G.WINDOW_X, "WINDOW_Y": G.WINDOW_Y, "PC_CASE": G.PC_CASE, "PC_Z": G.PC_Z, "PC_SHELF_TOP": G.PC_SHELF_TOP, "WINDOW_REVEAL": G.WINDOW_REVEAL, "WINDOW_DESIGN": G.WINDOW_DESIGN, "GARDEN_VIEW": G.GARDEN_VIEW, "SILL": G.SILL,
         "RADIATOR_X": G.RADIATOR_X, "RADIATOR_Y": G.RADIATOR_Y, "SKIRT_H": G.SKIRT_H,
         "TV_X": G.TV_X, "UP_L": G.UP_L, "UP_R": G.UP_R, "TV_Y": (G.TV_BOTTOM, G.TV_TOP), "TV_Z": G.TV_PANEL_Z[0],

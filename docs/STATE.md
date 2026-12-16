@@ -88,7 +88,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Doors' painted grain, gloss brush strokes, uPVC's peel. Frosted glass glows by day. Mirrors reflect the room in HD standing still.
 - Every surface textured (N392): rugs' wool pile and the jute rugs' flatweave (Ideas' rugs too), sisal, fabric boxes, canvases and the tapestry woven, the roof felt, featheredge fences, earth, red quarry tiles in the porch; painted doors, eaves and wardrobe backs on the house's finishes. The front door a grained composite with four raised panels outside, the bin cupboards' doors painted matchboard (N393).
 - Room views sit on the page's cream, not black.
-- Outside: a real sky with soft cloud (V3.92) that fades into the haze at the horizon, so the ground has no hard edge (V4.6), a patchwork lawn that evens out far off (V4.19), the back garden as its photos, trees with crowns darker inside and their bark (V4.19), a stand-in street out front
+- Outside: a real sky with soft cloud (V3.92) that fades into the haze at the horizon, so the ground has no hard edge (V4.6), a patchwork lawn that evens out far off (V4.19), the back garden as its photos (18.7 m to the far fence since 16 Dec 2026, the trees just past it: one value, `survey_data.GARDEN_DEPTH`, until the client measures), trees with crowns darker inside and their bark (V4.19), a stand-in street out front
   (not the real one).
 
 **Change the house** (`23_finish.js`, `docs/NOTES.md` section 5 for Look's rows):

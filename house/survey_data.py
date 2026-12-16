@@ -49,13 +49,19 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
           dict(id="next_evergreen", kind="broadleaf", x=640.0, y=-260.0, z=-2380.0, h=750.0, spread=620.0, stems=2, r=12.0, leaf=60.0, cards=1300, dark=True,
                src="B: the view photo, next door's end (E)")]
 
+# THE BACK GARDEN'S DEPTH, the one value to change when the client measures: the back wall to the far fence (cm). The client,
+# 16 Dec 2026: "width is great but it seems too long right now the back of the garden is probably infront of where the trees are
+# now by 30cm": the far fence 30 in front of the nearest tree's trunk (the conifer, 1900 out), so the trees stand just past it (was
+# 25 m, the client's 24 Oct guess). Everything else follows it: the fences, the ground, the walk, Measure's row.
+GARDEN_DEPTH = 1870.0
+
 # the back garden's ground, from the back photo, the summer photo from the dormer and the view photos (E, sized against the
 # house's openings and the garden's width; x as the house's: the east fence at -12, the west at 479). Looking out, from the west fence:
 # a planted border (the cordyline, two red-tipped shrubs, muscari and primroses), the concrete path from the back door to the trees, a
 # strip of muscari along its lawn side, the lawn to the trees at about 17 m, leaf litter under them to the far fence; a narrow bed along
 # the east fence. A wider concrete pad joins the back door to the path. The west fence is low by the house (the view photos), close-board
 # beyond; the east one lower all along (the client's photos, HOUSE.md)
-BACK_GARDEN = dict(x=(-12.0, 479.0), length=2500.0, lawn_end=1700.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
+BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1700.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
                    pad=dict(x0=218.0, d=90.0), fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
                    src="B: the back photo (photo_house_rear_24oct.jpg), the summer photo and the view photos, sized against the house (E)")
 

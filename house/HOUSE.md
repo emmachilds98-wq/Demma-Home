@@ -142,7 +142,7 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
   - **The bathroom's wall over the stairs**, by the sink, about 7.5 cm further into the bathroom than drawn before, for more room over
   - **The bathroom's corner over the stairs (the client, 5 Nov, an overhead picture with a red line):** its front wall steps back to the wall over the stairs at the stairwell's edge (x 382 since V2.24's measured stairwell, in line with the banister), a clean L; it had stayed 10 out over the stairwell when the stairwell was widened (V2.2).
     the stairs (the client, 29 Oct: "roughly 5-10 more cm").
-- **Both gardens:** the back (about 25 m, the photos) and the front (the agent's photo, below; sizes to come).
+- **Both gardens:** the back (about 18.7 m, the client's 16 Dec guess) and the front (the agent's photo, below; sizes to come).
 
 ## Floors (the agent's plans)
 
@@ -228,7 +228,7 @@ the door to the hall at the west. In mm (the sketch isn't to scale: trust the nu
 - The summer photo was taken from the dormer (the roof's tiles at its foot): one storey higher than the living room, so it looks down
   more steeply than the room does. The video frame is from the living room itself.
 - Summer: green and full (the summer photo); spring: bare trees (the video, the view photos).
-- **About 25 m long** to the far fence (the client, 24 Oct). The photos see the lawn to the trees at about 17 m (the camera's direction
+- **About 18.7 m long** to the far fence (the client, 16 Dec 2026: "it seems too long ... the back of the garden is probably infront of where the trees are now by 30cm"; was about 25 m, 24 Oct): the fence 30 cm in front of the conifer's trunk, the trees just past it. One value, `survey_data.GARDEN_DEPTH`, and Measure's "The garden's length to the far fence" row; to measure. The photos see the lawn to the trees at about 17 m (the camera's direction
   from the fences, its height from the man on the lawn; the neighbour's shed fronts line up with it); the rest is under the trees. A birch clump and a conifer at the end.
 - **Beyond:** a long low building with grey roofs behind the end fences, then a valley and a hill of terraced houses opposite, a little
   above the living room's eye level. The right-hand neighbour has a shed with a shingle roof at the end (a trampoline, a rotary dryer).
