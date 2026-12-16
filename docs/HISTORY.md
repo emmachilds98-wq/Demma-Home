@@ -63,4 +63,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.55** (16 Dec 2026): Kitchen: handles in four shapes (bar, knob, cup, none) and the fronts' colours as vinyl wrap on the gloss doors
 - **V5.56** (16 Dec 2026): The kitchen has a Designs card: cook as now, on a 50 cm gas cooker, or with your own oven raised in a tall housing and a gas hob over pan drawers; the fridge can move into the larder
 - **V5.57** (16 Dec 2026): The kitchen's Designs card has the breakfast bar's replacements (a slim oak counter, a round table for two, a tall larder unit) and boiler covers in oak slats, gloss white or chalkboard, the front lifting off
-- **V5.58** (16 Dec 2026): Living room: blanket basket and door shelf out of the plan, kept as options
+- **V5.58** (16 Dec 2026): The sofa bed's stools fit under the arm, clear of the back boards
