@@ -76,3 +76,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.68** (16 Dec 2026): Internal: the page check no longer fails on a place with no pieces
 - **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
 - **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
+- **V5.70** (16 Dec 2026): Hold a piece and drag it into place, instead of the number menu
