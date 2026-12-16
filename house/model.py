@@ -395,6 +395,10 @@ def walls_for(o, floor, rs, ds, y0, y1):
                 continue
             l0, l1 = sorted((line, line + out_dir * t))
             holes = [(d["a"], d["b"], y0 - SLAB, y0 + D.DOOR_H) for d in ds if d["axis"] == axis and l0 - 16 <= d["line"] <= l1 + 16]
+            # 16 Dec, Emma: "the window above bathroom door and [bedroom 3] are missing": their fanlights' glass lay on the wall's face, so
+            # the wall is open there too (landing() glazes it)
+            holes += [(d["a"], d["b"], y0 + D.LANDING["fanlight"][0], y0 + D.LANDING["fanlight"][1]) for d in ds
+                      if d["id"] in FANLIGHT_DOORS and d["axis"] == axis and l0 - 16 <= d["line"] <= l1 + 16]
             ext = 0 if axis == "z" else t        # close the corners
             # the client: "take the extra piece overlap on the wall of the bathroom out": not on into the room's own other piece
             # (the bathroom's wall over the stairs stood 10.6 into the bathroom by the sink)
@@ -2548,7 +2552,7 @@ def door_leaves(o, floor):
                         pp.box("gap", pb - 6.6, ya, L + s_ * 1.5, pb - 6, yb, L + s_ * 1.8)
             o.box("steel", a - 0.8, y + D.DOOR_H - 3, L - 2, b + 0.8, y + D.DOOR_H - 0.5, L + 2)      # the track
             for s_ in (-1, 1):
-                p1.box("chrome", mid - 5, hy - 2, L + s_ * 1.5, mid - 2, hy + 2, L + s_ * 4.5)
+                p1.box("chrome", mid - 10, hy - 2, L + s_ * 1.5, mid - 7, hy + 2, L + s_ * 4.5)   # clear of the other panel as it folds
             continue
         H = hang(floor, d, 1.75)
         p = o.part("door." + d["id"], H["pivot"], "y", H["angle"], t0=H["t0"], label=DOOR_NAMES.get(d["id"], (d["id"],))[0])
@@ -3098,6 +3102,9 @@ def stair_wall(o):
                                                      (top["z1"], yf), (top["z1"], y1), (fs["z0"], y1)])
 
 
+FANLIGHT_DOORS = ("bath_door", "bed3_door")                          # a glazed fanlight over each (the client's photos, v78)
+
+
 def landing(o):
     """v67: the landing as its photos: the white post-and-rail balustrade along the stairwell, the loft hatch, a smoke alarm, the
     bathroom door's fanlight."""
@@ -3119,8 +3126,11 @@ def landing(o):
     o.box("paint", bt["x1"], y - SLAB, fs["z0"], bt["x1"] + (za - bt["z1"]) / 2, y + CEIL, za)   # 27 Nov: its whole depth (one face)
     o.item("landing.hatch", "The loft hatch", "landing", kind="fitting", src="client's photos + E", data=("LANDING", "hatch"), axis="x")
     hx, hz = L["hatch"]["x"], L["hatch"]["z"]; yc = y + CEIL                                  # the loft hatch
-    o.box("upvc", hx[0] - 4, yc - 1.5, hz[0] - 4, hx[1] + 4, yc - 0.3, hz[1] + 4)
-    o.box("gloss", hx[0], yc - 2.2, hz[0], hx[1], yc - 1.5, hz[1])
+    # 16 Dec, Emma: "top floor ceiling not appearing as one ceiling with the hatch, multiple colours": its trim and lid painted as the
+    # ceiling (they were the woodwork's, warm under the bulb), a shadow line round the lid
+    o.box("ceiling", hx[0] - 4, yc - 1.5, hz[0] - 4, hx[1] + 4, yc - 0.3, hz[1] + 4)
+    o.box("ceiling", hx[0] + 0.4, yc - 2.2, hz[0] + 0.4, hx[1] - 0.4, yc - 1.5, hz[1] - 0.4)
+    o.box("gap", hx[0], yc - 1.6, hz[0], hx[1], yc - 1.5, hz[1])
     o.item("landing.smoke", "The smoke alarm", "landing", kind="fitting", src="E", measure=False)
     o.box("upvc", 330, yc - 4, 60, 342, yc - 0.3, 72)                                          # the smoke alarm
     o.item("landing.fanlights", "The fanlights over the doors", "landing", kind="fitting", src="client v78 + E", data=("LANDING", "fanlight"), measure=False)
@@ -3131,7 +3141,7 @@ def landing(o):
                        ("bed3_door", ((rs["landing"]["z1"] - 0.4, rs["landing"]["z1"] + 0.1), (rs["bed3"]["z0"] - 0.1, rs["bed3"]["z0"] + 0.4)))):
         d = next(d_ for d_ in doors("first") if d_["id"] == did)
         for za_, zb_ in faces:
-            o.box("glass", d["a"], y + fa, za_, d["b"], y + fb, zb_)
+            o.box("glass", d["a"], y + fa, za_, d["b"], y + fb, zb_)                          # in the wall's opening (walls_for)
             o.box("woodwork", d["a"] - 6, y + fb, za_ - 0.4, d["b"] + 6, y + fb + 5, zb_ + 0.4)
 
 

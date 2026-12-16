@@ -65,3 +65,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.57** (16 Dec 2026): The kitchen's Designs card has the breakfast bar's replacements (a slim oak counter, a round table for two, a tall larder unit) and boiler covers in oak slats, gloss white or chalkboard, the front lifting off
 - **V5.58** (16 Dec 2026): The sofa bed's stools fit under the arm, clear of the back boards
 - **V5.59** (16 Dec 2026): Living room: blanket basket and door shelf out of the plan, kept as options
+- **V5.60** (16 Dec 2026): The office's bifold door no longer flickers by its knob when open: it stops at 75°, the knob clear of the other panel
+- **V5.61** (16 Dec 2026): The landing's ceiling one surface with the stairwell's, the loft hatch painted as the ceiling, the fanlights over the bathroom and bedroom 3 doors glazed in the wall

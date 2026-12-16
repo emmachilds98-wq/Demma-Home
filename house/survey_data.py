@@ -502,7 +502,10 @@ DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", 
              # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
              # their chalkboard doors on hinges (photo_kitchen_cubby_doors_25oct: the store's lever on its left, so hinged on the right and
              # in; the cupboard's knob by the corner, hinged at its far end and out into the nook, clear of the store's)
-             "store_door": dict(hinge="b", side=1), "cupboard_door": dict(hinge="a", side=1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
+             "store_door": dict(hinge="b", side=1), "cupboard_door": dict(hinge="a", side=1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1),
+             # the client (16 Dec 2026): "doorknob on bifold door flickers when i look at it when open": folded flat, the inside knob sat
+             # in the other panel; it stops at 75° so the panels meet in a 30° V, clear of the knob (now 7–10 off the fold)
+             "bed3_door": dict(deg=75.0)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
 HEAD_CAP = {"bed2_door": "landing"}
