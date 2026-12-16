@@ -323,7 +323,16 @@ function buildStairs() {
   for (let i = 1; i < n; i++) solid([[z0 + (i - 1) * gq - nose, i * r - tb], [z0 + i * gq, i * r - tb], [z0 + i * gq, i * r], [z0 + (i - 1) * gq - nose, i * r]], sx0, sx1, oak);
   solid([[zl - nose, top - tb], [zl1, top - tb], [zl1, top], [zl - nose, top]], sx0, sx1, oak);   // the landing's boards
   const pitch = z => r + (z - z0) / gq * r, zf = z0 + (21 - r) / r * gq;   // the string: 24 deep along the pitch line, capped 3 over it
-  solid([[z0, 0], [zf, 0], [zl, top - 21], [zl1, top - 21], [zl1, top + 3], [zl, top + 3], [z0, pitch(z0) + 3]], sx0 - 2.2, sx0 - 0.2, str);
+  /* Emma (16 Dec): "stairs are flickering through the front door hallway wall where the pictures are": past the living room (z > ALC_D)
+     the string sat in the hall's box wall with its face on the wall's (sx0 - 2.2): there it's 0.4 behind it */
+  const strP = [[z0, 0], [zf, 0], [zl, top - 21], [zl1, top - 21], [zl1, top + 3], [zl, top + 3], [z0, pitch(z0) + 3]];
+  const cut = (pts, zc, lo) => { const o = [], inn = p => lo ? p[0] <= zc : p[0] >= zc;   // the profile's part on one side of z = zc
+    pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length];
+      if (inn(p)) o.push(p);
+      if (inn(p) !== inn(q)) o.push([zc, p[1] + (q[1] - p[1]) * (zc - p[0]) / (q[0] - p[0])]); });
+    return o; };
+  solid(cut(strP, R.ALC_D, true), sx0 - 2.2, sx0 - 0.2, str);
+  solid(cut(strP, R.ALC_D, false), sx0 - 1.8, sx0 - 0.2, str);
   mergeStatic(g);   // N47: the treads and the landing's boards one draw (they were 13)
 }
 function placeChairs() { placeOptC(); }   // the flip-top's chair cupboard, hooks and seat are in git history
