@@ -23,6 +23,10 @@ def _pieces():
 
 
 PIECES = _pieces()
+# the viewer's plan of the rooms (export3d finish_pieces): the stairwell its landing's whole (16 Dec, Emma: "top floor ceiling not
+# appearing as one ceiling with the hatch, multiple colours"): left out, the ceiling over the flight took no colour and the landing's a
+# shaded edge in mid-air along it, as if two ceilings; the walls the same where the landing runs on into the stairwell
+MAP_PIECES = {f: L + [(JOIN[p["room"]], p["x0"], p["x1"], p["z0"], p["z1"]) for p in M.rooms(f) if p["room"] in JOIN] for f, L in PIECES.items()}
 
 
 def _band(f):
@@ -57,6 +61,8 @@ def faces():
                         continue
                     raw += [("wall", m, "x", x0, -1, z0, z1, y0, y1), ("wall", m, "x", x1, 1, z0, z1, y0, y1),
                             ("wall", m, "z", z0, -1, x0, x1, y0, y1), ("wall", m, "z", z1, 1, x0, x1, y0, y1)]
+                elif kind == "ceiling" and y1 - y0 < 1.9:                 # the loft hatch's trim and lid, not more ceiling
+                    continue
                 else:
                     raw.append((kind, m, x0, x1, z0, z1, y0 if kind == "ceiling" else y1))
         for P in F.get("prisms", []):
