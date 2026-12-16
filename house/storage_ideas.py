@@ -43,7 +43,7 @@ def _door(did):
 @functools.lru_cache(None)
 def _bb():
     import export_house
-    return export_house._bboxes(M.export())
+    return export_house._bboxes(M.export(opts=False))
 
 
 def _box(iid):
@@ -440,7 +440,7 @@ def _tester():
     the ceiling; None: free-standing, no back to test)."""
     import sys, pathlib
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "media-wall/src"))
-    e = M.export()
+    e = M.export(opts=False)
     sizes = dict(M.room_sizes())
     lv = M.living_shell()
     sizes["living"] = dict(floor="ground", x0=lv["box"][0], x1=lv["box"][1], z0=lv["box"][2], z1=lv["box"][3])

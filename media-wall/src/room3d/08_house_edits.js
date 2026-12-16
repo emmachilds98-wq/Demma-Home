@@ -43,7 +43,7 @@ function followOps(b, ops) {   // a wall's pieces round an opening: their edges 
 }
 function editedFloor(fk, F) {
   F = withCatalogue(fk, F);   // N7: the pieces swapped and added (08_house_catalogue.js)
-  const HE = Object.assign({}, HEDITS, kitHidden(F)), tags = F.tags || [], ids = Object.keys(HE).filter(id => tags.includes(id));   // N395: the kitchen's designs not picked, hidden
+  const HE = koptEdits(Object.assign({}, HEDITS, kitHidden(F))), tags = F.tags || [], ids = Object.keys(HE).filter(id => tags.includes(id));   // N395, N396: the designs not picked
   if (!ids.length) return F;
   const xf = {}; ids.forEach(id => { xf[tags.indexOf(id)] = editXf(HE[id]); });
   const ops = ids.map(id => HE[id].op).filter(Boolean);
