@@ -117,3 +117,43 @@ Emma, 16 Dec: "i like your suggestions for a starter improvement of rooms can yo
 |---|---|---|---|---|
 | N392 | **Textures on the last flat surfaces.** Made here (no download, `build_textures.textiles`): the rugs' wool pile (the house's rugs and every rug picked in a room), sisal's and the jute rugs' flatweave, the fabric boxes', canvases' and tapestry's weave, the roof felt, the fences' featheredge boards, the earth, the porch's red quarry tiles; the painted doors, eaves, wardrobe backs, pegboard and timber onto the house's existing finishes. Every wall, ceiling and floor stays customisable. | `house/textures/`, `20_1`, `20_2`, `23_finish.js`, `house/SOURCES.md` | none | Done |
 | N393 | **The front door and the bin cupboards.** Emma, 16 Dec: "i want front door and bin cupboards to have better texture". The front door's porch face a composite skin with an oak grain pressed in under the paint, and the hall side's four raised panels on it too; the bin cupboards' doors painted matchboard, 9.5 cm V-grooved boards (E: not in the photos). The front door's colour stays customisable. | `house/textures/`, `house/model.py`, `20_1` | none | Done |
+
+
+## 43. The kitchen around the real sink (16 Dec 2026)
+Emma, 16 Dec: "add my real double sink to the kitchen with the drainer and spray nozzle adjustable tap. from there you can make changes in
+the kitchen to improve design, you must keep the sink and cabinets currently on there unless using vinyl sticker covers, the current doors
+are gloss white doors, you can change handles, oven should have an option of current setup and improved gas hob and oven combo. i have a
+mid oven for inbetween a tall cabinet so its raised in the air too and could have this somewhere instead too, you can adjust fridge
+location maybe to the larder or other appropriate place so we could build this in. ill allow various changes other than changing main
+cabinet layout other than putting in that oven because it will cost too much. the breakfast bar is removable but you need to suggest good
+replacements. boiler cover ideas would be great too. the larder and cupboard that sticks out in the kitchen should be accessible in first
+person roam around the house and need design also." Choices are options to pick from; the units' layout stays.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N394 | **The real sink, the larder and the cupboard.** The double-bowl inset sink with its ribbed drainer over the washer and a spring pull-down spray tap, where the sink was; the larder's and the cupboard's chalkboard doors swing (walk in); inside, a walk-in pantry (birch shelves past the door's swing, the washer dryer's corner kept) and a cleaning cupboard (shelves, vacuum, mop, ironing board) | `survey_data.py` `KITCHEN`, `LARDER`, `model.py` `kitchen`, `kitchen_stores` | none | Done |
+| N395 | **Cooking, three ways.** As now (the electric cooker); a 50 cm gas cooker in its gap; her own oven raised in a tall housing where the fridge is, a gas hob over a pan drawer in the cooker's gap | `model.py`, `22_kitchen.js` | the fridge moved | Open |
+| N396 | **The fridge and the bar.** The fridge into the larder; the bar's replacements (a slim oak counter, a round table for two, a tall larder unit and shelves) | `model.py`, `22_kitchen.js` | | Open |
+| N397 | **Boiler covers.** A slatted oak box, a gloss white housing to match the wall units, a chalkboard box like their doors; each with a lift-off front | `model.py`, `22_kitchen.js` | | Open |
+| N398 | **Handles and vinyl wrap.** Handle shapes (bar, knob, cup, none); the fronts' colours priced as vinyl wrap on the gloss doors, not new doors | `22_kitchen.js` | | Open |
+
+**How to build N395–N398 (the plan left for the next team, 16 Dec 2026):**
+- **Options as slots:** each group a kitchen finish slot in `23_finish.js` `SLOTS` (free numbers 100–105: 100 cooking, 101 fridge, 102 bar,
+  103 boiler cover, 104 larder, 105 cupboard; plan value "now"), so Share, Send, undo and Changes carry them. One "Designs" card (from
+  `kitCard`'s buttons, and a tap on the cooker, fridge, bar or boiler) with a tray per group: one line each (what, size, rough cost, source).
+- **Geometry:** draw every option in `model.py` as its own item (`kopt.<group>.<choice>...`), off by default. Hide what isn't picked in
+  `08_house_edits.js` `editedFloor` (merge `{from: b, to: b, removed: true}` for the hidden ids with `HEDITS`); a pick rebuilds the lower
+  floor (`HBUILD(fk, editedFloor(...))`, `solidDirty()`, `reshadow()`). The bake reads the page as built, so options stay out of it.
+- **N395 cooking:** (a) as now; (b) a 50 cm freestanding gas cooker, twin cavity, black (Currys: Hotpoint HDG5GCB, Flavel MLB52NDK, 50 ×
+  60 × 90) in the cooker's gap (`KITCHEN.east` −204 to −154); (c) her own built-in single oven raised in a 60 tall housing (B&Q / DIY
+  Kitchens single oven housing) in the fridge's gap (`KITCHEN.south` 135–190, E 55: measure it, a housing needs 60), and in the cooker's
+  gap a gas hob over a pan-drawer unit. (c) needs the fridge moved: picking it with the fridge "as now" moves the fridge to the larder.
+- **N396 fridge:** (a) as now; (b) in the larder on its west wall, z 125–180 (past the door's swing, before the washer dryer's corner),
+  the pantry shelves end at z 120 then (a socket needed). **Bar:** (a) as now; (b) a slim oak counter 30 deep at 92 on brackets over the
+  radiator, two stools that tuck under; (c) a round table for two (70 Ø, 90 round it: DESIGN.md); (d) a tall gloss white larder unit at
+  the door end of the bar's wall (z −183 to −123) and oak shelves over the radiator, clear of the boiler.
+- **N397 boiler covers:** the Alpha E-Tec Plus stays as V5.47 drew it (`KITCHEN.boiler`); a box round it keeping the maker's service gaps
+  (its manual) and a lift-off front, vented: slatted oak; gloss white to match the wall units; chalkboard like the cubby's doors.
+- **N398:** handle shapes (bar, knob, cup, none) on `khandle` (also N274); the fronts' colours (`KIT_FRONTS`) priced as vinyl wrap
+  (d-c-fix 67.5 cm rolls; Checkatrade's wrapping guide for a fitter) on the gloss doors, not new doors (she keeps the cabinets).
+

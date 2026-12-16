@@ -237,8 +237,8 @@ check("music room: the Kallax in front of the low wall", kx["h"] <= D.BED2["low_
 # the kitchen's left corner (the client)
 K_ = D.KITCHEN; kw = next(p_ for p_ in D.OPENINGS if p_["id"] == "kitchen_window"); dwp = next(p_ for p_ in K_["north"] if p_[0] == "dishwasher")
 check("kitchen: the dishwasher by the corner, the sink just left of it under the window (client)",
-      K_["north"][0][0] == "corner" and K_["north"][1][0] == "dishwasher" and dwp[2] <= K_["sink"][0] < dwp[2] + 15 and kw["x"][0] <= K_["sink"][0] and K_["sink"][1] <= kw["x"][1],
-      f"dishwasher x {dwp[1]}–{dwp[2]}, the sink {K_['sink'][0]}–{K_['sink'][1]}, the window {kw['x'][0]:.0f}–{kw['x'][1]:.0f}")
+      K_["north"][0][0] == "corner" and K_["north"][1][0] == "dishwasher" and dwp[2] <= K_["sink"]["bowls"][0][0] < dwp[2] + 15 and kw["x"][0] <= K_["sink"]["x"][0] and K_["sink"]["x"][1] <= kw["x"][1],
+      f"dishwasher x {dwp[1]}–{dwp[2]}, the sink {K_['sink']['x'][0]:.0f}–{K_['sink']['x'][1]:.0f}, the window {kw['x'][0]:.0f}–{kw['x'][1]:.0f}")
 # the kitchen's cupboard in line with the fridge (the client)
 kc = next(r for r in Mo.rooms("lower") if r["id"] == "kitchen_cupboard")
 fr = next((a, b) for k_, a, b in D.KITCHEN["south"] if k_ == "fridge")
