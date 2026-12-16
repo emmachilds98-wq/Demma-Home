@@ -187,3 +187,14 @@ wardrobe layout if wanted, keep current as default and add options to look at ot
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N410 | **Bedroom 1's Designs card.** Wardrobe doors (white hinged, mirror sliders); the insides (a double rail, a drawer tower); taller or wall-hung bedsides; a window seat or a long low chest under the window; an oak shelf or wall cupboards over the bed. Each a `kopt.bed1.*` piece, slots 110-114 | `model.py`, `survey_data.py`, `22_kitopts.js` | | Done: options on the Designs card, the plan as it is |
+
+## 48. Rooms in progress when usage ran out (16 Dec 2026)
+These rows were being built in their own PRs when the session stopped; their full text is on those PRs' branches. Rebase each on
+`main`, finish, merge. `docs/HANDOVER.md` "Where we stopped" lists what shipped and what waits on Emma.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | In progress, PR 495 |
+| N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
+| N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
+| N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
