@@ -360,7 +360,7 @@ KIT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
 ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas'), q = s => document.querySelector(s), ds = window.DemmaStore;
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
-  let card = null; for (const [x, z] of [[90, -100], [100, -60], [60, -140], [200, -80], [150, 20]]) {   // a bare bit of its floor on the screen
+  let card = null; for (const [x, z] of [[90, -100], [100, -60], [60, -140], [200, -80], [150, 20], [40, -250], [200, -250], [130, -200], [40, -40], [220, -160], [120, -10]]) {   // a bare bit of its floor on the screen (more spots since V5.66 moved bedroom 2's pieces)
     if (D.actId) q('#r3d-act .x').click(); await sl(200);
     const c = new D.THREE.Vector3(-x / 100, 2.6, z / 100).project(D.camera), r = cv.getBoundingClientRect(); if (Math.abs(c.x) > 0.9 || Math.abs(c.y) > 0.8 || c.z > 1) continue;
     const o = { clientX: r.left + (c.x + 1) / 2 * cv.clientWidth, clientY: r.top + (1 - c.y) / 2 * cv.clientHeight, bubbles: true, pointerId: 1, button: 0, isPrimary: true };
