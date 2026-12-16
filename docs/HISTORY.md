@@ -51,3 +51,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.45** (16 Dec 2026): Stairwell: the store's ceiling light no longer sticks out of the stair wall
 - **V5.46** (16 Dec 2026): The downstairs toilet: the rectangular sink by the door, a real toilet, a mirror over the tiles
 - **V5.47** (16 Dec 2026): Kitchen: the boiler flat on the wall by the corner, shaped as the real Alpha E-Tec Plus with its flue, copper pipe and valves
+- **V5.48** (16 Dec 2026): The wall up the stairs is the living room's wall all the way: no lighter green past the back wall

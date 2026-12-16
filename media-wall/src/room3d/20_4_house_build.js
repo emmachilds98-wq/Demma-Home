@@ -329,6 +329,7 @@ function bakeApply() {
 function bakeUV(root) {   // each shell under root found by its material, its corners and where they are (bake.py's key), not by order
   const j = BAKE.use, v = new THREE.Vector3();
   root.traverse(m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material) || !m.material.userData) return;
+    if (m.material.userData.hk === "stairpaint") return;   // the stair wall lit as the living room's own walls (unbaked), one colour up the stairs
     const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, k0 = (m.material.userData.hk || "") + ":" + n; if (!BAKE.pre.has(k0)) return;
     let sx = 0; for (let c = 0; c < n; c++) { v.fromBufferAttribute(P, I ? I.getX(c) : c).applyMatrix4(m.matrixWorld); sx += v.x + 2 * v.y + 3 * v.z; }
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
