@@ -70,4 +70,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.62** (16 Dec 2026): office window 40 cm from each side wall, 25 under the ceiling, sill just over the desk
 - **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
 - **V5.64** (16 Dec 2026): bathroom window goes all the way to the right hand wall also
-- **V5.65** (16 Dec 2026): Hold a piece and drag it into place, no menu needed
+- **V5.65** (16 Dec 2026): Bedroom 1 has a Designs card: wardrobe doors (white hinged or mirror sliders), a double rail and a drawer tower inside, taller or wall-hung bedsides, a window seat or a long low chest under the window, an oak shelf or wall cupboards over the bed; the room as it is stays the plan

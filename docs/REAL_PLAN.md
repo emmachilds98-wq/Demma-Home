@@ -179,7 +179,16 @@ Emma, 16 Dec: "bathroom window goes all the way to the right hand wall also"
 |---|---|---|---|---|
 | N402 | **The window to the wall.** The bathroom's frosted window ran from 294; now from the bath's side wall (282.7) to 394, the tile strip beside it gone | `survey_data.py`, `model.py` | | Done |
 
-## 47. Furniture dragged into place (16 Dec 2026)
+## 47. Bedroom 1's storage and layouts (16 Dec 2026)
+Emma, 16 Dec: "can you improve storage solutions in the bedroom and layout without removing wardrobe or bed but you can change the
+wardrobe layout if wanted, keep current as default and add options to look at other layouts, same goes for the other furniture"
+("bedroom 1": the master). Options only, one line each; the plan stays as it is.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N410 | **Bedroom 1's Designs card.** Wardrobe doors (white hinged, mirror sliders); the insides (a double rail, a drawer tower); taller or wall-hung bedsides; a window seat or a long low chest under the window; an oak shelf or wall cupboards over the bed. Each a `kopt.bed1.*` piece, slots 110-114 | `model.py`, `survey_data.py`, `22_kitopts.js` | | Done: options on the Designs card, the plan as it is |
+
+## 48. Furniture dragged into place (16 Dec 2026)
 Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to use the current menu to adjust with the numbers"
 
 | Row | What | Files | Needs | State |
