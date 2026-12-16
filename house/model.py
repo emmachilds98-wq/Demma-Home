@@ -1035,7 +1035,7 @@ def porch(o):
         # door": hinged at the house end, the handle at the street end, each opening into the porch (tap it)
         d = ds[did]; x = d["line"]; H = hang("ground", d, 1.5)
         p = o.part("door." + did, H["pivot"], "y", H["angle"], label=DOOR_NAMES[did][0])
-        p.box("upvc", x - 1.5, 0.5, d["a"] + 1, x + 1.5, D.DOOR_H - 1, d["b"] - 1)
+        p.box("bin_door", x - 1.5, 0.5, d["a"] + 1, x + 1.5, D.DOOR_H - 1, d["b"] - 1)   # N392b: painted matchboard (E)
         p.box("chrome", x + side * 1.5, 98, d["b"] - 14, x + side * 4, 101, d["b"] - 6)
         hinges(p, "z", d["a"] + 1.2, x - 1.5, x + 1.5, 0)
     d = ds["hall_porch"]; z = d["line"]                                                  # the front door, ahead
@@ -1059,6 +1059,9 @@ def porch(o):
     for xa, xb in gl:                                                                     # the panels: two tall, two short
         for ya, yb in ((g0 - 72, g0 - 8), (12, g0 - 84)):
             o.box("door_cream", xa + 3, ya, z - 2.9, xb - 3, yb, z - 2.2)   # clear of the handle's plate
+    for xa, xb in gl:                                                                     # N392b: the same four panels raised on its porch face
+        for ya, yb in ((g0 - 72, g0 - 8), (12, g0 - 84)):
+            o.box("door_out", xa + 3, ya, z + 2.2, xb - 3, yb, z + 2.9)
     for zz, k in ((z + 2.2, 1), (z - 2.2, -1)):                                           # the letterbox and the lever, each side
         o.box("brass", (d["a"] + d["b"]) / 2 - 14, 66, min(zz, zz + k * 1.0), (d["a"] + d["b"]) / 2 + 14, 71, max(zz, zz + k * 1.0))   # in the rail between the panels
         o.box("brass", d["a"] + 10, 98, min(zz, zz + k * 2.0), d["a"] + 14, 112, max(zz, zz + k * 2.0))   # the lever at the a end (on the right from outside)
@@ -1406,13 +1409,30 @@ def kitchen(o):
     o.box("handle_black", fx0 + 9, Y(TOP + 9), fz1 - 37, fx0 + 19, Y(TOP + 13), fz1 - 33)                         # the basket's handle
     for xf in (fx0 + 3, fx0 + 25):                                                                                 # its feet
         o.box("black", xf - 1.5, Y(TOP), fz1 - 30, xf + 1.5, Y(TOP + 1), fz1 - 3)
-    o.item("kitchen.boiler", "The boiler", "kitchen", kind="fitting", src="client v73 + E (combi)", data=("KITCHEN", "boiler"), axis="z")
-    bo = K["boiler"]; xw = B["x"][1]                                                    # the boiler over the bar, by the door
-    o.box("fitting", xw - bo["d"], Y(bo["y"][0]), bo["z"][0], xw, Y(bo["y"][1]), bo["z"][1])
-    o.box("glass_dark", xw - bo["d"] - 0.3, Y(bo["y"][0] + 40), (bo["z"][0] + bo["z"][1]) / 2 - 8, xw - bo["d"], Y(bo["y"][0] + 48), (bo["z"][0] + bo["z"][1]) / 2 + 8)
-    for dz in (-12, -4, 4, 12):                                                         # its pipes down the wall to the bar
-        zc = (bo["z"][0] + bo["z"][1]) / 2 + dz
-        o.box("chrome", xw - 4, Y(B["h"]), zc - 1, xw - 2, Y(bo["y"][0]), zc + 1)
+    o.item("kitchen.boiler", "The boiler", "kitchen", kind="fitting", src="client's photo (30 Oct) + Alpha E-Tec Plus 712 × 440 × 268 (boilerguide.co.uk)", data=("KITCHEN", "boiler"), axis="z")
+    bo = K["boiler"]; xw = B["x"][1]                                    # 16 Dec: hung flat on the wall over the bar, by the back corner
+    (za, zb), (ya, yb), d = bo["z"], bo["y"], bo["d"]; zm, xf = (za + zb) / 2, xw - d
+    fy = ya + 0.22 * (yb - ya)                                          # the line between the case and the fascia (the photo: a fifth up)
+    o.rbar("fitting", "y", Y(fy + 0.6), Y(yb), xf, za, xw, zb, 1.6)     # the white case, its edges rounded
+    o.box("gap", xf + 0.4, Y(fy), za + 0.4, xw - 0.4, Y(fy + 0.6), zb - 0.4)   # the shadow line under the case
+    o.rbar("pc_white", "y", Y(ya + 1.5), Y(fy), xf + 1.2, za + 0.6, xw, zb - 0.6, 1.2)   # the fascia, a touch back and matt
+    o.box("glass_dark", xf + 1.0, Y(fy - 4.5), zm - 7, xf + 1.2, Y(fy - 2.5), zm + 7)   # its display window
+    o.box("gap", xf + 1.0, Y(fy - 9.5), zm - 3.5, xf + 1.2, Y(fy - 8.5), zm + 3.5)       # the badge
+    o.box("pc_white", xf + 4, Y(ya), za + 3, xw, Y(ya + 1.5), zb - 3)  # the underside
+    # the flue: up out of the top, an elbow, then across into the back wall (the photo), its collar on the wall
+    fz, fyc, fr = za + 15, yb + 9.0, 5.0
+    o.tube("fitting", "y", Y(yb), Y(fyc), xf + 13.4, fz, fr, 16)
+    o.tube("fitting", "z", B["z"][0], fz + fr, xf + 13.4, Y(fyc), fr, 16)
+    o.tube("fitting", "z", B["z"][0], B["z"][0] + 1.2, xf + 13.4, Y(fyc), fr + 2.2, 16)
+    # the copper pipe up the wall on its left to the ceiling, the fused spur by the ceiling
+    o.tube("copper", "y", Y(ya + 20), Y(CEIL), xw - 3, zb + 4, 1.1, 8)
+    o.box("bin_white", xw - 4, Y(CEIL - 22), zb + 6, xw, Y(CEIL - 13), zb + 14)
+    # under it, the valves and pipes down to the bar (the photo: copper and brass)
+    for k_, dz in enumerate((-15, -7, 1, 9, 15)):
+        zc = zm + dz
+        o.tube("copper", "y", Y(B["h"]), Y(ya), xw - 6, zc, 1.1, 8)
+        o.tube("brass", "y", Y(ya - 14 - 4 * (k_ % 2)), Y(ya - 9 - 4 * (k_ % 2)), xw - 6, zc, 1.8, 8)
+        o.box("handle_black", xw - 9.5, Y(ya - 12.5 - 4 * (k_ % 2)), zc - 0.6, xw - 7.5, Y(ya - 10.5 - 4 * (k_ % 2)), zc + 0.6)
     o.item("kitchen.radiator", "The kitchen radiator", "kitchen", kind="radiator", src="client's photo (30 Oct) + E", data=("KITCHEN", "radiator"), axis="z")
     r_ = K["radiator"]; radiator(o, "z", xw, -1, r_["z"][0], r_["z"][1], Y(r_["y"][0]), Y(r_["y"][1]))   # under the bar
     for n_, (cx_, cz_) in enumerate(K["chairs"]):                   # bar stools, as the photos (they were low chairs); N230: each its own piece
@@ -2724,6 +2744,21 @@ def toilet(o, m, x0, x1, z0, z1, y, seat_y):
     o.lathe(m, cx, seat_y, cz, SEAT, (hx + 0.5) / 16, (hz + 0.5) / 16)
 
 
+def wc_pan(o, m, cx, zb, hx, d, y):
+    """16 Dec 2026, the client: "a real toilet": a low-level pan as the photo: a narrow pedestal flaring to its foot, an oval bowl with
+    a hollow, a deck behind it for the seat's hinges, its outlet into the wall, the seat ring and the lid shut on it (as photo_wc_25oct).
+    cx its middle, zb the wall behind it, hx its half width, d wall to its front, y the floor."""
+    hz = (d - 16) / 2; cz = zb + d - 2 - hz                                                    # the bowl's oval, its front 2 off d
+    o.lathe(m, cx, y, cz - 3, [(0, 0), (11, 0), (11, 1.2), (9.6, 3), (7.6, 9), (7.4, 17), (9, 22), (11, 25), (0, 25)], 1.0, 1.3)   # the pedestal
+    o.lathe(m, cx, y + 22, cz, [(0, 0), (9, 0), (12.5, 4), (15.2, 10), (16, 14.5), (16, 16.6), (14.6, 17), (13.6, 15.2), (8, 7), (0, 6)], hx / 16, hz / 16)   # the bowl
+    o.rbar(m, "z", zb + 10, cz - hz * 0.6, cx - hx * 0.62, y + 26, cx + hx * 0.62, y + 38.6, 3)   # the deck to the back
+    o.tube(m, "z", zb + 0.3, zb + 12, cx, y + 19, 5.2, 14)                                     # the outlet into the wall
+    o.lathe(m, cx, y + 39, cz, [(11.5, 0), (16, 0), (16.8, 1.2), (16, 2.6), (11.5, 2.6), (11, 1.3), (11.5, 0)], (hx + 0.6) / 16, (hz + 0.6) / 16)   # the seat ring
+    o.lathe(m, cx, y + 41.6, cz, [(0, 0), (16.6, 0), (16.6, 0.8), (15.6, 2.0), (12, 2.6), (0, 2.8)], (hx + 0.8) / 16, (hz + 0.8) / 16)   # the lid, shut
+    for sx in (-1, 1):                                                                         # the lid's hinges on the deck
+        o.box("chrome", cx + sx * 7 - 1.6, y + 38.6, cz - hz - 3, cx + sx * 7 + 1.6, y + 42.4, cz - hz + 1)
+
+
 def wc(o):
     """v67: the WC as its photo: the yellow low-level cistern under the window and its flush pipe, the yellow pan, the small yellow basin on
     the wall to the right of the door with four white tiles over it, the roll holder, white pipes (survey_data.WC)."""
@@ -2738,19 +2773,31 @@ def wc(o):
     o.box("chrome", cx1 - 5, cy1 - 7.8, cz + 1.5, cx1 + 2, cy1 - 6.2, cz + 3)
     t = W["toilet"]; tx = (t["x"][0] + t["x"][1]) / 2
     o.lathe("primrose", tx, y + 40, zb + 8, [(0, 0), (2, 0), (2, c["y"][0] - 40), (0, c["y"][0] - 40)])   # the flush pipe, round (N198)
-    toilet(o, "primrose", t["x"][0] + 3, t["x"][1] - 3, zb + 12, zb + t["d"] - 2, y, y + 39)   # the pan and the seat, turned
-    o.box("primrose", t["x"][0] + 1, y + 42, zb + 14, t["x"][1] - 1, y + 46, zb + 18)
+    o.tube("primrose", "z", zb + 6, zb + 15, tx, y + 40, 2.6)                                  # and its rubber cone into the pan
+    wc_pan(o, "primrose", tx, zb, (t["x"][1] - t["x"][0]) / 2, t["d"], y)                        # 16 Dec: a real pan (pedestal, bowl, seat, lid)
     xe = 374.6 + 0.3                                                                          # the east wall's face
     o.item("wc.basin", "The small basin", "wc", src="client's photo + E", data=("WC", "basin"), axis="z")
-    bs = W["basin"]; z0, z1 = bs["z"]
-    o.lathe("primrose", xe + bs["d"] / 2, y + bs["rim"] - 16, (z0 + z1) / 2, BOWL, bs["d"] / 2 / 16, (z1 - z0) / 2 / 16)   # a bowl
-    bc, rim = (z0 + z1) / 2, y + bs["rim"]                                                    # N198: its plughole, a pillar tap (a block before)
-    o.lathe("chrome", xe + bs["d"] / 2, rim - 12.5, bc, [(0, 0), (1.6, 0), (1.6, 0.2), (0, 0.2)])
-    o.lathe("chrome", xe + 6, rim, z1 - 7.5, [(0, 0), (1.5, 0), (1.2, 0.6), (1, 5), (1.4, 5.4), (1.4, 7), (0, 7)])
-    o.box("chrome", xe + 6, rim + 3.8, z1 - 8, xe + 9, rim + 4.8, z1 - 7)
+    bs = W["basin"]; z0, z1 = bs["z"]; d, rim = bs["d"], y + bs["rim"]
+    # 16 Dec 2026, the client: "the more rectangular sink": a square-cut wall basin as the photo, a flat front, its underside sloping
+    # back to the wall, a tap ledge along the wall, a shallow rectangular bowl
+    side = [(xe, rim - 19), (xe + d - 1.5, rim - 9), (xe + d, rim - 7.5), (xe + d, rim), (xe, rim)]
+    o.prism("primrose", "z", z0, z0 + 2.5, side, sm=True)                                      # its two square ends
+    o.prism("primrose", "z", z1 - 2.5, z1, side, sm=True)
+    o.prism("primrose", "z", z0 + 2.5, z1 - 2.5, [(xe, rim - 19), (xe + d - 1.5, rim - 9), (xe + d - 2.5, rim - 8.2), (xe + 9, rim - 9.5), (xe, rim - 9.5)])   # the underside and the bowl's floor
+    o.rbar("primrose", "z", z0 + 2.5, z1 - 2.5, xe + d - 2.5, rim - 9, xe + d, rim, 0.9)        # the front lip
+    o.box("primrose", xe, rim - 9.5, z0 + 2.5, xe + 9, rim + 0.4, z1 - 2.5)                      # the tap ledge along the wall
+    bc = (z0 + z1) / 2
+    o.lathe("chrome", xe + 17, rim - 9.4, bc, [(0, 0), (1.8, 0), (1.8, 0.2), (0, 0.2)])        # the plughole
+    o.lathe("chrome", xe + 5, rim + 0.4, z1 - 8, [(0, 0), (1.5, 0), (1.2, 0.6), (1, 5), (1.4, 5.4), (1.4, 7), (0, 7)])   # a pillar tap at the door end
+    o.box("chrome", xe + 5, rim + 4.2, z1 - 8.5, xe + 9, rim + 5.2, z1 - 7.5)
+    o.prism("chrome", "x", xe + 4, xe + 6, [(z1 - 8 + 1.6 * math.cos(k * math.pi / 2), rim + 7.4 + 1.6 * math.sin(k * math.pi / 2)) for k in range(4)])   # its cross head
     o.item("wc.tiles", "The tiles over the basin", "wc", kind="finish", src="client's photo", measure=False)
     tl = W["tiles"]                                                                           # N183: one panel, its 15 × 15 grid drawn from its corner (20_go.js worldUV)
     o.box("tile_w", xe - 0.2, y + tl["y"][0], tl["z"][0], xe + 0.6, y + tl["y"][1], tl["z"][1])
+    o.item("wc.mirror", "The mirror over the basin", "wc", kind="decor", src="design (16 Dec: the client, free to redesign) + E", measure=False)
+    mr = W["mirror"]                                                                          # a slim chrome-framed mirror over the tiles
+    o.box("chrome", xe, y + mr["y"][0], mr["z"][0], xe + 1.6, y + mr["y"][1], mr["z"][1])
+    o.box("mirror", xe + 1.6, y + mr["y"][0] + 1.2, mr["z"][0] + 1.2, xe + 2.0, y + mr["y"][1] - 1.2, mr["z"][1] - 1.2)
     ra, rb = W["roll"]                                                                        # in the back corner, over the pipe
     o.box("chrome", xe, y + 92, ra, xe + 7, y + 94, rb)                                       # the roll holder
     o.prism("paper", "z", ra + 4, rb - 4, ring(xe + 5.8, y + 86.5, 5.5))                      # a roll, round, under its bar
@@ -2768,9 +2815,9 @@ def wc(o):
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
     o.lathe("black", bx_ + 4, y + 12.5, bz_ + 23, [(0, 0), (0.7, 0), (0.7, 26), (0, 26)])          # and its handle
     o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan)", measure=False)
-    o.box("bathmat", tx - 25, y + 0.1, zb + 50, tx + 25, y + 1.3, zb + 70)                        # in front of the pan
-    for xa_, xb_ in ((tx - 25, tx - 10), (tx + 10, tx + 25)):                                     # and its arms either side of it
-        o.box("bathmat", xa_, y + 0.1, zb + 20, xb_, y + 1.3, zb + 50)
+    o.box("bathmat", tx - 25, y + 0.1, zb + 54, tx + 25, y + 1.3, zb + 71)                        # in front of the pan
+    for xa_, xb_ in ((tx - 25, tx - 12.5), (tx + 12.5, tx + 25)):                                 # and its arms either side of its foot
+        o.box("bathmat", xa_, y + 0.1, zb + 22, xb_, y + 1.3, zb + 54)
 
 
 def stair_wall(o):
@@ -2989,13 +3036,13 @@ def build():
 
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
     "brick": ("#9a4b36", 0.92), "party": ("#9a4b36", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
-    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.35), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
+    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.35), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "bin_door": ("#f3f2ee", 0.4), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
     "tile": ("#7b5a4b", 0.85), "ridge": ("#6d4c3f", 0.85), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
-    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
+    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
     "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
@@ -3024,7 +3071,10 @@ def room_lights(floor):
         if rid == "kitchen":                                       # its two LED battens (survey_data.BATTENS), not a pendant
             out += [dict(room=rid, x=round(sum(D.BATTENS["x"]) / 2, 1), y=round(y - 2, 1), z=zc, drop=12) for zc in D.BATTENS["z"]]   # flush: lit 12 under
             continue
-        px, pz = D.PENDANTS.get(rid, ((r["x0"] + r["x1"]) / 2, (r["z0"] + r["z1"]) / 2))
+        # the store's ceiling stops at the flight (lower_ceilings): its light in the middle of that, not on the stair wall, where its
+        # dome stuck out into the stairwell (Emma, 16 Dec: "what is the circle sticking out here in the down stair well")
+        x1 = min(r["x1"], stair()["x0"]) if rid == "lower_store" else r["x1"]
+        px, pz = D.PENDANTS.get(rid, ((r["x0"] + x1) / 2, (r["z0"] + r["z1"]) / 2))
         if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the bar's middle, just under it, at its dimmed step
             HL = D.HALL_LIGHT; a = math.radians(HL["angle"])                # the bar's middle
             mx_ = px + math.sin(a) * HL["lit"]; mz_ = pz + math.cos(a) * HL["lit"]   # N370: where it was, the hall lit as before

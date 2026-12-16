@@ -167,9 +167,11 @@ KITCHEN = dict(
     # "it should be a table along that whole wall, boiler goes on the corner of the room on the right end of the table if you're
     # looking from the oven": from the back wall to the kitchen door's frame; the boiler in the back corner over its far end
     bar=dict(x=(304.8, 364.8), z=(-309.0, -123.0), h=92.0), chairs=[(276, -250), (276, -170)],
-    # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): the boiler about 28 out of the back corner,
-    # its underside at about 140; a white panel radiator under the bar (E: 900 × 600, 15 up)
-    boiler=dict(z=(-282.0, -242.0), y=(140.0, 215.0), d=30.0), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
+    # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): its underside at about 140; a white panel
+    # radiator under the bar (E: 900 × 600, 15 up). 16 Dec 2026, the client: "kitchen boiler can move closer to the wall too and look
+    # more like the real boiler": the photo's boiler is an Alpha E-Tec Plus (its badge), 712 × 440 × 268 (boilerguide.co.uk), hung
+    # flat on the wall about 9 out of the back corner (its flue elbow runs across into that wall)
+    boiler=dict(z=(-300.0, -256.0), y=(140.0, 211.2), d=26.8), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
     src="client's photos (positions) + standard sizes (E)")
 CHALK_DOORS = ["store_door", "cupboard_door", "airing_door"]
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
@@ -264,7 +266,10 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 WC = dict(toilet=dict(x=(417.0, 453.0), d=62.0), cistern=dict(x=(412.0, 458.0), y=(84.0, 112.0), d=14.0),   # its top just under the sill, 28 tall (the photo, the window its ruler: tools/camfit.py)
           # (N49, photo_wc_25oct on a camera from its back wall, the phone's own lens): the basin 59 further in, its tiles 44 (both
           # were by the door; the basin runs past the tiles toward the window), the roll holder in the back corner over the pipe, the riser up the right of the window (was the left corner)
-          basin=dict(z=(-243.0, -197.0), d=30.0, rim=80.0), tiles=dict(z=(-222.0, -166.0), y=(82.0, 136.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          # 16 Dec 2026, the client: "the more rectangular sink near the door" (photo_wc_sink_stairs_30oct: right by the frame): a
+          # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
+          basin=dict(z=(-186.0, -140.0), d=30.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
 # the lower stairs with a grille over it; by the front door the mirror over the bench on the party wall, a shoe rack each side of the

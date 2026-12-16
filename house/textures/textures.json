@@ -299,5 +299,17 @@
   "size": 0.6,
   "url": "",
   "licence": "ours"
+ },
+ "composite": {
+  "asset": "made by build_textures.finishes",
+  "size": 0.6,
+  "url": "",
+  "licence": "ours"
+ },
+ "matchboard": {
+  "asset": "made by build_textures.finishes",
+  "size": 0.57,
+  "url": "",
+  "licence": "ours"
  }
 }

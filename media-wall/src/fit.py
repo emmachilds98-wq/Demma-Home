@@ -1628,3 +1628,4 @@ def zones():
     if "ctable" in G.FIRM.get("ideas", []):                                     # only while it's in the plan
         out.insert(i, ctable_zone())
     return out
+SOURCES["etec"] = "Boilerguide: Alpha E-Tec Plus combi gas boiler, 712 × 440 × 268 mm (boilerguide.co.uk); the kitchen boiler's badge in the client's photo (30 Oct)"
