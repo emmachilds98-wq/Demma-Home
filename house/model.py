@@ -2474,7 +2474,8 @@ def bathroom(o):
     T, til = "stone", B["tiles"]                                   # the wall tiles, just proud of each wall
     op = next(p for p in D.OPENINGS if p["id"] == "bath_window")
     o.box(T, bx0 - 0.6, y, zi - 0.4, xa_ := B["strip_x"] - 1.4, y + til["sill"] - 0.4, zi + 0.4)
-    o.box(T, bx0 - 0.6, y + til["sill"] - 0.4, zi - 0.4, op["x"][0] - 0.4, y + til["bath"], zi + 0.4)
+    if op["x"][0] - 0.4 > bx0:                                     # N402: the window runs to the side wall, no tiles beside it
+        o.box(T, bx0 - 0.6, y + til["sill"] - 0.4, zi - 0.4, op["x"][0] - 0.4, y + til["bath"], zi + 0.4)
     o.box(T, bx0 - 0.8, y, bz0, bx0 - 0.2, y + til["bath"], bz1)    # behind the bath
     o.box(T, xa_ - 0.4, y, zi, xa_ + 0.4, y + til["cheek"], B["box_z"])   # the box's side (v81: level with its top, as the photo)
     o.box(T, B["strip_x"], y, B["box_z"] - 0.4, xw, y + B["box_h"] - 0.5, B["box_z"] + 0.4)   # the box's front (v68: flat-topped)

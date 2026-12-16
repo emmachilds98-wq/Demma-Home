@@ -104,7 +104,7 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
   from the door wall (photo_wc_sink_stairs_30oct shows it by the frame), its four tiles over it reaching back past it; the pan a real
   low-level one (pedestal, oval bowl, seat, lid shut); a slim chrome mirror over the tiles (a design touch, E).
 - **First floor:**
-  - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window. Solid
+  - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window, frosted, running to the right-hand wall over the bath (the client, 16 Dec). Solid
     walls (black) in its top-left corner and beside the door (the room has more shape than drawn). **The sink cabinet** is the maroon
     mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one, about 10 off the floor and
     about 120 high (the client, 16 Dec; photos to come for its width and place).
