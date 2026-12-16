@@ -195,7 +195,7 @@ These rows were being built in their own PRs when the session stopped; their ful
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | In progress, PR 495 |
-| N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
+| N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | Done (section 52, PR 497) |
 | N411 | **Bedroom 2's fixes.** Emma's screenshot, 16 Dec. Plan: (1) the closed-off sloped corner by the window is drawn in the eaves' own white, not the room's paint, so its slope and side clash with the walls: draw its room faces in the room's paint (one colour, customisable like every wall); (2) the dark teal panel on the dormer's side wall (the "canvas") hangs over the slope's edge: move it up the wall towards the window, wholly on the flat wall; (3) the monitors and screen sit against the window glass (rain when it's open): the L desk, its riser, monitors, screen, tray, keyboard, chair, mic and side panels move 30 cm into the room, the return shortened to keep its end where it was | `model.py`, `survey_data.py` | | Done, PR 501 (corner in the room's paint, the panel on the corner's face under its slope, riser, monitors and screen 20 cm off the window; the desk stays) |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 
@@ -210,3 +210,11 @@ up from the living room, it looks like a hatch almost", "living room wall paint 
 | N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `export3d.py`, `23_finish.js` | | Done: the laid landing floor skips the stairwell's piece |
 | N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `house/model.py` | | Done with N430 (the seam was the tone break) |
 | N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Done: the landing's wall eases out to the flight's, no square return |
+
+## 52. The office's PCs and mini fridge (16 Dec 2026)
+Emma, 16 Dec: "office 3 should just have 2 standard size gaming PCs under the desk. windows are on the right side and should be visible where possible so design in best way. we also debated a skinny mini fridge between us at the desks"; "the folding table in bed 3 still looks off i bought industrial folding brackets for the holding it but its roughly 80cm wide by 60cm"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N405 | **Two standard PCs, a mini fridge to pick.** Both PCs a standard mid-tower (Corsair 4000D Airflow, 453 × 230 × 466), one at each end of the desk, the legroom between kept; the desk along the party wall leaves the new window clear. The fridge on its own Designs card (slot 107, `kopt.ofridge.*`): none (the plan), Subcold Pro 15 or Baridi DH57 under the desk between the seats, Subcold Pro 4 on the desk between the screens. The slim 15 cm Baridi DH76 is 87 high, too tall for under the desk | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js` | Her pick | Done |
+| N406 | **The fold-down table 80 × 60** on two industrial folding brackets (her size), folded down under the cube shelves | `survey_data.py`, `model.py` | | Done |

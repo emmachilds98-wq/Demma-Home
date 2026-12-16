@@ -17,6 +17,11 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["oak", "Oak slats", "Oak box to the ceiling, slatted front that lifts off; the maker's service gaps kept (Alpha E-Tec Plus manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "A housing in the units' gloss, a lift-off front (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
     ["chalk", "Chalkboard", "MDF in chalkboard paint like the cubby's doors, a lift-off front", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
+  107: { name: "Mini fridge", room: "bed3", card: 107, plan: "none", c: [   // N405: between the two seats (survey_data.OFFICE fridges)
+    ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
+    ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],
+    ["dh57", "Baridi 25 L", "25 L, 38 × 38 × 47.5, under the desk, 23 dB, the quietest (Baridi DH57)", "#26282a", [115, 135], ["kopt.ofridge.dh57"]],
+    ["pro4", "Subcold Pro 4", "4 L, 19.5 × 24.3 × 27, on the desk between the screens, 28 dB (B&Q)", "#26282a", [35, 40], ["kopt.ofridge.pro4"]]] },
   // N410: bedroom 1 (the master), its card fin:master:110; the bed and the two frames stay where they are
   110: { room: "master", name: "Wardrobe doors", plan: "now", c: [
     ["now", "Open frames", "As now, no doors", "#f2f2f0", [0, 0], []],
@@ -54,17 +59,17 @@ function koptHidden() {   // every choice's pieces but the picked one's
 }
 function koptOff() { const o = {}; for (const id of koptHidden()) o[id] = { from: [0, 0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0, 0], removed: true }; return o; }
 function koptEdits(E) { koptApply.at = koptKey(); return Object.assign(E, koptOff()); }   // the edits with the unpicked pieces taken out (over any edit of theirs)
-function koptApply() {   // a pick: the kitchen's floor built again (only when the picks changed)
+function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
   if (!houseG || !HBUILD || !R.HOUSE3 || koptApply.at === koptKey()) return;
-  koptApply.at = koptKey();   // N410: each room with designs, its floor once
-  const fks = new Set(["kitchen", "master"].map(q => (R.HOUSE3.rooms || {})[q]).filter(Boolean).map(r => HCFK[String(r[4])]).filter(fk => fk && R.HOUSE3.floors[fk]));
-  if (!fks.size) return; for (const fk of fks) HBUILD(fk, editedFloor(fk, R.HOUSE3.floors[fk])); solidDirty(); reshadow(); dirty();
+  const was = (koptApply.at || "").split(","), ns = Object.keys(KOPT()), fks = new Set();
+  ns.forEach((n, i) => { if (was[i] !== koptNow(+n)) { const r = (R.HOUSE3.rooms || {})[koptRoom(+n)], fk = r && HCFK[String(r[4])]; if (fk && R.HOUSE3.floors[fk]) fks.add(fk); } });
+  for (const fk of fks) HBUILD(fk, editedFloor(fk, R.HOUSE3.floors[fk])); koptApply.at = koptKey(); solidDirty(); reshadow(); dirty();
 }
 function koptAt(hit) {   // a tap on the bar, the boiler or a shown choice: the Designs card
   const p = hit && hit.point, its = (R.HOUSE3 || {}).items || {}; if (!p) return null; const x = -p.x / M, y = p.y / M, z = p.z / M;
   for (const [n, G] of Object.entries(KOPT())) for (const id of [...(G.tap || []), ...koptPick(+n)[5]]) { const b = (its[id] || {}).b;
     if (G.room && !id.startsWith("kopt.")) continue;   // N410: bedroom 1's own pieces keep their cards (Designs is on them)
-    if (b && x > b[0] - 2 && x < b[3] + 2 && y > b[1] - 2 && y < b[4] + 2 && z > b[2] - 2 && z < b[5] + 2) return G.room ? { room: G.room, slot: 110 } : { room: "kitchen", slot: 100 }; }
+    if (b && x > b[0] - 2 && x < b[3] + 2 && y > b[1] - 2 && y < b[4] + 2 && z > b[2] - 2 && z < b[5] + 2) return { room: koptRoom(+n), slot: G.card || (G.room ? 110 : 100) }; }
   return null;
 }
 function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its rough price
@@ -77,7 +82,7 @@ function koptTrays(r = "kitchen") {   // a tray a group on the Designs card, the
     return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join(""))
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
-cardOn("[data-kopt]", id => id === "fin:kitchen:100" || id === "fin:master:110", d => {   // through the cards' router
+cardOn("[data-kopt]", id => id === "fin:kitchen:100" || id === "fin:master:110" || id === "fin:bed3:107", d => {   // through the cards' router
   const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
 function bedOptCard() {   // N410: bedroom 1's Designs card, [title, now, buttons, -, the tray]
@@ -87,3 +92,8 @@ function bedOptCard() {   // N410: bedroom 1's Designs card, [title, now, button
 }
 const bedDesignOf = id => /^(master[.](wardrobe\d(\.fit)?|bedside\d+|chest|print)|kopt[.]bed1[.].+)$/.test(id);   // a tap on these: Designs on its card
 cardOn("[data-bedoplan]", id => id === "fin:master:110", () => { finWrite("master", { 110: null, 111: null, 112: null, 113: null, 114: null }); toast(`${roomName("master")}: as it is`); });
+function officeCard() {   // N405: [title, now, buttons, -, the tray]: the office's mini fridge, between the two seats
+  const p = koptPick(107), plan = koptPlan("bed3");
+  return ["Office: mini fridge", plan ? "None between the seats" : [p[1], p[4][1] ? upRange(...p[4]) : ""].filter(Boolean).join(" · "),
+    finButtons(!plan && ["None", { kopt: "107.none" }], "no fridge"), null, `<div class="r3d-fin">${koptTrays("bed3")}</div>`];
+}
