@@ -61,3 +61,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.54** (16 Dec 2026): The fresh lighting publishes after each change unless a newer change is already live
 - **V5.54** (16 Dec 2026): The fresh lighting publishes after each change unless a newer change is already live
 - **V5.55** (16 Dec 2026): Kitchen: handles in four shapes (bar, knob, cup, none) and the fronts' colours as vinyl wrap on the gloss doors
+- **V5.56** (16 Dec 2026): The kitchen has a Designs card: cook as now, on a 50 cm gas cooker, or with your own oven raised in a tall housing and a gas hob over pan drawers; the fridge can move into the larder

@@ -453,7 +453,7 @@ def _tester():
         for m, B in F["boxes"].items():
             if m in SOFT or m.startswith("shade"):
                 continue
-            L += [(q, f"{m} of {tags[t] if t >= 0 else 'the shell'}") for q, t in zip(B, F.get("bt", {}).get(m, [-1] * len(B)))]
+            L += [(q, f"{m} of {tags[t] if t >= 0 else 'the shell'}") for q, t in zip(B, F.get("bt", {}).get(m, [-1] * len(B))) if t < 0 or not tags[t].startswith("kopt.")]   # N395: not the kitchen's options
         solid[fk] = L
     fixed = {fk: [q for q, _n in L] for fk, L in solid.items()}
     for fk, F in e["floors"].items():                                   # N348: a hanging's cloth (the hall's tapestry, one profile) a face to lean on too

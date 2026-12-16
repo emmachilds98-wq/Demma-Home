@@ -1639,3 +1639,6 @@ def zones():
         out.insert(i, ctable_zone())
     return out
 SOURCES["etec"] = "Boilerguide: Alpha E-Tec Plus combi gas boiler, 712 × 440 × 268 mm (boilerguide.co.uk); the kitchen boiler's badge in the client's photo (30 Oct)"
+SOURCES["n395cook"] = ("The kitchen's cooking (N395, read 16 Dec 2026; options to look at): Currys, Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, "
+                       "black, 50 × 60 × 90 (currys.co.uk 10283615); Currys, Beko HIAW64225SX 58 cm gas hob, four burners; a built-in single oven "
+                       "59.5 × 59.5 × 56.8 in a 60 tall single oven housing (DIY Kitchens, B&Q); the costs rough, with a Gas Safe engineer's fit")

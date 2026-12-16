@@ -516,7 +516,8 @@ function finShades(hex) {
 }
 const finShort = nm => nm.replace(/^(Farrow & Ball|Little Greene|Dulux|Crown|Valspar)\s+/, "").replace(/\s+No\.\s*\d+$/, "").replace(/\s*\(RAL \d+\)$/, "");   // say less: the tray shows "Card Room Green"
 function finAt(hit) {   // a tap on a wall or a ceiling of the house: its room and side (as the palette's shader reads them)
-  const m = hit && hit.object && hit.object.material, hk = m && m.userData && m.userData.hk, tl = tileAt(hit) || koptAt(hit) || kitAt(hit) || bathAt(hit); if (tl) return tl;   // N225: the tiles; N224: the kitchen's units
+  const m = hit && hit.object && hit.object.material, hk = m && m.userData && m.userData.hk, tl = tileAt(hit) || koptAt(hit) || kitAt(hit) || bathAt(hit);
+  if (tl) return tl;   // N225: the tiles; N224: the kitchen's units
   if (hit && hit.object && hit.object.userData.finWall != null) return { room: hit.object.userData.finRoom, slot: hit.object.userData.finWall };   // N29: the wallpaper's wall
   if (hit && hit.object && hit.object.userData.finRoom) return { room: hit.object.userData.finRoom, slot: 5 };   // a floor laid by the tray
   if (hk && FIN_FLOOR_KEYS.has(hk) && finSetup() && hit.face && hit.face.normal.y > 0.7) {   // a room's floor (from above it)
@@ -605,6 +606,8 @@ const SLOTS = [
   { n: 92, name: "unit fronts", ok: (v, r, k) => kitOk(r, k, v), plan: "white", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitUps(add); } },   // N224
   { n: 93, name: "handles", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
+  { n: 100, name: "cooking", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitOptUps(add); } },   // N395
+  { n: 101, name: "the fridge", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply() },
   { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225
   { n: 96, name: "bath panel", ok: (v, r, k) => bathOk(r, k, v), plan: "white", apply: () => bathApply() },
@@ -857,7 +860,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 5) return finFloorCard(room);
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
-  if (KOPT[slot]) return koptCard();   // N396, N397: the kitchen's designs
+  if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",

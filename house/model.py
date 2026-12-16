@@ -1238,6 +1238,29 @@ def bar_stool(o, cx, cz, y, face, seat=65.0):
     _back(o, "black", face, cx, cz, [(-21, sy + 1), (-17, sy + 1), (-15, sy + 18), (-16, sy + 34), (-19, sy + 37), (-22, sy + 36), (-23, sy + 20)], 40)   # its back
 
 
+def fridge_freezer(o, x0, x1, z0, z1, face, Y):
+    """The fridge-freezer, from the photos of 30 Oct: the freezer door below (to about 80), the cream grip strip between the doors (their
+    handle), the fridge door above with the cream water dispenser left of its middle at about 98 to 126; the doors proud of the cabinet,
+    a dark kick at the floor. In the kitchen's gap, or (N395) in the larder. at(): along the front (from x0 / z0), d out of the front (- in)"""
+    def at(m, a0, a1, ya, yb, d0, d1):
+        if face == "-z":
+            o.box(m, x0 + a0, ya, z0 - d1, x0 + a1, yb, z0 - d0)
+        elif face == "+z":
+            o.box(m, x0 + a0, ya, z1 + d0, x0 + a1, yb, z1 + d1)
+        else:
+            o.box(m, x1 + d0, ya, z0 + a0, x1 + d1, yb, z0 + a1)
+    W_ = (x1 - x0) if face != "+x" else (z1 - z0); dc = 0.42 * W_     # the dispenser's middle
+    at("gloss", 1, W_ - 1, Y(2), Y(180), -59, -2.4)                   # the cabinet
+    at("black", 3, W_ - 3, Y(0), Y(2), -55, -4)                       # the kick and feet
+    at("gloss", 1.2, W_ - 1.2, Y(2), Y(80), -2.4, 0)                  # the freezer door
+    at("door_cream", 1.2, W_ - 1.2, Y(80.4), Y(84.6), -2.4, -1.2)     # the grip strip, set in
+    at("gloss", 1.2, W_ - 1.2, Y(85), Y(179.6), -2.4, 0)              # the fridge door
+    at("door_cream", dc - 7, dc + 7, Y(98), Y(126), 0, 0.4)           # the dispenser: its panel, the dark recess,
+    at("black", dc - 5, dc + 5, Y(102), Y(118), 0.4, 0.55)            # the paddle and the drip tray
+    at("door_cream", dc - 2, dc + 2, Y(108), Y(116), 0.55, 2.0)
+    at("door_cream", dc - 5, dc + 5, Y(98.6), Y(100), 0.4, 2.6)
+
+
 def kitchen(o):
     """v60: the kitchen as it is, from the client's photos (survey_data.KITCHEN): the L of units, the appliances, the worktop, the metro
     tiles, the wall units, the sink and tap, the breakfast bar and its chairs, the LED battens."""
@@ -1267,6 +1290,25 @@ def kitchen(o):
             o.box("khandle", c - 0.8, y - 5, z0 - 4.5, c + 0.8, y + 5, z0 - 1.8)
         else:
             o.box("khandle", x1 + 1.8, y - 5, c - 0.8, x1 + 4.5, y + 5, c + 0.8)
+    def unit(x0, x1, z0, z1, face, corner=False, pans=False):
+        # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395)
+        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(TOP - WT), z1 - 1)
+        for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
+            o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
+        # N198: a kickboard over the legs, set back 5 (the units on legs before)
+        if face == "+z":
+            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 - 5)
+        elif face == "-z":
+            o.box("kunit", x0 + 0.5, Y(0), z0 + 5, x1 - 0.5, Y(LEG), z1 - 1)
+        else:
+            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 - 5, Y(LEG), z1 - 0.5)
+        if corner:
+            return
+        # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
+        cuts = (LEG, 42.0, 64.0, TOP - WT) if pans else (LEG, 72.0, TOP - WT)
+        for ya, yb in zip(cuts, cuts[1:]):
+            front(face, x0, x1, z0, z1, Y(ya + 0.3), Y(yb - 0.3), "kunit", inset=0.8)
+            handle(face, x0, x1, z0, z1, Y(yb - 7 if pans else 79 if yb > 80 else 62))
     o.item("kitchen.units", "The kitchen units and appliances", "kitchen", src="client's photos + standard sizes (E)", data=("KITCHEN",), measure=False)
     for run in ("north", "east", "south"):
         for kind, a, b in K[run]:
@@ -1276,26 +1318,7 @@ def kitchen(o):
             else:
                 o.item("kitchen.units", "The kitchen units and appliances", "kitchen")
             if kind == "fridge":
-                # the photos of 30 Oct: the freezer door below (to about 80), the cream grip strip between the
-                # doors (their handle), the fridge door above with the cream water dispenser left of its middle at about 98 to 126; the
-                # doors proud of the cabinet, a dark kick at the floor. at(): along the front (from x0 / z0), d out of the front (- in)
-                def at(m, a0, a1, ya, yb, d0, d1):
-                    if face == "-z":
-                        o.box(m, x0 + a0, ya, z0 - d1, x0 + a1, yb, z0 - d0)
-                    elif face == "+z":
-                        o.box(m, x0 + a0, ya, z1 + d0, x0 + a1, yb, z1 + d1)
-                    else:
-                        o.box(m, x1 + d0, ya, z0 + a0, x1 + d1, yb, z0 + a1)
-                W_ = (x1 - x0) if face != "+x" else (z1 - z0); dc = 0.42 * W_     # the dispenser's middle
-                at("gloss", 1, W_ - 1, Y(2), Y(180), -59, -2.4)                   # the cabinet
-                at("black", 3, W_ - 3, Y(0), Y(2), -55, -4)                       # the kick and feet
-                at("gloss", 1.2, W_ - 1.2, Y(2), Y(80), -2.4, 0)                  # the freezer door
-                at("door_cream", 1.2, W_ - 1.2, Y(80.4), Y(84.6), -2.4, -1.2)     # the grip strip, set in
-                at("gloss", 1.2, W_ - 1.2, Y(85), Y(179.6), -2.4, 0)              # the fridge door
-                at("door_cream", dc - 7, dc + 7, Y(98), Y(126), 0, 0.4)           # the dispenser: its panel, the dark recess,
-                at("black", dc - 5, dc + 5, Y(102), Y(118), 0.4, 0.55)            # the paddle and the drip tray
-                at("door_cream", dc - 2, dc + 2, Y(108), Y(116), 0.55, 2.0)
-                at("door_cream", dc - 5, dc + 5, Y(98.6), Y(100), 0.4, 2.6)
+                fridge_freezer(o, x0, x1, z0, z1, face, Y)
                 continue
             if kind in ("washer", "dishwasher", "cooker"):
                 col = {"washer": "black_app", "dishwasher": "gloss", "cooker": "black_app"}[kind]
@@ -1323,24 +1346,7 @@ def kitchen(o):
                 if kind == "dishwasher":
                     front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3)
                 continue
-            # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles
-            o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(TOP - WT), z1 - 1)
-            for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
-                o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
-            # N198: a kickboard over the legs, set back 5 (the units on legs before)
-            if face == "+z":
-                o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 - 5)
-            elif face == "-z":
-                o.box("kunit", x0 + 0.5, Y(0), z0 + 5, x1 - 0.5, Y(LEG), z1 - 1)
-            else:
-                o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 - 5, Y(LEG), z1 - 0.5)
-            if kind == "corner":
-                continue
-            # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
-            front(face, x0, x1, z0, z1, Y(LEG + 0.3), Y(71.7), "kunit", inset=0.8)
-            front(face, x0, x1, z0, z1, Y(72.3), Y(TOP - WT - 0.3), "kunit", inset=0.8)
-            handle(face, x0, x1, z0, z1, Y(79))
-            handle(face, x0, x1, z0, z1, Y(62))
+            unit(x0, x1, z0, z1, face, corner=kind == "corner")
     # the worktops (black speckled) and the sink
     o.item("kitchen.worktop", "The worktops and sink", "kitchen", src="client's photos + E", data=("KITCHEN", "sink"), axis="x")
     SK = K["sink"]; (fx0, fx1), (bz0, bz1), bd = SK["x"], SK["bowl_z"], SK["deep"]
@@ -1408,6 +1414,7 @@ def kitchen(o):
     p_ = K["pipes"]                                                  # the pipes up the back corner, in the cupboards' 5 cm
     for i, dx in enumerate((0.0, 2.2)):
         o.box("pc_white", p_["x"][0] + dx, Y(TOP), p_["z"][0] + i * 1.2, p_["x"][0] + dx + 1.6, Y(CEIL), p_["z"][0] + i * 1.2 + 1.6)
+    o.item("kitchen.over_fridge", "The cupboard over the fridge", "kitchen", src="client (counted) + E", data=("KITCHEN", "wall_units"), measure=False)
     a, b = K["wall_units"]["over_fridge"]
     o.box("kunit", a, Y(185), 36.2 - 32, b, Y(220), 36.2)
     # the breakfast bar on chrome legs, two black chairs
@@ -1475,6 +1482,73 @@ def kitchen(o):
     o.item("kitchen.lights", "The LED battens", "kitchen", kind="light", src="client's photo", measure=False)
     for zc in D.BATTENS["z"]:
         o.box("led", D.BATTENS["x"][0], Y(CEIL - 5), zc - 3, D.BATTENS["x"][1], Y(CEIL - 1), zc + 3)
+    kitchen_cooking(o, K, Y, TOP, DEEP, unit, front)
+
+
+def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
+    """N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven
+    for inbetween a tall cabinet so its raised in the air too"): the cooking options, each its own piece (kopt.*), drawn off; the page
+    shows the one picked (22_kitchen.js KIT_COOK). The units' layout stays: the tall housing in the fridge's gap is the one change."""
+    O = K["options"]; (ca, cb), (fa, fb) = O["cooker_gap"], O["fridge_gap"]
+    def knob(x, y, z, r=1.9):                                        # a round knob on a +x face
+        o.prism("black_app", "x", x, x + 2.4, [(z + r * math.cos(t * math.pi / 8), y + r * math.sin(t * math.pi / 8)) for t in range(16)])
+    def burners(cx, cz, rs, y):                                      # gas burners: the cap on its crown, cast-iron supports over each
+        for (u, v), r in rs:
+            bx, bz = cx + u, cz + v
+            o.lathe("steel_dark", bx, y, bz, [(0, 0), (r + 1.2, 0), (r + 1.2, 0.8), (r, 1.4), (0, 1.4)])
+            o.lathe("black", bx, y + 1.4, bz, [(0, 0), (r * 0.7, 0), (r * 0.7, 0.8), (0, 1.0)])
+            for d in (-1, 1):                                        # its support: two bars each way, on four feet
+                o.box("black", bx - r - 3, y + 2.4, bz + d * (r * 0.55) - 0.5, bx + r + 3, y + 3.4, bz + d * (r * 0.55) + 0.5)
+                o.box("black", bx + d * (r * 0.55) - 0.5, y + 2.4, bz - r - 3, bx + d * (r * 0.55) + 0.5, y + 3.4, bz + r + 3)
+    # (b) a 50 cm freestanding gas cooker, twin cavity, black, in the cooker's gap (Currys: Hotpoint HDG5GCB, 50 × 60 × 90)
+    G = O["gas50"]; z0, z1, x1 = ca + 0.5, cb - 0.5, DEEP
+    o.item("kopt.cook.gas50", "A 50 cm gas cooker", "kitchen", kind="appliance", src=G["src"], measure=False)
+    o.box("black_app", 0.5, Y(0), z0, x1, Y(G["h"] - 1), z1)
+    o.box("black", x1 - 4, Y(0), z0 + 1, x1, Y(8), z1 - 1)                                    # the plinth, set in
+    front("+x", 0, x1, z0, z1, Y(9), Y(52), "glass_dark", inset=3.5)                         # the main oven's door
+    front("+x", 0, x1, z0, z1, Y(55), Y(77), "glass_dark", inset=3.5)                        # the grill's
+    for hy in (49.5, 74.5):                                          # their bar handles on stand-offs
+        o.box("chrome", x1 + 4, Y(hy), z0 + 6, x1 + 5.4, Y(hy + 1.4), z1 - 6)
+        for hz in (z0 + 7, z1 - 8):
+            o.box("chrome", x1 + 1.8, Y(hy + 0.2), hz, x1 + 4, Y(hy + 1.2), hz + 1)
+    front("+x", 0, x1, z0, z1, Y(79), Y(89), "black", inset=1.5)                             # the panel, its five knobs
+    for i in range(5):
+        knob(x1 + 1.8, Y(84), z0 + 7 + i * (z1 - z0 - 14) / 4)
+    o.box("black", 0.5, Y(G["h"] - 1), z0, x1, Y(G["h"]), z1)                                 # the hob's top
+    zm = (z0 + z1) / 2
+    burners(30, zm, [((-11, -11), 3.6), ((-11, 11), 4.6), ((11, -11), 4.6), ((11, 11), 3.0)], Y(G["h"]))
+    # (c) her own built-in single oven raised in a tall housing in the fridge's gap, the fridge to the larder
+    H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
+    o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
+    o.box("gloss", fa + 0.5, Y(12), zf0 + 1, fb - 0.5, Y(H["h"]), zf1)                        # the carcass, floor to the wall units' tops
+    o.box("kunit", fa + 0.5, Y(0), zf0 + 5, fb - 0.5, Y(12), zf1 - 1)                         # its plinth
+    (oy0, oy1) = H["oven_y"]
+    front("-z", fa, fb, zf0, zf1, Y(12.3), Y(oy0 - 0.3), "kunit", inset=0.8)                 # the cupboard under it
+    o.box("khandle", (fa + fb) / 2 - 5, Y(oy0 - 8.8), zf0 - 4.5, (fa + fb) / 2 + 5, Y(oy0 - 7.2), zf0 - 1.8)
+    front("-z", fa, fb, zf0, zf1, Y(oy1 + 0.3), Y(H["h"] - 0.3), "kunit", inset=0.8)         # the cupboard over it
+    o.box("khandle", (fa + fb) / 2 - 5, Y(oy1 + 6.2), zf0 - 4.5, (fa + fb) / 2 + 5, Y(oy1 + 7.8), zf0 - 1.8)
+    front("-z", fa, fb, zf0, zf1, Y(oy0), Y(oy1), "black_app", inset=0.6)                    # the oven: its fascia,
+    o.box("glass_dark", fa + 4, Y(oy0 + 3), zf0 - 2.2, fb - 4, Y(oy1 - 10), zf0 - 1.8)       # the door's glass,
+    o.box("glass_dark", (fa + fb) / 2 - 5, Y(oy1 - 6.5), zf0 - 2.2, (fa + fb) / 2 + 5, Y(oy1 - 3), zf0 - 1.8)   # the clock
+    for kx in (fa + 8, fb - 8):                                      # two knobs
+        o.prism("black", "z", zf0 - 4.0, zf0 - 1.8, [(kx + 1.8 * math.cos(t * math.pi / 8), Y(oy1 - 4.8) + 1.8 * math.sin(t * math.pi / 8)) for t in range(16)])
+    o.box("chrome", fa + 6, Y(oy1 - 9), zf0 - 5.4, fb - 6, Y(oy1 - 7.6), zf0 - 4)            # the door's bar handle on stand-offs
+    for hx in (fa + 7, fb - 8):
+        o.box("chrome", hx, Y(oy1 - 8.8), zf0 - 4, hx + 1, Y(oy1 - 7.8), zf0 - 1.8)
+    # and in the cooker's gap a gas hob over a pan-drawer unit
+    B = O["hob"]
+    o.item("kopt.cook.hob", "A gas hob over pan drawers", "kitchen", kind="appliance", src=B["src"], measure=False)
+    unit(0.0, DEEP, ca, cb, "+x", pans=True)
+    hw, hd = B["w"], B["d"]; hz0, hx0 = (ca + cb - hw) / 2, 4.0
+    o.box("black_app", hx0, Y(TOP), hz0, hx0 + hd, Y(TOP + 0.6), hz0 + hw)                   # the glass top
+    burners(hx0 + hd / 2 - 3, (ca + cb) / 2, [((-9, -13), 3.6), ((-9, 13), 4.6), ((9, -13), 4.6), ((9, 13), 3.0)], Y(TOP + 0.6))
+    for i in range(4):                                               # its knobs along the front
+        kz = hz0 + 9 + i * (hw - 18) / 3
+        o.lathe("black", hx0 + hd - 3.5, Y(TOP + 0.6), kz, [(0, 0), (1.9, 0), (1.9, 2.2), (0, 2.4)])
+    # the fridge to the larder leaves its gap: a unit to match the run's and the worktop over it (when the oven doesn't take it)
+    o.item("kopt.fridge.gap", "A unit where the fridge was", "kitchen", src=O["src_gap"], measure=False)
+    unit(fa, fb, zf0, zf1, "-z")
+    o.box("worktop", fa, Y(TOP - 3.8), zf0 - 2, fb, Y(TOP), zf1)
 
 
 def kitchen_options(o):
@@ -1545,54 +1619,64 @@ def kitchen_stores(o):
     st, cu = rs["lower_store"], rs["kitchen_cupboard"]
     # ---- the larder: shelves along its west wall (x0), past the door's swing, to the washer dryer's corner
     o.item("larder.shelves", "The larder shelves", "lower_store", src=L["src"], data=("LARDER", "shelves"), axis="z")
-    x0, (za, zb), dp, lv = st["x0"], L["shelves"]["z"], L["shelves"]["d"], L["shelves"]["levels"]
+    x0, dp, lv = st["x0"], L["shelves"]["d"], L["shelves"]["levels"]
     x1 = x0 + dp
-    for zu in (za, (za + zb) / 2 - 0.9, zb - 1.8):                   # three uprights
-        o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
-    for k, h in enumerate(lv):
-        o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
-        o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
-        top = Y(h + 1.8)
-        z = za + 4.0
-        while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
-            kind = (k * 3 + int(z)) % 5
-            xc = x0 + dp / 2
-            if k == len(lv) - 1:                                     # the top shelf: spare boxes
-                w = min(26.0, zb - 4 - z)
-                if w > 10:
-                    o.box("storebox", x0 + 3, top, z, x1 - 4, top + 22, z + w); o.box("birch", x0 + 2.6, top + 22, z - 0.4, x1 - 3.6, top + 23, z + w + 0.4)
-                z += w + 4; continue
-            if kind == 0:                                            # three jars, their lids
-                for j in range(3):
-                    if z + 9 > zb - 4: break
-                    o.lathe("jar", xc + (j - 1) * 0.0, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
-                    o.lathe("pine", xc, top + 16.5, z + 4.5, [(0, 0), (3.8, 0), (3.8, 2.4), (0, 2.4)])
-                    z += 10
-            elif kind == 1:                                          # a stack of tins
-                for j in range(2):
-                    if z + 8 > zb - 4: break
-                    for t in range(2):
-                        o.lathe("steel", xc, top + t * 11, z + 4, [(0, 0), (3.7, 0), (3.7, 10.8), (0, 10.8)])
-                        o.lathe("book%d" % ((j + t + k) % 6), xc, top + t * 11 + 1.5, z + 4, [(3.72, 0), (3.78, 0), (3.78, 7.5), (3.72, 7.5)])
-                    z += 9
-            elif kind == 2:                                          # cereal and pasta packets, face out
-                for j in range(2):
-                    if z + 8 > zb - 4: break
-                    o.box("book%d" % ((j + k) % 6), x0 + 6, top, z, x1 - 3, top + 26 - j * 4, z + 7); z += 8
-            elif kind == 3:                                          # bottles: oil, vinegar
-                for j in range(3):
-                    if z + 7 > zb - 4: break
-                    o.lathe("glass_dark" if j % 2 else "glass", xc, top, z + 3.5, [(0, 0), (3.2, 0), (3.2, 18), (1.2, 22), (1.1, 26), (0, 26)])
-                    z += 7.5
-            else:                                                    # a rattan basket
-                w = min(30.0, zb - 4 - z)
-                if w > 12:
-                    o.box("rattan", x0 + 3, top, z, x1 - 2, top + 14, z + w)
-                z += w + 3
-            z += 3
-    for k, zc in enumerate((za + 16, za + 52)):                     # under the shelves: the vegetable crates
-        o.box("pine", x0 + 3, Y(0), zc - 15, x1 - 3, Y(24), zc + 15)
-        o.box("book%d" % (k + 1), x0 + 5, Y(18), zc - 13, x1 - 5, Y(23), zc + 13)
+    def pantry(za, zb, crates=True):                                 # the shelves from za to zb along the wall, what's on them
+        for zu in (za, (za + zb) / 2 - 0.9, zb - 1.8):                   # three uprights
+            o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
+        for k, h in enumerate(lv):
+            o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
+            o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
+            top = Y(h + 1.8)
+            z = za + 4.0
+            while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
+                kind = (k * 3 + int(z)) % 5
+                xc = x0 + dp / 2
+                if k == len(lv) - 1:                                     # the top shelf: spare boxes
+                    w = min(26.0, zb - 4 - z)
+                    if w > 10:
+                        o.box("storebox", x0 + 3, top, z, x1 - 4, top + 22, z + w); o.box("birch", x0 + 2.6, top + 22, z - 0.4, x1 - 3.6, top + 23, z + w + 0.4)
+                    z += w + 4; continue
+                if kind == 0:                                            # three jars, their lids
+                    for j in range(3):
+                        if z + 9 > zb - 4: break
+                        o.lathe("jar", xc + (j - 1) * 0.0, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
+                        o.lathe("pine", xc, top + 16.5, z + 4.5, [(0, 0), (3.8, 0), (3.8, 2.4), (0, 2.4)])
+                        z += 10
+                elif kind == 1:                                          # a stack of tins
+                    for j in range(2):
+                        if z + 8 > zb - 4: break
+                        for t in range(2):
+                            o.lathe("steel", xc, top + t * 11, z + 4, [(0, 0), (3.7, 0), (3.7, 10.8), (0, 10.8)])
+                            o.lathe("book%d" % ((j + t + k) % 6), xc, top + t * 11 + 1.5, z + 4, [(3.72, 0), (3.78, 0), (3.78, 7.5), (3.72, 7.5)])
+                        z += 9
+                elif kind == 2:                                          # cereal and pasta packets, face out
+                    for j in range(2):
+                        if z + 8 > zb - 4: break
+                        o.box("book%d" % ((j + k) % 6), x0 + 6, top, z, x1 - 3, top + 26 - j * 4, z + 7); z += 8
+                elif kind == 3:                                          # bottles: oil, vinegar
+                    for j in range(3):
+                        if z + 7 > zb - 4: break
+                        o.lathe("glass_dark" if j % 2 else "glass", xc, top, z + 3.5, [(0, 0), (3.2, 0), (3.2, 18), (1.2, 22), (1.1, 26), (0, 26)])
+                        z += 7.5
+                else:                                                    # a rattan basket
+                    w = min(30.0, zb - 4 - z)
+                    if w > 12:
+                        o.box("rattan", x0 + 3, top, z, x1 - 2, top + 14, z + w)
+                    z += w + 3
+                z += 3
+        for k, zc in enumerate((za + 16, za + 52) if crates else ()):                     # under the shelves: the vegetable crates
+            o.box("pine", x0 + 3, Y(0), zc - 15, x1 - 3, Y(24), zc + 15)
+            o.box("book%d" % (k + 1), x0 + 5, Y(18), zc - 13, x1 - 5, Y(23), zc + 13)
+    pantry(*L["shelves"]["z"])
+    # N395: the fridge in the larder (22_kitchen.js KIT_FRIDGE): on its west wall past the door's swing, the shelves short of it
+    O = D.KITCHEN["options"]
+    o.item("kopt.fridge.larder", "The fridge-freezer in the larder", "lower_store", kind="appliance", src="client (16 Dec 2026: \"maybe to the larder\") + the fridge as drawn", measure=False)
+    fz0, fz1 = O["larder_fridge_z"]
+    fridge_freezer(o, x0, x0 + 60.0, fz0, fz1, "+x", Y)
+    o.box("bin_white", x0, Y(190), (fz0 + fz1) / 2 - 7, x0 + 1.2, Y(198.6), (fz0 + fz1) / 2 + 7)   # its socket over it (a new one)
+    o.item("kopt.fridge.shelves", "The larder shelves, short of the fridge", "lower_store", src=L["src"], measure=False)
+    pantry(*O["larder_shelves_z"], crates=False)
     # ---- the cupboard: a cleaning cupboard
     o.item("cupboard.shelves", "The cleaning cupboard's shelves", "kitchen_cupboard", src=L["src"], data=("LARDER", "cupboard"), axis="z")
     C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
