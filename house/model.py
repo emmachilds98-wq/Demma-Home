@@ -1343,15 +1343,48 @@ def kitchen(o):
             handle(face, x0, x1, z0, z1, Y(62))
     # the worktops (black speckled) and the sink
     o.item("kitchen.worktop", "The worktops and sink", "kitchen", src="client's photos + E", data=("KITCHEN", "sink"), axis="x")
-    o.box("worktop", 0, Y(TOP - WT), BACK, max(b for _, _, b in K["north"]), Y(TOP), BACK + DEEP + 2)   # to the run's end
+    SK = K["sink"]; (fx0, fx1), (bz0, bz1), bd = SK["x"], SK["bowl_z"], SK["deep"]
+    (b1a, b1b), (b2a, b2b) = SK["bowls"]
+    nx1 = max(b for _, _, b in K["north"])
+    o.box("worktop", 0, Y(TOP - WT), BACK, b1a, Y(TOP), BACK + DEEP + 2)            # the run's worktop round the bowls' cut-out
+    o.box("worktop", b2b, Y(TOP - WT), BACK, nx1, Y(TOP), BACK + DEEP + 2)
+    o.box("worktop", b1a, Y(TOP - WT), BACK, b2b, Y(TOP), BACK + bz0)
+    o.box("worktop", b1a, Y(TOP - WT), BACK + bz1, b2b, Y(TOP), BACK + DEEP + 2)
     o.box("worktop", 0, Y(TOP - WT), BACK, DEEP + 2, Y(TOP), 36.2)
     o.box("worktop", 0, Y(TOP - WT), 36.2 - DEEP - 2, 135, Y(TOP), 36.2)
-    s0, s1 = K["sink"]
-    o.box("steel", s0, Y(TOP), BACK + 8, s1, Y(TOP + 0.5), BACK + 50)
-    o.box("steel_dark", s0 + 4, Y(TOP + 0.2), BACK + 12, s1 - 4, Y(TOP + 0.6), BACK + 46)
-    o.lathe("chrome", (s0 + s1) / 2, Y(TOP + 0.6), BACK + 29, [(0, 0), (2.3, 0), (2.3, 0.2), (0, 0.2)])       # the plughole
-    o.lathe("steel", (s0 + s1) / 2, Y(TOP), BACK + 5.5, [(0, 0), (3.2, 0), (3.2, 2.2), (1.7, 3.2), (1.6, 37), (1.9, 38), (0, 38)])   # the spring tap, turned
-    o.box("steel", (s0 + s1) / 2 - 1.5, Y(TOP + 35), BACK + 4, (s0 + s1) / 2 + 1.5, Y(TOP + 38), BACK + 26)
+    # the client (16 Dec 2026): "add my real double sink to the kitchen with the drainer and spray nozzle adjustable tap": an inset
+    # stainless sink, two bowls over the sink unit where the sink was, its ribbed drainer over the washer (the photo's dish rack), the
+    # flange round them on the worktop
+    o.box("steel", fx0, Y(TOP), BACK + bz0 - 4, b1a, Y(TOP + 0.4), BACK + bz1 + 4)                  # the flange: the end, the back, the front
+    o.box("steel", b1a, Y(TOP), BACK + bz0 - 4, b2b, Y(TOP + 0.4), BACK + bz0)
+    o.box("steel", b1a, Y(TOP), BACK + bz1, b2b, Y(TOP + 0.4), BACK + bz1 + 4)
+    o.box("steel", b1b, Y(TOP - bd), BACK + bz0, b2a, Y(TOP + 0.4), BACK + bz1)                      # the bridge between the bowls
+    for xa, xb in SK["bowls"]:                                     # each bowl: its sides, its floor, the plug
+        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xa + 0.6, Y(TOP), BACK + bz1)
+        o.box("steel", xb - 0.6, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz1)
+        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz0 + 0.6)
+        o.box("steel", xa, Y(TOP - bd), BACK + bz1 - 0.6, xb, Y(TOP), BACK + bz1)
+        o.box("steel_dark", xa + 0.6, Y(TOP - bd), BACK + bz0 + 0.6, xb - 0.6, Y(TOP - bd + 0.4), BACK + bz1 - 0.6)
+        o.lathe("chrome", (xa + xb) / 2, Y(TOP - bd + 0.4), BACK + (bz0 + bz1) / 2, [(0, 0), (4.2, 0), (4.2, 0.2), (0, 0.3)])
+        o.lathe("steel_dark", (xa + xb) / 2, Y(TOP - bd + 0.5), BACK + (bz0 + bz1) / 2, [(0, 0), (2.4, 0), (2.4, 0.15), (0, 0.15)])
+    o.box("steel", b2b, Y(TOP), BACK + bz0 - 4, fx1, Y(TOP + 0.6), BACK + bz1 + 4)                  # the drainer, its ribs running to the bowl
+    for k in range(7):
+        zr = BACK + bz0 + 3 + k * (bz1 - bz0 - 6) / 6
+        o.box("steel_dark", b2b + 3, Y(TOP + 0.6), zr - 0.4, fx1 - 4, Y(TOP + 0.75), zr + 0.4)
+    # the tap: a spring pull-down mixer between the bowls, its spray head docked on the arm (pulls out, turns, spray or stream)
+    o.item("kitchen.tap", "The pull-out spray tap", "kitchen", kind="fitting", src="client (16 Dec 2026) + E (a spring pull-down mixer, 45 tall, 22 reach)", measure=False)
+    tx, tz = (b1b + b2a) / 2, BACK + bz0 - 2.2
+    o.lathe("chrome", tx, Y(TOP + 0.4), tz, [(0, 0), (3.0, 0), (3.0, 1.2), (2.4, 2.0), (2.2, 14), (1.6, 15), (1.5, 18), (0, 18)])   # the body
+    o.box("chrome", tx - 0.6, Y(TOP + 10), tz - 1.0, tx + 9.0, Y(TOP + 11.4), tz + 1.0)                                       # the mixer's lever
+    for k in range(16):                                              # the spring up to the arm
+        o.lathe("chrome", tx, Y(TOP + 17 + k * 1.45), tz, [(1.0, 0), (2.4, 0), (2.4, 0.7), (1.0, 0.7)])
+    o.tube("chrome", "y", Y(TOP + 17), Y(TOP + 42), tx, tz, 0.8, 10)                                         # the hose inside it
+    o.tube("chrome", "z", tz - 1.5, tz + 21.0, tx, Y(TOP + 42.5), 1.0, 10)                                    # the arm over to the bowl
+    o.lathe("chrome", tx, Y(TOP + 39.5), tz + 21.0, [(0, 0), (2.4, 0), (2.4, 3.2), (1.6, 4.2), (0, 4.2)])     # the dock and the head
+    o.lathe("chrome", tx, Y(TOP + 31.5), tz + 21.0, [(0, 0), (2.6, 0), (2.6, 8.0), (2.0, 8.4), (0, 8.4)])
+    o.lathe("steel_dark", tx, Y(TOP + 31.3), tz + 21.0, [(0, 0), (2.2, 0), (2.2, 0.3), (0, 0.3)])             # its spray face
+    o.box("steel_dark", tx - 0.5, Y(TOP + 36), tz + 23.5, tx + 0.5, Y(TOP + 38), tz + 23.7)                 # the spray / stream button
+    o.item("kitchen.worktop", "The worktops and sink", "kitchen")
     # the metro tiles: worktop to the wall units on the east and front walls, to the ceiling behind the cooker
     o.item("kitchen.tiles", "The metro tiles", "kitchen", kind="finish", src="client's photos", measure=False)
     o.box("metro", 0, Y(TOP), BACK + DEEP, 0.8, Y(145), 36.2)
@@ -1442,6 +1475,91 @@ def kitchen(o):
     o.item("kitchen.lights", "The LED battens", "kitchen", kind="light", src="client's photo", measure=False)
     for zc in D.BATTENS["z"]:
         o.box("led", D.BATTENS["x"][0], Y(CEIL - 5), zc - 3, D.BATTENS["x"][1], Y(CEIL - 1), zc + 3)
+
+
+def kitchen_stores(o):
+    """The client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and
+    need design also": both doors swing (DOOR_LEAF), and inside, survey_data.LARDER: the larder (the store off the kitchen's nook) a
+    walk-in pantry, birch ply shelves on its kitchen-side wall past the door's swing, the washer dryer's corner kept; the cupboard a
+    cleaning cupboard, shelves on its far wall, the stick vacuum, mop and broom, the ironing board on its side."""
+    L, y0 = D.LARDER, FLOOR_Y["lower"]
+    Y = lambda h: y0 + h
+    rs = {r["id"]: r for r in rooms("lower")}
+    st, cu = rs["lower_store"], rs["kitchen_cupboard"]
+    # ---- the larder: shelves along its west wall (x0), past the door's swing, to the washer dryer's corner
+    o.item("larder.shelves", "The larder shelves", "lower_store", src=L["src"], data=("LARDER", "shelves"), axis="z")
+    x0, (za, zb), dp, lv = st["x0"], L["shelves"]["z"], L["shelves"]["d"], L["shelves"]["levels"]
+    x1 = x0 + dp
+    for zu in (za, (za + zb) / 2 - 0.9, zb - 1.8):                   # three uprights
+        o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
+    for k, h in enumerate(lv):
+        o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
+        o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
+        top = Y(h + 1.8)
+        z = za + 4.0
+        while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
+            kind = (k * 3 + int(z)) % 5
+            xc = x0 + dp / 2
+            if k == len(lv) - 1:                                     # the top shelf: spare boxes
+                w = min(26.0, zb - 4 - z)
+                if w > 10:
+                    o.box("storebox", x0 + 3, top, z, x1 - 4, top + 22, z + w); o.box("birch", x0 + 2.6, top + 22, z - 0.4, x1 - 3.6, top + 23, z + w + 0.4)
+                z += w + 4; continue
+            if kind == 0:                                            # three jars, their lids
+                for j in range(3):
+                    if z + 9 > zb - 4: break
+                    o.lathe("jar", xc + (j - 1) * 0.0, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
+                    o.lathe("pine", xc, top + 16.5, z + 4.5, [(0, 0), (3.8, 0), (3.8, 2.4), (0, 2.4)])
+                    z += 10
+            elif kind == 1:                                          # a stack of tins
+                for j in range(2):
+                    if z + 8 > zb - 4: break
+                    for t in range(2):
+                        o.lathe("steel", xc, top + t * 11, z + 4, [(0, 0), (3.7, 0), (3.7, 10.8), (0, 10.8)])
+                        o.lathe("book%d" % ((j + t + k) % 6), xc, top + t * 11 + 1.5, z + 4, [(3.72, 0), (3.78, 0), (3.78, 7.5), (3.72, 7.5)])
+                    z += 9
+            elif kind == 2:                                          # cereal and pasta packets, face out
+                for j in range(2):
+                    if z + 8 > zb - 4: break
+                    o.box("book%d" % ((j + k) % 6), x0 + 6, top, z, x1 - 3, top + 26 - j * 4, z + 7); z += 8
+            elif kind == 3:                                          # bottles: oil, vinegar
+                for j in range(3):
+                    if z + 7 > zb - 4: break
+                    o.lathe("glass_dark" if j % 2 else "glass", xc, top, z + 3.5, [(0, 0), (3.2, 0), (3.2, 18), (1.2, 22), (1.1, 26), (0, 26)])
+                    z += 7.5
+            else:                                                    # a rattan basket
+                w = min(30.0, zb - 4 - z)
+                if w > 12:
+                    o.box("rattan", x0 + 3, top, z, x1 - 2, top + 14, z + w)
+                z += w + 3
+            z += 3
+    for k, zc in enumerate((za + 16, za + 52)):                     # under the shelves: the vegetable crates
+        o.box("pine", x0 + 3, Y(0), zc - 15, x1 - 3, Y(24), zc + 15)
+        o.box("book%d" % (k + 1), x0 + 5, Y(18), zc - 13, x1 - 5, Y(23), zc + 13)
+    # ---- the cupboard: a cleaning cupboard
+    o.item("cupboard.shelves", "The cleaning cupboard's shelves", "kitchen_cupboard", src=L["src"], data=("LARDER", "cupboard"), axis="z")
+    C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
+    for h in C["levels"]:
+        o.box("birch", cx0, Y(h), cz0, cx1, Y(h + 1.8), cz1)
+        for bx in (cz0 + 3, cz0 + 21, cz0 + 40):                     # boxes, a roll pack, bottles
+            o.box("storebox", cx0 + 3, Y(h + 1.8), bx, cx1 - 4, Y(h + 17), bx + 16)
+    for zb_ in (cz0 + 1, cz1 - 2.6):                                  # its battens
+        o.box("pine", cx0, Y(C["levels"][0] - 3), zb_, cx1, Y(C["levels"][0]), zb_ + 1.6)
+    # the stick vacuum on its dock on the north side, the mop and broom by it, the bucket under
+    vz, vx = cz0 + 9, cx1 + 14
+    o.box("black", vx - 3, Y(95), cz0, vx + 3, Y(112), cz0 + 2.5)                        # the dock on the wall
+    o.tube("steel", "y", Y(8), Y(98), vx, vz, 1.6, 10)                                   # the wand
+    o.box("pc_white", vx - 4, Y(98), vz - 6, vx + 4, Y(122), vz + 6); o.box("glass_dark", vx - 3, Y(100), vz + 6, vx + 3, Y(112), vz + 6.4)
+    o.box("black", vx - 13, Y(0), vz - 4, vx + 13, Y(6), vz + 5)                          # its floor head
+    for k, mx in enumerate((cx1 + 34, cx1 + 42)):                                         # the mop and the broom on clips
+        o.tube("pine", "y", Y(8 if k else 14), Y(128), mx, cz0 + 3, 1.2, 8)
+        o.box("black", mx - 2, Y(110), cz0, mx + 2, Y(113), cz0 + 4.5)
+        if k: o.box("black", mx - 13, Y(0), cz0 + 1, mx + 13, Y(8), cz0 + 6)
+        else: o.lathe("cloth4", mx, Y(0), cz0 + 5, [(0, 0), (6, 0), (4.5, 14), (0, 14)])
+    o.lathe("pnt_grey", cx0 + 16, Y(0), (cz0 + cz1) / 2, [(0, 0), (12.5, 0), (14, 26), (13.4, 27), (0, 27)])   # the mop bucket
+    # the ironing board on its end against the south side
+    o.box("cloth1", cx1 + 8, Y(4), cz1 - 4.2, cx1 + 46, Y(126), cz1 - 2.4)
+    o.box("steel", cx1 + 12, Y(8), cz1 - 5.4, cx1 + 14, Y(116), cz1 - 4.2); o.box("steel", cx1 + 40, Y(8), cz1 - 5.4, cx1 + 42, Y(116), cz1 - 4.2)
 
 
 def chalk_doors(o, floor):
@@ -2082,7 +2200,7 @@ def bathroom(o):
 SKIRT_ROOMS = {"hall", "landing", "landing_top", "bed3", "master", "master_b", "master_1", "bed2", "bed2_1", "bathroom", "bathroom_1", "kitchen", "kitchen_1", "kitchen_2", "wc", "lower_landing"}
 SKIRT_H, SKIRT_T = 10.0, 1.5                                       # E: a 94 mm torus skirting
 DOOR_LEAF = {"wc_door": "door_leaf", "bath_door": "door_leaf", "bed2_door": "door_leaf",
-             "master_door": "door_leaf", "bed3_door": "door_leaf"}   # the client: the bathroom's is white too (the wood was an old photo)
+             "master_door": "door_leaf", "bed3_door": "door_leaf", "store_door": "chalk", "cupboard_door": "chalk"}   # the client: the bathroom's is white too (the wood was an old photo)
 # the kitchen's door frame stands empty (photo_kitchen_from_door_25oct, _wide_ and _bar_boiler_30oct: no leaf either way, a
 # hinge's plate on its frame; one opening in would stand over the bar or across the switch, one opening out across the stairs' foot)
 
@@ -2304,6 +2422,10 @@ def door_leaves(o, floor):
             hinges(p, "z", H["hinge"] + H["u"] * 0.4, L - 1.75, L + 1.75, y)
             for s_ in (-1, 1):
                 lever(p, "z", L + s_ * 1.75, s_, lat, hy + 1, -H["u"])
+        if d["id"] == "cupboard_door":                               # its two vents, both faces (the photo)
+            for ya, yb in ((22, 58), (160, 180)):
+                for s_ in (-1, 1):
+                    p.box("grille", L + s_ * 1.75, y + ya, a + 14, L + s_ * 2.6, y + yb, b - 14)
         if m == "door_leaf":                                         # cottage doors (the landing photos): six boards, five V-joints a face
             for k in range(1, 6):
                 c = a + (b - a) * k / 6
@@ -3007,7 +3129,7 @@ def build():
         steps = [lambda: walls_for(o, floor, rs, ds, y, y + CEIL), lambda: outer_walls(o, floor), lambda: floors_and_fittings(o, floor, rs),
                  lambda: skirting(o, floor, rs), lambda: door_leaves(o, floor)]
         if floor == "lower":
-            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: wc(o)]
+            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_stores(o), lambda: wc(o)]
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o)]
         if floor == "lower":

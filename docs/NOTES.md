@@ -22,7 +22,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **Python:** `pip install -r media-wall/requirements.txt` (it pins `playwright==1.63.0` to match the browser in `/opt/pw-browsers`;
   set `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers`). Test scripts use `localcdn.route(pg)` and `pw.launch(p, pw.GL)` from `media-wall/src`.
 - **Speed of a run:** the full `tools/checks.py` takes over 10 minutes here: run it in the background. CI takes about 35 minutes (8 of them the bake, when it runs).
-- **Merge to live (N396, 16 Dec):** main publishes in about 2 to 3 minutes with the newest kept bake (a changed shell takes the mean bounce), then the `bake` job bakes afresh (about 5 minutes) and `deploy-baked` publishes again. The speed budget (`sizes`) only warns on main: an overrun blocked every deploy from 13 to 16 Dec. A red bake or `sizes` on main never takes the site down; fix it from the log.
+- **Merge to live (N399, 16 Dec):** main publishes in about 2 to 3 minutes with the newest kept bake (a changed shell takes the mean bounce), then the `bake` job bakes afresh (about 5 minutes) and `deploy-baked` publishes again. The speed budget (`sizes`) only warns on main: an overrun blocked every deploy from 13 to 16 Dec. A red bake or `sizes` on main never takes the site down; fix it from the log.
 - **Software graphics:** headless Chromium draws with SwiftShader, 0.25–3 s a frame, and has no `KHR_parallel_shader_compile` (the
   iPhone's Safari has it since 14.5). Frame times mean nothing; count shaders, uploads and draws a frame. Key tests count frames, not sleeps;
   to test frame-time logic, fake the rAF timestamp (+30 ms a frame) in an init script.
@@ -185,6 +185,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   N176 (V4.7): `checks.py` `lean` now watches for it. A comment-only trim is proved by esbuild: the joined parts minified (`--minify-whitespace
   --minify-syntax`) before and after must be byte-identical; a one-line comment goes at the end of the line it explains.
 
+- **Ceilings not yellow (16 Dec, Emma: "the lighting keeps making ceilings appear yellow"):** the house's ceilings and slopes (`finPatch`, finKind 1) keep the light's brightness but 80% of its tint is taken out at `opaque_fragment` (warm bulbs, the bake's floor bounce, the hemi's brown ground), so a ceiling reads as its chosen colour; walls and floors keep the warmth. Don't warm the ceilings back through the lights.
 - **A room's light (N80):** `applyLight` zeroes every light but the fill in a room of the house; it must leave the house's own (`userData.houseLight`) and the sun alone, as `placeRoomLights` runs before it, not after (a second change of a light left rooms lit by the fill alone). To compare a room with the living room, shoot both and take the mean grey (about 150 is the living room's by day).
 - **A material that's lost (N82):** a key with no row in `model.MATS` draws as `mat3`'s grey `#cccccc`, matt, with no error. A `# note` mid-line in that dict once dropped three (V3.14 to V3.32). To check: every quoted first argument of `o.box`/`o.prism`/... in `model.py` against `model.MATS`; a raycast in the page shows `material.color` `cccccc`.
 - **One light (N63):** to compare rooms' light, shoot each view (`R3D.set({view, tod, quality})`, 3.5 s) at 640 × 400 with the UI hidden

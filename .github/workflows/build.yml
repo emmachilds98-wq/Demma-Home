@@ -10,7 +10,7 @@
 #   browser  the front door (site), the customisation (features, N257), the PC's walk (hitch), the media wall's page (page) and the
 #            taps (taps-1280, taps-390: a width a machine, N338), side by side, each on a machine of its own; skipped when only documents changed (docs/, *.md); hitch only when
 #            the 3D, the house or the speed budget changed (N258).
-# N396: the site publishes before the bake (the newest kept bake in it); the bake job bakes afresh and publishes again.
+# N399: the site publishes before the bake (the newest kept bake in it); the bake job bakes afresh and publishes again.
 # N258: one setup for every job (.github/actions/setup); the build fails if three.js fell back to the CDN; the bake is keyed on the
 # code without its comments.
 name: Build, check and publish
@@ -116,7 +116,7 @@ jobs:
           PY
           )
           echo "key=bake-$( (sha1sum < _site/data/house.json; echo "$js $py") | sha1sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
-      # N396 (Emma, 16 Dec: "can we get things done and to be on live faster"): the bake (4 of the build's 6 minutes) no longer holds
+      # N399 (Emma, 16 Dec: "can we get things done and to be on live faster"): the bake (4 of the build's 6 minutes) no longer holds
       # the site back. A house that changed takes the newest bake kept (the page matches each shell by its material, corners and place,
       # so an unchanged room keeps its light and a changed one the mean bounce, 20_4 bakeUV), the site publishes in about two minutes,
       # and the bake job below bakes afresh and publishes again a few minutes later
@@ -162,6 +162,8 @@ jobs:
             _site/media-wall/out/*.pdf
             _site/house/out/*.pdf
           retention-days: 30
+      - run: echo "${{ github.sha }}" > _site/commit.txt   # the deploy compares the live site's merge with its own
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
@@ -203,7 +205,7 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
-  bake:   # N396: the light baked afresh when the house or its build changed, after the site has gone live; on main published again
+  bake:   # N399: the light baked afresh when the house or its build changed, after the site has gone live; on main published again
     needs: build
     if: needs.build.outputs.bake == 'stale'
     runs-on: ubuntu-24.04
@@ -259,26 +261,38 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
-    concurrency:   # one deploy at a time, in order; a run whose merge is no longer main's newest doesn't publish over a newer one
+    concurrency:   # one deploy at a time; a run doesn't publish over a newer merge that's already live
       group: pages
       cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Still main's newest merge?
+      # 16 Dec 2026 (Emma: "still seeing v5.38"): this used to publish only main's newest merge; with merges minutes apart and a build
+      # of about 9, every run found a newer one and none published for three days. Now a run publishes unless the live site is
+      # already at this merge or past it
+      - name: Is the live site older than this merge?
         id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
-          echo "go=$([ "$head" = "${{ github.sha }}" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"; echo "main is at $head, this run ${{ github.sha }}"
+          live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true)
+          go=true
+          if [ "$live" = "${{ github.sha }}" ]; then go=false
+          elif [ -n "$live" ]; then
+            st=$(gh api "repos/${{ github.repository }}/compare/${{ github.sha }}...$live" --jq .status || echo unknown)
+            [ "$st" = "ahead" ] && go=false   # the live merge comes after this one
+          fi
+          echo "live ${live:-unknown}, this run ${{ github.sha }}, publish $go"; echo "go=$go" >> "$GITHUB_OUTPUT"
       - id: deploy
         if: steps.newest.outputs.go == 'true'
         uses: actions/deploy-pages@v5
 
-  deploy-baked:   # N396: the fresh bake published (the site went live without waiting for it)
+  deploy-baked:   # N399: the fresh bake published (the site went live without waiting for it)
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.bake.outputs.go == 'true'
     needs: [bake, deploy]
     runs-on: ubuntu-24.04

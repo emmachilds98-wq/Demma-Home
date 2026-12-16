@@ -49,13 +49,19 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
           dict(id="next_evergreen", kind="broadleaf", x=640.0, y=-260.0, z=-2380.0, h=750.0, spread=620.0, stems=2, r=12.0, leaf=60.0, cards=1300, dark=True,
                src="B: the view photo, next door's end (E)")]
 
+# THE BACK GARDEN'S DEPTH, the one value to change when the client measures: the back wall to the far fence (cm). The client,
+# 16 Dec 2026: "width is great but it seems too long right now the back of the garden is probably infront of where the trees are
+# now by 30cm": the far fence 30 in front of the nearest tree's trunk (the conifer, 1900 out), so the trees stand just past it (was
+# 25 m, the client's 24 Oct guess). Everything else follows it: the fences, the ground, the walk, Measure's row.
+GARDEN_DEPTH = 1870.0
+
 # the back garden's ground, from the back photo, the summer photo from the dormer and the view photos (E, sized against the
 # house's openings and the garden's width; x as the house's: the east fence at -12, the west at 479). Looking out, from the west fence:
 # a planted border (the cordyline, two red-tipped shrubs, muscari and primroses), the concrete path from the back door to the trees, a
 # strip of muscari along its lawn side, the lawn to the trees at about 17 m, leaf litter under them to the far fence; a narrow bed along
 # the east fence. A wider concrete pad joins the back door to the path. The west fence is low by the house (the view photos), close-board
 # beyond; the east one lower all along (the client's photos, HOUSE.md)
-BACK_GARDEN = dict(x=(-12.0, 479.0), length=2500.0, lawn_end=1700.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
+BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1700.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
                    pad=dict(x0=218.0, d=90.0), fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
                    src="B: the back photo (photo_house_rear_24oct.jpg), the summer photo and the view photos, sized against the house (E)")
 
@@ -156,7 +162,10 @@ KITCHEN = dict(
     east=[("corner", -309, -249), ("unit_dd", -249, -204), ("cooker", -204, -154),                          # the client: "only one cabinet there"
           ("unit_dd", -154, -84), ("unit_dd", -84, -14), ("corner", -14, 36)],                               # fronts face west
     south=[("unit_dd", 60, 97.5), ("unit_dd", 97.5, 135), ("fridge", 135, 190)],                              # fronts face north
-    sink=(111, 159), tiles_to_ceiling=(-214, -154),
+    # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset double-bowl sink with a drainer (E: 116 × 48,
+    # bowls 34 × 40 × 18 on a 4 bridge, from the dishwasher's end as the single bowl was, the drainer over the washer, all under the
+    # window); its x, and z from the back wall
+    sink=dict(x=(102.0, 220.0), bowls=((105.0, 139.0), (143.0, 177.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
     # the client: "two wall cupboards to the left of the oven ... pretty much flush with the wall bar around 5cm for where pipes run
     # up the corner", "3 cabinets on the wall to the right of the oven then 3 small cabinets on the right wall towards the fridge":
     # (from, to, doors)
@@ -173,7 +182,13 @@ KITCHEN = dict(
     # flat on the wall about 9 out of the back corner (its flue elbow runs across into that wall)
     boiler=dict(z=(-300.0, -256.0), y=(140.0, 211.2), d=26.8), radiator=dict(z=(-264.0, -174.0), y=(15.0, 75.0)),
     src="client's photos (positions) + standard sizes (E)")
-CHALK_DOORS = ["store_door", "cupboard_door", "airing_door"]
+# the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and need
+# design also" (model.kitchen_stores). The larder (the store off the nook): birch ply shelves 30 deep on its kitchen-side wall, from past
+# the door's swing (it opens in, hinged on the stairs' side) to the washer dryer's corner (60 kept, HOUSE.md), five levels; the cupboard
+# (100 deep from its door, 60 wide): shelves 30 deep on its far wall at 120, 150 and 180, the cleaning things in front. E: standard sizes
+LARDER = dict(shelves=dict(z=(100.0, 201.0), d=30.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
+              cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 Dec 2026: designed) + E (standard pantry shelving)")
+CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
 # back); the stores either side are the bin cupboards (white doors into the porch). Bins (E): a 240 L wheelie bin 58 × 74 × 107 (EN 840),
@@ -459,7 +474,11 @@ BATH_DOOR_GAP = 15.0
 STORE_TO_STAIRS = True
 # the client (a picture from inside the WC): "door opens into the bathroom towards the outside wall": hinged at its outside-wall end (b)
 DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
-             "store_w": dict(hinge="a", side=-1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
+             "store_w": dict(hinge="a", side=-1),
+             # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
+             # their chalkboard doors on hinges (photo_kitchen_cubby_doors_25oct: the store's lever on its left, so hinged on the right and
+             # in; the cupboard's knob by the corner, hinged at its far end and out into the nook, clear of the store's)
+             "store_door": dict(hinge="b", side=1), "cupboard_door": dict(hinge="a", side=1), "store_e": dict(hinge="a", side=1), "hall_porch": dict(hinge="b", side=-1)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
 HEAD_CAP = {"bed2_door": "landing"}

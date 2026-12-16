@@ -266,7 +266,7 @@ function buildHouse() {
   box(ge, ge1, B0, dr - 2, zf + 750, zf + 1250, "#5b5b5e");          // the road
   if (H3) { box(ge, ge1, -275, B0, zf, zf + 1250, "#6e5b45"); box(-120, -28, -275, B0, 100, zf, "#6e5b45"); }   // the ground the street stands on
   label(["The front garden", "the drive, the lawn · sizes to come"], (gx0 + hx1) / 2, 120, zf + 280);
-  label(["The back garden", "about 25 m"], 240, -260 + 160, -309 - 900);
+  label(["The back garden", `about ${Math.round(((R.GARDEN && R.GARDEN.length) || 2500) / 10) / 10} m`], 240, -260 + 160, -309 - 900);
   /* the alley down the east side between the two end walls (ours at -28, next door's at -125): level from the street, then
      stairs down to the garden's level, the gate at the bottom. Rough until measured */
   const ax0 = H3 ? -120 : -115, ax1 = H3 ? -28 : -15, zb = R.WINDOW_Z - 30, zTop = 100, zBot = -180, N = 13, yTop = dr;
@@ -329,6 +329,7 @@ function bakeApply() {
 function bakeUV(root) {   // each shell under root found by its material, its corners and where they are (bake.py's key), not by order
   const j = BAKE.use, v = new THREE.Vector3();
   root.traverse(m => { if (!m.isMesh || m.isInstancedMesh || Array.isArray(m.material) || !m.material.userData) return;
+    if (m.material.userData.hk === "stairpaint") return;   // the stair wall lit as the living room's own walls (unbaked), one colour up the stairs
     const g = m.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count, k0 = (m.material.userData.hk || "") + ":" + n; if (!BAKE.pre.has(k0)) return;
     let sx = 0; for (let c = 0; c < n; c++) { v.fromBufferAttribute(P, I ? I.getX(c) : c).applyMatrix4(m.matrixWorld); sx += v.x + 2 * v.y + 3 * v.z; }
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
