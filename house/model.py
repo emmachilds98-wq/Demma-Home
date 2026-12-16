@@ -2989,28 +2989,32 @@ def radiator(o, axis, wall, out, a0, a1, y0, y1):
         put("chrome", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
 
 
-def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
-    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor: a vertical column radiator, two rows
-    of round tubes joined at the top and bottom, on two brackets, a black valve each end. axis, wall and out as radiator()."""
+def bar_radiator(o, axis, wall, out, a0, a1, y0, y1):
+    """N401/N411, the client (16 Dec 2026): the bathroom's is a tall black radiator; then "raise the bathroom radiator, give it horizontal
+    bars and make it come to just below height as the mirror": horizontal round bars, two rows deep, between two upright side headers,
+    on two brackets, a black valve under each header and its pipe down to the floor. axis, wall and out as radiator()."""
     def put(m, p0, p1, d0, d1, ya, yb):
         if axis == "x":
             o.box(m, p0, ya, wall + out * d0, p1, yb, wall + out * d1)
         else:
             o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
-    ring = lambda u, v, r, n=10: [(u + r * math.cos(i * 2 * math.pi / n), v + r * math.sin(i * 2 * math.pi / n)) for i in range(n)]
-    n = max(4, int((a1 - a0) / 4.5))
-    for k in range(n):                                             # the columns, two rows deep
-        p = a0 + (a1 - a0) * (k + 0.5) / n
+    yf = FLOOR_Y["first"]
+    for p in (a0 + 1.8, a1 - 1.8):                                 # the side headers, upright
+        cx, cz = (p, wall + out * 6.25) if axis == "x" else (wall + out * 6.25, p)
+        hx, hz = (1.8, 3.0) if axis == "x" else (3.0, 1.8)
+        o.box("black", cx - hx, y0, cz - hz, cx + hx, y1, cz + hz)
+    n = max(6, int((y1 - y0 - 2) / 5.0))
+    for k in range(n):                                             # the bars, every 5 or so, two rows deep
+        yy = y0 + 2.5 + (y1 - y0 - 5) * k / (n - 1)
         for d in (4.5, 8.0):
-            cx, cz = (p, wall + out * d) if axis == "x" else (wall + out * d, p)
-            o.lathe("black", cx, y0 + 1, cz, [(0, 0), (1.4, 0), (1.4, y1 - y0 - 2), (0, y1 - y0 - 2)])
-    put("black", a0, a1, 3.2, 9.3, y0, y0 + 2.5)                       # the bottom and top headers
-    put("black", a0, a1, 3.2, 9.3, y1 - 2.5, y1)
+            o.prism("black", axis, a0 + 3.6, a1 - 3.6, [(wall + out * d + 1.2 * math.cos(k * math.pi / 2 + math.pi / 4), yy + 1.2 * math.sin(k * math.pi / 2 + math.pi / 4)) for k in range(4)])
     for yy in (y0 + 15, y1 - 15):                                  # the brackets
         for p in (a0 + 4, a1 - 5):
             put("black", p, p + 1, 0.0, 3.5, yy, yy + 1.5)
-    for p in (a0 - 4, a1 + 1):                                     # the valves
-        put("black", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
+    for p in (a0 + 1.8, a1 - 1.8):                                 # the valves under the headers, their pipes down to the floor
+        put("black", p - 1.5, p + 1.5, 4.75, 7.75, y0 - 6, y0)
+        cx, cz = (p, wall + out * 6.25) if axis == "x" else (wall + out * 6.25, p)
+        o.box("black", cx - 0.8, yf, cz - 0.8, cx + 0.8, y0 - 6, cz + 0.8)
 
 
 def thresholds(o, floor):
@@ -3060,7 +3064,7 @@ def radiators(o, floor):
     for key, name, room, wall, out in want:
         r = R[key]; ax = r["axis"]; a0, a1 = r["x" if ax == "x" else "z"]
         o.item(f"{room}.radiator", name, room, kind="radiator", src=R["src"], data=("RADIATORS", key), axis=ax)
-        (column_radiator if key == "bathroom" else radiator)(o, ax, wall, out, a0, a1, y + r["y"][0], y + r["y"][1])
+        (bar_radiator if key == "bathroom" else radiator)(o, ax, wall, out, a0, a1, y + r["y"][0], y + r["y"][1])
         o.end()
 
 

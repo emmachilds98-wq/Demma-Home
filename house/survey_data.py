@@ -501,6 +501,10 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
+             # 16 Dec 2026 (N441), the client: "bathroom also needs adjusting so sink doesnt get hit by door ... possible just door
+             # frame size, it fits there right now": the WC door (plan pixels 390.8-448.9) swung 14 into its basin by the door; its frame
+             # to the outside wall (10 off it, the hinge end) and 48 wide (E: a 460 leaf), so its sweep clears the basin and the radiator
+             "wc_door": (408.0, 456.0),
              "bath_door": (290.2, 358.2)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
@@ -656,6 +660,8 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
                  wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
-                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
-                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
+                 # is roughly 1.2m tall maybe": a tall black radiator, 120 high (width E until her photos). N440, the same day: "raise the
+                 # bathroom radiator, give it horizontal bars and make it come to just below height as the mirror": its top 3 under the
+                 # mirror's top (BATH mirror y 163), so 40 to 160
+                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(40.0, 160.0)),  # on the stairs' wall, past the vanity
                  src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")
