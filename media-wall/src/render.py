@@ -961,12 +961,15 @@ def west_end(sk):
             top, bot = (lambda z, a=above: ry(z) + a), (lambda z, a=above, h_=hh: ry(z) + a - h_)
             q += [side(xc + ht, top, bot, z1, z2, WH_S), side(xc - ht, top, bot, z1, z2, WH), rake(xc - ht, xc + ht, top, z1, z2, WH_T)]
         return q
-    def base_rail(z1, z2):                       # the low wall's capping, white
+    def base_rail(z1, z2, xa=sx0 - 3.1):         # the low wall's capping, white
         top, bot = (lambda z: ry(z) + 3.0), ry
-        return [side(sx0 + 1.9, top, bot, z1, z2, WH_S), side(sx0 - 3.1, top, bot, z1, z2, WH), rake(sx0 - 3.1, sx0 + 1.9, top, z1, z2, WH_T)]
+        return [side(sx0 + 1.9, top, bot, z1, z2, WH_S), side(xa, top, bot, z1, z2, WH), rake(xa, sx0 + 1.9, top, z1, z2, WH_T)]
     zt = sz + nw / 2                             # client: "bannister does not connect to the bottom pole": the slats now start inside the post (they
                                                  # began 6 past its far face), and run up to the wall by the door, and stop there
-    far += base_rail(zb, sz + 6 + (G.STAIR_N - 1) * going)
+    # Emma (16 Dec): "i can still see the stairwell in the entrance hall": past the recess line (zb, behind the living room's back wall)
+    # the capping runs inside the hall's box wall (its hall face sx0 - 2.2) and stood 0.9 out of it, a white line down the prints' wall:
+    # its hall side 0.4 behind that face
+    far += base_rail(zb, sz + 6 + (G.STAIR_N - 1) * going, sx0 - 1.8)
     near += base_rail(zt, zb)
     near += rail(zt, zb)
     o.append(f'<g clip-path="url(#{cid})">' + "\n".join(far) + '</g>')
