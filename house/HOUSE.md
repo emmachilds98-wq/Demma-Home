@@ -106,11 +106,12 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
 - **First floor:**
   - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window. Solid
     walls (black) in its top-left corner and beside the door (the room has more shape than drawn). **The sink cabinet** is the maroon
-    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct).
+    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one, about 10 off the floor and
+    about 120 high (the client, 16 Dec; photos to come for its width and place).
   - **Bedroom 2: the spare room**, 2.91 × 3.65 (agent): the back window (the brown mark); **the roof slope** on the right wall, top (the
     black block: "the dormer roof", the client, 25 Oct).
   - **Master bedroom** 2.91 × 4.45 (agent), the front window.
-  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window.
+  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window: wide, about 40 cm in from each side wall, 25 cm under the ceiling, its sill just above the desk (the client, 16 Dec).
   - Airing cupboard off the landing. **The top landing is more square** than drawn (the plan shows a slim strip); **the green mark at the
     top of the stairs is the landing's rough size** (the client, 25 Oct).
   - **The boiler cupboard sticks out into both bedrooms** (the client, 29 Oct; resized 30 Oct): a normal size with a standard door, the

@@ -102,10 +102,6 @@ def ideas():
         what="a pulley airer over the radiator by the window: four laths, hoisted to 17 under the ceiling, lowered to load; dries over the radiator's heat",
         where="bedroom 3, over the window", src="Clothesmaid ceiling airer 0.9 m, £74.99; Cast in Style 6 laths £99",
         parts=[dict(cat="st_airer", box=[345.0, y1 + M.CEIL - 17.0, ofr["z1"] - 35.0, 435.0, y1 + M.CEIL - 0.5, ofr["z1"]], back="z1")])
-    add(id="booktower", room="bed3", n="An oak book tower", ref="snowdonoak", cost=oak(1.35), size="50 × 30 × 200",
-        what="a slim oak bookcase, six shelves of books and games, in the corner between the cube shelves and the window: about 3 m of spines",
-        where="bedroom 3, the window's corner", src=MADE,
-        parts=[dict(cat="st_books", box=[283.0, y1, ofr["z1"] - 32.0, 333.0, y1 + 200.0, ofr["z1"] - 2.0], back="z1")])   # clear of the skirting and the window board
     # ---------------------------------------------------------------- the landing: books over the doors, a lit case at the stairs' top
     la, b2 = _room("landing"), _door("bed2_door")
     sy = y1 + D.DOOR_H + 10.0                                             # over the frames' heads (204) and bedroom 2's cap
@@ -264,7 +260,7 @@ USES = ("records", "books", "games", "media", "shoes", "coats", "toys", "laundry
         "sofa", "armchair", "coffee", "side", "dining", "desk", "bed", "lamp", "rug", "chest", "wardrobe", "garden")   # N280: the garden's pieces (no indoor spot takes them)
 # each idea's spot (its first piece's box): what suits it
 IDEA_USES = {"records": ["records", "media"], "faceout": ["records", "display"], "pegboard": ["media", "boxes"], "ledges": ["display", "plants"],
-             "overdoor": ["boxes", "books"], "drawers": ["media", "boxes"], "airer": ["laundry"], "booktower": ["books", "games", "display"],
+             "overdoor": ["boxes", "books"], "drawers": ["media", "boxes"], "airer": ["laundry"],
              "books": ["books", "games"], "glasscase": ["display"], "hooks": ["coats"], "radshelf": ["boxes", "display"],
              "barshelf": ["books", "display"], "store": ["boxes", "media", "toys"]}
 
