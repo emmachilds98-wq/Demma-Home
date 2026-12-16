@@ -926,7 +926,7 @@ def first_floor_slopes(o):
     # the client's photo of bedroom 2: the block is the closed-off corner by the window (to z -166, 98 out from the side wall);
     # past it the slope is open, a sloping ceiling over the chest, the airer and the bed's head; the dormer's side drops to it
     bz, bx = D.BED2["block_z"], D.BED2["block_x"]
-    o.prism("eaves", "x", 0.0, bx, [(BACK, y), (BACK, under_back(BACK) - 2), (bz, under_back(bz) - 2), (bz, y)])   # just under the roof (no flicker)
+    o.prism("paint", "x", 0.0, bx, [(BACK, y), (BACK, under_back(BACK) - 2), (bz, under_back(bz) - 2), (bz, y)])   # just under the roof (no flicker); N411: the room's paint (it was the eaves' white, a clash with the walls)
     o.prism("ceiling", "x", 0.0, DM["x"][0] + DM["t"], [(bz, under_back(bz) - 3), (zc, under_back(zc) - 3), (zc, under_back(zc) + 1), (bz, under_back(bz) + 1)])   # on under the cheek (its underside showed as a dark line)   # up into the roof (no dark line at the cheek)
     # no plaster at the dormer's side here (it lay in the cheek's outside face and showed white from the garden; the cheek's own
     # plaster faces the room)
@@ -2275,9 +2275,10 @@ def music(o):
         xx = kb["x"][0] + 3 + (kb["x"][1] - kb["x"][0] - 6) * k / 52
         o.box("black", xx - 0.3, ky0 + kb["h"] - 4, tz1 - 2 - 15, xx + 0.3, ky0 + kb["h"] - 3, tz1 - 8) if k % 7 not in (2, 6) else None
     o.item("music.monitors", "The riser and monitors", "bed2", src="E", data=("MUSIC", "monitors"), axis="x", on="music.desk")
-    o.box("black", dx0 + 2, dy + dk["riser"] - 2, dz0 + 1, dx1 - 2, dy + dk["riser"], dz0 + 26)   # the riser, the monitors, the screen
+    SH = Mu.get("pull", 0)                                         # N411: the riser, monitors and screen pulled forward off the window
+    o.box("black", dx0 + 2, dy + dk["riser"] - 2, dz0 + 1 + SH, dx1 - 2, dy + dk["riser"], dz0 + 26 + SH)   # the riser, the monitors, the screen
     for lx in (dx0 + 4, (dx0 + dx1) / 2 - 2, dx1 - 8):
-        o.box("black", lx, dy, dz0 + 3, lx + 4, dy + dk["riser"] - 2, dz0 + 24)
+        o.box("black", lx, dy, dz0 + 3 + SH, lx + 4, dy + dk["riser"] - 2, dz0 + 24 + SH)
     my = dy + dk["riser"]
     pd = Mu.get("pads", 0)                                         # each monitor on a foam pad, tweeter up towards the ear
     for mx, mz in Mu["monitors"]:
@@ -2288,7 +2289,7 @@ def music(o):
         o.box("ring", mx + 3, my + 4, mz + 22, mx + 14, my + 15, mz + 22.4)
         o.box("ring", mx + 6, my + 17, mz + 22, mx + 11, my + 22, mz + 22.4)
     cx_ = (dx0 + dx1) / 2
-    o.box("screen", cx_ - 28, my + 6, dz0 + 4, cx_ + 28, my + 38, dz0 + 6)
+    o.box("screen", cx_ - 28, my + 6, dz0 + 4 + SH, cx_ + 28, my + 38, dz0 + 6 + SH)
     o.box("black", cx_ - 22, dy, dz1 - 20, cx_ + 22, dy + 2.5, dz1 - 6)              # a computer keyboard
     o.item("music.interface", "The audio interface", "bed2", kind="decor", src="E", measure=False, on="music.desk")   # N217: its own, on the return
     o.box("red_gloss", rt["x"][0] + 20, dy, rt["z"][0] + 30, rt["x"][0] + 42, dy + 4.5, rt["z"][0] + 50)
@@ -2375,8 +2376,8 @@ def music(o):
             o.box(m_, a1 - 4, y + py, a2, a1 + 1, y + py + 60, a2 + 60)   # 5 deep on the wall (was 1.5: a panel that thin does nothing)
         elif kind == "z":                                          # on the back wall, behind the chair
             o.box(m_, a1, y + py, a2 - 5, a1 + 60, y + py + 60, a2)
-        else:
-            o.box(m_, a1, y + py, a2, a1 + 5, y + py + 60, a2 + 60)
+        else:                                                      # N411: on the closed-off corner's face (x 98), under its slope
+            o.box(m_, a1 - 4, y + py, a2, a1, y + py + 60, a2 + 60)
     if "slats" in Mu:                                              # oak slat acoustic panels on the front wall, behind the chair-bed
         o.item("music.slats", "Oak slat acoustic panels", "bed2", kind="decor", src="B&Q oak slat panel (fit.SOURCES panels), cut to width",
                data=("MUSIC", "slats"), measure=False)
