@@ -117,3 +117,23 @@ Emma, 16 Dec: "i like your suggestions for a starter improvement of rooms can yo
 |---|---|---|---|---|
 | N392 | **Textures on the last flat surfaces.** Made here (no download, `build_textures.textiles`): the rugs' wool pile (the house's rugs and every rug picked in a room), sisal's and the jute rugs' flatweave, the fabric boxes', canvases' and tapestry's weave, the roof felt, the fences' featheredge boards, the earth, the porch's red quarry tiles; the painted doors, eaves, wardrobe backs, pegboard and timber onto the house's existing finishes. Every wall, ceiling and floor stays customisable. | `house/textures/`, `20_1`, `20_2`, `23_finish.js`, `house/SOURCES.md` | none | Done |
 | N393 | **The front door and the bin cupboards.** Emma, 16 Dec: "i want front door and bin cupboards to have better texture". The front door's porch face a composite skin with an oak grain pressed in under the paint, and the hall side's four raised panels on it too; the bin cupboards' doors painted matchboard, 9.5 cm V-grooved boards (E: not in the photos). The front door's colour stays customisable. | `house/textures/`, `house/model.py`, `20_1` | none | Done |
+
+
+## 43. The kitchen around the real sink (16 Dec 2026)
+Emma, 16 Dec: "add my real double sink to the kitchen with the drainer and spray nozzle adjustable tap. from there you can make changes in
+the kitchen to improve design, you must keep the sink and cabinets currently on there unless using vinyl sticker covers, the current doors
+are gloss white doors, you can change handles, oven should have an option of current setup and improved gas hob and oven combo. i have a
+mid oven for inbetween a tall cabinet so its raised in the air too and could have this somewhere instead too, you can adjust fridge
+location maybe to the larder or other appropriate place so we could build this in. ill allow various changes other than changing main
+cabinet layout other than putting in that oven because it will cost too much. the breakfast bar is removable but you need to suggest good
+replacements. boiler cover ideas would be great too. the larder and cupboard that sticks out in the kitchen should be accessible in first
+person roam around the house and need design also." Choices are options to pick from; the units' layout stays.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N394 | **The real sink, the larder and the cupboard.** The double-bowl inset sink with its ribbed drainer over the washer and a spring pull-down spray tap, where the sink was; the larder's and the cupboard's chalkboard doors swing (walk in); inside, a walk-in pantry (birch shelves past the door's swing, the washer dryer's corner kept) and a cleaning cupboard (shelves, vacuum, mop, ironing board) | `survey_data.py` `KITCHEN`, `LARDER`, `model.py` `kitchen`, `kitchen_stores` | none | Claimed (`claude/project-thread-inxkf2`) |
+| N395 | **Cooking, three ways.** As now (the electric cooker); a 50 cm gas cooker in its gap; her own oven raised in a tall housing where the fridge is, a gas hob over a pan drawer in the cooker's gap | `model.py`, `22_kitchen.js` | the fridge moved | Open |
+| N396 | **The fridge and the bar.** The fridge into the larder; the bar's replacements (a slim oak counter, a round table for two, a tall larder unit and shelves) | `model.py`, `22_kitchen.js` | | Open |
+| N397 | **Boiler covers.** A slatted oak box, a gloss white housing to match the wall units, a chalkboard box like their doors; each with a lift-off front | `model.py`, `22_kitchen.js` | | Open |
+| N398 | **Handles and vinyl wrap.** Handle shapes (bar, knob, cup, none); the fronts' colours priced as vinyl wrap on the gloss doors, not new doors | `22_kitchen.js` | | Open |
+
