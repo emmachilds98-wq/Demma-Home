@@ -81,3 +81,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.73** (16 Dec 2026): The entrance hall: no white stair line showing through the prints' wall
 - **V5.74** (16 Dec 2026): Her two lamps are put in on a first visit again
 - **V5.75** (16 Dec 2026): Plan, Build and Buy load when opened, so the first visit is lighter
+- **V5.76** (16 Dec 2026): Internal: the bedroom 2 bookcase check finds bare floor
