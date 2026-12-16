@@ -197,7 +197,7 @@ These rows were being built in their own PRs when the session stopped; their ful
 | N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | Done (section 50, PR 495) |
 | N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
 | N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
-| N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
+| N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, her screenshot of the living room's ceiling strip light, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 
 ## 50. Furniture dragged into place (16 Dec 2026)
 Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to use the current menu to adjust with the numbers"

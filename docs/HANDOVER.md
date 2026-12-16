@@ -30,7 +30,7 @@ slim mini fridge between the desks as options, the 80 × 60 folding table on ind
 (N403: hold a piece and drag it into place, instead of the number menu); PR 465 (N381, older: the office bifold knob and the folding table; check against PR 497 before merging, one of them
 may be superseded). Not started: N411, bedroom 2 (REAL_PLAN section 48).
 
-Waiting on Emma: which living room bulbs are missing (the spot bars and the red lamp checked fine); the garden's length (Measure row "The
+Waiting on Emma: a screenshot of the living room's ceiling strip light, the one she says is missing (the spot bars and the red lamp checked fine; maybe the media wall's upright strips, dimmed today); the garden's length (Measure row "The
 garden's length to the far fence"); the bin cupboard doors, flat, panelled or tongue-and-groove; bathroom radiator photos (width 42 is a
 guess); a tape measure on the fridge's gap (about 55 cm, a 60 cm housing needs it) and the hob cut-out (56 cm against a 50 cm unit).
 
