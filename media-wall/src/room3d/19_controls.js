@@ -119,14 +119,14 @@ const doorOpen = P => !!(P && (P.tw ? P.tw.to === 1 : P.t > 0.5));
 function swingDoor(k, on) {
   const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
-  if (BINS.includes(k)) { if (on) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // one at a time, not kept
+  if (SHUT.includes(k)) { if (on && BINS.includes(k)) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // not kept (the bins one at a time)
   else { S.doors = Object.assign({}, S.doors, { [k]: on ? 1 : 0 }); store.set(KEY, S); }   // remembered
   const onLanding = R.HOUSE3 && R.HOUSE3.rooms && roomDoors().list.some(([pk, a, b]) => pk === k && (a === "landing" || b === "landing"));   // N101: the stairwell seen through it
   if (k === "door.living_door" || onLanding) setTimeout(() => { applyFloors(); reshadow(); }, on ? 0 : 950);   // what's seen through it (once it's shut)
   else setTimeout(() => roomCull(true), on ? 0 : 950);   // N16: the room behind it drawn (left out once it's shut)
   if (typeof placeRoomLights === "function") setTimeout(() => { placeRoomLights(); dirty(); }, on ? 0 : 950);   // N108: the room behind it lit (its lights already on at their level)
 }
-function swingAll(on) { for (const k of Object.keys(HPARTS)) if (k.startsWith("door.") && !(on && BINS.includes(k))) swingDoor(k, on); if (GS.actId) renderAct(); }
+function swingAll(on) { for (const k of Object.keys(HPARTS)) if (k.startsWith("door.") && !(on && SHUT.includes(k))) swingDoor(k, on); if (GS.actId) renderAct(); }
 /* three ways to view a room: in it, from above (cut away over it), on its own (the house cut to its walls) */
 const VIEW_ROOM = Object.fromEntries(Object.entries(ROOM_VIEW).map(([r, v]) => [v, r]));
 /* B5: Above writes the room's name faint on its floor; On its own a soft shadow under it. One small group, rebuilt on each change */

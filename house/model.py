@@ -1630,7 +1630,10 @@ def kitchen_stores(o):
             o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
         for k, h in enumerate(lv):
             o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
-            o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
+            o.box("oak", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off (N413: oak)
+            o.box("oak", x1, Y(h), za, x1 + 0.8, Y(h + 1.8), zb)                          # N413: an oak nosing on each shelf's edge
+            if k == len(lv) - 1:                                                         # N413: a warm strip under the top shelf
+                o.box("led", x0 + dp - 4, Y(h - 0.6), za + 3, x0 + dp - 2.5, Y(h), zb - 3)
             top = Y(h + 1.8)
             z = za + 4.0
             while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
@@ -1686,6 +1689,7 @@ def kitchen_stores(o):
     C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
     for h in C["levels"]:
         o.box("birch", cx0, Y(h), cz0, cx1, Y(h + 1.8), cz1)
+        o.box("oak", cx1, Y(h), cz0, cx1 + 0.8, Y(h + 1.8), cz1)                                # N413: an oak nosing
         for bx in (cz0 + 3, cz0 + 21, cz0 + 40):                     # boxes, a roll pack, bottles
             o.box("storebox", cx0 + 3, Y(h + 1.8), bx, cx1 - 4, Y(h + 17), bx + 16)
     for zb_ in (cz0 + 1, cz1 - 2.6):                                  # its battens
