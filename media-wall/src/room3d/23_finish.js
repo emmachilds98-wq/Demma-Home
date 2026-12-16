@@ -613,7 +613,10 @@ const SLOTS = [
   { n: 96, name: "bath panel", ok: (v, r, k) => bathOk(r, k, v), plan: "white", apply: () => bathApply() },
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() },
   { n: 102, name: "the breakfast bar", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(), ups: (r, o, add) => { if (r === "kitchen") koptUps(add); } },   // N396
-  { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() }];   // N397
+  { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
+  { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
+    ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
+  { n: 111, to: 114, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() }];
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
 const slotPlan = (k, room) => (slotOf(k, room) || {}).plan || null;
@@ -861,6 +864,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
   if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
+  if (slot >= 110 && slot <= 114 && room === "master") return bedOptCard();   // N410: bedroom 1's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",
