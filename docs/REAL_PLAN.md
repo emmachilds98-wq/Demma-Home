@@ -199,12 +199,32 @@ These rows were being built in their own PRs when the session stopped; their ful
 | N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, her screenshot of the living room's ceiling strip light, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 
+## 49. The living room stairwell tidied (16 Dec 2026)
+Emma, 16 Dec: "the line sticking out the stairwell is still there", "floor has also reglitched into view over the stair well as you walk
+up from the living room, it looks like a hatch almost", "living room wall paint also still not one consistent all the way up the stairs",
+"double wall in downstairs stairwell". No furniture moves; the lighting and bake files are left to N270's thread.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N430 | **The line out of the stairwell.** A thin strip sticks out of the stairwell's edge over the living room stairs: find it and trim it to the wall | `house/model.py` | | Done: the stair wall's paint runs 4 into the room's wall, no crack |
+| N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `export3d.py`, `23_finish.js` | | Done: the laid landing floor skips the stairwell's piece |
+| N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `house/model.py` | | Done with N430 (the seam was the tone break) |
+| N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Done: the landing's wall eases out to the flight's, no square return |
+
 ## 50. Furniture dragged into place (16 Dec 2026)
 Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to use the current menu to adjust with the numbers"
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N403 | **Hold a piece and drag it.** Press and hold any piece (about a third of a second) and it lifts: drag it over the floor, let go and it's there (snaps to a wall within 15 cm; an added piece to a spot that takes it). With its card open a press drags at once. A plain drag still looks round | `08_house_edits.js`, `room3d_page.py` | | Done |
+
+## 52. The office's PCs and mini fridge (16 Dec 2026)
+Emma, 16 Dec: "office 3 should just have 2 standard size gaming PCs under the desk. windows are on the right side and should be visible where possible so design in best way. we also debated a skinny mini fridge between us at the desks"; "the folding table in bed 3 still looks off i bought industrial folding brackets for the holding it but its roughly 80cm wide by 60cm"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N405 | **Two standard PCs, a mini fridge to pick.** Both PCs a standard mid-tower (Corsair 4000D Airflow, 453 × 230 × 466), one at each end of the desk, the legroom between kept; the desk along the party wall leaves the new window clear. The fridge on its own Designs card (slot 107, `kopt.ofridge.*`): none (the plan), Subcold Pro 15 or Baridi DH57 under the desk between the seats, Subcold Pro 4 on the desk between the screens. The slim 15 cm Baridi DH76 is 87 high, too tall for under the desk | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js` | Her pick | Done |
+| N406 | **The fold-down table 80 × 60** on two industrial folding brackets (her size), folded down under the cube shelves | `survey_data.py`, `model.py` | | Done |
 
 ## 53. Picking up where the last team stopped (16 Dec 2026)
 Emma, 16 Dec: "continue from last team"; "write all work in plans first then work". The next batch, one thread each, written here before it starts:
