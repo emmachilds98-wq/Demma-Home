@@ -58,3 +58,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.52** (16 Dec 2026): The kitchen has your real double sink, its drainer and the pull-out spray tap; the larder and the cupboard open to walk in, a pantry and a cleaning cupboard inside
 - **V5.52** (16 Dec 2026): The kitchen has your real double sink, its drainer and the pull-out spray tap; the larder and the cupboard open to walk in, a pantry and a cleaning cupboard inside
 - **V5.53** (16 Dec 2026): Changes go live in about 2 to 3 minutes; the lighting follows a few minutes later, and a size warning can't stop the site updating
+- **V5.54** (16 Dec 2026): The fresh lighting publishes after each change unless a newer change is already live
+- **V5.54** (16 Dec 2026): The fresh lighting publishes after each change unless a newer change is already live
