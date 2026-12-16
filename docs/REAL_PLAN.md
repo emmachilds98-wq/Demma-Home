@@ -196,7 +196,19 @@ These rows were being built in their own PRs when the session stopped; their ful
 |---|---|---|---|---|
 | N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | In progress, PR 495 |
 | N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
-| N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
+| N411 | **Bedroom 2's fixes.** Emma's screenshot, 16 Dec. Plan: (1) the closed-off sloped corner by the window is drawn in the eaves' own white, not the room's paint, so its slope and side clash with the walls: draw its room faces in the room's paint (one colour, customisable like every wall); (2) the dark teal panel on the dormer's side wall (the "canvas") hangs over the slope's edge: move it up the wall towards the window, wholly on the flat wall; (3) the monitors and screen sit against the window glass (rain when it's open): the L desk, its riser, monitors, screen, tray, keyboard, chair, mic and side panels move 30 cm into the room, the return shortened to keep its end where it was | `model.py`, `survey_data.py` | | Done, PR 501 (corner in the room's paint, the panel on the corner's face under its slope, riser, monitors and screen 20 cm off the window; the desk stays) |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 | N440 | **The bathroom radiator raised, horizontal bars.** The client: "raise the bathroom radiator, give it horizontal bars and make it come to just below height as the mirror": black horizontal bars, two rows, between two upright headers, 40 to 160 up (the mirror 115 to 163), pipes down to the floor | `survey_data.py`, `model.py` | | Done |
 | N441 | **The WC door clear of the basin.** The client: "bathroom also needs adjusting so sink doesnt get hit by door ... possible just door frame size, it fits there right now": the WC door swung 14 into the basin moved near it (16 Dec). Its frame 48 wide (was 58), 10 off the outside wall, the room's size kept (`FIT_DOORS`); sweep clear of basin and radiator (swing_into); Measure's door-width row fixes the real leaf | `survey_data.py` | | Done |
+
+## 49. The living room stairwell tidied (16 Dec 2026)
+Emma, 16 Dec: "the line sticking out the stairwell is still there", "floor has also reglitched into view over the stair well as you walk
+up from the living room, it looks like a hatch almost", "living room wall paint also still not one consistent all the way up the stairs",
+"double wall in downstairs stairwell". No furniture moves; the lighting and bake files are left to N270's thread.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N430 | **The line out of the stairwell.** A thin strip sticks out of the stairwell's edge over the living room stairs: find it and trim it to the wall | `house/model.py` | | Done: the stair wall's paint runs 4 into the room's wall, no crack |
+| N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `export3d.py`, `23_finish.js` | | Done: the laid landing floor skips the stairwell's piece |
+| N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `house/model.py` | | Done with N430 (the seam was the tone break) |
+| N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Done: the landing's wall eases out to the flight's, no square return |
