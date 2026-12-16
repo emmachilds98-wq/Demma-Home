@@ -198,3 +198,15 @@ These rows were being built in their own PRs when the session stopped; their ful
 | N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
 | N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Open |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, the missing living room bulbs, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
+
+## 49. The living room stairwell tidied (16 Dec 2026)
+Emma, 16 Dec: "the line sticking out the stairwell is still there", "floor has also reglitched into view over the stair well as you walk
+up from the living room, it looks like a hatch almost", "living room wall paint also still not one consistent all the way up the stairs",
+"double wall in downstairs stairwell". No furniture moves; the lighting and bake files are left to N270's thread.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N430 | **The line out of the stairwell.** A thin strip sticks out of the stairwell's edge over the living room stairs: find it and trim it to the wall | `room3d/`, `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
+| N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `09_house_views.js`, `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
+| N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `03_materials.js`, `23_finish.js` | | Claimed (`claude/project-thread-3szhht`) |
+| N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
