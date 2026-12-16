@@ -14,12 +14,18 @@ def _faces(ex):
     faces = collections.defaultdict(list)                     # (axis, plane, direction) -> [(material, group, rect)]
     add = lambda g, m, ax, p, d, r: faces[(ax, round(p, 1), d)].append((m, g, r))
     for g, F in ex.items():
+        tags = F.get("tags", [])
+        opt = lambda t: t is not None and 0 <= t < len(tags) and tags[t].startswith("kopt.")   # N395: an option, shown only for what it replaces
         for m, lst in F["boxes"].items():
-            for x0, y0, z0, x1, y1, z1 in lst:
+            for (x0, y0, z0, x1, y1, z1), t in zip(lst, F.get("bt", {}).get(m, [-1] * len(lst))):
+                if opt(t):
+                    continue
                 add(g, m, "x", x0, -1, (y0, y1, z0, z1)); add(g, m, "x", x1, 1, (y0, y1, z0, z1))
                 add(g, m, "y", y0, -1, (x0, x1, z0, z1)); add(g, m, "y", y1, 1, (x0, x1, z0, z1))
                 add(g, m, "z", z0, -1, (x0, x1, y0, y1)); add(g, m, "z", z1, 1, (x0, x1, y0, y1))
         for P in F["prisms"]:                                 # their straight edges only (along the axes)
+            if opt(P.get("t")):
+                continue
             pts, a, b, ax = P["pts"], P["a"], P["b"], P["axis"]
             if ax == "y":                                     # a plan shape raised (a chair's base): its top and bottom only
                 us, vs = [p[0] for p in pts], [p[1] for p in pts]
