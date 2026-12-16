@@ -687,11 +687,11 @@ def features(pg, b, w, h, base):
     if dr != want: fails.append(f"{w}: bedroom 2's door a shaker with black knobs, then all doors four panel, The plan's, Undo: {dr} (want {want})")
     kt = pg.evaluate(KIT)                           # N224: the kitchen's fronts, handles and worktop, The plan's, Undo, The plan's
     want = {"plan": ["Kitchen: the units", "The plan's: white gloss, black handles, black worktop"],
-            "mine": ["Midnight navy, brushed brass handles, white quartz-effect worktop · £1,414–1,945", ["navy", "brass", "quartz"]],
+            "mine": ["Midnight navy wrap, brushed brass handles, white quartz-effect worktop · £804–1,790", ["navy", "brass", "quartz"]],
             "back": [None, None, None], "undone": ["navy", "brass", "quartz"], "left": [None, None, None]}
     if kt != want: fails.append(f"{w}: the kitchen's units navy with brass handles and a quartz worktop, The plan's, Undo: {kt} (want {want})")
     tl = pg.evaluate(TILE)                          # N225: the WC's tiles and grout, held, The plan's, Undo; its toilet and basin swapped, then as planned
-    want = {"title": "WC: the tiles", "plan": "The plan's: white 15 × 15", "st": "Zellige, charcoal grout · £28–38", "kp": ["zellige", "charcoal"], "drawn": True, "held": True,
+    want = {"title": "WC: the tiles", "plan": "The plan's: white 15 × 15", "st": "Zellige, charcoal grout · £22–29", "kp": ["zellige", "charcoal"], "drawn": True, "held": True,
             "again": True, "gone": True, "undone": "zellige", "back": True}
     if {k: tl.get(k) for k in want} != want or not str(tl.get("toilet", [""])[1]).startswith("35 × 66 × 79 cm") or "Wickes" not in str(tl.get("basin")):
         fails.append(f"{w}: the WC's tiles from their card, held, The plan's, Undo; its toilet and basin swapped, then as planned: {tl} (want {want}, Wickes's toilet and corner basin)")
