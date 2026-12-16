@@ -920,7 +920,7 @@ function nowMode(on) {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("nowfade")));
   }, 160);
 }
-{ const set0 = store.set.bind(store); store.set = (k, v) => { if ((NOWV || ASIDE) && k === KEY) return; set0(k, v); }; }
+{ const set0 = store.set.bind(store); store.set = (k, v) => (NOWV || ASIDE) && k === KEY ? true : set0(k, v); }   // its answer kept: lampsOnce reads it
 qs("#r3d-now")?.addEventListener("click", () => nowMode(!NOWV));
 qs("#r3d-finschsave")?.addEventListener("click", finSchSave);
 qs("#r3d-finschname")?.addEventListener("keydown", e => { if (e.key === "Enter") finSchSave(); });
