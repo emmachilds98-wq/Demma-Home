@@ -22,7 +22,7 @@ CSS = """
 .r3d { --cream: #fbf6ec; --ink: #2b2638; --mut: #645d73; --soft: #f1ebde; --shade: 0 14px 34px -12px #000a;
   --spring: cubic-bezier(.3,1.6,.5,1); font-family: Figtree, system-ui, sans-serif; }
 .r3d-stage { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: var(--page); overflow: hidden; z-index: 0; }
-.r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: grab; outline: none; }
 html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); outline-offset: -3px; box-shadow: none; }   /* V2.97 (N42): the 3D's ring inside its edge (it fills the screen) */
 .r3d-stage canvas:active { cursor: grabbing; }
 .r3d-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #f4efe6; font-size: var(--fs-m); text-shadow: 0 1px 4px #000; }

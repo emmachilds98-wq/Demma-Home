@@ -578,7 +578,7 @@ function withCatalogue(fk, F) {
    Move, Take it out, Undo, or Add a piece here → Lamps for one in any room */
 const LAMPS_AT = [["add.figlamp", "figlamp", "master", 22, 474], ["add.rpglamp", "rpglamp", "bed2", 70, 61]];   // [id, piece, room, x, z]: the window corner; beside the guitars, clear of Ideas' spots
 function lampsOnce(ds) {
-  try { if (localStorage.getItem("demma-lamps")) return; localStorage.setItem("demma-lamps", "1"); } catch (e) { return; }
+  if (store.raw("demma-lamps") || !store.set("demma-lamps", 1)) return;   // not kept on this device (private mode): not put in
   UNDO_H.quiet = Date.now() + 1500;   // not a step to undo
   for (const [id, key, rm, x0, z0] of LAMPS_AT) { const r = H3R(rm); if (!r || !HCAT[key] || ds.rows("edits")[id + "~add"]) continue;
     const [x, z] = addSpot(rm, key, x0, z0, r[4]);
