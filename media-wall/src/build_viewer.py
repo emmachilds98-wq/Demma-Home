@@ -1433,10 +1433,10 @@ def site():
               " if (document.querySelector('#r3d-act:not([hidden]), .r3d-edit:not([hidden])')) return; let now = '';"
               " try { now = (await (await fetch('version.txt?t=' + Date.now(), { cache: 'no-store' })).text()).trim(); } catch (_) { return; }"
               f" if (!now || now === {json.dumps(LABEL)}) return; try {{ if (sessionStorage.getItem('verTried') === now) return; sessionStorage.setItem('verTried', now); }} catch (_) {{ return; }}"   # once a version: never a loop
-              " try { await (await navigator.serviceWorker?.getRegistration())?.update(); } catch (_) {}"
-              " try { for (const k of await caches.keys()) if (k !== 'demma-keep') await caches.delete(k); } catch (_) {}"
-              " try { await fetch(location.href.split('#')[0], { cache: 'reload' }); } catch (_) {} location.reload(); };"
-              " setTimeout(go, 4000); document.addEventListener('visibilitychange', go); })();</script>\n"
+              " verFresh(now); };"
+              # 16 Dec: the fresh address (verFresh, page.js) taken off once the new page is in
+              " try { const u = new URL(location.href); if (u.searchParams.has('fresh')) { u.searchParams.delete('fresh'); history.replaceState(history.state, '', u.href); } } catch (_) {}"
+              " setTimeout(go, 1500); document.addEventListener('visibilitychange', go); })();</script>\n"
             + "</body>\n</html>\n")
 
 
@@ -1459,7 +1459,7 @@ def pwa_files():
         "icons": [{"src": f"media-wall/src/art/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]}, indent=1))
     (root / "version.txt").write_text(LABEL)   # the version button compares the page with this
     (root / "sw.js").write_text(f"""// v40: the page opens from the device after the first visit (network first for the page, so a new round shows, but N43: no more than
-// WAIT ms on a weak signal, then the kept copy, the new one saved for next time; cache first for the rest: three.js from its CDN, the fonts
+// WAIT ms on a weak signal, then the kept copy, the new one saved for next time; 16 Dec: the site's own unhashed files network first too; cache first for the rest: three.js from its CDN, the fonts
 // and the pictures). V2.46: a file named by its contents (tex/<photo>.<hash>.jpg, three.<hash>.js, a
 // CDN file at its version) is kept across versions (K), so a new round doesn't fetch the photos again; its older copy goes. {LABEL}.
 const C = "demma-{LABEL}", K = "demma-keep", HASHED = /\\.[0-9a-f]{{10}}\\.[a-z0-9]+$|@\\d+\\.\\d+\\.\\d+\\//;
@@ -1471,8 +1471,8 @@ self.addEventListener("fetch", e => {{
   const r = e.request; if (r.method !== "GET") return;
   const u = new URL(r.url), page = r.mode === "navigate" || (u.origin === location.origin && (u.pathname.endsWith("/") || u.pathname.endsWith("index.html")));
   if (page) {{
-    const got = fetch(r), kept = () => caches.match(r).then(m => m || caches.match("./"));
-    e.waitUntil(got.then(res => {{ if (res.ok) {{ const cp = res.clone(); return caches.open(C).then(c => c.put(r, cp)); }} }}).catch(() => {{}}));
+    const key = u.origin + u.pathname, got = fetch(r.url, {{ cache: "no-cache" }}), kept = () => caches.match(key).then(m => m || caches.match("./"));
+    e.waitUntil(got.then(res => {{ if (res.ok) {{ const cp = res.clone(); return caches.open(C).then(c => c.put(key, cp)); }} }}).catch(() => {{}}));
     e.respondWith(new Promise(done => {{
       const t = setTimeout(() => kept().then(m => m && done(m)), WAIT);   // slow: the kept copy now (no kept copy: keep waiting)
       got.then(res => {{ clearTimeout(t); done(res); }}, () => {{ clearTimeout(t); kept().then(m => done(m || Response.error())); }});
@@ -1481,6 +1481,10 @@ self.addEventListener("fetch", e => {{
   }}
   if (/\\.(pdf|txt)$/.test(u.pathname)) return;                             // the PDFs and version.txt come from the network
   const keep = HASHED.test(u.pathname), into = keep ? K : C;
+  if (!keep && u.origin === location.origin) {{   // 16 Dec: the site's own unhashed files (data/house.json ...) from the network, never an older round's
+    e.respondWith(fetch(r, {{ cache: "no-cache" }}).then(res => {{ if (res.ok) {{ const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); }} return res; }}, () => caches.match(r).then(m => m || Response.error())));
+    return;
+  }}
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {{ if (res.ok || res.type === "opaque") {{ const cp = res.clone();
     caches.open(into).then(async c => {{ if (keep) for (const k of await c.keys()) if (k.url !== r.url && stem(k.url) === stem(r.url)) await c.delete(k); return c.put(r, cp); }}); }} return res; }})));
 }});
