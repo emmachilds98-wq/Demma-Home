@@ -257,5 +257,47 @@
   "size": 2.4,
   "url": "",
   "licence": "ours"
+ },
+ "wool": {
+  "asset": "made by build_textures.textiles",
+  "size": 0.2,
+  "url": "",
+  "licence": "ours"
+ },
+ "jute": {
+  "asset": "made by build_textures.textiles",
+  "size": 0.3,
+  "url": "",
+  "licence": "ours"
+ },
+ "canvas": {
+  "asset": "made by build_textures.textiles",
+  "size": 0.1,
+  "url": "",
+  "licence": "ours"
+ },
+ "felt": {
+  "asset": "made by build_textures.textiles",
+  "size": 0.5,
+  "url": "",
+  "licence": "ours"
+ },
+ "fence": {
+  "asset": "made by build_textures.textiles",
+  "size": 1.8,
+  "url": "",
+  "licence": "ours"
+ },
+ "earth": {
+  "asset": "made by build_textures.textiles",
+  "size": 1.0,
+  "url": "",
+  "licence": "ours"
+ },
+ "quarry": {
+  "asset": "made by build_textures.tiles",
+  "size": 0.6,
+  "url": "",
+  "licence": "ours"
  }
 }

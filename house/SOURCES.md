@@ -25,6 +25,7 @@ the area one copy of the picture covers.
 | The dormer's cheeks: dark-stained timber weatherboards, 15 high, lapped (V2.56; the back photo) | ours: `build_textures.finishes` | 0.6 m | the lap's shadow and the grain along the boards |
 | Upgrade floors to try (V3.14, N56; fit.SOURCES upfloors): herringbone oak 90 × 450 at 45°, grey oak LVT planks 17.8 wide, stone porcelain 120 × 60 | ours: `build_textures.floors` (from oak_veneer_01's grain) and `tiles` | 1.27 m, 1.25 m, 2.4 m | each block its own run of the veneer, the bevels sunk |
 | The house's own pine boards restored (N372; fit.SOURCES pineold): about 10 cm boards (E, Emma's photos under the carpet, 2 Dec 2026), 240 cm lengths, nails over 40 cm joists | ours: `build_textures.pine_old` (drawn; the oak veneer's fibres for the streaks) | 2.4 m | ours |
+| The last flat surfaces (N392, 16 Dec 2026): rugs' wool pile, sisal's and the jute rugs' flatweave, fabric boxes', canvases' and the tapestry's weave, the roof felt's granules, the fences' featheredge, the earth, the porch's 15 × 15 red quarry tiles | ours: `build_textures.textiles` | 0.1 to 1.8 m | made here, each with its relief |
 
 V1.30 (`docs/UPGRADE_REVIEW.md` U5): the **roughness maps** of the same CC0 assets (Poly Haven's API, 1k, made 512 px grey by
 `build_textures.py --rough`): laminate_floor_02, coated_pine (pine, dark pine), white_maple_veneer (birch), oak_veneer_01, roof_09; centred on
