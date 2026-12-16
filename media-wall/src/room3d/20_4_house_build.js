@@ -319,7 +319,8 @@ function joinStill(root) {
 }
 function bakeInit() {   // the bake's maps and keys, once (the living room's shell first, at the start; the house's when it's built)
   if (BAKE.at) return true; if (!BAKE.use) return false;
-  const j = BAKE.use, ld = u => { const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };   // a fourth root of the light (bake.py write)
+  const j = BAKE.use, ld = u => {   // a fourth root of the light (bake.py write)
+    const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };
   BAKE.day = ld(j.day); BAKE.eve = ld(j.eve); BAKE.mats = new Set();
   let off = 0; BAKE.at = {}; BAKE.pre = new Set(); for (const [k, n] of j.meshes) { BAKE.at[k] = [off, n]; off += n * 2; BAKE.pre.add(k.slice(0, k.lastIndexOf(":"))); }
   BAKE.gain = Math.PI * j.scale * (j.gain || 1) * (+(location.search.match(/[?&]bake=([\d.]+)/) || [])[1] || 1);   // ?bake=N to try a level

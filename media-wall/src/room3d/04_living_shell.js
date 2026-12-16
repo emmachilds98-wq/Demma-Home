@@ -72,7 +72,8 @@ function buildShell() {
   cube(PX.x[0], 0, PX.z[0], PX.x[1] - PX.x[0], C, PX.z[1] - PX.z[0], wallP);
   // floor (carpet) and ceiling (painted, with the opening over the stairs)
   const LS = R.HOUSE3.living, [fx0, fz0, fx1, fz1] = LS.floor;   // the floor, the ceiling's pieces and the skirting from the house file
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry((fx1 - fx0) * M, (fz1 - fz0) * M), floorMat = bk(reg(new THREE.MeshStandardMaterial({ map: CARPET, roughness: 1, bumpMap: PILE, bumpScale: 0.5 })), "carpet_liv"));
+  const floorGeo = new THREE.PlaneGeometry((fx1 - fx0) * M, (fz1 - fz0) * M);
+  const floor = new THREE.Mesh(floorGeo, floorMat = bk(reg(new THREE.MeshStandardMaterial({ map: CARPET, roughness: 1, bumpMap: PILE, bumpScale: 0.5 })), "carpet_liv"));
   floor.rotation.x = -Math.PI / 2; floor.position.copy(v3((fx0 + fx1) / 2, 0, (fz0 + fz1) / 2)); floor.receiveShadow = true; shell.add(floor);
   const wx = R.WELL_X0, front = R.STAIR_FRONT;
   ceilGlow = canvasTex(512, 512, (g, w, h) => {     // the strip's glow on the ceiling, brightest at the edges
