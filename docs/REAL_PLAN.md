@@ -158,3 +158,9 @@ person roam around the house and need design also." Choices are options to pick 
 - **N398:** handle shapes (bar, knob, cup, none) on `khandle` (also N274); the fronts' colours (`KIT_FRONTS`) priced as vinyl wrap
   (d-c-fix 67.5 cm rolls; Checkatrade's wrapping guide for a fitter) on the gloss doors, not new doors (she keeps the cabinets).
 
+## 44. The sofa bed's stools (16 Dec 2026)
+Emma, 16 Dec: "the stools when tucked into the sofa bed in the living room overlap the back boards, can you find the source item and fix this to be to scale where possible and not have that issue"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N400 | **The stools fit under the arm.** The two footstools (38 × 42, scaled off the listing's photos) ran 13 into the back frame and 3 into the arm's inner panel. Sized from the arm's own bay instead (the listing gives no stool size): between the back frame and the arm's front panel, inside the inner panel, 2 proud of the arm's side | `geometry.py`, `12_furniture_options.js`, `clash.py` | | Done |
