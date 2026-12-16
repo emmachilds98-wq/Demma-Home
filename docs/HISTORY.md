@@ -70,3 +70,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.62** (16 Dec 2026): office window 40 cm from each side wall, 25 under the ceiling, sill just over the desk
 - **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
 - **V5.64** (16 Dec 2026): Hold a piece and drag it into place, no menu needed
+- **V5.64** (16 Dec 2026): Hold a piece and drag it into place, no menu needed
