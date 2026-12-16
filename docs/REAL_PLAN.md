@@ -171,3 +171,10 @@ Emma, 16 Dec: "my bathroom radiator is a larger black radiator raised about 10cm
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N401 | **A tall black radiator.** The chrome towel ladder (42 × 100, 20 up) gone; a black column radiator, two rows of tubes, 10 up and 120 high, 42 wide where it was (width and place E until her photos) | `survey_data.py`, `model.py`, `measure.py` | her photos | Done |
+
+## 46. The bathroom window (16 Dec 2026)
+Emma, 16 Dec: "bathroom window goes all the way to the right hand wall also"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N402 | **The window to the wall.** The bathroom's frosted window ran from 294; now from the bath's side wall (282.7) to 394, the tile strip beside it gone | `survey_data.py`, `model.py` | | Done |
