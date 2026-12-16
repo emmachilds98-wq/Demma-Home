@@ -2983,19 +2983,19 @@ def bar_radiator(o, axis, wall, out, a0, a1, y0, y1):
     for p in (a0 + 1.8, a1 - 1.8):                                 # the side headers, upright
         cx, cz = (p, wall + out * 6.25) if axis == "x" else (wall + out * 6.25, p)
         hx, hz = (1.8, 3.0) if axis == "x" else (3.0, 1.8)
-        o.rbar("black", "y", y0, y1, cx - hx, cz - hz, cx + hx, cz + hz, 1.2)
+        o.box("black", cx - hx, y0, cz - hz, cx + hx, y1, cz + hz)
     n = max(6, int((y1 - y0 - 2) / 5.0))
     for k in range(n):                                             # the bars, every 5 or so, two rows deep
         yy = y0 + 2.5 + (y1 - y0 - 5) * k / (n - 1)
         for d in (4.5, 8.0):
-            o.tube("black", axis, a0 + 3.6, a1 - 3.6, wall + out * d, yy, 1.2, 8)
+            o.prism("black", axis, a0 + 3.6, a1 - 3.6, [(wall + out * d + 1.2 * math.cos(k * math.pi / 2 + math.pi / 4), yy + 1.2 * math.sin(k * math.pi / 2 + math.pi / 4)) for k in range(4)])
     for yy in (y0 + 15, y1 - 15):                                  # the brackets
         for p in (a0 + 4, a1 - 5):
             put("black", p, p + 1, 0.0, 3.5, yy, yy + 1.5)
     for p in (a0 + 1.8, a1 - 1.8):                                 # the valves under the headers, their pipes down to the floor
         put("black", p - 1.5, p + 1.5, 4.75, 7.75, y0 - 6, y0)
         cx, cz = (p, wall + out * 6.25) if axis == "x" else (wall + out * 6.25, p)
-        o.tube("black", "y", yf, y0 - 6, cx, cz, 0.8, 8)
+        o.box("black", cx - 0.8, yf, cz - 0.8, cx + 0.8, y0 - 6, cz + 0.8)
 
 
 def thresholds(o, floor):
