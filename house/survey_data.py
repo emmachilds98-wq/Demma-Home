@@ -125,7 +125,8 @@ OPENINGS = [
     dict(id="front_door", floor="ground", side="s", x=(344.0, 426.0), sill=0.0, head=205.0, kind="door", design="porch", src="F + P (the porch's width)"),
     dict(id="garage_door", floor="ground", side="s", x=(44.0, 257.0), sill=-15.0, head=168.0, kind="door", design="garage", src="F: V2.75, a 7' × 6' up-and-over (2134 × 1829): the front photo's door against its window rows"),
     dict(id="bed2_window", floor="first", side="n", x=(112.0, 262.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True),
-    dict(id="bath_window", floor="first", side="n", x=(294.0, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True, frosted=True),   # frosted (the photos)
+    # the client, 16 Dec (N402): "bathroom window goes all the way to the right hand wall also": facing it, the bath's side wall (x 282.7)
+    dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True, frosted=True),   # frosted (the photos)
     dict(id="master_window", floor="first", side="s", x=(56.0, 239.0), sill=75.0, head=200.0, kind="window", design="casement", src="F"),
     # the client, 16 Dec: "wider and comes up to around the 40cm gap either side of the side walls and leaves maybe 25cm above. it is just
     # above my desk height currently": 40 in from each side wall (x 263.7, 467), its head 25 under the 235 ceiling, its sill just over the desk (74)
