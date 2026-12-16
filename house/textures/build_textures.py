@@ -301,15 +301,21 @@ def tiles(only=None):
 # dormer's cheeks, as the back photo: dark-stained timber weatherboards 15 high, each lapped over the one below, the grain along them.
 MADE = {"upvc": (0.5, 512, "peel"), "gloss": (0.5, 512, "paint"), "brushed": (0.3, 512, "brushed"), "hung": (0.6, 1024, "boards"),
         "joinery": (0.6, 512, "timber"),   # N111: the doors and their frames: painted timber, the grain's lines under the satin
-        "melamine": (0.4, 512, "foil")}    # N142: the white KALLAX-type units (MATS wardrobe): a melamine foil's fine pressed
+        "melamine": (0.4, 512, "foil"),
+        # N392b (Emma, 16 Dec 2026: "front door and bin cupboards to have better texture"): the front door's composite skin, an oak
+        # grain pressed into it under the paint (as GRP doors are); the bin cupboards' doors as painted matchboard, 9.5 cm boards,
+        # V-grooved (E: the photos don't show them)
+        "composite": (0.6, 512, "comp"), "matchboard": (0.57, 512, "tg")}    # N142: the white KALLAX-type units (MATS wardrobe): a melamine foil's fine pressed
                                            # stipple, a hair deep, and its sheen breaking up a little (they were flat, a drawn speckle)
 
 
-def finishes():
-    """python3 house/textures/build_textures.py --finishes   writes <key>_map, _nor and _rough.jpg for MADE (ours)"""
+def finishes(only=None):
+    """python3 house/textures/build_textures.py --finishes [key ...]   writes <key>_map, _nor and _rough.jpg for MADE (ours)"""
     import numpy as np
     meta = json.loads((HERE / "textures.json").read_text())
     for key, (size, px, kind) in MADE.items():
+        if only and key not in only:
+            continue
         cm = size * 100 / px
         peel = fbm(px, 51, 24, 3)                                             # a few mm across: the skin a spray or a mould leaves
         if kind == "peel":
@@ -324,6 +330,16 @@ def finishes():
             ln = (0.5 + 0.5 * np.cos(2 * np.pi * (14 * x + 1.5 * w))) ** 6     # 14 thin ridges a picture, ~4 cm apart, wide flats
             st = fbm(px, 57, 2, 6, 40).T                                       # the brush, along them
             h = peel * 0.008 + st * 0.012 + ln * 0.035; tone = 1 - 0.012 * st - 0.01 * ln; r = 0.8 + (st - 0.5) * 0.08 - 0.04 * ln
+        elif kind == "comp":                                                   # the oak veneer's grain pressed in (up the leaf), the paint's satin over it
+            oak = np.asarray(Image.open(HERE / "oak_map.jpg").convert("L").resize((px, px), Image.LANCZOS), np.float32) / 255
+            g_ = (oak - oak.mean()) / (oak.std() or 1)
+            h = g_ * 0.02 + peel * 0.004; tone = 1 - 0.01 * np.clip(-g_, 0, 3); r = 0.75 + g_ * 0.03
+        elif kind == "tg":                                                     # boards up the picture, a V between each, the timber under the paint
+            x = np.mgrid[0:px, 0:px][1].astype(np.float32) * cm; bw = 9.5
+            f = x % bw; d = np.minimum(f, bw - f); v = np.clip(d / 0.45, 0, 1)
+            st = fbm(px, 59, 2, 6, 40).T; bd = np.floor(x / bw).astype(int)
+            h = (1 - (1 - v) ** 2) * 0.25 + st * 0.008 + np.random.default_rng(59).normal(0, 0.003, 16)[bd % 16] * (f - bw / 2)
+            tone = (1 - 0.25 * (1 - v) ** 2) * (1 - 0.01 * st); r = 0.7 + 0.15 * (1 - v) + (st - 0.5) * 0.06
         elif kind == "foil":                                                   # a pressed stipple under 1 mm, its satin a little uneven
             fine = fbm(px, 58, 64, 2)
             h = fine * 0.02 + peel * 0.004; tone = 1 - 0.008 * fine; r = 0.85 + (fine - 0.5) * 0.12
@@ -736,4 +752,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": finishes, "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()

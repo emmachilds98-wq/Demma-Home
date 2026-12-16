@@ -47,3 +47,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.41** (16 Dec 2026): The shelf over the living room door shortened to clear the stair curtain
 - **V5.42** (16 Dec 2026): Better textures on the last flat surfaces: wool and jute rugs, woven boxes and canvases, roof felt, featheredge fences, earth and red quarry tiles in the porch
 - **V5.43** (16 Dec 2026): Get the latest works again: new versions open straight away, and the site publishes again
+- **V5.44** (16 Dec 2026): The front door a grained composite with raised panels outside, the bin cupboards' doors painted matchboard

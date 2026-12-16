@@ -86,7 +86,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
 - The artex finer and softer (V3.76). Floors and tiles made here: laminate planks, marble, metro, herringbone, LVT, porcelain, the house's own pine boards restored (N372, a Floors option in every room).
 - Doors' painted grain, gloss brush strokes, uPVC's peel. Frosted glass glows by day. Mirrors reflect the room in HD standing still.
-- Every surface textured (N392): rugs' wool pile and the jute rugs' flatweave (Ideas' rugs too), sisal, fabric boxes, canvases and the tapestry woven, the roof felt, featheredge fences, earth, red quarry tiles in the porch; painted doors, eaves and wardrobe backs on the house's finishes.
+- Every surface textured (N392): rugs' wool pile and the jute rugs' flatweave (Ideas' rugs too), sisal, fabric boxes, canvases and the tapestry woven, the roof felt, featheredge fences, earth, red quarry tiles in the porch; painted doors, eaves and wardrobe backs on the house's finishes. The front door a grained composite with four raised panels outside, the bin cupboards' doors painted matchboard (N393).
 - Room views sit on the page's cream, not black.
 - Outside: a real sky with soft cloud (V3.92) that fades into the haze at the horizon, so the ground has no hard edge (V4.6), a patchwork lawn that evens out far off (V4.19), the back garden as its photos, trees with crowns darker inside and their bark (V4.19), a stand-in street out front
   (not the real one).
