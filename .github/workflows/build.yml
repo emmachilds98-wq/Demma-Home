@@ -10,6 +10,7 @@
 #   browser  the front door (site), the customisation (features, N257), the PC's walk (hitch), the media wall's page (page) and the
 #            taps (taps-1280, taps-390: a width a machine, N338), side by side, each on a machine of its own; skipped when only documents changed (docs/, *.md); hitch only when
 #            the 3D, the house or the speed budget changed (N258).
+# N399: the site publishes before the bake (the newest kept bake in it); the bake job bakes afresh and publishes again.
 # N258: one setup for every job (.github/actions/setup); the build fails if three.js fell back to the CDN; the bake is keyed on the
 # code without its comments.
 name: Build, check and publish
@@ -52,6 +53,9 @@ jobs:
     outputs:
       heavy: ${{ steps.changes.outputs.heavy }}
       checks: ${{ steps.changes.outputs.checks }}
+      bake: ${{ steps.bake.outputs.state }}
+      bakekey: ${{ steps.bakekey.outputs.key }}
+      pw: ${{ steps.install.outputs.pw }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -112,28 +116,27 @@ jobs:
           PY
           )
           echo "key=bake-$( (sha1sum < _site/data/house.json; echo "$js $py") | sha1sum | cut -c1-20)" >> "$GITHUB_OUTPUT"
-      - name: The baked light (kept)
+      # N399 (Emma, 16 Dec: "can we get things done and to be on live faster"): the bake (4 of the build's 6 minutes) no longer holds
+      # the site back. A house that changed takes the newest bake kept (the page matches each shell by its material, corners and place,
+      # so an unchanged room keeps its light and a changed one the mean bounce, 20_4 bakeUV), the site publishes in about two minutes,
+      # and the bake job below bakes afresh and publishes again a few minutes later
+      - name: The baked light (this house's, else the newest kept)
         id: bakecache
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: _bake
           key: ${{ steps.bakekey.outputs.key }}
-      - uses: actions/setup-python@v7
-        if: steps.bakecache.outputs.cache-hit != 'true'
-        id: py313
-        with:
-          python-version: "3.13"
-          update-environment: false
-      - name: Bake the light (when the house or its build changed)
-        if: steps.bakecache.outputs.cache-hit != 'true'
-        run: |
-          ${{ steps.py313.outputs.python-path }} -m pip install -q bpy==5.3.0 numpy pillow "playwright==${{ steps.install.outputs.pw }}"
-          ${{ steps.py313.outputs.python-path }} house/bake.py _site --size 1024 --samples 128 --keep _bake
+          restore-keys: bake-
       - name: The baked light into the site
-        if: steps.bakecache.outputs.cache-hit == 'true'
-        run: python house/bake.py _site --put _bake
-      - name: The quick checks on the built site (privacy, sizes)
-        run: python tools/checks.py --only privacy,repo,sizes
+        id: bake
+        run: |
+          if [ -n "${{ steps.bakecache.outputs.cache-matched-key }}" ]; then python house/bake.py _site --put _bake; fi
+          echo "state=${{ steps.bakecache.outputs.cache-hit == 'true' && 'fresh' || 'stale' }}" >> "$GITHUB_OUTPUT"
+      - name: The quick checks on the built site (privacy, repo)
+        run: python tools/checks.py --only privacy,repo
+      - name: The speed budget (sizes; on main a warning, so an overrun never stops the site publishing, as 13 to 16 Dec)
+        continue-on-error: ${{ github.event_name != 'pull_request' }}
+        run: python tools/checks.py --only sizes
       - name: Only documents changed? (then the browser checks rest)
         id: changes
         run: |
@@ -202,6 +205,57 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+  bake:   # N399: the light baked afresh when the house or its build changed, after the site has gone live; on main published again
+    needs: build
+    if: needs.build.outputs.bake == 'stale'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      go: ${{ steps.newest.outputs.go }}
+    steps:
+      - name: Still main's newest merge? (else a newer run bakes)
+        id: newest
+        run: |
+          go=true
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+            [ -n "$head" ] && [ "$head" != "${{ github.sha }}" ] && go=false; echo "main is at $head, this run ${{ github.sha }}"
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.newest.outputs.go == 'true'
+      - uses: ./.github/actions/setup
+        if: steps.newest.outputs.go == 'true'
+      - uses: actions/download-artifact@v7
+        if: steps.newest.outputs.go == 'true'
+        with:
+          name: site
+          path: _site
+      - uses: actions/setup-python@v7
+        if: steps.newest.outputs.go == 'true'
+        id: py313
+        with:
+          python-version: "3.13"
+          update-environment: false
+      - name: Bake the light
+        if: steps.newest.outputs.go == 'true'
+        run: |
+          ${{ steps.py313.outputs.python-path }} -m pip install -q bpy==5.3.0 numpy pillow "playwright==${{ needs.build.outputs.pw }}"
+          ${{ steps.py313.outputs.python-path }} house/bake.py _site --size 1024 --samples 128 --keep _bake
+      - name: Keep the bake for the next build
+        if: steps.newest.outputs.go == 'true'
+        uses: actions/cache/save@v6
+        continue-on-error: true
+        with:
+          path: _bake
+          key: ${{ needs.build.outputs.bakekey }}
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.newest.outputs.go == 'true' && github.event_name != 'pull_request'
+        with:
+          name: github-pages-baked
+          path: _site
+          include-hidden-files: true
+
   deploy:
     # Settings → Pages → Build and deployment → Source: GitHub Actions (once, by the repo's owner)
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -237,6 +291,31 @@ jobs:
       - id: deploy
         if: steps.newest.outputs.go == 'true'
         uses: actions/deploy-pages@v5
+
+  deploy-baked:   # N399: the fresh bake published (the site went live without waiting for it)
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.bake.outputs.go == 'true'
+    needs: [bake, deploy]
+    runs-on: ubuntu-24.04
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Still main's newest merge?
+        id: newest
+        run: |
+          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
+          echo "go=$([ "$head" = "${{ github.sha }}" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"; echo "main is at $head, this run ${{ github.sha }}"
+      - id: deploy
+        if: steps.newest.outputs.go == 'true'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-baked
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
