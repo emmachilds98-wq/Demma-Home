@@ -170,4 +170,4 @@ Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to us
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N401 | **Hold a piece and drag it.** Press and hold any piece (about a third of a second) and it lifts: drag it over the floor, let go and it's there (snaps to a wall within 15 cm; an added piece to a spot that takes it). With its card open a press drags at once. A plain drag still looks round | `08_house_edits.js` | | Claimed (`claude/project-thread-kea3tz`) |
+| N401 | **Hold a piece and drag it.** Press and hold any piece (about a third of a second) and it lifts: drag it over the floor, let go and it's there (snaps to a wall within 15 cm; an added piece to a spot that takes it). With its card open a press drags at once. A plain drag still looks round | `08_house_edits.js`, `room3d_page.py` | | Done |
