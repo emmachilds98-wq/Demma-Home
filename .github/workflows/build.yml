@@ -302,15 +302,23 @@ jobs:
     permissions:
       pages: write
       id-token: write
+      contents: read
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Still main's newest merge?
+      - name: Is the live site this merge or older? (as deploy, never over a newer merge)
         id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          head=$(git ls-remote "https://github.com/${{ github.repository }}" refs/heads/main | cut -f1)
-          echo "go=$([ "$head" = "${{ github.sha }}" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"; echo "main is at $head, this run ${{ github.sha }}"
+          live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true)
+          go=true
+          if [ -n "$live" ] && [ "$live" != "${{ github.sha }}" ]; then
+            st=$(gh api "repos/${{ github.repository }}/compare/${{ github.sha }}...$live" --jq .status || echo unknown)
+            [ "$st" = "ahead" ] && go=false   # a newer merge is live: its own bake follows it
+          fi
+          echo "live ${live:-unknown}, this run ${{ github.sha }}, publish $go"; echo "go=$go" >> "$GITHUB_OUTPUT"
       - id: deploy
         if: steps.newest.outputs.go == 'true'
         uses: actions/deploy-pages@v5
