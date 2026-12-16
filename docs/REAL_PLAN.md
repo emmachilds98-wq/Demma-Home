@@ -206,7 +206,7 @@ up from the living room, it looks like a hatch almost", "living room wall paint 
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N430 | **The line out of the stairwell.** A thin strip sticks out of the stairwell's edge over the living room stairs: find it and trim it to the wall | `room3d/`, `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
-| N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `09_house_views.js`, `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
-| N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `03_materials.js`, `23_finish.js` | | Claimed (`claude/project-thread-3szhht`) |
-| N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Claimed (`claude/project-thread-3szhht`) |
+| N430 | **The line out of the stairwell.** A thin strip sticks out of the stairwell's edge over the living room stairs: find it and trim it to the wall | `house/model.py` | | Done: the stair wall's paint runs 4 into the room's wall, no crack |
+| N431 | **No floor over the stairwell.** Walking up from the living room, the landing's floor shows across the stairwell like a hatch: the opening stays open from below | `export3d.py`, `23_finish.js` | | Done: the laid landing floor skips the stairwell's piece |
+| N432 | **One paint up the stairs.** The living room's wall colour runs the whole stair wall to the landing, one colour, one finish | `house/model.py` | | Done with N430 (the seam was the tone break) |
+| N433 | **No double wall on the kitchen stairs.** The downstairs stairwell shows two walls one in front of the other: one wall | `house/model.py` | | Done: the landing's wall eases out to the flight's, no square return |
