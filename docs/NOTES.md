@@ -621,3 +621,5 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
   (axis "y", its folds in plan), `SMOOTH` in 20_4's prismGeo; never strips of boxes.
 - A prism with a tag taps (08 pickable). A storage spot's back can lean on the tapestry's prism (storage_ideas `fixed`).
 - The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
+
+16 Dec 2026 (main green): the Plan, Build and Buy sheets (about 0.9 MB) are no longer fetched at idle after the first picture; a press on Plan, Build, Buy or a sticker starts the fetch (`SHEETS_JS` in `build_viewer.py`). The phone's first_visit_mb 6.54 to 5.56 locally, inside its 6.0 budget (kept).
