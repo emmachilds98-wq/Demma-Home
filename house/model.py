@@ -3054,7 +3054,10 @@ def room_lights(floor):
         if rid == "kitchen":                                       # its two LED battens (survey_data.BATTENS), not a pendant
             out += [dict(room=rid, x=round(sum(D.BATTENS["x"]) / 2, 1), y=round(y - 2, 1), z=zc, drop=12) for zc in D.BATTENS["z"]]   # flush: lit 12 under
             continue
-        px, pz = D.PENDANTS.get(rid, ((r["x0"] + r["x1"]) / 2, (r["z0"] + r["z1"]) / 2))
+        # the store's ceiling stops at the flight (lower_ceilings): its light in the middle of that, not on the stair wall, where its
+        # dome stuck out into the stairwell (Emma, 16 Dec: "what is the circle sticking out here in the down stair well")
+        x1 = min(r["x1"], stair()["x0"]) if rid == "lower_store" else r["x1"]
+        px, pz = D.PENDANTS.get(rid, ((r["x0"] + x1) / 2, (r["z0"] + r["z1"]) / 2))
         if D.PENDANT_STYLE.get(rid) == "bar":                      # N348: the bar's middle, just under it, at its dimmed step
             HL = D.HALL_LIGHT; a = math.radians(HL["angle"])                # the bar's middle
             mx_ = px + math.sin(a) * HL["lit"]; mz_ = pz + math.cos(a) * HL["lit"]   # N370: where it was, the hall lit as before
