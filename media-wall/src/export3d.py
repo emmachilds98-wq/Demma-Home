@@ -86,6 +86,7 @@ def _house3():   # the whole house built (house/model.py: walls, openings, floor
     import surfaces as _surf
     e["finish_rooms"] = sorted({rid for f in model.FLOOR_Y for rid, *_ in _surf.MAP_PIECES[f]})
     e["finish_pieces"] = {f: [[e["finish_rooms"].index(rid), x0, x1, z0, z1] for rid, x0, x1, z0, z1 in _surf.MAP_PIECES[f]] for f in model.FLOOR_Y}
+    e["finish_open"] = {f: list(range(len(_surf.PIECES[f]), len(_surf.MAP_PIECES[f]))) for f in model.FLOOR_Y}   # the stairwell's piece: a ceiling and walls go on it, never a floor
     def _floor_top(f, x0, x1, z0, z1):   # the top of the floor a piece stands on (the garage's at the street's level), for a new floor laid on it
         cx, cz, best = (x0 + x1) / 2, (z0 + z1) / 2, None
         for G in e["floors"].values():

@@ -54,7 +54,10 @@ def run(p, w, h):
     places = pg.evaluate("() => [...document.querySelectorAll('.stk[data-hot]')].map(s => s.dataset.hot)")
     for pl in places:
         got = pg.evaluate("""pl => { const s = document.querySelector('.stk[data-hot=' + pl + ']'); s.hidden = false; s.click();
-          const ids = [...document.querySelectorAll('#r3d-pop .r3d-pcs [data-mk]')].map(b => b.dataset.mk); document.querySelector('#r3d-pop .x').click(); return ids; }""", pl)
+          const ids = [...document.querySelectorAll('#r3d-pop .r3d-pcs [data-mk]')].map(b => b.dataset.mk), none = /^0 pieces/.test(document.querySelector('#r3d-pop .facts').textContent);
+          document.querySelector('#r3d-pop .x').click(); return none ? ['none'] : ids; }""", pl)   # a place with no piece in the plan (the breast since V5.59) says "0 pieces"
+        if got == ['none']:
+            continue
         if not got:
             fail(f"place {pl}: no pieces on its card")
         for cid in got:
