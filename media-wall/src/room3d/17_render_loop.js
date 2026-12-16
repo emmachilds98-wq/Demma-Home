@@ -13,7 +13,7 @@ function fullRatio() {   // N320: the tier's cap (TIERS.ratio), stepped by Q (th
    glow), never under 0.75x; ?px=N for another budget (millions) */
 const PX_BUDGET = (+(location.search.match(/[?&]px=([\d.]+)/) || [])[1] || 4.2) * 1e6;
 function pxCap() { const a = Math.max(1, canvas.clientWidth * canvas.clientHeight); return Math.max(0.75, Math.sqrt(PX_BUDGET / a)); }   // a real card at the screen's own sharpness, as a game (4× anti-aliasing smooths the edges; it drew 1.5× on top: 2.25 times the pixels)   // phones at their own sharpness; a real graphics card draws HD at 1.5–2×; Fast on a PC at full size (was 0.85×)
-const fitFov = (fov, asp = camera.aspect) => asp >= 16 / 9 ? fov : Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * (asp < 0.8 ? 1.45 : 16 / 9) / asp) * 180 / Math.PI);   // narrower screens widen the field of view to take in as much of the room as at 16:9 (v33: portrait, tighter)
+const fitFov = (fov, asp = camera.aspect) => asp >= 16 / 9 ? fov : Math.min(95, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * (asp < 0.8 ? 1.45 : 16 / 9) / asp) * 180 / Math.PI);   // narrower screens widen the field of view to take in as much of the room as at 16:9 (portrait, tighter)
 function sizeRenderer(sharp) {   // sharp: only the sharpness changed (N240: a lens you set stays)
   const w = canvas.clientWidth, h = canvas.clientHeight;
   if (!w || !h) return;
@@ -40,7 +40,7 @@ function measureShift(open) {
     const r = p.getBoundingClientRect(); cover = r;
     if (innerWidth >= 900) shift.x = Math.round(Math.max(0, w - r.left - railR) / 2);
     else shift.y = Math.round(Math.max(0, h - r.top) / 4);
-  } else if (S.view === "house" && w) {   // U3: on a phone the house sits in the middle of the space under the buttons; on a computer too (the rows are along the top since V2.76)
+  } else if (S.view === "house" && w) {   // U3: on a phone the house sits in the middle of the space under the buttons; on a computer too (the rows are along the top)
     let top = 0; for (const el of document.querySelectorAll(".r3d-mini > :not([hidden]), .brand, .r3d-gear")) { const r = el.getBoundingClientRect(); if (r.height) top = Math.max(top, r.bottom); }
     const dock = document.querySelector(".r3d-dock"), bot = dock ? dock.getBoundingClientRect().top : h;
     if (top > 0 && bot > top) shift.y = -Math.round(((top + bot) / 2 - h / 2) + (innerWidth >= 900 ? (bot - top) * 0.12 : 0));   // a computer's house drawn above its aim (the roof under the rows): a little lower
@@ -246,7 +246,7 @@ function autoQuality() {
      (a real card at that speed is the browser drawing without it); ?hd keeps HD */
   if (ms > STEP.tooSlowStill && tooSlow()) return;
   if (S.picked) return;
-  if (S.quality === "fast" && !hdNo && Q.tier !== "low" && ms < (DESK ? STEP.toHd.desk : STEP.toHd.phone)) {   // quick in Fast: on to HD, once, while the room is still (v39: capable phones too)
+  if (S.quality === "fast" && !hdNo && Q.tier !== "low" && ms < (DESK ? STEP.toHd.desk : STEP.toHd.phone)) {   // quick in Fast: on to HD, once, while the room is still (capable phones too)
     S.quality = "hd"; applyLight(); syncButtons(); probe = 3; probeT.length = 0;
   } else if (ms > (DESK ? STEP.toFast.desk : STEP.toFast.phone) && S.quality === "hd" && !BIG_GPU) {   // a phone goes back sooner
     S.quality = "fast"; applyLight(); syncButtons();

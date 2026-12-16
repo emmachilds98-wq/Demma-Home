@@ -176,7 +176,8 @@ TRACK = [
     ("To buy", "A rug about 230 × 160 in front of the sofa: cream with deep blue, rust and ochre goes with the green, the oak and the blue sofa (the plan draws one as a guide) <b>(new in v15)</b>", "10 Finishing", "1", 120, 300),
 ]
 
-RT_IN, LC_IN = "recordtable" in G.FIRM["sugg"], "liftcoffee" in G.FIRM["sugg"]   # the plan's coffee table: the lift-top (the record table an option)
+RT_IN, LC_IN = "recordtable" in G.FIRM["sugg"], "liftcoffee" in G.FIRM["sugg"]
+BB_IN, DS_IN = "blanketbasket" in G.FIRM["sugg"], "doorshelf" in G.FIRM["sugg"]   # 16 Dec 2026: the blanket basket and the door shelf are options   # the plan's coffee table: the lift-top (the record table an option)
 CT_IN = "ctable" in G.FIRM.get("ideas", [])   # the C-table out of the plan (the client: "remove the c table over the end"): no buy, build or cut rows
 # the client's picks (geometry.FIRM) are the plan now: each in the buy list and the build; the rest are options to look at
 TRACK += [
@@ -196,7 +197,7 @@ TRACK += [
     ("To buy", "The C-table: a 400 × 200 × 6 mm steel plate (PlazCutz), four felt pads, 4 × 40 mm screws and wood glue (the oak is the Snowdon pack's second board)", "10 Finishing", "1 set", 8, 15),
     ("To do", "Build the C-table: the top, the upright and the foot glued and screwed, corners rounded, oiled; the plate screwed under the foot, felt under that", "10 Finishing", "", None, None),
 ]
-TRACK = [r for r in TRACK if (CT_IN or "C-table" not in r[1]) and (RT_IN or "record table" not in r[1])]
+TRACK = [r for r in TRACK if (CT_IN or "C-table" not in r[1]) and (RT_IN or "record table" not in r[1]) and (BB_IN or "blanket basket" not in r[1]) and (DS_IN or "shelf over the hall door" not in r[1])]
 if LC_IN:   # the plan's coffee table, bought
     TRACK += [("To buy", "The lift-top coffee table: Homelife's Lifting Traditional Coffee Table, 90 × 50 × 48, its top lifts to 53.5 on its hinges, storage inside, oak effect", "10 Finishing", "1", 39, 80),
               ("To do", "Build the lift-top coffee table (flat-pack) and stand it 40 in front of the sofa bed's seats, centred on the two over the bed", "10 Finishing", "", None, None)]
@@ -334,6 +335,7 @@ def other_options_html():
         ("A bar under the glass case", "Chimney breast, under the case", f"{n(D['x'][1] - D['x'][0])} × {n(D['y'][1] - D['y'][0])} × {n(D['d'])}", "80–130", sup("flapstay", "piano32")),
         ("A slim drinks trolley", "Beside the dining cabinet", "20 × 43.2 × 86.5", "36–70", sup("vasagle")),
         ("A bar by the sofa", "Side wall at the sofa's open end", f"{n(g.BAR_SIDE['w'])} × 39 × 20", "60–100", sup("flapstay")),
+        *([] if BB_IN else [("A tall blanket basket", "Sofa's open end", f"{n(g.BLANKET_BASKET['d'])} × {n(g.BLANKET_BASKET['w'])} × {n(g.BLANKET_BASKET['h'])}", "36–42", sup("lakelyn"))]),
         ("The lidded seagrass basket", "Sofa's open end", f"{n(g.BLANKET_COTSWOLD['w'])} × {n(g.BLANKET_COTSWOLD['d'])} × {n(g.BLANKET_COTSWOLD['h'])}", "90–110", sup("cotswold")),
         ("An oak blanket rail", "Beside the dining cabinet", f"{n(g.BESIDE['rail']['w'])} wide, 12 off the wall", "25–45", sup("oakdowel")),
         ("A tall mirror", "Beside the dining cabinet", f"{n(g.BESIDE['mirror']['w'])} × {n(g.BESIDE['mirror']['h'])}", "25", sup("nissedal")),
@@ -343,6 +345,7 @@ def other_options_html():
         ("A storage window seat", "Window corner", f"{n(g.WINDOW_SEAT['x'][1] - g.WINDOW_SEAT['x'][0])} × {n(g.WINDOW_SEAT['d'])} × {n(g.WINDOW_SEAT['h'])}", "160–280", sup("seat")),
         ("A bench with cubbies", "Your hall, or the window corner", f"{n(g.HALL_BENCH['w'])} × {n(g.HALL_BENCH['d'])} × {n(g.HALL_BENCH['h'])}", "80–130", sup("shoebench")),
         ("A built-in cupboard", "Window corner, floor to ceiling", f"{n(g.WARDROBE['x'][1] - g.WARDROBE['x'][0])} × {n(g.WARDROBE['d'])}", "450–800", sup("wardrobe")),
+        *([] if DS_IN else [("An oak shelf over the door, a lidded box", "Over the hall door", f"{n(g.DOOR_SHELF['x'][1] - g.DOOR_SHELF['x'][0])} × {n(g.DOOR_SHELF['d'])}", "35–60", sup("kuggis"))]),
         ("A hook rail over the door", "Over the hall door", f"{n(g.OVERDOOR['w'])} × {n(g.OVERDOOR['d'])} × {n(g.OVERDOOR['h'])}", "12–25", sup("overdoor")),
         ("An oak radiator shelf with drying rails", "Over the radiator, under the window", f"{n(g.RAD_SHELF['w'])} × {n(g.RAD_SHELF['d'])}", "70–110", sup("snowdonoak", "oakdowel")),   # N241
         ("A window seat with two drawers", "Window corner", f"{n(g.WINDOW_SEAT['x'][1] - g.WINDOW_SEAT['x'][0])} × {n(g.WINDOW_SEAT['d'])} × {n(g.WINDOW_SEAT['h'])}", "180–260", sup("seat", "runners")),
@@ -607,7 +610,7 @@ def steps():
                  f"The bar: scribe its ply cupboard ({n(G.BAR_BUILT['w'])} × {n(G.BAR_BUILT['d'])} × {n(G.BAR_BUILT['counter'] - G.BAR_BUILT['top_t'])} on a {n(G.BAR_BUILT['plinth'])} plinth) between the cabinet and your shelf's end, keeping the 10 cm gap clear; fix it to the wall and the cabinet, then the counter and the ENHET frame over it, its bottom at {n(G.BAR_BUILT['enhet_y0'])}.",
                  *([f"The record table: screw the two KALLAX together on their backs, the 12 mm ply base and four castors under them, the oak lid ({n(G.RECORD_TABLE['w'])} × {n(G.RECORD_TABLE['d'])}) on two hinges with two lid stays."] if RT_IN else ["The lift-top coffee table: build it from its box; check the top lifts and holds open, and stand it 40 off the seats."] if LC_IN else []),
                  f"The wall cabinets: the two EKET on IKEA's rail over the sofa's corner, bottoms at {n(G.WALL_CABS['y0'])}, the rail into the solid wall.",
-                 f"Over the hall door: the oak shelf {n(G.DOOR_SHELF['x'][1] - G.DOOR_SHELF['x'][0])} × {n(G.DOOR_SHELF['d'])}, top at {n(G.DOOR_SHELF['top'])}, clear of the architrave and the stair curtain; a KUGGIS box on it and two on your black shelf.",
+                 *([f"Over the hall door: the oak shelf {n(G.DOOR_SHELF['x'][1] - G.DOOR_SHELF['x'][0])} × {n(G.DOOR_SHELF['d'])}, top at {n(G.DOOR_SHELF['top'])}, clear of the architrave and the stair curtain; a KUGGIS box on it and two on your black shelf."] if DS_IN else ["Two KUGGIS boxes on your black shelf."]),
                  "The step drawers: with the new stairs, by the joiner (a bearer under each tread)."],
              check="Each piece level and fixed; " + ("the C-table stands square and doesn't rock with a mug on its far edge; " if CT_IN else "") + "the bar's door clears the open table door; the record table rolls and its lid stays up; the 10 cm gap is clear."),
     ]]
@@ -852,8 +855,8 @@ def buy_first_html():
         *([("Lift-top coffee table", "Buy", f"Homelife's lifting table{sup('homelife')}: storage inside, the top up for a laptop or dinner")] if LC_IN else []),
         *([("C-table", "Build", f"Bought ones slide their foot under the sofa{sup('ctablebuy')}; yours sits on the floor, so ours stands beside it on a steel-weighted foot{sup('plazcutz')}")] if CT_IN else []),
         ("Wall cabinets", "Buy", f"Two IKEA EKET{sup('eket')}"),
-        ("Shelf over the door", "Buy and adapt", f"An IKEA KUGGIS box{sup('kuggis')}; the shelf from the worktop's offcut"),
-        ("Blanket basket · ottoman", "Buy", f"Dibor's Lakelyn{sup('lakelyn')} · the ISTOOLS ottoman{sup('istoolsott')}"),
+        *([("Shelf over the door", "Buy and adapt", f"An IKEA KUGGIS box{sup('kuggis')}; the shelf from the worktop's offcut")] if DS_IN else []),
+        ("Blanket basket · ottoman", "Buy", f"Dibor's Lakelyn{sup('lakelyn')} · the ISTOOLS ottoman{sup('istoolsott')}") if BB_IN else ("Ottoman", "Buy", f"The ISTOOLS ottoman{sup('istoolsott')}"),
         ("Step drawers", "Build (a joiner)", f"Each tread needs a bearer once its riser is cut{sup('stepdrawers')}"),
     ]
     tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in rows)
@@ -954,11 +957,11 @@ def _plan(deck=False):
 <figcaption>The storage ottoman where yours stands, beside the coffee table, its padded lid lifted.</figcaption></figure>
 <h3>The storage you picked</h3>
 <table class="tight"><tr><th>What</th><th>Where</th><th>Size</th></tr>
-<tr><td>Shelf over the hall door, a lidded box{sup("kuggis")}</td><td>Over the architrave (check its height)</td><td>{n(g.DOOR_SHELF["x"][1] - g.DOOR_SHELF["x"][0])} × {n(g.DOOR_SHELF["d"])} at {n(g.DOOR_SHELF["y"])}; box 35 × 26 × 15</td></tr>
+{f'<tr><td>Shelf over the hall door, a lidded box{sup("kuggis")}</td><td>Over the architrave (check its height)</td><td>{n(g.DOOR_SHELF["x"][1] - g.DOOR_SHELF["x"][0])} × {n(g.DOOR_SHELF["d"])} at {n(g.DOOR_SHELF["y"])}; box 35 × 26 × 15</td></tr>' if DS_IN else ""}
 <tr><td>Two lidded boxes on your black shelf{sup("kuggis")}</td><td>Either side of the laser</td><td>35 × 26 × 15 each</td></tr>
 <tr><td>Two wall cabinets, glass doors{sup("eket")}</td><td>The side wall over the sofa's corner, past the PC shelf</td><td>two {n(g.EKET[0])} cubes, {n(g.WALL_CABS["y0"])} to {n(g.WALL_CABS["y0"] + g.EKET[2])} up</td></tr>
 <tr><td>Drawers in the bottom three steps{sup("stepdrawers")}</td><td>The stairs by the door</td><td>fronts {n(g.STAIR_DRAWERS["w"])} × {n(g.STAIR_DRAWERS["h"])}, {n(g.STAIR_DRAWERS["depth"])} deep</td></tr>
-<tr><td>Blanket basket, water hyacinth{sup("lakelyn")}</td><td>Against the side wall at the sofa's open end</td><td>{n(g.BLANKET_BASKET["d"])} × {n(g.BLANKET_BASKET["w"])} × {n(g.BLANKET_BASKET["h"])}: five throws folded long{sup("ofelia")} stack {n(5 * g.THROW_LONG[2])} of its {n(g.BLANKET_BASKET["inner"][2])}</td></tr>
+{f'<tr><td>Blanket basket, water hyacinth{sup("lakelyn")}</td><td>Against the side wall at the sofa\'s open end</td><td>{n(g.BLANKET_BASKET["d"])} × {n(g.BLANKET_BASKET["w"])} × {n(g.BLANKET_BASKET["h"])}: five throws folded long{sup("ofelia")} stack {n(5 * g.THROW_LONG[2])} of its {n(g.BLANKET_BASKET["inner"][2])}</td></tr>' if BB_IN else ""}
 </table>
 <p>Fix the wall cabinets and the shelves into plugs in the solid wall, anti-tip as the makers say. The step drawers are a joiner's job: each tread needs a bearer once its riser is cut, so build them with the new stairs.</p>
 <figure class="render">{img("render_v39_3d_sg_stairdrawers.png", "Drawers in the bottom three steps, pulled out")}

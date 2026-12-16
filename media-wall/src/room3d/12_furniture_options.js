@@ -110,8 +110,9 @@ function buildSofaBed() {
   for (const z of [-hd + 3, hd - 3]) cush(g, ax, F, z, B.arm, B.arm_h - 20 - F + 2, 6, fab, 0, 0.5, 2);
   cush(g, xa + 2, F, 0, 4, B.arm_h - 20 - F + 2, D - 10, fab, 0, 0.3, 1);
   // the two stools slide out of the arm's side together; one group
-  const T_ = B.stool, tx = hw - T_.w / 2 + 3, stG = new THREE.Group(), stTf = []; g.add(stG);
-  for (const z of [-T_.d / 2 - 1, T_.d / 2 + 1]) { cush(stG, tx, 4, z, T_.w, T_.h - 4, T_.d, fab, 1.5, 0.7, 4, { welt: 0.45, bottom: true, dim: [[-0.22 * T_.w, 0], [0.22 * T_.w, 0]], tf: stTf });
+  const T_ = B.stool, tx = hw - T_.w / 2 + T_.proud, stG = new THREE.Group(), stTf = []; g.add(stG);
+  for (const z of [T_.z - T_.d / 2 - 1, T_.z + T_.d / 2 + 1]) {   // N400: in the arm's bay, clear of the back frame
+    cush(stG, tx, 4, z, T_.w, T_.h - 4, T_.d, fab, 1.5, 0.7, 4, { welt: 0.45, bottom: true, dim: [[-0.22 * T_.w, 0], [0.22 * T_.w, 0]], tf: stTf });
     for (const dx of [-1, 1]) for (const dz of [-1, 1]) lb(stG, tx + dx * (T_.w / 2 - 4), 0, z + dz * (T_.d / 2 - 4), 4, 4, 4, steel); }
   tufts(stG, stTf, dimp); mergeStatic(stG);
   WORK.stools = anim(v => { stG.position.x = -B.stool_out * v * M; RS.st = v; sync(); });
@@ -120,7 +121,7 @@ function buildSofaBed() {
   const seat = (x0, x1, z0, z1) => { const w_ = x1 - x0 - 1, d_ = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;   // four buttons a seat, as the photos; N136: pressed in
     cush(g, cx, base, cz, w_, cu, d_, fab, crown, 0.9, 3.5, { welt: 0.5, bottom: true, dim: [-0.25, 0.25].flatMap(f => [-0.22, 0.22].map(k => [f * w_, k * d_])), tf }); };
   seat(xc, mid, sz0, hd - 1); seat(mid, xa, sz0, hd - 1); seat(sx, xc, sz0, hd - 0.5); seat(sx, xc, hd + 0.5, L - 1);
-  // the backs: three along the run (the corner's in its corner), two down the side, leaning back, up to the headrests (V3.75: 81, the frame's top)
+  // the backs: three along the run (the corner's in its corner), two down the side, leaning back, up to the headrests (81, the frame's top)
   for (const [x0, x1] of [[xc, mid], [mid, xa], [xi, xc]]) { const c = cush(g, (x0 + x1) / 2, sh, bz, x1 - x0 - 1, B.back_h - sh - 3, bd, fab, 2.2, 1.4, 6, WT); c.rotation.x = -0.1; }
   for (const [z0, z1] of [[bz + bd / 2, hd - 0.5], [hd + 0.5, L - 1]]) { const c = cush(g, xi + bd / 2, sh, (z0 + z1) / 2, bd, B.back_h - sh - 3, z1 - z0, fab, 2.2, 1.4, 6, WT); c.rotation.z = -0.1; }
   /* the Clic-Clac headrests: each a pad on the back frame (B.head: 30 deep, 14 thick, 8 over the front), hinged at its front top
@@ -299,11 +300,11 @@ function applyLight() {
   });
   const area = hd ? 1 : 0;      // Fast leaves out the area lights (the most expensive) and lifts the fill to make up
   set(lights.strip, L.strip * area); set(lights.uprights, L.uprights * area); set(lights.bias, L.bias * area); set(lights.bar1, L.bar1); set(lights.bar2, L.bar2);
-  if (!hd) for (const bar of [lights.bar1, lights.bar2]) bar.forEach((l, i) => {   // Fast lights each bar with two of its four heads (v46: 1.6 times as bright, the fill does the rest)
+  if (!hd) for (const bar of [lights.bar1, lights.bar2]) bar.forEach((l, i) => {   // Fast lights each bar with two of its four heads (1.6 times as bright, the fill does the rest)
     if (i % 2) l.visible = false; else l.intensity *= 1.6; });
   lights.fill.forEach(l => { const lv = hd ? 0 : L[l.userData.fill]; l.intensity = l.userData.k * Math.pow(lv / 100, 1.6); l.visible = lv > 0;
     if (l.userData.colKey) { const c = S.col[l.userData.colKey]; l.color.copy(c && c !== WARM ? new THREE.Color(c) : warmC); } else l.color.copy(warmC); });
-  set(lights.lamp, (S.layout.lamp || {}).off ? 0 : L.lamp);  // the lamp's colour bulbs dim in their app (v18: or it's been removed)
+  set(lights.lamp, (S.layout.lamp || {}).off ? 0 : L.lamp);  // the lamp's colour bulbs dim in their app (or it's been removed)
   scene.traverse(o => { if (o.isLight && o.userData.accent) o.intensity = o.userData.accent * 1.5 * Math.pow(L.accent / 100, 1.6); });   // Accents (70 is about the old fixed level)
   for (const l of [...lights.bar1, ...lights.bar2, ...lights.lamp]) {   // each head's own switch, level and colour
     const h = headOf(l.userData.hk); if (!l.userData.hk || !Object.keys(h).length) continue;
@@ -327,9 +328,9 @@ function applyLight() {
   if (G.frames) G.frames.position.y = S.site !== "A" && S.plants === "breast" ? 0.3 : 0;                        // up 30 over the 158 plant stand
   if (ideaLed) ideaLed.color.set(day ? "#8a8578" : "#fff1d6");
   curtShut.visible = !!S.curtains; curtOpen.visible = !S.curtains;
-  win.intensity = day ? 70 : 11; win.color.set(day ? "#eef0f2" : "#7d89b8");   // dusk light, not black (v50: a softer, less blue day)
-  view.material.color.set(day ? "#dfe6ec" : "#1d2535");   // a plain sky (by day V1.5 shows the modelled outside instead)
-  // bounce light, standing in for the walls' relight, in proportion to what's on (v15: more, so the room reads evenly lit)
+  win.intensity = day ? 70 : 11; win.color.set(day ? "#eef0f2" : "#7d89b8");   // dusk light, not black (a softer, less blue day)
+  view.material.color.set(day ? "#dfe6ec" : "#1d2535");   // a plain sky (by day the 3D shows the modelled outside instead)
+  // bounce light, standing in for the walls' relight, in proportion to what's on (more, so the room reads evenly lit)
   const on = (L.strip * 1.0 + L.uprights * 0.3 + L.bar1 * 0.5 + L.bar2 * 0.5 + L.lamp * 0.35 + L.accent * 0.06 + (L.bias > 0 ? 8 : 0) + (S.lbox ? 4 : 0)) / 100;
   hemi.intensity = day ? 0.3 + (hd ? 0 : 0.25) : 0.04 + on * 0.26 + (hd ? 0 : (L.strip * 0.0075 + L.uprights * 0.0015 + (L.bias > 0 ? 0.08 : 0)));   // less bounce, more shape
   win.visible = hd || day;

@@ -8,7 +8,7 @@ const MOMENTS = {
              say: "Film night: everything packed away, the lights down" },
   morning: { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "bright", tod: "day", curtains: false }, view: "room",
              say: "An everyday morning: the cabinet shut, the room clear" },
-  // the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (v38: the record table's lid stays down to play on)
+  // the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (the record table's lid stays down to play on)
   games:   { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", curtains: true, lid: true, ctop: false },
              aim: { eye: [300, 150, -60], at: [200, 35, -170], fov: 52 }, say: "Games night: the ottoman's lid off, the lights cosy" },
   drinks:  { set: { site: "C", cab: "compact", dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", beside: "bar", barflap: true },

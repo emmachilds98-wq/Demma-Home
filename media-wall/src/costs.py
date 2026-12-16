@@ -124,10 +124,10 @@ SHORT += [
     ("The dining cabinet", "The bar beside the dining cabinet", "1 set", "The bar: oak-faced ply cupboard, oak counter, hinges"),
     ("The dining cabinet", "Over the bar", "1 set", "Over the bar: IKEA ENHET frame, mirror, glass rail, LED"),
     ("Your picks", "Two IKEA EKET wall cabinets", "2", "IKEA EKET wall cabinet, 35 cube, glass door"),
-    ("Your picks", "An oak shelf over the hall door", "1 set", "Oak shelf over the door, one KUGGIS box"),
+    *([("Your picks", "An oak shelf over the hall door", "1 set", "Oak shelf over the door, one KUGGIS box")] if "doorshelf" in __import__("geometry").FIRM["sugg"] else []),
     ("Your picks", "Two IKEA KUGGIS lidded boxes", "2", "IKEA KUGGIS box, 35 × 26 × 15"),
     ("Can wait (after you move in)", "Drawers in the bottom three steps", "1 set", "Step drawers: ply boxes, oak fronts, runners"),
-    ("Your picks", "The blanket basket", "1", "Blanket basket, water hyacinth, 59 × 51 × 29"),
+    *([("Your picks", "The blanket basket", "1", "Blanket basket, water hyacinth, 59 × 51 × 29")] if "blanketbasket" in __import__("geometry").FIRM["sugg"] else []),
     *([("Your picks", "The record table", "1 set", "Record table: two KALLAX, oak lid, ply base, castors")] if "recordtable" in __import__("geometry").FIRM["sugg"] else []),
     *([("Your picks", "The lift-top coffee table", "1", "Lift-top coffee table, 90 × 50 × 48, storage inside")] if "liftcoffee" in __import__("geometry").FIRM["sugg"] else []),
     *([("Your picks", "The C-table", "1 set", "C-table: oak top, upright and foot, steel plate")] if "ctable" in __import__("geometry").FIRM.get("ideas", []) else []),   # V3.74: out of the plan

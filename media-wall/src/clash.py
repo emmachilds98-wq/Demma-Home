@@ -73,8 +73,8 @@ def pieces():
         xr = (g.SOFABED_X[0], g.SOFABED_X[0] + SB["corner"]); zs = g.SOFA_BACK_Z + SB["sec_d"]   # the corner section runs on 165 down the side
         b.append(box("sofa bed's corner section", xr, (0, SB["back_h"]), (fz, zs)))
         b.append(box("sofa bed's chaise", (g.SOFABED_X[0], g.SOFABED_X[0] + SB["chaise"]["w"]), (0, SB["chaise"]["h"] + 2), (zs, SB["end_z"])))
-        st = SB["stool"]; zc = g.SOFA_BACK_Z + SB["run_d"] / 2
-        b.append(box("sofa bed's stools", (g.SOFABED_X[1] - st["w"] + 4 - 0.1, g.SOFABED_X[1] + 4), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
+        st = SB["stool"]; zc = g.SOFA_BACK_Z + SB["run_d"] / 2 + st["z"]
+        b.append(box("sofa bed's stools", (g.SOFABED_X[1] - st["w"] + st["proud"], g.SOFABED_X[1] + st["proud"]), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
     b.append(box("record table", g.COFFEE["x"], (0, g.RECORD_TABLE["h"] if "recordtable" in g.FIRM["sugg"] else g.LIFT_COFFEE["h"]), g.COFFEE["z"]))   # the plan's coffee table (V3.74: the lift-top; the name kept for the rules below)
     import ideas as _I                                                                              # the C-table, in the plan
     T, ze = _I.CTABLE, (g.SOFABED["end_z"] if getattr(g, "SOFABED", {}).get("default") else g.CHAISE_END_Z)   # at the shown sofa's open end
@@ -200,8 +200,8 @@ def moving_pieces():
     if getattr(G, "SOFABED", None):                               # the sofa bed's bed out, and the record table stepped aside for it
         SB, fz, x0 = G.SOFABED, G.SOFABED_FRONT_Z, G.SOFABED_X[0] + G.SOFABED["corner"]
         out.append(box("sofa bed, pulled out", (x0 + 1, G.SOFABED_X[1] - SB["arm"] - 1), (0, SB["seat_h"]), (fz, fz + SB["bed_out"] + SB["bed_over"])))   # as far as it goes
-        st, so_, zc = SB["stool"], SB["stool_out"], G.SOFA_BACK_Z + SB["run_d"] / 2   # the stools slid out of the arm's side
-        out.append(box("sofa bed's stools, out", (G.SOFABED_X[1] - st["w"] + 4 + so_, G.SOFABED_X[1] + 4 + so_), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
+        st, so_ = SB["stool"], SB["stool_out"]; zc = G.SOFA_BACK_Z + SB["run_d"] / 2 + st["z"]   # the stools slid out of the arm's side
+        out.append(box("sofa bed's stools, out", (G.SOFABED_X[1] - st["w"] + st["proud"] + so_, G.SOFABED_X[1] + st["proud"] + so_), (0, st["h"]), (zc - st["d"] - 1, zc + st["d"] + 1)))
         out.append(box("record table, moved for the bed", cf["x"], (0, Rt["h"]), (cf["z"][0] + SB["cof_out"], cf["z"][1] + SB["cof_out"])))
         H = SB["head"]; fr = G.SOFA_BACK_Z + SB["back_t"]                   # the headrests flipped up on their hinge, over the back frame's front
         out.append(box("sofa bed's headrests, up", G.SOFABED_X, (SB["back_h"] - 8.0, SB["head_up_h"]), (fr - H["t"] * 0.3, fr + H["t"])))

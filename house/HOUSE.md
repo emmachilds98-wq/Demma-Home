@@ -104,13 +104,14 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
   from the door wall (photo_wc_sink_stairs_30oct shows it by the frame), its four tiles over it reaching back past it; the pan a real
   low-level one (pedestal, oval bowl, seat, lid shut); a slim chrome mirror over the tiles (a design touch, E).
 - **First floor:**
-  - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window. Solid
+  - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window, frosted, running to the right-hand wall over the bath (the client, 16 Dec). Solid
     walls (black) in its top-left corner and beside the door (the room has more shape than drawn). **The sink cabinet** is the maroon
-    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct).
+    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one, about 10 off the floor and
+    about 120 high (the client, 16 Dec; photos to come for its width and place).
   - **Bedroom 2: the spare room**, 2.91 × 3.65 (agent): the back window (the brown mark); **the roof slope** on the right wall, top (the
     black block: "the dormer roof", the client, 25 Oct).
   - **Master bedroom** 2.91 × 4.45 (agent), the front window.
-  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window.
+  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window: wide, about 40 cm in from each side wall, 25 cm under the ceiling, its sill just above the desk (the client, 16 Dec).
   - Airing cupboard off the landing. **The top landing is more square** than drawn (the plan shows a slim strip); **the green mark at the
     top of the stairs is the landing's rough size** (the client, 25 Oct).
   - **The boiler cupboard sticks out into both bedrooms** (the client, 29 Oct; resized 30 Oct): a normal size with a standard door, the
@@ -297,6 +298,9 @@ another setup will stay. As well as the overhead shelf." Photos: `media-wall/inp
 - **V4.3, the client (12 Nov 2026):** two vidaXL wall cube shelves in artisan oak (12 compartments, 100 × 18 × 100) on the wall behind
   the seats (the master bedroom's wall), side by side, 9 apart, hung 112 to 212; under them, between, an 80 oak flip-up table (a cut of
   the desk's oak) on two large lift-up arms, folded down (hinged at the desk's height, 74; 40 deep).
+- **N405, N406, the client (16 Dec 2026):** "2 standard size gaming PCs under the desk" (standard mid-towers, one at each end); the
+  window on the right of the seats kept clear; a mini fridge between the seats to pick (Designs); the fold-down table "roughly 80cm wide
+  by 60cm" on industrial folding brackets.
 - **v69, the client:** the tall cupboard goes ("we will not be keeping it": out of the model); the office's door is a white bifold.
 
 ## Bedroom 2 (the client's photo, 25 Oct 2026)

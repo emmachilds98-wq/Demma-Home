@@ -62,3 +62,19 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.54** (16 Dec 2026): The fresh lighting publishes after each change unless a newer change is already live
 - **V5.55** (16 Dec 2026): Kitchen: handles in four shapes (bar, knob, cup, none) and the fronts' colours as vinyl wrap on the gloss doors
 - **V5.56** (16 Dec 2026): The kitchen has a Designs card: cook as now, on a 50 cm gas cooker, or with your own oven raised in a tall housing and a gas hob over pan drawers; the fridge can move into the larder
+- **V5.57** (16 Dec 2026): The kitchen's Designs card has the breakfast bar's replacements (a slim oak counter, a round table for two, a tall larder unit) and boiler covers in oak slats, gloss white or chalkboard, the front lifting off
+- **V5.58** (16 Dec 2026): The sofa bed's stools fit under the arm, clear of the back boards
+- **V5.59** (16 Dec 2026): Living room: blanket basket and door shelf out of the plan, kept as options
+- **V5.60** (16 Dec 2026): The office's bifold door no longer flickers by its knob when open: it stops at 75°, the knob clear of the other panel
+- **V5.61** (16 Dec 2026): The landing's ceiling one surface with the stairwell's, the loft hatch painted as the ceiling, the fanlights over the bathroom and bedroom 3 doors glazed in the wall
+- **V5.62** (16 Dec 2026): office window 40 cm from each side wall, 25 under the ceiling, sill just over the desk
+- **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
+- **V5.64** (16 Dec 2026): bathroom window goes all the way to the right hand wall also
+- **V5.65** (16 Dec 2026): Bedroom 1 has a Designs card: wardrobe doors (white hinged or mirror sliders), a double rail and a drawer tower inside, taller or wall-hung bedsides, a window seat or a long low chest under the window, an oak shelf or wall cupboards over the bed; the room as it is stays the plan
+- **V5.66** (16 Dec 2026): Bedroom 2: the closed-off corner in the room's paint, the panel under its slope, the monitors 20 cm off the window
+- **V5.67** (16 Dec 2026): Stairwell: no floor over it from the living room stairs, no seam in the stair wall's paint, the downstairs wall no longer doubles
+- **V5.68** (16 Dec 2026): Internal: the page check no longer fails on a place with no pieces
+- **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
+- **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
+- **V5.70** (16 Dec 2026): Hold a piece and drag it into place, instead of the number menu
+- **V5.71** (16 Dec 2026): Lean: the 3D's last version tags are out of its comments

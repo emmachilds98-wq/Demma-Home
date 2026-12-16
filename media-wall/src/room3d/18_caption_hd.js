@@ -27,7 +27,7 @@ function still(w, h) {
   roomEnv();                                                                              // the room's own reflections in every picture
   const ss = SMALL ? 1 : 2;                                                               // drawn at twice the size, then halved: smoother edges
   gl.setPixelRatio(ss); gl.setSize(w, h, false);
-  const comp = aoComposer(w, h, ss); bloomLevels(S.tod === "day"); comp.render();         // ambient occlusion in every picture (v48: and the glow, set for this picture)
+  const comp = aoComposer(w, h, ss); bloomLevels(S.tod === "day"); comp.render();         // ambient occlusion in every picture (and the glow, set for this picture)
   MATS.forEach(m => { if (m.userData.trans) m.transmission = 0; });
   let url;
   if (ss > 1) { const c2 = document.createElement("canvas"); c2.width = w; c2.height = h; const g2 = c2.getContext("2d"); g2.imageSmoothingQuality = "high"; g2.drawImage(canvas, 0, 0, w, h); url = c2.toDataURL("image/png"); }
