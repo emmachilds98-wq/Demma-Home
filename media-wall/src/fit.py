@@ -1511,6 +1511,12 @@ SOURCES["n226doors"] = ("Internal doors, 1981 × 762 × 35, white primed (read 2
                         "paint grade £42 (p/9000279706); LPD smooth clear glazed half-glazed £112 (B&Q diy.com, 5036464099941). Handles, a pair: Chicago "
                         "brushed satin nickel lever on round rose £8.50 (Wickes p/287391), Marylebone matt black lever on rose £15 (p/344805), Kensington "
                         "matt black mortice knob £26 (p/344831). Hanging a door, labour: £100–350 (checkatrade.com, internal door cost guide)")
+SOURCES["n396bar"] = ("The breakfast bar's replacements (rough, E): a slim counter cut from a GoodHome Kava solid oak worktop 620 × 26, £190 a 3 m "
+                       "length (B&Q), three black shelf brackets; a 70 Ø pedestal table for two, 74 high, two chairs (90 clear round it, DESIGN.md); "
+                       "a GoodHome 500 wide tall larder unit, 212 high with its plinth, two doors (B&Q), and two oak shelves 25 deep")
+SOURCES["n397cover"] = ("Boiler covers round the Alpha E-Tec Plus (712 × 440 × 268, boilerguide.co.uk): its installation manual, 2.3, the service gaps "
+                        "5 mm each side, 150 below, 235 above with a horizontal flue, 450 in front (so the front lifts off); 4.2, no air vents for "
+                        "cooling in a cupboard. Oak slats 36 wide with 14 gaps, or 18 mm MDF in gloss or chalkboard paint (rough, E)")
 SOURCES["n224units"] = ("Kitchen fronts, a 500 × 715 door (B&Q GoodHome, read 23 Nov 2026): Alpinia matt reed green shaker £53 (5059340147086), "
                         "Alpinia matt midnight navy £61 (5063022500601), Alpinia matt slate grey £67 (a tall wall door, 5059340129730), Rivero matt oak "
                         "effect £102 (5063022708045); cream as the reed green (E). Worktops, a 3 m length: GoodHome Kabsa black granite-effect laminate "
