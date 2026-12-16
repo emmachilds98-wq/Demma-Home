@@ -613,7 +613,8 @@ const SLOTS = [
   { n: 96, name: "bath panel", ok: (v, r, k) => bathOk(r, k, v), plan: "white", apply: () => bathApply() },
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() },
   { n: 102, name: "the breakfast bar", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(), ups: (r, o, add) => { if (r === "kitchen") koptUps(add); } },   // N396
-  { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() }];   // N397
+  { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
+  { n: 107, name: "the mini fridge", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(), ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];   // N405
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
 const slotPlan = (k, room) => (slotOf(k, room) || {}).plan || null;
@@ -861,6 +862,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
   if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
+  if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",

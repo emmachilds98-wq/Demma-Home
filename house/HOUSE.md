@@ -297,6 +297,9 @@ another setup will stay. As well as the overhead shelf." Photos: `media-wall/inp
 - **V4.3, the client (12 Nov 2026):** two vidaXL wall cube shelves in artisan oak (12 compartments, 100 × 18 × 100) on the wall behind
   the seats (the master bedroom's wall), side by side, 9 apart, hung 112 to 212; under them, between, an 80 oak flip-up table (a cut of
   the desk's oak) on two large lift-up arms, folded down (hinged at the desk's height, 74; 40 deep).
+- **N405, N406, the client (16 Dec 2026):** "2 standard size gaming PCs under the desk" (standard mid-towers, one at each end); the
+  window on the right of the seats kept clear; a mini fridge between the seats to pick (Designs); the fold-down table "roughly 80cm wide
+  by 60cm" on industrial folding brackets.
 - **v69, the client:** the tall cupboard goes ("we will not be keeping it": out of the model); the office's door is a white bifold.
 
 ## Bedroom 2 (the client's photo, 25 Oct 2026)

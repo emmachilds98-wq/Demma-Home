@@ -164,3 +164,11 @@ Emma, 16 Dec: "the stools when tucked into the sofa bed in the living room overl
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N400 | **The stools fit under the arm.** The two footstools (38 × 42, scaled off the listing's photos) ran 13 into the back frame and 3 into the arm's inner panel. Sized from the arm's own bay instead (the listing gives no stool size): between the back frame and the arm's front panel, inside the inner panel, 2 proud of the arm's side | `geometry.py`, `12_furniture_options.js`, `clash.py` | | Done |
+
+## 45. The office's PCs and mini fridge (16 Dec 2026)
+Emma, 16 Dec: "office 3 should just have 2 standard size gaming PCs under the desk. windows are on the right side and should be visible where possible so design in best way. we also debated a skinny mini fridge between us at the desks"; "the folding table in bed 3 still looks off i bought industrial folding brackets for the holding it but its roughly 80cm wide by 60cm"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N405 | **Two standard PCs, a mini fridge to pick.** Both PCs a standard mid-tower (Corsair 4000D Airflow, 453 × 230 × 466), one at each end of the desk, the legroom between kept; the desk along the party wall leaves the new window clear. The fridge on its own Designs card (slot 107, `kopt.ofridge.*`): none (the plan), Subcold Pro 15 or Baridi DH57 under the desk between the seats, Subcold Pro 4 on the desk between the screens. The slim 15 cm Baridi DH76 is 87 high, too tall for under the desk | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js` | Her pick | Done |
+| N406 | **The fold-down table 80 × 60** on two industrial folding brackets (her size), folded down under the cube shelves | `survey_data.py`, `model.py` | | Done |

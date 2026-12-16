@@ -1802,27 +1802,30 @@ def office(o):
                         o.box("book%d" % ((i + r + n) % 6), xb - 16, y, zz, xb - 2, y + hb, zz + wb - 0.2); zz += wb
                 z += w + t
     F = O["flip"]; za, zb = F["z"]
-    o.item("office.flip", "The flip-up oak table (folded down)", "bed3", src=F["src"], axis="z")
+    o.item("office.flip", "The fold-down oak table, 80 × 60 (folded down)", "bed3", src=F["src"], axis="z")
     o.box("oak", xa, y0 + F["y"] - 1, za + 4, xa + 2.5, y0 + F["y"] + 4, zb - 4)                          # the oak batten it hinges from
     o.box("oak", xa + 2.5, y0 + F["y"] - F["d"], za, xa + 2.5 + F["t"], y0 + F["y"], zb)                  # the table, folded down, its top to the room
-    for z in (za + 10, zb - 13):                                                                          # its two lift-up arms, folded flat
-        o.box("black", xa, y0 + F["y"] - F["d"] + 4, z, xa + 2.5, y0 + F["y"] - 2, z + 3)
+    al, aw = F["arm"]                                                                                     # its two industrial folding brackets, folded flat
+    for z in (za + 8, zb - 8 - aw):
+        o.box("black", xa, y0 + F["y"] - al, z, xa + 2.5, y0 + F["y"] - 1, z + aw)                      # the wall plate
+        o.box("black", xa + 0.5, y0 + F["y"] - al - 1, z + 0.5, xa + 2.5, y0 + F["y"] - al + 3, z + aw - 0.5)   # its knuckle
     L = D.LAMPS["bed3"]                                                                                        # the purple lamp
     o.item("office.lamp", L["name"], "bed3", kind="light", src=L["src"], measure=False)
     o.lathe("black", L["x"], y0 + d["h"], L["z"], [(0, 0), (4.5, 0), (4.5, 1.2), (2, 2.4), (0, 2.4)])                 # its foot
     o.lathe("lamp_purple", L["x"], y0 + d["h"] + 2, L["z"], [(0, 0), (2.5, 0.4), (4.6, 1.8), (5.9, 4), (6, 6), (5.6, 8.2), (4.2, 10.3), (2.2, 11.6), (0, 12)])   # the glowing globe
-    o.item("office.pc2", "The glass PC", "bed3", src="E (mid-tower)", data=("OFFICE", "pc2"), axis="z")
+    o.item("office.pc2", "Gaming PC 2 (a standard mid-tower)", "bed3", src="Corsair 4000D Airflow (453 × 230 × 466)", data=("OFFICE", "pc2"), axis="z")
     p2 = O["pc2"]                                                                                             # its glass PC under the desk
     o.box("pc_white", p2["x"][0], y0, p2["z"][0], p2["x"][1], y0 + p2["h"], p2["z"][1])
     o.box("pc_glow", p2["x"][0] - 0.3, y0 + 3, p2["z"][0] + 2, p2["x"][0], y0 + p2["h"] - 3, p2["z"][1] - 2)
     o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zc + 25, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zc + 29)      # the mouse (V2.17: rounded)
-    o.item("office.pc", "The white PC", "bed3", src="E (mid-tower)", data=("OFFICE", "pc"), axis="z")
+    o.item("office.pc", "Gaming PC 1 (a standard mid-tower)", "bed3", src="Corsair 4000D Airflow (453 × 230 × 466)", data=("OFFICE", "pc"), axis="z")
     pc = O["pc"]
     o.box("pc_white", pc["x"][0], y0, pc["z"][0], pc["x"][1], y0 + pc["h"], pc["z"][1])
     o.box("pc_glow", pc["x"][0] - 0.3, y0 + 3, pc["z"][0] + 2, pc["x"][0], y0 + pc["h"] - 3, pc["z"][1] - 2)   # its glass side, lit
     for n_, (cx, cz) in enumerate((O["chair"], O["chair2"])):     # a desk chair at each setup, facing the desk (V1.14: a real swivel chair); N230: each its own
         o.item("office.chair" + ("" if not n_ else "2"), "Desk chair %d" % (n_ + 1), "bed3", src="E", measure=False, axis="z")
         desk_chair(o, cx, cz, y0, "+x")
+    office_fridges(o, O, y0, W, d)
     o.item("office.radiator", "The office radiator", "bed3", kind="radiator", src="F + E", data=("OFFICE", "radiator"), axis="x")
     r = O["radiator"]                                              # under the window, and the blind down
     radiator(o, "x", FRONT - 3, -1, r["x"][0], r["x"][1], y0 + r["y"][0], y0 + r["y"][1])
@@ -1830,6 +1833,22 @@ def office(o):
     op = next(p for p in D.OPENINGS if p["id"] == "bed3_window")
     o.box("blind_cloth", op["x"][0] + 4, y0 + op["sill"] + 20, FRONT - 1.5, op["x"][1] - 4, y0 + op["head"], FRONT - 0.5)   # shown when the blinds are down (rolled up to start)
     o.box("blind", op["x"][0] + 2, y0 + op["head"] - 2, FRONT - 6, op["x"][1] - 2, y0 + op["head"] + 6, FRONT - 0.5)
+
+
+def office_fridges(o, O, y0, W, d):
+    """N405 (the client, 16 Dec 2026): the mini fridge choices between the two seats, each its own piece `kopt.ofridge.<choice>`, hidden
+    by the page till picked on the office's Designs card (22_kitopts.js slot 107), so the bake never sees them. Two under the desk, their
+    backs a vent gap off the wall; the small one on the desk between the screens."""
+    Fr = O["fridges"]; zc, g = Fr["c"], Fr["gap"]
+    for key, name, body, under in (("pro15", "Mini fridge: Subcold Pro 15", "pc_white", True), ("dh57", "Mini fridge: Baridi 25 L", "black", True),
+                                   ("pro4", "Mini fridge: Subcold Pro 4, on the desk", "black", False)):
+        f = Fr[key]; yb = y0 if under else y0 + d["h"]
+        o.item("kopt.ofridge." + key, name, "bed3", kind="appliance", src=f["src"], data=("OFFICE", "fridges"), axis="z", measure=False)
+        x1 = W - g; x0 = x1 - f["d"]; c = f.get("c", zc); za, zb = c - f["w"] / 2, c + f["w"] / 2
+        o.box(body, x0 + 1.5, yb + 1, za, x1, yb + f["h"], zb)                                       # the body on its feet
+        o.box("black", x0 + 3, yb, za + 2, x0 + 6, yb + 1, zb - 2)
+        o.box(body, x0, yb + 1, za + 0.3, x0 + 1.5, yb + f["h"] - 0.3, zb - 0.3)                    # its door
+        o.box("steel", x0 - 1.2, yb + f["h"] * 0.35, zb - 3.5, x0, yb + f["h"] * 0.75, zb - 2.3)       # the handle at the free edge
 
 
 def keyboard(o, base, key, x0, x1, z0, z1, y):

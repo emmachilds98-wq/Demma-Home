@@ -232,9 +232,9 @@ PORCH["surround"] = dict(pil=26.0, head=DOOR_H, top=222.0, apex=274.0, src="F: t
 # (two 24-inch, 54 × 33: E; black keyboard, the mic on its boom arm, the glass PC under the desk). The oak desk runs wall to wall.
 # the room 225 deep (z 274.4–499.4), the window in the middle of the front wall (x 326.9–422.9), the desk wall to wall.
 OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
-              dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(414.0, 460.0), z=(446.0, 492.0), h=45.0), chair2=(370.0, 443.0),
+              dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
               shelf=dict(z=(300.0, 488.0), d=25.0, y=205.0, t=4.0), pegboard=dict(z=(406.0, 482.0), y=(118.0, 174.0)),
-              monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(414.0, 460.0), z=(288.0, 311.0), h=45.0),
+              monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(413.0, 458.3), z=(288.0, 311.0), h=46.6),
               chair=(370.0, 321.0), radiator=dict(x=(352.0, 437.0), y=(15.0, 65.0)),   # the tall cupboard out (the client: "we will not be keeping it")
               # the client (12 Nov 2026): "add 2 of these shelves in bedroom 3 on the wall behind the seats in artisan oak": the
               # vidaXL wall cube shelf, 12 compartments, artisan oak (its listing: 100 × 18 × 100, compartments 24.5 / 31 / 38.5 × 18 × 23, so
@@ -244,7 +244,15 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
               # two folding arms (E)
               cubes=dict(x=264.0, z=((282.0, 382.0), (391.0, 491.0)), y=112.0, w=100.0, h=100.0, d=18.0, t=1.5, cols=(24.5, 31.0, 38.5),
                          src="client's listing: vidaXL wall cube shelf, 12 compartments, artisan oak, 100 × 18 × 100 (Amazon B0DKF3DMN7)"),
-              flip=dict(z=(346.5, 426.5), y=74.0, d=40.0, t=3.0, src="client (80 long, the desk's oak) + E (40 deep, the arms)"),
+              flip=dict(z=(346.5, 426.5), y=74.0, d=60.0, t=3.0, arm=(40.0, 4.0), src="client, 16 Dec: about 80 × 60, on industrial folding brackets (the arms 40 × 4: E)"),
+              # N405 (the client, 16 Dec 2026): "2 standard size gaming PCs under the desk": a standard mid-tower each (Corsair 4000D
+              # Airflow, 453 deep × 230 wide × 466 high, its spec: techpowerup.com review), one at each end, the legroom between kept;
+              # "a skinny mini fridge between us at the desks": the choices, between the seats (z 346–418 clear), on the Designs card
+              # (slot 107, 22_kitopts.js); none in the plan. Sizes from the listings (W × D × H): the 15 cm Baridi DH76 (15 × 52 × 87)
+              # is 16 too tall for under the desk (71 clear), so it isn't one
+              fridges=dict(c=380.0, gap=5.0, pro15=dict(w=26.6, d=33.5, h=41.0, src="subcold.com: Subcold Pro 15, 266 × 335 × 410 mm"),
+                           dh57=dict(w=38.0, d=38.0, h=47.5, src="sealey.co.uk: Baridi DH57, 38 × 38 × 47.5 cm"),
+                           pro4=dict(w=19.5, d=24.3, h=27.0, c=370.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
               src="client's photos (what goes where) + standard sizes (E)")
 
 # bedroom 2 as it is (inputs/photo_bedroom2_25oct.jpg, from its door looking towards the alley side): the block (the closed-off
