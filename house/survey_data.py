@@ -287,6 +287,19 @@ MASTER = dict(bed=dict(x=(0.0, 212.0), z=(245.5, 407.5), head_h=118.0, lift=50.0
               chest=dict(x=(107.5, 187.5), z=(454.4, 499.4), h=72.0), wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
               drawer_h=16.0, drawers=3, top_boxes=30.0),   # no BILLY (it blocked a wardrobe): only floor-free storage
               alcove=(0.0, 202.0), src="client (layout, the wardrobes' gap) + standard sizes (E) + ikea.com (KOMPLEMENT, BILLY)")
+# N410 (the client, 16 Dec 2026: "improve storage solutions in the bedroom and layout without removing wardrobe or bed ... keep current as
+# default and add options to look at other layouts, same goes for the other furniture"): bedroom 1's designs, drawn off till picked
+# (model.bed1_options, 22_kitopts.js slots 110-114). Doors on the two frames (PAX-style 49.5 × 201 hinged, ikea.com; or a made-to-fit
+# pair of mirror sliders on a top track, E); the frames' insides (a double rail, a drawer tower of six KOMPLEMENT 16s, ikea.com); taller
+# bedsides kept under the sockets (75 up) or wall-hung ones with a basket under; under the window (left of the radiator) a lift-lid
+# window seat or a long low chest below the sill (75); over the bed an oak shelf under the print or a run of wall cupboards, 165 up
+# (sitting-up headroom over the 60 mattress, E). Every size E but the IKEA ones; the bed and wardrobes stay where they are.
+BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame=3.0),
+                 double=dict(rails=(166.0, 81.0)), tower=dict(drawers=6, shelves=(130.0, 152.0)),
+                 tall=dict(h=74.0, drawers=5), float=dict(y=(42.0, 62.0), d=30.0, basket=dict(h=26.0, d=30.0)),
+                 under=dict(x=(52.0, 186.0), d=45.0), seat=dict(h=44.0, cushion=7.0), low=dict(h=72.0),
+                 shelf=dict(y=136.0, d=20.0, t=3.0, z=(262.0, 391.0)), cab=dict(y=(165.0, 205.0), d=33.0, n=3),
+                 src="client (16 Dec 2026: storage and layouts as options) + ikea.com (PAX doors 49.5 × 201, KOMPLEMENT 16) + E")
 
 # the bathroom as it is (inputs/photo_bathroom_sink_25oct.jpg from the door, photo_bathroom_bath_25oct.jpg towards the window): on
 # the left the white gloss vanity (85, basin, black tap) against the side wall under the slope, a slim white cabinet beyond it, then the
