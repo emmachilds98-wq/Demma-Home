@@ -264,7 +264,10 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 WC = dict(toilet=dict(x=(417.0, 453.0), d=62.0), cistern=dict(x=(412.0, 458.0), y=(84.0, 112.0), d=14.0),   # its top just under the sill, 28 tall (the photo, the window its ruler: tools/camfit.py)
           # (N49, photo_wc_25oct on a camera from its back wall, the phone's own lens): the basin 59 further in, its tiles 44 (both
           # were by the door; the basin runs past the tiles toward the window), the roll holder in the back corner over the pipe, the riser up the right of the window (was the left corner)
-          basin=dict(z=(-243.0, -197.0), d=30.0, rim=80.0), tiles=dict(z=(-222.0, -166.0), y=(82.0, 136.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          # 16 Dec 2026, the client: "the more rectangular sink near the door" (photo_wc_sink_stairs_30oct: right by the frame): a
+          # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
+          basin=dict(z=(-186.0, -140.0), d=30.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
 # the lower stairs with a grille over it; by the front door the mirror over the bench on the party wall, a shoe rack each side of the
