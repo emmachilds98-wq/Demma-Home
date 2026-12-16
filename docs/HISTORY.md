@@ -68,3 +68,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.60** (16 Dec 2026): The office's bifold door no longer flickers by its knob when open: it stops at 75°, the knob clear of the other panel
 - **V5.61** (16 Dec 2026): The landing's ceiling one surface with the stairwell's, the loft hatch painted as the ceiling, the fanlights over the bathroom and bedroom 3 doors glazed in the wall
 - **V5.62** (16 Dec 2026): office window 40 cm from each side wall, 25 under the ceiling, sill just over the desk
+- **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
+- **V5.64** (16 Dec 2026): bathroom window goes all the way to the right hand wall also
