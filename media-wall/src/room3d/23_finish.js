@@ -605,6 +605,7 @@ const SLOTS = [
   { n: 92, name: "unit fronts", ok: (v, r, k) => kitOk(r, k, v), plan: "white", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitUps(add); } },   // N224
   { n: 93, name: "handles", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
+  { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225
   { n: 96, name: "bath panel", ok: (v, r, k) => bathOk(r, k, v), plan: "white", apply: () => bathApply() },
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() }];

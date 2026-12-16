@@ -94,7 +94,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 **Change the house** (`23_finish.js`, `docs/NOTES.md` section 5 for Look's rows):
 - Tap a wall, ceiling or floor for its colours card: paints, floors, bulbs and fittings, rug, curtains, bedding, a picture, a plant,
   wallpaper, panelling. Look saves schemes. The living room is on the same rows.
-- The kitchen's units (a unit's card → Fronts and worktop): their colour, the handles' finish, the worktop (V4.55).
+- The kitchen's units (a unit's card → Fronts and worktop): the fronts' colour as vinyl wrap on the gloss doors, the handles' shape (bar, knob, cup, none) and finish, the worktop (V4.55, N398).
 - The kitchen's sink is their double-bowl inset with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394).
 - Tap a door: its leaf and handle, This door or All doors (V4.54).
 - Tap the kitchen's splashback: the same tiles, or a glass panel (V4.53). A saved look's chip in Look says its rough cost; hold it to compare with yours.
