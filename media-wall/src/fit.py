@@ -1529,7 +1529,11 @@ ORDER.append("n225mirror")
 SOURCES["pulleyairer"] = ("Ceiling pulley clothes airers (read 23 Nov 2026): Clothesmaid, cast iron rack ends 38 wide, pine slats 0.9 to 2 m, "
                           "17 cm under the ceiling fully raised, £74.99 (clothesmaid.com); Cast in Style 6-lath Victorian Kitchen Maid £99 "
                           "(castinstyle.co.uk); Pulley Maid wall radial airer, 120 × 60 open, 20 × 10 shut, £55.99 (pulleymaid.com)")
-ORDER.extend(["n225tiles", "n225suites", "n224glass", "n226doors", "n224units", "n225fit", "pulleyairer"])
+SOURCES["n398wrap"] = ("Kitchen fronts as vinyl wrap on the gloss doors (N398): d-c-fix self-adhesive film, 67.5 cm × 2 m rolls in matt colours and "
+                       "wood effects (The Range and Sports Direct listings, Dec 2026), a roll wraps two 500 × 715 doors with their edges: about £6 a door "
+                       "yourself (E); a wrapping fitter about £45 a door (Checkatrade's vinyl wrapping guide, E). Handle shapes, each: knobs about £3–8, "
+                       "cup pulls (96 mm) £4–10, push-to-open latches for no handles £8–14 (Wickes and Screwfix ranges, E)")
+ORDER.extend(["n225tiles", "n225suites", "n224glass", "n226doors", "n224units", "n398wrap", "n225fit", "pulleyairer"])
 # N241 (23 Nov 2026): the living room's radiator shelf and the window seat's drawers (options); books in the drawers spine-up
 SOURCES["paperback"] = ("UK book sizes, w × h: A-format 11.1 × 17.8, B-format 12.9 × 19.8 (the usual paperback novel), Demy 13.8 × 21.6, "
                         "Royal 15.6 × 23.4 (publishing.co.uk/guides/standard-book-sizes-uk, read 23 Nov 2026)")
