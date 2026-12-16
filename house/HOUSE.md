@@ -110,7 +110,7 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
   - **Bedroom 2: the spare room**, 2.91 × 3.65 (agent): the back window (the brown mark); **the roof slope** on the right wall, top (the
     black block: "the dormer roof", the client, 25 Oct).
   - **Master bedroom** 2.91 × 4.45 (agent), the front window.
-  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window.
+  - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window: wide, about 40 cm in from each side wall, 25 cm under the ceiling, its sill just above the desk (the client, 16 Dec).
   - Airing cupboard off the landing. **The top landing is more square** than drawn (the plan shows a slim strip); **the green mark at the
     top of the stairs is the landing's rough size** (the client, 25 Oct).
   - **The boiler cupboard sticks out into both bedrooms** (the client, 29 Oct; resized 30 Oct): a normal size with a standard door, the

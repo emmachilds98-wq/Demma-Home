@@ -100,6 +100,7 @@ were kept here until V1.36 (5.9 MB); they're in git: `git show 7d8ec00:house/evi
 | The back roof's pitch (v68) | 35° (estimate) | 50° | three photos: the bathroom's slope meets the ceiling by the sink; the Kallax (147) stood in front of bedroom 2's low wall |
 | Bedroom 2's low wall (v68) | to z −180 | to z −219.5 | where the 50° slope is 150 high: the double bed in front of the door with it open, the Kallax drawers out (the client) |
 | The office window (v68) | x 333–429 | x 327–423 | the client: "make the window centre to the room" |
+| The office window (16 Dec) | x 337–433, sill 75, head 200 | x 303.7–427, sill 80, head 210 | the client: "the 40cm gap either side of the side walls and leaves maybe 25cm above. it is just above my desk height" |
 
 ## 6. Sizes deduced until measured (v58: `house/survey_data.py`, checked by `house/check_model.py`)
 
