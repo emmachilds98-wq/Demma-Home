@@ -124,7 +124,7 @@ SHORT += [
     ("The dining cabinet", "The bar beside the dining cabinet", "1 set", "The bar: oak-faced ply cupboard, oak counter, hinges"),
     ("The dining cabinet", "Over the bar", "1 set", "Over the bar: IKEA ENHET frame, mirror, glass rail, LED"),
     ("Your picks", "Two IKEA EKET wall cabinets", "2", "IKEA EKET wall cabinet, 35 cube, glass door"),
-    ("Your picks", "An oak shelf over the hall door", "1 set", "Oak shelf over the door, two KUGGIS boxes"),
+    ("Your picks", "An oak shelf over the hall door", "1 set", "Oak shelf over the door, one KUGGIS box"),
     ("Your picks", "Two IKEA KUGGIS lidded boxes", "2", "IKEA KUGGIS box, 35 × 26 × 15"),
     ("Can wait (after you move in)", "Drawers in the bottom three steps", "1 set", "Step drawers: ply boxes, oak fronts, runners"),
     ("Your picks", "The blanket basket", "1", "Blanket basket, water hyacinth, 59 × 51 × 29"),

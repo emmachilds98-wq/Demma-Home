@@ -1079,7 +1079,7 @@ def storage_zone():
         ("The lift-top coffee table" + ("" if "liftcoffee" in g.FIRM["sugg"] else " (an option)"), f"{r1(g.LIFT_COFFEE['w'])} × {r1(g.LIFT_COFFEE['d'])} × {r1(g.LIFT_COFFEE['h'])}", ref("homelife"),
          "your coffee table's 90 × 50", "the same footprint; 6 taller, and the top lifts to 53.5", PASS),
         ("The shelf over the door", f"{r1(Ds['x'][1] - Ds['x'][0])} × {r1(Ds['d'])}, from {r1(Ds['y'])}", ref("kuggis", "room"),
-         f"the door's 198 and a {r1(g.ARCHITRAVE)} architrave", f"{r1(Ds['head'])} over two {r1(g.KUGGIS[2])}-high boxes; check your architrave", CHECK),
+         f"the door's 198 and a {r1(g.ARCHITRAVE)} architrave", f"{r1(Ds['head'])} over a {r1(g.KUGGIS[2])}-high box; check your architrave", CHECK),
         ("Boxes on your black shelf", f"two {r1(g.KUGGIS[0])} × {r1(g.KUGGIS[1])} × {r1(g.KUGGIS[2])}", ref("kuggis"), "the shelf 25 deep, the laser in the middle",
          "1 over the shelf's front; either side of the laser", TIGHT),
     ])

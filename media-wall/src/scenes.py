@@ -37,7 +37,7 @@ SCENES = [
 ]
 # the colour each preset sets in the bulbs' app (the page shows it under the tile)
 COLOURS = {"evening": "everything warm white (Warmth in the middle), the lamp's three colour bulbs on", "bright": "bars warm white 3000 K, every head straight down", "cosy": "bars 2700 K, the lamp's three colour bulbs on (green, pink, purple)",
-           "film": "the bias light cool white behind the TV, the lamp low"}
+           "film": "the bias light soft warm white behind the TV, the lamp low"}
 # Two rules in place of the other buttons. Table open (four or six): on top of whichever preset is on, bar 2 between 45 and 55, the strip at most 40 (v45: 80 washed
 # the oak top out), bar 1 at
 # most 15, the TV's bias light off. Time of day is its own switch: daytime is the sun and the window, with any preset.

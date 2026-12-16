@@ -170,7 +170,7 @@ SUGGEST += [
      "table to eat or play at from the sofa.", "Where your coffee table stands."),
     ("recordtable", "A record-browsing coffee table", "90 × 50 × 48.5; two KALLAX cubes under a lifting oak lid", (170, 210),
      "About 160 LPs spine-up in two bins under an oak lid, to flick through from the sofa; it rolls on castors.", "Where your coffee table stands."),
-    ("doorshelf", "An oak shelf over the hall door with two lidded boxes", "91 × 27 oak at 206; two boxes 35 × 26 × 15", (35, 60),
+    ("doorshelf", "An oak shelf over the hall door with a lidded box", f"{G.DOOR_SHELF['x'][1] - G.DOOR_SHELF['x'][0]:.0f} × 27 oak at 206; a box 35 × 26 × 15", (35, 60),
      "Somewhere for what you use a few times a year (spare cables, gift wrap, candles), out of sight above the door.",
      "Over the hall door, above its architrave (the wall clock suggestion's place)."),
     ("shelfboxes", "Two lidded boxes on your black shelf", "35 × 26 × 15 each", (20, 30),

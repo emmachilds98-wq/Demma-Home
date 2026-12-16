@@ -513,7 +513,7 @@ def full():
                 ]),
                 ("Over the hall door, and the boxes", [
                     f"The oak shelf's top at {n(g.DOOR_SHELF['top'])}, on two brackets above the architrave (check it's no more than {n(g.ARCHITRAVE)} wide).",
-                    "Two KUGGIS boxes on it; two on your black shelf, either side of the laser, 1 over its front.",
+                    "A KUGGIS box on it; two on your black shelf, either side of the laser, 1 over its front.",
                 ]),
                 ("The step drawers", [
                     "With the new stairs: ask the joiner for three drawers in the bottom three risers, 51 × 14.5 oak fronts, boxes 35 deep on 350 mm runners, and a bearer under each tread.",

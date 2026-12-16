@@ -185,7 +185,7 @@ TRACK += [
     ("To do", "Build the bar beside the dining cabinet: scribe it between the cabinet's end and your shelf's end (the 10 cm gap stays clear for the plant), screw it to the wall and the floor; the mirror, then the ENHET frame from 112 (step 11)", "6 Dining wall", "", None, None),
     ("To buy", "Two IKEA EKET wall cabinets with glass doors, 35 × 35 × 35, walnut effect, with their rails, and plugs and screws for a solid wall", "10 Finishing", "2", 70, 100),
     ("To do", "Hang the two wall cabinets over the sofa's corner, 162 to 197 up, just past the PC shelf's end", "10 Finishing", "", None, None),
-    ("To buy", "An oak shelf over the hall door, 91 × 27, on two brackets, and two IKEA KUGGIS lidded boxes 35 × 26 × 15, white", "10 Finishing", "1 set", 35, 60),
+    ("To buy", "An oak shelf over the hall door, 66 × 27, on two brackets, and an IKEA KUGGIS lidded box 35 × 26 × 15, white", "10 Finishing", "1 set", 35, 60),
     ("To buy", "Two IKEA KUGGIS lidded boxes, 35 × 26 × 15, white, for your black shelf", "10 Finishing", "2", 20, 30),
     ("To buy", "Drawers in the bottom three steps: three drawer boxes in 12 mm ply, 51 × 14.5 fronts in oak, three pairs of 350 mm runners, bearers under the treads", "10 Finishing", "1 set", 180, 320),
     ("To do", "Have the step drawers made with the new stairs (a joiner: each tread needs a bearer once its riser is cut)", "10 Finishing", "", None, None),
@@ -607,7 +607,7 @@ def steps():
                  f"The bar: scribe its ply cupboard ({n(G.BAR_BUILT['w'])} × {n(G.BAR_BUILT['d'])} × {n(G.BAR_BUILT['counter'] - G.BAR_BUILT['top_t'])} on a {n(G.BAR_BUILT['plinth'])} plinth) between the cabinet and your shelf's end, keeping the 10 cm gap clear; fix it to the wall and the cabinet, then the counter and the ENHET frame over it, its bottom at {n(G.BAR_BUILT['enhet_y0'])}.",
                  *([f"The record table: screw the two KALLAX together on their backs, the 12 mm ply base and four castors under them, the oak lid ({n(G.RECORD_TABLE['w'])} × {n(G.RECORD_TABLE['d'])}) on two hinges with two lid stays."] if RT_IN else ["The lift-top coffee table: build it from its box; check the top lifts and holds open, and stand it 40 off the seats."] if LC_IN else []),
                  f"The wall cabinets: the two EKET on IKEA's rail over the sofa's corner, bottoms at {n(G.WALL_CABS['y0'])}, the rail into the solid wall.",
-                 f"Over the hall door: the oak shelf {n(G.DOOR_SHELF['x'][1] - G.DOOR_SHELF['x'][0])} × {n(G.DOOR_SHELF['d'])}, top at {n(G.DOOR_SHELF['top'])}, clear of the architrave; two KUGGIS boxes on it and two on your black shelf.",
+                 f"Over the hall door: the oak shelf {n(G.DOOR_SHELF['x'][1] - G.DOOR_SHELF['x'][0])} × {n(G.DOOR_SHELF['d'])}, top at {n(G.DOOR_SHELF['top'])}, clear of the architrave and the stair curtain; a KUGGIS box on it and two on your black shelf.",
                  "The step drawers: with the new stairs, by the joiner (a bearer under each tread)."],
              check="Each piece level and fixed; " + ("the C-table stands square and doesn't rock with a mug on its far edge; " if CT_IN else "") + "the bar's door clears the open table door; the record table rolls and its lid stays up; the 10 cm gap is clear."),
     ]]
@@ -852,7 +852,7 @@ def buy_first_html():
         *([("Lift-top coffee table", "Buy", f"Homelife's lifting table{sup('homelife')}: storage inside, the top up for a laptop or dinner")] if LC_IN else []),
         *([("C-table", "Build", f"Bought ones slide their foot under the sofa{sup('ctablebuy')}; yours sits on the floor, so ours stands beside it on a steel-weighted foot{sup('plazcutz')}")] if CT_IN else []),
         ("Wall cabinets", "Buy", f"Two IKEA EKET{sup('eket')}"),
-        ("Shelf over the door", "Buy and adapt", f"Two IKEA KUGGIS boxes{sup('kuggis')}; the shelf from the worktop's offcut"),
+        ("Shelf over the door", "Buy and adapt", f"An IKEA KUGGIS box{sup('kuggis')}; the shelf from the worktop's offcut"),
         ("Blanket basket · ottoman", "Buy", f"Dibor's Lakelyn{sup('lakelyn')} · the ISTOOLS ottoman{sup('istoolsott')}"),
         ("Step drawers", "Build (a joiner)", f"Each tread needs a bearer once its riser is cut{sup('stepdrawers')}"),
     ]
@@ -954,7 +954,7 @@ def _plan(deck=False):
 <figcaption>The storage ottoman where yours stands, beside the coffee table, its padded lid lifted.</figcaption></figure>
 <h3>The storage you picked</h3>
 <table class="tight"><tr><th>What</th><th>Where</th><th>Size</th></tr>
-<tr><td>Shelf over the hall door, two lidded boxes{sup("kuggis")}</td><td>Over the architrave (check its height)</td><td>{n(g.DOOR_SHELF["x"][1] - g.DOOR_SHELF["x"][0])} × {n(g.DOOR_SHELF["d"])} at {n(g.DOOR_SHELF["y"])}; boxes 35 × 26 × 15</td></tr>
+<tr><td>Shelf over the hall door, a lidded box{sup("kuggis")}</td><td>Over the architrave (check its height)</td><td>{n(g.DOOR_SHELF["x"][1] - g.DOOR_SHELF["x"][0])} × {n(g.DOOR_SHELF["d"])} at {n(g.DOOR_SHELF["y"])}; box 35 × 26 × 15</td></tr>
 <tr><td>Two lidded boxes on your black shelf{sup("kuggis")}</td><td>Either side of the laser</td><td>35 × 26 × 15 each</td></tr>
 <tr><td>Two wall cabinets, glass doors{sup("eket")}</td><td>The side wall over the sofa's corner, past the PC shelf</td><td>two {n(g.EKET[0])} cubes, {n(g.WALL_CABS["y0"])} to {n(g.WALL_CABS["y0"] + g.EKET[2])} up</td></tr>
 <tr><td>Drawers in the bottom three steps{sup("stepdrawers")}</td><td>The stairs by the door</td><td>fronts {n(g.STAIR_DRAWERS["w"])} × {n(g.STAIR_DRAWERS["h"])}, {n(g.STAIR_DRAWERS["depth"])} deep</td></tr>

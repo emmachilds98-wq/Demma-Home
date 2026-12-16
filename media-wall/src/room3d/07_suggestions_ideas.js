@@ -227,13 +227,13 @@ function buildStorage() {
     const tg = new THREE.Group(); g.add(tg); lb(tg, 0, L.h - top, 0, w, top, d, body); lb(tg, 0, L.h - top - gap, 0, w - 0.5, gap, d - 0.5, dark);   // the top, and the lift's shadow line under it
     WORK.ctop = anim(v => { tg.position.set(0, (L.lift - L.h) * v * M, -16 * v * M); inG.visible = v > 0.01; });   // up 5.5 and 16 towards the sofa
     }, true); }
-  // the oak shelf over the hall door, two lidded boxes on it
+  // the oak shelf over the hall door (clear of the stair curtain's pleats), a lidded box on it
   if (R.DOOR_SHELF) { const g = SUGG_G.doorshelf = new THREE.Group(); shell.add(g); lazyVis(g, () => { const D = R.DOOR_SHELF, K = R.KUGGIS, zf = R.RECESS_Z, box = own("#ece8e0"); SVAR_MATS.doorshelf = [box];
     const oakS = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
     ibox(g, D.x[0], D.y, zf - D.d, D.x[1] - D.x[0], D.t, D.d, oakS);
     for (const x of [D.x[0] + 8, D.x[1] - 10]) ibox(g, x, D.y - 12, zf - 2, 2, 12, 2, oakS);           // two oak brackets' upright legs
     const mid = (D.x[0] + D.x[1]) / 2;
-    kuggis(g, mid - K[0] - 3, D.top, zf - K[1] - 0.5, K[0], K[1], K[2], box, false); kuggis(g, mid + 3, D.top, zf - K[1] - 0.5, K[0], K[1], K[2], box, false); }, true); }
+    kuggis(g, mid - K[0] / 2, D.top, zf - K[1] - 0.5, K[0], K[1], K[2], box, false); }, true); }
   // two of the same boxes on your black shelf, either side of the laser, 1 over its front
   if (R.SHELF_BOXES) { const g = SUGG_G.shelfboxes = new THREE.Group(); shell.add(g); lazyVis(g, () => { const K = R.KUGGIS, sb = R.SHELF_B, box = own("#ece8e0"); SVAR_MATS.shelfboxes = [box];
     for (const [, zb] of R.SHELF_BOXES) kuggis(g, W - K[1] - 0.5, sb.top, zb, K[0], K[1], K[2], box, true); }, true); }
