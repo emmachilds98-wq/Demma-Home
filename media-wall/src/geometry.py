@@ -570,6 +570,13 @@ SOFABED = dict(name="Green corner sofa bed", pick="Lovesofas Amelia, Blade Green
 # read pale mint in HD (hue 97, 0.05)
 SOFABED.update(back_h=81.0, col="#697b32", seat_w=65.0, back_in=50.0,
                head=dict(w=66.0, d=30.0, t=14.0, over=8.0, up=74.0))
+# N400 (client, 16 Dec 2026: "the stools when tucked into the sofa bed ... overlap the back boards ... fix this to be to scale"): the
+# listing gives no stool size, so they're sized from the arm's bay they tuck into: from the back frame's face (back_t) to the arm's front
+# panel (6), 1 clear each end and 2 between; across, from the arm's inner panel (4) to 2 proud of its side. Two 34 wide × 35 deep, 40 high
+# (the 38 × 42 scaled off the photos ran 13 into the back and 3 into the inner panel). "z": the pair's centre, from the run's centre, frontwards
+_bay = SOFABED["run_d"] - SOFABED["back_t"] - 6.0
+SOFABED["stool"] = dict(SOFABED["stool"], w=SOFABED["arm"] - 4.0 - 0.5 + 2.0, d=(_bay - 4.0) / 2, proud=2.0,
+                        z=(SOFABED["back_t"] - 6.0) / 2)                  # 33.5 × 35, the pair 7 forward of the run's middle
 import math as _m
 SOFABED["head_up_h"] = round(SOFABED["back_h"] + (SOFABED["head"]["d"] - SOFABED["head"]["over"]) * _m.sin(_m.radians(SOFABED["head"]["up"]))
                              + SOFABED["head"]["t"] * _m.cos(_m.radians(SOFABED["head"]["up"])), 1)   # 106: the raised pads' top
