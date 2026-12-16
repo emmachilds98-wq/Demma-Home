@@ -22,7 +22,7 @@ PIECES = [
     _from("glasscase", "window"),   # over the vinyl stand, left of the window
     dict(key="doorshelf", title="The shelf over the door and its boxes", place="breast", pic="render_v99_3d_sg_doorshelf.png",
          spec=[(14, ["Over the hall door"])], buy=["An oak shelf over the hall door", "Two IKEA KUGGIS lidded boxes"], cut="fitted",
-         time="2 h", who="You", what="An oak shelf on two brackets over the hall door, two lidded boxes on it."),
+         time="2 h", who="You", what="An oak shelf on two brackets over the hall door, a lidded box on it."),
     _from("cabinet", "dining"), _from("bar", "dining"),
     *([_from("recordtable", "sofa")] if "recordtable" in G.FIRM["sugg"] else []), *([_from("ctable", "sofa")] if "ctable" in G.FIRM.get("ideas", []) else []),   # the C-table out of the plan
     dict(key="wallcabs", title="The wall cabinets", place="sofa", pic="render_v99_3d_sg_wallcabs.png",

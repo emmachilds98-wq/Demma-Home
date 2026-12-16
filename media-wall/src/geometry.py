@@ -886,7 +886,7 @@ RECORD_TABLE["over_lp"] = round(KALLAX["d"] - RECORD_TABLE["lp"], 1)            
 RECORD_TABLE["per_bin"] = int(KALLAX["inner"] // RECORD_TABLE["lp_t"] * 0.98)            # about 80 a bin, sleeves and all
 RECORD_TABLE["lps"] = RECORD_TABLE["per_bin"] * RECORD_TABLE["units"]
 RECORD_TABLE["kg"] = round(RECORD_TABLE["lps"] * 0.23 + 2 * 9.0 + 6.0 + 4.0)           # LPs about 230 g each; KALLAX about 9 kg; the lid, the base
-# 2, "doorshelf": an oak shelf over the hall door with two lidded boxes (IKEA KUGGIS 26 × 35 × 15); the clock suggestion's place
+# 2, "doorshelf": an oak shelf over the hall door with a lidded box (IKEA KUGGIS 26 × 35 × 15); the clock suggestion's place
 KUGGIS = (35.0, 26.0, 15.0)        # along the shelf, deep, tall
 ARCHITRAVE = 7.0                   # a usual 69 mm architrave over the door's 198 opening (check yours)
 DOOR_SHELF = dict(x=(DOOR_X[0] - 4.0, DOOR_X[1] + 4.0), d=27.0, t=2.7, y=198.0 + ARCHITRAVE + 1.0)
@@ -1023,6 +1023,9 @@ STAIR_CURTAIN["z"] = round(ALC_D - STAIR_D - _cl + STAIR_CURTAIN["track_w"] / 2,
 STAIR_CURTAIN["side"] = (STAIR_CURTAIN["z"], BREAST_D_WEST - 2.5)
 STAIR_CURTAIN["len"] = round(STAIR_CURTAIN["x"][1] - STAIR_CURTAIN["x"][0], 1)
 STAIR_CURTAIN["side_len"] = round(STAIR_CURTAIN["side"][1] - STAIR_CURTAIN["side"][0], 1)    # 77.5
+# the client (16 Dec 2026): "take the overdoor shelf in the living room away as the curtain clashes and hits it in the render, or change
+# size": the shelf ran 4 past the door's right side, through the side panel's pleats; it now stops 1 short of them, so one box on it
+DOOR_SHELF["x"] = (DOOR_SHELF["x"][0], round(STAIR_CURTAIN["x"][0] - 3.2 - 1.0, 1))                  # 367.5: 66 long
 
 
 # ---------------------------------------------------------------- v38: the firm version (the plan), from the client's saved picks (23 Oct)
