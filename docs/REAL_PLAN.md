@@ -136,7 +136,7 @@ person roam around the house and need design also." Choices are options to pick 
 | N395 | **Cooking, three ways.** As now (the electric cooker); a 50 cm gas cooker in its gap; her own oven raised in a tall housing where the fridge is, a gas hob over a pan drawer in the cooker's gap | `model.py`, `22_kitchen.js` | the fridge moved | Open |
 | N396 | **The fridge and the bar.** The fridge into the larder; the bar's replacements (a slim oak counter, a round table for two, a tall larder unit and shelves) | `model.py`, `22_kitchen.js` | | Open |
 | N397 | **Boiler covers.** A slatted oak box, a gloss white housing to match the wall units, a chalkboard box like their doors; each with a lift-off front | `model.py`, `22_kitchen.js` | | Open |
-| N398 | **Handles and vinyl wrap.** Handle shapes (bar, knob, cup, none); the fronts' colours priced as vinyl wrap on the gloss doors, not new doors | `22_kitchen.js` | | Open |
+| N398 | **Handles and vinyl wrap.** Handle shapes (bar, knob, cup, none); the fronts' colours priced as vinyl wrap on the gloss doors, not new doors | `22_kitchen.js` | | Claimed (`claude/project-thread-k5r5w1-n398`) |
 
 **How to build N395–N398 (the plan left for the next team, 16 Dec 2026):**
 - **Options as slots:** each group a kitchen finish slot in `23_finish.js` `SLOTS` (free numbers 100–105: 100 cooking, 101 fridge, 102 bar,
