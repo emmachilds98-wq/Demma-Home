@@ -318,7 +318,7 @@ function townTex() {    // the hill's face from across the valley: clusters of t
             g.fillStyle = wl; g.fillRect(xx, yy + 7 * sc, run, 8 * sc); g.fillStyle = rf; g.fillRect(xx - 1.5 * sc, yy, run + 3 * sc, 8 * sc);
             g.fillStyle = "rgba(40,50,60,0.5)"; for (let q = xx + 4 * sc; q < xx + run - 3 * sc; q += 7 * sc) g.fillRect(q, yy + 9 * sc, 2.5 * sc, 3 * sc); }
           x += run + (4 + rnd() * 14) * sc; } } }
-    g.globalAlpha = 1; for (let i = 0; i < 1100; i++) { g.fillStyle = ["#3b4f2d", "#4a6136", "#33462a", "#55693d"][i % 4]; g.beginPath(); g.arc(rnd() * w, rnd() * h, (4 + rnd() * 13) * sc, 0, 7); g.fill(); }   // trees in front of the houses (V3.59: more, breaking up the rows)
+    g.globalAlpha = 1; for (let i = 0; i < 1100; i++) { g.fillStyle = ["#3b4f2d", "#4a6136", "#33462a", "#55693d"][i % 4]; g.beginPath(); g.arc(rnd() * w, rnd() * h, (4 + rnd() * 13) * sc, 0, 7); g.fill(); }   // trees in front of the houses (more, breaking up the rows)
   });
 }
 const gridFrom = g => { g.computeBoundingBox(); const b = g.boundingBox; return { x: -b.min.x, y: -b.min.y, z: -b.min.z }; };   // N183: the WC's splashback's grid from its own corner (it ran from the house's, its grout stepping across the panel)

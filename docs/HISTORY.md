@@ -77,3 +77,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
 - **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
 - **V5.70** (16 Dec 2026): Hold a piece and drag it into place, instead of the number menu
+- **V5.71** (16 Dec 2026): Lean: the 3D's last version tags are out of its comments

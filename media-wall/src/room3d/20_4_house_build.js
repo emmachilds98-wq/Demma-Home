@@ -45,7 +45,7 @@ function buildHouse() {
       m.envMapIntensity = 0.15;   // the reflections are the living room's (its LEDs tinted the kitchen's white walls pink)
       const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
-      if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (V1.13: the iPhones too)
+      if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
       if ((!m.map || T.tint) && !WHITE_KEEP.has(k)) capWhite(m.color);   // N184: a white under the clip, the palette's too (finPatch); the bedding as N113 left it
       if (k === "mirror") { m.color.set("#ffffff"); m.map = MIRROR_SHEEN; mirrorFirst(m); }   // the hall's and the bathroom's mirrors as the living room's (grey before; as metal, black)
@@ -75,7 +75,7 @@ function buildHouse() {
         for (const i of ord) { const q = geos[i], n = q.index ? q.index.count : q.attributes.position.count, id = V[i] ? V[i][0] : "", L = rooms[rooms.length - 1];
           if (L && L[0] === id) L[2] += n; else rooms.push([id, at, n]); at += n; }
         geos = ord.map(i => geos[i]); if (rooms.length === 1 && !rooms[0][0]) rooms = null; }
-      const mg = mergeGeometries(geos), me = new THREE.Mesh(worldUV(mg, m.userData.hk, m.userData.hk === "tile_w" ? gridFrom(mg) : null), m); me.receiveShadow = true;   // the stair wall takes shadows as the living room's stair wall below it does (V2.2 took them off: two shades along the flight)
+      const mg = mergeGeometries(geos), me = new THREE.Mesh(worldUV(mg, m.userData.hk, m.userData.hk === "tile_w" ? gridFrom(mg) : null), m); me.receiveShadow = true;   // the stair wall takes shadows as the living room's stair wall below it does (without them: two shades along the flight)
       if (rooms) me.userData.rooms = rooms;
       me.castShadow = !m.transparent; g.add(me); geos.forEach(q => q.dispose()); return me; };   // the house's walls and pieces cast the sun's shadow (as the living room's)
     const mx = new THREE.Matrix4();
@@ -200,7 +200,7 @@ function buildHouse() {
       { const es = edgeShade(F, m3.shade_edge || (m3.shade_edge = edgeShadeMat())); if (es) cur.add(es); }   // N112
       if (fresh) for (const L of F.labels || []) { label([L.name, [L.use, `about ${L.w.toFixed(1)} × ${L.d.toFixed(1)} m`].filter(Boolean).join(" · ")], L.x, L.y, L.z);
         cur.children[cur.children.length - 1].userData.area = L.w * L.d; }   // the bigger room's name wins where two overlap
-      const partG = (P, into, at) => {                 // a part's group on its pivot, its own parts inside it (V1.26b: a bifold's second panel)
+      const partG = (P, into, at) => {                 // a part's group on its pivot, its own parts inside it (a bifold's second panel)
         const pv = v3(...P.pivot), g = new THREE.Group(); g.position.copy(pv).sub(at); into.add(g);
         const pm = {}, bb = new THREE.Box3(), ad = (mk, q) => { if (into === cur) { q.computeBoundingBox(); bb.union(q.boundingBox); } (pm[mk] = pm[mk] || []).push(q.translate(-pv.x, -pv.y, -pv.z)); };   // N37: a material one draw (boxes and profiles)
         for (const [mk, list] of Object.entries(P.boxes)) for (const [x0, y0, z0, x1, y1, z1] of list) ad(mk, houseBox(mk, x0, y0, z0, x1, y1, z1));
@@ -210,7 +210,7 @@ function buildHouse() {
         const kids = Object.values(P.parts || {}).map(Q => Object.assign(partG(Q, g, pv), { angle: Q.angle, axis: Q.axis }));
         return { g, kids };
       };
-      for (const [pk, P] of Object.entries(F.parts || {})) {   // a piece that moves, its boxes round its hinge (V1.26: the doors too)
+      for (const [pk, P] of Object.entries(F.parts || {})) {   // a piece that moves, its boxes round its hinge (the doors too)
         const { g, kids } = partG(P, cur, new THREE.Vector3());
         const was = HPARTS[pk], kept = BINS.includes(pk) ? null : (S.doors || {})[pk];   // a door stays as you left it (this device; not the bin cupboards')
         HPARTS[pk] = { g, kids, angle: P.angle, axis: P.axis, label: P.label, floor: fk, t: was ? was.t : kept != null ? kept : (P.t0 || 0) };
