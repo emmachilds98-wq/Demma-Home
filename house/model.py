@@ -1470,7 +1470,7 @@ def kitchen(o):
     # under it, the valves and pipes down to the bar (the photo: copper and brass)
     for k_, dz in enumerate((-15, -7, 1, 9, 15)):
         zc = zm + dz
-        o.tube("copper", "y", Y(B["h"]), Y(ya), xw - 6, zc, 1.1, 8)
+        o.tube("copper", "y", Y(0), Y(ya), xw - 6, zc, 1.1, 8)          # down the wall behind the bar to the floor
         o.tube("brass", "y", Y(ya - 14 - 4 * (k_ % 2)), Y(ya - 9 - 4 * (k_ % 2)), xw - 6, zc, 1.8, 8)
         o.box("handle_black", xw - 9.5, Y(ya - 12.5 - 4 * (k_ % 2)), zc - 0.6, xw - 7.5, Y(ya - 10.5 - 4 * (k_ % 2)), zc + 0.6)
     o.item("kitchen.radiator", "The kitchen radiator", "kitchen", kind="radiator", src="client's photo (30 Oct) + E", data=("KITCHEN", "radiator"), axis="z")
@@ -1549,6 +1549,63 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     o.item("kopt.fridge.gap", "A unit where the fridge was", "kitchen", src=O["src_gap"], measure=False)
     unit(fa, fb, zf0, zf1, "-z")
     o.box("worktop", fa, Y(TOP - 3.8), zf0 - 2, fb, Y(TOP), zf1)
+
+
+def kitchen_options(o):
+    """N396, N397 (the client, 16 Dec 2026): the breakfast bar's replacements and the boiler's covers (survey_data.KITCHEN_OPTS), each its
+    own piece `kopt.<group>.<choice>`, drawn here and hidden by the page till picked (22_kitopts.js), so the bake never sees them."""
+    K, Q, y0 = D.KITCHEN, D.KITCHEN_OPTS, FLOOR_Y["lower"]
+    Y = lambda h: y0 + h
+    B, bo, src = K["bar"], K["boiler"], Q["src"]
+    xw, (za, zb) = B["x"][1], B["z"]                                   # the bar's wall (x), its run (z)
+    # slim: an oak counter 30 deep on black L brackets, over the radiator; the stools tucked under
+    s = Q["slim"]
+    o.item("kopt.bar.slim", "A slim oak counter", "kitchen", src=src, data=("KITCHEN_OPTS", "slim"), axis="z", measure=False)
+    o.box("oak", xw - s["d"], Y(s["h"] - s["t"]), za, xw, Y(s["h"]), zb)
+    for bz in s["brackets"]:
+        o.box("black", xw - 1.5, Y(s["h"] - 22), bz - 1.2, xw, Y(s["h"] - s["t"]), bz + 1.2)
+        o.box("black", xw - s["d"] + 4, Y(s["h"] - s["t"] - 1.5), bz - 1.2, xw, Y(s["h"] - s["t"]), bz + 1.2)
+    for n_, (cx_, cz_) in enumerate(s["stools"]):
+        o.item("kopt.bar.slim.stool" + ("" if not n_ else str(n_ + 1)), "Stool %d, tucked under" % (n_ + 1), "kitchen", src=src, measure=False, axis="z")
+        bar_stool(o, cx_, cz_, Y(0), "+x")
+    # round: a 70 Ø oak table on a black pedestal, two chairs at its sides
+    r = Q["round"]; (cx, cz), R_, h = r["c"], r["r"], r["h"]
+    o.item("kopt.bar.round", "A round table for two", "kitchen", src=src, data=("KITCHEN_OPTS", "round"), axis="z", measure=False)
+    o.lathe("oak", cx, Y(h - 2.5), cz, [(0, 0), (R_ - 0.5, 0), (R_, 0.6), (R_, 2.0), (R_ - 0.5, 2.5), (0, 2.5)])
+    o.lathe("black", cx, Y(0), cz, [(0, 0), (24, 0), (24, 1.2), (20, 3), (4, 4), (3.5, 4), (3.5, h - 5), (8, h - 3.5), (8, h - 2.5), (0, h - 2.5)])
+    for n_, (ccx, ccz, face) in enumerate(r["chairs"]):
+        o.item("kopt.bar.round.chair" + ("" if not n_ else str(n_ + 1)), "Chair %d at the table" % (n_ + 1), "kitchen", src=src, measure=False, axis="z")
+        bar_stool(o, ccx, ccz, Y(0), face, seat=46.0)
+    # tall: a gloss larder unit at the door end (two doors, a plinth), oak shelves over the radiator
+    t = Q["tall"]; (ta, tb), th, pl = t["z"], t["h"], t["plinth"]; xd = B["x"][0]
+    o.item("kopt.bar.tall", "A tall larder unit and shelves", "kitchen", src=src, data=("KITCHEN_OPTS", "tall"), axis="z", measure=False)
+    o.box("kunit", xd + 6, Y(0), ta + 0.5, xw, Y(pl), tb - 0.5)                     # the plinth, set back
+    o.box("kunit", xd + 1.8, Y(pl), ta, xw, Y(th), tb)                              # the carcass
+    for d0, d1 in ((pl + 0.2, 149.8), (150.2, th - 0.2)):                          # its two doors, the handles at the free edge
+        o.box("kunit", xd, Y(d0), ta + 0.2, xd + 1.8, Y(d1), tb - 0.2)
+        hy = 140.0 if d1 < 150 else 160.0
+        o.rbar("khandle", "y", Y(hy - 10 if d1 < 150 else hy), Y(hy if d1 < 150 else hy + 10), xd - 2.2, tb - 4.4, xd, tb - 3.2, 0.5)
+    sh = t["shelves"]
+    for lv in sh["levels"]:
+        o.box("oak", xw - sh["d"], Y(lv - 2.5), sh["z"][0], xw, Y(lv), sh["z"][1])
+    # the covers: round the boiler (its service gaps), from the back wall to the ceiling, the front lifts off
+    c = Q["cover"]; T = c["t"]; xf = xw - bo["d"] - c["front"]                     # the front's back face
+    z1, yb0 = bo["z"][1] + c["side"], Y(bo["y"][0] - c["below"])
+    def shell(m):
+        o.box(m, xf - T, yb0, z1, xw, Y(CEIL), z1 + T)                             # the side by the pipe
+        o.box(m, xf, yb0 - T, za, xw, yb0, z1)                                     # the bottom (the pipes through it)
+    for key, name, m in (("oak", "A slatted oak boiler cover", "oak"), ("gloss", "A gloss white boiler housing", "kunit"), ("chalk", "A chalkboard boiler cover", "chalk")):
+        o.item("kopt.boiler." + key, name, "kitchen", kind="fitting", src=src, data=("KITCHEN_OPTS", "cover"), axis="z", measure=False)
+        shell(m)
+        if key == "oak":                                                           # slats on a rail top and bottom, the boiler seen through
+            o.box("oak", xf - T, yb0 - T, za + 0.3, xf, Y(bo["y"][0] - c["below"] + 6), z1 - 0.3)
+            o.box("oak", xf - T, Y(CEIL - 6), za + 0.3, xf, Y(CEIL - 0.3), z1 - 0.3)
+            w_, g_ = c["slat"]; n = int((z1 - za - 0.6 + g_) // (w_ + g_)); z0 = za + 0.3 + ((z1 - za - 0.6) - (n * w_ + (n - 1) * g_)) / 2
+            for k in range(n):
+                o.box("oak", xf - T - 1.2, yb0 + 6 - T, z0 + k * (w_ + g_), xf - T, Y(CEIL - 6), z0 + k * (w_ + g_) + w_)
+        else:                                                                      # one lift-off front, a finger pull at its top
+            o.box(m, xf - T, yb0 - T, za + 0.3, xf, Y(CEIL - 0.3), z1 - 0.3)
+            o.box("gap", xf - T - 0.1, Y(CEIL - 9), (za + z1) / 2 - 6, xf - T, Y(CEIL - 7.5), (za + z1) / 2 + 6)
 
 
 def kitchen_stores(o):
@@ -3213,7 +3270,7 @@ def build():
         steps = [lambda: walls_for(o, floor, rs, ds, y, y + CEIL), lambda: outer_walls(o, floor), lambda: floors_and_fittings(o, floor, rs),
                  lambda: skirting(o, floor, rs), lambda: door_leaves(o, floor)]
         if floor == "lower":
-            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_stores(o), lambda: wc(o)]
+            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o)]
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o)]
         if floor == "lower":
@@ -3382,8 +3439,21 @@ def stair_wells():
                 flight=[wf(st["x0"], st["x1"], st["z0"], st["z1"], FLOOR_Y["lower"])])
 
 
-def export():
+def no_options(F):
+    """N396: a floor without the kitchen's designs to pick (`kopt.*`, hidden by the page till picked), for the checks of the house as it is."""
+    tags = F.get("tags", []); off = lambda t: t is not None and 0 <= t < len(tags) and tags[t].startswith("kopt.")
+    G = dict(F); bt = F.get("bt", {})
+    G["boxes"] = {m: [b for i, b in enumerate(L) if not off((bt.get(m) or [None] * len(L))[i])] for m, L in F["boxes"].items()}
+    G["bt"] = {m: [t for t in L if not off(t)] for m, L in bt.items()}
+    G["lathes"] = [L for L in F.get("lathes", []) if not off(L.get("t"))]
+    G["prisms"] = [P for P in F.get("prisms", []) if not off(P.get("t"))]
+    return G
+
+
+def export(opts=True):
     out = {k: v.json() for k, v in build().items()}
+    if not opts:
+        out = {k: no_options(F) for k, F in out.items()}
     for f in FLOOR_Y:                                            # the rooms' ceiling lights
         if f in out:
             out[f]["lights"] = room_lights(f); out[f]["lamps"] = room_lamps(f)

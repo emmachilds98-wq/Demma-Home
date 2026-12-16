@@ -23,7 +23,7 @@ const kitGet = k => finGet("kitchen", k) || slotPlan(k);   // the plan's: 23_fin
 const kitNow = () => ({ f: kitGet(92), h: kitGet(93), t: kitGet(94), s: kitGet(106) });
 function kitAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "kunit" || hk === "khandle" || hk === "worktop" ? { room: "kitchen", slot: 92 } : null; }
 function kitCount() {   // [fronts, handles, the worktop's run in m] from the house file's kitchen boxes
-  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], off = F ? kitHidden(F) : {}, B = {},
+  const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], off = F ? Object.assign(kitHidden(F), koptOff()) : {}, B = {},
     dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
   if (F) for (const m of ["kunit", "khandle", "worktop"]) B[m] = (F.boxes[m] || []).filter((b, i) => !off[(F.tags || [])[((F.bt || {})[m] || [])[i]]]);   // N395: not the designs not shown
   return [(B.kunit || []).filter(b => { const d = dims(b); return d[0] <= 2.2 && d[1] > 20; }).length, (B.khandle || []).length, (B.worktop || []).reduce((t, b) => t + dims(b)[2] / 100, 0)];
@@ -147,18 +147,18 @@ function kitOptUps(add) {   // Changes: the cooking, the fridge's move
   if (p.fridge === "larder") add("101=larder", "Fridge: into the larder", p.cook === "raised" ? [100, 180] : f[3]);   // with the oven in its gap: only the socket
 }
 function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choices a group, the picked one's line under it
-  const p = kitPicks(), L = roomUps("kitchen").filter(u => /^10[01]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0),
-    plan = p.cook === "now" && p.fridge === "now";
+  const p = kitPicks(), L = roomUps("kitchen").filter(u => /^10[0-3]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0),
+    plan = p.cook === "now" && p.fridge === "now" && koptPlan();
   const row = (lab, at, list, on, locked) => `<span class="r3d-finlab">${lab}</span><div class="r3d-finsc" role="group" aria-label="${lab}">`
     + list.map(([k, t]) => `<button type="button" data-${at}="${k}" aria-pressed="${on === k}"${locked && k !== on ? " disabled" : ""}>${t}</button>`).join("") + `</div>`
     + `<span class="r3d-finlab">${(list.find(([k]) => k === on) || list[0])[2]}</span>`;
-  const st = plan ? "The plan's: the cooker and fridge as now"
-    : [`${upNm(KIT_COOK, p.cook)}, fridge ${p.fridge === "larder" ? "in the larder" : "where it is"}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
+  const st = plan ? "The plan's: the kitchen as it is"
+    : [`${upNm(KIT_COOK, p.cook)}, fridge ${p.fridge === "larder" ? "in the larder" : "where it is"}${koptPlan() ? "" : ", " + koptSay()}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
   return ["Kitchen: designs", st, finButtons(!plan && ["The plan's", { kitoplan: "1" }], "the kitchen as planned", [btn("The units", { actopen: "fin:kitchen:92" })]), null,
-    `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${row("The fridge", "kitr", KIT_FRIDGE, p.fridge, p.cook === "raised")}</div>`];
+    `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${row("The fridge", "kitr", KIT_FRIDGE, p.fridge, p.cook === "raised")}${koptTrays()}</div>`];
 }
 const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|kopt[.](cook|fridge)[.].+)$/.test(id);   // a tap on these: Designs on its card
 cardOn("[data-kitc],[data-kitr],[data-kitoplan]", id => id === "fin:kitchen:100", d => {
-  if (d.kitoplan) { finWrite("kitchen", { 100: null, 101: null }); toast("Kitchen: the plan's cooker and fridge"); return; }
+  if (d.kitoplan) { finWrite("kitchen", { 100: null, 101: null, 102: null, 103: null }); toast("Kitchen: as it is"); return; }
   if (d.kitc) { finWrite("kitchen", { 100: d.kitc }); toast(`Kitchen: ${upNm(KIT_COOK, d.kitc).toLowerCase()}${d.kitc === "raised" ? ", the fridge in the larder" : ""}`); }
   else { finWrite("kitchen", { 101: d.kitr }); toast(`Kitchen: the fridge ${d.kitr === "larder" ? "in the larder" : "where it is"}`); } });
