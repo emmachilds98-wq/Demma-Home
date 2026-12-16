@@ -47,9 +47,10 @@ MAKE = [
      "render_v99_3d_sg_recordtable.png", [(14, ["The record table"])], ["The record table"], "½ day", "You"),
     ("ctable", "The C-table", "An oak top over the sofa's open end, an upright and a foot weighed down by a steel plate.",
      "render_v99_3d_sg_cordlamp.png", [(14, ["The C-table"])], ["The C-table: a 400 × 200 × 6 mm steel plate"], "½ day", "You"),
-    ("fitted", "Bought and fitted: cabinets, the door shelf", "The two wall cabinets and the shelf over the door with its boxes. Nothing to cut but the door shelf.",
+    ("fitted", *(("Bought and fitted: cabinets, the door shelf", "The two wall cabinets and the shelf over the door with its boxes. Nothing to cut but the door shelf.")
+                 if "doorshelf" in G.FIRM["sugg"] else ("Bought and fitted: the cabinets", "The two wall cabinets and the boxes on your black shelf. Nothing to cut.")),
      "render_v99_3d_sg_wallcabs.png", [(14, ["The wall cabinets", "Over the hall door"])],
-     ["Two IKEA EKET wall cabinets", "An oak shelf over the hall door", "Two IKEA KUGGIS lidded boxes"],
+     ["Two IKEA EKET wall cabinets", *(["An oak shelf over the hall door"] if "doorshelf" in G.FIRM["sugg"] else []), "Two IKEA KUGGIS lidded boxes"],
      "1 day", "You + a helper"),
 ]
 MAKE = [m for m in MAKE if (m[0] != "ctable" or "ctable" in __import__("geometry").FIRM.get("ideas", []))
@@ -145,7 +146,7 @@ def _extra():
                       (oak, "Case top and bottom", f"{n(w - 2 * f)} × {n(c['d'])} × {n(f)}", "2", "Between the sides")],
         "bar": [(oak, "Bar counter", f"{n(BB['w'])} × {n(BB['front'])} × {n(BB['top_t'])}", "1", "From the worktop's offcut")],
         "recordtable": [(oak, "Record table lid", f"{n(RT['w'])} × {n(RT['d'])} × {n(RT['lid'])}", "1", "From one 18 mm oak board 60 × 120; piano hinge along its back")],
-        "fitted": [(oak, "Door shelf", f"{n(DS['x'][1] - DS['x'][0])} × {n(DS['d'])} × {n(DS['t'])}", "1", "From the worktop's offcut; two brackets")],
+        "fitted": [] if "doorshelf" not in G.FIRM["sugg"] else [(oak, "Door shelf", f"{n(DS['x'][1] - DS['x'][0])} × {n(DS['d'])} × {n(DS['t'])}", "1", "From the worktop's offcut; two brackets")],
     }
 
 
