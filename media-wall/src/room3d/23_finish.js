@@ -102,7 +102,7 @@ const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14,
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
-  rotabar: [["", "Up the ceiling"], ["90", "To the prints"], ["down", "Down"]] };
+  rotabar: [["", "Up the ceiling"], ["180", "Straight up"], ["90", "To the prints"], ["270", "To the far wall"], ["down", "Down"]] };   // N418: both sides
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -154,7 +154,7 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       fitPut(new THREE.CylinderGeometry(1.4 * M, 1.6 * M, 0.8 * M, 16), null, x, cy - 0.4, zz),   // N378: their ceiling cups and grips on the pole
       fitPut(new THREE.CylinderGeometry(0.5 * M, 0.5 * M, 1.4 * M, 8), null, x, py + O.dia / 2 + 0.6, zz));
     white.push(fitPut(new THREE.CylinderGeometry(0.3 * M, 0.3 * M, (cy - py) * M, 5), null, (x + L.pt[0]) / 2, (cy + py) / 2, L.pt[1]));   // the feed from the ceiling point
-    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x, py - 1, z0 + len * (i + 0.5) / 4), 30); }
+    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x - 6 * Math.sin(sg * Math.PI / 180), py - 6 * Math.cos(sg * Math.PI / 180), z0 + len * (i + 0.5) / 4), 30); }   // N418: the glow follows the aim
   fitLay(into, by, L.room);
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
