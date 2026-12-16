@@ -987,7 +987,12 @@ def roof(o):
         o.prism("hung", "x", xa, xb, [(zo, base), (zo, DM["top"]), (DORMER_BACK, DM["top"])])
         xi = xb if xa == x0 else xa - 1                              # plaster on the side the room sees
         if xa == x0:
-            o.prism("paint", "x", xi, xi + 1, [(zi, under_back(zi)), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5)])   # inside only
+            # N411 (Emma: "fix the odd colour overlaps here in bed 2"): the cheek's plaster down to the slope's underside (3 below its
+            # line: the slope's white end showed as a strip along it) and, by the alcove, on down to the floor (the slot to the closed-off
+            # corner's face showed the tiles' underside as a dark line by the desk's end)
+            bz = D.BED2["block_z"]
+            o.prism("paint", "x", xi, xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
+                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
             o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + B["beam_y"]), (DORMER_BACK, yf + B["beam_y"]), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])
