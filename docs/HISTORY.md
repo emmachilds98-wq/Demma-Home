@@ -71,3 +71,6 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
 - **V5.64** (16 Dec 2026): bathroom window goes all the way to the right hand wall also
 - **V5.65** (16 Dec 2026): Bedroom 1 has a Designs card: wardrobe doors (white hinged or mirror sliders), a double rail and a drawer tower inside, taller or wall-hung bedsides, a window seat or a long low chest under the window, an oak shelf or wall cupboards over the bed; the room as it is stays the plan
+- **V5.66** (16 Dec 2026): Bedroom 2: the closed-off corner in the room's paint, the panel under its slope, the monitors 20 cm off the window
+- **V5.67** (16 Dec 2026): Stairwell: no floor over it from the living room stairs, no seam in the stair wall's paint, the downstairs wall no longer doubles
+- **V5.68** (16 Dec 2026): Internal: the page check no longer fails on a place with no pieces

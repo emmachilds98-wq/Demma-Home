@@ -609,13 +609,13 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
              # client: "review the bedroom 2 also for the music room and make the design better": the monitors and the chair make
              # an equilateral triangle (the usual mixing rule: 110 apart, the chair 110 from each, its back to the room's length), centred
              # on the desk; each monitor on a foam wedge that tilts it up to the ear (pads, 4 high)
-             monitors=[(122.5, -286.0), (232.5, -286.0)], pads=4.0,
+             monitors=[(122.5, -266.0), (232.5, -266.0)], pads=4.0, pull=20.0,   # N411: 20 forward, off the window
              chairbed=dict(x=(100.0, 180.0), z1=77.0, d=100.0, h=87.0, bed_l=188.0),   # 2.5 off the wall: the slats behind it
              kallax=dict(x=(6.0, 83.0), z0=-219.5, d=39.0, h=147.0, cols=2, rows=4, drawers=4, drawer_d=33.0),
              amp=dict(x=(2.0, 26.0), z=(31.5, 78.5), h=43.0), guitars=[(60.0, -5.0), (60.0, 23.0)],
              # the panels where the sound first bounces: the side wall's first reflection point for the far monitor (z -251, over the
              # desk's return), one further back beside the chair, the alcove end's; one fabric, the window wall's deep teal (N390)
-             panels=[("x", 269.0, -281.0, 125.0), ("x", 269.0, -150.0, 125.0), ("c", 103.0, -262.0, 135.0)],
+             panels=[("x", 269.0, -281.0, 125.0), ("x", 269.0, -150.0, 125.0), ("c", 102.0, -262.0, 38.0)],
              # N390: the back wall's echo taken by oak slat acoustic panels on the front wall behind the chair-bed, clear of the socket
              # (x 90) to the wall's step (202); the B&Q oak slat panel (fit.SOURCES panels: 240 × 60.8, slats 2.7 at 4.0 on 0.9 of felt),
              # two cut to width, on the skirting to the ceiling

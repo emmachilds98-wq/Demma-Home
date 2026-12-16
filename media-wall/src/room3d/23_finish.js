@@ -198,8 +198,8 @@ function finFloorApply() {   // every room with a floor chosen: a thin floor on 
   if (!finSetup() || !FIN.mat3 || !houseG) return;
   for (const m of FIN_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } FIN_LAID = [];
   ["lower", "ground", "first"].forEach(f => { const g = HFLOOR[f]; if (!g) return;
-    const P = R.HOUSE3.finish_pieces[f] || [], Y = (R.HOUSE3.finish_floor_y || {})[f] || [], by = {};
-    P.forEach(([ri, x0, x1, z0, z1], i) => { const room = FIN.rooms[ri], k = finGet(room, 5); if (!k) return;
+    const P = R.HOUSE3.finish_pieces[f] || [], Y = (R.HOUSE3.finish_floor_y || {})[f] || [], by = {}, open = (R.HOUSE3.finish_open || {})[f] || [];
+    P.forEach(([ri, x0, x1, z0, z1], i) => { if (open.includes(i)) return; const room = FIN.rooms[ri], k = finGet(room, 5); if (!k) return;
       const geo = new THREE.BoxGeometry((x1 - x0) * M, 0.3 * M, (z1 - z0) * M); geo.translate(-(x0 + x1) / 2 * M, (Y[i] + 0.15) * M, (z0 + z1) / 2 * M);
       ((by[room + "|" + k] = by[room + "|" + k] || { room, k, geos: [] }).geos).push(geo); });
     for (const { room, k, geos } of Object.values(by)) { const mat = FIN.mat3(k), me = new THREE.Mesh(worldUV(mergeGeometries(geos), k), mat);
