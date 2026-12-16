@@ -18,7 +18,8 @@ const kitNow = () => ({ f: kitGet(92), h: kitGet(93), t: kitGet(94), s: kitGet(1
 function kitAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "kunit" || hk === "khandle" || hk === "worktop" ? { room: "kitchen", slot: 92 } : null; }
 function kitCount() {   // [fronts, handles, the worktop's run in m] from the house file's kitchen boxes
   const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
-  const off = koptHidden(), tg = (F && F.tags) || [], B = {}; for (const [m, L] of Object.entries((F && F.boxes) || {})) B[m] = L.filter((b, i) => !off.has(tg[((F.bt || {})[m] || [])[i]]));   // N396: the designs not picked aren't counted
+  const off = koptHidden(), tg = (F && F.tags) || [], B = {};   // N396: the designs not picked aren't counted
+  for (const [m, L] of Object.entries((F && F.boxes) || {})) B[m] = L.filter((b, i) => !off.has(tg[((F.bt || {})[m] || [])[i]]));
   return [(B.kunit || []).filter(b => { const d = dims(b); return d[0] <= 2.2 && d[1] > 20; }).length, (B.khandle || []).length, (B.worktop || []).reduce((t, b) => t + dims(b)[2] / 100, 0)];
 }
 function kitUps(add) {   // Changes: new fronts a door each, the handles, the worktop by its 3 m lengths

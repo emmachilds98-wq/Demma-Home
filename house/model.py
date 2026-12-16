@@ -1463,7 +1463,7 @@ def kitchen(o):
     # under it, the valves and pipes down to the bar (the photo: copper and brass)
     for k_, dz in enumerate((-15, -7, 1, 9, 15)):
         zc = zm + dz
-        o.tube("copper", "y", Y(B["h"]), Y(ya), xw - 6, zc, 1.1, 8)
+        o.tube("copper", "y", Y(0), Y(ya), xw - 6, zc, 1.1, 8)          # down the wall behind the bar to the floor
         o.tube("brass", "y", Y(ya - 14 - 4 * (k_ % 2)), Y(ya - 9 - 4 * (k_ % 2)), xw - 6, zc, 1.8, 8)
         o.box("handle_black", xw - 9.5, Y(ya - 12.5 - 4 * (k_ % 2)), zc - 0.6, xw - 7.5, Y(ya - 10.5 - 4 * (k_ % 2)), zc + 0.6)
     o.item("kitchen.radiator", "The kitchen radiator", "kitchen", kind="radiator", src="client's photo (30 Oct) + E", data=("KITCHEN", "radiator"), axis="z")

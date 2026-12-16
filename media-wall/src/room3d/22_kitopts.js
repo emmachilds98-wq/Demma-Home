@@ -6,8 +6,10 @@
 const KOPT = {
   102: { name: "Breakfast bar", plan: "now", c: [
     ["now", "As it is", "The bar on chrome legs, two stools", "#26282a", [0, 0], ["kitchen.bar", "kitchen.stool", "kitchen.stool2"]],
-    ["slim", "Slim oak counter", "Solid oak, 30 deep at 92, on brackets over the radiator; the stools tuck under (B&Q GoodHome Kava oak, cut)", "#b8844f", [120, 220], ["kopt.bar.slim", "kopt.bar.slim.stool", "kopt.bar.slim.stool2"]],
-    ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)", "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
+    ["slim", "Slim oak counter", "Solid oak, 30 deep at 92, on brackets over the radiator; the stools tuck under (B&Q GoodHome Kava oak, cut)",
+      "#b8844f", [120, 220], ["kopt.bar.slim", "kopt.bar.slim.stool", "kopt.bar.slim.stool2"]],
+    ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
+      "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
     ["tall", "Tall larder unit", "Gloss 50 × 60 × 212 larder unit at the door end, two oak shelves over the radiator (B&Q GoodHome)", "#ebeae6", [260, 420], ["kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
@@ -41,11 +43,13 @@ function koptUps(add) {   // Changes: each pick's line and its rough price
   for (const n of Object.keys(KOPT)) { const p = koptPick(+n); if (p[0] !== KOPT[n].plan) add(`${n}=${p[0]}`, `${KOPT[n].name}: ${p[1].toLowerCase()}`, p[4]); }
 }
 function koptCard() {   // [title, now, buttons, -, the trays]: a tray a group, the picked one's line under it
-  const L = Object.keys(KOPT), plan = L.every(n => koptNow(+n) === KOPT[n].plan), U = roomUps("kitchen").filter(u => L.some(n => u.k.startsWith(n + "="))), lo = U.reduce((a, u) => a + u.lo, 0), hi = U.reduce((a, u) => a + u.hi, 0);
+  const L = Object.keys(KOPT), plan = L.every(n => koptNow(+n) === KOPT[n].plan);
+  const U = roomUps("kitchen").filter(u => L.some(n => u.k.startsWith(n + "="))), lo = U.reduce((a, u) => a + u.lo, 0), hi = U.reduce((a, u) => a + u.hi, 0);
   const st = plan ? "As it is" : [L.map(n => koptNow(+n) === KOPT[n].plan ? "" : koptPick(+n)[1]).filter(Boolean).join(", "), hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
   const bs = finButtons(!plan && ["As it is", { koptplan: "1" }], "the kitchen as it is", [btn("Units", { actopen: "fin:kitchen:92" })]);
   return ["Kitchen: designs", st, bs, null, `<div class="r3d-fin">${L.map(n => { const G = KOPT[n], p = koptPick(+n);
-    return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join("")) + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("")}</div>`];
+    return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join(""))
+      + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("")}</div>`];
 }
 cardOn("[data-kopt],[data-koptplan]", id => /^fin:kitchen:10[0-9]$/.test(id), d => {   // through the cards' router
   if (d.koptplan) { finWrite("kitchen", Object.fromEntries(Object.keys(KOPT).map(n => [n, null]))); toast("Kitchen: as it is"); return; }
