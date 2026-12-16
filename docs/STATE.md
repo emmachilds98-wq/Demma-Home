@@ -79,6 +79,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
 - **The bathroom radiator (N401, 16 Dec):** a tall black column radiator, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The hall's plan (N385, 13 Dec):** the house's pine boards restored, the CorDuo cable spots (5 cups), Shaker panelling to 120 on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere; a made-to-fit shoe bench (oak top, baskets) with the peg rail over it, IKEA BISSA by the front door, a round black mirror over the radiator and its shelf, three black-framed prints down the stair box. The tapestry and the shoe racks gone. The landing and stairs keep their grey carpet.
 - The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
 - The hall's lights checked against their shops (N378, 3 Dec); its lights, racks, mirror and bench drawn finer (round tubes, rounded bars, turned hinges, chrome cups).
@@ -104,7 +105,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Tap the bathroom's or the WC's tiles: five tiles (white or sage metro, white square, zellige, large white) and a grout each, costed
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
 - The WC (16 Dec): its rectangular basin by the door, a real low-level pan (pedestal, bowl, seat and lid), a slim mirror over the tiles.
-- Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N402); with its card open a press drags at once.
+- Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N403); with its card open a press drags at once.
 - Tap a piece: its size, Move or resize (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
   back; the room's floor card lists what's out, a tap each to put back, V3.80; Measure's list too).
 - Tap a floor: Add a piece here (31 catalogue pieces, each a real product's size, cited, in its oak, cloth, weave or metal, V3.83).

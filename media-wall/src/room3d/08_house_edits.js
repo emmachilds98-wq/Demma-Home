@@ -226,7 +226,7 @@ function hdragOn(e, id) {
   return e.clientX > x0 - pad && e.clientX < x1 + pad && e.clientY > y0 - pad && e.clientY < y1 + pad;
 }
 function hfloorAt(e, y) { ray.setFromCamera(ndc(e), camera); const p = new THREE.Vector3(); return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), p) ? { x: -p.x / M, z: p.z / M } : null; }
-function hdragStart(e, id, pid) {   // N402: lift a piece where the press landed
+function hdragStart(e, id, pid) {   // N403: lift a piece where the press landed
   const it = HIT(id); if (!it || !DS()) return false;
   const b0 = pieceBox(id), f = hfloorAt(e, b0[1] * M); if (!f) return false;
   const c = pieceNow(id); hdrag = { id, f, b0, along: c.along, out: c.out, k: it.ax === "z" ? 2 : 0, x: e.clientX, y: e.clientY, moved: false, dA: 0, dO: 0, pid };
@@ -237,7 +237,7 @@ root.addEventListener("pointerdown", e => {   // its card open: a press on the p
   const id = String(GS.actId).split(":")[1]; if (!HIT(id) || HIT(id).idea || !hdragOn(e, id) || !hdragStart(e, id, e.pointerId)) return;
   e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
 }, true);
-/* N402 (Emma, 16 Dec: "make furniture grabbable and movable"): no card needed. Press and hold a piece about a third of a second and
+/* N403 (Emma, 16 Dec: "make furniture grabbable and movable"): no card needed. Press and hold a piece about a third of a second and
    it lifts (its outline shows); drag it and let go. A press that moves first is still a look round */
 let hhold = null;
 canvas.addEventListener("pointerdown", e => {
