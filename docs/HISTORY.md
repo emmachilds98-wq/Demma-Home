@@ -55,3 +55,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.49** (16 Dec 2026): The back garden is shorter: the far fence 30 cm in front of the trees (18.7 m, one value to change when measured)
 - **V5.50** (16 Dec 2026): Ceilings no longer look yellow under the lights: they keep their own colour in every room, the hall too
 - **V5.51** (16 Dec 2026): The live site publishes every new version again
+- **V5.52** (16 Dec 2026): The kitchen has your real double sink, its drainer and the pull-out spray tap; the larder and the cupboard open to walk in, a pantry and a cleaning cupboard inside
