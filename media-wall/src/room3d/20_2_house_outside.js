@@ -291,7 +291,8 @@ function buildThings(grp, own) {
 }
 function buildNextGardens(grp) {
   const N = R.HOUSE3 && R.HOUSE3.next_gardens; if (!N || !grp) return;
-  for (const [k, list] of Object.entries(N)) { const T = houseTex(k), m = thingMat(T ? "#ffffff" : k === "lawn" ? "#5d6a44" : "#6b5644", { map: T ? T.map : null, roughness: 0.95 });
+  for (const [k, list] of Object.entries(N)) { const T = houseTex(k);   // N392: the fence boards' laps
+    const m = thingMat(T ? "#ffffff" : k === "lawn" ? "#5d6a44" : "#6b5644", { map: T ? T.map : null, normalMap: T && T.normal || null, roughness: 0.95 });
     for (const [x0, y0, z0, x1, y1, z1] of list) { const p = v3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), g = new THREE.BoxGeometry(Math.abs(x1 - x0) * M, Math.abs(y1 - y0) * M, Math.abs(z1 - z0) * M);
       if (T) worldUV(g, k, p); const b = new THREE.Mesh(g, m); b.position.copy(p); b.receiveShadow = true; b.castShadow = k === "fence"; b.raycast = () => {}; grp.add(b); } }
 }

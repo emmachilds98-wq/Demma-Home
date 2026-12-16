@@ -109,3 +109,10 @@ pick the paint and design for the rest of the room. You don't have to keep any f
 |---|---|---|---|---|
 | N385 | **The hall's plan.** Floor: original pine, restored; light: the CorDuo cable spots; Shaker panelling to 120 on the long garage-side wall in French Gray (F&B 18), School House White (F&B 291) on the rest; the peg rail and hat shelf over a made-to-fit shoe bench (oak top, two baskets), IKEA BISSA by the front door, a round black mirror (LINDBYN 60) over the radiator and its oak shelf, three black-framed prints on the stair box where the tapestry hung. The tapestry, both racks, the old bench and mirror gone. The landing's plan floor back to the stairs' grey carpet. `plan_finishes.json` carries the old values (`old`) for N390's update | `plan_finishes.json`, `survey_data.py`, `model.py`, `storage_ideas.py`, `fit.py`, `20_1`, `23_finish.js`, `14_views_walk.js` | | Done at merge |
 
+
+## 42. Better textures across the house (16 Dec 2026)
+Emma, 16 Dec: "i like your suggestions for a starter improvement of rooms can you add better textures wherever you can now too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N392 | **Textures on the last flat surfaces.** Made here (no download, `build_textures.textiles`): the rugs' wool pile (the house's rugs and every rug picked in a room), sisal's and the jute rugs' flatweave, the fabric boxes', canvases' and tapestry's weave, the roof felt, the fences' featheredge boards, the earth, the porch's red quarry tiles; the painted doors, eaves, wardrobe backs, pegboard and timber onto the house's existing finishes. Every wall, ceiling and floor stays customisable. | `house/textures/`, `20_1`, `20_2`, `23_finish.js`, `house/SOURCES.md` | none | Claimed (`claude/project-thread-7tzus5`) |

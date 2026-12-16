@@ -481,6 +481,8 @@ let RUG_LAID = []; const RUG_MATS = {};
 function rugMats(k) {
   if (RUG_MATS[k]) return RUG_MATS[k];
   const edge = new THREE.MeshStandardMaterial({ color: (RUG_LOOKS[k] || {}).edge || R.RUG.cols[3], roughness: 1 }), top = new THREE.MeshStandardMaterial({ map: rugTex(k), roughness: 1 });
+  const W = houseTex(k === "jute" ? "jute" : "wool");   // N392: the pile's or the flatweave's relief (a 2 × 1.5 m rug's worth of repeats)
+  if (W && W.normal) { const n = texClone(W.normal); n.repeat.set(2 / W.size[0], 1.5 / W.size[1]); n.needsUpdate = true; top.normalMap = n; top.normalScale.set(0.7, 0.7); }
   houseMat(`rug_edge_${k}`, edge); houseMat(`rug_top_${k}`, top);
   return (RUG_MATS[k] = [edge, edge, top, edge, edge, edge]);
 }

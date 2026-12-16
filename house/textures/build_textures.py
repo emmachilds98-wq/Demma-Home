@@ -207,7 +207,8 @@ TILED = {"marble": (1.2, 1024, (60, 60), "#141416", "#38383c", 2, 1, "veins", (0
          "stone": (1.2, 1024, (60, 30), "#cbc6bd", "#9d978c", 2.5, 1, "stone", (0.4, 0.85), 0),
          "metro": (0.4, 512, (20, 10), "#131416", "#c9c5bd", 2, 5, "", (0.06, 0.85), 0.5),
          "porcelain": (2.4, 1024, (120, 60), "#d6d0c4", "#b8b1a4", 2, 0.5, "lime", (0.5, 0.85), 0.5),   # an upgrade floor
-         "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0)}   # the WC's white 15 × 15 splashback (the photo), was a drawn canvas
+         "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0),
+         "quarry": (0.6, 512, (15, 15), "#b25a43", "#6e6a63", 4, 1.5, "clay", (0.7, 0.95), 0)}   # N392: the porch's and steps' red quarry tiles (MATS quarry, was flat)   # the WC's white 15 × 15 splashback (the photo), was a drawn canvas
 
 
 def fbm(px, seed, base=4, octaves=5, stretch=1):
@@ -220,11 +221,13 @@ def fbm(px, seed, base=4, octaves=5, stretch=1):
     return (out - out.min()) / (np.ptp(out) or 1)
 
 
-def tiles():
+def tiles(only=None):
     """python3 house/textures/build_textures.py --tiles   writes <key>_map, _nor and _rough.jpg for TILED (no download: ours)"""
     import numpy as np
     meta = json.loads((HERE / "textures.json").read_text())
     for key, (size, px, (tw, th), face, grout, gmm, bmm, look, (rf, rg), bond) in TILED.items():
+        if only and key not in only:
+            continue
         cm = size * 100 / px                                                   # cm a pixel
         y, x = np.mgrid[0:px, 0:px].astype(np.float32) * cm
         row = np.floor(y / th); off = (row % 2) * tw * bond                    # every other course along (the metro's half a tile)
@@ -265,6 +268,11 @@ def tiles():
             m, f2, sp = sh(fbm(px, 61, 3, 6)), sh(fbm(px, 62, 8, 4)), sh(fbm(px, 63, 64, 2))
             k = 1 + (m - 0.5) * 0.09 + (f2 - 0.5) * 0.04 - np.clip(sp - 0.82, 0, 1) * 0.6 + ((ti % 5) - 2) * 0.01
             col_ = c0[None, None] * k[..., None]
+        elif look == "clay":                                                   # N392: fired clay: each tile its own shade of red, a mottle, dark flecks
+            m, sp = fbm(px, 81, 4, 5), fbm(px, 82, 48, 2)
+            k = 0.86 + ((ti % 7) - 3) * 0.035 + (m - 0.5) * 0.16 - np.clip(sp - 0.8, 0, 1) * 0.9
+            col_ = c0[None, None] * k[..., None] + (m - 0.5)[..., None] * np.array([10, -2, -8], np.float32)
+            h = h + np.where(inG, 0, (m - 0.5) * 0.03 + (sp - 0.5) * 0.01)
         else:                                                                  # glazed, each tile a hair its own shade
             col_ = c0[None, None] * (0.95 + 0.06 * fbm(px, 31, 4, 3) + ((ti % 5) - 2) * 0.025)[..., None]
         # a glazed or polished face is never quite flat: each tile laid a hair off level (lippage) and its glaze a little
@@ -630,6 +638,76 @@ def fabrics():
     print("fabrics", "chenille", "chenille_pile")
 
 
+# N392 (Emma, 16 Dec 2026: "add better textures wherever you can"): the last flat or page-drawn surfaces, made here (no download), each
+# with its relief and, where its shine varies, a roughness map. White detail maps (the material keeps its own colour over them, 20_1
+# HTEX_TINT): wool (a rug's cut-and-loop pile), jute (a chunky flatweave: sisal, the Ideas' jute rugs), canvas (a fine plain weave: the
+# fabric boxes, canvases, the tapestry), felt (the roof's mineral felt). In their own colours: the fence's weathered featheredge, the earth.
+# key: (texture's size m, px, kind)
+TEXTILES = {"wool": (0.2, 512, "wool"), "jute": (0.3, 512, "jute"), "canvas": (0.1, 512, "canvas"), "felt": (0.5, 512, "felt"),
+            "fence": (1.8, 1024, "fence"), "earth": (1.0, 512, "earth")}
+
+
+def textiles():
+    """python3 house/textures/build_textures.py --textiles   writes <key>_map, _nor and _rough.jpg for TEXTILES and the quarry tiles (ours)"""
+    import numpy as np
+    meta = json.loads((HERE / "textures.json").read_text())
+    for key, (size, px, kind) in TEXTILES.items():
+        cm = size * 100 / px
+        y, x = np.mgrid[0:px, 0:px].astype(np.float32)
+        col_ = None
+        if kind == "wool":                                                     # tufts on a 2 mm grid, each a soft dome, a shade of its own
+            n = 96; cy, cx = (y * n / px) % 1, (x * n / px + (np.floor(y * n / px) % 2) * 0.5) % 1
+            tuft = np.clip(1 - np.hypot(cx - 0.5, cy - 0.5) / 0.55, 0, 1) ** 0.7
+            hz = fbm(px, 91, 8, 4); sl = fbm(px, 92, 96, 1)
+            h = tuft * 0.08 + hz * 0.05 + sl * 0.03
+            tone = 0.9 + 0.08 * tuft + 0.06 * (hz - 0.5) + 0.04 * (sl - 0.5); r = 0.95 + 0 * h
+        elif kind in ("jute", "canvas"):                                       # a plain weave: over-under, each yarn a rounded ridge, slubbed
+            n = 40 if kind == "jute" else 64                                   # yarns a picture: 7.5 mm (jute's chunky ply), 1.6 mm (canvas)
+            u, v = x * n / px, y * n / px; iu, iv = np.floor(u), np.floor(v); fu, fv = u - iu, v - iv
+            over = ((iu + iv) % 2) == 0                                        # which yarn is on top in this cell
+            warp = np.sin(np.pi * fu) * (0.6 + 0.4 * np.sin(np.pi * fv)); weft = np.sin(np.pi * fv) * (0.6 + 0.4 * np.sin(np.pi * fu))
+            h = np.where(over, warp, weft) * (0.12 if kind == "jute" else 0.04)
+            slub = fbm(px, 93 + n, 4, 5, 6) if kind == "jute" else fbm(px, 94, 8, 4)
+            fib = fbm(px, 95, 64, 2)
+            h = h + (slub - 0.5) * (0.04 if kind == "jute" else 0.01) + (fib - 0.5) * 0.01
+            gap = np.minimum(np.minimum(fu, 1 - fu), np.minimum(fv, 1 - fv))
+            tone = (0.78 + 0.22 * np.clip(h / (h.max() or 1), 0, 1)) * (0.94 + 0.12 * (slub - 0.5)) * (1 - 0.25 * np.clip(1 - gap / 0.08, 0, 1) ** 2)
+            r = 0.95 + 0 * h
+        elif kind == "felt":                                                   # mineral felt: fine granules, a few lighter, a little wear
+            g1, g2 = fbm(px, 96, 128, 1), fbm(px, 97, 4, 4)
+            h = g1 * 0.03 + g2 * 0.01; tone = 0.86 + 0.2 * (g1 - 0.5) + 0.1 * (g2 - 0.5) + 0.25 * np.clip(g1 - 0.85, 0, 1) * 4; r = 0.9 + 0 * h
+        elif kind == "fence":                                                  # featheredge: 10 cm boards up the picture, lapped, weathered
+            bw = 10.0; xc = x * cm; b = np.floor(xc / bw).astype(int); f = (xc % bw) / bw
+            gr = fbm(px, 98, 1, 7, 50).T                                       # grain up the board
+            rs = np.random.default_rng(392); bt = 0.86 + 0.18 * rs.random(64)[b % 64]
+            h = 0.6 * f + 0.04 * gr
+            yc = y * cm; rail = np.exp(-((yc - 0.12 * size * 100) / 4) ** 2) + np.exp(-((yc - 0.88 * size * 100) / 4) ** 2)
+            c0 = np.array([132, 104, 76], np.float32)
+            k = bt * (0.82 + 0.26 * gr) * (1 - 0.35 * np.clip(1 - f / 0.12, 0, 1) ** 1.5) * (1 - 0.12 * rail) * (0.94 + 0.12 * fbm(px, 99, 3, 4))
+            col_ = c0[None, None] * k[..., None] + (fbm(px, 100, 2, 4) - 0.5)[..., None] * np.array([-14, 4, 10], np.float32)   # a grey-green weather in places
+            r = 0.9 + (gr - 0.5) * 0.1
+        else:                                                                  # earth: crumbs and clods, small stones
+            m, cr, st = fbm(px, 101, 4, 5), fbm(px, 102, 48, 3), fbm(px, 103, 24, 2)
+            stone = np.clip((st - 0.78) / 0.1, 0, 1)
+            h = m * 0.4 + cr * 0.25 + stone * 0.3
+            c0 = np.array([110, 92, 72], np.float32)
+            k = 0.75 + 0.35 * cr + 0.15 * (m - 0.5)
+            col_ = c0[None, None] * k[..., None] * (1 - stone[..., None]) + stone[..., None] * np.array([168, 160, 146], np.float32) * (0.85 + 0.2 * cr)[..., None]
+            r = 0.95 - stone * 0.15
+        if col_ is None:                                                       # a detail map: its mean held at 242, so the piece keeps its colour
+            col_ = np.repeat((242 * tone / tone.mean())[..., None], 3, -1)
+        gy, gx = np.gradient(h, cm)
+        nrm = np.dstack([-gx, gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+        Image.fromarray(np.clip(col_, 0, 255).astype("uint8")).save(HERE / f"{key}_map.jpg", quality=84, optimize=True)
+        Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / f"{key}_nor.jpg", quality=86, optimize=True)
+        if kind in ("fence", "earth"):
+            Image.fromarray((np.clip(r, 0, 1) * 255).astype("uint8")).resize((px // 2,) * 2, Image.BOX).save(HERE / f"{key}_rough.jpg", quality=86)
+        meta[key] = dict(asset="made by build_textures.textiles", size=size, url="", licence="ours")
+        print("textiles", key)
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+    tiles({"quarry"})
+
+
 def share(meta):
     """V2.81 (N32): a picture an earlier key has already (the two carpets' pile, the pines' relief) goes once: the later key drops its copy
     and says like=<key> (export3d reads that key's file for any it lacks; only when it lacks nothing else that key has); then textures.json"""
@@ -658,4 +736,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": finishes, "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": finishes, "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
