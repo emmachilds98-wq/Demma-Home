@@ -164,3 +164,10 @@ Emma, 16 Dec: "the stools when tucked into the sofa bed in the living room overl
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N400 | **The stools fit under the arm.** The two footstools (38 × 42, scaled off the listing's photos) ran 13 into the back frame and 3 into the arm's inner panel. Sized from the arm's own bay instead (the listing gives no stool size): between the back frame and the arm's front panel, inside the inner panel, 2 proud of the arm's side | `geometry.py`, `12_furniture_options.js`, `clash.py` | | Done |
+
+## 45. Furniture dragged into place (16 Dec 2026)
+Emma, 16 Dec: "can you make furniture grabbable and movable so i dont have to use the current menu to adjust with the numbers"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N401 | **Hold a piece and drag it.** Press and hold any piece (about a third of a second) and it lifts: drag it over the floor, let go and it's there (snaps to a wall within 15 cm; an added piece to a spot that takes it). With its card open a press drags at once. A plain drag still looks round | `08_house_edits.js` | | Claimed (`claude/project-thread-kea3tz`) |
