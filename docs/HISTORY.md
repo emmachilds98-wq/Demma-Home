@@ -79,3 +79,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.71** (16 Dec 2026): Lean: the 3D's last version tags are out of its comments
 - **V5.72** (16 Dec 2026): bedroom 2's sloped corner: no white strip or dark line by the desk, the half-hung panel out
 - **V5.73** (16 Dec 2026): The entrance hall: no white stair line showing through the prints' wall
+- **V5.74** (16 Dec 2026): Her two lamps are put in on a first visit again
