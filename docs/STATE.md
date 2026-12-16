@@ -119,6 +119,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 **The living room (the media wall project):**
 - The sofa bed (Lovesofas Amelia, Blade Green; an option, no buy rows) is the room's sofa; Room → The sofa swaps yours back,
   upholstered the same way (V3.86). Its card says if its biggest box goes in the doors (`fit.sofabed_fit_line`, Measure's rows; V4.17).
+- N440: a third sofa to try, Room → The sofa → Grey corner: the BTM 6603G (261 × 203 × 88, `geometry.SOFABED2`, `fit` "btm"), its loose
+  ottoman, the tray and reading light on its arm; Pull the bed out slides its 55 × 114.5 out beside the side seats (2.5 clear of the coffee table).
 - Its bed pulls out and lifts on a scissor frame; its five headrests flip up on hinges; its stools slide out; its chaise lifts.
   Its cushions carry their own shade where they meet (V3.81), piping in their edges and buttons in dimples (V3.85). Pulled out,
   Make up the bed lays a duvet and pillows on it; the chaise's storage holds the bedding (V3.82).

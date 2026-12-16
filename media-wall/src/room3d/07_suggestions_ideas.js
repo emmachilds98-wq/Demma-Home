@@ -168,7 +168,7 @@ function buildStorage() {
   // (the plan): Dibor's Lakelyn basket at the sofa's open end, no lid, five throws folded flat inside (a floor piece)
   if (R.BLANKET_BASKET) { const B = R.BLANKET_BASKET, weave = reg(new THREE.MeshStandardMaterial({ color: "#9a7a50", roughness: 1, bumpMap: HESSIAN, bumpScale: 2.6 }));
     const lining = own("#e9e2d2"); SVAR_MATS.blanketbasket = [weave];
-    const g = new THREE.Group(), cx = (B.x[0] + B.x[1]) / 2, bz_ = () => (S.sofa !== "bed" && B.z_old ? B.z_old : B.z), cz = () => (bz_()[0] + bz_()[1]) / 2;   // past the sofa bed's chaise, or by your sofa's end
+    const g = new THREE.Group(), cx = (B.x[0] + B.x[1]) / 2, bz_ = () => (sofaMine() && B.z_old ? B.z_old : B.z), cz = () => (bz_()[0] + bz_()[1]) / 2;   // past the sofa bed's chaise, or by your sofa's end
     SUGG_G.blanketbasket = movable("sg_blanketbasket", "Blanket basket", g, () => ({ x: cx, z: cz(), rot: 0 }), B.w, B.d, [weave], false, { when: () => !!S.sugg.blanketbasket });
     lazyVis(SUGG_G.blanketbasket.pivot, () => { const w = B.w, d = B.d, h = B.h, t = 1.2;
     lb(g, 0, 0, 0, w, 1.5, d, weave);                                                                     // its floor
@@ -453,7 +453,7 @@ function buildSeatAndPouf() {
   WORK.lid = anim(v => { lidG.position.set(0.18 * Math.max(0, v - 0.4) / 0.6, 0.22 * Math.min(1, v / 0.4), 0); lidG.rotation.z = -0.28 * Math.max(0, v - 0.4) / 0.6; });   // up, then over to lean on its side
   movable("pouf", "Your storage ottoman", g, () => { const D_ = P_.dinner, d = D_ && tableOpen();   // while the table's out it moves clear (its dinner spot)
       return d ? { x: (D_.x[0] + D_.x[1]) / 2, z: (D_.z[0] + D_.z[1]) / 2, rot: 0 } : { x: (P_.x[0] + P_.x[1]) / 2, z: (P_.z[0] + P_.z[1]) / 2, rot: 0 }; }, P_.w, P_.d, [velvet], false,
-          { when: () => !(S.site === "C" && S.dining !== "folded") && S.sofa !== "bed" });   // the green sofa bed's chaise stands in for it   // it moves aside while the cabinet's table is out
+          { when: () => !(S.site === "C" && S.dining !== "folded") && sofaMine() });   // the green sofa bed's chaise stands in for it   // it moves aside while the cabinet's table is out
   // the soundbar's two rears on slim stands behind the sofa, movable in Edit room (AX5100G's published size)
   if (R.REAR_SPK) {
     const [sw, sh, sd] = R.REAR_SPK, ST = R.REAR_STAND, blk = reg(new THREE.MeshStandardMaterial({ color: "#1d1e21", roughness: 0.6 }));
