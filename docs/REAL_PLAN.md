@@ -260,9 +260,15 @@ Emma, 17 Dec: "radiator still appears with the verticals bars too, mine have hor
 |---|---|---|---|---|
 | N446 | **Horizontal bars.** N401 drew it as vertical tubes; now two side columns with flat black bars across, 6 apart, still 10 up and 120 high | `model.py` | her photos for the width | Done |
 
-## 57. The bedroom radiators under the windows (17 Dec 2026)
+## 57. The larder clear of its doorway (17 Dec 2026)
+Emma, 17 Dec: "larder storage sticks in the doorway, make custom furniture and storage in there or use items you can find listings for to redecorate that room"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N448 | **The larder's storage clear of its door.** Its door is 71 of the room's 89, so the west (latch) side stays bare to head height. Fitted birch ply shelves 28 deep on the stair wall (the hinge side, 13 past the jamb), past the door's swing to the back wall, five levels, three veg crates under; three shelves 30 deep over the washer dryer's corner on the back wall; one high shelf at 200 over the way in. The way to the back 61 wide. The fridge in the larder (Designs) now in that back corner, facing the door, the corner's shelves off. Each piece its own item, so it drags | `survey_data.py` `LARDER`, `model.py` `kitchen_stores`, `22_kitchen.js`, `storage_ideas.py` | | Done |
+## 58. The bedroom radiators under the windows (17 Dec 2026)
 Emma, 17 Dec: "radiators in the bedroom 3/office and bedroom 1 should both be under the window and the bedroom 1 rad should go along the width of the whole window"
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N448 | **Under the windows.** The office's (85 wide) centred under its window; the master's the window's full width (183), 15 up, 45 high under the 75 sill; the chest stays in front of it (pulling it out left 34 to the bed) | `survey_data.py` | | Done |
+| N449 | **Under the windows.** The office's (85 wide) centred under its window; the master's the window's full width (183), 15 up, 45 high under the 75 sill; the chest stays in front of it (pulling it out left 34 to the bed) | `survey_data.py` | | Done |

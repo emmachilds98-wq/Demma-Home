@@ -200,20 +200,24 @@ KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -
                     src="client (16 Dec 2026: replacements and covers wanted) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
 # inbetween a tall cabinet so its raised in the air too"; "you can adjust fridge location maybe to the larder"): options, drawn off. The
-# cooker's gap (east, 50) and the fridge's (south, 55: E, a 60 housing wants 60, so measure it). The fridge in the larder on its west wall
-# past the door's swing, z 125-180, the pantry shelves to 121 then (a socket wanted there).
+# cooker's gap (east, 50) and the fridge's (south, 55: E, a 60 housing wants 60, so measure it). The fridge in the larder (N448): in the
+# washer dryer's corner at the back, facing the door down the way in (a socket wanted there), the shelves over that corner off.
 KITCHEN["options"] = dict(
-    cooker_gap=(-204.0, -154.0), fridge_gap=(135.0, 190.0), larder_fridge_z=(125.0, 180.0), larder_shelves_z=(100.0, 121.0),
+    cooker_gap=(-204.0, -154.0), fridge_gap=(135.0, 190.0), larder_fridge_w=55.0,
     gas50=dict(h=90.0, src="Currys: Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, black, 50 × 60 × 90 (currys.co.uk 10283615)"),
     housing=dict(h=220.0, oven_y=(88.0, 148.0), src="client (16 Dec 2026: her own built-in single oven) + E (a single oven 59.5 × 59.5 × 56.8; a tall single oven housing, 60 wide, as DIY Kitchens / B&Q sell)"),
     hob=dict(w=58.0, d=51.0, src="Currys: Beko HIAW64225SX 58 cm gas hob, four burners (cut-out 56 × 48: wider than the 50 unit's inside, measure) + E (a 50 pan-drawer base unit)"),
     src_gap="E (a 50 base unit and a 5 filler to match the run's, the worktop carried over)")
 # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and need
-# design also" (model.kitchen_stores). The larder (the store off the nook): birch ply shelves 30 deep on its kitchen-side wall, from past
-# the door's swing (it opens in, hinged on the stairs' side) to the washer dryer's corner (60 kept, HOUSE.md), five levels; the cupboard
-# (100 deep from its door, 60 wide): shelves 30 deep on its far wall at 120, 150 and 180, the cleaning things in front. E: standard sizes
-LARDER = dict(shelves=dict(z=(100.0, 201.0), d=30.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
-              cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 Dec 2026: designed) + E (standard pantry shelving)")
+# design also" (model.kitchen_stores); N448 (17 Dec 2026): "larder storage sticks in the doorway, make custom furniture and storage in
+# there". The larder's door (71) is nearly its width (89), so its west wall stays bare to head height: fitted birch ply shelves 28 deep
+# on the stair wall (the hinge side) from past the door's swing (it reaches 111) to the back wall, five levels, vegetable crates under;
+# on the back wall over the washer dryer's corner (60 × 60, 85 high under, HOUSE.md) three shelves 30 deep; one high shelf 25 deep at
+# 200 over the way in (over your head). The way to the back 61 wide. The cupboard (100 deep from its door, 60 wide): shelves 30 deep on
+# its far wall at 120, 150 and 180, the cleaning things in front. E: standard pantry sizes (shelves 25 to 30 deep, 36 apart)
+LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
+              back=dict(d=30.0, levels=(100.0, 136.0, 172.0)), high=dict(z=(115.0, 228.0), d=25.0, h=200.0),
+              cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 and 17 Dec 2026: designed, clear of the doorway) + E (standard pantry shelving)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
