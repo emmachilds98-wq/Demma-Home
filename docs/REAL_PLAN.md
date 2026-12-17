@@ -279,3 +279,10 @@ Emma, 17 Dec: "add option to put the original black leather double storage bed b
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N450 | **Bedroom 2's Designs card.** Layout: the music room (plan) · her black leather ottoman double by the door (foot at the door's swing; amp by the Kallax, guitars on wall hooks) · head to the front wall (guitars' stand beside it). The Kallax: all drawers · doors on top. Over the door: an oak shelf · a cupboard. Designs first on each room's card from the dock. Slots 120-122, `kopt.bed2.*` | `survey_data.py`, `model.py`, `measure.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | her bed's size (Measure) | Done |
+
+## 60. Walls one shade, ceilings white (17 Dec 2026)
+Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing straight lines in the middle of a wall and colours changing slightly when they are the same wall and set at the same colour. white ceilings also need to appear properly like the entrance hall, still some yellowing in areas"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
