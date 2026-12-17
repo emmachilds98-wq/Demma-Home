@@ -259,3 +259,10 @@ Emma, 17 Dec: "radiator still appears with the verticals bars too, mine have hor
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N446 | **Horizontal bars.** N401 drew it as vertical tubes; now two side columns with flat black bars across, 6 apart, still 10 up and 120 high | `model.py` | her photos for the width | Done |
+
+## 57. The larder clear of its doorway (17 Dec 2026)
+Emma, 17 Dec: "larder storage sticks in the doorway, make custom furniture and storage in there or use items you can find listings for to redecorate that room"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N448 | **The larder's storage clear of its door.** Its door is 71 of the room's 89, so the west (latch) side stays bare to head height. Fitted birch ply shelves 28 deep on the stair wall (the hinge side, 13 past the jamb), past the door's swing to the back wall, five levels, three veg crates under; three shelves 30 deep over the washer dryer's corner on the back wall; one high shelf at 200 over the way in. The way to the back 61 wide. The fridge in the larder (Designs) now in that back corner, facing the door, the corner's shelves off. Each piece its own item, so it drags | `survey_data.py` `LARDER`, `model.py` `kitchen_stores`, `22_kitchen.js`, `storage_ideas.py` | | Done |
