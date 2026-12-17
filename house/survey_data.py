@@ -674,6 +674,6 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
                  wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
-                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
+                 # is roughly 1.2m tall maybe"; 17 Dec: "mine have horizontal bars": a tall black radiator, horizontal bars, 10 up, 120 high (width E)
                  bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
                  src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")

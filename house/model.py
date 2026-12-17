@@ -3009,27 +3009,25 @@ def radiator(o, axis, wall, out, a0, a1, y0, y1):
 
 
 def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
-    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor: a vertical column radiator, two rows
-    of round tubes joined at the top and bottom, on two brackets, a black valve each end. axis, wall and out as radiator()."""
+    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor; 17 Dec: "mine have horizontal bars":
+    two upright side columns, flat horizontal bars between them all the way up, on two brackets, a black valve under each column.
+    axis, wall and out as radiator()."""
     def put(m, p0, p1, d0, d1, ya, yb):
         if axis == "x":
             o.box(m, p0, ya, wall + out * d0, p1, yb, wall + out * d1)
         else:
             o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
-    ring = lambda u, v, r, n=10: [(u + r * math.cos(i * 2 * math.pi / n), v + r * math.sin(i * 2 * math.pi / n)) for i in range(n)]
-    n = max(4, int((a1 - a0) / 4.5))
-    for k in range(n):                                             # the columns, two rows deep
-        p = a0 + (a1 - a0) * (k + 0.5) / n
-        for d in (4.5, 8.0):
-            cx, cz = (p, wall + out * d) if axis == "x" else (wall + out * d, p)
-            o.lathe("black", cx, y0 + 1, cz, [(0, 0), (1.4, 0), (1.4, y1 - y0 - 2), (0, y1 - y0 - 2)])
-    put("black", a0, a1, 3.2, 9.3, y0, y0 + 2.5)                       # the bottom and top headers
-    put("black", a0, a1, 3.2, 9.3, y1 - 2.5, y1)
-    for yy in (y0 + 15, y1 - 15):                                  # the brackets
-        for p in (a0 + 4, a1 - 5):
-            put("black", p, p + 1, 0.0, 3.5, yy, yy + 1.5)
-    for p in (a0 - 4, a1 + 1):                                     # the valves
-        put("black", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
+    for p in (a0, a1 - 4):                                         # the side columns
+        put("black", p, p + 4, 3.0, 8.0, y0, y1)
+    n = max(8, int((y1 - y0) / 6))
+    for k in range(n):                                             # the horizontal bars, 6 apart
+        yy = y0 + 2 + (y1 - y0 - 6) * k / (n - 1)
+        put("black", a0 + 4, a1 - 4, 4.0, 7.0, yy, yy + 3.2)
+    for yy in (y0 + 20, y1 - 20):                                  # the brackets
+        for p in (a0 + 1.5, a1 - 2.5):
+            put("black", p, p + 1, 0.0, 3.0, yy, yy + 1.5)
+    for p in (a0, a1 - 4):                                         # the valves
+        put("black", p + 0.5, p + 3.5, 4.0, 7.0, y0 - 6, y0)
 
 
 def thresholds(o, floor):
