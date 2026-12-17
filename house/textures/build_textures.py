@@ -680,7 +680,7 @@ def slub():
     mot = sum(a * np.sin(fx * x * T + p1) * np.sin(fy * y * T + p2) for a, fx, fy, p1, p2 in
               [(8, 2, 3, 0.4, 1.3), (6, 5, 2, 2.2, 0.1), (4, 7, 9, 1.0, 2.7)])
     val = np.clip(val + mot, 0, 255)
-    rgb = np.rint(np.dstack([val, val + 1, val + 3])).clip(0, 255).astype("uint8")
+    rgb = np.rint(np.dstack([val, val, val])).clip(0, 255).astype("uint8")   # neutral: the piece's colour gives the grey its warmth
     Image.fromarray(rgb).resize((112, 112), Image.Resampling.LANCZOS).save(HERE / "slub_map.jpg", quality=88)   # 112: the speed budget
     for key in ("slub",):
         meta[key] = {"asset": "made by build_textures.slub", "size": 0.2, "url": "", "licence": "ours"}
