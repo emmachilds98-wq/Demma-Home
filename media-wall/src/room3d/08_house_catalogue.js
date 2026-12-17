@@ -592,7 +592,7 @@ function syncAdds() {
   const rows = {}; for (const v of Object.values(ds.rows("edits") || {})) if (v && v.field === "add" && /^add\.[a-z0-9]{1,12}$/.test(v.item || "") && (HCAT[v.value] || hcOwn(v.value)) && H3R(v.room)) rows[v.item] = v;
     else if (v && v.field === "add" && /^sh[0-9a-f]{6}$/.test(v.value || "") && !HCAT[v.value] && typeof ixData === "function") ixData().then(j => j && storeEdits());   // N245: a piece from the ideas data, kept after a reload   // N219: her own too
   for (const id of Object.keys(ADDED)) if (!rows[id]) { delete H3.items[id]; delete ADDED[id]; }
-  for (const [id, v] of Object.entries(rows)) { if (ADDED[id] === `${v.value}@${v.x},${v.z}`) continue;   // N218: a new piece or a new spot
+  for (const [id, v0] of Object.entries(rows)) { const v = koptMoved(v0); if (ADDED[id] === `${v.value}@${v.x},${v.z}`) continue;   // N450: not under her bed   // N218: a new piece or a new spot
     const C = HCAT[v.value], r = H3R(v.room), x = +v.x, z = +v.z, y = isFinite(+v.y) ? +v.y : r[4]; if (!isFinite(x) || !isFinite(z)) continue;
     const pl = /^add\.ix/.test(id) && placeAt(v.room, x, z, C.k), pw = pl && pl.at !== "open" && /^[xz][01]$/.test(pl.back || "");   // N287: in a place, its back on the place's wall (an L-shaped room's inner wall too)
     const dz = Math.min(z - r[2], r[3] - z), dx = Math.min(x - r[0], r[1] - x), ax = pw ? (pl.back[0] === "z" ? "x" : "z") : dz <= dx ? "x" : "z", a = ax === "z" ? 2 : 0, o = 2 - a;
