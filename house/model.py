@@ -3093,6 +3093,51 @@ def secret(o):
     o.end()
 
 
+def garage_store(o):
+    """N445: the office's old L desk in the garage's back corner on the alley side, and the garage's storage round it
+    (survey_data.GARAGE): the boltless shelving down the hall wall, the pegboard over the desk, two ceiling racks. Every piece its own."""
+    g = next(q for q in rooms("ground") if q["id"] == "garage")
+    G, y0, top = D.GARAGE, D.LEVELS["garage"], FLOOR_Y["ground"] + CEIL
+    k = G["desk"]; xw, zb, yt = g["x0"], max(g["z0"], k["z0"] - 1.3), y0 + k["h"]
+    o.item("garage.ldesk", "The L desk (from the office)", "garage", src=k["src"], data=("GARAGE", "desk", "len"), axis="z")
+    o.box("black", xw, yt - k["t"], zb, xw + k["d"], yt, zb + k["len"])                       # the long run, down the side wall
+    o.box("black", xw + k["d"], yt - k["t"], zb, xw + k["ret"], yt, zb + k["d"])              # the return, along the back wall
+    for lx, lz in ((xw + 3, zb + 3), (xw + k["d"] - 7, zb + k["len"] - 7), (xw + 3, zb + k["len"] - 7), (xw + k["ret"] - 7, zb + 3),
+                   (xw + k["ret"] - 7, zb + k["d"] - 7)):
+        o.box("steel_dark", lx, y0, lz, lx + 4, yt - k["t"], lz + 4)                           # its legs
+    S, T = G["shelves"], G["tote"]
+    x1 = g["x1"]
+    for n in range(S["n"]):
+        za = S["z0"] + n * S["w"]
+        o.item(f"garage.shelf{n + 1}", f"Shelving unit {n + 1}", "garage", src=S["src"], data=("GARAGE", "shelves", "w"), axis="z")
+        for px in (x1 - S["d"], x1 - 3.5):
+            for pz in (za, za + S["w"] - 3.5):
+                o.box("steel", px, y0, pz, px + 3.5, y0 + S["h"], pz + 3.5)                    # the uprights
+        for t in range(S["tiers"]):
+            yy = y0 + 4 + t * (S["h"] - 8) / (S["tiers"] - 1)
+            o.box("chipboard", x1 - S["d"] + 1, yy, za + 1, x1 - 1, yy + 1.6, za + S["w"] - 1)
+            if t < 3:
+                for j in range(2):                                                            # two totes a tier
+                    zc = za + 4 + j * (T["w"] + 2)
+                    o.box("storebox", x1 - S["d"] + 2, yy + 1.6, zc, x1 - 2, yy + 1.6 + T["h"] - 3, zc + T["w"])
+                    o.box("black", x1 - S["d"] + 1.5, yy + T["h"] - 1.4, zc - 0.5, x1 - 1.5, yy + T["h"], zc + T["w"] + 0.5)
+    P = G["peg"]
+    o.item("garage.peg", "The pegboard", "garage", src="E (120 × 60)", data=("GARAGE", "peg"), axis="z")
+    o.box("pegboard", xw, y0 + P["y"][0], P["z"][0], xw + 1.5, y0 + P["y"][1], P["z"][1])
+    R = G["racks"]
+    for n, (za, zb2) in enumerate(R["z"]):
+        o.item(f"garage.rack{n + 1}", f"Ceiling rack {n + 1}", "garage", src=R["src"], data=("GARAGE", "racks", "drop"), axis="x")
+        yd = top - R["drop"]
+        o.box("steel_dark", R["x"][0], yd, za, R["x"][1], yd + 2, zb2)                          # the deck
+        for rx in (R["x"][0], R["x"][1] - 3):
+            for rz in (za, zb2 - 3):
+                o.box("steel_dark", rx, yd + 2, rz, rx + 3, top, rz + 3)                         # its hangers
+        for j in range(2):                                                                    # two totes on it
+            xa = R["x"][0] + 3 + j * 60
+            o.box("storebox", xa, yd + 2, za + 1, xa + 56, yd + 2 + T["h"] - 3, zb2 - 1)
+    o.end()
+
+
 def garage_box(o):
     """V1.26, the client: the garage's back corner by the hall, "a bunch of chipboard covering the air vents" of the old warm-air heating: a
     hollow chipboard box floor to ceiling (survey_data.GARAGE_BOX); and the secret room's way in, a heavy steel access cover in the middle
@@ -3456,7 +3501,7 @@ def build():
         if floor == "lower":
             steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o)]
         if floor == "ground":
-            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o)]
+            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":

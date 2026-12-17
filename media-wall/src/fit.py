@@ -1647,3 +1647,6 @@ SOURCES["etec"] = "Boilerguide: Alpha E-Tec Plus combi gas boiler, 712 × 440 ×
 SOURCES["n395cook"] = ("The kitchen's cooking (N395, read 16 Dec 2026; options to look at): Currys, Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, "
                        "black, 50 × 60 × 90 (currys.co.uk 10283615); Currys, Beko HIAW64225SX 58 cm gas hob, four burners; a built-in single oven "
                        "59.5 × 59.5 × 56.8 in a 60 tall single oven housing (DIY Kitchens, B&Q); the costs rough, with a Gas Safe engineer's fit")
+SOURCES["gshelf"] = ("Screwfix: 5-Tier Galvanised Steel Boltless Shelving Unit, 900 × 450 × 1800 mm (957RK): the garage's four units (N445)")
+SOURCES["grack"] = ("A 4 × 2 ft overhead garage storage rack, 122 × 61 cm, drop adjustable 56–102 cm (as Wayfair UK's ceiling-mount racks): the garage's two (N445)")
+SOURCES["ldesk"] = ("Client, 17 Dec 2026: the office's L desk, the PC wall long with a 1 m return by the window, moved to the garage when the oak desk goes in (60 deep, 74 high: E)")

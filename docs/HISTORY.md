@@ -86,3 +86,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.78** (17 Dec 2026): Internal: the live site deploys again (the build's apt step)
 - **V5.79** (17 Dec 2026): The grey corner sofa bed opens like the green one, a more detailed fabric, its seventh back cushion
 - **V5.80** (17 Dec 2026): Switch sofas from any sofa's card; the grey's tray and arm storage open together; a neutral grey
+- **V5.81** (17 Dec 2026): The office's L desk in the garage's back corner, with shelving, a pegboard and ceiling racks, each movable
