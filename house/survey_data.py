@@ -241,6 +241,9 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
               dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
               shelf=dict(z=(300.0, 488.0), d=25.0, y=205.0, t=4.0), pegboard=dict(z=(406.0, 482.0), y=(118.0, 174.0)),
               monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(413.0, 458.3), z=(288.0, 311.0), h=46.6),
+              # 17 Dec 2026, the client: "it should be on a boom arm attached to the shelf above the desk" (it stood through the
+              # screen by the window): clamped to the shelf's front edge, hanging, the mic just over the screens' top (E)
+              mic=dict(dz=16.0, x=12.0, y=148.0, elbow=(26.0, 172.0)),
               chair=(370.0, 321.0), radiator=dict(x=(323.0, 408.0), y=(15.0, 65.0)),   # 17 Dec, the client: under the window (centred on it)
                 # the tall cupboard out (the client: "we will not be keeping it")
               # the client (12 Nov 2026): "add 2 of these shelves in bedroom 3 on the wall behind the seats in artisan oak": the

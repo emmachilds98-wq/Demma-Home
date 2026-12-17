@@ -1824,10 +1824,16 @@ def office(o):
         o.box("screen", W - 21.3, y0 + du["y0"] + 0.8, za + 0.8, W - 21, y0 + du["y0"] + du["h"] - 0.8, zb - 0.8)
     keyboard(o, "black", "key_dark", d["x"][0] + 6, d["x"][0] + 20, zm - 22, zm + 22, y0 + d["h"])           # its black keyboard
     o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zm + 29, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zm + 33)
-    mz = du["z"][1] - 6                                                                                       # the mic on its boom arm
-    o.box("black", W - 6, y0 + d["h"], mz - 3, W - 2, y0 + d["h"] + 40, mz + 3)
-    o.box("black", W - 30, y0 + d["h"] + 38, mz - 1.5, W - 4, y0 + d["h"] + 41, mz + 1.5)
-    o.box("steel", W - 34, y0 + d["h"] + 22, mz - 3, W - 28, y0 + d["h"] + 38, mz + 3)
+    o.item("office.mic", "The mic on a boom arm off the shelf", "bed3", kind="decor", src="client (on the shelf over the desk); E (a shelf-clamp boom arm)", measure=False, on="office.shelf")
+    mc = O["mic"]; mz = zm + mc["dz"]; xs, ys = W - s["d"], y0 + s["y"]                                    # 17 Dec, the client: the mic on a boom arm
+    o.box("black", xs - 3, ys - 4, mz - 3, xs + 4, ys + s["t"] + 2, mz + 3)                               # clamped to the shelf's front edge, hanging
+    def arm(a, b, r=1.0):                                                                                     # a slanted arm in x, y
+        ux, uy = b[0] - a[0], b[1] - a[1]; n = math.hypot(ux, uy); nx, ny = -uy / n * r, ux / n * r
+        o.prism("steel", "z", mz - r, mz + r, [(a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (b[0] - nx, b[1] - ny), (a[0] - nx, a[1] - ny)], sm=True)
+    p0, p1, p2 = (xs, ys - 4), (xs - mc["elbow"][0], y0 + mc["elbow"][1]), (xs - mc["x"], y0 + mc["y"] + 4)
+    arm(p0, p1); arm(p1, p2)
+    o.box("black", p1[0] - 2, p1[1] - 2, mz - 2, p1[0] + 2, p1[1] + 2, mz + 2)                               # its elbow
+    o.box("black", p2[0] - 3, y0 + mc["y"] - 16, mz - 3, p2[0] + 3, y0 + mc["y"] + 4, mz + 3)               # the mic in its shock mount, above the screens
     # the client: two of the artisan oak wall cube shelves on the wall behind the seats, and under them the 80 oak flip-up table on
     # its two lift-up arms, folded down (survey_data.OFFICE cubes, flip)
     C = O["cubes"]; xa, xb, t = C["x"], C["x"] + C["d"], C["t"]
