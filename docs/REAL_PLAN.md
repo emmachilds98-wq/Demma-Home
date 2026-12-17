@@ -251,3 +251,10 @@ Emma, 17 Dec: "i currently have an L desk in the office that covers the whole wa
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N445 | **The L desk in the garage, and its storage.** The desk (223 + a 100 return, 60 deep: E) in the back corner on the alley side; four 5-tier boltless units (Screwfix 957RK) with totes down the hall wall; a pegboard over the desk; two ceiling racks over the back half. Every piece its own item, so it drags; Measure rows for the desk | `survey_data.py`, `model.py`, `measure.py`, `storage_ideas.py`, `fit.py` | Her desk's depth | Done |
+
+## 56. The bathroom radiator's bars (17 Dec 2026)
+Emma, 17 Dec: "radiator still appears with the verticals bars too, mine have horizontal bars and is raised"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N446 | **Horizontal bars.** N401 drew it as vertical tubes; now two side columns with flat black bars across, 6 apart, still 10 up and 120 high | `model.py` | her photos for the width | Done |
