@@ -227,12 +227,22 @@ function buildSofaBed2() {
   cush(g, (xc + xa) / 2, F, (-hd + t + zf) / 2, xa - xc, base - F, zf + hd - t, fab, 0, 0.5, 2);
   cush(g, (xi + xc) / 2, F, (-hd + t + zs) / 2, xc - xi, base - F, zs + hd - t, fab, 0, 0.5, 2);
   const tuft = { welt: 0.5, dim: [-0.3, 0, 0.3].flatMap(f => [[0, f * D]]) };
-  cush(g, hw - A / 2, F, 0, A, B.arm_h - 6 - F, D, fab, 0.4, 0.6, 3, tuft);
+  const lin = reg(new THREE.MeshStandardMaterial({ color: "#1c1c1e", roughness: 0.95 }));   // the storage's dark lining
+  /* a hollow, lined box (cx, cz its middle; y0 its floor's top, dep deep inside, wl its walls), upholstered outside: the storage you see open */
+  const hollow = (grp, cx, cz, w, d, y0, dep, wl, mat) => {
+    for (const s of [-1, 1]) { cush(grp, cx + s * (w / 2 - wl / 2), y0, cz, wl, dep, d, mat, 0.3, 0.4, 1.2);
+      cush(grp, cx, y0, cz + s * (d / 2 - wl / 2), w - 2 * wl + 0.4, dep, wl, mat, 0.3, 0.4, 1.2); }
+    lb(grp, cx, y0, cz, w - 2 * wl, 0.4, d - 2 * wl, lin, false);
+    for (const s of [-1, 1]) { lb(grp, cx + s * (w / 2 - wl - 0.15), y0, cz, 0.3, dep - 0.5, d - 2 * wl, lin, false);
+      lb(grp, cx, y0, cz + s * (d / 2 - wl - 0.15), w - 2 * wl, dep - 0.5, 0.3, lin, false); } };
+  const armZ0 = -hd + 16, armDep = 22;
+  cush(g, hw - A / 2, F, (-hd + armZ0) / 2, A, B.arm_h - 6 - F, armZ0 + hd, fab, 0.4, 0.6, 3);   // the light's end, solid
+  cush(g, hw - A / 2, F, (armZ0 + hd) / 2, A, B.arm_h - 6 - armDep - F, hd - armZ0, fab, 0, 0.6, 3, tuft);
+  hollow(g, hw - A / 2, (armZ0 + hd) / 2, A, hd - armZ0, B.arm_h - 6 - armDep, armDep, 2, fab);   // the arm's box, 8.5 × 54, 22 deep
   // the lamp arm's lid lifts on its outer edge onto a storage box (the listing's "lift-up storage compartment"); the light's end stays put
-  const armZ0 = -hd + 16, armG = new THREE.Group(); armG.position.copy(v3(hw, B.arm_h - 6, 0)); g.add(armG);
+  const armG = new THREE.Group(); armG.position.copy(v3(hw, B.arm_h - 6, 0)); g.add(armG);
   cush(g, hw - A / 2, B.arm_h - 6, (-hd + armZ0) / 2, A, 6, armZ0 + hd, fab, 1, 0.6, 3, WT);
   cush(armG, -A / 2, 0, (armZ0 + hd) / 2, A, 6, hd - armZ0, fab, 1, 0.6, 3, WT);
-  lb(g, hw - A / 2, B.arm_h - 7, (armZ0 + hd) / 2, A - 3, 0.4, hd - armZ0 - 3, black, false);   // the box's dark floor, seen with the lid up
   mergeStatic(armG);
   cush(g, -hw + D / 2, F, L - A / 2, D, B.arm_h - F, A, fab, 1.2, 0.6, 4, WT);
   // the seats: three along the run, the corner, two down the side; the back cushions on them, 45 high, leaning back to the 88
@@ -254,9 +264,9 @@ function buildSofaBed2() {
   // the lamp arm's fold-down walnut tray (a cup hole) and its reading light, a black gooseneck at the arm's back
   const T = B.tray;
   // the tray stands hidden in the arm; it swings up and out on a hinge in the arm's inside, under the storage lid, so both open together
-  const trG = new THREE.Group(); trG.position.copy(v3(xa + 3, B.arm_h - 9, zf - T.d / 2 - 4)); g.add(trG);
-  { const bd_ = new THREE.Mesh(new THREE.BoxGeometry(T.w * M, T.t * M, T.d * M), walnut); bd_.position.set(T.w / 2 * M, T.t / 2 * M, 0); trG.add(shadow(bd_));
-    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 20), black); r.position.set((T.w - 9) * M, (T.t + 0.05) * M, 0); trG.add(r); }
+  const trG = new THREE.Group(); trG.position.copy(v3(xa - 0.5, B.arm_h + 0.2, zf - 1)); g.add(trG);   // N440: it swings out sideways, flat, on a pin at the arm's front
+  { const bd_ = new THREE.Mesh(new THREE.BoxGeometry(T.w * M, T.t * M, T.d * M), walnut); bd_.position.set(T.w / 2 * M, T.t / 2 * M, -T.d / 2 * M); trG.add(shadow(bd_));
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 20), black); r.position.set((T.w - 9) * M, (T.t + 0.05) * M, -T.d / 2 * M); trG.add(r); }
   { const pts = [[hw - A / 2, B.arm_h, -hd + 8], [hw - A / 2, B.arm_h + 18, -hd + 8], [hw - A / 2 - 4, B.arm_h + 26, -hd + 12], [hw - A / 2 - 10, B.arm_h + 27, -hd + 18]].map(q => v3(...q));
     const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.005, 6), black); g.add(tube);
     const head = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.05, 12), black); head.position.copy(pts[3]); head.rotation.z = 1.2; g.add(head);
@@ -279,15 +289,16 @@ function buildSofaBed2() {
   const md2 = () => { mdG.visible = !!S.made && S.sofa === "grey" && WORK.sbed2.p >= 0.999; }, md1 = WORK.made;
   WORK.made = { sync: () => { if (md1) md1.sync(); md2(); } };
   WORK.sbed2 = anim(v => { const a = sm(v / 0.6), b = sm((v - 0.6) / 0.4); pu.position.x = -(PU.w + 2) * a * M; top.position.y = (sh - top0) * b * M; if (WORK.made) md2(); });
-  WORK.tray2 = anim(v => { trG.rotation.z = -Math.PI / 2 * (1 - sm(v)); trG.visible = v > 0.02; });
+  WORK.tray2 = anim(v => { trG.rotation.y = -Math.PI / 2 * (1 - sm(v)); trG.visible = v > 0.02; });   // from the arm's front it swings round, level, over the seat
   WORK.arm2 = anim(v => { armG.rotation.z = 1.25 * sm(v); });
   const live = new THREE.Group(); while (g.children.length) live.add(g.children[0]); g.add(live); mergeStatic(live);
   movable("sofa3", B.name, g, () => ({ x: so.x[0] + hw, z: so.back + hd, rot: 0 }), W, D, [fab], false, { when: () => S.sofa === "grey", tints: [[seam, 0.62]] });
   // the loose storage ottoman, 61.5 square, 44 high on black legs, in front of the lamp arm's seat
   const O = B.ott, c = new THREE.Group();
   for (const dx of [-1, 1]) for (const dz of [-1, 1]) leg(c, dx * (O.w / 2 - 6), dz * (O.d / 2 - 6), O.foot);
-  cush(c, 0, O.foot, 0, O.w, O.h - O.foot - 10, O.d, fabO, 0, 0.6, 2.5);
-  lb(c, 0, O.h - 10.6, 0, O.w - 7, 0.5, O.d - 7, black, false);                    // its lining, seen with the lid up
+  const oDep = 24, oy = O.h - 10 - oDep;                                              // a box 55 × 55 inside, 24 deep: blankets in it
+  cush(c, 0, O.foot, 0, O.w, oy - O.foot, O.d, fabO, 0, 0.6, 2.5);
+  hollow(c, 0, 0, O.w, O.d, oy, oDep, 3, fabO);
   const oh = new THREE.Group(); oh.position.copy(v3(0, O.h - 10, -O.d / 2)); c.add(oh);   // the lid, hinged at the back
   cush(oh, 0, 0, O.d / 2, O.w, 10, O.d, fabO, 1.4, 0.8, 3.5, { welt: 0.5, bottom: true });
   mergeStatic(oh); mergeStatic(c);
