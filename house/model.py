@@ -1024,7 +1024,8 @@ def roof(o):
                                                (bz, under_back(bz) - 3), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + B["beam_y"]), (DORMER_BACK, yf + B["beam_y"]), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])
+            vz0 = vent_z()[0]; ys = yf + B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
+            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, ys), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
     # flat roof meets the slope
@@ -2692,7 +2693,7 @@ def bathroom(o):
     o.box("chrome", rx - 1, ry, bz0 + 4, rx + 1, ry + 2, bz1)
     o.box("chrome", bx0 + 0.5, ry, bz1 - 2, rx + 1, ry + 2, bz1)
     for (cx, cz) in ((rx, bz0 + 6), (rx, bz1 - 1), (bx0 + 3, bz1 - 1)):        # up to the dormer's ceiling (the beam's, by the door end)
-        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if cz < DORMER_BACK else CEIL), cz + 0.5)
+        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if vent_z()[0] <= cz <= vent_z()[1] else CEIL), cz + 0.5)
     for k in range(12):                                            # the curtain, drawn back to the door end (v69: in folds; V2.17: finer)
         za_ = bz1 - 17 + k * 1.3; dx = 1.4 * math.sin(k * 1.3)
         o.box("curtain", rx - 2 + dx, y + 50 + (k % 3), za_, rx - 0.8 + dx, ry, za_ + 1.5)
@@ -2843,7 +2844,7 @@ def hang(floor, d, th):
     else:
         pivot, sign = (d["line"] + s_ * th, y, hx), s_ * u
     deg = h.get("deg", 90.0)
-    if deg is None:                                                # the bathroom's: it stops on the bath, BATH_DOOR_GAP off the wall behind it
+    if deg is None:                                                # the bathroom's: it stops on the bath's end it
         deg = bath_door_deg(floor, d, end)
     return dict(end=end, side=s_, u=u, hinge=hx, pivot=pivot, angle=sign * deg, t0=h.get("open", 0), deg=deg, fold=d["id"] in D.BIFOLD)
 
@@ -2898,13 +2899,12 @@ def swing_into(d, H, b, y0, every=2.0):
 
 
 def bath_door_deg(floor, d, end):
-    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door": the
-    angle at which its free edge stands BATH_DOOR_GAP off the wall it would fold back against."""
+    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open". 17 Dec 2026 (her red line from above): it
+    stops where its free edge meets the bath's end (survey_data.BATH), however far from the wall behind that leaves it."""
     import math
-    r = next(q for q in rooms(floor) if q["id"] == "bathroom")
-    a, b = d["a"] + 0.8, d["b"] - 0.8
-    hx, wall = (a, r["x0"]) if end == "a" else (b, r["x1"])
-    return round(math.degrees(math.acos(max(-1.0, min(1.0, (D.BATH_DOOR_GAP - abs(hx - wall)) / (b - a))))), 1)
+    th, leaf = 1.75, d["b"] - d["a"] - 1.6
+    pz = abs(d["line"] - (DM["face"] + DM["t"] + D.BATH["bath"]["l"])) - th      # from the hinge's line to the bath's end
+    return round(math.degrees(math.asin(max(0.0, min(1.0, pz / leaf)))), 1)
 
 
 def door_leaves(o, floor):
@@ -3729,15 +3729,30 @@ def upper_ceilings(o):
         for xa, xb in zip(cuts, cuts[1:]):
             inside = DM["x"][0] <= xa and xb <= DM["x"][1]
             za = max(r["z0"], DM["face"] + DM["t"]) if inside else max(r["z0"], zc)   # inside the dormer's face, not through it
-            if r["room"] == "bathroom":
-                za = max(r["z0"], DORMER_BACK)                         # behind the beam the dormer's ceiling is lower (below)
             if za < r["z1"] - 1:
                 o.box("ceiling", xa, y, za, xb, y + 2, r["z1"])
-    # the client's photo from the bathroom's door: the dormer's ceiling over the toilet and the bath just over the window, and the
-    # beam across the whole room at the dormer's front, its face to the door, up to the ceiling there
-    yb_ = FLOOR_Y["first"] + D.BATH["beam_y"]; bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
-    o.box("ceiling", bx0, yb_, DM["face"] + DM["t"], DM["x"][1] - DM["t"], yb_ + 2, DORMER_BACK - 2)
-    o.box("ceiling", bx0, yb_, DORMER_BACK - 2, WIDTH, y + 2, DORMER_BACK)
+    vent_box(o)
+
+
+def vent_box(o):
+    """The client (17 Dec 2026, two photos): the vent's boxing across the bathroom near its door and on through bedroom 2, its underside
+    at the beam's height (BATH beam_y), its sides splayed up to the full-height ceiling either side (survey_data.VENT)."""
+    V, yf = D.VENT, FLOOR_Y["first"]
+    z0, z1 = vent_z()
+    yb_, yc = yf + D.BATH["beam_y"], yf + CEIL
+    prof = [(z0, yc + 2), (z0 + V["splay"], yb_), (z1 - V["splay"], yb_), (z1, yc + 2)]
+    bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
+    o.item("bath.vent", "The vent's boxing", "bathroom", kind="finish", src=V["src"], measure=False)
+    o.prism("ceiling", "x", bx0, WIDTH, prof)                      # the bathroom's, wall to wall (the slope by the sink meets its underside)
+    o.item("bed2.vent", "The vent's boxing", "bed2", kind="finish", src=V["src"], measure=False)
+    b2 = next(r for r in rooms("first") if r["id"] == "bed2")
+    o.prism("ceiling", "x", DM["x"][0] + DM["t"], b2["x1"], prof)   # and on through bedroom 2, inside the dormer's cheek
+    o.end()
+
+
+def vent_z():
+    """Where the vent's boxing runs (z0, z1): centred on the dormer's front edge, where the beam was."""
+    return DORMER_BACK - D.VENT["w"] / 2, DORMER_BACK + D.VENT["w"] / 2
 
 
 def ground_ceilings(o):

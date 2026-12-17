@@ -307,3 +307,11 @@ Emma, 17 Dec: "at the top of the stairs on the top floor id like a long mirror o
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N470 | **The landing's Designs card** `fin:landing:130` (slots 130-133, `kopt.landing.*`, `LANDING_OPTS`): the mirror (none · IKEA NISSEDAL 40 × 150 white or black, on the stair wall at the top, the right coming up, its foot 40 up); the wall ahead (nothing · oak peg rail and shelf · a 50 × 70 print); up the stairs (nothing · four RÖDALM 30 × 40 stepped with the flight · three MOSSLANDA ledges); over the stairwell (nothing · a 50 × 70 · three 21 × 30). The landing's pendant now her olive Phuket shade (plan) | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `25_dock.js`, `fit.py` | | Done |
+
+## 64. The bathroom's door, front wall and vent boxing (17 Dec 2026)
+Emma, 17 Dec: "bathroom sticks out causing wall issues, my actual bathroom door doesnt open all the way because of my bath, which might be the issue" (a picture from above, a red line where her door stops), and "the air vent ceiling boxes in bathroom are shaped slightly different coming across the room close the door leaving full height ceiling either side ... It links the same in bedroom 2" (two photos).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N475 | **The bathroom's front wall back, its door stops on the bath.** The wall 2.2 back (its room side on the stairwell's edge, -41), so the door stops where its edge meets the bath's end, about 76° (was 84°, 15 off the wall behind it). Bedroom 2's frame now 5 off the corner. | survey_data, model, check_model | — | Done |
+| N476 | **The vent's boxing.** A 40 wide box across the bathroom at the dormer's front edge (underside 219, sides splayed up), on through bedroom 2; the ceiling full height either side (the low dormer ceiling over the bath and toilet gone). Width E. | survey_data (VENT), model | her tape on its width | Done |
