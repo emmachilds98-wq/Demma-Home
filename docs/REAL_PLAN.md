@@ -286,3 +286,10 @@ Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing strai
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
+
+## 61. The master's bedding without clipping (17 Dec 2026)
+Emma, 17 Dec: "fix the main bedroom bedding also, some clipping on the colours"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N461 | **The throw rides the duvet.** The duvet's top lofts and folds (up to ~6 cm, clothBox) but the throw across its foot was a flat box at the duvet's line, so the white duvet showed through the throw's colour in patches, and its sides pushed through the throw's hanging edges. A cloth laid on a duvet now takes the duvet's own move at the nearest point of it (a hair proud), so it follows the folds over the top and down the sides | `20_4_house_build.js` | | Done |
