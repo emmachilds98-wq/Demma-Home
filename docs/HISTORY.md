@@ -91,3 +91,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.83** (17 Dec 2026): The kitchen sink: the left bowl half size, both bowls deep and easy to see, satin steel
 - **V5.84** (17 Dec 2026): The WC door's frame against the wall, so it swings clear of the sink
 - **V5.85** (17 Dec 2026): radiator still appears with the verticals bars too, mine have horizontal bars and is raised
+- **V5.86** (17 Dec 2026): The larder's shelves clear of its doorway, on the stair wall, over the washer dryer's corner and high over the way in
