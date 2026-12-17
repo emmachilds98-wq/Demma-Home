@@ -272,3 +272,10 @@ Emma, 17 Dec: "radiators in the bedroom 3/office and bedroom 1 should both be un
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N449 | **Under the windows.** The office's (85 wide) centred under its window; the master's the window's full width (183), 15 up, 45 high under the 75 sill; the chest stays in front of it (pulling it out left 34 to the bed) | `survey_data.py` | | Done |
+
+## 59. Bedroom 2: her leather bed back, layouts and storage (17 Dec 2026)
+Emma, 17 Dec: "add option to put the original black leather double storage bed back into bedroom 2, make sure design and placement fit while still keeping what we can in the room other than the chair. make it easy to switch between designs in the menu. recommend other layouts and add more storage in that room i can review for the plans"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N450 | **Bedroom 2's Designs card.** Layout: the music room (plan) · her black leather ottoman double by the door (foot at the door's swing; amp by the Kallax, guitars on wall hooks) · head to the front wall (guitars' stand beside it). The Kallax: all drawers · doors on top. Over the door: an oak shelf · a cupboard. Designs first on each room's card from the dock. Slots 120-122, `kopt.bed2.*` | `survey_data.py`, `model.py`, `measure.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | her bed's size (Measure) | Done |

@@ -638,6 +638,22 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 # the client: "bedroom 2 has a floating plugsocket and things should be moved back towards the real wall between it and the master
 # bedroom": that wall stands at z 79.5 since V1.20 (FIT bed2), but the chair-bed, the amp, the guitars and the socket by the chair-bed were
 # still on its old line (54.5): all 25 back, against it (check_model: every socket on a wall)
+# N450 (the client, 17 Dec 2026: "add option to put the original black leather double storage bed back into bedroom 2, make sure design
+# and placement fit while still keeping what we can in the room other than the chair. make it easy to switch between designs ... recommend
+# other layouts and add more storage"): options on bedroom 2's Designs card, the music room as it is the plan. Her bed (the 25 Oct photo:
+# a black faux-leather double, a tall padded headboard, a lift-up ottoman base): a 135 × 190 mattress, the frame 144 × 195 with its 7
+# headboard, 105 high (E: to measure, Measure rows; 195 is the most that lets the door open fully, check_model). The chair-bed goes; the desk, chair, Kallax, keyboard, amp and guitars stay.
+#   door: head on the side wall, its long side on the front wall, the foot at the door's swing (her own "double bed in front of
+#   the door"); the amp to the side wall beside the Kallax, the guitars on wall hooks over it (a stand there would block the drawers).
+#   wall: head on the front wall, its long side 51 off the side wall, its side at the door's swing; the amp stays in its corner, the guitars' stand beside the bed; the
+#   foot 30 behind the desk chair (tight: the chair tucks in).
+# More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
+# boxes, or a white cupboard 30 deep.
+BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0),
+                 door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
+                 wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
+                 shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
+                 src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

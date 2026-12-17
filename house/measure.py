@@ -53,6 +53,8 @@ ROWS = [
     ("master_front", "master", "Wardrobes' front to the front wall", "along the carpet", _master_front, None),
     ("master_alcove", "master", "The wardrobes' alcove width", "wall to wall", lambda: round(D.MASTER["alcove"][1] - D.MASTER["alcove"][0], 1), None),
     ("airing_bed2", "bed2", "How far the boiler cupboard sticks into the room", "from the wall beside it", lambda: D.AIRING["into_bed2"], ("set", ("AIRING", "into_bed2"))),
+    ("bed2_oldbed_l", "bed2", "Your black leather bed's length", "headboard to the foot, outside", lambda: D.BED2_OPTS["bed"]["l"], ("set", ("BED2_OPTS", "bed", "l"))),   # N450: E, the door must open past it
+    ("bed2_oldbed_w", "bed2", "Your black leather bed's width", "side to side, outside", lambda: D.BED2_OPTS["bed"]["w"], ("set", ("BED2_OPTS", "bed", "w"))),
     ("bed2_long", "bed2", "Bathroom wall to the wall behind the wardrobes", "along the carpet, the longest way", lambda: 388.0, None),   # the wall 25 into the master
     ("stairs_tread", "living", "One stair tread's depth", "nose to nose", lambda: __import__("model").Gm.STAIR_GOING, None),
     ("stairs_width", "living", "The stairs' width in the living room", "wall to the banister, not counting it", lambda: (lambda g: g.STAIR_X[1] - g.STAIR_X[0])(__import__("model").Gm), None),   # the first floor's stairwell measured 85; V2.93: the flight drawn 85 too

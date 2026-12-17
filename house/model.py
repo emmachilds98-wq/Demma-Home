@@ -2287,6 +2287,156 @@ def bed1_options(o):
         o.box("chrome", d, y + ya + 2.5, (a + b) / 2 - 8, d + 2.4, y + ya + 3.5, (a + b) / 2 + 8)   # a pull along the bottom
 
 
+def kallax(o, kx, y, drawers, doors=0):
+    """The Kallax, white, open to the room (music(); N450 its options): `drawers` 2-drawer inserts from the bottom, `doors` door inserts
+    from the top, the rest DRÖNA boxes and records. As KALLAX is (ikea.com): the outer frame 3.8 thick, the shelves and the divider 1.6,
+    cells about 33.5 square; the inserts set just in."""
+    ka, kb_ = kx["x"]; kz0, kz1 = kx["z0"], kx["z0"] + kx["d"]; T, t_ = 3.8, 1.6
+    o.box("wardrobe", ka, y, kz0, ka + T, y + kx["h"], kz1); o.box("wardrobe", kb_ - T, y, kz0, kb_, y + kx["h"], kz1)
+    o.box("wardrobe", ka + T, y, kz0, kb_ - T, y + T, kz1); o.box("wardrobe", ka + T, y + kx["h"] - T, kz0, kb_ - T, y + kx["h"], kz1)
+    o.box("wardrobe", (ka + kb_ - t_) / 2, y + T, kz0, (ka + kb_ + t_) / 2, y + kx["h"] - T, kz1)
+    cell = (kx["h"] - 2 * T - (kx["rows"] - 1) * t_) / kx["rows"]
+    for k in range(1, kx["rows"]):
+        yy = y + T + k * (cell + t_) - t_
+        o.box("wardrobe", ka + T, yy, kz0, kb_ - T, yy + t_, kz1)
+    o.box("wardrobe_back", ka + T, y + T, kz0, kb_ - T, y + kx["h"] - T, kz0 + 0.6)
+    cw = (kb_ - ka - 2 * T - t_) / 2
+    n, cells = 0, kx["rows"] * kx["cols"]
+    for k in range(kx["rows"]):                                    # the drawer inserts in the bottom rows, two drawers each
+        for c in range(kx["cols"]):
+            xa = ka + T + c * (cw + t_); ya = y + T + k * (cell + t_)
+            if n < drawers:
+                for dd in range(2):
+                    yy = ya + dd * cell / 2
+                    o.box("wardrobe", xa + 0.3, yy + 0.3, kz1 - 1.9, xa + cw - 0.3, yy + cell / 2 - 0.3, kz1 - 0.3)
+                    o.box("chrome", xa + cw / 2 - 5, yy + cell / 4 - 0.6, kz1 - 0.3, xa + cw / 2 + 5, yy + cell / 4 + 0.6, kz1 + 0.9)
+            elif n >= cells - doors:                               # N450: a door insert, its knob by the divider
+                o.box("wardrobe", xa + 0.3, ya + 0.3, kz1 - 1.9, xa + cw - 0.3, ya + cell - 0.3, kz1 - 0.3)
+                kx_ = xa + cw - 4 if c == 0 else xa + 3
+                o.box("chrome", kx_, ya + cell / 2 - 1, kz1 - 0.3, kx_ + 1.2, ya + cell / 2 + 1, kz1 + 1.5)
+            elif (k + c) % 2:                                      # a DRÖNA box (33 × 38 × 33), its hand hole
+                o.box("cloth%d" % (0 if c else 6), xa + 0.4, ya, kz0 + 1.5, xa + cw - 0.4, ya + cell - 0.6, kz1 - 1.2)
+                o.box("black", xa + cw / 2 - 5, ya + cell - 9, kz1 - 1.2, xa + cw / 2 + 5, ya + cell - 6, kz1 - 1.0)
+            else:                                                  # records on end, their spines to the room
+                xx = xa + 0.6
+                for j, th in enumerate((2.4, 1.2, 3.0, 1.6, 2.2, 1.0, 2.8, 1.8, 2.0, 1.4)):
+                    o.box("book%d" % (j % 6), xx, ya, kz1 - 32.5, xx + th, ya + 31.5, kz1 - 1.5)
+                    xx += th + 0.1
+            n += 1
+
+
+def music_amp(o, a, y):
+    """The amp, a 1 × 12 combo, its face to the room (+x), a pedalboard in front of it (music(); N450 moved by a layout)."""
+    ax0, ax1 = a["x"]; az0, az1 = a["z"]
+    o.box("black", ax0, y, az0, ax1, y + a["h"], az1)
+    o.box("grille", ax1, y + 4, az0 + 3, ax1 + 0.4, y + a["h"] - 12, az1 - 3)
+    o.box("amp_grille", ax1 + 0.1, y + 5, az0 + 4, ax1 + 0.5, y + a["h"] - 13, az1 - 4)
+    o.box("steel", ax0 + 4, y + a["h"], az0 + 6, ax1 - 4, y + a["h"] + 0.6, az1 - 6)     # the control panel, the handle
+    o.box("black", (ax0 + ax1) / 2 - 2, y + a["h"] + 0.6, (az0 + az1) / 2 - 9, (ax0 + ax1) / 2 + 2, y + a["h"] + 3, (az0 + az1) / 2 + 9)
+    o.box("black", ax1 + 4, y, (az0 + az1) / 2 - 20, ax1 + 18, y + 4, (az0 + az1) / 2 + 20)  # a pedalboard in front of it
+
+
+def music_guitars(o, G, y, hung=None):
+    """Two guitars, face to the room (+x): an electric and an acoustic (E: standard sizes), on a double stand, or (N450) `hung` that high
+    off the floor on wall hooks, each by its head."""
+    if hung is None:
+        gx_ = G[0][0]
+        o.box("black", gx_ - 14, y + 0.5, G[0][1] - 22, gx_ + 14, y + 3, G[1][1] + 22)   # the double stand's foot
+    def outline(gz, y0, r1, r2, c2, n=18):                         # a guitar's body, its two bouts as circles, the waist between
+        def w(h): return max(r1 * math.sqrt(max(0.0, 1 - ((h - r1) / r1) ** 2)), r2 * math.sqrt(max(0.0, 1 - ((h - c2) / r2) ** 2)))
+        L = c2 + r2; hs = [L * i / n for i in range(n + 1)]
+        return [(gz + w(h), y0 + h) for h in hs] + [(gz - w(h), y0 + h) for h in reversed(hs)]
+    b0 = y + (8 if hung is None else hung)                         # the body's bottom
+    for k, (gx, gz) in enumerate(G):
+        body = "guitar_red" if k == 0 else "pine"
+        r1, r2, c2, t = (16.0, 12.0, 32.0, 2.4) if k == 0 else (19.0, 14.5, 40.0, 5.0)   # the electric's solid body, the acoustic's deep one
+        top = b0 + c2 + r2
+        o.prism(body, "x", gx - t, gx + t, outline(gz, b0, r1, r2, c2))
+        o.box("pine_dark", gx - 1.5, top - 2, gz - 2.3, gx + 2, b0 + 96, gz + 2.3)    # the neck
+        o.box("black", gx - 1.6, b0 + 96, gz - 3.4, gx + 2.2, b0 + 110, gz + 3.4)      # the head
+        if k == 0:                                                 # the pickguard
+            o.prism("black", "x", gx + t, gx + t + 0.3, outline(gz + 4, b0 + 7, 6.0, 4.0, 14.0, 12))
+        else:                                                      # the sound hole and its ring
+            hole = [(gz + 5 * math.cos(i * math.pi / 10), b0 + 33 + 5 * math.sin(i * math.pi / 10)) for i in range(20)]
+            o.prism("black", "x", gx + t, gx + t + 0.3, hole)
+        if hung is None:
+            o.box("black", gx - 6, y + 4, gz - 1, gx - 2, y + 60, gz + 1)             # the stand's upright
+        else:                                                      # the hook: a wall plate, an arm out to the neck, two prongs
+            o.box("black", 0, b0 + 92, gz - 3, 1.2, b0 + 100, gz + 3)
+            o.box("black", 1.2, b0 + 94, gz - 1, gx - 2.5, b0 + 96, gz + 1)
+            for sz in (-3.2, 2.2):
+                o.box("black", gx - 2.5, b0 + 94, gz + sz, gx + 3, b0 + 97, gz + sz + 1)
+
+
+def leather_bed(o, x0, x1, z0, z1, y, head):
+    """N450: her black faux-leather ottoman double (survey_data.BED2_OPTS bed): a tall padded headboard, stitched in three bands, the base on
+    low feet with the lid's line round it, the mattress, a check duvet and two pillows. `head`: "x0" (on the side wall) or "z1" (the front)."""
+    B = D.BED2_OPTS["bed"]
+    if head == "x0":
+        def bx(m, u0, y0_, v0, u1, y1_, v1): o.box(m, x0 + u0, y + y0_, z0 + v0, x0 + u1, y + y1_, z0 + v1)
+        L, W = x1 - x0, z1 - z0
+    else:
+        def bx(m, u0, y0_, v0, u1, y1_, v1): o.box(m, x0 + v0, y + y0_, z1 - u1, x0 + v1, y + y1_, z1 - u0)
+        L, W = z1 - z0, x1 - x0
+    h, hh, bh, mt = B["head"], B["head_h"], B["base_h"], B["mat"]
+    bx("leather", 0, 0, 0, h - 2, hh, W)                                          # the headboard
+    bx("leather", h - 2, bh + 4, 3, h, hh - 3, W - 3)                             # its padded face
+    for k in (1, 2):
+        yy = bh + 4 + (hh - 3 - bh - 4) * k / 3
+        bx("gap", h, yy - 0.3, 4, h + 0.3, yy + 0.3, W - 4)                       # the stitched bands
+    for u, v in ((h + 3, 3), (h + 3, W - 7), (L - 7, 3), (L - 7, W - 7)):
+        bx("black", u, 0, v, u + 4, 3, v + 4)                                     # its feet
+    bx("leather", h, 3, 0, L, bh, W)                                              # the ottoman base
+    bx("gap", h + 0.5, bh - 5, -0.3, L + 0.3, bh - 4.4, W + 0.3)                  # the lid's line, it lifts from the foot
+    bx("mattress", h + 2, bh, 3, L - 3, bh + mt, W - 3)
+    bx("check", h + 32, bh + mt, 1, L - 1, bh + mt + 6, W - 1)                    # the duvet
+    for v in (6, W / 2 + 2):
+        bx("pillow", h + 3, bh + mt, v, h + 33, bh + mt + 12, v + (W / 2 - 8))
+
+
+def bed2_options(o):
+    """N450 (the client, 17 Dec 2026: her black leather double storage bed back in bedroom 2 as an option, other layouts, more storage):
+    bedroom 2's designs (survey_data.BED2_OPTS), each its own piece `kopt.bed2.<group>.<choice>`, hidden by the page till picked
+    (22_kitopts.js), so the bake never sees them. The music room as it is stays the plan."""
+    Q, Mu, y, src = D.BED2_OPTS, D.MUSIC, FLOOR_Y["first"], D.BED2_OPTS["src"]
+    B = Q["bed"]
+    # by the door: head on the side wall, along the front wall; the amp beside the Kallax, the guitars on hooks over it
+    d_ = Q["door"]; x0, z1 = d_["x0"], d_["z1"]
+    o.item("kopt.bed2.door.bed", "Your black leather bed (by the door)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="x", measure=False)
+    leather_bed(o, x0, x0 + B["l"], z1 - B["w"], z1, y, "x0")
+    o.item("kopt.bed2.door.amp", "The amp, by the Kallax", "bed2", src=src, data=("BED2_OPTS", "door"), axis="z", measure=False)
+    music_amp(o, dict(Mu["amp"], x=d_["amp"]["x"], z=d_["amp"]["z"]), y)
+    o.item("kopt.bed2.door.guitars", "The guitars on wall hooks", "bed2", src=src + " (wall hooks, about £20 the pair: E)", measure=False)
+    music_guitars(o, [(9.0, d_["hooks"]["z"][0]), (9.0, d_["hooks"]["z"][1])], y, hung=d_["hooks"]["y"])
+    # along the side: head on the front wall, 51 off the side wall; the guitars' stand beside it (the amp stays in its corner)
+    w_ = Q["wall"]; x0, z1 = w_["x0"], w_["z1"]
+    o.item("kopt.bed2.wall.bed", "Your black leather bed (head to the front wall)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="z", measure=False)
+    leather_bed(o, x0, x0 + B["w"], z1 - B["l"], z1, y, "z1")
+    o.item("kopt.bed2.wall.guitars", "The guitars beside the bed", "bed2", src=src, measure=False)
+    music_guitars(o, w_["guitars"], y)
+    # the Kallax: eight drawer inserts, or the four as now and door inserts on the top two rows
+    o.item("kopt.bed2.kallax.drawers", "The Kallax, all drawers", "bed2", src=src, data=("MUSIC", "kallax"), axis="x", measure=False)
+    kallax(o, Mu["kallax"], y, 8)
+    o.item("kopt.bed2.kallax.doors", "The Kallax, doors on top", "bed2", src=src, data=("MUSIC", "kallax"), axis="x", measure=False)
+    kallax(o, Mu["kallax"], y, Mu["kallax"]["drawers"], doors=4)
+    # over the door (on the landing wall): an oak shelf with three boxes, or a white cupboard to the ceiling
+    xw = next(r["x1"] for r in rooms("first") if r["id"] == "bed2")
+    s_ = Q["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed2.over.shelf", "An oak shelf over the door", "bed2", src=src, data=("BED2_OPTS", "shelf"), axis="z", measure=False)
+    o.box("oak", xw - s_["d"], y + s_["y"], za, xw, y + s_["y"] + s_["t"], zb)
+    bw = (zb - za - 8) / 3
+    for i in range(3):
+        o.box("storebox", xw - s_["d"] + 2, y + s_["y"] + s_["t"], za + 2 + i * (bw + 2), xw - 2, y + s_["y"] + s_["t"] + 18, za + 2 + i * (bw + 2) + bw)
+    c_ = Q["cup"]; (ya, yb), za, zb = c_["y"], *c_["z"]
+    o.item("kopt.bed2.over.cup", "A cupboard over the door", "bed2", src=src, data=("BED2_OPTS", "cup"), axis="z", measure=False)
+    o.box("wardrobe", xw - c_["d"] + 1.8, y + ya, za, xw, y + yb, zb)
+    zm = (za + zb) / 2
+    for a, b in ((za, zm - 0.15), (zm + 0.15, zb)):
+        o.box("wardrobe", xw - c_["d"], y + ya + 0.2, a + 0.15, xw - c_["d"] + 1.8, y + yb - 0.2, b - 0.15)
+        kz = b - 5 if a == za else a + 4
+        o.box("chrome", xw - c_["d"] - 2.4, y + ya + 2, kz, xw - c_["d"], y + ya + 3, kz + 1)   # a pull along the bottom
+
+
 def music(o):
     """v66: bedroom 2 as the best music room for the space (the client: "remove everything ... 2 guitars, amp, large keyboard with more to
     come, you can choose other items"); v68 (survey_data.MUSIC): the custom L desk under the window and along the landing wall, the 88-key
@@ -2379,63 +2529,11 @@ def music(o):
     hx, hz = Mu["chair"]                                           # the chair, facing the desk
     desk_chair(o, hx, hz, y, "-z")                                 # a real swivel chair
     o.item("music.kallax", "The Kallax with drawers", "bed2", src="IKEA KALLAX (E placed)", data=("MUSIC", "kallax"), axis="x")
-    kx = Mu["kallax"]; ka, kb_ = kx["x"]; kz0, kz1 = kx["z0"], kx["z0"] + kx["d"]; T, t_ = 3.8, 1.6   # the Kallax, white, open to the room
-    # as KALLAX is (ikea.com): the outer frame 3.8 thick, the shelves and the divider 1.6 (they were all 3.8), cells
-    # about 33.5 square; the two-drawer inserts set just in; DRÖNA boxes with their hand hole and a row of records in the top cells
-    o.box("wardrobe", ka, y, kz0, ka + T, y + kx["h"], kz1); o.box("wardrobe", kb_ - T, y, kz0, kb_, y + kx["h"], kz1)
-    o.box("wardrobe", ka + T, y, kz0, kb_ - T, y + T, kz1); o.box("wardrobe", ka + T, y + kx["h"] - T, kz0, kb_ - T, y + kx["h"], kz1)
-    o.box("wardrobe", (ka + kb_ - t_) / 2, y + T, kz0, (ka + kb_ + t_) / 2, y + kx["h"] - T, kz1)
-    cell = (kx["h"] - 2 * T - (kx["rows"] - 1) * t_) / kx["rows"]
-    for k in range(1, kx["rows"]):
-        yy = y + T + k * (cell + t_) - t_
-        o.box("wardrobe", ka + T, yy, kz0, kb_ - T, yy + t_, kz1)
-    o.box("wardrobe_back", ka + T, y + T, kz0, kb_ - T, y + kx["h"] - T, kz0 + 0.6)
-    cw = (kb_ - ka - 2 * T - t_) / 2
-    n = 0
-    for k in range(kx["rows"]):                                    # the drawer inserts in the bottom rows, two drawers each
-        for c in range(kx["cols"]):
-            xa = ka + T + c * (cw + t_); ya = y + T + k * (cell + t_)
-            if n < kx["drawers"]:
-                for dd in range(2):
-                    yy = ya + dd * cell / 2
-                    o.box("wardrobe", xa + 0.3, yy + 0.3, kz1 - 1.9, xa + cw - 0.3, yy + cell / 2 - 0.3, kz1 - 0.3)
-                    o.box("chrome", xa + cw / 2 - 5, yy + cell / 4 - 0.6, kz1 - 0.3, xa + cw / 2 + 5, yy + cell / 4 + 0.6, kz1 + 0.9)
-            elif (k + c) % 2:                                      # a DRÖNA box (33 × 38 × 33), its hand hole
-                o.box("cloth%d" % (0 if c else 6), xa + 0.4, ya, kz0 + 1.5, xa + cw - 0.4, ya + cell - 0.6, kz1 - 1.2)
-                o.box("black", xa + cw / 2 - 5, ya + cell - 9, kz1 - 1.2, xa + cw / 2 + 5, ya + cell - 6, kz1 - 1.0)
-            else:                                                  # records on end, their spines to the room
-                xx = xa + 0.6
-                for j, th in enumerate((2.4, 1.2, 3.0, 1.6, 2.2, 1.0, 2.8, 1.8, 2.0, 1.4)):
-                    o.box("book%d" % (j % 6), xx, ya, kz1 - 32.5, xx + th, ya + 31.5, kz1 - 1.5)
-                    xx += th + 0.1
-            n += 1
+    kallax(o, Mu["kallax"], y, Mu["kallax"]["drawers"])
     o.item("music.amp", "The amp", "bed2", src="E (1 × 12 combo)", data=("MUSIC", "amp"), axis="z")
-    a = Mu["amp"]; ax0, ax1 = a["x"]; az0, az1 = a["z"]            # the amp, a 1 × 12 combo, its face to the room
-    o.box("black", ax0, y, az0, ax1, y + a["h"], az1)
-    o.box("grille", ax1, y + 4, az0 + 3, ax1 + 0.4, y + a["h"] - 12, az1 - 3)
-    o.box("amp_grille", ax1 + 0.1, y + 5, az0 + 4, ax1 + 0.5, y + a["h"] - 13, az1 - 4)
-    o.box("steel", ax0 + 4, y + a["h"], az0 + 6, ax1 - 4, y + a["h"] + 0.6, az1 - 6)     # the control panel, the handle
-    o.box("black", (ax0 + ax1) / 2 - 2, y + a["h"] + 0.6, (az0 + az1) / 2 - 9, (ax0 + ax1) / 2 + 2, y + a["h"] + 3, (az0 + az1) / 2 + 9)
-    o.box("black", 30.0, y, (az0 + az1) / 2 - 20, 44.0, y + 4, (az0 + az1) / 2 + 20)  # a pedalboard in front of it
+    music_amp(o, Mu["amp"], y)
     o.item("music.guitars", "The two guitars", "bed2", src="client + E", data=("MUSIC", "guitars"), axis="z")
-    o.box("black", 46, y + 0.5, Mu["guitars"][0][1] - 22, 74, y + 3, Mu["guitars"][1][1] + 22)   # the double stand's foot
-    def outline(gz, y0, r1, r2, c2, n=18):                         # a guitar's body, its two bouts as circles, the waist between
-        def w(h): return max(r1 * math.sqrt(max(0.0, 1 - ((h - r1) / r1) ** 2)), r2 * math.sqrt(max(0.0, 1 - ((h - c2) / r2) ** 2)))
-        L = c2 + r2; hs = [L * i / n for i in range(n + 1)]
-        return [(gz + w(h), y0 + h) for h in hs] + [(gz - w(h), y0 + h) for h in reversed(hs)]
-    for k, (gx, gz) in enumerate(Mu["guitars"]):                   # two guitars, face to the room: an electric and an acoustic (E: standard sizes)
-        body = "guitar_red" if k == 0 else "pine"
-        r1, r2, c2, t = (16.0, 12.0, 32.0, 2.4) if k == 0 else (19.0, 14.5, 40.0, 5.0)   # the electric's solid body, the acoustic's deep one
-        top = y + 8 + c2 + r2
-        o.prism(body, "x", gx - t, gx + t, outline(gz, y + 8, r1, r2, c2))
-        o.box("pine_dark", gx - 1.5, top - 2, gz - 2.3, gx + 2, y + 104, gz + 2.3)    # the neck
-        o.box("black", gx - 1.6, y + 104, gz - 3.4, gx + 2.2, y + 118, gz + 3.4)      # the head
-        if k == 0:                                                 # the pickguard
-            o.prism("black", "x", gx + t, gx + t + 0.3, outline(gz + 4, y + 15, 6.0, 4.0, 14.0, 12))
-        else:                                                      # the sound hole and its ring
-            hole = [(gz + 5 * math.cos(i * math.pi / 10), y + 8 + 33 + 5 * math.sin(i * math.pi / 10)) for i in range(20)]
-            o.prism("black", "x", gx + t, gx + t + 0.3, hole)
-        o.box("black", gx - 6, y + 4, gz - 1, gx - 2, y + 60, gz + 1)                 # the stand's upright
+    music_guitars(o, Mu["guitars"], y)
     o.item("music.panels", "The acoustic panels", "bed2", kind="decor", src="E", data=("MUSIC", "panels"), measure=False)
     for kind, a1, a2, py, *mk in Mu["panels"]:                     # acoustic panels at the desk's side reflection points
         m_ = mk[0] if mk else "panel"
@@ -3546,7 +3644,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: landing(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
