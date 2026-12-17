@@ -383,7 +383,7 @@ HALL = dict(door=(386.0, 452.0), door_leaf=False, bench=dict(x=(432.0, 467.0), z
 # stairwell itself is 85cm wide not including the bannister": the stairwell x 382-467 (85), the posts 8 square (x 374-382, their outside
 # face 93 from the party wall); "85cm from top stair to the wall of the bedroom 3": the top tread's front (z 176.75) to the office's wall
 # (261.7) is 85 already. "square bannister posts not circle tops" (the landing photos): plain square posts, flat tops (V2.20's caps gone).
-LANDING = dict(rail_x=(376.0, 381.0), rail_h=92.0, hatch=dict(x=(305.0, 360.0), z=(140.0, 210.0)), fanlight=(205.0, 228.0),   # the hatch overhead near the office end (both landing photos); V3.10 (N49, the photo from the office): 25 nearer it, 5 to the stairs
+LANDING = dict(rail_x=(376.0, 381.0), rail_h=92.0, hatch=dict(x=(305.0, 360.0), z=(140.0, 210.0)), fanlight=(202.0, 233.0),   # the hatch overhead near the office end (both landing photos); V3.10 (N49, the photo from the office): 25 nearer it, 5 to the stairs
                src="client's photos + standard sizes (E: balustrade 900 high, Approved Document K)")
 # (N49, each photo on a camera solved from its corners): the landing's bulb over the banister, level with the hatch's far side
 # (was 345, 120); the office's over the window's end of the room, the bulb in front of the window's head in the wide photo (was 375, 372);
