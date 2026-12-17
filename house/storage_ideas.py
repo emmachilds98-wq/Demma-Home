@@ -348,7 +348,7 @@ def _new_spots():
        ["books", "games", "boxes"])
     # ------------------------------------------------ the garage
     g = _room("garage")
-    sp("garage_wall", "garage", "The garage's side wall", "floor", [g["x0"], yg - 15, 100.0, g["x0"] + 45, yg + 200, 235.0], "x0",
+    sp("garage_wall", "garage", "The garage's side wall, past the desk", "floor", [g["x0"], yg - 15, 290.0, g["x0"] + 45, yg + 165, 430.0], "x0",   # N445: the L desk takes the back
        ["boxes", "toys", "shoes", "coats"])
     return out
 

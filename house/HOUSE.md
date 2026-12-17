@@ -446,6 +446,7 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
 - **The garage's back corner by the hall (the client, 31 Oct):** "a similar chimney gap at the back left but its a bunch of chipboard
   covering the air vents that built the old blow air heating from downstairs. it now is pretty vacant with possible pipe or two": a
   chipboard box floor to ceiling, from the chimney breast's line to the hall wall (its depth to measure).
+- **The garage's desk and storage (the client, 17 Dec 2026):** the office's L desk goes to the garage once the oak desk is in: "covers the whole wall where pc is and has a 1m stick out against the window for the L side". Placed in the back corner on the alley side (the long run down the side wall, the return along the back wall): the box takes the other back corner, the up-and-over door swings in at the front and the access cover in the middle stays clear. Storage: four boltless shelving units down the hall wall, a pegboard over the desk, two ceiling racks over the back half. The desk's depth to measure.
 - The hall's tapestry (v69): an orange tree-of-life hanging on the stairs' box from the corner by the door down. **v81, the client:** it
   covers the whole of that wall (the size to come). Its print is drawn as one picture across the cloth from the two angled photos
   (mottled orange, black tree of life, roots, birds); a straight-on photo of it would make it exact. N348 (2 Dec): drawn as one cloth

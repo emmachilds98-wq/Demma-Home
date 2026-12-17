@@ -244,3 +244,10 @@ Emma, 16 Dec: "can you please add this sofa to the living room as another option
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N440 | **The BTM grey corner sofa bed, a third sofa.** Room → The sofa: Yours · Green sofa bed · Grey corner (the green stays the default). Built to the listing's drawing: 261 along the window, 203 down the side, 88 high, seat 44 high and 60 deep, arms 12.5 wide and 60 high, a loose storage ottoman 61.5 square, a pull-out 55 × 114.5 at seat height beside the side run, a fold-down wood tray and a reading light on the arm, three 40 cushions, dark grey chenille. An option: no buy rows | `geometry.py`, `fit.py`, `12_furniture_options.js`, `room3d_page.py`, `19_controls.js` | | Done |
+
+## 55. The office's L desk to the garage, with storage (17 Dec 2026)
+Emma, 17 Dec: "i currently have an L desk in the office that covers the whole wall where pc is and has a 1m stick out against the window for the L side. when we fit the oak desk we're going to put this in the garage. assess best spot to put it and add appropriate garage storage to make the most of the space. make sure furniture is movable as usual"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N445 | **The L desk in the garage, and its storage.** The desk (223 + a 100 return, 60 deep: E) in the back corner on the alley side; four 5-tier boltless units (Screwfix 957RK) with totes down the hall wall; a pegboard over the desk; two ceiling racks over the back half. Every piece its own item, so it drags; Measure rows for the desk | `survey_data.py`, `model.py`, `measure.py`, `storage_ideas.py`, `fit.py` | Her desk's depth | Done |

@@ -61,6 +61,8 @@ ROWS = [
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
+    ("garage_ldesk", "garage", "The L desk's long run", "along the wall", lambda: D.GARAGE["desk"]["len"], ("set", ("GARAGE", "desk", "len"))),
+    ("garage_ldesk_d", "garage", "The L desk's depth", "front to back", lambda: D.GARAGE["desk"]["d"], ("set", ("GARAGE", "desk", "d"))),
     ("garage_box", "garage", "The chipboard box's depth", "out from the back wall", lambda: D.GARAGE_BOX["d"], ("set", ("GARAGE_BOX", "d"))),
     ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),
     ("garden_border", "garden", "The bed by the path, fence to path", "across the bed", lambda: D.BACK_GARDEN["border"], ("set", ("BACK_GARDEN", "border"))),

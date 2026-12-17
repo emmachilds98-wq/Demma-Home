@@ -644,6 +644,19 @@ SECRET = dict(pier=dict(w=21.5, d=115.0), drain=dict(x=219.0, z=268.0, s=15.0), 
 # or two": a chipboard box in that corner, in line with the chimney breast's edge (geometry.BREAST_X: the stack runs on behind it), as deep
 # as the breast is in the living room (E: 39), floor to ceiling, hollow
 GARAGE_BOX = dict(x0=186.0, d=39.0, t=1.8, src="client + the chimney breast's line (E: depth)")
+# N445 (the client, 17 Dec 2026): "i currently have an L desk in the office that covers the whole wall where pc is and has a 1m stick out
+# against the window for the L side. when we fit the oak desk we're going to put this in the garage. assess best spot ... add appropriate
+# garage storage ... make sure furniture is movable": the L desk the office's wall long (223, the oak desk's run) with its 100 return, 60
+# deep (E), the dark top on black legs, in the back corner on the alley side: the long run down the side wall, the return along the back
+# wall (the hall side's back corner has the chipboard box, the front the up-and-over door's swing, the middle the access cover, kept clear).
+# Storage: four 5-tier boltless units (Screwfix 957RK, 90 × 45 × 180) down the hall wall from the box to the door, two totes on each of the
+# lower three tiers; a 120 × 60 pegboard over the desk's long run; two ceiling racks (a 4 × 2 ft overhead rack, 122 × 61, dropped 60) over
+# the back half, behind the door's track. Each a piece of its own, so it drags.
+GARAGE = dict(desk=dict(len=223.0, ret=100.0, d=60.0, h=74.0, t=2.5, z0=46.0, src="client (the office's wall, 1 m return) + E (60 deep, 74 high)"),
+              shelves=dict(w=90.0, d=45.0, h=180.0, tiers=5, z0=86.0, n=4, src="screwfix.com 957RK: 5-tier galvanised boltless, 900 × 450 × 1800"),
+              tote=dict(w=40.0, d=60.0, h=30.0),
+              peg=dict(z=(100.0, 220.0), y=(92.0, 152.0)),
+              racks=dict(x=(80.0, 202.0), z=((120.0, 181.0), (192.0, 253.0)), drop=60.0, src="a 4 × 2 ft overhead garage rack (122 × 61, drop 56–102)"))
 
 
 # N272 (the upgrade review, 24 Nov 2026): the rooms that had none. Estimates (E) until the client says where theirs are: a single panel
