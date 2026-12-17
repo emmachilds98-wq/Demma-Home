@@ -165,10 +165,11 @@ KITCHEN = dict(
     east=[("corner", -309, -249), ("unit_dd", -249, -204), ("cooker", -204, -154),                          # the client: "only one cabinet there"
           ("unit_dd", -154, -84), ("unit_dd", -84, -14), ("corner", -14, 36)],                               # fronts face west
     south=[("unit_dd", 60, 97.5), ("unit_dd", 97.5, 135), ("fridge", 135, 190)],                              # fronts face north
-    # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset double-bowl sink with a drainer (E: 116 × 48,
-    # bowls 34 × 40 × 18 on a 4 bridge, from the dishwasher's end as the single bowl was, the drainer over the washer, all under the
-    # window); its x, and z from the back wall
-    sink=dict(x=(102.0, 220.0), bowls=((105.0, 139.0), (143.0, 177.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
+    # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset sink with a drainer, all under the window;
+    # 17 Dec 2026, the client: "make left hand side sink half size": a 1.5-bowl sink (E: 101 × 48, the half bowl 17 and the main
+    # bowl 34, both 40 front to back and 18 deep, a 4 bridge), both bowls over the sink unit, the drainer over the washer; its x, and
+    # z from the back wall
+    sink=dict(x=(104.0, 205.0), bowls=((107.0, 124.0), (128.0, 162.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
     # the client: "two wall cupboards to the left of the oven ... pretty much flush with the wall bar around 5cm for where pipes run
     # up the corner", "3 cabinets on the wall to the right of the oven then 3 small cabinets on the right wall towards the fridge":
     # (from, to, doors)
@@ -505,7 +506,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
-             "bath_door": (290.2, 358.2)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
+             "bath_door": (290.2, 358.2),
+             # the client (17 Dec 2026, N447): the WC's "door frame also needs to start at the wall rather than leaving the left hand
+             # 10cm gap, this is what causes the issue with the door hitting the sink": the frame (58 as the plan) against the outside
+             # wall it hinges on, so its leaf's edge swings clear of the basin
+             "wc_door": (408.9, 467.0)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -671,8 +676,8 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
-                 wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
+                 wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
-                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
+                 # is roughly 1.2m tall maybe"; 17 Dec: "mine have horizontal bars": a tall black radiator, horizontal bars, 10 up, 120 high (width E)
                  bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
                  src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")

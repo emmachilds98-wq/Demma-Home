@@ -80,7 +80,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
-- **The bathroom radiator (N401, 16 Dec):** a tall black column radiator, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The hall's plan (N385, 13 Dec):** the house's pine boards restored, the CorDuo cable spots (5 cups), Shaker panelling to 120 on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere; a made-to-fit shoe bench (oak top, baskets) with the peg rail over it, IKEA BISSA by the front door, a round black mirror over the radiator and its shelf, three black-framed prints down the stair box. The tapestry and the shoe racks gone. The landing and stairs keep their grey carpet.
 - The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
@@ -104,12 +104,13 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Kitchen: designs (tap the bar or the boiler, or Units → Designs): the bar as it is, a slim oak counter, a round table for two or a tall larder unit with shelves; the boiler on show, or in oak slats, gloss white or chalkboard, each a lift-off front keeping its service gaps (N396, N397).
 - Office (bedroom 3): two standard mid-tower gaming PCs under the desk, one at each end (Corsair 4000D size, 45 × 23 × 47); the window on the right of the seats kept clear. Mini fridge (tap the desk or a PC → Mini fridge): none, Subcold Pro 15 or Baridi 25 L under the desk between the seats, or Subcold Pro 4 on the desk between the screens, each priced in Changes (N405). The fold-down table 80 × 60 on industrial folding brackets (N406).
 - Bedroom 1's designs (tap a wardrobe, a bedside, the chest or the print → Designs): wardrobe doors (open as now, white hinged, mirror sliders); inside (as now, a double rail in wardrobe 1, plus a drawer tower in wardrobe 2); bedsides (as now, taller pine, wall-hung oak with baskets); under the window (the chest, a lift-lid window seat, a long low chest); over the bed (the print, an oak shelf, wall cupboards). The bed and the two frames stay put; the plan is as it is (N410).
-- The kitchen's sink is their double-bowl inset with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394).
+- The kitchen's sink is a 1.5-bowl inset (the left bowl half size, both 18 deep; 17 Dec) with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394).
 - Tap a door: its leaf and handle, This door or All doors (V4.54).
 - Tap the kitchen's splashback: the same tiles, or a glass panel (V4.53). A saved look's chip in Look says its rough cost; hold it to compare with yours.
 - Tap the bathroom's or the WC's tiles: five tiles (white or sage metro, white square, zellige, large white) and a grout each, costed
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
 - The WC (16 Dec): its rectangular basin by the door, a real low-level pan (pedestal, bowl, seat and lid), a slim mirror over the tiles.
+- The WC door (17 Dec): its frame against the outside wall, so it swings clear of the basin; the radiator past the basin.
 - Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N403); with its card open a press drags at once.
 - Tap a piece: its size, Move or resize (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
   back; the room's floor card lists what's out, a tap each to put back, V3.80; Measure's list too).

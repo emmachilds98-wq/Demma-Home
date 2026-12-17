@@ -106,7 +106,7 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
 - **First floor:**
   - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window, frosted, running to the right-hand wall over the bath (the client, 16 Dec). Solid
     walls (black) in its top-left corner and beside the door (the room has more shape than drawn). **The sink cabinet** is the maroon
-    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one, about 10 off the floor and
+    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one with horizontal bars, about 10 off the floor and
     about 120 high (the client, 16 Dec; photos to come for its width and place).
   - **Bedroom 2: the spare room**, 2.91 × 3.65 (agent): the back window (the brown mark); **the roof slope** on the right wall, top (the
     black block: "the dormer roof", the client, 25 Oct).
