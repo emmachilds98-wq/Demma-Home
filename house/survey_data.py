@@ -165,10 +165,11 @@ KITCHEN = dict(
     east=[("corner", -309, -249), ("unit_dd", -249, -204), ("cooker", -204, -154),                          # the client: "only one cabinet there"
           ("unit_dd", -154, -84), ("unit_dd", -84, -14), ("corner", -14, 36)],                               # fronts face west
     south=[("unit_dd", 60, 97.5), ("unit_dd", 97.5, 135), ("fridge", 135, 190)],                              # fronts face north
-    # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset double-bowl sink with a drainer (E: 116 × 48,
-    # bowls 34 × 40 × 18 on a 4 bridge, from the dishwasher's end as the single bowl was, the drainer over the washer, all under the
-    # window); its x, and z from the back wall
-    sink=dict(x=(102.0, 220.0), bowls=((105.0, 139.0), (143.0, 177.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
+    # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset sink with a drainer, all under the window;
+    # 17 Dec 2026, the client: "make left hand side sink half size": a 1.5-bowl sink (E: 101 × 48, the half bowl 17 and the main
+    # bowl 34, both 40 front to back and 18 deep, a 4 bridge), both bowls over the sink unit, the drainer over the washer; its x, and
+    # z from the back wall
+    sink=dict(x=(104.0, 205.0), bowls=((107.0, 124.0), (128.0, 162.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
     # the client: "two wall cupboards to the left of the oven ... pretty much flush with the wall bar around 5cm for where pipes run
     # up the corner", "3 cabinets on the wall to the right of the oven then 3 small cabinets on the right wall towards the fridge":
     # (from, to, doors)
@@ -199,20 +200,24 @@ KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -
                     src="client (16 Dec 2026: replacements and covers wanted) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
 # inbetween a tall cabinet so its raised in the air too"; "you can adjust fridge location maybe to the larder"): options, drawn off. The
-# cooker's gap (east, 50) and the fridge's (south, 55: E, a 60 housing wants 60, so measure it). The fridge in the larder on its west wall
-# past the door's swing, z 125-180, the pantry shelves to 121 then (a socket wanted there).
+# cooker's gap (east, 50) and the fridge's (south, 55: E, a 60 housing wants 60, so measure it). The fridge in the larder (N448): in the
+# washer dryer's corner at the back, facing the door down the way in (a socket wanted there), the shelves over that corner off.
 KITCHEN["options"] = dict(
-    cooker_gap=(-204.0, -154.0), fridge_gap=(135.0, 190.0), larder_fridge_z=(125.0, 180.0), larder_shelves_z=(100.0, 121.0),
+    cooker_gap=(-204.0, -154.0), fridge_gap=(135.0, 190.0), larder_fridge_w=55.0,
     gas50=dict(h=90.0, src="Currys: Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, black, 50 × 60 × 90 (currys.co.uk 10283615)"),
     housing=dict(h=220.0, oven_y=(88.0, 148.0), src="client (16 Dec 2026: her own built-in single oven) + E (a single oven 59.5 × 59.5 × 56.8; a tall single oven housing, 60 wide, as DIY Kitchens / B&Q sell)"),
     hob=dict(w=58.0, d=51.0, src="Currys: Beko HIAW64225SX 58 cm gas hob, four burners (cut-out 56 × 48: wider than the 50 unit's inside, measure) + E (a 50 pan-drawer base unit)"),
     src_gap="E (a 50 base unit and a 5 filler to match the run's, the worktop carried over)")
 # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and need
-# design also" (model.kitchen_stores). The larder (the store off the nook): birch ply shelves 30 deep on its kitchen-side wall, from past
-# the door's swing (it opens in, hinged on the stairs' side) to the washer dryer's corner (60 kept, HOUSE.md), five levels; the cupboard
-# (100 deep from its door, 60 wide): shelves 30 deep on its far wall at 120, 150 and 180, the cleaning things in front. E: standard sizes
-LARDER = dict(shelves=dict(z=(100.0, 201.0), d=30.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
-              cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 Dec 2026: designed) + E (standard pantry shelving)")
+# design also" (model.kitchen_stores); N448 (17 Dec 2026): "larder storage sticks in the doorway, make custom furniture and storage in
+# there". The larder's door (71) is nearly its width (89), so its west wall stays bare to head height: fitted birch ply shelves 28 deep
+# on the stair wall (the hinge side) from past the door's swing (it reaches 111) to the back wall, five levels, vegetable crates under;
+# on the back wall over the washer dryer's corner (60 × 60, 85 high under, HOUSE.md) three shelves 30 deep; one high shelf 25 deep at
+# 200 over the way in (over your head). The way to the back 61 wide. The cupboard (100 deep from its door, 60 wide): shelves 30 deep on
+# its far wall at 120, 150 and 180, the cleaning things in front. E: standard pantry sizes (shelves 25 to 30 deep, 36 apart)
+LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
+              back=dict(d=30.0, levels=(100.0, 136.0, 172.0)), high=dict(z=(115.0, 228.0), d=25.0, h=200.0),
+              cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 and 17 Dec 2026: designed, clear of the doorway) + E (standard pantry shelving)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
@@ -236,7 +241,8 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
               dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
               shelf=dict(z=(300.0, 488.0), d=25.0, y=205.0, t=4.0), pegboard=dict(z=(406.0, 482.0), y=(118.0, 174.0)),
               monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(413.0, 458.3), z=(288.0, 311.0), h=46.6),
-              chair=(370.0, 321.0), radiator=dict(x=(352.0, 437.0), y=(15.0, 65.0)),   # the tall cupboard out (the client: "we will not be keeping it")
+              chair=(370.0, 321.0), radiator=dict(x=(323.0, 408.0), y=(15.0, 65.0)),   # 17 Dec, the client: under the window (centred on it)
+                # the tall cupboard out (the client: "we will not be keeping it")
               # the client (12 Nov 2026): "add 2 of these shelves in bedroom 3 on the wall behind the seats in artisan oak": the
               # vidaXL wall cube shelf, 12 compartments, artisan oak (its listing: 100 × 18 × 100, compartments 24.5 / 31 / 38.5 × 18 × 23, so
               # four rows of three, boards 1.5), side by side on the wall behind the chairs (its face x 264), 9 apart and 8 in from each end,
@@ -501,7 +507,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
-             "bath_door": (290.2, 358.2)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
+             "bath_door": (290.2, 358.2),
+             # the client (17 Dec 2026, N447): the WC's "door frame also needs to start at the wall rather than leaving the left hand
+             # 10cm gap, this is what causes the issue with the door hitting the sink": the frame (58 as the plan) against the outside
+             # wall it hinges on, so its leaf's edge swings clear of the basin
+             "wc_door": (408.9, 467.0)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -628,6 +638,22 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 # the client: "bedroom 2 has a floating plugsocket and things should be moved back towards the real wall between it and the master
 # bedroom": that wall stands at z 79.5 since V1.20 (FIT bed2), but the chair-bed, the amp, the guitars and the socket by the chair-bed were
 # still on its old line (54.5): all 25 back, against it (check_model: every socket on a wall)
+# N450 (the client, 17 Dec 2026: "add option to put the original black leather double storage bed back into bedroom 2, make sure design
+# and placement fit while still keeping what we can in the room other than the chair. make it easy to switch between designs ... recommend
+# other layouts and add more storage"): options on bedroom 2's Designs card, the music room as it is the plan. Her bed (the 25 Oct photo:
+# a black faux-leather double, a tall padded headboard, a lift-up ottoman base): a 135 × 190 mattress, the frame 144 × 195 with its 7
+# headboard, 105 high (E: to measure, Measure rows; 195 is the most that lets the door open fully, check_model). The chair-bed goes; the desk, chair, Kallax, keyboard, amp and guitars stay.
+#   door: head on the side wall, its long side on the front wall, the foot at the door's swing (her own "double bed in front of
+#   the door"); the amp to the side wall beside the Kallax, the guitars on wall hooks over it (a stand there would block the drawers).
+#   wall: head on the front wall, its long side 51 off the side wall, its side at the door's swing; the amp stays in its corner, the guitars' stand beside the bed; the
+#   foot 30 behind the desk chair (tight: the chair tucks in).
+# More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
+# boxes, or a white cupboard 30 deep.
+BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0),
+                 door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
+                 wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
+                 shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
+                 src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 
@@ -662,13 +688,13 @@ GARAGE = dict(desk=dict(len=223.0, ret=100.0, d=60.0, h=74.0, t=2.5, z0=46.0, sr
 # N272 (the upgrade review, 24 Nov 2026): the rooms that had none. Estimates (E) until the client says where theirs are: a single panel
 # under or near each window, standard sizes (60 high, 15 up). axis: the wall
 # runs along x or z; each a Measure row (house/measure.py)
-RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # the front wall, right of the chest under the window
+RADIATORS = dict(master=dict(axis="x", x=(56.0, 239.0), y=(15.0, 60.0)),      # 17 Dec, the client: "under the window ... along the width of the whole window"
                  bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
-                 wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
+                 wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
-                 # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
+                 # is roughly 1.2m tall maybe"; 17 Dec: "mine have horizontal bars": a tall black radiator, horizontal bars, 10 up, 120 high (width E)
                  bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
                  src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")

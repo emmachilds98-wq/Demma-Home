@@ -88,3 +88,11 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.80** (17 Dec 2026): Switch sofas from any sofa's card; the grey's tray and arm storage open together; a neutral grey
 - **V5.81** (17 Dec 2026): The office's L desk in the garage's back corner, with shelving, a pegboard and ceiling racks, each movable
 - **V5.82** (17 Dec 2026): The grey sofa's ottoman and arm show their storage space; its tray swings out sideways
+- **V5.83** (17 Dec 2026): The kitchen sink: the left bowl half size, both bowls deep and easy to see, satin steel
+- **V5.84** (17 Dec 2026): The WC door's frame against the wall, so it swings clear of the sink
+- **V5.85** (17 Dec 2026): radiator still appears with the verticals bars too, mine have horizontal bars and is raised
+- **V5.86** (17 Dec 2026): The larder's shelves clear of its doorway, on the stair wall, over the washer dryer's corner and high over the way in
+- **V5.87** (17 Dec 2026): radiators in the bedroom 3/office and bedroom 1 should both be under the window
+- **V5.88** (17 Dec 2026): Bedroom 2's designs: your black leather bed back (by the door or head to the front wall), the Kallax all drawers or doors, a shelf or cupboard over the door
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall

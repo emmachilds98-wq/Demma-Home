@@ -16,7 +16,7 @@ const KIT_COOK = [["now", "As now", "Your electric cooker, 50 wide", [0, 0]],
   ["gas50", "50 cm gas cooker", "Freestanding, twin cavity, black, 50 × 60 × 90 (Hotpoint HDG5GCB, Currys); a Gas Safe fit", [380, 520]],
   ["raised", "Your oven raised", "Your single oven at eye height in a 60 tall housing where the fridge is; a 58 gas hob over pan drawers in the cooker's gap (Beko HIAW64225SX)", [650, 1150]]];
 const KIT_FRIDGE = [["now", "Where it is", "In its gap by the cupboard", [0, 0]],
-  ["larder", "In the larder", "On the larder's left wall past the door, a new socket; a 50 unit and worktop in its gap", [230, 420]]];
+  ["larder", "In the larder", "At the larder's back, facing the door, a new socket; a 50 unit and worktop in its gap", [230, 420]]];
 const KIT_LISTS = { 92: KIT_FRONTS, 93: KIT_HANDLES, 94: KIT_TOPS, 106: KIT_SHAPES, 100: KIT_COOK, 101: KIT_FRIDGE };
 const kitOk = (room, k, v) => room === "bathroom" ? bathOk(room, k, v) : room === "kitchen" && !!KIT_LISTS[k] && KIT_LISTS[k].some(([q]) => q === v);
 const kitGet = k => finGet("kitchen", k) || slotPlan(k);   // the plan's: 23_finish.js SLOTS
@@ -129,8 +129,8 @@ function kitPicks() {   // what's shown: the plan's while it's held
 }
 function kitHidden(F) {   // {item id: removed} for what the picks don't show, on this floor
   const p = kitPicks(), show = new Set([...(p.cook === "gas50" ? ["kopt.cook.gas50"] : p.cook === "raised" ? ["kopt.cook.housing", "kopt.cook.hob"] : []),
-    ...(p.fridge === "larder" ? ["kopt.fridge.larder", "kopt.fridge.shelves", ...(p.cook === "raised" ? [] : ["kopt.fridge.gap"])] : [])]);
-  const off = [...(p.cook !== "now" ? ["kitchen.cooker"] : []), ...(p.cook === "raised" ? ["kitchen.over_fridge"] : []), ...(p.fridge === "larder" ? ["kitchen.fridge", "larder.shelves"] : [])];
+    ...(p.fridge === "larder" ? ["kopt.fridge.larder", ...(p.cook === "raised" ? [] : ["kopt.fridge.gap"])] : [])]);
+  const off = [...(p.cook !== "now" ? ["kitchen.cooker"] : []), ...(p.cook === "raised" ? ["kitchen.over_fridge"] : []), ...(p.fridge === "larder" ? ["kitchen.fridge", "larder.back"] : [])];
   const out = {}, tags = (F && F.tags) || [];
   for (const id of tags) if ((/^kopt\.(cook|fridge)\./.test(id) && !show.has(id)) || off.includes(id)) out[id] = { from: [0, 0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0, 0], removed: true };
   return out;

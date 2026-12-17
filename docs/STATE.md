@@ -56,6 +56,10 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **Bedroom 2's designs (N450, 17 Dec 2026):** Designs card `fin:bed2:120` (also first on the room's card from the dock, as the kitchen's,
+  bedroom 1's and the office's): Layout (music room · her leather bed by the door · her bed head to the front wall), the Kallax (as now ·
+  all drawers · doors on top), over the door (nothing · oak shelf · cupboard). Pieces `kopt.bed2.*` (`model.bed2_options`, `BED2_OPTS`);
+  Measure rows for her bed's length and width.
 - **Bedroom 2's fixes (N411, 16 Dec 2026):** the closed-off corner by the window in the room's paint (was the eaves' white); the dormer side's plaster down to the slope's underside and, by the alcove, to the floor (no white strip or dark slot); the panel over the desk's end gone; the riser, monitors and screen 20 cm off the window (`MUSIC pull`).
 - **Bedroom 2's design (N390, 13 Dec 2026):** the music room in warm stone with a deep teal window wall, an oak slat acoustic wall
   behind the chair-bed, teal panels, an oak L desk; grey carpet kept. A plan colour changed in `plan_finishes.json` (with its `old`) reaches
@@ -80,12 +84,14 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
-- **The bathroom radiator (N401, 16 Dec):** a tall black column radiator, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
+- **Bedroom radiators (17 Dec):** the office's centred under its window; the master's the full width of its window.
 - **The hall's plan (N385, 13 Dec):** the house's pine boards restored, the CorDuo cable spots (5 cups), Shaker panelling to 120 on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere; a made-to-fit shoe bench (oak top, baskets) with the peg rail over it, IKEA BISSA by the front door, a round black mirror over the radiator and its shelf, three black-framed prints down the stair box. The tapestry and the shoe racks gone. The landing and stairs keep their grey carpet.
 - The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
 - The hall's lights checked against their shops (N378, 3 Dec); its lights, racks, mirror and bench drawn finer (round tubes, rounded bars, turned hinges, chrome cups).
 - The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the prints or down (N373).
+- Each wall, ceiling and slope one even baked light (no line where two pieces of a wall meet); ceilings keep none of the lights' warmth (N455).
 - Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
 - **The garage (N445, 17 Dec):** the office's old L desk (223 with its 1 m return, 60 deep: E) in the back corner on the alley side, the run down the side wall, the return on the back wall; four Screwfix 5-tier boltless units (90 × 45 × 180) with totes down the hall wall, a pegboard over the desk, two 122 × 61 ceiling racks over the back half (clear of the door's track and the access cover). Each piece drags.
@@ -104,12 +110,13 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Kitchen: designs (tap the bar or the boiler, or Units → Designs): the bar as it is, a slim oak counter, a round table for two or a tall larder unit with shelves; the boiler on show, or in oak slats, gloss white or chalkboard, each a lift-off front keeping its service gaps (N396, N397).
 - Office (bedroom 3): two standard mid-tower gaming PCs under the desk, one at each end (Corsair 4000D size, 45 × 23 × 47); the window on the right of the seats kept clear. Mini fridge (tap the desk or a PC → Mini fridge): none, Subcold Pro 15 or Baridi 25 L under the desk between the seats, or Subcold Pro 4 on the desk between the screens, each priced in Changes (N405). The fold-down table 80 × 60 on industrial folding brackets (N406).
 - Bedroom 1's designs (tap a wardrobe, a bedside, the chest or the print → Designs): wardrobe doors (open as now, white hinged, mirror sliders); inside (as now, a double rail in wardrobe 1, plus a drawer tower in wardrobe 2); bedsides (as now, taller pine, wall-hung oak with baskets); under the window (the chest, a lift-lid window seat, a long low chest); over the bed (the print, an oak shelf, wall cupboards). The bed and the two frames stay put; the plan is as it is (N410).
-- The kitchen's sink is their double-bowl inset with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394).
+- The kitchen's sink is a 1.5-bowl inset (the left bowl half size, both 18 deep; 17 Dec) with its drainer and a spring pull-down spray tap; the larder's and the cupboard's doors swing, a walk-in pantry and a cleaning cupboard inside (N394). The larder's shelves are on the stair wall, over the washer dryer's corner and high over the way in, its doorway clear; the fridge in the larder goes in that back corner (N448).
 - Tap a door: its leaf and handle, This door or All doors (V4.54).
 - Tap the kitchen's splashback: the same tiles, or a glass panel (V4.53). A saved look's chip in Look says its rough cost; hold it to compare with yours.
 - Tap the bathroom's or the WC's tiles: five tiles (white or sage metro, white square, zellige, large white) and a grout each, costed
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
 - The WC (16 Dec): its rectangular basin by the door, a real low-level pan (pedestal, bowl, seat and lid), a slim mirror over the tiles.
+- The WC door (17 Dec): its frame against the outside wall, so it swings clear of the basin; the radiator past the basin.
 - Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N403); with its card open a press drags at once.
 - Tap a piece: its size, Move or resize (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
   back; the room's floor card lists what's out, a tap each to put back, V3.80; Measure's list too).

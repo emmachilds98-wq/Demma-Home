@@ -40,7 +40,7 @@ function buildHouse() {
     const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
-      const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : k === "mirror" ? 0.25 : 0, transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
+      const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
         emissive: GLOWS[k] ? GLOWS[k][0] : "#000000", emissiveIntensity: GLOWS[k] ? GLOWS[k][1] : 0 }));
       m.envMapIntensity = 0.15;   // the reflections are the living room's (its LEDs tinted the kitchen's white walls pink)
       const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
@@ -83,7 +83,7 @@ function buildHouse() {
     const ROUND = { pine: 0.8, pine_dark: 0.3, knob: 1.4, handle_black: 0.7, khandle: 0.7, kunit: 0.8, bfit: 0.7, newel: 1.2, rail_white: 1.8, monitor_back: 1.5, mouse: 1.5, key_dark: 0.25, key_pink: 0.25, book0: 0.3, book1: 0.3, book2: 0.3, book3: 0.3, book4: 0.3, book5: 0.3, birch: 0.6, oak: 0.6, wardrobe: 0.5, gloss: 0.8, door_white: 0.4, door_leaf: 0.4, door_wood: 0.4, fitting: 6, porcelain: 1, sanitary: 1,
       primrose: 4, duvet: 3, pot: 4, lycksele: 5, storebox: 1.5, leather: 2, check: 1, curtain: 1, mattress: 4, pillow: 6,
       /* every piece's edges catch the light (a bevel to its size); the worktop a little */
-      black: 0.6, black_app: 1.2, worktop: 0.4, steel: 0.5, steel_dark: 0.5, chrome: 0.4, screen: 0.4, glass_dark: 0.3, pc_white: 0.8, panel: 0.5,
+      black: 0.6, black_app: 1.2, worktop: 0.4, steel: 0.5, steel_dark: 0.5, sink: 0.5, sink_bowl: 0.5, sink_floor: 0.5, chrome: 0.4, screen: 0.4, glass_dark: 0.3, pc_white: 0.8, panel: 0.5,
       rug: 0.8, bathmat: 0.8, recycle: 1, bin: 1, bin_white: 1, tapestry: 0.6, chalk: 0.3, mirror: 0.3, blind_cloth: 0.3 };
     const SOFT = { pillow: 4, mattress: 3, duvet: 3 };
     const CLOTH = { lycksele: 1, leather: 1, pillow: 1, mattress: 1, duvet: 1, cloth0: 1, cloth1: 1, cloth2: 1, cloth3: 1, cloth4: 1, cloth5: 1, cloth6: 1 };   // drawn as cloth (clothBox)   // the soft things' edges round in steps (one step read as a chamfer: slabs)
@@ -319,8 +319,8 @@ function joinStill(root) {
 }
 function bakeApply() {
   if (!BAKE.use || BAKE.done) return;   // in hand before the house is built (start), never applied after
-  BAKE.done = true; const j = BAKE.use, ld = u => { const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };   // a fourth root of the light (bake.py write)
-  BAKE.day = ld(j.day); BAKE.eve = ld(j.eve); BAKE.mats = new Set();
+  BAKE.done = true; const j = BAKE.use;
+  BAKE.day = bakeTex(j.day); BAKE.eve = bakeTex(j.eve); BAKE.mats = new Set(); BAKE.fg = new Map();
   let off = 0; BAKE.at = {}; BAKE.pre = new Set(); for (const [k, n] of j.meshes) { BAKE.at[k] = [off, n]; off += n * 2; BAKE.pre.add(k.slice(0, k.lastIndexOf(":"))); }
   houseG.updateMatrixWorld(true); bakeUV(houseG);
   BAKE.gain = Math.PI * j.scale * (j.gain || 1) * (+(location.search.match(/[?&]bake=([\d.]+)/) || [])[1] || 1);   // ?bake=N to try a level
@@ -335,9 +335,58 @@ function bakeUV(root) {   // each shell under root found by its material, its co
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
     const src = j.buf.subarray(e[0], e[0] + e[1] * 2), uv = new Uint16Array(P.count * 2);   // each corner's UVs onto its vertex (the mesh keeps its index)
     for (let c = 0; c < n; c++) { const vi = I ? I.getX(c) : c; uv[vi * 2] = src[c * 2]; uv[vi * 2 + 1] = src[c * 2 + 1]; }
+    const flat = BK_FLAT.has(m.material.userData.hk) ? bakeFlat(g, uv) : null;   // the walls and ceilings: one light a surface
+    for (let i = 1; i < uv.length; i += 2) if (!flat || !flat[i >> 1]) uv[i] = Math.round(uv[i] * BK_F);   // the atlas' rows above the strip
     g.setAttribute("uv1", new THREE.BufferAttribute(uv, 2, true)); BAKE.mats.add(m.material); });
   // the rest of a baked material's meshes (a part the bake didn't see) at the atlas' (0,0), the mean bounce; a piece laid later reads it too
   root.traverse(m => { if (m.isMesh && BAKE.mats.has(m.material) && !m.geometry.attributes.uv1) m.geometry.setAttribute("uv1", new THREE.BufferAttribute(new Uint16Array(m.geometry.attributes.position.count * 2), 2, true)); });
+}
+/* Emma (17 Dec): "walls occasionally showing straight lines in the middle of a wall and colours changing slightly when they are the same
+   wall": the bake lights each piece of a wall as its own island (its own grain, blurred only inside it), so two pieces of one wall met
+   at a line in two shades. Each wall (its room, side and line) and each ceiling (its room and height) now takes one light: the mean of
+   its pieces' baked light, kept in a strip under the atlas (BK_F of the height the atlas', 256 × 16 blocks); the floors keep theirs */
+const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex"]);
+function bakeTex(u) {   // the atlas as a canvas with the strip under it, its texels untouched (no colour conversion)
+  const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.channel = 1;
+  fetch("tex/" + u).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).then(im => {
+    const c = document.createElement("canvas"), H = im.height; c.width = im.width; c.height = Math.round(H / BK_F);
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0); im.close();
+    t.userData = { g, W: c.width, H, done: new Set() }; t.image = c; bakePaint(t); GS.need = true; }).catch(e => caught(e, "bakeTex"));
+  return t;
+}
+function bakeFlat(g, uv) {   // each wall's and ceiling's triangles to its surface's block; their baked light kept to average (bakePaint)
+  const P = g.attributes.position, N = g.attributes.normal, I = g.index, n = I ? I.count : P.count, d = FIN.map && FIN.map.image.data; if (!d) return null;
+  const at = (x, z, fl) => d[(Math.min(FIN.H - 1, Math.max(0, Math.floor((z + 309) / 2))) + fl * FIN.H) * FIN.W + Math.min(FIN.W - 1, Math.max(0, Math.floor(x / 2)))];
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3(), on = new Uint8Array(P.count), U = 1 / 65535;
+  for (let t = 0; t + 2 < n; t += 3) {
+    const vi = [0, 1, 2].map(q => I ? I.getX(t + q) : t + q); A.fromBufferAttribute(P, vi[0]); B.fromBufferAttribute(P, vi[1]); C.fromBufferAttribute(P, vi[2]);
+    B.sub(A); C.sub(A); fn.crossVectors(B, C); const area = fn.length() / 2; if (area < 1e-9) continue;
+    if (N) fn.fromBufferAttribute(N, vi[0]).normalize(); else fn.normalize();
+    B.add(A); C.add(A); const xc = -(A.x + B.x + C.x) / 3 * 100, yc = (A.y + B.y + C.y) / 3 * 100, zc = (A.z + B.z + C.z) / 3 * 100, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
+    let k = null;
+    if (Math.abs(fn.y) < 0.2) { const rm = at(xc - fn.x * 3, zc + fn.z * 3, fl), nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+      if (rm) k = `w${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
+    else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
+    else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
+    if (!k) continue;
+    let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
+    const su = vi.map(v => uv[v * 2] * U), sv = vi.map(v => uv[v * 2 + 1] * U), mu = (su[0] + su[1] + su[2]) / 3, mv = (sv[0] + sv[1] + sv[2]) / 3;
+    if (!G.done && !(mu > 0.99 && mv < 0.01) && Math.max(...su, ...sv) > 0) for (let q = -1; q < 3; q++) G.s.push(q < 0 ? mu : (su[q] + mu) / 2, q < 0 ? mv : (sv[q] + mv) / 2, area / 4);   // a face the bake saw
+    const bu = Math.round((G.i % 256 + 0.5) / 256 * 65535), bv = Math.round((BK_F + (Math.floor(G.i / 256) + 0.5) / 16 * (1 - BK_F)) * 65535);
+    for (const v of vi) { uv[v * 2] = bu; uv[v * 2 + 1] = bv; on[v] = 1; }
+  }
+  bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
+}
+function bakePaint(t) {   // each new surface's block: the mean of its light (the atlas holds its fourth root)
+  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false;
+  for (const G of BAKE.fg.values()) { if (D.done.has(G.i)) continue; D.done.add(G.i); any = true; if (++G.p > 1) G.done = true;   // both maps painted: no more samples kept
+    px = px || D.g.getImageData(0, 0, D.W, D.H).data; const m = [0, 0, 0]; let w = 0;
+    for (let q = 0; q < G.s.length; q += 3) { const o = (Math.min(D.H - 1, Math.floor(G.s[q + 1] * D.H)) * D.W + Math.min(D.W - 1, Math.floor(G.s[q] * D.W))) * 4;
+      for (let c = 0; c < 3; c++) m[c] += Math.pow(px[o + c] / 255, 4) * G.s[q + 2]; w += G.s[q + 2]; }
+    const col = w > 0 ? m.map(v => Math.round(Math.pow(v / w, 0.25) * 255)) : [0, 1, 2].map(c => px[(D.W + 1) * 4 + c]);   // none seen: the mean bounce (the atlas' corner)
+    const bw = D.W / 256, bh = (D.g.canvas.height - D.H) / 16;
+    D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); if (G.done) G.s = []; }
+  if (any) { t.needsUpdate = true; GS.need = true; }
 }
 function bakeMat(mt) {   // a baked material's map and its shader's fourth power, once
   if (mt.userData.baked) return; mt.userData.baked = true; const pre = mt.onBeforeCompile, key = mt.customProgramCacheKey;

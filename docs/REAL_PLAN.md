@@ -251,3 +251,38 @@ Emma, 17 Dec: "i currently have an L desk in the office that covers the whole wa
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N445 | **The L desk in the garage, and its storage.** The desk (223 + a 100 return, 60 deep: E) in the back corner on the alley side; four 5-tier boltless units (Screwfix 957RK) with totes down the hall wall; a pegboard over the desk; two ceiling racks over the back half. Every piece its own item, so it drags; Measure rows for the desk | `survey_data.py`, `model.py`, `measure.py`, `storage_ideas.py`, `fit.py` | Her desk's depth | Done |
+| N447 | **The WC door clear of the basin.** The client: the frame starts at the wall, not 10 off it, which made the door hit the sink. The frame (58) now against the outside wall it hinges on, its swing clear of the basin; the WC radiator (E) moved under the shelf past the basin, out of the swing | `survey_data.py`, `model.py` | | Done |
+
+## 56. The bathroom radiator's bars (17 Dec 2026)
+Emma, 17 Dec: "radiator still appears with the verticals bars too, mine have horizontal bars and is raised"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N446 | **Horizontal bars.** N401 drew it as vertical tubes; now two side columns with flat black bars across, 6 apart, still 10 up and 120 high | `model.py` | her photos for the width | Done |
+
+## 57. The larder clear of its doorway (17 Dec 2026)
+Emma, 17 Dec: "larder storage sticks in the doorway, make custom furniture and storage in there or use items you can find listings for to redecorate that room"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N448 | **The larder's storage clear of its door.** Its door is 71 of the room's 89, so the west (latch) side stays bare to head height. Fitted birch ply shelves 28 deep on the stair wall (the hinge side, 13 past the jamb), past the door's swing to the back wall, five levels, three veg crates under; three shelves 30 deep over the washer dryer's corner on the back wall; one high shelf at 200 over the way in. The way to the back 61 wide. The fridge in the larder (Designs) now in that back corner, facing the door, the corner's shelves off. Each piece its own item, so it drags | `survey_data.py` `LARDER`, `model.py` `kitchen_stores`, `22_kitchen.js`, `storage_ideas.py` | | Done |
+## 58. The bedroom radiators under the windows (17 Dec 2026)
+Emma, 17 Dec: "radiators in the bedroom 3/office and bedroom 1 should both be under the window and the bedroom 1 rad should go along the width of the whole window"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N449 | **Under the windows.** The office's (85 wide) centred under its window; the master's the window's full width (183), 15 up, 45 high under the 75 sill; the chest stays in front of it (pulling it out left 34 to the bed) | `survey_data.py` | | Done |
+
+## 59. Bedroom 2: her leather bed back, layouts and storage (17 Dec 2026)
+Emma, 17 Dec: "add option to put the original black leather double storage bed back into bedroom 2, make sure design and placement fit while still keeping what we can in the room other than the chair. make it easy to switch between designs in the menu. recommend other layouts and add more storage in that room i can review for the plans"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N450 | **Bedroom 2's Designs card.** Layout: the music room (plan) · her black leather ottoman double by the door (foot at the door's swing; amp by the Kallax, guitars on wall hooks) · head to the front wall (guitars' stand beside it). The Kallax: all drawers · doors on top. Over the door: an oak shelf · a cupboard. Designs first on each room's card from the dock. Slots 120-122, `kopt.bed2.*` | `survey_data.py`, `model.py`, `measure.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | her bed's size (Measure) | Done |
+
+## 60. Walls one shade, ceilings white (17 Dec 2026)
+Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing straight lines in the middle of a wall and colours changing slightly when they are the same wall and set at the same colour. white ceilings also need to appear properly like the entrance hall, still some yellowing in areas"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
