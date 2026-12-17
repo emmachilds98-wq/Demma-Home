@@ -393,6 +393,7 @@ PENDANTS = {"hall": (345.0, 355.0), "landing": (378.0, 138.0), "bed3": (372.0, 4
 # drum shade in the bedrooms, a flush glass dome on the lower landing (PENDANT_STYLE); the master dressed (MASTER_DRESS: E, options later)
 PENDANTS.update({"master": (110.0, 300.0), "bed2": (175.0, -150.0), "lower_landing": (421.0, -84.0)})
 PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "hall": "bar"}
+PENDANT_STYLE["landing"] = "phuket"   # the client, 17 Dec 2026: "Green Phuket dunelm shade in top floor hallway too" (her photo)
 # N348, the client, 2 Dec: the black Annuschka ceiling light (QAZQA, 150.8 long, LED, three-step dimmable, adjustable) "in the entrance
 # hallway and configure its adjustment in how you think would be best": on the hall's ceiling point (no new wiring), its middle step.
 # N349 (Emma, 2 Dec: "one end attached to the ceiling and it's one long extendable and adjustable bar that has a wire attaching it"): as
@@ -671,6 +672,19 @@ WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0),
                            over=dict(x=(306.0, 376.0), y=211.0, d=20.0, t=2.5), cup=dict(x=(306.0, 376.0), y=(208.0, 232.0), d=22.0),
                            ledges=dict(z=(115.0, 265.0), ys=(125.0, 165.0), d=10.0), slim=dict(z=(115.0, 265.0), y=(120.0, 180.0), d=15.0, n=3)),
                  src="client (17 Dec 2026: more wall storage ideas, as options) + ikea.com (METOD wall cabinet 60 × 37 × 60, SKÅDIS 76 × 56) + E")
+# N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
+# large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
+# hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
+# flight's top and the wall ahead; the gallery stepped with the stairs (centres 150 over the nosings); the prints on the bathroom's wall
+# over the stairwell, at eye level from the landing. Sizes from the listings (fit.SOURCES landingpieces).
+LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)),          # IKEA NISSEDAL 40 x 150, its foot 40 up
+                    pegs=dict(y=160.0, n=5, shelf=dict(y=200.0, d=15.0, t=2.0), x=(390.0, 460.0)),   # a Shaker peg rail, a shelf over it
+                    ahead_print=dict(w=50.0, h=70.0, y=(110.0, 180.0)),                           # RÖDALM 50 x 70 on the wall ahead
+                    gallery=dict(w=30.0, h=40.0, z=(55.0, 95.0, 135.0, 175.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
+                    ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
+                    well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
+                    well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
+                    src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

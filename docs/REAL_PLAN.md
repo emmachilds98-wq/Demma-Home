@@ -301,9 +301,16 @@ Emma, 17 Dec: "bedroom 2's original bed should be able to lift from the end up t
 |---|---|---|---|---|
 | N456 | **Her leather bed lifts, and the rest.** The ottoman's lid (rim, mattress, bedding) lifts 50° from the foot (its card: Lift the bed), four boxes and a spare duvet inside; the bedding as the master's (lofty duvet turned down, draped, a throw, plump pillows). With a bed layout the lava lamp moves out from under it. The monitor on a stand (a foot and a neck). The slot between the desk's end and the closed-off corner filled | `model.py`, `survey_data.py`, `19_controls.js`, `16_cards.js`, `22_kitopts.js`, `08_house_catalogue.js` | | Done |
 
-## 63. Wall storage ideas as options (17 Dec 2026)
+## 63. The top floor's landing and stair walls (17 Dec 2026)
+Emma, 17 Dec: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well hole in the empty wall next to the bathroom"; "keep original plans for now but make it an option"; "Green Phuket dunelm shade in top floor hallway too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N470 | **The landing's Designs card** `fin:landing:130` (slots 130-133, `kopt.landing.*`, `LANDING_OPTS`): the mirror (none · IKEA NISSEDAL 40 × 150 white or black, on the stair wall at the top, the right coming up, its foot 40 up); the wall ahead (nothing · oak peg rail and shelf · a 50 × 70 print); up the stairs (nothing · four RÖDALM 30 × 40 stepped with the flight · three MOSSLANDA ledges); over the stairwell (nothing · a 50 × 70 · three 21 × 30). The landing's pendant now her olive Phuket shade (plan) | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `25_dock.js`, `fit.py` | | Done |
+
+## 64. Wall storage ideas as options (17 Dec 2026)
 Emma, 17 Dec: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans for now but make it an option view these designs like the bedroom 2 bed"
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N464 | **Wall storage on the Designs cards, nothing the plan.** Bedroom 2: side wall (a high oak shelf at 198 past the slope · three METOD wall cupboards), over the radiator (a SKÅDIS pegboard · two oak shelves). Bedroom 1: facing the bed (two oak shelves · a peg rail with a shelf, shallow: 39 to the bed's foot), over the door (an oak shelf · a cupboard). The hall gets a Designs card (`fin:hall:130`): over the bench (shelf and coat hooks · a wall cabinet), over the living room door (a shelf · a cupboard), the corridor wall past the door's swing (picture ledges · a slim cabinet). Slots 115-116, 123-124, 130-132; `kopt.bed1.facing/door.*`, `kopt.bed2.side/rad.*`, `kopt.hall.*` | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | | Done |
+| N464 | **Wall storage on the Designs cards, nothing the plan.** Bedroom 2: side wall (a high oak shelf at 198 past the slope · three METOD wall cupboards), over the radiator (a SKÅDIS pegboard · two oak shelves). Bedroom 1: facing the bed (two oak shelves · a peg rail with a shelf, shallow: 39 to the bed's foot), over the door (an oak shelf · a cupboard). The hall gets a Designs card (`fin:hall:140`): over the bench (shelf and coat hooks · a wall cabinet), over the living room door (a shelf · a cupboard), the corridor wall past the door's swing (picture ledges · a slim cabinet). Slots 115-116, 123-124, 140-142; `kopt.bed1.facing/door.*`, `kopt.bed2.side/rad.*`, `kopt.hall.*` | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | | Done |

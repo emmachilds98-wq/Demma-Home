@@ -101,3 +101,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.92** (17 Dec 2026): The internal windows over the office's and the bathroom's doors, glass from the door frame to the ceiling
 - **V5.93** (17 Dec 2026): The main bedroom's throw follows the duvet's folds, no more white showing through its colour
 - **V5.94** (17 Dec 2026): Bedroom 2: your leather bed lifts from the foot to show its storage, better bedding, the lava lamp moved off it, the monitor on a stand, the wall's gap filled
+- **V5.95** (17 Dec 2026): The landing's designs: a long mirror at the top of the stairs, prints or a peg rail, a gallery up the stairs; the olive Phuket shade on the landing light

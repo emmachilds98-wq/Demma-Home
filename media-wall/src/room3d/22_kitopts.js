@@ -76,19 +76,36 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["peg", "Pegboard", "76 × 56 white, hooks, a shelf, a box: cables, picks, pedals (ikea.com SKÅDIS)", "#f2f2f0", [30, 50], ["kopt.bed2.rad.peg"]],
     ["ledge", "Two oak shelves", "76 × 20 at 140 and 175 (E)", "#b8844f", [30, 60], ["kopt.bed2.rad.ledge"]]] },
-  // N464: the entrance hall's wall storage, its card fin:hall:130
-  130: { room: "hall", card: 130, name: "Over the bench", plan: "now", c: [
+  // N464: the entrance hall's wall storage, its card fin:hall:140
+  140: { room: "hall", card: 140, name: "Over the bench", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["hooks", "Shelf and hooks", "65 × 25 oak shelf at 175, two baskets, five coat hooks under it, clear of the lamp (E)", "#b8844f", [40, 80], ["kopt.hall.bench.hooks"]],
     ["cab", "Wall cabinet", "65 × 30 white, 170 to 210 up, key hooks under it (E)", "#ebeae6", [80, 140], ["kopt.hall.bench.cab"]]] },
-  131: { room: "hall", card: 130, name: "Over the living room door", plan: "now", c: [
+  141: { room: "hall", card: 140, name: "Over the living room door", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "70 × 20 at 211, three baskets on it (E)", "#b8844f", [35, 70], ["kopt.hall.door.shelf"]],
     ["cup", "White cupboard", "70 × 22, two doors, 208 to 232 (E)", "#ebeae6", [80, 150], ["kopt.hall.door.cup"]]] },
-  132: { room: "hall", card: 130, name: "Corridor wall", plan: "now", c: [
+  142: { room: "hall", card: 140, name: "Corridor wall", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["ledges", "Picture ledges", "Two oak ledges 150 × 10 at 125 and 165, frames on them (E)", "#b8844f", [40, 80], ["kopt.hall.wall.ledges"]],
-    ["slim", "Slim cabinet", "150 × 15 white, three doors, 120 to 180 up: keys, post, leads (E)", "#ebeae6", [90, 160], ["kopt.hall.wall.slim"]]] } }); }
+    ["slim", "Slim cabinet", "150 × 15 white, three doors, 120 to 180 up: keys, post, leads (E)", "#ebeae6", [90, 160], ["kopt.hall.wall.slim"]]] },
+  // N470: the top floor's landing and stair walls, its card fin:landing:130; the bare walls stay the plan
+  130: { room: "landing", card: 130, name: "The mirror", plan: "now", c: [
+    ["now", "None", "The wall at the top bare, as now", "#d6cdbf", [0, 0], []],
+    ["white", "Long mirror, white", "On the right at the top: 40 × 150, its foot 40 up, a whole outfit from the landing (IKEA NISSEDAL)", "#f2f2f0", [25, 30], ["kopt.landing.mirror.white"]],
+    ["black", "Long mirror, black", "The same mirror in black (IKEA NISSEDAL)", "#1f1d1d", [25, 35], ["kopt.landing.mirror.black"]]] },
+  131: { room: "landing", card: 130, name: "The wall ahead", plan: "now", c: [
+    ["now", "Nothing", "Bare, as now", "#d6cdbf", [0, 0], []],
+    ["pegs", "Peg rail and shelf", "Oak Shaker rail, five pegs at 160, a shelf over it: tomorrow's outfit and a bag by the mirror (E)", "#b8844f", [30, 60], ["kopt.landing.ahead.pegs"]],
+    ["print", "Big print", "50 × 70 black frame at eye level (IKEA RÖDALM)", "#2f3a4a", [25, 60], ["kopt.landing.ahead.print"]]] },
+  132: { room: "landing", card: 130, name: "Up the stairs", plan: "now", c: [
+    ["now", "Nothing", "The stair wall bare, as now", "#d6cdbf", [0, 0], []],
+    ["gallery", "Gallery", "Four 30 × 40 black frames stepped with the stairs (IKEA RÖDALM)", "#26282a", [40, 100], ["kopt.landing.stairs.gallery"]],
+    ["ledges", "Picture ledges", "Three 55 cm oak ledges stepped up, frames leaning, easy to swap (IKEA MOSSLANDA)", "#b8844f", [40, 90], ["kopt.landing.stairs.ledges"]]] },
+  133: { room: "landing", card: 130, name: "Over the stairwell", plan: "now", c: [
+    ["now", "Nothing", "The wall by the bathroom bare, as now", "#d6cdbf", [0, 0], []],
+    ["big", "Big print", "One 50 × 70 black frame, at eye level from the landing (IKEA RÖDALM)", "#3f5a48", [25, 60], ["kopt.landing.well.big"]],
+    ["three", "Three prints", "Three 21 × 30 black frames in a row (IKEA RÖDALM)", "#9b8b6e", [30, 70], ["kopt.landing.well.three"]]] } }); }
 const koptRoom = n => (KOPT()[n] || {}).room || "kitchen";   // N410: a group's room (the kitchen's have none)
 const koptOf = r => Object.keys(KOPT()).filter(n => koptRoom(+n) === r);
 function koptNow(n) {   // the pick, the plan's while it's held
@@ -134,7 +151,7 @@ function koptTrays(r = "kitchen") {   // a tray a group on the Designs card, the
     return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join(""))
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
-cardOn("[data-kopt]", id => id === "fin:kitchen:100" || id === "fin:master:110" || id === "fin:bed3:107" || id === "fin:bed2:120" || id === "fin:hall:130", d => {   // through the cards' router
+cardOn("[data-kopt]", id => id === "fin:kitchen:100" || id === "fin:master:110" || id === "fin:bed3:107" || id === "fin:bed2:120" || id === "fin:landing:130" || id === "fin:hall:140", d => {   // through the cards' router
   const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
 function bedOptCard(r = "master") {   // N410: bedroom 1's Designs card (N450: bedroom 2's too), [title, now, buttons, -, the tray]
@@ -145,7 +162,8 @@ function bedOptCard(r = "master") {   // N410: bedroom 1's Designs card (N450: b
 const bedDesignOf = id => /^(master[.](wardrobe\d(\.fit)?|bedside\d+|chest|print)|kopt[.]bed1[.].+)$/.test(id);   // a tap on these: Designs on its card
 const bed2DesignOf = id => /^(music[.](chairbed|amp|guitars|kallax)|kopt[.]bed2[.].+)$/.test(id);   // N450: bedroom 2's
 const hallDesignOf = id => /^kopt[.]hall[.].+$/.test(id);   // N464: the hall's
-cardOn("[data-bedoplan]", id => id === "fin:master:110" || id === "fin:bed2:120" || id === "fin:hall:130", d => { const r = d.bedoplan === "bed2" || d.bedoplan === "hall" ? d.bedoplan : "master";
+cardOn("[data-bedoplan]", id => id === "fin:master:110" || id === "fin:bed2:120" || id === "fin:landing:130" || id === "fin:hall:140", d => {   // N470: the landing's too
+  const r = ["bed2", "landing", "hall"].includes(d.bedoplan) ? d.bedoplan : "master";
   finWrite(r, Object.fromEntries(koptOf(r).map(n => [n, null]))); toast(`${roomName(r)}: as it is`); });
 function officeCard() {   // N405: [title, now, buttons, -, the tray]: the office's mini fridge, between the two seats
   const p = koptPick(107), plan = koptPlan("bed3");
