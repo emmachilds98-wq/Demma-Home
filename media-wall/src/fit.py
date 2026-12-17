@@ -1650,3 +1650,7 @@ SOURCES["n395cook"] = ("The kitchen's cooking (N395, read 16 Dec 2026; options t
 SOURCES["gshelf"] = ("Screwfix: 5-Tier Galvanised Steel Boltless Shelving Unit, 900 × 450 × 1800 mm (957RK): the garage's four units (N445)")
 SOURCES["grack"] = ("A 4 × 2 ft overhead garage storage rack, 122 × 61 cm, drop adjustable 56–102 cm (as Wayfair UK's ceiling-mount racks): the garage's two (N445)")
 SOURCES["ldesk"] = ("Client, 17 Dec 2026: the office's L desk, the PC wall long with a 1 m return by the window, moved to the garage when the oak desk goes in (60 deep, 74 high: E)")
+SOURCES["landingpieces"] = ("The landing's options (N470, read 17 Dec 2026): IKEA NISSEDAL mirror 40 × 150, white, £25 (ikea.com/gb 706.054.83), also black; "
+                            "IKEA RÖDALM frames, black, 50 × 70 £15, smaller sizes less; IKEA MOSSLANDA picture ledge 55 × 12, oak effect, £6; "
+                            "a Shaker peg rail and oak shelf (E); the pendant: Dunelm Phuket easy-fit shade, olive green, £14–40 by size (dunelm.com 1000233653)")
+ORDER.append("landingpieces")

@@ -3563,6 +3563,80 @@ def landing(o):
     # the fanlights' glass and frames are drawn with the walls (first_walls → _fanlight)
 
 
+
+def landing_options(o):
+    """N470 (the client, 17 Dec 2026): the top floor's landing and stair walls designed, each choice its own piece `kopt.landing.*`,
+    hidden by the page till picked (22_kitopts.js), the bare walls staying the plan. survey_data.LANDING_OPTS."""
+    Q, y, src = D.LANDING_OPTS, FLOOR_Y["first"], D.LANDING_OPTS["src"]
+    rs = {r["id"]: r for r in rooms("first")}
+    top, fs = rs["landing_top"], rs["first_stairs"]
+    xp, ze, zw = WIDTH - 0.3, top["z1"], fs["z0"]                     # the stair wall's paint face, the wall ahead, the wall over the stairwell
+    xc = (top["x0"] + top["x1"]) / 2
+    fl = living_shell()["flight"]                                       # the flight's nosing line
+    nose = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1)
+    # the mirror on the right at the top: NISSEDAL 40 x 150, white or black, its foot 40 up (a whole outfit from the landing, 1.5 m back)
+    m = Q["mirror"]; (za, zb), ya, yb = m["z"], y + m["y"], y + m["y"] + m["h"]
+    for c, mat in (("white", "rail_white"), ("black", "black")):
+        o.item(f"kopt.landing.mirror.{c}", f"A long mirror, {c} frame", "landing", kind="decor", src=src, data=("LANDING_OPTS", "mirror"), axis="z", measure=False)
+        o.box(mat, xp - m["t"], ya, za, xp, yb, zb)                                         # the frame
+        o.box("mirror", xp - m["t"] - 0.2, ya + 3, za + 3, xp - m["t"], yb - 3, zb - 3)    # the glass
+    # the wall ahead at the top: a Shaker peg rail with a shelf over it (tomorrow's outfit, a bag), or a big print
+    P = Q["pegs"]; (xa, xb) = P["x"]; sh = P["shelf"]
+    o.item("kopt.landing.ahead.pegs", "A peg rail and shelf", "landing", kind="decor", src=src + " + E (a 70 cm Shaker rail, five pegs)", data=("LANDING_OPTS", "pegs"), axis="x", measure=False)
+    o.box("oak", xa, y + P["y"] - 4.5, ze - 1.8, xb, y + P["y"] + 4.5, ze)
+    for k in range(P["n"]):
+        px = xa + (k + 0.5) * (xb - xa) / P["n"]
+        o.tube("oak", "z", ze - 9, ze - 1.8, px, y + P["y"], 1.1, 10)
+        o.tube("oak", "z", ze - 9.6, ze - 9, px, y + P["y"], 1.6, 10)
+    o.box("oak", xa, y + sh["y"], ze - sh["d"], xb, y + sh["y"] + sh["t"], ze)
+    for bx in (xa + 6, xb - 8):                                                              # its two black brackets
+        o.box("black", bx, y + sh["y"] - 12, ze - sh["d"] + 3, bx + 2, y + sh["y"], ze)
+    a_ = Q["ahead_print"]
+    o.item("kopt.landing.ahead.print", "A big print ahead", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ahead_print"), axis="x", measure=False)
+    _frame_z(o, xc - a_["w"] / 2, xc + a_["w"] / 2, y + a_["y"][0], y + a_["y"][1], ze, -1, "pnt_navy")
+    # up the stairs, on the stair wall: four RÖDALM 30 x 40 stepped with the flight, or three MOSSLANDA ledges with frames leaning
+    G = Q["gallery"]
+    o.item("kopt.landing.stairs.gallery", "A gallery up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "gallery"), axis="z", measure=False)
+    for k, zc in enumerate(G["z"]):
+        yc = nose(zc) + G["over"]
+        _frame_x(o, zc - G["w"] / 2, zc + G["w"] / 2, yc - G["h"] / 2, yc + G["h"] / 2, xp, ("pnt_navy", "pnt_tan", "pnt_green")[k % 3])
+    L = Q["ledges"]
+    o.item("kopt.landing.stairs.ledges", "Picture ledges up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ledges"), axis="z", measure=False)
+    for k, zc in enumerate(L["z"]):
+        z0, z1, yl = zc - L["l"] / 2, zc + L["l"] / 2, nose(zc) + L["y"]
+        o.box("oak", xp - L["d"], yl, z0, xp, yl + 2.5, z1)                                  # the ledge
+        o.box("oak", xp - L["d"], yl + 2.5, z0, xp - L["d"] + 1.2, yl + 5, z1)               # its lip
+        for j, (w, h, dz) in enumerate(((21.0, 30.0, 4.0), (30.0, 40.0, 28.0))):            # a small and a big frame leaning on it
+            zz = z0 + dz
+            _frame_x(o, zz, min(zz + w, z1 - 1), yl + 2.5, yl + 2.5 + h, xp - 3 - j * 3, ("pnt_tan", "pnt_green", "pnt_navy")[(k + j) % 3])
+    # over the stairwell, on the bathroom's wall: one RÖDALM 50 x 70, or three 21 x 30 in a row
+    xw = (fs["x0"] + fs["x1"]) / 2
+    B = Q["well_big"]
+    o.item("kopt.landing.well.big", "A big print over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_big"), axis="x", measure=False)
+    _frame_z(o, xw - B["w"] / 2, xw + B["w"] / 2, y + B["y"][0], y + B["y"][1], zw, 1, "pnt_green")
+    T = Q["well_three"]; x0 = xw - (3 * T["w"] + 2 * T["gap"]) / 2
+    o.item("kopt.landing.well.three", "Three prints over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_three"), axis="x", measure=False)
+    for k in range(3):
+        a = x0 + k * (T["w"] + T["gap"])
+        _frame_z(o, a, a + T["w"], y + T["y"][0], y + T["y"][1], zw, 1, ("pnt_navy", "pnt_tan", "pnt_green")[k])
+    o.end()
+
+
+def _frame_x(o, z0, z1, y0, y1, xw, art):
+    """A black frame on a wall facing -x (its face at xw): the frame, a white mount, the picture."""
+    o.box("black", xw - 2.4, y0, z0, xw, y1, z1)
+    o.box("paper", xw - 2.7, y0 + 2, z0 + 2, xw - 2.4, y1 - 2, z1 - 2)
+    m = min(z1 - z0, y1 - y0) * 0.18
+    o.box(art, xw - 3.0, y0 + m, z0 + m, xw - 2.7, y1 - m, z1 - m)
+
+
+def _frame_z(o, x0, x1, y0, y1, zw, s, art):
+    """A black frame on a wall facing along z (its face at zw, s = +1 facing +z, -1 facing -z)."""
+    a, b = sorted((zw, zw + 2.4 * s)); o.box("black", x0, y0, a, x1, y1, b)
+    a, b = sorted((zw + 2.4 * s, zw + 2.7 * s)); o.box("paper", x0 + 2, y0 + 2, a, x1 - 2, y1 - 2, b)
+    m = min(x1 - x0, y1 - y0) * 0.18
+    a, b = sorted((zw + 2.7 * s, zw + 3.0 * s)); o.box(art, x0 + m, y0 + m, a, x1 - m, y1 - m, b)
+
 def pendants(o, floor):
     """v67: a ceiling rose, flex and bulb where the photos show one (the WC's has its shade)."""
     y = FLOOR_Y[floor] + CEIL
@@ -3617,6 +3691,14 @@ def pendants(o, floor):
             o.lathe("shade_lit", px, y - 48, pz, [(17, 0), (17.5, 0), (17.5, 22), (17, 22)])   # N345: the linen lit by its bulb
             o.lathe("chrome", px, y - 31, pz, [(0, 0), (16.8, 0), (16.8, 0.4), (0, 0.4)])
             o.lathe("bulb", px, y - 40, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
+        elif st == "phuket":                                       # the client (17 Dec, a photo): Dunelm's Phuket easy-fit shade in olive velvet,
+            # a velvet cone lined white over a cane cone, a cane band at its top (the large, a GLS bulb; sizes E from the photo: 45 across)
+            o.box("upvc", px - 0.35, y - 30, pz - 0.35, px + 0.35, y - 2, pz + 0.35)
+            o.lathe("rattan", px, y - 36, pz, [(8.6, 0), (9.2, 0), (9.2, 5), (8.6, 5)])                       # the cane band at the top
+            o.lathe("cloth3", px, y - 52, pz, [(22.0, 0), (22.6, 0), (9.2, 16), (8.6, 16)])                   # the velvet cone
+            o.lathe("shade_lit", px, y - 51.8, pz, [(21.4, 0), (21.9, 0), (8.5, 15.8), (8.0, 15.8)])          # its white lining, lit
+            o.lathe("rattan", px, y - 59, pz, [(18.0, 0), (18.6, 0), (10.6, 15), (10.0, 15)])                 # the cane cone under it
+            o.lathe("bulb", px, y - 50, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
         elif rid == "wc":                                            # its yellow drum shade with the white band (the photo)
             # 10 across and 22 down (the photo on its camera; was 15 and 28)
             o.lathe("primrose", px, y - 26, pz, [(0, 0), (5, 0), (5, 20), (1.5, 20), (1.5, 22), (0, 22)])
@@ -3704,7 +3786,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o), lambda: landing_options(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
