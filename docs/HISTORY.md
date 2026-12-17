@@ -96,3 +96,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.88** (17 Dec 2026): Bedroom 2's designs: your black leather bed back (by the door or head to the front wall), the Kallax all drawers or doors, a shelf or cupboard over the door
 - **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
 - **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
+- **V5.90** (17 Dec 2026): The hall's light bar turns to any angle: its strip 15° a tap round the pole

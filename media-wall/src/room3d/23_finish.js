@@ -192,8 +192,13 @@ function finFitTray(room) {
   const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
   return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
-    + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "");
+    + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "")
+    // Emma, 17 Dec: "light bar still cant be rotated": the 360° bar's strip turned about its pole, any angle
+    + (now === "rotabar" && hall ? `<span class="r3d-finlab">Turn its strip: ${barTurn(room)}°</span>`
+      + finChips("finbarturn", [["-15", "⟲ 15°"], ["15", "⟳ 15°"]], "", "Turn its strip") : "");
 }
+function barTurn(room) { const L = finFitOpt(room), set = finGet(room, 98) || "";   // the strip's turn now: a number, Down (0) or the plan's (up the ceiling)
+  return /^-?\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : (((L || {}).opt || {}).rotabar || {}).turn || 0; }
 function finFloorApply() {   // every room with a floor chosen: a thin floor on its pieces, in that material (only then: nothing added otherwise)
   if (!finSetup() || !FIN.mat3 || !houseG) return;
   for (const m of FIN_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } FIN_LAID = [];
@@ -951,6 +956,8 @@ cardOn("[data-winkind],[data-winfab],[data-winplan]", id => id.startsWith("win:"
 cardOn("[data-finfit]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;
   finWrite(room, { 8: d.finfit, 98: null }); toast(`${roomName(room)}: ${finSaid(FIN_FITS, d.finfit, "", "the light as planned")}`); });
 cardOn("[data-finlamp]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false; finWrite(room, { 99: d.finlamp }); });   // N349
+cardOn("[data-finbarturn]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;
+  finWrite(room, { 98: String((barTurn(room) + +d.finbarturn + 360) % 360) }); });
 cardOn("[data-finfitset]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false; finWrite(room, { 98: d.finfitset }); });   // N349
 cardOn("[data-finslope]", onFin, (d, id) => finSet(cardRoom(id), 29, d.finslope || null));   // N214: the slopes with the ceiling or the walls
 cardOn("[data-finpic2]", onFin, (d, id) => { const room = cardRoom(id), v = d.finpic2;
