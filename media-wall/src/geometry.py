@@ -603,7 +603,7 @@ SOFABED["cof_out"] = max(0.0, SOFABED_FRONT_Z + SOFABED["bed_out"] + SOFABED["be
 # two down the side; a loose storage ottoman 61.5 square, 44 high on 8 legs, in front of the arm seat; the pull-out 55 × 114.5 at seat
 # height (44) slides out of the side run's base beside its seats; a fold-down walnut tray and a reading light on the long run's arm;
 # three 40 × 40 cushions; dark grey chenille. Its return in your sofa's corner, its back on the same line. An option: no buy rows
-SOFABED2 = dict(name="Grey corner sofa bed", pick="BTM L-shaped convertible sofa bed, grey chenille", col="#3a3c40",
+SOFABED2 = dict(name="Grey corner sofa bed", pick="BTM L-shaped convertible sofa bed, grey chenille", col="#3f3f3f",
                 w=261.0, d=203.0, h=88.0, seat_h=44.0, seat_d=53.0, back_t=8.5, back_cush=11.0, back_in=45.0, run_d=72.5, arm=12.5, arm_h=60.0, foot=8.0,
                 seats=3, side_seats=2, pull=dict(w=55.0, d=114.5), ott=dict(w=61.5, d=61.5, h=44.0, foot=8.0), pillow=40.0,
                 tray=dict(w=34.0, d=26.0, t=1.8), link="https://www.amazon.co.uk/dp/B0HKVYB6ZM")
