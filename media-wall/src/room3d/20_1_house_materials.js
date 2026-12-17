@@ -103,11 +103,11 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
         finD *= vec3(0.95, 0.95, 0.96) * (0.94 + 0.1 * gm) * (1.0 - (0.08 + 0.08 * gd) * exp(-max(gh + 15.0, 0.0) / 30.0)); }` : ""} } }
   vec4 diffuseColor = vec4( finD, opacity );`);
     /* Emma (16 Dec): "the lighting keeps making ceilings appear yellow when they shouldnt": a ceiling (and slope) takes the light's
-       brightness but mostly not its tint (warm bulbs, the floors' bounce in the bake, the hemi's brown ground), so it reads as its own
-       colour, as the eye sees a white ceiling under warm bulbs; walls and floors keep the warmth. Same program, no new shader */
+       brightness but not its tint (warm bulbs, the floors' bounce in the bake, the hemi's brown ground), so it reads as its own
+       colour, as the eye sees a white ceiling under warm bulbs (17 Dec: all of it, "like the entrance hall"); walls and floors keep the warmth. Same program */
     if (!wall) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `if (finKind > 0.5 && finKind < 1.5) {
     vec3 lw = vec3(0.2126, 0.7152, 0.0722); float ly = dot(outgoingLight, lw), ld = max(dot(diffuseColor.rgb, lw), 1e-4);
-    outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), 0.8); }
+    outgoingLight = diffuseColor.rgb * (ly / ld); }
   #include <opaque_fragment>`);
     if (wall) paintGrain(sh);   // N172: the emulsion's tone and sheen
   };

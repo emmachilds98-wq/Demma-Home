@@ -94,3 +94,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.86** (17 Dec 2026): The larder's shelves clear of its doorway, on the stair wall, over the washer dryer's corner and high over the way in
 - **V5.87** (17 Dec 2026): radiators in the bedroom 3/office and bedroom 1 should both be under the window
 - **V5.88** (17 Dec 2026): Bedroom 2's designs: your black leather bed back (by the door or head to the front wall), the Kallax all drawers or doors, a shelf or cupboard over the door
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
