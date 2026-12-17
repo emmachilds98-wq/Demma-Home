@@ -286,3 +286,10 @@ Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing strai
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
+
+## 61. The top floor's landing and stair walls (17 Dec 2026)
+Emma, 17 Dec: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well hole in the empty wall next to the bathroom"; "keep original plans for now but make it an option"; "Green Phuket dunelm shade in top floor hallway too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N470 | **The landing's Designs card** `fin:landing:130` (slots 130-133, `kopt.landing.*`, `LANDING_OPTS`): the mirror (none · IKEA NISSEDAL 40 × 150 white or black, on the stair wall at the top, the right coming up, its foot 40 up); the wall ahead (nothing · oak peg rail and shelf · a 50 × 70 print); up the stairs (nothing · four RÖDALM 30 × 40 stepped with the flight · three MOSSLANDA ledges); over the stairwell (nothing · a 50 × 70 · three 21 × 30). The landing's pendant now her olive Phuket shade (plan) | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `25_dock.js`, `fit.py` | | Done |

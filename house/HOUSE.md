@@ -404,6 +404,8 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
 
 ## The landing (the client's photos, 25 Oct 2026; modelled v67)
 
+- **17 Dec 2026 (N470):** the landing's light has Dunelm's Phuket easy-fit shade in olive velvet over a cane cone (her photo; the large, about 45 across: E). Ideas for its walls are options only (a long mirror at the top, prints, a peg rail).
+
 - Grey carpet; the stairwell along the west side with a white post-and-rail balustrade (two rails under the top rail); the bathroom door
   at the north end (white, a cottage door like the rest: client, 26 Oct; the wood in an old photo) with a glazed fanlight over it; the airing cupboard's chalkboard door and the bedrooms' doors on the east side; the
   loft hatch in the ceiling, a pendant bulb, a smoke alarm; at the top of the stairs a mirrored wardrobe and a black shelf unit.
