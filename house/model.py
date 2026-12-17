@@ -2503,6 +2503,172 @@ def bed2_options(o):
         o.box("chrome", xw - c_["d"] - 2.4, y + ya + 2, kz, xw - c_["d"], y + ya + 3, kz + 1)   # a pull along the bottom
 
 
+
+def _shelf_x(o, xw, sgn, y, za, zb, d, t, brackets=True):
+    """An oak shelf on a wall along z at x = xw, out into the room by `sgn` (1: towards +x), black brackets under it."""
+    o.box("oak", xw, y - t, za, xw + sgn * d, y, zb)
+    if brackets:
+        for bz in (za + 10, zb - 12):
+            o.box("black", xw, y - t - 14, bz, xw + sgn * 1.5, y - t, bz + 2)
+            o.box("black", xw, y - t - 1.5, bz, xw + sgn * (d - 4), y - t, bz + 2)
+
+
+def _cupboards_x(o, xw, sgn, ya, yb, za, zb, d, n):
+    """White wall cupboards on a wall along z at x = xw, `n` doors, a pull along each door's bottom."""
+    o.box("wardrobe", xw, ya, za, xw + sgn * (d - 1.8), yb, zb)
+    xf = xw + sgn * (d - 1.8); dw = (zb - za) / n
+    for i in range(n):
+        a, b = za + i * dw + 0.15, za + (i + 1) * dw - 0.15
+        o.box("wardrobe", xf, ya + 0.2, a, xf + sgn * 1.8, yb - 0.2, b)
+        o.box("chrome", xf + sgn * 1.8, ya + 2.5, (a + b) / 2 - 6, xf + sgn * 4.2, ya + 3.5, (a + b) / 2 + 6)
+
+
+def _boxes_on_x(o, xw, sgn, y, za, zb, d, mats=("storebox", "rattan", "storebox")):
+    """Boxes and baskets along a shelf top (at y) on a wall along z."""
+    n = len(mats); bw = (zb - za - 4 * (n + 1)) / n
+    for i, m in enumerate(mats):
+        z0 = za + 4 + i * (bw + 4)
+        o.box(m, xw + sgn * 2, y, z0, xw + sgn * (d - 2), y + (16 if m == "rattan" else 20), z0 + bw)
+
+
+def _books_on_x(o, xw, sgn, y, z0, n, d=16):
+    """A row of books standing on a shelf top (at y), from z0."""
+    z = z0
+    for i, (m, t, h) in enumerate([("book0", 3, 22), ("book2", 2.5, 20), ("book5", 3.5, 23), ("book0", 2.5, 19), ("book2", 3, 21)] * 4):
+        if i >= n:
+            break
+        o.box(m, xw + sgn * 2, y, z, xw + sgn * d, y + h, z + t); z += t + 0.2
+    return z
+
+
+def wall_store_first(o):
+    """N464 (the client, 17 Dec 2026: "more wall storage ideas in bedroom 2, bedroom 1 ... keep original plans for now but make it an
+    option"): wall storage for bedroom 2 and bedroom 1 (survey_data.WALL_OPTS), each its own piece `kopt.bed2.side.*`, `kopt.bed2.rad.*`,
+    `kopt.bed1.facing.*`, `kopt.bed1.door.*`, hidden by the page till picked (22_kitopts.js). Nothing is the plan."""
+    W, y, src = D.WALL_OPTS, FLOOR_Y["first"], D.WALL_OPTS["src"]
+    B = W["bed2"]
+    # bedroom 2, the side wall (x 0) past the slope: a long high oak shelf, or three white wall cupboards
+    s_ = B["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed2.side.shelf", "A high oak shelf on the side wall", "bed2", src=src, axis="z", measure=False)
+    _shelf_x(o, 0.0, 1, y + s_["y"], za, zb, s_["d"], s_["t"])
+    for bz in (za + 70, zb - 70):
+        o.box("black", 0, y + s_["y"] - s_["t"] - 14, bz, 1.5, y + s_["y"] - s_["t"], bz + 2)
+        o.box("black", 0, y + s_["y"] - s_["t"] - 1.5, bz, s_["d"] - 4, y + s_["y"] - s_["t"], bz + 2)
+    z = _books_on_x(o, 0.0, 1, y + s_["y"], za + 6, 12)
+    _boxes_on_x(o, 0.0, 1, y + s_["y"], z + 10, zb - 4, s_["d"])
+    c_ = B["cup"]; za, zb = c_["z"]
+    o.item("kopt.bed2.side.cup", "White wall cupboards on the side wall", "bed2", src=src, axis="z", measure=False)
+    _cupboards_x(o, 0.0, 1, y + c_["y"][0], y + c_["y"][1], za, zb, c_["d"], c_["n"])
+    # bedroom 2, the landing wall over the radiator (x 270): a SKÅDIS pegboard, or two oak ledges
+    xw = next(r["x1"] for r in rooms("first") if r["id"] == "bed2")
+    p_ = B["peg"]; za, zb = p_["z"]; ya, yb = y + p_["y"][0], y + p_["y"][1]
+    o.item("kopt.bed2.rad.peg", "A pegboard over the radiator", "bed2", src=src, axis="z", measure=False)
+    o.box("wardrobe", xw - 2.5, ya, za, xw, yb, zb)
+    for i in range(4):
+        hz = za + 10 + i * 18
+        o.box("black", xw - 8, ya + 30, hz, xw - 2.5, ya + 31, hz + 1)                     # hooks: cables, a lead, the pedals' bag
+        o.box("black", xw - 8, ya + 31, hz, xw - 7, ya + 34, hz + 1)
+    o.box("wardrobe", xw - 14, ya + 44, za + 8, xw - 2.5, ya + 45.5, za + 40)                 # a little shelf
+    o.box("storebox", xw - 12, ya + 45.5, za + 10, xw - 3.5, ya + 53, za + 24)
+    o.box("wardrobe", xw - 12, ya + 6, zb - 30, xw - 2.5, ya + 20, zb - 8)                    # a container for picks and cables
+    o.box("black", xw - 6, ya + 12, za + 6, xw - 2.5, ya + 26, za + 8)                       # a coiled cable on a hook
+    l_ = B["ledge"]; za, zb = l_["z"]
+    o.item("kopt.bed2.rad.ledge", "Two oak shelves over the radiator", "bed2", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["ys"]):
+        _shelf_x(o, xw, -1, y + yy, za, zb, l_["d"], l_["t"])
+        if k == 0:
+            _boxes_on_x(o, xw, -1, y + yy, za, zb, l_["d"], ("storebox", "storebox"))
+        else:
+            _books_on_x(o, xw, -1, y + yy, za + 6, 9)
+    # bedroom 1, the wall facing the bed's foot (x 251): two oak shelves, or a Shaker peg rail with a shelf on it
+    M = W["master"]; xw = M["x"]; my = y
+    s_ = M["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed1.facing.shelf", "Two oak shelves facing the bed", "master", src=src, axis="z", measure=False)
+    for k, yy in enumerate(s_["ys"]):
+        _shelf_x(o, xw, -1, my + yy, za, zb, s_["d"], s_["t"])
+        if k == 0:
+            z = _books_on_x(o, xw, -1, my + yy, za + 8, 14)
+            _boxes_on_x(o, xw, -1, my + yy, z + 30, zb - 4, s_["d"], ("rattan", "storebox"))
+        else:
+            _boxes_on_x(o, xw, -1, my + yy, za + 4, za + 90, s_["d"], ("storebox", "storebox"))
+            _books_on_x(o, xw, -1, my + yy, zb - 40, 8)
+    p_ = M["peg"]; za, zb = p_["z"]; py = my + p_["y"]
+    o.item("kopt.bed1.facing.peg", "A peg rail with a shelf, facing the bed", "master", src=src, axis="z", measure=False)
+    o.box("oak", xw - 2, py - 5, za, xw, py + 5, zb)                                          # the rail
+    o.box("oak", xw - p_["shelf"], py + 9, za, xw, py + 11, zb)                               # the shelf on it
+    for bz in (za + 4, zb - 6):
+        o.box("oak", xw - p_["shelf"] + 2, py + 5, bz, xw - 2, py + 9, bz + 2)
+    gap = (zb - za) / (p_["n"] + 1)
+    for i in range(p_["n"]):
+        pz = za + (i + 1) * gap
+        o.box("oak", xw - 9, py - 1, pz - 1, xw - 2, py + 1, pz + 1)
+    for i, m in ((1, "cloth3"), (4, "cloth1"), (7, "rattan")):                                 # a robe, a bag, a basket on the pegs
+        pz = za + (i + 1) * gap
+        o.box(m, xw - 9, py - (70 if m == "cloth3" else 34 if m == "cloth1" else 24), pz - 12, xw - 3, py - 2, pz + 12)
+    _boxes_on_x(o, xw, -1, py + 11, za + 20, za + 80, p_["shelf"], ("storebox", "storebox"))
+    # bedroom 1, over its door (x 270): an oak shelf with three boxes, or a white cupboard
+    xw = M["door_x"]                                                                          # the landing wall the door is in
+    v_ = M["over"]; za, zb = v_["z"]
+    o.item("kopt.bed1.door.shelf", "An oak shelf over the door", "master", src=src, axis="z", measure=False)
+    _shelf_x(o, xw, -1, my + v_["y"] + v_["t"], za, zb, v_["d"], v_["t"], brackets=False)
+    _boxes_on_x(o, xw, -1, my + v_["y"] + v_["t"], za, zb, v_["d"])
+    c_ = M["cup"]; za, zb = c_["z"]
+    o.item("kopt.bed1.door.cup", "A cupboard over the door", "master", src=src, axis="z", measure=False)
+    _cupboards_x(o, xw, -1, my + c_["y"][0], my + c_["y"][1], za, zb, c_["d"], 2)
+
+
+def wall_store_hall(o):
+    """N464: the entrance hall's wall storage (survey_data.WALL_OPTS hall), pieces `kopt.hall.*`, hidden till picked. Nothing is the plan."""
+    H, y, src = D.WALL_OPTS["hall"], FLOOR_Y["ground"], D.WALL_OPTS["src"]
+    hr = next(r for r in rooms("ground") if r["id"] == "hall")
+    xe, xw_ = hr["x1"], hr["x0"]
+    # over the bench (the east wall): an oak shelf with hooks under it, or a white wall cabinet with hooks under it
+    k_ = H["hooks"]; za, zb = k_["z"]
+    o.item("kopt.hall.bench.hooks", "A shelf and coat hooks over the bench", "hall", src=src, axis="z", measure=False)
+    _shelf_x(o, xe, -1, y + k_["y"], za, zb, k_["d"], k_["t"])
+    _boxes_on_x(o, xe, -1, y + k_["y"], za, zb, k_["d"], ("rattan", "rattan"))
+    o.box("oak", xe - 2, y + k_["hook_y"] - 4, za + 2, xe, y + k_["hook_y"] + 4, zb - 2)        # the hooks' board
+    gap = (zb - za) / (k_["n"] + 1)
+    for i in range(k_["n"]):
+        hz = za + (i + 1) * gap
+        o.box("black", xe - 7, y + k_["hook_y"] - 1, hz - 0.8, xe - 2, y + k_["hook_y"] + 0.6, hz + 0.8)
+        o.box("black", xe - 7, y + k_["hook_y"] + 0.6, hz - 0.8, xe - 5.8, y + k_["hook_y"] + 3.5, hz + 0.8)
+        if i in (1, 3):                                                                       # two coats hanging
+            o.box("cloth1" if i == 1 else "cloth5", xe - 16, y + k_["hook_y"] - 82, hz - 22, xe - 3, y + k_["hook_y"] - 1, hz + 22)
+    c_ = H["cab"]; za, zb = c_["z"]
+    o.item("kopt.hall.bench.cab", "A wall cabinet over the bench, hooks under", "hall", src=src, axis="z", measure=False)
+    _cupboards_x(o, xe, -1, y + c_["y"][0], y + c_["y"][1], za, zb, c_["d"], 2)
+    for i in range(4):
+        hz = za + 8 + i * (zb - za - 16) / 3
+        o.box("black", xe - 20, y + c_["y"][0] - 6, hz - 0.8, xe - 18.5, y + c_["y"][0], hz + 0.8)   # hooks under it, for keys and bags
+    # over the living room door (the hall side of its wall): an oak shelf with baskets, or a white cupboard
+    zw = hr["z0"]; v_ = H["over"]; xa, xb = v_["x"]
+    o.item("kopt.hall.door.shelf", "An oak shelf over the living room door", "hall", src=src, axis="x", measure=False)
+    o.box("oak", xa, y + v_["y"], zw, xb, y + v_["y"] + v_["t"], zw + v_["d"])
+    bw = (xb - xa - 12) / 3
+    for i, m in enumerate(("rattan", "storebox", "rattan")):
+        o.box(m, xa + 3 + i * (bw + 3), y + v_["y"] + v_["t"], zw + 2, xa + 3 + i * (bw + 3) + bw, y + v_["y"] + v_["t"] + 16, zw + v_["d"] - 2)
+    c_ = H["cup"]; xa, xb = c_["x"]; ya, yb = y + c_["y"][0], y + c_["y"][1]
+    o.item("kopt.hall.door.cup", "A cupboard over the living room door", "hall", src=src, axis="x", measure=False)
+    o.box("wardrobe", xa, ya, zw, xb, yb, zw + c_["d"] - 1.8)
+    xm = (xa + xb) / 2
+    for a, b in ((xa, xm - 0.15), (xm + 0.15, xb)):
+        o.box("wardrobe", a + 0.15, ya + 0.2, zw + c_["d"] - 1.8, b - 0.15, yb - 0.2, zw + c_["d"])
+        o.box("chrome", (a + b) / 2 - 6, ya + 2.5, zw + c_["d"], (a + b) / 2 + 6, ya + 3.5, zw + c_["d"] + 2.4)
+    # the corridor's wall (the west wall, past the living room door's swing): two picture ledges, or a slim white cabinet
+    l_ = H["ledges"]; za, zb = l_["z"]
+    o.item("kopt.hall.wall.ledges", "Two picture ledges in the corridor", "hall", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["ys"]):
+        o.box("oak", xw_, y + yy - 2, za, xw_ + l_["d"], y + yy, zb)
+        o.box("oak", xw_ + l_["d"] - 1.2, y + yy, za, xw_ + l_["d"], y + yy + 3, zb)            # its lip
+        for j, (zz, w_, h_) in enumerate(((za + 12, 30, 40), (za + 55, 24, 30), (za + 95, 40, 30)) if k else ((za + 20, 36, 28), (za + 70, 22, 30), (za + 108, 26, 20))):
+            o.box("black", xw_ + 2, y + yy, zz, xw_ + 4, y + yy + h_, zz + w_)                     # a frame leaning
+            o.box("book5" if j % 2 else "book2", xw_ + 4, y + yy + 3, zz + 3, xw_ + 4.3, y + yy + h_ - 3, zz + w_ - 3)
+    s_ = H["slim"]; za, zb = s_["z"]
+    o.item("kopt.hall.wall.slim", "A slim cabinet in the corridor", "hall", src=src, axis="z", measure=False)
+    _cupboards_x(o, xw_, 1, y + s_["y"][0], y + s_["y"][1], za, zb, s_["d"], s_["n"])
+
+
 def music(o):
     """v66: bedroom 2 as the best music room for the space (the client: "remove everything ... 2 guitars, amp, large keyboard with more to
     come, you can choose other items"); v68 (survey_data.MUSIC): the custom L desk under the window and along the landing wall, the 88-key
@@ -3700,11 +3866,11 @@ def build():
         if floor == "lower":
             steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o)]
         if floor == "ground":
-            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o), lambda: garage_store(o)]
+            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]

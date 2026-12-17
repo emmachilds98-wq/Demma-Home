@@ -214,6 +214,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(pieceDelta(k).some(Boolean) && !it.add ? [btn("The plan's", { hreset: k })] : []), ...(it.op ? [] : [btn("Take it out", { hremove: k })]),
       ...(kitDesignOf(k) ? [btn("Designs", { actopen: "fin:kitchen:100" })] : []), ...(bedDesignOf(k) ? [btn("Designs", { actopen: "fin:master:110" })] : []),
       ...(bed2DesignOf(k) ? [btn("Designs", { actopen: "fin:bed2:120" })] : []),   // N450
+      ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:130" })] : []),   // N464
       ...bed2Lift(k),
       ...(/^(office[.](desk|pc2?)|kopt[.]ofridge[.].+)$/.test(k) ? [btn("Mini fridge", { actopen: "fin:bed3:107" })] : []),   // N405
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
