@@ -151,7 +151,8 @@ function koptTrays(r = "kitchen") {   // a tray a group on the Designs card, the
     return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join(""))
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
-cardOn("[data-kopt]", id => id === "fin:kitchen:100" || id === "fin:master:110" || id === "fin:bed3:107" || id === "fin:bed2:120" || id === "fin:landing:130" || id === "fin:hall:140", d => {   // through the cards' router
+const KOPT_CARDS = ["fin:kitchen:100", "fin:master:110", "fin:bed3:107", "fin:bed2:120", "fin:landing:130", "fin:hall:140"];   // N464
+cardOn("[data-kopt]", id => KOPT_CARDS.includes(id), d => {   // through the cards' router
   const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
 function bedOptCard(r = "master") {   // N410: bedroom 1's Designs card (N450: bedroom 2's too), [title, now, buttons, -, the tray]
