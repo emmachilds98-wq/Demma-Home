@@ -122,19 +122,10 @@ function buildHouse() {
       b.translate(c.x, c.y, c.z); return b; };
     /* R4: the soft things as cloth: a finely divided rounded box, shaped: a pillow plumped, a duvet in soft folds (two crossing waves),
        a mattress crowned, a hanging garment narrowing to its shoulders */
-    const clothBox = (mk, x0, y0, z0, x1, y1, z1, r) => {
-      const w = x1 - x0, h = y1 - y0, d = z1 - z0, a = w / 2, bb = h / 2, cc = d / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
-      const seg = v => Math.min(40, Math.max(3, Math.round(v / 3))), B = new THREE.BoxGeometry(w, h, d, seg(w), seg(h), seg(d));
-      const rr = Math.max(0.05, Math.min(r, a - 0.05, bb - 0.05, cc - 0.05)), P0 = B.attributes.position, I0 = B.index.array, map = new Map(), pos = [], idx = [];
-      const remap = new Int32Array(P0.count);
-      for (let i = 0; i < P0.count; i++) { const k = Math.round(P0.getX(i) * 100) + "," + Math.round(P0.getY(i) * 100) + "," + Math.round(P0.getZ(i) * 100);
-        let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(P0.getX(i), P0.getY(i), P0.getZ(i)); } remap[i] = j; }
-      for (let i = 0; i < I0.length; i++) idx.push(remap[I0[i]]);
-      B.dispose();
-      const hang = mk.startsWith("cloth") && h > 40 && Math.min(w, d) < 12;   // a garment on its hanger (seen edge on), not a folded pile
-      for (let i = 0; i < pos.length; i += 3) {
-        let x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    /* one point of a cloth box, from the box's centre (x, y, z) to where it's drawn (and its outward normal) */
+    const clothPt = (mk, a, bb, cc, rr, cx, cz, w, h, d, x, y, z) => {
         const sx = x / a, sy = y / bb, sz = z / cc;
+        const hang = mk.startsWith("cloth") && h > 40 && Math.min(w, d) < 12;   // a garment on its hanger (seen edge on), not a folded pile
         if (hang) { const top = Math.max(0, sy - 0.62) / 0.38, dd = d > w;   // the shoulders slope in to the hanger's hook, the hem falls in folds
           if (dd) z *= 1 - 0.55 * top * top; else x *= 1 - 0.55 * top * top;
           const f = Math.sin((dd ? z : x) * 0.9 + y * 0.05) * 0.5 * (1 - top); if (dd) x += f * Math.sign(x || 1) * 0.4; else z += f * Math.sign(z || 1) * 0.4; }
@@ -154,6 +145,34 @@ function buildHouse() {
           else { const loft = Math.min(4, 0.04 * Math.min(w, d)) * (1 - Math.pow(Math.abs(sx), 4)) * (1 - Math.pow(Math.abs(sz), 4)),   // lofty in the middle, rolled at its edges
               g = 1.1 * Math.sin(wx * 0.09 + Math.sin(wz * 0.04) * 1.6) * Math.sin(wz * 0.07 + 0.6);   // long, slow folds on the top
             x += nx * f * (ny > 0.5 ? 0.6 : 1); y += ny > 0.3 ? ny * (0.5 * f + g + loft) : ny * f; z += nz * f * (ny > 0.5 ? 0.6 : 1); } }
+        return [x, y, z, nx, ny, nz]; };
+    /* the duvets of what's being built (a floor's, or a part's: the master's lid); a cloth laid on one (a throw) rides its folds */
+    let DUVETS = [];
+    const onDuvet = (x0, y0, z0, x1, y1, z1) => DUVETS.filter(([a0, b0, c0, a1, b1, c1]) =>
+      x0 <= a1 + 1 && x1 >= a0 - 1 && y0 <= b1 + 1 && y1 >= b0 - 1 && z0 <= c1 + 1 && z1 >= c0 - 1 && (Math.abs(y0 - b1) < 0.6 || Math.abs(z1 - c0) < 0.6 || Math.abs(z0 - c1) < 0.6));
+    const duvetMove = (D, X, Y, Z) => {   // the duvet's own move at the point of its surface nearest (X, Y, Z): the throw over it moves the same
+      let best = null, bd = 1e9;
+      for (const q of D) { const px = Math.max(q[0], Math.min(q[3], X)), py = Math.max(q[1], Math.min(q[4], Y)), pz = Math.max(q[2], Math.min(q[5], Z)),
+          dd = Math.hypot(X - px, Y - py, Z - pz); if (dd < bd - 1e-6 || (dd < bd + 1e-6 && q[4] > best[0][4])) { bd = dd; best = [q, px, py, pz]; } }
+      const [q, px, py, pz] = best, w = q[3] - q[0], h = q[4] - q[1], d = q[5] - q[2], cx = (q[0] + q[3]) / 2, cy = (q[1] + q[4]) / 2, cz = (q[2] + q[5]) / 2;
+      const rr = Math.max(0.05, Math.min(SOFT.duvet, w / 2 - 0.05, h / 2 - 0.05, d / 2 - 0.05));
+      const [x, y, z, nx, ny, nz] = clothPt("duvet", w / 2, h / 2, d / 2, rr, cx, cz, w, h, d, px - cx, py - cy, pz - cz);
+      return [x - (px - cx) + nx * 0.3, y - (py - cy) + ny * 0.3, z - (pz - cz) + nz * 0.3]; };   // a hair proud, so it never shows through
+    /* R4: the soft things as cloth: a finely divided rounded box, shaped: a pillow plumped, a duvet in soft folds (two crossing waves),
+       a mattress crowned, a hanging garment narrowing to its shoulders */
+    const clothBox = (mk, x0, y0, z0, x1, y1, z1, r) => {
+      const w = x1 - x0, h = y1 - y0, d = z1 - z0, a = w / 2, bb = h / 2, cc = d / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+      const seg = v => Math.min(40, Math.max(3, Math.round(v / 3))), B = new THREE.BoxGeometry(w, h, d, seg(w), seg(h), seg(d));
+      const rr = Math.max(0.05, Math.min(r, a - 0.05, bb - 0.05, cc - 0.05)), P0 = B.attributes.position, I0 = B.index.array, map = new Map(), pos = [], idx = [];
+      const remap = new Int32Array(P0.count);
+      for (let i = 0; i < P0.count; i++) { const k = Math.round(P0.getX(i) * 100) + "," + Math.round(P0.getY(i) * 100) + "," + Math.round(P0.getZ(i) * 100);
+        let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(P0.getX(i), P0.getY(i), P0.getZ(i)); } remap[i] = j; }
+      for (let i = 0; i < I0.length; i++) idx.push(remap[I0[i]]);
+      B.dispose();
+      const under = mk.startsWith("cloth") ? onDuvet(x0, y0, z0, x1, y1, z1) : [];   // the master's throw on the duvet's foot (it showed the duvet through it)
+      for (let i = 0; i < pos.length; i += 3) {
+        let [x, y, z] = clothPt(mk, a, bb, cc, rr, cx, cz, w, h, d, pos[i], pos[i + 1], pos[i + 2]);
+        if (under.length) { const m = duvetMove(under, cx + x, cy + y, cz + z); x += m[0]; y += m[1]; z += m[2]; }
         pos[i] = -(cx + x) * M; pos[i + 1] = (cy + y) * M; pos[i + 2] = (cz + z) * M;
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -165,7 +184,7 @@ function buildHouse() {
       if (cur) { for (const c of [...cur.children]) { if (c.userData.hlabel) continue; cur.remove(c); c.traverse(o => o.geometry && o.geometry.dispose()); } }
       else { cur = HFLOOR[fk] = new THREE.Group(); houseG.add(cur); }
       const fresh = !cur.userData.built; cur.userData.built = true;
-      SHARED = sharedFaces(F);
+      SHARED = sharedFaces(F); DUVETS = F.boxes.duvet || [];
       /* V2.15 (FINISHES F5): each room's ceiling light (its item "light.<room>") its own group, so a fitting chosen in the tray can stand in for it */
       const tg = F.tags || [], lid = t => (t != null && t >= 0 && typeof tg[t] === "string" && tg[t].startsWith("light.")) ? tg[t].slice(6) : null, LG = {};
       const lgOf = r => LG[r] || (LG[r] = (() => { const g = new THREE.Group(); g.userData.finLight = r; cur.add(g); FIN_PEND[r] = g; return g; })());
@@ -203,6 +222,7 @@ function buildHouse() {
       const partG = (P, into, at) => {                 // a part's group on its pivot, its own parts inside it (a bifold's second panel)
         const pv = v3(...P.pivot), g = new THREE.Group(); g.position.copy(pv).sub(at); into.add(g);
         const pm = {}, bb = new THREE.Box3(), ad = (mk, q) => { if (into === cur) { q.computeBoundingBox(); bb.union(q.boundingBox); } (pm[mk] = pm[mk] || []).push(q.translate(-pv.x, -pv.y, -pv.z)); };   // N37: a material one draw (boxes and profiles)
+        DUVETS = P.boxes.duvet || [];
         for (const [mk, list] of Object.entries(P.boxes)) for (const [x0, y0, z0, x1, y1, z1] of list) ad(mk, houseBox(mk, x0, y0, z0, x1, y1, z1));
         for (const Q of P.prisms || []) ad(Q.m, prismGeo(Q));
         for (const [mk, geos] of Object.entries(pm)) put(g, geos, mat3(mk), true);
