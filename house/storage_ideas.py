@@ -331,7 +331,7 @@ def _new_spots():
        ["records", "books", "boxes", "display"])
     # ------------------------------------------------ the master bedroom
     ms, m1 = _room("master"), _room("master_1")
-    sp("master_corner", "master", "The corner past the bedside", "floor", [ms["x0"] + 2, y1, 453.0, 47.0, y1 + 200, ms["z1"] - 2], "x0",
+    sp("master_corner", "master", "The corner past the bedside", "floor", [ms["x0"] + 2, y1, 453.0, 47.0, y1 + 200, ms["z1"] - 20], "x0",
        ["laundry", "plants", "lamp", "books", "display"])
     sp("master_bywindow", "master", "Past the bed's foot, by the window", "floor", [m1["x1"] - 37, y1, 410.0, m1["x1"] - 2, y1 + 200, 452.0], "x1",
        ["books", "display", "boxes", "shoes", "chest"])
