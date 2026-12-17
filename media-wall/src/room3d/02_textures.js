@@ -247,6 +247,7 @@ photoInto(SATIN_NRM, "gloss", "nor"); photoInto(CARPET, "carpet_grey", "tmap"); 
 /* N141: the sofa bed's chenille is made at build (build_textures.py --fabrics) and comes with the photos; until then its mean colour */
 const fabricTex = (k, srgb, fill) => { const t = canvasTex(4, 4, g => { g.fillStyle = fill; g.fillRect(0, 0, 4, 4); }, srgb);
   whenPhoto(k, "map", src => decodeImg(src).then(im => texSet(t, im)), t); return t; };
+const SLUB = fabricTex("slub", true, (PMETA.slub && PMETA.slub.avg) || "#c2c3c6");   // N440: the grey sofa bed's
 const CHENILLE = fabricTex("chenille", true, (PMETA.chenille && PMETA.chenille.avg) || "#e4e5e1"), CHENILLE_B = fabricTex("chenille_pile", false, "#808080");
 // the light box, an IKEA OBEGRÄNSAD (16 × 16 white LEDs on black), showing a pixel music note.
 // the cap's embroidery as rows of gold stitching (four lines on the crown, fourteen on the brim), on a transparent ground

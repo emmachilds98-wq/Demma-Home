@@ -84,3 +84,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.76** (16 Dec 2026): Internal: the bedroom 2 bookcase check finds bare floor
 - **V5.77** (16 Dec 2026): A grey corner sofa bed to try in the living room (Room, The sofa, Grey corner)
 - **V5.78** (17 Dec 2026): Internal: the live site deploys again (the build's apt step)
+- **V5.79** (17 Dec 2026): The grey corner sofa bed opens like the green one, a more detailed fabric, its seventh back cushion

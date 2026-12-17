@@ -282,7 +282,7 @@ root.addEventListener("click", e => {
   else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
   else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed && S.sofa !== "grey") S.sofa = "bed"; else if (!S.sbed) S.made = false; applyState(); }
-  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
+  else if (d.made) { S.made = d.made === "on"; if (S.made) { if (S.sofa !== "grey") S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
   else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // the table 90 or 80 wide
   else if (d.tdoor) { S.tdoor = d.tdoor === "open"; if (S.tdoor && S.chairs === "open") S.chairs = "cupboard"; applyState(); }
   else if (d.scene) S.scene = d.scene, S.lv = Object.assign({}, SCENES[d.scene].levels), S.master = 100, applyLight(), updateCaption(), store.set(KEY, S);   // tapping the tile again resets it
@@ -333,6 +333,7 @@ root.addEventListener("click", e => {
   else if (d.showopen) { showOpen(d.showopen); return; }                                           // "bed", the sofa bed's
   else if (d.blind) { S.blind = d.blind; applyState(); }
   else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // the drinks cabinet's front
+  else if (d.gtray) { S.gtray = d.gtray === "out"; applyState(); }                                // N440: the grey sofa's tray
   else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid
   else if (d.lp) { S.lp = d.lp === "out"; applyState(); }
   else if (d.trolley) { S.trolley = d.trolley; if (d.trolley === "out") { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; } applyState(); }
