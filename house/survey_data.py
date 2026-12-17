@@ -127,7 +127,9 @@ OPENINGS = [
     dict(id="bed2_window", floor="first", side="n", x=(112.0, 262.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True),
     # the client, 16 Dec (N402): "bathroom window goes all the way to the right hand wall also": facing it, the bath's side wall (x 282.7)
     dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True, frosted=True),   # frosted (the photos)
-    dict(id="master_window", floor="first", side="s", x=(56.0, 239.0), sill=75.0, head=200.0, kind="window", design="casement", src="F"),
+    # the client's photos (17 Dec, of the window wall): the window's reveal about 40 from the left wall and 47 from the stick-out
+    # wall's side, its sill about 18 over the radiator's top, its head about 20 under the ceiling (was 56-239, sill 75, head 200: F)
+    dict(id="master_window", floor="first", side="s", x=(41.0, 204.0), sill=90.0, head=215.0, kind="window", design="casement", src="F + the client's photos, 17 Dec"),
     # the client, 16 Dec: "wider and comes up to around the 40cm gap either side of the side walls and leaves maybe 25cm above. it is just
     # above my desk height currently": 40 in from each side wall (x 263.7, 467), its head 25 under the 235 ceiling, its sill just over the desk (74)
     dict(id="bed3_window", floor="first", side="s", x=(303.7, 427.0), sill=80.0, head=210.0, kind="window", design="casement", src="client, 16 Dec: 40 from each side wall, 25 under the ceiling, the sill just over the desk"),
@@ -291,7 +293,8 @@ BED2 = dict(block_z=_block_z, block_x=98.0, low_wall=LOW_WALL,   # from the slop
 # the window, lower than its sill (75); the ottoman lifts from the foot on gas struts, four 60 × 40 × 25 boxes inside (E). In each 1 m
 # frame, one each: a top shelf, a hanging rail, three KOMPLEMENT drawers (100 × 58, 16 high: ikea.com), boxes on top to the ceiling. A
 # BILLY (40 × 28 × 202: ikea.com) between the wardrobes and the bed.
-MASTER = dict(bed=dict(x=(0.0, 212.0), z=(245.5, 407.5), head_h=118.0, lift=50.0, boxes=dict(w=60.0, d=40.0, h=25.0)),
+# the client's photo from the door (17 Dec): about 50 to walk past the bed's foot to the stick-out wall: the frame 199 long (was 212)
+MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0, boxes=dict(w=60.0, d=40.0, h=25.0)),
               bedsides=[(203.5, 243.5), (409.5, 449.5)],   # the photo's look about 50 wide, but 40 keeps the wardrobes 60 clear (the client; Measure); v72: centred on the wall past the alcove; V1.20 17.5 along with the wardrobes (60 clear of them); the king 150 × 200 in its pine frame
               chest=dict(x=(107.5, 187.5), z=(454.4, 499.4), h=72.0), wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
               drawer_h=16.0, drawers=3, top_boxes=30.0),   # no BILLY (it blocked a wardrobe): only floor-free storage
@@ -428,7 +431,7 @@ HALL_LIGHTS = dict(
 HALL_LAMPS = dict(akari=dict(at=(449.5, 283.0, 45.0), size=(23.0, 34.0), src="finnishdesignshop.com, Vitra Akari 1A"),
                   bellhop=dict(at=(449.5, 283.0, 45.0), size=(12.5, 21.0), src="flos.com, Bellhop"),
                   type75=dict(at=(467.0, 395.0, 180.0), size=(27.0, 9.0), src="finnishdesignshop.com, Anglepoise Type 75 Mini wall light (E: over the shoe cabinet, N385)"))
-MASTER_DRESS = dict(curtains=dict(x=((48.0, 74.0), (217.0, 250.0)), pole=(48.5, 251.0), y=(78.0, 212.0)),   # sill-length, clear of the radiator
+MASTER_DRESS = dict(curtains=dict(x=((14.0, 40.0), (205.0, 231.0)), pole=(13.0, 232.0), y=(88.0, 227.0)),   # sill-length, clear of the radiator
                     rug=dict(x=(45.0, 185.0), z=(158.0, 238.0)), print=dict(z=(296.0, 356.0), y=(154.0, 210.0)),
                     src="E (a 140 × 80 rug, a 60 × 56 framed print, a pole and lined curtains)")
 # each room lit by the lights it has. The kitchen's are its two LED battens on the ceiling (the photo; it has no
@@ -691,7 +694,8 @@ GARAGE = dict(desk=dict(len=223.0, ret=100.0, d=60.0, h=74.0, t=2.5, z0=46.0, sr
 # N272 (the upgrade review, 24 Nov 2026): the rooms that had none. Estimates (E) until the client says where theirs are: a single panel
 # under or near each window, standard sizes (60 high, 15 up). axis: the wall
 # runs along x or z; each a Measure row (house/measure.py)
-RADIATORS = dict(master=dict(axis="x", x=(56.0, 239.0), y=(15.0, 60.0)),      # 17 Dec, the client: "under the window ... along the width of the whole window"
+RADIATORS = dict(master=dict(axis="x", x=(62.5, 182.5), y=(10.0, 70.0)),     # 17 Dec, the client: "under the window"; their photos the same day:
+                 # a 1200 × 600 panel (E, standard), centred under the window, about 17 short of the reveal each side
                  bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
