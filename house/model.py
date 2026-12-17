@@ -1300,9 +1300,10 @@ def kitchen(o):
             o.box("khandle", c - 0.8, y - 5, z0 - 4.5, c + 0.8, y + 5, z0 - 1.8)
         else:
             o.box("khandle", x1 + 1.8, y - 5, c - 0.8, x1 + 4.5, y + 5, c + 0.8)
-    def unit(x0, x1, z0, z1, face, corner=False, pans=False):
-        # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395)
-        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(TOP - WT), z1 - 1)
+    def unit(x0, x1, z0, z1, face, corner=False, pans=False, top=None):
+        # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395); top: where
+        # the carcass stops (the sink unit's under the bowls, 17 Dec 2026: its top read as the bowls' floor 4 down)
+        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
         # N198: a kickboard over the legs, set back 5 (the units on legs before)
@@ -1356,7 +1357,9 @@ def kitchen(o):
                 if kind == "dishwasher":
                     front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3)
                 continue
-            unit(x0, x1, z0, z1, face, corner=kind == "corner")
+            sk = K["sink"]
+            unit(x0, x1, z0, z1, face, corner=kind == "corner",
+                 top=TOP - sk["deep"] - 1.5 if run == "north" and x0 < sk["bowls"][-1][1] and sk["bowls"][0][0] < x1 else None)
     # the worktops (black speckled) and the sink
     o.item("kitchen.worktop", "The worktops and sink", "kitchen", src="client's photos + E", data=("KITCHEN", "sink"), axis="x")
     SK = K["sink"]; (fx0, fx1), (bz0, bz1), bd = SK["x"], SK["bowl_z"], SK["deep"]
@@ -1369,21 +1372,32 @@ def kitchen(o):
     o.box("worktop", 0, Y(TOP - WT), BACK, DEEP + 2, Y(TOP), 36.2)
     o.box("worktop", 0, Y(TOP - WT), 36.2 - DEEP - 2, 135, Y(TOP), 36.2)
     # the client (16 Dec 2026): "add my real double sink to the kitchen with the drainer and spray nozzle adjustable tap": an inset
-    # stainless sink, two bowls over the sink unit where the sink was, its ribbed drainer over the washer (the photo's dish rack), the
-    # flange round them on the worktop
-    o.box("steel", fx0, Y(TOP), BACK + bz0 - 4, b1a, Y(TOP + 0.4), BACK + bz1 + 4)                  # the flange: the end, the back, the front
-    o.box("steel", b1a, Y(TOP), BACK + bz0 - 4, b2b, Y(TOP + 0.4), BACK + bz0)
-    o.box("steel", b1a, Y(TOP), BACK + bz1, b2b, Y(TOP + 0.4), BACK + bz1 + 4)
-    o.box("steel", b1b, Y(TOP - bd), BACK + bz0, b2a, Y(TOP + 0.4), BACK + bz1)                      # the bridge between the bowls
-    for xa, xb in SK["bowls"]:                                     # each bowl: its sides, its floor, the plug
-        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xa + 0.6, Y(TOP), BACK + bz1)
-        o.box("steel", xb - 0.6, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz1)
-        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz0 + 0.6)
-        o.box("steel", xa, Y(TOP - bd), BACK + bz1 - 0.6, xb, Y(TOP), BACK + bz1)
-        o.box("steel_dark", xa + 0.6, Y(TOP - bd), BACK + bz0 + 0.6, xb - 0.6, Y(TOP - bd + 0.4), BACK + bz1 - 0.6)
-        o.lathe("chrome", (xa + xb) / 2, Y(TOP - bd + 0.4), BACK + (bz0 + bz1) / 2, [(0, 0), (4.2, 0), (4.2, 0.2), (0, 0.3)])
-        o.lathe("steel_dark", (xa + xb) / 2, Y(TOP - bd + 0.5), BACK + (bz0 + bz1) / 2, [(0, 0), (2.4, 0), (2.4, 0.15), (0, 0.15)])
-    o.box("steel", b2b, Y(TOP), BACK + bz0 - 4, fx1, Y(TOP + 0.6), BACK + bz1 + 4)                  # the drainer, its ribs running to the bowl
+    # stainless sink, its ribbed drainer over the washer (the photo's dish rack), the flange round them on the worktop; 17 Dec 2026:
+    # "make left hand side sink half size. make sure both sinks visibly have a water bowl i can see": a 1.5-bowl sink, each bowl 18
+    # deep in satin steel, rounded inside corners, its floor falling to the waste, a darker floor so the depth reads
+    o.box("sink", fx0, Y(TOP), BACK + bz0 - 4, b1a, Y(TOP + 0.4), BACK + bz1 + 4)                   # the flange: the end, the back, the front
+    o.box("sink", b1a, Y(TOP), BACK + bz0 - 4, b2b, Y(TOP + 0.4), BACK + bz0)
+    o.box("sink", b1a, Y(TOP), BACK + bz1, b2b, Y(TOP + 0.4), BACK + bz1 + 4)
+    o.box("sink", b1b, Y(TOP - bd), BACK + bz0, b2a, Y(TOP + 0.4), BACK + bz1)                       # the bridge between the bowls
+    for xa, xb in SK["bowls"]:                                     # each bowl: its rim, its sides, rounded corners, its floor, the waste
+        za, zb, R = BACK + bz0, BACK + bz1, 3.0
+        for (x0_, x1_, z0_, z1_) in ((xa - 0.5, xb + 0.5, za - 0.5, za), (xa - 0.5, xb + 0.5, zb, zb + 0.5),
+                                     (xa - 0.5, xa, za, zb), (xb, xb + 0.5, za, zb)):
+            o.box("chrome", x0_, Y(TOP + 0.4), z0_, x1_, Y(TOP + 0.7), z1_)                      # the rolled rim, catching the light
+        o.box("sink_bowl", xa, Y(TOP - bd), za, xa + 0.6, Y(TOP), zb)
+        o.box("sink_bowl", xb - 0.6, Y(TOP - bd), za, xb, Y(TOP), zb)
+        o.box("sink_bowl", xa, Y(TOP - bd), za, xb, Y(TOP), za + 0.6)
+        o.box("sink_bowl", xa, Y(TOP - bd), zb - 0.6, xb, Y(TOP), zb)
+        for cx_, cz_, sx_, sz_ in ((xa, za, 1, 1), (xb, za, -1, 1), (xa, zb, 1, -1), (xb, zb, -1, -1)):   # the corners' radius
+            o.prism("sink_bowl", "y", Y(TOP - bd), Y(TOP), [(cx_ + sx_ * 0.6, cz_ + sz_ * 0.6), (cx_ + sx_ * R, cz_ + sz_ * 0.6),
+                    (cx_ + sx_ * (0.6 + (R - 0.6) * 0.3), cz_ + sz_ * (0.6 + (R - 0.6) * 0.3)), (cx_ + sx_ * 0.6, cz_ + sz_ * R)])
+        o.box("sink_floor", xa + 0.6, Y(TOP - bd), za + 0.6, xb - 0.6, Y(TOP - bd + 0.4), zb - 0.6)
+        wx, wz = (xa + xb) / 2, (za + zb) / 2
+        o.lathe("sink_floor", wx, Y(TOP - bd + 0.4), wz, [(0, 0), (1, 0), (1, 0.6), (0, 0.15)], (xb - xa) / 2 - 1.2, (zb - za) / 2 - 1.2)   # the fall to the waste
+        o.lathe("chrome", wx, Y(TOP - bd + 0.4), wz, [(0, 0), (4.2, 0), (4.2, 0.25), (0, 0.35)])
+        o.lathe("steel_dark", wx, Y(TOP - bd + 0.55), wz, [(0, 0), (2.4, 0), (2.4, 0.15), (0, 0.15)])
+        o.box("steel_dark", wx - 2.5, Y(TOP - 4.5), za + 0.6, wx + 2.5, Y(TOP - 3.5), za + 0.7)   # the overflow slot on the back wall
+    o.box("sink", b2b, Y(TOP), BACK + bz0 - 4, fx1, Y(TOP + 0.6), BACK + bz1 + 4)                   # the drainer, its ribs running to the bowl
     for k in range(7):
         zr = BACK + bz0 + 3 + k * (bz1 - bz0 - 6) / 6
         o.box("steel_dark", b2b + 3, Y(TOP + 0.6), zr - 0.4, fx1 - 4, Y(TOP + 0.75), zr + 0.4)
@@ -3534,7 +3548,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
-    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
+    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
     "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
