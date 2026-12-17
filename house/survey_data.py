@@ -667,6 +667,20 @@ BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0,
                  wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
                  src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
+# N464 (the client, 17 Dec 2026: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans
+# for now but make it an option"): wall storage on each room's Designs card, nothing as the plan. Placed on walls the plan leaves bare:
+# bedroom 2's side wall past the slope (the roof is 220 up at z -160) and the landing wall over the radiator (clear of the panel, the
+# switch); bedroom 1's wall facing the bed's foot (39 to the foot: shallow and high only) and over its door; the hall over the bench (coats
+# clear of the lamp), over the living room's door (clear of the light bar) and on the corridor's wall past the living room door's swing.
+WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-140.0, 40.0), y=(170.0, 230.0), d=37.0, n=3),
+                           peg=dict(z=(-112.0, -36.0), y=(130.0, 186.0)), ledge=dict(z=(-112.0, -36.0), ys=(140.0, 175.0), d=20.0, t=2.5)),
+                 master=dict(x=251.0, door_x=270.0, shelf=dict(z=(290.0, 470.0), ys=(140.0, 175.0), d=20.0, t=2.5),
+                             peg=dict(z=(285.0, 475.0), y=160.0, n=9, shelf=14.0),
+                             over=dict(z=(147.0, 265.0), y=211.0, d=25.0, t=2.5), cup=dict(z=(147.0, 265.0), y=(210.0, 234.0), d=30.0)),
+                 hall=dict(hooks=dict(z=(300.0, 365.0), y=175.0, d=25.0, t=2.5, hook_y=160.0, n=5), cab=dict(z=(300.0, 365.0), y=(170.0, 210.0), d=30.0),
+                           over=dict(x=(306.0, 376.0), y=211.0, d=20.0, t=2.5), cup=dict(x=(306.0, 376.0), y=(208.0, 232.0), d=22.0),
+                           ledges=dict(z=(115.0, 265.0), ys=(125.0, 165.0), d=10.0), slim=dict(z=(115.0, 265.0), y=(120.0, 180.0), d=15.0, n=3)),
+                 src="client (17 Dec 2026: more wall storage ideas, as options) + ikea.com (METOD wall cabinet 60 × 37 × 60, SKÅDIS 76 × 56) + E")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the

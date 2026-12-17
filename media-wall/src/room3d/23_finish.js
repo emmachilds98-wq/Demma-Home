@@ -621,11 +621,13 @@ const SLOTS = [
   { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
-  { n: 111, to: 114, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
-  { n: 120, to: 122, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
+  { n: 111, to: 116, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
+  { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
     ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
   { n: 130, to: 133, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
     ups: (r, o, add) => { if (r === "landing") koptUps(add, "landing"); } },
+  { n: 140, to: 142, name: "the hall's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N464
+    ups: (r, o, add) => { if (r === "hall") koptUps(add, "hall"); } },
   { n: 107, name: "the mini fridge", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(), ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];   // N405
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
@@ -875,8 +877,9 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 92) return kitCard();   // N224
   if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
   if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
-  if (slot >= 110 && slot <= 114 && room === "master") return bedOptCard();   // N410: bedroom 1's
-  if (slot >= 120 && slot <= 122 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
+  if (slot >= 110 && slot <= 116 && room === "master") return bedOptCard();   // N410: bedroom 1's
+  if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
+  if (slot >= 140 && slot <= 142 && room === "hall") return bedOptCard("hall");   // N464: the hall's
   if (slot >= 130 && slot <= 133 && room === "landing") return bedOptCard("landing");   // N470: the landing's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
