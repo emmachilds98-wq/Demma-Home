@@ -548,6 +548,11 @@ def first_walls(o, rs, ds, y0, y1):
         l0, l1, a0, a1 = (z0, z1, x0, x1) if axis == "x" else (x0, x1, z0, z1)
         for seg in _split_dormer(fl, axis, a0, a1):
             top = min(y1, _wall_top(axis, seg, l0, l1))
+            # 17 Dec, Emma: the bathroom's and the office's doors have an internal window "above the door frame to the ceiling with
+            # a door frame edge": no wall over those two (the 16 Dec hole was in the old walls, which the first floor doesn't use)
+            if k == 2 and any(d["id"] in FANLIGHT_DOORS and d["axis"] == axis and seg[0] - 1 <= d["a"] and d["b"] <= seg[1] + 1
+                              and l0 - 0.1 <= d["line"] <= l1 + 0.1 for d in ds):
+                continue
             for ya, yb in ((y0 - SLAB, head), (head, top)) if k == 1 else ((head, top),):
                 if yb - ya > 0.2:
                     wall(o, "paint", axis, l0, l1, seg[0], seg[1], ya, yb)
@@ -565,7 +570,31 @@ def first_walls(o, rs, ds, y0, y1):
         for low, u in ((True, l0 - 5), (False, l1 + 5)):
             _door_face(o, d, d["axis"], l0, l1, low, y0, D.HEAD_CAP.get(d["id"]) == rid(u))
         _door_lining(o, d, d["axis"], l0, l1, y0)
+        if d["id"] in FANLIGHT_DOORS:
+            _fanlight(o, d, d["axis"], l0, l1, y0, y1)
     o.end()
+
+
+def _fanlight(o, d, axis, l0, l1, y0, y1):
+    """The internal window over a door (the bathroom's, the office's): glazed from the door's head to the ceiling, the lining and the
+    architrave's legs running on up to the ceiling, a transom on the door's head, a lining under the ceiling (the landing photos)."""
+    o.end()
+    o.item("landing.fanlights", "The internal windows over the doors", "landing", kind="fitting", src="client v78, 17 Dec + E", data=("LANDING", "fanlight"), measure=False)
+    fa, fb = D.LANDING["fanlight"]
+    put = (lambda m, xa, ya, xb, yb, za, zb: o.box(m, xa, ya, za, xb, yb, zb)) if axis == "x" else \
+        (lambda m, xa, ya, xb, yb, za, zb: o.box(m, za, ya, xa, zb, yb, xb))
+    h, g0, g1, c = y0 + D.DOOR_H, y0 + fa, y0 + fb, y1
+    mid = (l0 + l1) / 2
+    put("glass", d["a"], g0, d["b"], g1, mid - 0.3, mid + 0.3)                       # the pane, in the middle of the wall
+    put("woodwork", d["a"], h, d["a"] + 0.6, c, l0, l1); put("woodwork", d["b"] - 0.6, h, d["b"], c, l0, l1)   # the lining, on up
+    put("woodwork", d["a"] + 0.6, h, d["b"] - 0.6, g0, l0, l1)                      # the transom over the door
+    put("woodwork", d["a"] + 0.6, g1, d["b"] - 0.6, c, l0, l1)                      # the head lining under the ceiling
+    for zf in (l0 - 1.2, l1):                                                       # the architrave's legs on both faces, to the ceiling
+        put("woodwork", d["a"] - 6, h + 6, d["a"] + 0.8, c, zf, zf + 1.2); put("woodwork", d["b"] - 0.8, h + 6, d["b"] + 6, c, zf, zf + 1.2)
+        put("woodwork", d["a"] + 0.8, g1 - 0.8, d["b"] - 0.8, c, zf, zf + 1.2)       # a thin top under the ceiling
+    for zz in (mid - 1.6, mid + 0.6):                                               # the glazing beads round the pane
+        put("woodwork", d["a"] + 0.6, g0, d["a"] + 1.6, g1, zz, zz + 1); put("woodwork", d["b"] - 1.6, g0, d["b"] - 0.6, g1, zz, zz + 1)
+        put("woodwork", d["a"] + 0.6, g0, d["b"] - 0.6, g0 + 1, zz, zz + 1); put("woodwork", d["a"] + 0.6, g1 - 1, d["b"] - 0.6, g1, zz, zz + 1)
 
 
 def _covers(spans, a0, a1):
@@ -3497,16 +3526,7 @@ def landing(o):
     o.box("gap", hx[0], yc - 1.6, hz[0], hx[1], yc - 1.5, hz[1])
     o.item("landing.smoke", "The smoke alarm", "landing", kind="fitting", src="E", measure=False)
     o.box("upvc", 330, yc - 4, 60, 342, yc - 0.3, 72)                                          # the smoke alarm
-    o.item("landing.fanlights", "The fanlights over the doors", "landing", kind="fitting", src="client v78 + E", data=("LANDING", "fanlight"), measure=False)
-    fa, fb = L["fanlight"]
-    rs = {r["id"]: r for r in rooms("first")}
-    # the bathroom door's fanlight; v78, the client: "the bedroom 3 also has the same window above the door that the bathroom has"
-    for did, faces in (("bath_door", ((rs["landing"]["z0"] - 0.1, rs["landing"]["z0"] + 0.4), (rs["bathroom"]["z1"] - 0.4, rs["bathroom"]["z1"] + 0.1))),
-                       ("bed3_door", ((rs["landing"]["z1"] - 0.4, rs["landing"]["z1"] + 0.1), (rs["bed3"]["z0"] - 0.1, rs["bed3"]["z0"] + 0.4)))):
-        d = next(d_ for d_ in doors("first") if d_["id"] == did)
-        for za_, zb_ in faces:
-            o.box("glass", d["a"], y + fa, za_, d["b"], y + fb, zb_)                          # in the wall's opening (walls_for)
-            o.box("woodwork", d["a"] - 6, y + fb, za_ - 0.4, d["b"] + 6, y + fb + 5, zb_ + 0.4)
+    # the fanlights' glass and frames are drawn with the walls (first_walls → _fanlight)
 
 
 def pendants(o, floor):
