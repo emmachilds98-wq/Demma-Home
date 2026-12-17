@@ -104,3 +104,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.95** (17 Dec 2026): The landing's designs: a long mirror at the top of the stairs, prints or a peg rail, a gallery up the stairs; the olive Phuket shade on the landing light
 - **V5.96** (17 Dec 2026): Bathroom: the door stops on the bath where yours does, the wall by it back in line, and the vent's boxing across the bathroom and on through bedroom 2
 - **V5.97** (17 Dec 2026): Wall storage ideas to pick in bedroom 1, bedroom 2 and the hall, your plans kept as they are
+- **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
