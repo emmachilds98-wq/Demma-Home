@@ -286,3 +286,10 @@ Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing strai
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
+
+## 60. Bedroom 2's leather bed lifts, the monitor's stand, the wall's slot (17 Dec 2026)
+Emma, 17 Dec: "bedroom 2's original bed should be able to lift from the end up to view the storage, move the lava lamp rpg when we put this design in too, put the monitor in that room on a stand too. fix the gap in the wall shown in the pic too"; "bedroom 2 bed covers could be improved too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N456 | **Her leather bed lifts, and the rest.** The ottoman's lid (rim, mattress, bedding) lifts 50° from the foot (its card: Lift the bed), four boxes and a spare duvet inside; the bedding as the master's (lofty duvet turned down, draped, a throw, plump pillows). With a bed layout the lava lamp moves out from under it. The monitor on a stand (a foot and a neck). The slot between the desk's end and the closed-off corner filled | `model.py`, `survey_data.py`, `19_controls.js`, `16_cards.js`, `22_kitopts.js`, `08_house_catalogue.js` | | Done |

@@ -652,7 +652,7 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 #   foot 30 behind the desk chair (tight: the chair tucks in).
 # More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
 # boxes, or a white cupboard 30 deep.
-BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0),
+BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0, lift=50.0),
                  door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
                  wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),

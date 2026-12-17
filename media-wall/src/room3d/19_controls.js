@@ -96,14 +96,15 @@ function wholeRoom() {
   setView(R.HOUSE ? "house" : "room"); qs("#r3d-home")?.classList.remove("lost");
 }
 /* v68, the client: the lift-up bed: Lift the bed raises the ottoman's lid from the foot on its struts (the four boxes inside), again lowers it */
-function liftBed(on) {
-  const P = HPARTS.bed_lift; if (!P) return;
+function liftBed(on, k = "bed_lift") {   // N450: bedroom 2's leather bed too (bed2_lift_door, bed2_lift_wall)
+  const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
   if (GS.actId === "hbed") renderAct();                             // the card follows (where the lid is going)
 }
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
-  if (P.axis === "y") P.g.rotation.y = -t * P.angle * Math.PI / 180; else P.g.rotation.z = -t * P.angle * Math.PI / 180;
+  const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
+  if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
   for (const K of P.kids || []) partPose(K, t);
 }
@@ -269,7 +270,8 @@ root.addEventListener("click", e => {
   if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
   if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
-  if (d.hbed) { liftBed(d.hbed === "up"); return; }                          // the bed's card
+  if (d.hbed) { liftBed(d.hbed === "up"); return; }
+  if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
   if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }
   if (d.walk) { if (e.detail === 0) walk(d.walk); return; }   // a pointer moves on pointerdown (held, it repeats); Enter or Space here
