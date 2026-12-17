@@ -88,3 +88,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.80** (17 Dec 2026): Switch sofas from any sofa's card; the grey's tray and arm storage open together; a neutral grey
 - **V5.81** (17 Dec 2026): The office's L desk in the garage's back corner, with shelving, a pegboard and ceiling racks, each movable
 - **V5.82** (17 Dec 2026): The grey sofa's ottoman and arm show their storage space; its tray swings out sideways
+- **V5.83** (17 Dec 2026): The kitchen sink: the left bowl half size, both bowls deep and easy to see, satin steel
