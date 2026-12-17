@@ -344,6 +344,12 @@ wall as I put in the plans." Photo: `media-wall/inputs/photo_bedroom2_25oct.jpg`
   N390 (13 Dec, the client: "improve the design but keep the carpet the original grey", the choices ours): walls warm stone with the
   slopes, the window wall deep teal, 2700 K bulbs; oak slat acoustic panels on the front wall behind the chair-bed (in place of the two
   panels there); the three reflection panels teal; the L desk in oak; the chair-bed charcoal. The grey carpet stays.
+  N450 (17 Dec, the client: "add option to put the original black leather double storage bed back into bedroom 2 ... keeping what we
+  can in the room other than the chair ... recommend other layouts and add more storage"): her bed (black faux leather, tall padded
+  headboard, lift-up ottoman; E 144 × 195, 105 high, to measure) as an option on the room's Designs card, the music room still the plan.
+  By the door: head to the side wall, long side on the front wall, the foot at the door's swing (195 is the most for the door to open fully);
+  the amp beside the Kallax, the guitars on wall hooks. Head to the front wall: 51 off the side wall, the guitars' stand beside it, 32
+  behind the desk chair. Storage: the Kallax all drawers or doors on top; an oak shelf or a cupboard over the door.
 
 ## The master bedroom (the client's photo, 25 Oct 2026: `media-wall/inputs/photo_master_bed_25oct.jpg`)
 

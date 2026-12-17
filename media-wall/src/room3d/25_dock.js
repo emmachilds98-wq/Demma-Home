@@ -33,9 +33,11 @@ function dockAt(room) {   // where + a piece goes: by you, in the room (Add a pi
 }
 const dockMid = () => [stage.clientWidth / 2, stage.clientHeight * 0.3];
 function dockOpen(id) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); if (GS.actId === id) { closeAct(); return; } openAct(id, dockMid()); }
+const HERE_DESIGNS = { kitchen: "fin:kitchen:100", master: "fin:master:110", bed2: "fin:bed2:120", bed3: "fin:bed3:107" };
 function hereCard(room) {   // [title, how it is now, buttons]: a room's card from the dock
   if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room), ds = DS();
   return [roomName(room), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "The plan's", [
+    ...(HERE_DESIGNS[room] ? [btn("Designs", { actopen: HERE_DESIGNS[room] })] : []),   // N450: a room's layouts and options, first
     ...(typeof ixRoom === "function" && ixRoom() === room ? [btn("Ideas", { hereix: room })] : []),
     ...(ds ? [btn("Add a piece", { hadd: room })] : []), btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
     ...(ds ? [btn("Your own piece", { hownadd: room })] : []),

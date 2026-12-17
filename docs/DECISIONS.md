@@ -87,6 +87,8 @@ take one out (to `docs/HISTORY.md`) when they change their mind.
 - **The whole house in time** (24 Oct 2026): every room modelled from their photos and words; the living room's measured sizes rule.
 - **Bedroom 2 is the music room** (25 Oct 2026): "bedroom 2 music room confirmed"; "you can remove everything from the bedroom 2 in order
   to make the best possible music room"; a double bed fits in front of the door with the door fully open, the Kallax drawers across the alcove.
+- **Her black leather storage bed is an option in bedroom 2** (17 Dec 2026): "add option to put the original black leather double storage
+  bed back into bedroom 2 ... other than the chair. make it easy to switch between designs": the chair-bed goes when it's picked; the music room stays the plan.
 - **The office keeps its two setups side by side** on a straight oak desk, the overhead shelf stays (25 Oct 2026); its door is a white
   bifold; the tall cupboard goes ("we will not be keeping it", v69).
 - **The master bedroom**: the pine bed "in the middle facing the door"; two 1 m wardrobes in the alcove (25 Oct 2026); only "solutions that

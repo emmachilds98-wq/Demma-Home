@@ -56,6 +56,10 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **Bedroom 2's designs (N450, 17 Dec 2026):** Designs card `fin:bed2:120` (also first on the room's card from the dock, as the kitchen's,
+  bedroom 1's and the office's): Layout (music room · her leather bed by the door · her bed head to the front wall), the Kallax (as now ·
+  all drawers · doors on top), over the door (nothing · oak shelf · cupboard). Pieces `kopt.bed2.*` (`model.bed2_options`, `BED2_OPTS`);
+  Measure rows for her bed's length and width.
 - **Bedroom 2's fixes (N411, 16 Dec 2026):** the closed-off corner by the window in the room's paint (was the eaves' white); the dormer side's plaster down to the slope's underside and, by the alcove, to the floor (no white strip or dark slot); the panel over the desk's end gone; the riser, monitors and screen 20 cm off the window (`MUSIC pull`).
 - **Bedroom 2's design (N390, 13 Dec 2026):** the music room in warm stone with a deep teal window wall, an oak slat acoustic wall
   behind the chair-bed, teal panels, an oak L desk; grey carpet kept. A plan colour changed in `plan_finishes.json` (with its `old`) reaches
