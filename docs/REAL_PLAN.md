@@ -315,3 +315,10 @@ Emma, 17 Dec: "bathroom sticks out causing wall issues, my actual bathroom door 
 |---|---|---|---|---|
 | N475 | **The bathroom's front wall back, its door stops on the bath.** The wall 2.2 back (its room side on the stairwell's edge, -41), so the door stops where its edge meets the bath's end, about 76° (was 84°, 15 off the wall behind it). Bedroom 2's frame now 5 off the corner. | survey_data, model, check_model | — | Done |
 | N476 | **The vent's boxing.** A 40 wide box across the bathroom at the dormer's front edge (underside 219, sides splayed up), on through bedroom 2; the ceiling full height either side (the low dormer ceiling over the bath and toilet gone). Width E. | survey_data (VENT), model | her tape on its width | Done |
+
+## 65. Wall storage ideas as options (17 Dec 2026)
+Emma, 17 Dec: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans for now but make it an option view these designs like the bedroom 2 bed"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N464 | **Wall storage on the Designs cards, nothing the plan.** Bedroom 2: side wall (a high oak shelf at 198 past the slope · three METOD wall cupboards), over the radiator (a SKÅDIS pegboard · two oak shelves). Bedroom 1: facing the bed (two oak shelves · a peg rail with a shelf, shallow: 39 to the bed's foot), over the door (an oak shelf · a cupboard). The hall gets a Designs card (`fin:hall:140`): over the bench (shelf and coat hooks · a wall cabinet), over the living room door (a shelf · a cupboard), the corridor wall past the door's swing (picture ledges · a slim cabinet). Slots 115-116, 123-124, 140-142; `kopt.bed1.facing/door.*`, `kopt.bed2.side/rad.*`, `kopt.hall.*` | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | | Done |
