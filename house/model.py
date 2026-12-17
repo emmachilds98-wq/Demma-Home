@@ -3067,7 +3067,7 @@ def radiators(o, floor):
     R, y = D.RADIATORS, FLOOR_Y[floor]
     rs = {r["id"]: r for r in rooms(floor)}
     if floor == "lower":
-        want = (("wc", "The WC radiator", "wc", WIDTH - 0.5, -1),)
+        want = (("wc", "The WC radiator", "wc", rs["wc"]["x0"], 1),)   # N447: off the door's swing, on the basin's wall
     elif floor == "first":   # 27 Nov: none at the top of the stairs; one low at the back of the boiler cupboard
         want = (("master", "The master's radiator", "master", FRONT - 3, -1), ("bed2", "Bedroom 2's radiator", "bed2", rs["bed2"]["x1"], -1),
                 ("airing", "The boiler cupboard radiator", "airing", rs["airing"]["x0"], 1),
