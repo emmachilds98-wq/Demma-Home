@@ -293,3 +293,25 @@ Emma, 17 Dec: "fix the main bedroom bedding also, some clipping on the colours"
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N461 | **The throw rides the duvet.** The duvet's top lofts and folds (up to ~6 cm, clothBox) but the throw across its foot was a flat box at the duvet's line, so the white duvet showed through the throw's colour in patches, and its sides pushed through the throw's hanging edges. A cloth laid on a duvet now takes the duvet's own move at the nearest point of it (a hair proud), so it follows the folds over the top and down the sides | `20_4_house_build.js` | | Done |
+
+## 62. Bedroom 2's leather bed lifts, the monitor's stand, the wall's slot (17 Dec 2026)
+Emma, 17 Dec: "bedroom 2's original bed should be able to lift from the end up to view the storage, move the lava lamp rpg when we put this design in too, put the monitor in that room on a stand too. fix the gap in the wall shown in the pic too"; "bedroom 2 bed covers could be improved too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N456 | **Her leather bed lifts, and the rest.** The ottoman's lid (rim, mattress, bedding) lifts 50° from the foot (its card: Lift the bed), four boxes and a spare duvet inside; the bedding as the master's (lofty duvet turned down, draped, a throw, plump pillows). With a bed layout the lava lamp moves out from under it. The monitor on a stand (a foot and a neck). The slot between the desk's end and the closed-off corner filled | `model.py`, `survey_data.py`, `19_controls.js`, `16_cards.js`, `22_kitopts.js`, `08_house_catalogue.js` | | Done |
+
+## 63. The top floor's landing and stair walls (17 Dec 2026)
+Emma, 17 Dec: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well hole in the empty wall next to the bathroom"; "keep original plans for now but make it an option"; "Green Phuket dunelm shade in top floor hallway too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N470 | **The landing's Designs card** `fin:landing:130` (slots 130-133, `kopt.landing.*`, `LANDING_OPTS`): the mirror (none · IKEA NISSEDAL 40 × 150 white or black, on the stair wall at the top, the right coming up, its foot 40 up); the wall ahead (nothing · oak peg rail and shelf · a 50 × 70 print); up the stairs (nothing · four RÖDALM 30 × 40 stepped with the flight · three MOSSLANDA ledges); over the stairwell (nothing · a 50 × 70 · three 21 × 30). The landing's pendant now her olive Phuket shade (plan) | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `25_dock.js`, `fit.py` | | Done |
+
+## 64. The bathroom's door, front wall and vent boxing (17 Dec 2026)
+Emma, 17 Dec: "bathroom sticks out causing wall issues, my actual bathroom door doesnt open all the way because of my bath, which might be the issue" (a picture from above, a red line where her door stops), and "the air vent ceiling boxes in bathroom are shaped slightly different coming across the room close the door leaving full height ceiling either side ... It links the same in bedroom 2" (two photos).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N475 | **The bathroom's front wall back, its door stops on the bath.** The wall 2.2 back (its room side on the stairwell's edge, -41), so the door stops where its edge meets the bath's end, about 76° (was 84°, 15 off the wall behind it). Bedroom 2's frame now 5 off the corner. | survey_data, model, check_model | — | Done |
+| N476 | **The vent's boxing.** A 40 wide box across the bathroom at the dormer's front edge (underside 219, sides splayed up), on through bedroom 2; the ceiling full height either side (the low dormer ceiling over the bath and toilet gone). Width E. | survey_data (VENT), model | her tape on its width | Done |

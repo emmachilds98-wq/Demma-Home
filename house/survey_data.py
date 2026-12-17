@@ -333,6 +333,12 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 # the bath the dormer's ceiling is that low, just over the window's frame (beam_y: the roof's pitch from slope_y0 meets the dormer's front
 # at 219, 9 over the window's head, as the photo). The mirror over the basin with its light bar on top (E, the photo).
 
+# the client (17 Dec 2026, two photos looking up): "the air vent ceiling boxes in bathroom are shaped slightly different coming across
+# the room close the door leaving full height ceiling either side ... It links the same in bedroom 2": not a low dormer ceiling over
+# the bath and toilet but a boxed run across both rooms at the dormer's front edge (its underside beam_y, as the photo from the door),
+# its sides splayed up to the ceiling, the ceiling full height either side. Width and splay E (Measure: bath_vent).
+VENT = dict(w=40.0, splay=8.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
+
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in
 # (the plan's maroon mark), four white tiles over it, the roll holder; white pipes; laminate. Sizes E (standard).
@@ -396,6 +402,7 @@ PENDANTS = {"hall": (345.0, 355.0), "landing": (378.0, 138.0), "bed3": (372.0, 4
 # drum shade in the bedrooms, a flush glass dome on the lower landing (PENDANT_STYLE); the master dressed (MASTER_DRESS: E, options later)
 PENDANTS.update({"master": (110.0, 300.0), "bed2": (175.0, -150.0), "lower_landing": (421.0, -84.0)})
 PENDANT_STYLE = {"master": "drum", "bed2": "drum", "lower_landing": "flush", "hall": "bar"}
+PENDANT_STYLE["landing"] = "phuket"   # the client, 17 Dec 2026: "Green Phuket dunelm shade in top floor hallway too" (her photo)
 # N348, the client, 2 Dec: the black Annuschka ceiling light (QAZQA, 150.8 long, LED, three-step dimmable, adjustable) "in the entrance
 # hallway and configure its adjustment in how you think would be best": on the hall's ceiling point (no new wiring), its middle step.
 # N349 (Emma, 2 Dec: "one end attached to the ceiling and it's one long extendable and adjustable bar that has a wire attaching it"): as
@@ -489,9 +496,9 @@ WALL_HALL = 303.5     # the hall's face of the wall to the garage (M: the living
 # needed. It also actually just houses towels and boxes for stuff no boiler": the cupboard 60 (58.5-118.5, a 48 door), so the bathroom
 # end (its wall, door and the box over the stairs, in one line) 18.2 back: the landing's end z -32.5, the bathroom about 1.8 x 2.7;
 # bedroom 2's door with it, still in the corner; the master's door and its gaps as they were. Bedroom 2's door's nook gone (BED2_1 None).
-FIT = {"first": {"bathroom": dict(x1=382.0, z1=-38.8), "bed2": dict(z1=79.5), "airing": dict(x0=202.0, z0=58.5, z1=143.5), "master": dict(x1=202.0, z0=85.5),
+FIT = {"first": {"bathroom": dict(x1=382.0, z1=-41.0), "bed2": dict(z1=79.5), "airing": dict(x0=202.0, z0=58.5, z1=143.5), "master": dict(x1=202.0, z0=85.5),
                  "master_b": dict(x0=202.0, z0=149.5, z1=268.1), "bed3": dict(x0=263.7),
-                 "landing": dict(x1=382.0, z0=-32.5), "first_stairs": dict(x0=382.0, z0=-41.0, z1=196.0), "landing_top": dict(x0=382.0, z0=196.0)},
+                 "landing": dict(x1=382.0, z0=-34.7), "first_stairs": dict(x0=382.0, z0=-41.0, z1=196.0), "landing_top": dict(x0=382.0, z0=196.0)},
                  # the client: "bannister could be moved over slightly too. the stairwell is wider. another 10cm maybe": 10 wider (was 408)
                  # the client measured it: 85 wide (x 382), the banister's posts outside it (LANDING)
                  # the stairwell over the flight; v67 (the landing photos): open to the flight's top step (the plans read 170)
@@ -518,6 +525,7 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # 10cm gap, this is what causes the issue with the door hitting the sink": the frame (58 as the plan) against the outside
              # wall it hinges on, so its leaf's edge swings clear of the basin
              "wc_door": (408.9, 467.0)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
+# 17 Dec 2026: the bathroom's front wall 2.2 back leaves bedroom 2's frame 5 off its corner (the cupboard and the master's kept)
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -526,11 +534,10 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
 # each hangs: its hinge's end (a: the smaller x or z, as the levers were drawn, unless a photo says), the side it opens to (its own room
 # unless given), how far it opens (deg) and whether it starts open. The client: "the bathroom door doesnt open all the way, most of the way
 # but hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door" (the photo from its door: hinged on the
-# bath's side): it stops at BATH_DOOR_GAP from the wall behind it (its angle from that, model.bath_door_deg); the bath reaches it (BATH).
+# bath's side): it stops on the bath's end (model.bath_door_deg; was 15 off the wall behind it, until her red line of 17 Dec) (BATH).
 # The bin cupboards (the client): "open from the outside side, so doorhandle on left on left door and right on the right door": hinged at
 # the house end, the handle at the street end, opening into the porch. The front door into the hall, its lever at the a end (V1.47: the
 # client, and photo_hall_to_front_door_30oct: on the left from inside; it was drawn at the b end, mirrored).
-BATH_DOOR_GAP = 15.0
 # the client (our plan of the lower floor, wall D): "wall d moved back in line with the wall on its upper left" (the store's back wall
 # in line with the one past the flight's top step), "i am able to fit a washer dryer in this corner and still open the store door"
 STORE_TO_STAIRS = True
@@ -547,7 +554,10 @@ DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", 
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
 HEAD_CAP = {"bed2_door": "landing"}
-FIT_DOOR_LINE = {"bath_door": -35.65}                # in the bathroom's front wall, in line with the box's front (between -38.8 and -32.5)
+# the client (17 Dec 2026, a picture from above, a red line where her door stops on the bath): "bathroom sticks out causing wall issues,
+# my actual bathroom door doesnt open all the way because of my bath, which might be the issue": the bathroom's front wall 2.2 back, its
+# room side on the stairwell's edge (-41), so the door stops on the bath's end about 74° open, as her line (was 84°, 15 behind it)
+FIT_DOOR_LINE = {"bath_door": -37.85}                # in the bathroom's front wall (between -41.0 and -34.7)
 # the client (two photos: the bathroom end from the stairs, and up the flight): "the bathroom is still wrong. It comes out slightly
 # above the stairs and is joined to the wall with the bannister and you can see the bedroom 2 door right there"; earlier "it goes back in
 # the stairwell to make the headspace as you walk up". The photo from the stairs shows the short wall by the bathroom door (the
@@ -582,7 +592,7 @@ SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's s
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
 # switch on the wall by its door, a pull cord from the ceiling just inside on the right (walking in toward the back: the low-x side)
 NO_DOOR_SWITCH = {"bath_door", "wc_door"}
-PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-62.0, drop=125.0, src="client (where: their words; the cord's length E)"),
+PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64.2, drop=125.0, src="client (where: their words; the cord's length E)"),
               # the client: "light switch is a rope pull on the right as you walk in like this in lower bathroom" (their picture: just inside, by the kitchen wall)
               dict(id="wc", floor="lower", room="wc", x=384.0, z=-150.0, drop=125.0, src="client (where: their words and picture; the cord's length E)")]
 # the client: "the stairway switch is at the bottom of the stairs on the side wall on the left" (looking down the lower stairs to
@@ -655,11 +665,24 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 #   foot 30 behind the desk chair (tight: the chair tucks in).
 # More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
 # boxes, or a white cupboard 30 deep.
-BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0),
+BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0, lift=50.0),
                  door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
                  wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
                  src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
+# N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
+# large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
+# hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
+# flight's top and the wall ahead; the gallery stepped with the stairs (centres 150 over the nosings); the prints on the bathroom's wall
+# over the stairwell, at eye level from the landing. Sizes from the listings (fit.SOURCES landingpieces).
+LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)),          # IKEA NISSEDAL 40 x 150, its foot 40 up
+                    pegs=dict(y=160.0, n=5, shelf=dict(y=200.0, d=15.0, t=2.0), x=(390.0, 460.0)),   # a Shaker peg rail, a shelf over it
+                    ahead_print=dict(w=50.0, h=70.0, y=(110.0, 180.0)),                           # RÖDALM 50 x 70 on the wall ahead
+                    gallery=dict(w=30.0, h=40.0, z=(55.0, 95.0, 135.0, 175.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
+                    ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
+                    well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
+                    well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
+                    src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

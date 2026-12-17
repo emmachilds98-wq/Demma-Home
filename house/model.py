@@ -1020,11 +1020,12 @@ def roof(o):
             # line: the slope's white end showed as a strip along it) and, by the alcove, on down to the floor (the slot to the closed-off
             # corner's face showed the tiles' underside as a dark line by the desk's end)
             bz = D.BED2["block_z"]
-            o.prism("paint", "x", xi, xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
-                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only
+            o.prism("paint", "x", D.BED2["block_x"], xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
+                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + B["beam_y"]), (DORMER_BACK, yf + B["beam_y"]), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])
+            vz0 = vent_z()[0]; ys = yf + B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
+            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, ys), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
     # flat roof meets the slope
@@ -2403,17 +2404,22 @@ def music_guitars(o, G, y, hung=None):
                 o.box("black", gx - 2.5, b0 + 94, gz + sz, gx + 3, b0 + 97, gz + sz + 1)
 
 
-def leather_bed(o, x0, x1, z0, z1, y, head):
-    """N450: her black faux-leather ottoman double (survey_data.BED2_OPTS bed): a tall padded headboard, stitched in three bands, the base on
-    low feet with the lid's line round it, the mattress, a check duvet and two pillows. `head`: "x0" (on the side wall) or "z1" (the front)."""
+def leather_bed(o, x0, x1, z0, z1, y, head, part):
+    """N450: her black faux-leather ottoman double (survey_data.BED2_OPTS bed): a tall padded headboard stitched in three bands, the base on
+    low feet, hollow, four boxes and a folded spare duvet inside; the lid (its upholstered rim, the mattress and the bedding) lifts from
+    the foot on its struts, a part `part` (the viewer's Lift the bed). The bedding as the master's: a lofty duvet turned down at the
+    pillows, draped down the sides and over the foot, a throw across it, two plump pillows. `head`: "x0" (the side wall) or "z1" (the front)."""
     B = D.BED2_OPTS["bed"]
     if head == "x0":
-        def bx(m, u0, y0_, v0, u1, y1_, v1): o.box(m, x0 + u0, y + y0_, z0 + v0, x0 + u1, y + y1_, z0 + v1)
+        def mk(t):
+            return lambda m, u0, y0_, v0, u1, y1_, v1: t.box(m, x0 + min(u0, u1), y + y0_, z0 + min(v0, v1), x0 + max(u0, u1), y + y1_, z0 + max(v0, v1))
         L, W = x1 - x0, z1 - z0
     else:
-        def bx(m, u0, y0_, v0, u1, y1_, v1): o.box(m, x0 + v0, y + y0_, z1 - u1, x0 + v1, y + y1_, z1 - u0)
+        def mk(t):
+            return lambda m, u0, y0_, v0, u1, y1_, v1: t.box(m, x0 + min(v0, v1), y + y0_, z1 - max(u0, u1), x0 + max(v0, v1), y + y1_, z1 - min(u0, u1))
         L, W = z1 - z0, x1 - x0
-    h, hh, bh, mt = B["head"], B["head_h"], B["base_h"], B["mat"]
+    bx = mk(o)
+    h, hh, bh, mt, T = B["head"], B["head_h"], B["base_h"], B["mat"], 2.0
     bx("leather", 0, 0, 0, h - 2, hh, W)                                          # the headboard
     bx("leather", h - 2, bh + 4, 3, h, hh - 3, W - 3)                             # its padded face
     for k in (1, 2):
@@ -2421,12 +2427,38 @@ def leather_bed(o, x0, x1, z0, z1, y, head):
         bx("gap", h, yy - 0.3, 4, h + 0.3, yy + 0.3, W - 4)                       # the stitched bands
     for u, v in ((h + 3, 3), (h + 3, W - 7), (L - 7, 3), (L - 7, W - 7)):
         bx("black", u, 0, v, u + 4, 3, v + 4)                                     # its feet
-    bx("leather", h, 3, 0, L, bh, W)                                              # the ottoman base
-    bx("gap", h + 0.5, bh - 5, -0.3, L + 0.3, bh - 4.4, W + 0.3)                  # the lid's line, it lifts from the foot
-    bx("mattress", h + 2, bh, 3, L - 3, bh + mt, W - 3)
-    bx("check", h + 32, bh + mt, 1, L - 1, bh + mt + 6, W - 1)                    # the duvet
-    for v in (6, W / 2 + 2):
-        bx("pillow", h + 3, bh + mt, v, h + 33, bh + mt + 12, v + (W / 2 - 8))
+    yl = bh - 6                                                                   # where the lid sits on the base
+    bx("leather", h, 3, 0, L, 5, W)                                               # the ottoman: its floor, its four sides
+    bx("leather", h, 5, 0, L, yl, T); bx("leather", h, 5, W - T, L, yl, W)
+    bx("leather", L - T, 5, T, L, yl, W - T); bx("leather", h, 5, T, h + T, yl, W - T)
+    bw = (W - 2 * T - 12) / 2; bl = (L - h - 2 * T - 18) / 3
+    for i in range(2):                                                            # inside: four boxes, the spare duvet folded at the foot
+        for j in range(2):
+            u = h + T + 4 + i * (bl + 4); v = T + 4 + j * (bw + 4)
+            bx("storebox", u, 5, v, u + bl, 5 + min(20, yl - 7), v + bw)
+    bx("cloth6", h + T + 12 + 2 * (bl + 4), 5, T + 4, L - T - 3, 19, W - T - 4)
+    pv_u, pv_y = h, yl
+    if head == "x0":
+        lid_t = o.part(part, (x0 + pv_u, y + pv_y, (z0 + z1) / 2), "z", B["lift"])
+    else:
+        lid_t = o.part(part, ((x0 + x1) / 2, y + pv_y, z1 - pv_u), "x", B["lift"])
+    lb = mk(lid_t)
+    lb("leather", h, yl, 0, L, bh, W)                                             # the lid: its upholstered rim and board
+    lb("gap", h + 0.5, yl, -0.3, L + 0.3, yl + 0.5, W + 0.3)                      # the lid's line, round the base
+    lb("mattress", h + 2, bh, 3, L - 3, bh + mt, W - 3)
+    for yy in (bh + 0.6, bh + mt - 0.6):                                          # its piping
+        lb("gap", h + 1.6, yy - 0.6, 2.6, L - 2.6, yy + 0.6, 3.4); lb("gap", h + 1.6, yy - 0.6, W - 3.4, L - 2.6, yy + 0.6, W - 2.6)
+    top = bh + mt
+    lb("duvet", h + 42, top - 1, 0.5, L + 0.5, top + 9, W - 0.5)                  # the duvet, lofty
+    lb("duvet", h + 40, top + 3, 1, h + 58, top + 13, W - 1)                      # turned down at the pillows
+    for va, vb in ((0.5, 2.5), (W - 2.5, W - 0.5)):
+        lb("duvet", h + 44, bh - 6, va, L - 1, top + 3, vb)                       # draped down the sides
+    lb("duvet", L - 2.5, bh - 6, 3, L - 0.5, top + 3, W - 3)                      # and over the foot
+    lb("cloth3", L - 46, top + 8, -0.5, L - 2, top + 10, W + 0.5)                 # a throw across the foot
+    for va, vb in ((-0.5, 0.5), (W - 0.5, W + 0.5)):
+        lb("cloth3", L - 46, bh - 4, va, L - 2, top + 8, vb)
+    for v in (5, W / 2 + 1.5):
+        lb("pillow", h + 3, top, v, h + 40, top + 15, v + (W / 2 - 6.5))          # two plump pillows
 
 
 def bed2_options(o):
@@ -2438,7 +2470,7 @@ def bed2_options(o):
     # by the door: head on the side wall, along the front wall; the amp beside the Kallax, the guitars on hooks over it
     d_ = Q["door"]; x0, z1 = d_["x0"], d_["z1"]
     o.item("kopt.bed2.door.bed", "Your black leather bed (by the door)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="x", measure=False)
-    leather_bed(o, x0, x0 + B["l"], z1 - B["w"], z1, y, "x0")
+    leather_bed(o, x0, x0 + B["l"], z1 - B["w"], z1, y, "x0", "bed2_lift_door")
     o.item("kopt.bed2.door.amp", "The amp, by the Kallax", "bed2", src=src, data=("BED2_OPTS", "door"), axis="z", measure=False)
     music_amp(o, dict(Mu["amp"], x=d_["amp"]["x"], z=d_["amp"]["z"]), y)
     o.item("kopt.bed2.door.guitars", "The guitars on wall hooks", "bed2", src=src + " (wall hooks, about £20 the pair: E)", measure=False)
@@ -2446,7 +2478,7 @@ def bed2_options(o):
     # along the side: head on the front wall, 51 off the side wall; the guitars' stand beside it (the amp stays in its corner)
     w_ = Q["wall"]; x0, z1 = w_["x0"], w_["z1"]
     o.item("kopt.bed2.wall.bed", "Your black leather bed (head to the front wall)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="z", measure=False)
-    leather_bed(o, x0, x0 + B["w"], z1 - B["l"], z1, y, "z1")
+    leather_bed(o, x0, x0 + B["w"], z1 - B["l"], z1, y, "z1", "bed2_lift_wall")
     o.item("kopt.bed2.wall.guitars", "The guitars beside the bed", "bed2", src=src, measure=False)
     music_guitars(o, w_["guitars"], y)
     # the Kallax: eight drawer inserts, or the four as now and door inserts on the top two rows
@@ -2542,6 +2574,9 @@ def music(o):
         o.box("ring", mx + 6, my + 17, mz + 22, mx + 11, my + 22, mz + 22.4)
     cx_ = (dx0 + dx1) / 2
     o.box("screen", cx_ - 28, my + 6, dz0 + 4 + SH, cx_ + 28, my + 38, dz0 + 6 + SH)
+    ry = dy + dk["riser"]                                          # N450 (the client: "put the monitor ... on a stand"): its stand, a foot and a neck
+    o.box("black", cx_ - 11, ry, dz0 + 2 + SH, cx_ + 11, ry + 1, dz0 + 18 + SH)
+    o.box("steel_dark", cx_ - 2.5, ry + 1, dz0 + 1.5 + SH, cx_ + 2.5, my + 26, dz0 + 4 + SH)
     o.box("black", cx_ - 22, dy, dz1 - 20, cx_ + 22, dy + 2.5, dz1 - 6)              # a computer keyboard
     o.item("music.interface", "The audio interface", "bed2", kind="decor", src="E", measure=False, on="music.desk")   # N217: its own, on the return
     o.box("red_gloss", rt["x"][0] + 20, dy, rt["z"][0] + 30, rt["x"][0] + 42, dy + 4.5, rt["z"][0] + 50)
@@ -2658,7 +2693,7 @@ def bathroom(o):
     o.box("chrome", rx - 1, ry, bz0 + 4, rx + 1, ry + 2, bz1)
     o.box("chrome", bx0 + 0.5, ry, bz1 - 2, rx + 1, ry + 2, bz1)
     for (cx, cz) in ((rx, bz0 + 6), (rx, bz1 - 1), (bx0 + 3, bz1 - 1)):        # up to the dormer's ceiling (the beam's, by the door end)
-        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if cz < DORMER_BACK else CEIL), cz + 0.5)
+        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if vent_z()[0] <= cz <= vent_z()[1] else CEIL), cz + 0.5)
     for k in range(12):                                            # the curtain, drawn back to the door end (v69: in folds; V2.17: finer)
         za_ = bz1 - 17 + k * 1.3; dx = 1.4 * math.sin(k * 1.3)
         o.box("curtain", rx - 2 + dx, y + 50 + (k % 3), za_, rx - 0.8 + dx, ry, za_ + 1.5)
@@ -2809,7 +2844,7 @@ def hang(floor, d, th):
     else:
         pivot, sign = (d["line"] + s_ * th, y, hx), s_ * u
     deg = h.get("deg", 90.0)
-    if deg is None:                                                # the bathroom's: it stops on the bath, BATH_DOOR_GAP off the wall behind it
+    if deg is None:                                                # the bathroom's: it stops on the bath's end it
         deg = bath_door_deg(floor, d, end)
     return dict(end=end, side=s_, u=u, hinge=hx, pivot=pivot, angle=sign * deg, t0=h.get("open", 0), deg=deg, fold=d["id"] in D.BIFOLD)
 
@@ -2864,13 +2899,12 @@ def swing_into(d, H, b, y0, every=2.0):
 
 
 def bath_door_deg(floor, d, end):
-    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door": the
-    angle at which its free edge stands BATH_DOOR_GAP off the wall it would fold back against."""
+    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open". 17 Dec 2026 (her red line from above): it
+    stops where its free edge meets the bath's end (survey_data.BATH), however far from the wall behind that leaves it."""
     import math
-    r = next(q for q in rooms(floor) if q["id"] == "bathroom")
-    a, b = d["a"] + 0.8, d["b"] - 0.8
-    hx, wall = (a, r["x0"]) if end == "a" else (b, r["x1"])
-    return round(math.degrees(math.acos(max(-1.0, min(1.0, (D.BATH_DOOR_GAP - abs(hx - wall)) / (b - a))))), 1)
+    th, leaf = 1.75, d["b"] - d["a"] - 1.6
+    pz = abs(d["line"] - (DM["face"] + DM["t"] + D.BATH["bath"]["l"])) - th      # from the hinge's line to the bath's end
+    return round(math.degrees(math.asin(max(0.0, min(1.0, pz / leaf)))), 1)
 
 
 def door_leaves(o, floor):
@@ -3529,6 +3563,80 @@ def landing(o):
     # the fanlights' glass and frames are drawn with the walls (first_walls → _fanlight)
 
 
+
+def landing_options(o):
+    """N470 (the client, 17 Dec 2026): the top floor's landing and stair walls designed, each choice its own piece `kopt.landing.*`,
+    hidden by the page till picked (22_kitopts.js), the bare walls staying the plan. survey_data.LANDING_OPTS."""
+    Q, y, src = D.LANDING_OPTS, FLOOR_Y["first"], D.LANDING_OPTS["src"]
+    rs = {r["id"]: r for r in rooms("first")}
+    top, fs = rs["landing_top"], rs["first_stairs"]
+    xp, ze, zw = WIDTH - 0.3, top["z1"], fs["z0"]                     # the stair wall's paint face, the wall ahead, the wall over the stairwell
+    xc = (top["x0"] + top["x1"]) / 2
+    fl = living_shell()["flight"]                                       # the flight's nosing line
+    nose = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1)
+    # the mirror on the right at the top: NISSEDAL 40 x 150, white or black, its foot 40 up (a whole outfit from the landing, 1.5 m back)
+    m = Q["mirror"]; (za, zb), ya, yb = m["z"], y + m["y"], y + m["y"] + m["h"]
+    for c, mat in (("white", "rail_white"), ("black", "black")):
+        o.item(f"kopt.landing.mirror.{c}", f"A long mirror, {c} frame", "landing", kind="decor", src=src, data=("LANDING_OPTS", "mirror"), axis="z", measure=False)
+        o.box(mat, xp - m["t"], ya, za, xp, yb, zb)                                         # the frame
+        o.box("mirror", xp - m["t"] - 0.2, ya + 3, za + 3, xp - m["t"], yb - 3, zb - 3)    # the glass
+    # the wall ahead at the top: a Shaker peg rail with a shelf over it (tomorrow's outfit, a bag), or a big print
+    P = Q["pegs"]; (xa, xb) = P["x"]; sh = P["shelf"]
+    o.item("kopt.landing.ahead.pegs", "A peg rail and shelf", "landing", kind="decor", src=src + " + E (a 70 cm Shaker rail, five pegs)", data=("LANDING_OPTS", "pegs"), axis="x", measure=False)
+    o.box("oak", xa, y + P["y"] - 4.5, ze - 1.8, xb, y + P["y"] + 4.5, ze)
+    for k in range(P["n"]):
+        px = xa + (k + 0.5) * (xb - xa) / P["n"]
+        o.tube("oak", "z", ze - 9, ze - 1.8, px, y + P["y"], 1.1, 10)
+        o.tube("oak", "z", ze - 9.6, ze - 9, px, y + P["y"], 1.6, 10)
+    o.box("oak", xa, y + sh["y"], ze - sh["d"], xb, y + sh["y"] + sh["t"], ze)
+    for bx in (xa + 6, xb - 8):                                                              # its two black brackets
+        o.box("black", bx, y + sh["y"] - 12, ze - sh["d"] + 3, bx + 2, y + sh["y"], ze)
+    a_ = Q["ahead_print"]
+    o.item("kopt.landing.ahead.print", "A big print ahead", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ahead_print"), axis="x", measure=False)
+    _frame_z(o, xc - a_["w"] / 2, xc + a_["w"] / 2, y + a_["y"][0], y + a_["y"][1], ze, -1, "pnt_navy")
+    # up the stairs, on the stair wall: four RÖDALM 30 x 40 stepped with the flight, or three MOSSLANDA ledges with frames leaning
+    G = Q["gallery"]
+    o.item("kopt.landing.stairs.gallery", "A gallery up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "gallery"), axis="z", measure=False)
+    for k, zc in enumerate(G["z"]):
+        yc = nose(zc) + G["over"]
+        _frame_x(o, zc - G["w"] / 2, zc + G["w"] / 2, yc - G["h"] / 2, yc + G["h"] / 2, xp, ("pnt_navy", "pnt_tan", "pnt_green")[k % 3])
+    L = Q["ledges"]
+    o.item("kopt.landing.stairs.ledges", "Picture ledges up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ledges"), axis="z", measure=False)
+    for k, zc in enumerate(L["z"]):
+        z0, z1, yl = zc - L["l"] / 2, zc + L["l"] / 2, nose(zc) + L["y"]
+        o.box("oak", xp - L["d"], yl, z0, xp, yl + 2.5, z1)                                  # the ledge
+        o.box("oak", xp - L["d"], yl + 2.5, z0, xp - L["d"] + 1.2, yl + 5, z1)               # its lip
+        for j, (w, h, dz) in enumerate(((21.0, 30.0, 4.0), (30.0, 40.0, 28.0))):            # a small and a big frame leaning on it
+            zz = z0 + dz
+            _frame_x(o, zz, min(zz + w, z1 - 1), yl + 2.5, yl + 2.5 + h, xp - 3 - j * 3, ("pnt_tan", "pnt_green", "pnt_navy")[(k + j) % 3])
+    # over the stairwell, on the bathroom's wall: one RÖDALM 50 x 70, or three 21 x 30 in a row
+    xw = (fs["x0"] + fs["x1"]) / 2
+    B = Q["well_big"]
+    o.item("kopt.landing.well.big", "A big print over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_big"), axis="x", measure=False)
+    _frame_z(o, xw - B["w"] / 2, xw + B["w"] / 2, y + B["y"][0], y + B["y"][1], zw, 1, "pnt_green")
+    T = Q["well_three"]; x0 = xw - (3 * T["w"] + 2 * T["gap"]) / 2
+    o.item("kopt.landing.well.three", "Three prints over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_three"), axis="x", measure=False)
+    for k in range(3):
+        a = x0 + k * (T["w"] + T["gap"])
+        _frame_z(o, a, a + T["w"], y + T["y"][0], y + T["y"][1], zw, 1, ("pnt_navy", "pnt_tan", "pnt_green")[k])
+    o.end()
+
+
+def _frame_x(o, z0, z1, y0, y1, xw, art):
+    """A black frame on a wall facing -x (its face at xw): the frame, a white mount, the picture."""
+    o.box("black", xw - 2.4, y0, z0, xw, y1, z1)
+    o.box("paper", xw - 2.7, y0 + 2, z0 + 2, xw - 2.4, y1 - 2, z1 - 2)
+    m = min(z1 - z0, y1 - y0) * 0.18
+    o.box(art, xw - 3.0, y0 + m, z0 + m, xw - 2.7, y1 - m, z1 - m)
+
+
+def _frame_z(o, x0, x1, y0, y1, zw, s, art):
+    """A black frame on a wall facing along z (its face at zw, s = +1 facing +z, -1 facing -z)."""
+    a, b = sorted((zw, zw + 2.4 * s)); o.box("black", x0, y0, a, x1, y1, b)
+    a, b = sorted((zw + 2.4 * s, zw + 2.7 * s)); o.box("paper", x0 + 2, y0 + 2, a, x1 - 2, y1 - 2, b)
+    m = min(x1 - x0, y1 - y0) * 0.18
+    a, b = sorted((zw + 2.7 * s, zw + 3.0 * s)); o.box(art, x0 + m, y0 + m, a, x1 - m, y1 - m, b)
+
 def pendants(o, floor):
     """v67: a ceiling rose, flex and bulb where the photos show one (the WC's has its shade)."""
     y = FLOOR_Y[floor] + CEIL
@@ -3583,6 +3691,14 @@ def pendants(o, floor):
             o.lathe("shade_lit", px, y - 48, pz, [(17, 0), (17.5, 0), (17.5, 22), (17, 22)])   # N345: the linen lit by its bulb
             o.lathe("chrome", px, y - 31, pz, [(0, 0), (16.8, 0), (16.8, 0.4), (0, 0.4)])
             o.lathe("bulb", px, y - 40, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
+        elif st == "phuket":                                       # the client (17 Dec, a photo): Dunelm's Phuket easy-fit shade in olive velvet,
+            # a velvet cone lined white over a cane cone, a cane band at its top (the large, a GLS bulb; sizes E from the photo: 45 across)
+            o.box("upvc", px - 0.35, y - 30, pz - 0.35, px + 0.35, y - 2, pz + 0.35)
+            o.lathe("rattan", px, y - 36, pz, [(8.6, 0), (9.2, 0), (9.2, 5), (8.6, 5)])                       # the cane band at the top
+            o.lathe("cloth3", px, y - 52, pz, [(22.0, 0), (22.6, 0), (9.2, 16), (8.6, 16)])                   # the velvet cone
+            o.lathe("shade_lit", px, y - 51.8, pz, [(21.4, 0), (21.9, 0), (8.5, 15.8), (8.0, 15.8)])          # its white lining, lit
+            o.lathe("rattan", px, y - 59, pz, [(18.0, 0), (18.6, 0), (10.6, 15), (10.0, 15)])                 # the cane cone under it
+            o.lathe("bulb", px, y - 50, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
         elif rid == "wc":                                            # its yellow drum shade with the white band (the photo)
             # 10 across and 22 down (the photo on its camera; was 15 and 28)
             o.lathe("primrose", px, y - 26, pz, [(0, 0), (5, 0), (5, 20), (1.5, 20), (1.5, 22), (0, 22)])
@@ -3613,15 +3729,30 @@ def upper_ceilings(o):
         for xa, xb in zip(cuts, cuts[1:]):
             inside = DM["x"][0] <= xa and xb <= DM["x"][1]
             za = max(r["z0"], DM["face"] + DM["t"]) if inside else max(r["z0"], zc)   # inside the dormer's face, not through it
-            if r["room"] == "bathroom":
-                za = max(r["z0"], DORMER_BACK)                         # behind the beam the dormer's ceiling is lower (below)
             if za < r["z1"] - 1:
                 o.box("ceiling", xa, y, za, xb, y + 2, r["z1"])
-    # the client's photo from the bathroom's door: the dormer's ceiling over the toilet and the bath just over the window, and the
-    # beam across the whole room at the dormer's front, its face to the door, up to the ceiling there
-    yb_ = FLOOR_Y["first"] + D.BATH["beam_y"]; bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
-    o.box("ceiling", bx0, yb_, DM["face"] + DM["t"], DM["x"][1] - DM["t"], yb_ + 2, DORMER_BACK - 2)
-    o.box("ceiling", bx0, yb_, DORMER_BACK - 2, WIDTH, y + 2, DORMER_BACK)
+    vent_box(o)
+
+
+def vent_box(o):
+    """The client (17 Dec 2026, two photos): the vent's boxing across the bathroom near its door and on through bedroom 2, its underside
+    at the beam's height (BATH beam_y), its sides splayed up to the full-height ceiling either side (survey_data.VENT)."""
+    V, yf = D.VENT, FLOOR_Y["first"]
+    z0, z1 = vent_z()
+    yb_, yc = yf + D.BATH["beam_y"], yf + CEIL
+    prof = [(z0, yc + 2), (z0 + V["splay"], yb_), (z1 - V["splay"], yb_), (z1, yc + 2)]
+    bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
+    o.item("bath.vent", "The vent's boxing", "bathroom", kind="finish", src=V["src"], measure=False)
+    o.prism("ceiling", "x", bx0, WIDTH, prof)                      # the bathroom's, wall to wall (the slope by the sink meets its underside)
+    o.item("bed2.vent", "The vent's boxing", "bed2", kind="finish", src=V["src"], measure=False)
+    b2 = next(r for r in rooms("first") if r["id"] == "bed2")
+    o.prism("ceiling", "x", DM["x"][0] + DM["t"], b2["x1"], prof)   # and on through bedroom 2, inside the dormer's cheek
+    o.end()
+
+
+def vent_z():
+    """Where the vent's boxing runs (z0, z1): centred on the dormer's front edge, where the beam was."""
+    return DORMER_BACK - D.VENT["w"] / 2, DORMER_BACK + D.VENT["w"] / 2
 
 
 def ground_ceilings(o):
@@ -3670,7 +3801,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: landing(o), lambda: landing_options(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
