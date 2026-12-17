@@ -1627,30 +1627,34 @@ def kitchen_stores(o):
     Y = lambda h: y0 + h
     rs = {r["id"]: r for r in rooms("lower")}
     st, cu = rs["lower_store"], rs["kitchen_cupboard"]
-    # ---- the larder: shelves along its west wall (x0), past the door's swing, to the washer dryer's corner
+    # ---- the larder (N448, the client 17 Dec 2026: "larder storage sticks in the doorway, make custom furniture and storage in there"):
+    # the door is nearly the room's width, so nothing stands on the floor on its latch side. Fitted birch ply shelves on the stair
+    # wall (the hinge side, 13 past the jamb's line), clear of the door's swing; shelves over the washer dryer's corner on the back wall
+    # (its 85 under kept); one high shelf over the way in for spare boxes, over your head. The way to the back stays 60 wide.
+    x0, xe = st["x0"], stair()["x0"] - 2.5                           # the west wall, the stair wall's face (lower_stairs' wall up the flight)
+    S = L["shelves"]; dp, lv = S["d"], S["levels"]
+    xf = xe - dp                                                     # the shelves' front
     o.item("larder.shelves", "The larder shelves", "lower_store", src=L["src"], data=("LARDER", "shelves"), axis="z")
-    x0, dp, lv = st["x0"], L["shelves"]["d"], L["shelves"]["levels"]
-    x1 = x0 + dp
-    def pantry(za, zb, crates=True):                                 # the shelves from za to zb along the wall, what's on them
+    def pantry(za, zb, crates=True):                                 # the shelves from za to zb along the stair wall, what's on them
         for zu in (za, (za + zb) / 2 - 0.9, zb - 1.8):                   # three uprights
-            o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
+            o.box("birch", xf, Y(0), zu, xe, Y(lv[-1] + 1.8), zu + 1.8)
         for k, h in enumerate(lv):
-            o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
-            o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
+            o.box("birch", xf, Y(h), za, xe, Y(h + 1.8), zb)
+            o.box("pine", xf, Y(h + 1.8), za + 1.8, xf + 1.2, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
             top = Y(h + 1.8)
             z = za + 4.0
+            xc = xe - dp / 2
             while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
                 kind = (k * 3 + int(z)) % 5
-                xc = x0 + dp / 2
                 if k == len(lv) - 1:                                     # the top shelf: spare boxes
                     w = min(26.0, zb - 4 - z)
                     if w > 10:
-                        o.box("storebox", x0 + 3, top, z, x1 - 4, top + 22, z + w); o.box("birch", x0 + 2.6, top + 22, z - 0.4, x1 - 3.6, top + 23, z + w + 0.4)
+                        o.box("storebox", xf + 4, top, z, xe - 3, top + 22, z + w); o.box("birch", xf + 3.6, top + 22, z - 0.4, xe - 2.6, top + 23, z + w + 0.4)
                     z += w + 4; continue
                 if kind == 0:                                            # three jars, their lids
                     for j in range(3):
                         if z + 9 > zb - 4: break
-                        o.lathe("jar", xc + (j - 1) * 0.0, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
+                        o.lathe("jar", xc, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
                         o.lathe("pine", xc, top + 16.5, z + 4.5, [(0, 0), (3.8, 0), (3.8, 2.4), (0, 2.4)])
                         z += 10
                 elif kind == 1:                                          # a stack of tins
@@ -1663,7 +1667,7 @@ def kitchen_stores(o):
                 elif kind == 2:                                          # cereal and pasta packets, face out
                     for j in range(2):
                         if z + 8 > zb - 4: break
-                        o.box("book%d" % ((j + k) % 6), x0 + 6, top, z, x1 - 3, top + 26 - j * 4, z + 7); z += 8
+                        o.box("book%d" % ((j + k) % 6), xf + 3, top, z, xe - 6, top + 26 - j * 4, z + 7); z += 8
                 elif kind == 3:                                          # bottles: oil, vinegar
                     for j in range(3):
                         if z + 7 > zb - 4: break
@@ -1672,21 +1676,46 @@ def kitchen_stores(o):
                 else:                                                    # a rattan basket
                     w = min(30.0, zb - 4 - z)
                     if w > 12:
-                        o.box("rattan", x0 + 3, top, z, x1 - 2, top + 14, z + w)
+                        o.box("rattan", xf + 2, top, z, xe - 3, top + 14, z + w)
                     z += w + 3
                 z += 3
-        for k, zc in enumerate((za + 16, za + 52) if crates else ()):                     # under the shelves: the vegetable crates
-            o.box("pine", x0 + 3, Y(0), zc - 15, x1 - 3, Y(24), zc + 15)
-            o.box("book%d" % (k + 1), x0 + 5, Y(18), zc - 13, x1 - 5, Y(23), zc + 13)
-    pantry(*L["shelves"]["z"])
-    # N395: the fridge in the larder (22_kitchen.js KIT_FRIDGE): on its west wall past the door's swing, the shelves short of it
+        for k, zc in enumerate((za + 18, za + 54, za + 90) if crates else ()):            # under the shelves: the vegetable crates
+            o.box("pine", xf + 3, Y(0), zc - 15, xe - 3, Y(24), zc + 15)
+            o.box("book%d" % (k + 1), xf + 5, Y(18), zc - 13, xe - 5, Y(23), zc + 13)
+    pantry(*S["z"])
+    # over the washer dryer's corner: shelves on the back wall, the corner's floor kept for it
+    B = L["back"]; bz1 = st["z1"]; bz0 = bz1 - B["d"]; bx1 = xf - 0.8
+    o.item("larder.back", "The shelves over the washer dryer's corner", "lower_store", src=L["src"], data=("LARDER", "back"), axis="x")
+    for h in B["levels"]:
+        o.box("birch", x0, Y(h), bz0, bx1, Y(h + 1.8), bz1)
+        o.box("pine", x0 + 1.8, Y(h + 1.8), bz0, bx1 - 1.8, Y(h + 3.4), bz0 + 1.2)
+    for xb in (x0, bx1 - 1.8):                                         # its two battens
+        o.box("pine", xb, Y(B["levels"][0] - 4), bz0 + 2, xb + 1.8, Y(B["levels"][0]), bz1)
+    for k, (h, kind) in enumerate(zip(B["levels"], ("laundry", "boxes", "boxes"))):
+        top = Y(h + 1.8)
+        if kind == "laundry":                                        # the laundry basket and the detergent
+            o.box("rattan", x0 + 4, top, bz0 + 4, x0 + 44, top + 26, bz1 - 3)
+            o.box("pc_white", bx1 - 14, top, bz0 + 8, bx1 - 4, top + 24, bz0 + 22)
+        else:
+            for j in range(2):
+                o.box("storebox", x0 + 3 + j * 29, top, bz0 + 3, x0 + 29 + j * 29, top + 24, bz1 - 3)
+    # one high shelf over the way in, its two brackets, spare boxes on it
+    Hs = L["high"]
+    o.item("larder.high", "The high shelf over the way in", "lower_store", src=L["src"], data=("LARDER", "high"), axis="z")
+    hz0, hz1 = Hs["z"]
+    o.box("birch", x0, Y(Hs["h"]), hz0, x0 + Hs["d"], Y(Hs["h"] + 1.8), hz1)
+    for zb_ in (hz0 + 8, hz1 - 10):
+        o.box("black", x0, Y(Hs["h"] - 16), zb_, x0 + Hs["d"] - 4, Y(Hs["h"]), zb_ + 2)
+    z = hz0 + 4
+    while z + 30 < hz1:
+        o.box("storebox", x0 + 2, Y(Hs["h"] + 1.8), z, x0 + Hs["d"] - 2, Y(Hs["h"] + 26), z + 30); z += 34
+    # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
+    # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
     o.item("kopt.fridge.larder", "The fridge-freezer in the larder", "lower_store", kind="appliance", src="client (16 Dec 2026: \"maybe to the larder\") + the fridge as drawn", measure=False)
-    fz0, fz1 = O["larder_fridge_z"]
-    fridge_freezer(o, x0, x0 + 60.0, fz0, fz1, "+x", Y)
-    o.box("bin_white", x0, Y(190), (fz0 + fz1) / 2 - 7, x0 + 1.2, Y(198.6), (fz0 + fz1) / 2 + 7)   # its socket over it (a new one)
-    o.item("kopt.fridge.shelves", "The larder shelves, short of the fridge", "lower_store", src=L["src"], measure=False)
-    pantry(*O["larder_shelves_z"], crates=False)
+    fw = O["larder_fridge_w"]
+    fridge_freezer(o, x0 + 1.0, x0 + 1.0 + fw, bz1 - 61.4, bz1, "-z", Y)
+    o.box("bin_white", x0 + 1.0 + fw / 2 - 7, Y(190), bz1 - 1.2, x0 + 1.0 + fw / 2 + 7, Y(198.6), bz1)   # its socket over it (a new one)
     # ---- the cupboard: a cleaning cupboard
     o.item("cupboard.shelves", "The cleaning cupboard's shelves", "kitchen_cupboard", src=L["src"], data=("LARDER", "cupboard"), axis="z")
     C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
