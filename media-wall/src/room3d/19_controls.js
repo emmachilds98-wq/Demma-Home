@@ -277,7 +277,8 @@ root.addEventListener("click", e => {
   if (d.level) { levelView(); return; }
   if (d.site) { S.site = d.site; applyState(); if (S.view === "dining") setView("dining"); }
   else if (d.dining) { S.dining = d.dining; S.tdoor = false; applyState(); if (S.view === "dining") setView("dining"); }   // folding it shuts the door too
-  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa === "mine") S.sbed = false; applyState(); }       // your sofa or the green sofa bed
+  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa === "mine") S.sbed = false; applyState();          // N440: a sofa's card follows to the one shown
+    if (/^mov:(sofa\d?|chaise2|ott3)$/.test(GS.actId || "")) { GS.actId = "mov:" + { mine: "sofa", bed: "sofa2", grey: "sofa3" }[S.sofa]; renderAct(); } }       // your sofa or the green sofa bed
   else if (d.stools) { S.stools = d.stools === "out"; if (S.stools) S.sofa = "bed"; applyState(); }   // the sofa bed's stools out or in
   else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
