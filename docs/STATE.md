@@ -63,6 +63,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
   bedroom 1's and the office's): Layout (music room · her leather bed by the door · her bed head to the front wall), the Kallax (as now ·
   all drawers · doors on top), over the door (nothing · oak shelf · cupboard). Pieces `kopt.bed2.*` (`model.bed2_options`, `BED2_OPTS`);
   Measure rows for her bed's length and width.
+  N456: her bed's lid lifts from the foot on its card (parts `bed2_lift_door`, `bed2_lift_wall`; axis "x" parts now turn); a bed layout moves an added piece under it (the lava lamp) beside it (`koptMoved`); the monitor on a stand; the slot by the desk's end filled.
 - **Bedroom 2's fixes (N411, 16 Dec 2026):** the closed-off corner by the window in the room's paint (was the eaves' white); the dormer side's plaster down to the slope's underside and, by the alcove, to the floor (no white strip or dark slot); the panel over the desk's end gone; the riser, monitors and screen 20 cm off the window (`MUSIC pull`).
 - **Bedroom 2's design (N390, 13 Dec 2026):** the music room in warm stone with a deep teal window wall, an oak slat acoustic wall
   behind the chair-bed, teal panels, an oak L desk; grey carpet kept. A plan colour changed in `plan_finishes.json` (with its `old`) reaches

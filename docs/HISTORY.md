@@ -98,3 +98,6 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
 - **V5.90** (17 Dec 2026): The hall's light bar turns to any angle: its strip 15° a tap round the pole
 - **V5.91** (17 Dec 2026): The office mic hangs on a boom arm off the shelf over the desk, not through the screen
+- **V5.92** (17 Dec 2026): The internal windows over the office's and the bathroom's doors, glass from the door frame to the ceiling
+- **V5.93** (17 Dec 2026): The main bedroom's throw follows the duvet's folds, no more white showing through its colour
+- **V5.94** (17 Dec 2026): Bedroom 2: your leather bed lifts from the foot to show its storage, better bedding, the lava lamp moved off it, the monitor on a stand, the wall's gap filled

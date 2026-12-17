@@ -91,8 +91,15 @@ function koptHidden() {   // every choice's pieces but the picked one's
 }
 function koptOff() { const o = {}; for (const id of koptHidden()) o[id] = { from: [0, 0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0, 0], removed: true }; return o; }
 function koptEdits(E) { koptApply.at = koptKey(); return Object.assign(E, koptOff()); }   // the edits with the unpicked pieces taken out (over any edit of theirs)
+function koptSpots() { return { door: ["kopt.bed2.door.bed", 66, -82], wall: ["kopt.bed2.wall.bed", 18, -105] }; }   // N450: where an added piece under her bed goes
+function koptMoved(v) {   // an added piece (the lava lamp) standing where bedroom 2's picked bed now is: beside it instead
+  if (!v || v.room !== "bed2" || !KOPT()[120]) return v; const s = koptSpots()[koptNow(120)], b = s && ((R.HOUSE3 || {}).items || {})[s[0]];
+  const x = +v.x, z = +v.z, bb = b && b.b; if (!bb || !(x > bb[0] - 18 && x < bb[3] + 18 && z > bb[2] - 18 && z < bb[5] + 18)) return v;
+  return Object.assign({}, v, { x: s[1], z: s[2] });
+}
 function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
   if (!houseG || !HBUILD || !R.HOUSE3 || koptApply.at === koptKey()) return;
+  if (typeof storeEdits === "function") storeEdits();   // N450: the lava lamp out from under her bed first (its spot, koptMoved)
   const was = (koptApply.at || "").split(","), ns = Object.keys(KOPT()), fks = new Set();
   ns.forEach((n, i) => { if (was[i] !== koptNow(+n)) { const r = (R.HOUSE3.rooms || {})[koptRoom(+n)], fk = r && HCFK[String(r[4])]; if (fk && R.HOUSE3.floors[fk]) fks.add(fk); } });
   for (const fk of fks) HBUILD(fk, editedFloor(fk, R.HOUSE3.floors[fk])); koptApply.at = koptKey(); solidDirty(); reshadow(); dirty();
