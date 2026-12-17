@@ -502,7 +502,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
-             "bath_door": (290.2, 358.2)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
+             "bath_door": (290.2, 358.2),
+             # the client (17 Dec 2026, N447): the WC's "door frame also needs to start at the wall rather than leaving the left hand
+             # 10cm gap, this is what causes the issue with the door hitting the sink": the frame (58 as the plan) against the outside
+             # wall it hinges on, so its leaf's edge swings clear of the basin
+             "wc_door": (408.9, 467.0)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -668,7 +672,7 @@ RADIATORS = dict(master=dict(axis="x", x=(193.0, 243.0), y=(15.0, 75.0)),     # 
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
-                 wc=dict(axis="z", z=(-190.0, -150.0), y=(15.0, 55.0)),       # the party wall, between the corner and the door
+                 wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
                  # is roughly 1.2m tall maybe": a tall black column radiator, 10 up, 120 high (width E until her photos)
                  bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 130.0)),  # on the stairs' wall, past the vanity
