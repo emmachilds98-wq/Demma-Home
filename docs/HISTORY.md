@@ -97,3 +97,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
 - **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
 - **V5.90** (17 Dec 2026): The hall's light bar turns to any angle: its strip 15° a tap round the pole
+- **V5.91** (17 Dec 2026): The office mic hangs on a boom arm off the shelf over the desk, not through the screen
