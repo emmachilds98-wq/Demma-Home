@@ -8,7 +8,7 @@ const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows re
    lawn, concrete, paving, road, carpet, tiles, boards. Each: the canvas and the metres it covers */
 const HTEX = {}, HI_T = new Set(["tile_w", "tile_f", "door_wood", "chalk"]);
 /* R3: finishes without a photo take one of ours (build_textures.finishes), their own colour over a white detail map (TINT) */
-const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "composite", bin_door: "matchboard", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", wardrobe: "melamine",
+const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "composite", bin_door: "matchboard", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", sink: "brushed", sink_bowl: "brushed", sink_floor: "brushed", wardrobe: "melamine",
   rattan: "lr_hessian", pnt_green: "joinery", pnt_beige: "joinery", pnt_grey: "joinery", pnt_red: "joinery", pnt_navy: "joinery", pnt_tan: "joinery",
   /* N392: the last flat or drawn surfaces get a made texture (build_textures.textiles): the rugs' wool, sisal's jute, the fabric boxes',
      canvases' and tapestry's weave, painted doors' timber, the eaves' and wardrobe backs' boards, the timber's grain */
