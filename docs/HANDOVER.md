@@ -14,25 +14,24 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Where we stopped (16 Dec 2026, V5.65, usage ran out)
-Main is at V5.65; PR 477 (faster deploys) merged. Rules from Emma this round: every wall, ceiling and floor stays customisable;
-light soft and natural, the same through doorways; parallel threads, rebase first, never undo another thread's fix; merge each PR to
-`main` as soon as it's ready, without asking and without waiting for CI. Her "office" is bedroom 3.
+## Where we stopped (18 Dec 2026, V6.00)
+Main is at V6.00 ("make it v6 now"); versions go V6.01, V6.02 ... Rules from Emma: every wall, ceiling and floor stays customisable; light soft and
+natural, the same through doorways; furniture and layouts finished (options only, plans kept as default); parallel threads, merge main first, never undo
+another thread's fix; merge green PRs without asking. Her "office" is bedroom 3. She reviews when everything is live; bedroom 1 and the open
+questions wait for that.
 
-Shipped today: V5.53 (PR 477), test prices (PR 487), V5.55 handles and vinyl wrap (PR 484, N398), V5.56 cooking options and the fridge in
-the larder (PR 483, N395/N396), V5.57 breakfast bar replacements and boiler covers (PR 485, N396/N397), V5.58 sofa bed stools (PR 488,
-N400), V5.59 living room basket and over-door shelf off by default (PR 489), V5.60 bifold knob flicker (PR 490), V5.61 top floor landing
-ceiling, hatch and fanlights (PR 491), V5.62 bedroom 3 window 1.23 m wide, sill 80 cm a guess, book tower option gone (PR 493), V5.63
-bathroom black column radiator (PR 492, N401), V5.64 bathroom window to the right wall (PR 496, N402), V5.65 bedroom 1's Designs card (PR 494, N410). Section 43 (kitchen) is done.
+Done this round: the office's PCs, mini fridge and 80 × 60 table (V5.69), drag a piece into place (V5.70), kitchen designs (cooking, no gas, under the
+stairs), bedroom 1 and 2 Designs cards, the landing's Designs card, the stairwell, V5.104; V6.00: the PC landing draws limit 256 (it crept 250 to 255;
+N424 merges meshes to bring it down), the garden 120 shorter (Measure's row sets it), the bin cupboard doors plain wood with a chrome handle.
 
-Open PRs to finish (each has its row; rebase on `main`, finish, merge): PR 497 (N405, N406: bedroom 3's two gaming PCs under the desk, a
-slim mini fridge between the desks as options, the 80 × 60 folding table on industrial folding brackets, windows kept visible); PR 495
-(N403: hold a piece and drag it into place, instead of the number menu); PR 465 (N381, older: the office bifold knob and the folding table; check against PR 497 before merging, one of them
-may be superseded). Not started: N411, bedroom 2 (REAL_PLAN section 48).
+Open PRs (merge main first, then `tools/ship.py ... --pr N`): 499 (N270, the living room baked), 500 (the bathroom radiator's bars), 503 (the larder),
+510 (the hall light bar), 540 (beer shelf, projector screen, bedroom 1 storage), 541 (landing doorframes). Next rows: N422 draggable menus, N424 fewer draws.
 
-Waiting on Emma: a screenshot of the living room's ceiling strip light, the one she says is missing (the spot bars and the red lamp checked fine; maybe the media wall's upright strips, dimmed today); the garden's length (Measure row "The
-garden's length to the far fence"); the bin cupboard doors, flat, panelled or tongue-and-groove; bathroom radiator photos (width 42 is a
-guess); a tape measure on the fridge's gap (about 55 cm, a 60 cm housing needs it) and the hob cut-out (56 cm against a 50 cm unit).
+Parked by Emma (18 Dec, "Park them all"; only quality fixes go ahead): N228, N229, N234, N235, N245, N256, N258, N260, N262, N265, N267, N270 (PR 499 is its
+first part), N275, N340 to N344. N274 closed (done as V5.55).
+
+Closed with her answers: the living room's ceiling strip light (fine now); the garden (shorter, adjustable in Measure); the bin cupboard doors (plain wood, metal
+handle, upgrade later); the bathroom radiator's width, the fridge's gap (about 55 cm) and the hob cut-out (56 against 50 cm): estimated, can be corrected later.
 
 ## How the work runs
 - Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
