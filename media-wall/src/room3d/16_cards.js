@@ -189,11 +189,12 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "hbed") { const P_ = HPARTS.bed_lift, up = !!(P_ && (P_.tw ? P_.tw.to === 1 : P_.t > 0.5));   // the client: the bed as a card, like the living room's
     return ["Ottoman bed", up ? "Lifted: four storage boxes inside" : "Pine; the base lifts from the foot", [
       btn(up ? "Lower the bed" : "Lift the bed", { hbed: up ? "down" : "up" }), ...(ROOMV() && GS.RMODE !== "above" ? [btn("View from above", { rmode: "above" })] : [])], null, finBedTray("master")]; }   // N5d: its bedding
-  if (id.startsWith("fin:")) { const c = finCard(id), [, rm, sl] = id.split(":");   // a wall's or a ceiling's colours (23_finish.js)
-    if (c && sl === "5" && DS() && TAPAT && R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living") c[2].unshift(btn("Add a piece here", { hadd: rm }), btn("Your own piece", { hownadd: rm }));   // N7: from the catalogue; N219: hers
+  if (id.startsWith("fin:")) { const [, rm, sl] = id.split(":"), house = R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living";   // a wall's or a ceiling's colours (23_finish.js)
+    const c = sl === "199" ? [`${roomName(rm)}: designs`, "Everything to add or swap here", [], null, '<div class="r3d-fin"></div>'] : finCard(id);   // N551
+    if (c && sl === "5" && house) c[2].unshift(btn("Designs", { actopen: designsOf(rm) }));   // N553: add a piece (here, the tap's spot), a plant, a rug: in Designs
     const outs = sl === "5" ? roomOuts(rm) : []; if (c && outs.length) c[2].splice(1, 0, btn(`Taken out (${outs.length})`, { actopen: "hout:" + rm }));   // N149: what's out of the room, to put back
-    if (c && typeof HERE_DESIGNS !== "undefined" && HERE_DESIGNS[rm] === id && DS()) {   // N506: one place to add or swap (Ideas, Add a piece in Designs)
-      const sh = designShops(rm); c[4] = c[4] ? c[4].replace(/<\/div>\s*$/, sh + "</div>") : `<div class="r3d-fin">${sh}</div>`; }
+    if (c && house && designsOf(rm) === id) {   // N506, N551: one place to add or swap: its designs, rug, plant, storage ideas, the shops
+      const sh = designsAll(rm); c[4] = c[4] ? c[4].replace(/<\/div>\s*$/, sh + "</div>") : `<div class="r3d-fin">${sh}</div>`; }
     if (c) c[2].push(...upsBtn(rm));   // N23: the room's changes (N68: after the card's own buttons)
     return c; }
   if (id.startsWith("hout:")) { const rm = id.slice(5), outs = roomOuts(rm); if (!outs.length) return null;   // N149: a room's taken-out pieces, a tap each to put back

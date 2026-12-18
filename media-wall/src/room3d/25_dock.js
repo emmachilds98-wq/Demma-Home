@@ -36,17 +36,18 @@ function dockOpen(id) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools
 const HERE_DESIGNS = { kitchen: "fin:kitchen:100", master: "fin:master:110", bed2: "fin:bed2:120", landing: "fin:landing:130", hall: "fin:hall:140",
   bed3: "fin:bed3:107", bathroom: "fin:bathroom:150", wc: "fin:wc:160" };   // N510
 function hereCard(room) {   // [title, how it is now, buttons]: a room's card from the dock
-  if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room), ds = DS();
+  if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room);
   return [roomName(room), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "The plan's", [
-    ...(HERE_DESIGNS[room] ? [btn("Designs", { actopen: HERE_DESIGNS[room] })] : []),   // N450: a room's layouts and options, first
-    ...(!HERE_DESIGNS[room] && typeof ixRoom === "function" && ixRoom() === room ? [btn("Ideas", { hereix: room })] : []),   // N506: in Designs where a room has them
-    ...(ds ? [btn("Add a piece", { hadd: room })] : []), btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
-    ...(ds ? [btn("Your own piece", { hownadd: room })] : []),
+    btn("Designs", { actopen: designsOf(room) }),   // N450, N552: everything to add or swap, first, in every room (its ideas and pieces in there)
+    btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
     ...(outs.length ? [btn(`Taken out (${outs.length})`, { actopen: "hout:" + room })] : []), ...upsBtn(room),
     btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Move a piece", { hmovehint: room }),
     GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
-    HERE_DESIGNS[room] ? '<div class="r3d-fin"><span class="r3d-finlab">Designs: everything to add or swap here.</span></div>' : ""];   // N500, N506
+    '<div class="r3d-fin"><span class="r3d-finlab">Designs: everything to add or swap here.</span></div>'];   // N500, N506
 }
+function designsOf(room) { return HERE_DESIGNS[room] || `fin:${room}:199`; }   // N551: a room without made-to-fit designs still has a Designs card
+function designsAll(room) {   // N551: the rest of a room's things under its designs: its rug, a plant, its storage ideas, then the shops
+  return finRugTray(room) + plantTray(room) + ideaTray(room) + (DS() ? designShops(room) : ""); }
 function designShops(room) {   // N506 (Emma: "ideas and designs are kind of the same"): the shops' set-ups and pieces under a room's made-to-fit designs
   const ix = typeof ixRoom === "function" && ixRoom() === room;
   const b = [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "Add a piece"], ["data-hownadd", "Your own piece"]].filter(Boolean);
