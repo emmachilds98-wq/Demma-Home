@@ -200,7 +200,8 @@ KITCHEN = dict(
 # ceiling, 2 in front of the case; no vents needed (its manual, 4.2: no air vents for cooling in a cupboard).
 KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -128.0), stools=((322.0, -244.0), (322.0, -190.0))),
                     round=dict(c=(300.0, -216.0), r=35.0, h=74.0, chairs=((300.0, -268.0, "+z"), (300.0, -164.0, "-z"))),
-                    tall=dict(z=(-173.0, -123.0), h=212.0, plinth=15.0, shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
+                    tall=dict(z=(-168.0, -123.0), h=212.0, plinth=15.0,   # N510: 45 wide, clear of the radiator
+                              shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
                     cover=dict(side=0.5, below=15.0, front=2.0, t=1.8, slat=(3.6, 1.4)),
                     src="client (16 Dec 2026: replacements and covers wanted) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
@@ -325,7 +326,7 @@ MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0
 BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame=3.0),
                  double=dict(rails=(166.0, 81.0)), tower=dict(drawers=6, shelves=(130.0, 152.0)),
                  tall=dict(h=74.0, drawers=5), float=dict(y=(42.0, 62.0), d=30.0, basket=dict(h=26.0, d=30.0)),
-                 under=dict(x=(52.0, 186.0), d=45.0), seat=dict(h=44.0, cushion=7.0), low=dict(h=72.0),
+                 under=dict(x=(52.0, 190.0), d=30.0), seat=dict(h=82.0, slat=2.0, gap=2.5), low=dict(x=(2.0, 56.0), h=110.0, drawers=5),   # N510: clear of the radiator
                  shelf=dict(y=136.0, d=20.0, t=3.0, z=(262.0, 391.0)), cab=dict(y=(165.0, 205.0), d=33.0, n=3),
                  src="client (16 Dec 2026: storage and layouts as options) + ikea.com (PAX doors 49.5 × 201, KOMPLEMENT 16) + E")
 
@@ -690,17 +691,18 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 # More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
 # boxes, or a white cupboard 30 deep.
 BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0, lift=50.0),
-                 door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
-                 wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
+                 door=dict(x0=0.0, z1=76.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
+                 wall=dict(x0=51.0, z1=76.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
+                 # N510: z1 76.5, off the oak slat panels on the back wall (79.5, 3 deep)
                  src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
 # N464 (the client, 17 Dec 2026: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans
 # for now but make it an option"): wall storage on each room's Designs card, nothing as the plan. Placed on walls the plan leaves bare:
 # bedroom 2's side wall past the slope (the roof is 220 up at z -160) and the landing wall over the radiator (clear of the panel, the
 # switch); bedroom 1's wall facing the bed's foot (39 to the foot: shallow and high only) and over its door; the hall over the bench (coats
 # clear of the lamp), over the living room's door (clear of the light bar) and on the corridor's wall past the living room door's swing.
-WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-140.0, 40.0), y=(170.0, 230.0), d=37.0, n=3),
-                           peg=dict(z=(-112.0, -36.0), y=(130.0, 186.0)), ledge=dict(z=(-112.0, -36.0), ys=(140.0, 175.0), d=20.0, t=2.5)),
+WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-80.0, 40.0), y=(170.0, 230.0), d=37.0, n=2),
+                           peg=dict(z=(-88.0, -32.0), y=(130.0, 186.0)), ledge=dict(z=(-88.0, -32.0), ys=(140.0, 175.0), d=20.0, t=2.5)),   # N510: past the acoustic panels
                  master=dict(x=251.0, door_x=270.0, shelf=dict(z=(290.0, 470.0), ys=(140.0, 175.0), d=20.0, t=2.5),
                              peg=dict(z=(285.0, 475.0), y=160.0, n=9, shelf=14.0),
                              over=dict(z=(147.0, 265.0), y=211.0, d=25.0, t=2.5), cup=dict(z=(147.0, 265.0), y=(210.0, 234.0), d=30.0)),
@@ -743,10 +745,10 @@ LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)
 # bedroom 1): wall-hung only, nothing on the floor, so the walking space stays. On the head wall (x 0): a shelf over each bedside (their z,
 # BED1 bedsides 203-243 and 409-449), 18 deep at 128 (clear of the bedsides' 74 and the lamps), or a high shelf for bags and boxes in the
 # gap by the wardrobes (z 146-200, 175 up, 18 deep: head height clear). No radiator is on that wall (E, as the plan).
-BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(147.0, 200.0), y=175.0, d=18.0, t=2.5),
+BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(152.0, 200.0), y=175.0, d=18.0, t=2.5),
                   src="client (18 Dec 2026: small-space storage, room to walk) + E")
 PROJ_OPTS = dict(screen=dict(x=227.0, z=(261.0, 411.0), top=231.8, w=84.0, drop=8.0, case_r=3.2),
-                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=192.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=222.8, drop=0.0),
+                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=214.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=222.8, drop=0.0),
                  src="client (18 Dec 2026: a pull-down screen and a projector over the bed) + E (a 68-inch 16:9 pull-down, a pocket projector's size)")
 # N509 (the client, 18 Dec 2026: "i cant get it slightly to the left and flush with the ceiling"): the screen 10 to the left as you face it
 # (house z up: the viewer mirrors x), its case's top at the ceiling (235 - its 3.2 radius); the hung projector up against its ceiling plate
