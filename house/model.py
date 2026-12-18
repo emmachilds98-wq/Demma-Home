@@ -3347,7 +3347,7 @@ def switches(o, floor):
                 continue
             p0 = b + 9 if b + 18 < hi else a - 17                    # beyond the frame, the latch side, inside the room's wall
             p0 = D.SWITCHES_AT.get((d["id"], r["id"]), p0)            # where the client says it is
-            if p0 < lo + 1:
+            if p0 < lo + 1 or (d["id"], r["id"]) in D.NO_LANDING_SWITCH:
                 continue
             o.item(f"switch.{d['id']}.{r['id']}", "A light switch", r["room"], kind="switch", src="client" if (d["id"], r["id"]) in D.SWITCHES_AT else "E (latch side, 120 up)", axis=d["axis"])
             if (d["id"], r["id"]) in D.SWITCH_ON_TRIM:                # N484: no wall between two frames: the plate on their trim, proud of it

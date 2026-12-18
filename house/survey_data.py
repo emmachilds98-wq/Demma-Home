@@ -613,7 +613,8 @@ BED2_1 = None                                         # bedroom 2's door fits it
 # off bedroom 2's door frame): the wall between the bedrooms (and the wardrobes) 17.5 further into the master (bedroom 2 to z 79.5), the
 # wardrobes' front in line with the cupboard (into_master 0); the cupboard's bedroom 2 side at z 58.5, past bedroom 2's door and its frame
 # (it stood 8 into the doorway), 21 out into bedroom 2; inside 75 × 71, its standard door as before
-AIRING = dict(into_bed2=26.2, into_master=0.0, wall_bed2=4.0, wall_master=6.0)
+AIRING = dict(into_bed2=29.2,   # N558 (18 Dec, the client: "the wall ... stick out ... on the left of the room's door frame, it should align"): its face on the frame's edge (z 50.3), was 2 off it
+                   into_master=0.0, wall_bed2=4.0, wall_master=6.0)
 MASTER_1 = dict(x=(202.0, 251.0), z=(268.1, 499.4))   # the master past its alcove by the door (the wall 19 in for the office)
 SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's switch in the middle of the gap to the corridor's end
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
@@ -626,7 +627,8 @@ PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64
 # the WC, their picture): on the party wall at the stairs' foot, 117 up as the others
 # N484: bedroom 2's switch on the landing: its frame meets the airing cupboard's (trim to 65.3), so the 8.5 plate sat 3.8 under the trim; on the
 # trim instead (z start, width), proud of it (the plate 0.9 off a 1.2 trim)
-SWITCH_ON_TRIM = {("bed2_door", "landing"): (58.7, 6.4)}
+SWITCH_ON_TRIM = {}   # N558: bedroom 2's switch only inside, right of its frame (the client, 18 Dec: it stuck out on the landing side)
+NO_LANDING_SWITCH = {("bed2_door", "landing")}
 SWITCHES_EXTRA = [dict(id="lower_stairs", floor="lower", room="lower_landing", axis="z", face=467.0, out=-1, pos=-52.0, src="client (where: their words; 117 up E)")]
 METERS = dict(electric=dict(w=28.0, h=50.0, d=18.0, y=115.0), gas=dict(w=26.0, h=36.0, d=16.0, y=25.0),   # to fit the 38-wide cupboard
               src="client (the electric box and the gas meter in it) + standard meter boxes (E)")

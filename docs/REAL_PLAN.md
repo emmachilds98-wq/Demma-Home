@@ -464,3 +464,4 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
+| N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
