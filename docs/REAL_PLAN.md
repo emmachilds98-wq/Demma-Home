@@ -464,3 +464,17 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
+
+## 79. Every change for a room in one place (18 Dec 2026)
+Emma, 18 Dec: "some ideas still cant be found in room design and changes, we need full collated menus for making changes so we dont have
+mixed areas to do the same things". Found after N506: a room's rug, plant and storage ideas still sat under More on its Floor card; rooms
+without made-to-fit designs (store, garage) had Ideas instead of Designs; the room card also had Add a piece and Your own piece, which
+Designs repeats; a storage idea's card sent you to the Floor card. One rule now: **Designs = every thing you can add or swap in a room;
+Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; nothing new drawn.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N551 | **Designs holds everything.** Every house room's Designs card (rooms without made-to-fit designs get one, `fin:<room>:199`) ends with its rug, a plant, its storage ideas, then From the shops (set-ups, add a piece, your own piece). The Floor card keeps only the floor | `16_cards.js`, `23_finish.js`, `25_dock.js` | | Open |
+| N552 | **The room card without repeats.** Designs first in every room (Ideas, Add a piece and Your own piece live in Designs), then Lights, Walls, Floor, Taken out, Changes, Move a piece, Be there | `25_dock.js` | | Open |
+| N553 | **Every way in leads to Designs.** A storage idea's card ("This room's ideas") and the floor tap's Add a piece here open the room's Designs card | `08_house_catalogue.js`, `16_cards.js` | | Open |
+
