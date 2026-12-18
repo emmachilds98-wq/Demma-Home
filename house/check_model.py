@@ -456,6 +456,38 @@ import bespoke as _BS
 for _n, _ok, _note in _BS.checks():
     check(_n, _ok, _note)
 
+# N510 (the client, 18 Dec 2026: "improve the existing ones to stop clashes"): every Designs choice (`kopt.*`) clear of the room's own
+# pieces (radiators, panels, beds, doors' insides) and of the other slots' choices it can be shown with. The kitchen's choices swap pieces
+# out by their own rule (22_kitchen.js kitHidden), so it and the larder are left to their own checks.
+import re as _re
+_res = Mo.build(); _bx = {}
+for _o in _res.values():
+    for _m, _L in _o.boxes.items():
+        for _b, _t in zip(_L, _o.bt[_m]):
+            if _t >= 0:
+                _bx.setdefault(_o.tags[_t], []).append(_b)
+_js = (ROOT.parent / "media-wall/src/room3d/22_kitopts.js").read_text()
+_slot = {}
+for _g in _re.finditer(r"\n  (\d+): \{(.*?)\]\] \}", _js, _re.S):
+    for _i in _re.findall(r'"([a-z0-9_]+(?:\.[a-z0-9_]+)+)"', _g.group(2)):
+        _slot.setdefault(_i, set()).add(int(_g.group(1)))
+_skip = _re.compile(r"tiles|threshold|skirt|light\.|pull\.|socket|switch|blind|curtain|rug|\.mat$|window|_door$")
+_cl = []
+for _k in (i for i in _bx if i.startswith("kopt.")):
+    _r = Mo.ITEMS[_k]["room"]
+    if _r in ("kitchen", "lower_store"):
+        continue
+    for _j, _B in _bx.items():
+        if _j <= _k and _j.startswith("kopt.") or _j == _k or _skip.search(_j) or Mo.ITEMS.get(_j, {}).get("room") != _r:
+            continue
+        if _slot.get(_j, set()) & _slot.get(_k, set()):
+            continue                                                       # the same slot: never shown together
+        if any(all(min(a[q + 3], b[q + 3]) - max(a[q], b[q]) > 0.5 for q in range(3)) for a in _bx[_k] for b in _B):
+            _cl.append(f"{_k} × {_j}")
+_ok_cl = {"kopt.bed1.window.seat × master.radiator"}                       # the cover goes round it, its valve inside
+check("designs: every choice clear of its room's pieces and the other slots' choices (N510)", not set(_cl) - _ok_cl,
+      "; ".join(sorted(set(_cl) - _ok_cl)) or f"{sum(1 for i in _bx if i.startswith('kopt.'))} choices")
+
 w = max(len(r[1]) for r in rows)
 for st_, n, note in rows:
     print(f"{st_:4}  {n:<{w}}  {note}")
