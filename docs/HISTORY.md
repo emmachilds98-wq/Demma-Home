@@ -152,3 +152,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
 - **V6.36** (18 Dec 2026): Your plans: save and name your whole build plan, tap to switch between them
 - **V6.37** (18 Dec 2026): Designs and Ideas in one place
+- **V6.38** (18 Dec 2026): The stairwell one shade from both ends: no bright square on the stair wall, the left wall no longer changes colour as you walk up
