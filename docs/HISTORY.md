@@ -133,3 +133,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.17** (18 Dec 2026): On a phone a room's Designs card shows every spot
 - **V6.18** (18 Dec 2026): The Designs choices show what they are
 - **V6.19** (18 Dec 2026): A room's card says what Designs and Ideas are
+- **V6.20** (18 Dec 2026): From Plan, a room's row takes you there with its card by the dock
