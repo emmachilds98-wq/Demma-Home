@@ -189,7 +189,7 @@ wardrobe layout if wanted, keep current as default and add options to look at ot
 |---|---|---|---|---|
 | N410 | **Bedroom 1's Designs card.** Wardrobe doors (white hinged, mirror sliders); the insides (a double rail, a drawer tower); taller or wall-hung bedsides; a window seat or a long low chest under the window; an oak shelf or wall cupboards over the bed. Each a `kopt.bed1.*` piece, slots 110-114 | `model.py`, `survey_data.py`, `22_kitopts.js` | | Done: options on the Designs card, the plan as it is |
 
-## 48. Rooms in progress when usage ran out (16 Dec 2026)
+## 48. Rooms in progress when usage ran out (16 Dec 2026; all done by V5.104, see HANDOVER)
 These rows were being built in their own PRs when the session stopped; their full text is on those PRs' branches. Rebase each on
 `main`, finish, merge. `docs/HANDOVER.md` "Where we stopped" lists what shipped and what waits on Emma.
 
@@ -362,3 +362,9 @@ Emma, 18 Dec: "bathroom and bedroom 2 walls and doorway are overlapping and bugg
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N484 | **Frames without overlap, the switch clear of the trim.** Every door's architrave legs ran up through the head board, so each top corner (6.8 × 6.8) drew two woodwork faces in one plane (bedroom 2's, the bathroom's, the airing cupboard's, all of them): the legs now stop where the head starts. Bedroom 2's switch on the landing sat 3.8 under the airing cupboard's trim (frames meet, no wall between): it is now on the trim, proud 0.9, 6.4 wide | `model.py` (`_door_face`, `switches`), `survey_data.py` (`SWITCH_ON_TRIM`) | | Done |
+Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N485 | **Menus drag out of the way.** On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
+| N486 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR 510) |
