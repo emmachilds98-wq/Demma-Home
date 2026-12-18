@@ -57,11 +57,13 @@ function editedFloor(fk, F) {
     const c = f([L.c[0], L.c[1], L.c[2], L.c[0], L.c[1], L.c[2]]), s = [L.s[0] * sx, L.s[1] * sz];
     return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }); });
   const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HE[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
-  const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
+  const mapPart = P => { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
     const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // a resized door swings from its hinge, its handle with it
     const pv = f ? f([P.pivot[0], P.pivot[1], P.pivot[2], P.pivot[0], P.pivot[1], P.pivot[2]]) : null;
     const moved = pv ? { pivot: pv.slice(0, 3), prisms: (P.prisms || []).map(Q => mapPrism(Q, f)) } : f ? { prisms: [] } : {};   // taken out (a design not picked): empty
-    parts[k] = Object.assign({}, P, { boxes: pb, bt: pt }, moved); }
+    const kids = {}; for (const [q, Q] of Object.entries(P.parts || {})) kids[q] = mapPart(Q);   // N535: its own parts moved with it (the screen's bar)
+    return Object.assign({}, P, { boxes: pb, bt: pt, parts: kids }, moved); };
+  const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) parts[k] = mapPart(P);
   const shade = (F.shade || []).map(q => { const f = xf[q[0]]; if (!f) return q; const b = f([q[1], q[5], q[2], q[3], q[5] + q[6], q[4]]);   // a piece's shade goes with it
     return b && [q[0], b[0], b[2], b[3], b[5], q[5], b[4] - b[1]]; }).filter(Boolean);
   return Object.assign({}, F, { boxes, bt, lathes, prisms, parts, shade });

@@ -443,3 +443,17 @@ Emma, 18 Dec: "the bathroom wall also still appears to stick out too far, can yo
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N530 | **No stub at the corner.** Bedroom 2's door 5.2 along so its frame starts at the bathroom's front corner; the boiler cupboard's door with it (frames edge to edge) and the cupboard 5.2 further into bedroom 2; bedroom 2's switch on plain wall past the frame; the books over the doors clear of the corner. | survey_data, check_model, storage_ideas | — | Done |
+
+## 76. Bedroom 1's screen pulls down and rolls up (18 Dec 2026)
+Emma, 18 Dec: "ive adjusted the projector can you please now also make it possible to pull down and put up"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N535 | **The screen rolls.** Its cloth a part that rolls up into the case from its top (scale), the bar and cord riding up with it at their own size; its card's "Roll it up" / "Pull it down". Edit's move or resize carries a part's own parts too now (they stayed behind) | `model.py`, `08_house_edits.js`, `16_cards.js`, `19_controls.js` | | Done |
+
+## 77. Save and name build plans (18 Dec 2026)
+Emma, 18 Dec: "i also want ability to save my current build plan and name it so i can try various configs"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N541 | **Your plans.** Look's saved looks become named build plans: each one also keeps the living room's picks, lights and decor (the look link's own, no view or camera), with the rooms' colours, floors, Designs picks and piece edits it already held. Save this plan, tap a chip to switch (Put back on the toast), × to delete; 12 on this device | `23_finish.js`, `24_ideas.js`, `room3d_page.py` | | Done |
