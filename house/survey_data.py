@@ -719,6 +719,19 @@ WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0),
 OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 485.0))), over=dict(x=(289.0, 365.0), y=211.0, d=20.0, t=2.5),
                    cup=dict(x=(289.0, 365.0), y=(208.0, 232.0), d=22.0), walk=60.0, chair_back=25.0,
                    src="client (18 Dec 2026: storage for small spaces, the walk and the radiators kept clear) + E (made to fit)")
+# N510 (the client, 18 Dec 2026: "more ideas for storage and display, make them more fit to go in the rooms exactly wherever you can ...
+# this goes for all rooms design"): the bathroom's and the WC's, options only, each on a wall the plan leaves bare. The bathroom: over the
+# radiator on the stairs' wall (z -51.65), a towel rail and shelf 15 over its top, or a slim cabinet; the mirror over the vanity swapped
+# for a mirror cabinet, under the light bar and over the tap; over the bath on its side wall, two glass shelves, or a caddy across it.
+# The WC: beside the toilet on the east wall, past the pipe box and the door's open leaf (to z -202), a slim cabinet or two shelves above
+# a seated head; over the radiator on the west wall, a shelf or a basket for the rolls. Made to fit or standard sizes (E).
+BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=145.0, shelf=170.0, d=20.0, t=2.5, cab=dict(y=(150.0, 200.0), d=20.0)),
+                 mcab=dict(z=(-157.5, -99.5), y=(108.0, 162.0), d=14.0),
+                 bath=dict(z=(-230.0, -170.0), ys=(130.0, 155.0), d=12.0, caddy=dict(z=(-202.0, -180.0), t=1.6)),
+                 src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
+WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0, 180.0), sd=12.0),
+               rad=dict(z=(-255.0, -200.0), y=110.0, d=12.0, t=2.0, basket=dict(y=(90.0, 108.0), d=20.0, z=(-248.0, -208.0))),
+               src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
