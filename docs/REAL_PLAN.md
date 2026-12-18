@@ -474,7 +474,7 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N551 | **Designs holds everything.** Every house room's Designs card (rooms without made-to-fit designs get one, `fin:<room>:199`) ends with its rug, a plant, its storage ideas, then From the shops (set-ups, add a piece, your own piece). The Floor card keeps only the floor | `16_cards.js`, `23_finish.js`, `25_dock.js` | | Open |
-| N552 | **The room card without repeats.** Designs first in every room (Ideas, Add a piece and Your own piece live in Designs), then Lights, Walls, Floor, Taken out, Changes, Move a piece, Be there | `25_dock.js` | | Open |
-| N553 | **Every way in leads to Designs.** A storage idea's card ("This room's ideas") and the floor tap's Add a piece here open the room's Designs card | `08_house_catalogue.js`, `16_cards.js` | | Open |
+| N551 | **Designs holds everything.** Every house room's Designs card (rooms without made-to-fit designs get one, `fin:<room>:199`) ends with its rug, a plant, its storage ideas, then From the shops (set-ups, add a piece, your own piece). The Floor card keeps only the floor | `16_cards.js`, `23_finish.js`, `25_dock.js` | | Done |
+| N552 | **The room card without repeats.** Designs first in every room (Ideas, Add a piece and Your own piece live in Designs), then Lights, Walls, Floor, Taken out, Changes, Move a piece, Be there | `25_dock.js` | | Done |
+| N553 | **Every way in leads to Designs.** A storage idea's card ("This room's ideas") and the floor tap's Add a piece here open the room's Designs card | `08_house_catalogue.js`, `16_cards.js` | | Done |
 
