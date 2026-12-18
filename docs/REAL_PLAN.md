@@ -401,6 +401,6 @@ by side with no hint of the difference; swatches are plain colour dots; dragging
 | N498 | **Every spot on a phone's Designs card.** A Designs card (slots 100 up) no longer folds its spots after the first under More on a phone: all of them show, the sheet scrolls (N497's heights) | `16_cards.js` | | Done |
 | **C** | **Clearer choices (S–M)** | | | |
 | N499 | **Swatches that show the thing.** Each Designs swatch carries an icon of what it is on its colour (nothing, shelf, cupboard, hooks, drawers and boxes, screen, beer, light, table, bed, kitchen kit), picked from its name (`KOPT_IC`); 11 icons added to the font's subset. The price stays on the picked one's line (say less) | `22_kitopts.js`, `build_viewer.py`, `room3d_page.py` | | Done |
-| N500 | **Designs and Ideas, told apart.** On a room's card: "Designs: made to fit" and "Ideas: from the shops", one line each; a step to N262's one Ideas (still open, L) | `25_dock.js`, `16_cards.js` | | Open |
+| N500 | **Designs and Ideas, told apart.** On a room's card: "Designs: made to fit" and "Ideas: from the shops", one line each; a step to N262's one Ideas (still open, L) | `25_dock.js`, `16_cards.js` | | Claimed (`claude/project-thread-9gle0q-n500`) |
 | N501 | **Plan takes you there.** In Plan, a room's chip closes Plan and flies to that room with its card open; the living room gets a chip like the others (today it's the media wall line only) | `room3d_page.py`, `25_dock.js` | | Open |
 
