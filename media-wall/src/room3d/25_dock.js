@@ -31,7 +31,7 @@ function dockAt(room) {   // where + a piece goes: by you, in the room (Add a pi
   const r = H3R(room); if (!r) return; const x = -camera.position.x / M, z = camera.position.z / M, inR = p => p && p[0] >= r[0] && p[0] <= r[1] && p[2] >= r[2] && p[2] <= r[3];
   if (!inR(TAPAT)) TAPAT = [Math.min(r[1] - 30, Math.max(r[0] + 30, x)), r[4], Math.min(r[3] - 30, Math.max(r[2] + 30, z))];
 }
-const dockMid = () => [stage.clientWidth / 2, stage.clientHeight * 0.3];
+const dockMid = () => Object.assign([stage.clientWidth / 2, stage.clientHeight * 0.3], { dock: true });   // N496: a card from the dock stands by it, as the panels do
 function dockOpen(id) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); if (GS.actId === id) { closeAct(); return; } openAct(id, dockMid()); }
 const HERE_DESIGNS = { kitchen: "fin:kitchen:100", master: "fin:master:110", bed2: "fin:bed2:120", landing: "fin:landing:130", hall: "fin:hall:140", bed3: "fin:bed3:107" };
 function hereCard(room) {   // [title, how it is now, buttons]: a room's card from the dock

@@ -470,6 +470,8 @@ function placeAct() {
         const tp = Math.max(top0, Math.min(sh - 90 - ph, cy - ph / 2));
         act.style.left = lft + "px"; act.style.top = tp + "px"; act.style.setProperty("--ay", Math.max(22, Math.min(ph - 22, cy - tp)) + "px");
         act.classList.add("beside"); act.classList.toggle("onright", onR); act.classList.remove("above"); return; } } }
+  act.classList.toggle("docked", !!actXY.dock);
+  if (actXY.dock) { act.style.left = (sw - pw - 16) + "px"; act.style.top = Math.max(top0, sh - 96 - ph) + "px"; act.classList.remove("above"); return; }   // N496: bottom right, the middle of the view clear
   const left = Math.max(12, Math.min(sw - pw - 12, actXY[0] - pw / 2));
   const below = actXY[1] + 22 + ph < sh - 90, top = Math.max(top0, Math.min(sh - 90 - ph, below ? actXY[1] + 22 : actXY[1] - ph - 22));
   act.style.left = left + "px"; act.style.top = top + "px"; act.style.setProperty("--ax", (actXY[0] - left) + "px");
