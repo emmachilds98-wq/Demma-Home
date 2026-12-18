@@ -118,3 +118,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.02** (18 Dec 2026): the landing's door frames no longer overlap and bedroom 2's switch sits on the trim
 - **V6.03** (18 Dec 2026): a beer shelf over the three landing doors, a pull-down projector screen and projector options, and shelves by the bed in bedroom 1
 - **V6.04** (18 Dec 2026): larder and cupboard: doors shut until tapped, oak-nosed shelves and a warm strip
+- **V6.04** (18 Dec 2026): larder and cupboard: doors shut until tapped, oak-nosed shelves and a warm strip
