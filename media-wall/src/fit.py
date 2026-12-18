@@ -1466,6 +1466,11 @@ SOURCES["amelia"] = ("Amazon UK (Nov 2026, B0HDC8WYBT): Lovesofas Amelia L-shape
                      "(the text says three, the photos show five pads that flip up on a hinge: drawn five), the 95 to the headrests lying down (the "
                      "drawing's arrow), black metal feet, a solid wood frame, 172 kg, four boxes (the largest 166 × 101 × 68). About £700–950, to check on the day")
 ORDER.append("amelia")
+SOURCES["btm"] = ("Amazon UK (Dec 2026, B0HKVYB6ZM; the listing's drawing, the client's screenshot): BTM L-shaped convertible sofa bed, "
+                  "model 6603G, grey chenille, left hand facing: L 261 × W 203 × H 88 cm, 105 kg; seats 44 high, 59 wide and 53 deep, back cushions 45 high and 11 thick; arms 12.5 wide, "
+                  "72.5 long and 60 high; a loose storage ottoman 61.5 × 61.5, 44 high on 8 cm legs; a pull-out 55 × 114.5 at the seats' 44; "
+                  "a fold-down tray with a cup hole and a reading light on the arm; three 40 × 40 cushions; the 2-seat pull-out goes either side. An option to look at, not bought")
+ORDER.append("btm")
 # N212 (21 Nov 2026): the storage ideas' pieces (house/storage_ideas.py), options to look at (IKEA UK listings read 22 Nov 2026)
 SOURCES["kallax24"] = ("IKEA UK: KALLAX shelving unit, white stained oak effect, W 77 × D 39 × H 147 cm, 13 kg a shelf, stands either way up, "
                        "£55 (ikea.com/gb, 003.245.18); with two door inserts £88; LPs: about 50 a cube (r/vinyl, \"1000 vinyl records\", 2025)")
@@ -1642,3 +1647,13 @@ SOURCES["etec"] = "Boilerguide: Alpha E-Tec Plus combi gas boiler, 712 × 440 ×
 SOURCES["n395cook"] = ("The kitchen's cooking (N395, read 16 Dec 2026; options to look at): Currys, Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, "
                        "black, 50 × 60 × 90 (currys.co.uk 10283615); Currys, Beko HIAW64225SX 58 cm gas hob, four burners; a built-in single oven "
                        "59.5 × 59.5 × 56.8 in a 60 tall single oven housing (DIY Kitchens, B&Q); the costs rough, with a Gas Safe engineer's fit")
+SOURCES["gshelf"] = ("Screwfix: 5-Tier Galvanised Steel Boltless Shelving Unit, 900 × 450 × 1800 mm (957RK): the garage's four units (N445)")
+SOURCES["grack"] = ("A 4 × 2 ft overhead garage storage rack, 122 × 61 cm, drop adjustable 56–102 cm (as Wayfair UK's ceiling-mount racks): the garage's two (N445)")
+SOURCES["ldesk"] = ("Client, 17 Dec 2026: the office's L desk, the PC wall long with a 1 m return by the window, moved to the garage when the oak desk goes in (60 deep, 74 high: E)")
+SOURCES["landingpieces"] = ("The landing's options (N470, read 17 Dec 2026): IKEA NISSEDAL mirror 40 × 150, white, £25 (ikea.com/gb 706.054.83), also black; "
+                            "IKEA RÖDALM frames, black, 50 × 70 £15, smaller sizes less; IKEA MOSSLANDA picture ledge 55 × 12, oak effect, £6; "
+                            "a Shaker peg rail and oak shelf (E); the pendant: Dunelm Phuket easy-fit shade, olive green, £14–40 by size (dunelm.com 1000233653)")
+ORDER.append("landingpieces")
+SOURCES["n477hob"] = ("Cooking without gas and extractors (N477, read 18 Dec 2026; options to look at): Currys, Beko Pro KDVC563AK 50 cm electric ceramic "
+                      "cooker; Currys, Beko HIIP64430QT 60 cm plug-in induction hob (13 A plug); Appliances Direct, Hotpoint HSFX1.1 60 cm chimney hood; "
+                      "B&Q, Bosch DWK67EM60B 60 cm angled glass hood, black; Currys, Bosch Series 2 DFM063W57B 60 cm telescopic hood (fits a 60 wall cupboard)")

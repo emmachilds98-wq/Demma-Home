@@ -144,7 +144,7 @@ function capShadows(n) {   // the brightest n spotlights cast shadows; the rest 
   sp.forEach((l, i) => { l.castShadow = i < n; });
 }
 // a pot with a plant in it, in a movable's coordinates
-// v15's hanging plant as a builder: a pot at x on a shelf top, its strands falling from the given edges
+// the hanging plant as a builder: a pot at x on a shelf top, its strands falling from the given edges
 function hangPlant(par, x, top, z, edges, seed, gapZ) {   // gapZ [the shelf's end, the boxing's face]: the strands fall through that gap
   const PB = R.PLANT_B, pot = FLORA_POTS !== "mine" ? potFinish(FLORA_POTS) : (hangPlant.pot = hangPlant.pot || reg(new THREE.MeshStandardMaterial({ color: "#e9e4da", roughness: 0.3 })));   // a glazed pot, a real pothos
   const hold = { userData: {} }, B = floraBatch(hold), pg = potGeo(PB.pot / 2, 12); pg.translate(-x * M, top * M, z * M); floraAdd(B, pot, pg);
@@ -542,7 +542,7 @@ function setEdit(on) {
   qs("#r3d-editbar").hidden = !on;
   if (on && NOWV) nowMode(false);   // Edit works on your plan
   if (on) { const h = qs("#r3d-edithint"); if (h && !store.get("mw-edithint", false)) { h.hidden = false; store.set("mw-edithint", true); } }   // N145: the hint once a device
-  if (on) { preEditView = S.view; if (!(VIEWS[S.view] || {}).above) setView("room"); const pn = document.getElementById("r3d-panel"); if (pn) pn.hidden = true; closePop(); }   // edit from the whole room, cut away (v25: the Tools panel steps aside)
+  if (on) { preEditView = S.view; if (!(VIEWS[S.view] || {}).above) setView("room"); const pn = document.getElementById("r3d-panel"); if (pn) pn.hidden = true; closePop(); }   // edit from the whole room, cut away (the Tools panel steps aside)
   else { select(null); qs("#r3d-addlist").hidden = true; if (preEditView && preEditView !== S.view) setView(preEditView); }
   dirty();
 }

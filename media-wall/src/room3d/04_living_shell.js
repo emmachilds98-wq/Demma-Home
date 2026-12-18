@@ -40,7 +40,7 @@ function wall(axis, c, u0, u1, y0, y1, normal, mat, holes = []) {
     }
   }
 }
-const BUCKET = new Map();   // the shell's fixed parts, merged into one mesh per material (V3.04, N47: walls, ceiling, curtain pole and stairs too)
+const BUCKET = new Map();   // the shell's fixed parts, merged into one mesh per material (N47: walls, ceiling, curtain pole and stairs too)
 function bucket(g, mat, cast = true) {
   const k = mat.uuid + (cast ? "c" : "");
   if (!BUCKET.has(k)) BUCKET.set(k, { mat, cast, geos: [] });
@@ -126,7 +126,7 @@ function buildShell() {
   const SL = R.SILL;
   cube(wx0 - 4, SL.y - SL.t, FZ - 1, wx1 - wx0 + 8, SL.t, REV + 1 + SL.nose, white);              // the deep sill
   const glass = winGlass = reg(new THREE.MeshPhysicalMaterial({ color: "#dfe8ee", roughness: 0.02, transparent: true, opacity: 0.06, depthWrite: false }));
-  glass.userData.envK = 0.4;   // review after v48: v44's glossy-surface reflections (2.4×) laid a white veil over the garden; the pane stays faint
+  glass.userData.envK = 0.4;   // glossy-surface reflections at 2.4× laid a white veil over the garden; the pane stays faint
   const pane = new THREE.Mesh(new THREE.PlaneGeometry((wx1 - wx0) * M, (wy1 - wy0) * M), glass);
   pane.position.copy(v3(mid, (wy0 + wy1) / 2, FZ - 1)); shell.add(pane);
   /* the garden picture made from one eye (the window's middle, standing height, level), hung square-on at d from it, so it lines
@@ -169,7 +169,7 @@ function buildShell() {
       flat(x1 - GD.path, x1, zp, z1, y0 + 1, texd("concrete", "#9b958a", GD.path, zp - z1));      // the path down the left (looking out)
       box(x0 - 4, x0, y0, y0 + (GD.fence_r || GD.fence), z0 - 100, z1, fence(GD.fence_r || GD.fence)); box(x1, x1 + 4, y0, y0 + GD.fence, z0, z1, fence(GD.fence));   // the right one lower, its gate by the house
     }
-    if (!R.HOUSE3) box(x0, x1, y0, 0, z0 + 30, z0, mat("#9a5a43"));               // the house's back wall below the room (brick), down to the lawn (v58: the built house has its own)
+    if (!R.HOUSE3) box(x0, x1, y0, 0, z0 + 30, z0, mat("#9a5a43"));               // the house's back wall below the room (brick), down to the lawn (the built house has its own)
   }
   sillPlants(wx0, wx1, SL.y, FZ + 2, WZ + SL.nose - 1);
   const [rx0, rx1] = R.HOUSE3.living.radiator.x, [ry0, ry1] = R.HOUSE3.living.radiator.y, radP = paintMat(lum("#3b6e56") / BASE_L, true, false, "trim");   // the radiator under the window, painted in
@@ -182,7 +182,7 @@ function buildShell() {
     for (const [x, z] of [[-cw / 2 + 5, -cd / 2 + 5], [cw / 2 - 5, -cd / 2 + 5], [-cw / 2 + 5, cd / 2 - 5], [cw / 2 - 5, cd / 2 - 5]]) lb(pl, x, 0, z, 4, 38, 4, cofM);
     movable("coffee", "Coffee table", g, () => ({ x: (cof.x[0] + cof.x[1]) / 2, z: (cof.z[0] + cof.z[1]) / 2, rot: 0 }), cw, cd, [cofM]);
     const B_ = R.SOFABED, cofOut = B_ ? B_.cof_out ?? Math.max(0, R.SOFA.back + B_.run_d + B_.bed_out + 4 - cof.z[0]) : 0;   // just clear of the open bed (geometry: 34)
-    WORK.cof = anim(v => { g.position.z = cofOut * v * M; }); WORK.cof.out = cofOut; }   // towards the media wall while the sofa bed is out   // it stays put (v26 moved it for an eighth seat)
+    WORK.cof = anim(v => { g.position.z = cofOut * v * M; }); WORK.cof.out = cofOut; }   // towards the media wall while the sofa bed is out   // it stays put
   const RG = R.RUG, rugW = RG.x[1] - RG.x[0], rugD = RG.z[1] - RG.z[0];   // the rug, 230 × 160 in front of the sofa (geometry.RUG), with its design and a little thickness
   const rug = new THREE.Mesh(new THREE.BoxGeometry(rugW * M, 0.008, rugD * M),
     [0, 1, 2, 3, 4, 5].map(i => i === 2 ? reg(new THREE.MeshStandardMaterial({ map: RUG_TEX, roughness: 0.97, bumpMap: PILE, bumpScale: 0.35 }))
@@ -200,7 +200,7 @@ function buildShell() {
   for (const xf of [wx0 - CU.ext - CU.finial / 2, wx1 + CU.ext + CU.finial / 2]) {
     const q = v3(xf, CU.rail_y + CU.pole / 2, CU.z + 1); bucket(new THREE.SphereGeometry(CU.finial / 2 * M, 16, 12).translate(q.x, q.y, q.z), wood);
   }
-  { const rings = [];                                                     // rings, one every 10 cm (v22: one mesh; no shadows, so their own)
+  { const rings = [];                                                     // rings, one every 10 cm (one mesh; no shadows, so their own)
     for (let x = wx0 - CU.ext + 3; x < wx1 + CU.ext - 2; x += 10) {
       const g = new THREE.TorusGeometry(0.02, 0.0035, 6, 16); g.rotateY(Math.PI / 2); const q = v3(x, CU.rail_y + CU.pole / 2, CU.z + 1); g.translate(q.x, q.y, q.z); rings.push(g); }
     shell.add(new THREE.Mesh(mergeGeometries(rings), wood)); }

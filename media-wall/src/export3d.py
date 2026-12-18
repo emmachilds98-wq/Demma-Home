@@ -86,6 +86,7 @@ def _house3():   # the whole house built (house/model.py: walls, openings, floor
     import surfaces as _surf
     e["finish_rooms"] = sorted({rid for f in model.FLOOR_Y for rid, *_ in _surf.MAP_PIECES[f]})
     e["finish_pieces"] = {f: [[e["finish_rooms"].index(rid), x0, x1, z0, z1] for rid, x0, x1, z0, z1 in _surf.MAP_PIECES[f]] for f in model.FLOOR_Y}
+    e["finish_open"] = {f: list(range(len(_surf.PIECES[f]), len(_surf.MAP_PIECES[f]))) for f in model.FLOOR_Y}   # the stairwell's piece: a ceiling and walls go on it, never a floor
     def _floor_top(f, x0, x1, z0, z1):   # the top of the floor a piece stands on (the garage's at the street's level), for a new floor laid on it
         cx, cz, best = (x0 + x1) / 2, (z0 + z1) / 2, None
         for G in e["floors"].values():
@@ -284,6 +285,7 @@ def scene():
     room_spec["SHOP"] = [shop_row(q) for q in _fit.shop_pieces()]   # N219: the real pieces to swap or add (08_house_catalogue.js hcShop)
     room_spec["SOFABED_IN"] = _fit.sofabed_fit_line()   # will it go in (the doors' Measure rows)
     room_spec["SOFABED"] = G.SOFABED; room_spec["LAMP_READ"] = G.LAMP_READ   # the lamp's reading spot           # the green corner sofa bed, to swap in for the sofa and ottoman
+    room_spec["SOFABED2"] = G.SOFABED2   # N440: the grey corner sofa bed, a third sofa to try
     # a third bar, the ottoman's games and cards, the blankets' basket, more storage, the plant shelf
     for k in ("BAR_SIDE", "OTTO_GAMES", "GAME_BOX", "CARD_DECK", "THROW_FOLDED", "BLANKET_BASKET", "LIFT_COFFEE", "KUGGIS", "DOOR_SHELF", "SHELF_BOXES", "ARCHITRAVE",
               "THROW_LONG", "BLANKET_COTSWOLD", "RECORD_TABLE", "KALLAX", "CEIL_DESIGNS"):   # the better basket, the record table, the ceiling designs

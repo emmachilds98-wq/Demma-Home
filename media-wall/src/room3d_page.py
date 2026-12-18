@@ -22,7 +22,7 @@ CSS = """
 .r3d { --cream: #fbf6ec; --ink: #2b2638; --mut: #645d73; --soft: #f1ebde; --shade: 0 14px 34px -12px #000a;
   --spring: cubic-bezier(.3,1.6,.5,1); font-family: Figtree, system-ui, sans-serif; }
 .r3d-stage { position: fixed; inset: 0; height: 100vh; height: 100dvh; background: var(--page); overflow: hidden; z-index: 0; }
-.r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; outline: none; }
+.r3d-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; cursor: grab; outline: none; }
 html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); outline-offset: -3px; box-shadow: none; }   /* V2.97 (N42): the 3D's ring inside its edge (it fills the screen) */
 .r3d-stage canvas:active { cursor: grabbing; }
 .r3d-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #f4efe6; font-size: var(--fs-m); text-shadow: 0 1px 4px #000; }
@@ -862,7 +862,7 @@ def controls(gallery=""):
             '<button type="button" data-moment="games">Games night</button><button type="button" data-moment="drinks">Drinks</button>'
             '<button type="button" data-moment="four">Lunch for four</button><button type="button" data-moment="morning">Morning</button></div></div>',
             # client: "interchange my current sofa and ottoman with this sofabed ... make the ui to switch between the sofa designs easy to find"
-            seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed")], "The sofa",
+            seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed"), ("grey", "Grey corner")], "The sofa",   # N440: the BTM, to try
                 '<button type="button" class="chip" data-showopen="bed"><span class="ms" aria-hidden="true">play_arrow</span> Watch the bed open</button>'),
             # client: "Make sure anything that I can remove can be re added via the ui menu": what's out of the room, a tap each to put back
             '<div class="grp r3d-outrow" id="r3d-outrow" hidden><span class="label">Taken out</span><div class="seg r3d-outl" id="r3d-outl"></div></div>',

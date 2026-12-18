@@ -17,6 +17,8 @@ runs:
       id: install
       shell: bash
       run: |
+        # the runner's Microsoft apt source answered 403 on 16 Dec 2026 and failed Playwright's apt step; nothing here uses it
+        sudo grep -rl packages.microsoft.com /etc/apt/sources.list.d/ 2>/dev/null | xargs -r sudo rm -f
         sudo apt-get update -q && sudo apt-get install -yq fonts-inter
         python -m pip install -q -r media-wall/requirements.txt
         echo "pw=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"

@@ -654,6 +654,40 @@ def fabrics():
     print("fabrics", "chenille", "chenille_pile")
 
 
+
+def slub():
+    """python3 house/textures/build_textures.py --slub   N440: the grey corner sofa bed's chenille, as its photo: a heavy yarn in rows,
+    slubs (short thick runs, lighter and darker than the rest) along them, a soft mottle. slub_map near white (the piece's colour tints
+    it; its lightness is the relief too, one file for the speed budget). 20 cm a tile (drawn at 512, kept at 112 for the speed budget: the slubs, not each yarn), tiling both ways; seeded, so it remakes the same"""
+    import numpy as np
+    meta = json.loads((HERE / "textures.json").read_text())
+    px, rng = 512, np.random.default_rng(440)
+    y, x = np.mgrid[0:px, 0:px].astype(np.float64)
+    T = 2 * np.pi / px
+    row = px / 80                                                              # a yarn every 2.5 mm (80 rows: it tiles)
+    wob = 1.2 * np.sin(x * T * 8 + 0.7) + 0.8 * np.sin(x * T * 19 + 2.1)       # the rows wander a little
+    ph = (y + wob) / row
+    ridge = 0.5 + 0.5 * np.cos(2 * np.pi * ph)                                 # each yarn's round top
+    twist = 0.5 + 0.5 * np.sin(x * T * 128 + np.floor(ph) * 1.7)              # the plies' twist along it
+    val = 196 + 26 * (ridge - 0.5) + 6 * (twist - 0.5)
+    for _ in range(420):                                                       # the slubs: along a row, 3 to 16 mm long, wrapped at the edges
+        r = int(rng.integers(0, 80)); cy = r * row + rng.uniform(-0.6, 0.6); cx = rng.uniform(0, px)
+        ln, th = rng.uniform(12, 60), rng.uniform(2.4, 3.4)
+        dv = rng.choice([1, 1, -1]) * rng.uniform(35, 60)                     # mostly light flecks, some dark, as the photo
+        dx = (x - cx + px / 2) % px - px / 2; dy = (y - cy + px / 2) % px - px / 2
+        k = np.exp(-(dx / ln) ** 2 - (dy / th) ** 2)
+        val += dv * k
+    mot = sum(a * np.sin(fx * x * T + p1) * np.sin(fy * y * T + p2) for a, fx, fy, p1, p2 in
+              [(8, 2, 3, 0.4, 1.3), (6, 5, 2, 2.2, 0.1), (4, 7, 9, 1.0, 2.7)])
+    val = np.clip(val + mot, 0, 255)
+    rgb = np.rint(np.dstack([val, val, val])).clip(0, 255).astype("uint8")   # neutral: the piece's colour gives the grey its warmth
+    Image.fromarray(rgb).resize((112, 112), Image.Resampling.LANCZOS).save(HERE / "slub_map.jpg", quality=88)   # 112: the speed budget
+    for key in ("slub",):
+        meta[key] = {"asset": "made by build_textures.slub", "size": 0.2, "url": "", "licence": "ours"}
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+    meta.pop("slub_pile", None)
+    print("fabrics", "slub")
+
 # N392 (Emma, 16 Dec 2026: "add better textures wherever you can"): the last flat or page-drawn surfaces, made here (no download), each
 # with its relief and, where its shine varies, a roughness map. White detail maps (the material keeps its own colour over them, 20_1
 # HTEX_TINT): wool (a rug's cut-and-loop pile), jute (a chunky flatweave: sisal, the Ideas' jute rugs), canvas (a fine plain weave: the
@@ -752,4 +786,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()

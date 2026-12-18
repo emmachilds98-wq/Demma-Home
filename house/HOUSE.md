@@ -106,11 +106,11 @@ will eventually confirm exact measurements." Files: `media-wall/inputs/plan_lowe
 - **First floor:**
   - **Bathroom** 2.04 × 2.38 (agent): the sink on the left, the toilet ahead (the client), the bath along the right; a back window, frosted, running to the right-hand wall over the bath (the client, 16 Dec). Solid
     walls (black) in its top-left corner and beside the door (the room has more shape than drawn). **The sink cabinet** is the maroon
-    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one, about 10 off the floor and
+    mark on the left wall; the toilet the blue mark ahead, under the window (the client, 25 Oct). **The radiator** is a tall black one with horizontal bars, about 10 off the floor and
     about 120 high (the client, 16 Dec; photos to come for its width and place).
   - **Bedroom 2: the spare room**, 2.91 × 3.65 (agent): the back window (the brown mark); **the roof slope** on the right wall, top (the
     black block: "the dormer roof", the client, 25 Oct).
-  - **Master bedroom** 2.91 × 4.45 (agent), the front window.
+  - **Master bedroom** 2.91 × 4.45 (agent), the front window (photos, 17 Dec: about 163 wide, 40 from the left wall, 47 from the stick-out wall; a 1200 × 600 radiator centred under it; about 50 to walk past the bed's foot).
   - **Bedroom 3: the office and gaming room**, 2.04 × 2.17 (agent), the front window: wide, about 40 cm in from each side wall, 25 cm under the ceiling, its sill just above the desk (the client, 16 Dec).
   - Airing cupboard off the landing. **The top landing is more square** than drawn (the plan shows a slim strip); **the green mark at the
     top of the stairs is the landing's rough size** (the client, 25 Oct).
@@ -298,6 +298,9 @@ another setup will stay. As well as the overhead shelf." Photos: `media-wall/inp
 - **V4.3, the client (12 Nov 2026):** two vidaXL wall cube shelves in artisan oak (12 compartments, 100 × 18 × 100) on the wall behind
   the seats (the master bedroom's wall), side by side, 9 apart, hung 112 to 212; under them, between, an 80 oak flip-up table (a cut of
   the desk's oak) on two large lift-up arms, folded down (hinged at the desk's height, 74; 40 deep).
+- **N405, N406, the client (16 Dec 2026):** "2 standard size gaming PCs under the desk" (standard mid-towers, one at each end); the
+  window on the right of the seats kept clear; a mini fridge between the seats to pick (Designs); the fold-down table "roughly 80cm wide
+  by 60cm" on industrial folding brackets.
 - **v69, the client:** the tall cupboard goes ("we will not be keeping it": out of the model); the office's door is a white bifold.
 
 ## Bedroom 2 (the client's photo, 25 Oct 2026)
@@ -341,6 +344,12 @@ wall as I put in the plans." Photo: `media-wall/inputs/photo_bedroom2_25oct.jpg`
   N390 (13 Dec, the client: "improve the design but keep the carpet the original grey", the choices ours): walls warm stone with the
   slopes, the window wall deep teal, 2700 K bulbs; oak slat acoustic panels on the front wall behind the chair-bed (in place of the two
   panels there); the three reflection panels teal; the L desk in oak; the chair-bed charcoal. The grey carpet stays.
+  N450 (17 Dec, the client: "add option to put the original black leather double storage bed back into bedroom 2 ... keeping what we
+  can in the room other than the chair ... recommend other layouts and add more storage"): her bed (black faux leather, tall padded
+  headboard, lift-up ottoman; E 144 × 195, 105 high, to measure) as an option on the room's Designs card, the music room still the plan.
+  By the door: head to the side wall, long side on the front wall, the foot at the door's swing (195 is the most for the door to open fully);
+  the amp beside the Kallax, the guitars on wall hooks. Head to the front wall: 51 off the side wall, the guitars' stand beside it, 32
+  behind the desk chair. Storage: the Kallax all drawers or doors on top; an oak shelf or a cupboard over the door.
 
 ## The master bedroom (the client's photo, 25 Oct 2026: `media-wall/inputs/photo_master_bed_25oct.jpg`)
 
@@ -395,6 +404,8 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
 
 ## The landing (the client's photos, 25 Oct 2026; modelled v67)
 
+- **17 Dec 2026 (N470):** the landing's light has Dunelm's Phuket easy-fit shade in olive velvet over a cane cone (her photo; the large, about 45 across: E). Ideas for its walls are options only (a long mirror at the top, prints, a peg rail).
+
 - Grey carpet; the stairwell along the west side with a white post-and-rail balustrade (two rails under the top rail); the bathroom door
   at the north end (white, a cottage door like the rest: client, 26 Oct; the wood in an old photo) with a glazed fanlight over it; the airing cupboard's chalkboard door and the bedrooms' doors on the east side; the
   loft hatch in the ceiling, a pendant bulb, a smoke alarm; at the top of the stairs a mirrored wardrobe and a black shelf unit.
@@ -443,6 +454,7 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
 - **The garage's back corner by the hall (the client, 31 Oct):** "a similar chimney gap at the back left but its a bunch of chipboard
   covering the air vents that built the old blow air heating from downstairs. it now is pretty vacant with possible pipe or two": a
   chipboard box floor to ceiling, from the chimney breast's line to the hall wall (its depth to measure).
+- **The garage's desk and storage (the client, 17 Dec 2026):** the office's L desk goes to the garage once the oak desk is in: "covers the whole wall where pc is and has a 1m stick out against the window for the L side". Placed in the back corner on the alley side (the long run down the side wall, the return along the back wall): the box takes the other back corner, the up-and-over door swings in at the front and the access cover in the middle stays clear. Storage: four boltless shelving units down the hall wall, a pegboard over the desk, two ceiling racks over the back half. The desk's depth to measure.
 - The hall's tapestry (v69): an orange tree-of-life hanging on the stairs' box from the corner by the door down. **v81, the client:** it
   covers the whole of that wall (the size to come). Its print is drawn as one picture across the cloth from the two angled photos
   (mottled orange, black tree of life, roots, birds); a straight-on photo of it would make it exact. N348 (2 Dec): drawn as one cloth

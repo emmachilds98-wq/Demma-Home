@@ -71,3 +71,46 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.63** (16 Dec 2026): my bathroom radiator is a larger black radiator raised about 10cm off the ground and is roughly 1.2m tall
 - **V5.64** (16 Dec 2026): bathroom window goes all the way to the right hand wall also
 - **V5.65** (16 Dec 2026): Bedroom 1 has a Designs card: wardrobe doors (white hinged or mirror sliders), a double rail and a drawer tower inside, taller or wall-hung bedsides, a window seat or a long low chest under the window, an oak shelf or wall cupboards over the bed; the room as it is stays the plan
+- **V5.66** (16 Dec 2026): Bedroom 2: the closed-off corner in the room's paint, the panel under its slope, the monitors 20 cm off the window
+- **V5.67** (16 Dec 2026): Stairwell: no floor over it from the living room stairs, no seam in the stair wall's paint, the downstairs wall no longer doubles
+- **V5.68** (16 Dec 2026): Internal: the page check no longer fails on a place with no pieces
+- **V5.69** (16 Dec 2026): The office: two standard gaming PCs under the desk, a mini fridge to pick between the seats, the fold-down table 80 × 60 on industrial brackets
+- **V5.70** (16 Dec 2026): Hold a piece and drag it into place, instead of the number menu
+- **V5.71** (16 Dec 2026): Lean: the 3D's last version tags are out of its comments
+- **V5.72** (16 Dec 2026): bedroom 2's sloped corner: no white strip or dark line by the desk, the half-hung panel out
+- **V5.73** (16 Dec 2026): The entrance hall: no white stair line showing through the prints' wall
+- **V5.74** (16 Dec 2026): Her two lamps are put in on a first visit again
+- **V5.75** (16 Dec 2026): Plan, Build and Buy load when opened, so the first visit is lighter
+- **V5.76** (16 Dec 2026): Internal: the bedroom 2 bookcase check finds bare floor
+- **V5.77** (16 Dec 2026): A grey corner sofa bed to try in the living room (Room, The sofa, Grey corner)
+- **V5.78** (17 Dec 2026): Internal: the live site deploys again (the build's apt step)
+- **V5.79** (17 Dec 2026): The grey corner sofa bed opens like the green one, a more detailed fabric, its seventh back cushion
+- **V5.80** (17 Dec 2026): Switch sofas from any sofa's card; the grey's tray and arm storage open together; a neutral grey
+- **V5.81** (17 Dec 2026): The office's L desk in the garage's back corner, with shelving, a pegboard and ceiling racks, each movable
+- **V5.82** (17 Dec 2026): The grey sofa's ottoman and arm show their storage space; its tray swings out sideways
+- **V5.83** (17 Dec 2026): The kitchen sink: the left bowl half size, both bowls deep and easy to see, satin steel
+- **V5.84** (17 Dec 2026): The WC door's frame against the wall, so it swings clear of the sink
+- **V5.85** (17 Dec 2026): radiator still appears with the verticals bars too, mine have horizontal bars and is raised
+- **V5.86** (17 Dec 2026): The larder's shelves clear of its doorway, on the stair wall, over the washer dryer's corner and high over the way in
+- **V5.87** (17 Dec 2026): radiators in the bedroom 3/office and bedroom 1 should both be under the window
+- **V5.88** (17 Dec 2026): Bedroom 2's designs: your black leather bed back (by the door or head to the front wall), the Kallax all drawers or doors, a shelf or cupboard over the door
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
+- **V5.89** (17 Dec 2026): Walls one even shade (no line where a wall's pieces meet); ceilings white like the hall
+- **V5.90** (17 Dec 2026): The hall's light bar turns to any angle: its strip 15° a tap round the pole
+- **V5.91** (17 Dec 2026): The office mic hangs on a boom arm off the shelf over the desk, not through the screen
+- **V5.92** (17 Dec 2026): The internal windows over the office's and the bathroom's doors, glass from the door frame to the ceiling
+- **V5.93** (17 Dec 2026): The main bedroom's throw follows the duvet's folds, no more white showing through its colour
+- **V5.94** (17 Dec 2026): Bedroom 2: your leather bed lifts from the foot to show its storage, better bedding, the lava lamp moved off it, the monitor on a stand, the wall's gap filled
+- **V5.95** (17 Dec 2026): The landing's designs: a long mirror at the top of the stairs, prints or a peg rail, a gallery up the stairs; the olive Phuket shade on the landing light
+- **V5.96** (17 Dec 2026): Bathroom: the door stops on the bath where yours does, the wall by it back in line, and the vent's boxing across the bathroom and on through bedroom 2
+- **V5.97** (17 Dec 2026): Wall storage ideas to pick in bedroom 1, bedroom 2 and the hall, your plans kept as they are
+- **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
+- **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
+- **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
+- **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
+- **V5.100** (18 Dec 2026): A slim WC basin, so the WC door is a full-size 71
+- **V5.101** (18 Dec 2026): The kitchen sink: the big bowl on the right, the half bowl on the left
+- **V5.102** (18 Dec 2026): Pull-outs under the stairs, a design for the larder
+- **V5.103** (18 Dec 2026): The WC's pipe box in the back left corner, as the living room's
+- **V5.104** (18 Dec 2026): The kitchen's Designs: a 50 cm electric cooker (no gas needed); with your raised oven, the hob as induction or gas in the gap or induction beside it; extractor hoods over the cooker
+- **V6** (18 Dec 2026): Version 6: the garden a bit shorter, the bin cupboard doors plain wood with a metal handle, the landing's draws limit
