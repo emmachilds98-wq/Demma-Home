@@ -616,6 +616,9 @@ PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64
               dict(id="wc", floor="lower", room="wc", x=384.0, z=-150.0, drop=125.0, src="client (where: their words and picture; the cord's length E)")]
 # the client: "the stairway switch is at the bottom of the stairs on the side wall on the left" (looking down the lower stairs to
 # the WC, their picture): on the party wall at the stairs' foot, 117 up as the others
+# N484: bedroom 2's switch on the landing: its frame meets the airing cupboard's (trim to 65.3), so the 8.5 plate sat 3.8 under the trim; on the
+# trim instead (z start, width), proud of it (the plate 0.9 off a 1.2 trim)
+SWITCH_ON_TRIM = {("bed2_door", "landing"): (58.7, 6.4)}
 SWITCHES_EXTRA = [dict(id="lower_stairs", floor="lower", room="lower_landing", axis="z", face=467.0, out=-1, pos=-52.0, src="client (where: their words; 117 up E)")]
 METERS = dict(electric=dict(w=28.0, h=50.0, d=18.0, y=115.0), gas=dict(w=26.0, h=36.0, d=16.0, y=25.0),   # to fit the 38-wide cupboard
               src="client (the electric box and the gas meter in it) + standard meter boxes (E)")

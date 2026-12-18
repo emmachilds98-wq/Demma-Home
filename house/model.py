@@ -442,7 +442,7 @@ def _door_face(o, d, axis, l0, l1, low, y0, cap):
     zf = l0 - 1.2 if low else l1
     put = (lambda xa, ya, xb, yb: o.box("woodwork", xa, ya, zf, xb, yb, zf + 1.2)) if axis == "x" else \
         (lambda xa, ya, xb, yb: o.box("woodwork", zf, ya, xa, zf + 1.2, yb, xb))
-    put(d["a"] - 6, y0, d["a"] + 0.8, y0 + D.DOOR_H + 6); put(d["b"] - 0.8, y0, d["b"] + 6, y0 + D.DOOR_H + 6)
+    put(d["a"] - 6, y0, d["a"] + 0.8, y0 + D.DOOR_H - 0.8); put(d["b"] - 0.8, y0, d["b"] + 6, y0 + D.DOOR_H - 0.8)   # N484: the legs stop where the head starts (no two faces in a plane)
     put(d["a"] - 6, y0 + D.DOOR_H - 0.8, d["b"] + 6, y0 + D.DOOR_H + 6)
     # a torus profile: a raised round by the opening, 3 wide, 0.8 proud (E: a 69 × 18 torus architrave)
     r0, r1 = (zf - 0.75, zf) if low else (zf + 1.2, zf + 1.95)   # (its face 0.05 off any wall's end)
@@ -3219,7 +3219,10 @@ def switches(o, floor):
             if p0 < lo + 1:
                 continue
             o.item(f"switch.{d['id']}.{r['id']}", "A light switch", r["room"], kind="switch", src="client" if (d["id"], r["id"]) in D.SWITCHES_AT else "E (latch side, 120 up)", axis=d["axis"])
-            if d["axis"] == "z":
+            if (d["id"], r["id"]) in D.SWITCH_ON_TRIM:                # N484: no wall between two frames: the plate on their trim, proud of it
+                p0, w_ = D.SWITCH_ON_TRIM[(d["id"], r["id"])]
+                o.box("fitting", face + out * 1.3, y, p0, face + out * 2.1, y + 8.5, p0 + w_) if d["axis"] == "z" else o.box("fitting", p0, y, face + out * 1.3, p0 + w_, y + 8.5, face + out * 2.1)
+            elif d["axis"] == "z":
                 o.box("fitting", face + out * 0.1, y, p0, face + out * 0.9, y + 8.5, p0 + 8.5)
             else:
                 o.box("fitting", p0, y, face + out * 0.1, p0 + 8.5, y + 8.5, face + out * 0.9)
