@@ -119,7 +119,7 @@ OPENINGS = [
     dict(id="kitchen_window", floor="lower", side="n", x=(40.0, 220.0), sill=90.0, head=210.0, kind="window", design="bars", src="B (width), client v73 (centred on the sink, the door moved), E (height)"),
     dict(id="back_door", floor="lower", side="n", x=(228.0, 304.0), sill=0.0, head=205.0, kind="door", design="glazed", src="client v73: \"next to where that side board ends\" (the worktop, 225)"),
     # (N49, photo_wc_25oct on its back wall's corners): the reveal 63 wide, 5 off the party wall (the photo reads 3 ± 4; was 50, 410–460: E)
-    dict(id="wc_window", floor="lower", side="n", x=(399.0, 462.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4)", frosted=True),   # obscure glass (the photo of 30 Oct)
+    dict(id="wc_window", floor="lower", side="n", x=(377.0, 440.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4); N478: 5 off the pipe box", frosted=True),   # obscure glass (the photo of 30 Oct)
     dict(id="living_window", floor="ground", side="n", x=LIVING["window_x"], sill=LIVING["window_y"][0], head=LIVING["window_y"][1],
          kind="window", design="living", src="M", skip=True),          # the living room draws its own
     dict(id="front_door", floor="ground", side="s", x=(344.0, 426.0), sill=0.0, head=205.0, kind="door", design="porch", src="F + P (the porch's width)"),
@@ -349,14 +349,17 @@ VENT = dict(w=40.0, splay=8.0, src="client's photos (17 Dec 2026) + E (40 wide, 
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in
 # (the plan's maroon mark), four white tiles over it, the roll holder; white pipes; laminate. Sizes E (standard).
-WC = dict(toilet=dict(x=(417.0, 453.0), d=62.0), cistern=dict(x=(412.0, 458.0), y=(84.0, 112.0), d=14.0),   # its top just under the sill, 28 tall (the photo, the window its ruler: tools/camfit.py)
+# 18 Dec 2026, the client (N478): "the bathroom has the same stick out wall covering pipes as the living room, so downstairs bathroom
+# on the back left": the living room's pipe box (22 × 23, geometry.PIPE_BOX) under it, full height, the riser inside; the window
+# 5 off its side (the photo's "party wall" was the box), the toilet and cistern centred under it
+WC = dict(pipe_box=dict(x=(445.0, 467.0), z=(-309.0, -286.0)), toilet=dict(x=(390.5, 426.5), d=62.0), cistern=dict(x=(385.5, 431.5), y=(84.0, 112.0), d=14.0),   # its top just under the sill, 28 tall (the photo, the window its ruler: tools/camfit.py)
           # (N49, photo_wc_25oct on a camera from its back wall, the phone's own lens): the basin 59 further in, its tiles 44 (both
           # were by the door; the basin runs past the tiles toward the window), the roll holder in the back corner over the pipe, the riser up the right of the window (was the left corner)
           # 16 Dec 2026, the client: "the more rectangular sink near the door" (photo_wc_sink_stairs_30oct: right by the frame): a
           # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
           # 18 Dec 2026, the client (N477): "make the lower bathroom sink smaller so the doorframe can be larger to match real life":
           # a slim 40 × 20 cloakroom basin (E), 10 off the door wall, clear of the 71 door's swing
-          basin=dict(z=(-185.0, -145.0), d=20.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          basin=dict(z=(-185.0, -145.0), d=20.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=456.0,
           mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
