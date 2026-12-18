@@ -122,19 +122,22 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   // N470: the top floor's landing and stair walls, its card fin:landing:130; the bare walls stay the plan
   130: { room: "landing", card: 130, name: "The mirror", plan: "now", c: [
     ["now", "None", "The wall at the top bare, as now", "#d6cdbf", [0, 0], []],
-    ["white", "Long mirror, white", "On the right at the top: 40 × 150, its foot 40 up, a whole outfit from the landing (IKEA NISSEDAL)", "#f2f2f0", [25, 30], ["kopt.landing.mirror.white"]],
-    ["black", "Long mirror, black", "The same mirror in black (IKEA NISSEDAL)", "#1f1d1d", [25, 35], ["kopt.landing.mirror.black"]]] },
+    ["white", "Long mirror, white", "On the right at the top: 65 × 150, the wall's width, its foot 40 up (IKEA NISSEDAL)", "#f2f2f0", [35, 45], ["kopt.landing.mirror.white"]],
+    ["black", "Long mirror, black", "The same 65 × 150 in black (IKEA NISSEDAL)", "#1f1d1d", [35, 45], ["kopt.landing.mirror.black"]],
+    ["tall", "Floor to ceiling", "78 × 196 black, 25 up to near the ceiling, past the top step (IKEA HOVET)", "#2a2a2c", [129, 129], ["kopt.landing.mirror.tall"]]] },
   131: { room: "landing", card: 130, name: "The wall ahead", plan: "now", c: [
     ["now", "Nothing", "Bare, as now", "#d6cdbf", [0, 0], []],
     ["pegs", "Peg rail and shelf", "Oak Shaker rail, five pegs at 160, a shelf over it: tomorrow's outfit and a bag by the mirror (E)", "#b8844f", [30, 60], ["kopt.landing.ahead.pegs"]],
-    ["print", "Big print", "50 × 70 black frame at eye level (IKEA RÖDALM)", "#2f3a4a", [25, 60], ["kopt.landing.ahead.print"]]] },
+    ["print", "Big print", "50 × 70 black frame at eye level (IKEA RÖDALM)", "#2f3a4a", [25, 60], ["kopt.landing.ahead.print"]],
+    ["boxes", "Display boxes", "Three oak box shelves, 30 × 30 × 15, staggered, for plants, a candle, photos (E)", "#c9a06a", [45, 90], ["kopt.landing.ahead.boxes"]]] },
   132: { room: "landing", card: 130, name: "Up the stairs", plan: "now", c: [
     ["now", "Nothing", "The stair wall bare, as now", "#d6cdbf", [0, 0], []],
     ["gallery", "Gallery", "Four 30 × 40 black frames stepped with the stairs (IKEA RÖDALM)", "#26282a", [40, 100], ["kopt.landing.stairs.gallery"]],
     ["ledges", "Picture ledges", "Three 55 cm oak ledges stepped up, frames leaning, easy to swap (IKEA MOSSLANDA)", "#b8844f", [40, 90], ["kopt.landing.stairs.ledges"]]] },
   134: { room: "landing", card: 130, name: "Over the three doors", plan: "now", c: [
     ["now", "Nothing", "The wall over the doors bare, as now", "#d6cdbf", [0, 0], []],
-    ["beer", "Beer shelf", "249 × 14 oak, over all three doors, 26 UK beer and pale ale bottles (Hobgoblin, Doom Bar, Punk IPA...) (E)", "#b8844f", [60, 130], ["kopt.landing.beer.shelf"]]] },
+    ["beer", "Beer shelf", "293 × 14 floating oak, the whole wall over the doors, 35 UK beers and pale ales (Hobgoblin, Doom Bar, Punk IPA...) (E)",
+      "#b8844f", [80, 160], ["kopt.landing.beer.shelf"]]] },
   133: { room: "landing", card: 130, name: "Over the stairwell", plan: "now", c: [
     ["now", "Nothing", "The wall by the bathroom bare, as now", "#d6cdbf", [0, 0], []],
     ["big", "Big print", "One 50 × 70 black frame, at eye level from the landing (IKEA RÖDALM)", "#3f5a48", [25, 60], ["kopt.landing.well.big"]],
