@@ -189,7 +189,7 @@ wardrobe layout if wanted, keep current as default and add options to look at ot
 |---|---|---|---|---|
 | N410 | **Bedroom 1's Designs card.** Wardrobe doors (white hinged, mirror sliders); the insides (a double rail, a drawer tower); taller or wall-hung bedsides; a window seat or a long low chest under the window; an oak shelf or wall cupboards over the bed. Each a `kopt.bed1.*` piece, slots 110-114 | `model.py`, `survey_data.py`, `22_kitopts.js` | | Done: options on the Designs card, the plan as it is |
 
-## 48. Rooms in progress when usage ran out (16 Dec 2026)
+## 48. Rooms in progress when usage ran out (16 Dec 2026; all done by V5.104, see HANDOVER)
 These rows were being built in their own PRs when the session stopped; their full text is on those PRs' branches. Rebase each on
 `main`, finish, merge. `docs/HANDOVER.md` "Where we stopped" lists what shipped and what waits on Emma.
 
