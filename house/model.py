@@ -2302,7 +2302,7 @@ def master(o):
         for fx, fz in ((4, za + 4), (31, za + 4), (4, zb - 4), (31, zb - 4)):                 # turned bun feet (the photo), not blocks
             o.lathe("pine_dark", fx, y, fz, [(0, 0), (2.2, 0), (3.1, 1.2), (3.3, 2.8), (2.9, 4.6), (2.2, 5.6), (2.4, 6), (0, 6)])
     o.item("master.chest", "The pine chest of drawers", "master", src="E", data=("MASTER", "chest"), axis="x")
-    c = M_["chest"]                                                # under the window, its drawers facing the room
+    c = M_["chest"]                                                # N511: slim, left of the radiator under the window, its drawers to the room
     (cx0, cx1), (cz0, cz1), ct = c["x"], c["z"], y + c["h"] - 2.4                       # as the bedsides: carcass, sides, top, four fronts
     o.box("pine", cx0, y + 6, cz0 + 1.6, cx1, ct, cz1)
     o.box("pine", cx0 - 0.6, ct, cz0 - 0.6, cx1 + 0.6, y + c["h"], cz1)
@@ -2486,9 +2486,14 @@ def bed1_options(o):
     for m, t, h in (("book0", 3, 22), ("book2", 2.5, 20), ("book5", 3.5, 23)):
         o.box(m, zz, y + sh, zs + 6, zz + t, y + sh + h, zs + 22); zz += t + 0.2
     o.box("rattan", ux1 - 40, y + sh, zs + 4, ux1 - 12, y + sh + 6, zw - 4)                    # a tray
-    lq = Q["low"]; lx0, lx1 = lq["x"]
-    o.item("kopt.bed1.window.low", "A slim chest left of the radiator", "master", src=src, data=("BED1_OPTS", "low"), axis="x", measure=False)
-    pine_drawers(o, lx0, lx1, zs, zw, y, lq["h"], lq["drawers"], cols=1, depth=ud)
+    lq = Q["low"]                                                                             # N511: a deep oak sill over the radiator, 12 above it
+    o.item("kopt.bed1.window.low", "A deep oak sill over the radiator", "master", src=src, data=("BED1_OPTS", "low"), axis="x", measure=False)
+    o.box("oak", ux0, y + lq["y"] - lq["t"], zw - lq["d"], ux1, y + lq["y"], zw)
+    for bx in (ux0 + 4, ux1 - 6):
+        o.box("black", bx, y + lq["y"] - lq["t"] - 12, zw - 1.5, bx + 2, y + lq["y"] - lq["t"], zw)
+        o.box("black", bx, y + lq["y"] - lq["t"] - 1.5, zw - lq["d"] + 4, bx + 2, y + lq["y"] - lq["t"], zw)
+    for i, cx in enumerate((ux0 + 14, (ux0 + ux1) / 2, ux1 - 24)):                            # plants and a lamp along it
+        o.box("cloth5" if i != 1 else "rattan", cx, y + lq["y"], zw - lq["d"] + 6, cx + 12, y + lq["y"] + (18 if i != 1 else 10), zw - 7)
     # over the bed: an oak shelf (the print off), or a run of wall cupboards
     s_ = Q["shelf"]; za, zb = s_["z"]
     o.item("kopt.bed1.over.shelf", "An oak shelf over the bed", "master", src=src, data=("BED1_OPTS", "shelf"), axis="z", measure=False)
