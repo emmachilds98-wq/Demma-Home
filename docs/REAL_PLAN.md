@@ -339,3 +339,10 @@ Emma, 18 Dec: "i see what youve done with the larder and think this is great but
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N480 | **Pull-outs under the stairs, an option.** Designs (kitchen card, slot 104): Shelves (as now, the plan) · Pull-outs under the stairs: the void under the lower flight (85 wide, its soffit 61 up at the larder's front to 207 at the back) opened as five pull-outs 80 deep, flush birch fronts stepped to the slope, the middle one shown out; the stair wall's shelves off with it. Look only (E, made to fit, £700–1,300) | `survey_data.py` `LARDER["under"]`, `model.py` `kitchen_stores`, `22_kitopts.js`, `23_finish.js`, `22_kitchen.js` | | Done |
+
+## 68. The landing's door frames clipping (18 Dec 2026)
+Emma, 18 Dec: "bathroom and bedroom 2 walls and doorway are overlapping and bugged" (a picture from the landing looking into bedroom 2's door: doubled frame edges, speckled strips, a fuzzy edge by the light switch). No layout change.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N484 | **Frames without overlap, the switch clear of the trim.** Every door's architrave legs ran up through the head board, so each top corner (6.8 × 6.8) drew two woodwork faces in one plane (bedroom 2's, the bathroom's, the airing cupboard's, all of them): the legs now stop where the head starts. Bedroom 2's switch on the landing sat 3.8 under the airing cupboard's trim (frames meet, no wall between): it is now on the trim, proud 0.9, 6.4 wide | `model.py` (`_door_face`, `switches`), `survey_data.py` (`SWITCH_ON_TRIM`) | | Done |
