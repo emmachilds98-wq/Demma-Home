@@ -127,3 +127,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.11** (18 Dec 2026): One Undo, and Share and Settings under the ⋯ menu
 - **V6.12** (18 Dec 2026): A slow start says it's getting the house ready
 - **V6.13** (18 Dec 2026): Keys 1 to 5 open the dock's buttons, bigger top buttons on a phone
+- **V6.14** (18 Dec 2026): On a computer the panels open by the dock and the top buttons stay put
