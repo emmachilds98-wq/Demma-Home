@@ -23,6 +23,9 @@ Done to V6.07: the kitchen, bedrooms 1 and 2's Designs cards, the office's PCs, 
 draggable menus (N481/N422, one copy: `26_drag_menus.js`), the grey corner sofa bed, radiators, the bathroom, the landing and stair walls,
 wall storage ideas, the office's small-space storage (N485), garden 1750 long, bin doors plain wood. `docs/HISTORY.md` has each line.
 
+**0. In progress: REAL_PLAN section 71 (easier to use, N491–N501).** Emma picked all of it, A then B then C, one PR a row; the rows
+not marked Done are next, in order. The review's sketches: the project files' `ui-upgrade/plan.md`.
+
 **1. Open PRs, owners to merge main in and ship:** PR 499 (N270 bake the living room), PR 500 (N490 bathroom radiator raised), PR 503
 (N413 larder, doors shut until tapped). Each conflicts with main in REAL_PLAN/STATE/`model.py`/`20_4_house_build.js`: keep main's side
 and add yours. PR 510 (N418 hall light bar) if still open.
