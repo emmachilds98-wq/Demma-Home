@@ -49,6 +49,8 @@ html body :is(.r3d-floors, .r3d-fintray, .r3d-momrow, .r3d-addlist, .r3d-sel, #p
 .landing i { display: block; width: 132px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .landing b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, oklch(0.78 0.12 50), oklch(0.78 0.12 165), oklch(0.78 0.12 300)); transform-origin: left; transform: scaleX(.04); animation: landgo 14s cubic-bezier(.1, .7, .25, 1) forwards; }
 .landing.done { opacity: 0; pointer-events: none; }
+.landslow { font: 500 var(--fs-s)/1.4 var(--body); color: var(--muted); opacity: 0; animation: landslow .5s 6s forwards; }   /* N493: words only when it takes a while (the client: no words on a quick start) */
+@keyframes landslow { to { opacity: 1; } }
 .landing.done b { animation: none; transform: none; transition: transform .25s; }
 @keyframes landgo { to { transform: scaleX(.92); } }
 @media (max-width: 899px) {
