@@ -83,6 +83,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 
 **Light and looks:**
 - One exposure a time of day for the whole house. Every room's lights are always on, each set by its own room.
+- The living room's walls, floor and ceiling take the baked light like every other room (N270), so the light is the same through its door; the stair wall above with them.
 - Every light shows its bulb lit (N345): the living room's spot heads and lamp a lit bulb face with a soft glow in its own colour; the bedrooms' drum shades and the lower landing's glass dome glow from inside; Ideas' paper lamp shades lit. No light level changed.
 - Every room's ceiling light has a lit fitting (N346): the bathroom, the garage and the stores a flush dome; the WC's bulb under its shade; each house bulb and dome a soft glow round it (stronger by evening, faint by day); Look's globe and dome softly lit. No light level changed.
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.

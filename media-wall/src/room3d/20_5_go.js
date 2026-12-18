@@ -28,7 +28,7 @@ function start() {
   gl.localClippingEnabled = true;
   scene.add(lightRig);                                                                  // the fixed set of lights
   const TM = START_MS, tm = k => { TM[k] = Math.round(performance.now() - t0); }; TM.modAt = Math.round(MOD_AT); TM.startAt = Math.round(t0);   // U4: where the start's time goes (R3D.timing)
-  tm("env"); buildShell(); tm("shell"); buildLights(); tm("lights"); buildFurniture(); tm("furniture"); buildSuggest(); tm("suggest"); buildSeatAndPouf();   // B6: the house is built the first time it's looked at
+  tm("env"); buildShell(); bakeLiving(); tm("shell"); buildLights(); tm("lights"); buildFurniture(); tm("furniture"); buildSuggest(); tm("suggest"); buildSeatAndPouf();   // B6: the house is built the first time it's looked at
   GS.bar1 = buildBar(R.BAR1, lights.bar1, "bar1"); tm("bar");
   scene.children.forEach(o => { if (!o.isLight && o !== lightRig && o !== sun && o !== sun.target) LIVING.push(o); });   // the living room's own
   gl.shadowMap.enabled = S.quality === "hd";
