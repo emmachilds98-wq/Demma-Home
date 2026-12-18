@@ -72,4 +72,8 @@ if (act) new MutationObserver(() => {   // N491: Room stays lit while its card (
   const b = qs("#r3d-dt-room"), on = !act.hidden && /^(here|fin|hlit|hout|ix):/.test(GS.actId || "");
   if (b) { b.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)); }
 }).observe(act, { attributes: true, attributeFilter: ["hidden"], childList: true });
+document.addEventListener("keydown", e => {   // N494: 1 to 5 press the dock's buttons in order (View, Room, Look, Measure, then Edit or Plan)
+  if (!/^[1-5]$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  const b = [...document.querySelectorAll(".r3d-bubbles > .r3d-bub")].filter(x => x.offsetParent)[+e.key - 1]; if (b) { e.preventDefault(); b.click(); }
+});
 dockSync();

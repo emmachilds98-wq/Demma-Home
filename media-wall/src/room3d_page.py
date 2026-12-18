@@ -413,7 +413,7 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home { display: none; }   /* the house: Out
 .r3d.touring .r3d-mini { visibility: hidden; }
 @media (min-width: 900px) { .r3d.tools-open .r3d-mini { right: calc(min(420px, 38vw) + 32px); max-width: calc(100vw - min(420px, 38vw) - 48px); } }
 @media (max-width: 899px) { .r3d-mini { top: max(64px, calc(env(safe-area-inset-top) + 52px)); right: 12px; }
-  .r3d .r3d-mini .r3d-minib { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; }
+  .r3d .r3d-mini .r3d-minib { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }   /* N494: 44 px, a finger's size */
   .r3d .r3d-mini .r3d-minib .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 /* V1.2, the client: "too many lists and menus": on a phone the floors and a floor's rooms are one row each, sliding sideways, not blocks */
 /* V1.32 (U7): the walk's stick on a phone */

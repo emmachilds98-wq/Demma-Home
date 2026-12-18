@@ -751,4 +751,4 @@ function firstRoom(id) {
   const seen = store.get("dh-firstroom", {}); if (seen[id]) return; seen[id] = 1; store.set("dh-firstroom", seen);
   setTimeout(() => tipToast(["Tap a wall to paint it", "Tap a piece to swap it", "Tap the floor for the room's card"], 6000), 900);
 }
-document.getElementById("r3d-keys")?.addEventListener("click", () => tipToast(["W S or the wheel: walk", "A D: step aside", "Q E or ← →: turn", "R F: up and down", "Drag: look round", "H: the whole house", "Esc: close"], 9000));
+document.getElementById("r3d-keys")?.addEventListener("click", () => tipToast(["W S or the wheel: walk", "A D: step aside", "Q E or ← →: turn", "R F: up and down", "Drag: look round", "H: the whole house", "1–5: the dock", "Ctrl+Z: undo", "Esc: close"], 9000));
