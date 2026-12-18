@@ -803,6 +803,6 @@ function ideaCard(k) {   // a tapped idea's piece: its one line, hide it; N242: 
   const it = HIT(k), I = it && IDEAS().find(i => i.id === it.idea); if (!I) return null;
   const L = [null, ...(I.o || []).map(r => ideaOptKey(I, r[0]))], i = Math.max(0, L.indexOf(it.add)), C = L[i] && HCAT[L[i]];
   return [C ? C.n : I.n + " (an idea)", C ? hcLine(k, C) : I.line, [...(L.length > 1 ? hcNav(k, i, "hideago") : []), btn("Hide it", { hidea: `${it.look}:${I.id}` }),
-    btn("This room's ideas", { actopen: `fin:${it.look}:5` })], null, L.length > 1 ? `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="The plan's idea">`
+    btn("This room's designs", { actopen: designsOf(it.look) })], null, L.length > 1 ? `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="The plan's idea">`
     + `<button type="button" data-hideago="${k}:0" aria-pressed="${!C}">The plan's idea</button></div>${hcShopTray(k, L, C, "hideago")}</div>` : null];
 }
