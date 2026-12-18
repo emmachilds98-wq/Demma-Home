@@ -1075,7 +1075,7 @@ def porch(o):
         # door": hinged at the house end, the handle at the street end, each opening into the porch (tap it)
         d = ds[did]; x = d["line"]; H = hang("ground", d, 1.5)
         p = o.part("door." + did, H["pivot"], "y", H["angle"], label=DOOR_NAMES[did][0])
-        p.box("bin_door", x - 1.5, 0.5, d["a"] + 1, x + 1.5, D.DOOR_H - 1, d["b"] - 1)   # N392b: painted matchboard (E)
+        p.box("bin_door", x - 1.5, 0.5, d["a"] + 1, x + 1.5, D.DOOR_H - 1, d["b"] - 1)   # N419: plain wood (the client, 18 Dec: "just wood with a metal handle for now"), the handle chrome
         p.box("chrome", x + side * 1.5, 98, d["b"] - 14, x + side * 4, 101, d["b"] - 6)
         hinges(p, "z", d["a"] + 1.2, x - 1.5, x + 1.5, 0)
     d = ds["hall_porch"]; z = d["line"]                                                  # the front door, ahead
@@ -4060,7 +4060,7 @@ def build():
 
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
     "brick": ("#9a4b36", 0.92), "party": ("#9a4b36", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
-    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.35), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "bin_door": ("#f3f2ee", 0.4), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
+    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.35), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
     "tile": ("#7b5a4b", 0.85), "ridge": ("#6d4c3f", 0.85), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
