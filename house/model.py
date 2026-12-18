@@ -3847,27 +3847,47 @@ def landing(o):
 
 
 # N481: UK beer and pale ale, a bottle each (glass, label): the shelf over the landing's three doors
-BEERS = [("btl_brown", "pnt_red"), ("btl_brown", "pnt_navy"), ("btl_amber", "pnt_tan"), ("btl_brown", "pnt_tan"), ("btl_green", "pnt_navy"),
-         ("btl_brown", "black"), ("btl_green", "pnt_green"), ("btl_amber", "paper"), ("btl_brown", "pnt_green"), ("btl_amber", "pnt_navy"),
-         ("btl_brown", "pnt_red"), ("btl_green", "pnt_tan")]
+BEERS = [   # glass, body label, neck label, cap, shape: UK beer and pale ale in 330 ml bottles, their labels' colours (E, from the brands' bottles)
+    ("btl_brown", "black", "pnt_red", "brass", "long"),       # Hobgoblin
+    ("btl_brown", "pnt_navy", "paper", "steel", "long"),      # Doom Bar
+    ("btl_brown", "pnt_navy", "pnt_navy", "steel", "long"),   # Punk IPA
+    ("btl_brown", "pnt_red", "pnt_red", "brass", "long"),     # London Pride
+    ("btl_amber", "pnt_tan", "pnt_red", "brass", "stub"),     # Old Speckled Hen
+    ("btl_brown", "paper", "pnt_tan", "brass", "long"),       # Landlord
+    ("btl_green", "pnt_green", "brass", "brass", "long"),     # a green-glass pale ale
+    ("btl_brown", "pnt_beige", "pnt_navy", "steel", "stub"),  # Jaipur
+    ("btl_brown", "paper", "pnt_red", "steel", "long"),       # Ghost Ship
+    ("btl_brown", "pnt_red", "pnt_navy", "brass", "long"),    # Spitfire
+    ("btl_amber", "pnt_navy", "brass", "brass", "stub"),      # a brown ale
+    ("btl_brown", "pnt_tan", "black", "steel", "long")]       # Bombardier
+# their glass turned (r, h), 330 ml: a longneck 22 tall, 6.2 across; a stubby 19, 6.6 across (heel, body, shoulder, neck, lip)
+BOTTLE = dict(long=dict(p=[(0, 0), (2.6, 0), (3.0, 0.2), (3.1, 0.8), (3.1, 13.2), (3.0, 14.2), (2.7, 15.3), (2.2, 16.6), (1.65, 17.9),
+                           (1.38, 19.2), (1.32, 21.2), (1.52, 21.4), (1.52, 21.9), (0, 21.9)], lab=(3.0, 10.6), neck=(19.2, 21.0, 1.42)),
+              stub=dict(p=[(0, 0), (2.9, 0), (3.25, 0.2), (3.3, 0.8), (3.3, 10.6), (3.15, 11.8), (2.7, 13.2), (2.0, 14.6), (1.5, 15.8),
+                           (1.38, 16.6), (1.34, 18.3), (1.52, 18.5), (1.52, 19.0), (0, 19.0)], lab=(2.6, 9.2), neck=(16.4, 18.0, 1.44)))
 
 
 def landing_beer(o):
     """N481 (the client, 18 Dec 2026): an oak shelf over bedroom 2's, the airing cupboard's and bedroom 1's doors with UK beer and pale ale
-    on it, one piece `kopt.landing.beer.shelf`, hidden by the page till picked (22_kitopts.js). survey_data.LANDING_OPTS["beer"]."""
+    on it, one piece `kopt.landing.beer.shelf`, hidden by the page till picked (22_kitopts.js). survey_data.LANDING_OPTS["beer"].
+    18 Dec, the client: "make the beer shelf cover that whole wall and bottles look more realistic. make sure shelf brackets dont clip
+    through door frames": the whole wall (the bathroom's glass frame to the office's), a floating shelf (hidden fixings, the frames fill
+    the wall under it, so no bracket can clear them) just over the doors' caps; turned bottles with a heel, shoulder, lip, crown cap and labels."""
     B, y = D.LANDING_OPTS["beer"], FLOOR_Y["first"]
     xw, (za, zb), yt, d, t = B["x"], B["z"], y + B["y"], B["d"], B["t"]
-    o.item("kopt.landing.beer.shelf", "A beer shelf over the three doors", "landing", kind="decor", src=D.LANDING_OPTS["src"] + " (N481)", data=("LANDING_OPTS", "beer"), axis="z", measure=False)
+    o.item("kopt.landing.beer.shelf", "A beer shelf along the landing wall", "landing", kind="decor", src=D.LANDING_OPTS["src"] + " (N481)", data=("LANDING_OPTS", "beer"), axis="z", measure=False)
     o.box("oak", xw, yt - t, za, xw + d, yt, zb)
-    for bz in (za + 8, (za * 2 + zb) / 3, (za + zb * 2) / 3, zb - 10):                          # four black brackets
-        o.box("black", xw, yt - t - 13, bz, xw + 1.5, yt - t, bz + 2)
-        o.box("black", xw, yt - t - 1.5, bz, xw + d - 3, yt - t, bz + 2)
-    n, gap = B["n"], (zb - za - 8) / B["n"]
+    n = int((zb - za - 4) // B["pitch"]); gap = (zb - za - 4) / n
     for i in range(n):
-        g, lab = BEERS[(i * 5) % len(BEERS)]; k = 0.93 + 0.035 * ((i * 7) % 3)               # a mix of heights and brands, not a pattern
-        z = za + 4 + gap * (i + 0.5); x = xw + d / 2 + (1.2 if i % 2 else -1.2)
-        o.lathe(g, x, yt, z, [(0, 0), (2.9, 0), (3.2, 0.6), (3.2, 13 * k), (2.4, 16.5 * k), (1.3, 19.5 * k), (1.3, 22 * k), (1.55, 22 * k), (1.55, 22.8 * k), (0, 22.8 * k)])
-        o.lathe(lab, x, yt + 4.5, z, [(0, 0), (3.26, 0), (3.26, 7.5 * k), (0, 7.5 * k)])
+        g, lab, nk, cap, sh = BEERS[(i * 5) % len(BEERS)]; S = BOTTLE[sh]
+        z = za + 2 + gap * (i + 0.5); x = xw + d / 2 + (1.3 if i % 2 else -1.3)
+        top = S["p"][-1][1]
+        o.lathe(g, x, yt, z, S["p"])                                                            # the glass
+        r = max(r_ for r_, h_ in S["p"]) + 0.04                                                 # on the body
+        o.lathe(lab, x, yt + S["lab"][0], z, [(0, 0), (r, 0), (r, S["lab"][1] - S["lab"][0]), (0, S["lab"][1] - S["lab"][0])])   # its label
+        a_, b_, rn = S["neck"]
+        o.lathe(nk, x, yt + a_, z, [(0, 0), (rn, 0), (rn, b_ - a_), (0, b_ - a_)])               # the neck's label or foil
+        o.lathe(cap, x, yt + top - 0.25, z, [(0, 0), (1.62, 0), (1.62, 0.55), (1.45, 0.75), (0, 0.75)])   # the crown cap
 
 
 def bed1_small(o):
@@ -3927,10 +3947,11 @@ def landing_options(o):
     xc = (top["x0"] + top["x1"]) / 2
     fl = living_shell()["flight"]                                       # the flight's nosing line
     nose = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1)
-    # the mirror on the right at the top: NISSEDAL 40 x 150, white or black, its foot 40 up (a whole outfit from the landing, 1.5 m back)
-    m = Q["mirror"]; (za, zb), ya, yb = m["z"], y + m["y"], y + m["y"] + m["h"]
-    for c, mat in (("white", "rail_white"), ("black", "black")):
-        o.item(f"kopt.landing.mirror.{c}", f"A long mirror, {c} frame", "landing", kind="decor", src=src, data=("LANDING_OPTS", "mirror"), axis="z", measure=False)
+    # the mirror on the right at the top (18 Dec, "bigger upstairs mirror"): NISSEDAL 65 x 150 the wall's width, white or black, its foot
+    # 40 up; or HOVET 78 x 196, nearly floor to ceiling, past the top step (the gallery and ledges stop short of it)
+    for key, c, mat in (("mirror", "white", "rail_white"), ("mirror", "black", "black"), ("tall", "tall", "black")):
+        m = Q[key]; (za, zb), ya, yb = m["z"], y + m["y"], y + m["y"] + m["h"]
+        o.item(f"kopt.landing.mirror.{c}", "A tall mirror, floor to ceiling" if c == "tall" else f"A long mirror, {c} frame", "landing", kind="decor", src=src, data=("LANDING_OPTS", key), axis="z", measure=False)
         o.box(mat, xp - m["t"], ya, za, xp, yb, zb)                                         # the frame
         o.box("mirror", xp - m["t"] - 0.2, ya + 3, za + 3, xp - m["t"], yb - 3, zb - 3)    # the glass
     # the wall ahead at the top: a Shaker peg rail with a shelf over it (tomorrow's outfit, a bag), or a big print
@@ -3944,6 +3965,12 @@ def landing_options(o):
     o.box("oak", xa, y + sh["y"], ze - sh["d"], xb, y + sh["y"] + sh["t"], ze)
     for bx in (xa + 6, xb - 8):                                                              # its two black brackets
         o.box("black", bx, y + sh["y"] - 12, ze - sh["d"] + 3, bx + 2, y + sh["y"], ze)
+    o.item("kopt.landing.ahead.boxes", "Three display boxes ahead", "landing", kind="decor", src=src + " + E (oak box shelves 30 x 30 x 15)", axis="x", measure=False)
+    for bx, by in ((xc - 36, 115.0), (xc + 6, 150.0), (xc - 22, 188.0)):                       # 18 Dec: staggered oak boxes for plants, a candle, a photo
+        y0, y1 = y + by, y + by + 30
+        for a, b, c, d_ in ((bx, bx + 30, y0, y0 + 1.8), (bx, bx + 30, y1 - 1.8, y1), (bx, bx + 1.8, y0, y1), (bx + 28.2, bx + 30, y0, y1)):
+            o.box("oak", a, c, ze - 15, b, d_, ze)
+        o.box("pnt_green", bx + 9, y0 + 1.8, ze - 11, bx + 21, y0 + 13, ze - 3)               # something on each (E)
     a_ = Q["ahead_print"]
     o.item("kopt.landing.ahead.print", "A big print ahead", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ahead_print"), axis="x", measure=False)
     _frame_z(o, xc - a_["w"] / 2, xc + a_["w"] / 2, y + a_["y"][0], y + a_["y"][1], ze, -1, "pnt_navy")

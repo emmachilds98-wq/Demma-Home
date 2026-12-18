@@ -722,17 +722,18 @@ OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
 # flight's top and the wall ahead; the gallery stepped with the stairs (centres 150 over the nosings); the prints on the bathroom's wall
 # over the stairwell, at eye level from the landing. Sizes from the listings (fit.SOURCES landingpieces).
-LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)),          # IKEA NISSEDAL 40 x 150, its foot 40 up
+LANDING_OPTS = dict(mirror=dict(w=65.0, h=150.0, t=3.0, y=40.0, z=(196.5, 261.5)),          # 18 Dec, "bigger upstairs mirror": NISSEDAL 65 x 150, the wall's width, its foot 40 up
+                    tall=dict(w=78.0, h=196.0, t=3.0, y=25.0, z=(183.5, 261.5)),                    # HOVET 78 x 196, 25 up, past the top step (the treads under it at 0..6)
                     pegs=dict(y=160.0, n=5, shelf=dict(y=200.0, d=15.0, t=2.0), x=(390.0, 460.0)),   # a Shaker peg rail, a shelf over it
                     ahead_print=dict(w=50.0, h=70.0, y=(110.0, 180.0)),                           # RÖDALM 50 x 70 on the wall ahead
-                    gallery=dict(w=30.0, h=40.0, z=(55.0, 95.0, 135.0, 175.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
-                    ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
+                    gallery=dict(w=30.0, h=40.0, z=(45.0, 85.0, 125.0, 165.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
+                    ledges=dict(l=55.0, d=12.0, z=(38.0, 96.0, 154.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
                     well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
                     well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
                     # N481 (the client, 18 Dec 2026: "a shelf that can go above all the upstairs 3 doors together ... various beer and pale ale
                     # bottles from UK"): on the landing face (x 282.7) over bedroom 2's, the airing cupboard's and bedroom 1's doors, edge to edge
                     # (FIT_DOORS), its top 210 (the doors' frames end about 205; the ceiling is 235, a 330 ml bottle 22), 14 deep (the passage is 99)
-                    beer=dict(x=282.7, z=(-23.5, 225.5), y=210.0, d=14.0, t=2.5, n=26),
+                    beer=dict(x=282.7, z=(-33.0, 260.0), y=211.5, d=14.0, t=3.5, pitch=8.2),   # 18 Dec: the whole wall, bathroom frame to office frame, floating over the doors' caps (207.5)
                     src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
 # N482 (the client, 18 Dec 2026: "a small projector pull down screen for the bedroom 1 that would go infront of any shelves etc opposite the
 # bed and the projector would be somewhere above the bed"): options only. The screen on the wall facing the bed's foot (x 251, MASTER bed x 0-199,
