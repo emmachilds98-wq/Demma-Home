@@ -389,7 +389,7 @@ by side with no hint of the difference; swatches are plain colour dots; dragging
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | **A** | **Quick fixes (S each)** | | | |
-| N491 | **The dock tells the truth.** One dock button lit at a time, the one whose panel or card is open (Room lights too); the first tap after closing a card opens its panel (today it takes two); tapping a lit button closes it | `25_dock.js`, `room3d_page.py` | | Claimed (`claude/project-thread-9gle0q-n491`) |
+| N491 | **The dock tells the truth.** The open button plain to see (an ink ring and bold label; the old lit shade was too close to unlit to tell), Room lit while its card is up. Checked on the live site: one button is lit at a time and one tap opens (the review's "two lit" was Look's own mint, the "two taps" didn't come back) | `25_dock.js`, `room3d_page.py` | | Done |
 | N492 | **One Undo, one menu.** Undo · Redo only on the floating pill (the card's Undo goes; "The plan's" stays); the gear and the top More become one ⋯ menu: views and toggles first, then Share, Full screen, Help, Keys, the version | `16_cards.js`, `23_finish.js`, `room3d_page.py` | | Open |
 | N493 | **Says what it's doing while it loads.** Under the house drawing: "Getting the house ready" and how far (the bar's %), "the first visit takes longer"; no change to what loads | `build_viewer.py` | | Open |
 | N494 | **Keys and reach on a computer, easier to read everywhere.** Esc closes the top card or panel, Ctrl+Z / Ctrl+Shift+Z undo and redo, 1–5 the dock; captions' grey to at least 4.5:1 on cream, a visible focus ring, 44 px for the top pills | `19_controls.js`, `room3d_page.py`, `page.css` | | Open |

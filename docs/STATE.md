@@ -43,7 +43,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Pills over the 3D: the brand, Plan · Build · Buy; two rows at most under them (views, floors, Whole house, Hide); a floor's rooms.
   A row with more to slide to fades at that end; the chosen floor slides into view (V3.79).
 - The dock: View · Room · Look · Measure, then Edit on a computer or Plan on a phone; the figure drops you in where you let go.
-- Easier to use (REAL_PLAN section 71, N491–N501, 18 Dec): planned from a review of V6.06, waiting on Emma's pick; nothing built yet.
+- Easier to use (REAL_PLAN section 71, N491–N501, 18 Dec): planned from a review of V6.06, Emma picked all three batches (A, B, C) in order. Done: N491 (the open dock button has an ink ring; Room lit while its card is up).
 - On a touch screen the stick, bottom left, walks, moves the map or glides, by view; on a computer it shows only once you walk (N331); a card or panel puts it away. The figure says "Be there" under it; "Building the house…" shows until the first picture; a touch computer's pills are 40 px high.
 - Screen readers (N332): one hidden h1; the 3D's name says where you are; a polite line (`#r3d-where`) says the new place when it changes.
 - The page's words (N333): one word each (The plan's, Take it out, Done ...), the list in `docs/DESIGN.md`; `checks.py`'s `words` check fails on a retired one.

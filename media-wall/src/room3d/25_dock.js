@@ -68,4 +68,8 @@ if (act) act.addEventListener("click", e => {   // the room card's Ideas: the ro
 }, true);
 window.addEventListener("demma-tools", e => { if (e.detail && GS.actId) closeAct();   // N369: one at a time: a panel opening closes the card (it already did the other way)
   const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
+if (act) new MutationObserver(() => {   // N491: Room stays lit while its card (or one it opened) is up, as View, Look and Measure do for their panels
+  const b = qs("#r3d-dt-room"), on = !act.hidden && /^(here|fin|hlit|hout|ix):/.test(GS.actId || "");
+  if (b) { b.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)); }
+}).observe(act, { attributes: true, attributeFilter: ["hidden"], childList: true });
 dockSync();

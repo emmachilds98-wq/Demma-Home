@@ -129,7 +129,8 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-bub { display: grid; justify-items: center; gap: 2px; width: 58px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 11.5px Figtree, system-ui, sans-serif; cursor: pointer; }
 .r3d-bub i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: oklch(0.92 0.06 var(--h)); color: var(--ink); transition: transform .3s var(--spring), background .2s; font-style: normal; }
 .r3d-bub:hover i { transform: translateY(-3px) scale(1.06); }
-.r3d-bub[aria-selected=true] i, .r3d-bub[aria-pressed=true] i { background: oklch(0.8 0.11 var(--h)); }
+.r3d-bub[aria-selected=true] i, .r3d-bub[aria-pressed=true] i, .r3d-bub.on i { background: oklch(0.8 0.11 var(--h)); box-shadow: 0 0 0 2.5px var(--ink); }   /* N491: the open one, plain to see */
+.r3d-bub[aria-selected=true], .r3d-bub[aria-pressed=true], .r3d-bub.on { font-weight: 800; }
 .r3d-panel { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(430px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 140px));
   display: flex; flex-direction: column; overflow: hidden; background: var(--cream); color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shade); z-index: var(--z-dock); }
 .r3d-panel[hidden] { display: none; }
