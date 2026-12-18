@@ -477,5 +477,7 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 | N551 | **Designs holds everything.** Every house room's Designs card (rooms without made-to-fit designs get one, `fin:<room>:199`) ends with its rug, a plant, its storage ideas, then From the shops (set-ups, add a piece, your own piece). The Floor card keeps only the floor | `16_cards.js`, `23_finish.js`, `25_dock.js` | | Done |
 | N552 | **The room card without repeats.** Designs first in every room (Ideas, Add a piece and Your own piece live in Designs), then Lights, Walls, Floor, Taken out, Changes, Move a piece, Be there | `25_dock.js` | | Done |
 | N553 | **Every way in leads to Designs.** A storage idea's card ("This room's ideas") and the floor tap's Add a piece here open the room's Designs card | `08_house_catalogue.js`, `16_cards.js` | | Done |
+| N554 | **The site check follows Designs.** The features check opens bedroom 2's Designs card, waits for it to finish drawing before it picks the plant, then opens the floor's own card for the floor step (V6.39 turned main's features check red) | `tools/check_site.py` | | Done |
 | N555 | **Bedroom 2's radiator moves off the landing wall.** It sat beside bedroom 2's open door (the overlap she saw); now on the wall shared with bedroom 1, 60 wide at x 201–261, next to the bed (clear of the chair-bed, the slat panels and the plan's bed option) | `survey_data.py` (RADIATORS), `model.py`, `measure.py` | | Done |
+
 
