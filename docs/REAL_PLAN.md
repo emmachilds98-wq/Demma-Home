@@ -464,3 +464,4 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
+| N556 | **The air vent's boxing is a rectangle.** Straight sides (the splay gone) and one run from bedroom 2 over the landing wall through the bathroom, no break between them | `model.py` (`vent_box`), `survey_data.py` (VENT) | | Done |

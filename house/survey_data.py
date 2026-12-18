@@ -354,8 +354,8 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 # the client (17 Dec 2026, two photos looking up): "the air vent ceiling boxes in bathroom are shaped slightly different coming across
 # the room close the door leaving full height ceiling either side ... It links the same in bedroom 2": not a low dormer ceiling over
 # the bath and toilet but a boxed run across both rooms at the dormer's front edge (its underside beam_y, as the photo from the door),
-# its sides splayed up to the ceiling, the ceiling full height either side. Width and splay E (Measure: bath_vent).
-VENT = dict(w=40.0, splay=8.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
+# its sides splayed up to the ceiling, the ceiling full height either side. Width E (Measure: bath_vent). 18 Dec: "rectangular and link smoothly to the other side": straight sides, one run through both rooms.
+VENT = dict(w=40.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
 
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in

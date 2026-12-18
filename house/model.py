@@ -4203,17 +4203,17 @@ def upper_ceilings(o):
 
 def vent_box(o):
     """The client (17 Dec 2026, two photos): the vent's boxing across the bathroom near its door and on through bedroom 2, its underside
-    at the beam's height (BATH beam_y), its sides splayed up to the full-height ceiling either side (survey_data.VENT)."""
+    at the beam's height (BATH beam_y), its sides straight up to the ceiling, a rectangle, one run through both rooms (survey_data.VENT)."""
     V, yf = D.VENT, FLOOR_Y["first"]
     z0, z1 = vent_z()
     yb_, yc = yf + D.BATH["beam_y"], yf + CEIL
-    prof = [(z0, yc + 2), (z0 + V["splay"], yb_), (z1 - V["splay"], yb_), (z1, yc + 2)]
-    bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
+    prof = [(z0, yc + 2), (z0, yb_), (z1, yb_), (z1, yc + 2)]   # 18 Dec, the client: rectangular, straight sides
     o.item("bath.vent", "The vent's boxing", "bathroom", kind="finish", src=V["src"], measure=False)
-    o.prism("ceiling", "x", bx0, WIDTH, prof)                      # the bathroom's, wall to wall (the slope by the sink meets its underside)
+    bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
+    o.prism("ceiling", "x", bx0, WIDTH, prof)                      # the bathroom's, wall to wall
     o.item("bed2.vent", "The vent's boxing", "bed2", kind="finish", src=V["src"], measure=False)
     b2 = next(r for r in rooms("first") if r["id"] == "bed2")
-    o.prism("ceiling", "x", DM["x"][0] + DM["t"], b2["x1"], prof)   # and on through bedroom 2, inside the dormer's cheek
+    o.prism("ceiling", "x", DM["x"][0] + DM["t"], bx0 + 1, prof)    # and on through bedroom 2, over the landing wall into the bathroom's: one run (18 Dec)
     o.end()
 
 
