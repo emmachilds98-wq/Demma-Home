@@ -43,7 +43,8 @@ function hereCard(room) {   // [title, how it is now, buttons]: a room's card fr
     ...(ds ? [btn("Your own piece", { hownadd: room })] : []),
     ...(outs.length ? [btn(`Taken out (${outs.length})`, { actopen: "hout:" + room })] : []), ...upsBtn(room),
     btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Move a piece", { hmovehint: room }),
-    GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })]];
+    GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
+    HERE_DESIGNS[room] && typeof ixRoom === "function" && ixRoom() === room ? '<div class="r3d-fin"><span class="r3d-finlab">Designs: made to fit. Ideas: from the shops.</span></div>' : ""];   // N500
 }
 function litCard(room) {   // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
   if (!R.HOUSE3 || !H3R(room)) return null; const fb = finBulb(room);
