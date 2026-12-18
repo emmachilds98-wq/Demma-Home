@@ -146,3 +146,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.30** (18 Dec 2026): Bedroom 1's projector screen moves, flush with the ceiling
 - **V6.31** (18 Dec 2026): The landing: the beer shelf runs the whole wall with real-looking bottles and no brackets over the door frames; a bigger mirror (65 × 150, or 78 × 196 floor to ceiling); display boxes
 - **V6.32** (18 Dec 2026): storage and display without clashes in every room, and the bathroom's and WC's designs
+- **V6.33** (18 Dec 2026): bedroom 1 under the window: a slim chest beside the radiator, and a radiator cover or deep sill over it
