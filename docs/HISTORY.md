@@ -143,3 +143,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.27** (18 Dec 2026): Designs cards easier to read, swatch names by word, phone tips under the pills
 - **V6.28** (18 Dec 2026): Slimmer, clearer menus
 - **V6.29** (18 Dec 2026): Move or resize from Edit, with handles
+- **V6.30** (18 Dec 2026): Bedroom 1's projector screen moves, flush with the ceiling

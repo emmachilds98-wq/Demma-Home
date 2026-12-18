@@ -74,7 +74,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   // N482: bedroom 1's pull-down projector screen and where the projector goes (survey_data.PROJ_OPTS)
   117: { room: "master", name: "Projector screen", plan: "now", c: [
     ["now", "None", "The wall bare, as now", "#d6cdbf", [0, 0], []],
-    ["pull", "Pull-down screen", "150 wide, 16:9 (a 68\"), on the wall facing the bed, hung in front of any shelves; pull it down to watch (E)", "#e9e6dc", [30, 80], ["kopt.bed1.screen.pull"]]] },
+    ["pull", "Pull-down screen", "150 wide, 16:9 (a 68\"), on the wall facing the bed, its case flush with the ceiling; pull it down to watch (E)", "#e9e6dc", [30, 80], ["kopt.bed1.screen.pull"]]] },
   119: { room: "master", name: "Small-space storage", plan: "now", c: [
     ["now", "Nothing", "The head wall bare, as now", "#d6cdbf", [0, 0], []],
     ["sides", "Shelf over each bedside", "Two 40 × 18 oak shelves at 128 over the bedsides: books and a lamp, nothing on the floor (E)", "#b8844f", [30, 70], ["kopt.bed1.small.sides"]],
@@ -82,7 +82,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   118: { room: "master", name: "Projector", plan: "now", c: [
     ["now", "None", "No projector, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "On a shelf", "On a 55 × 30 oak shelf on the head wall, 192 up, 2 m from the screen (projector £80-250 extra, E)", "#b8844f", [25, 45], ["kopt.bed1.proj.shelf"]],
-    ["hang", "Hung from the ceiling", "On a drop pole 40 off the head wall, 1.8 m from the screen (projector £80-250 extra, E)", "#26282a", [20, 40], ["kopt.bed1.proj.hang"]]] },
+    ["hang", "Hung from the ceiling", "Flush on the ceiling, 40 off the head wall, 1.8 m from the screen (projector £80-250 extra, E)", "#26282a", [20, 40], ["kopt.bed1.proj.hang"]]] },
   // N450: bedroom 2 (the music room), its card fin:bed2:120; the desk, chair, keyboard and Kallax stay
   120: { room: "bed2", card: 120, name: "Layout", plan: "now", c: [
     ["now", "Music room", "As now: the chair-bed, the amp and guitars in the corner", "#2e4a48", [0, 0], ["music.chairbed", "music.amp", "music.guitars"]],
