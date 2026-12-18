@@ -464,3 +464,10 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
+
+## 79. Mirror textures (18 Dec 2026)
+Emma, 18 Dec: "improve mirror textures"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N551 | **Mirror glass reads as glass.** The painted sheen (`MIRROR_SHEEN`, used by every mirror that has no live room probe: the living room's, bedroom 1's sliders, the landing's, the floor mirror) is a flat grey gradient with two stripes. Redraw it, same canvas, same material (no new shader, no new map): a warm room glow and a pale window shape, a darker floor edge, a soft vignette and a faint bevel edge, a few fine streaks. Furniture and lighting untouched | `07_suggestions_ideas.js` | | Claimed (`claude/project-thread-nrtrbl`) |
