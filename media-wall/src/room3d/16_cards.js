@@ -424,7 +424,7 @@ function renderAct() {
     return more.querySelector(".acts"); };
   /* N285: on a phone a card is a sheet: its first row of choices stays (up to its first swatch tray, else two chip rows); the rest of
      its tray goes under More, as do its buttons after three */
-  const fin = SHEET() && qs(".r3d-fin", act);
+  const fin = SHEET() && !/^fin:[^:]+:1\d\d$/.test(GS.actId || "") && qs(".r3d-fin", act);   // N498: a Designs card keeps every spot in sight (it scrolls)
   if (fin) { const kids = [...fin.children], sw = kids.findIndex(k => k.classList.contains("r3d-fintray")), chips = kids.map((k, i) => k.classList.contains("r3d-finsc") ? i : -1).filter(i => i >= 0);
     const keep = sw >= 0 ? sw : chips.length > 1 ? chips[1] : kids.length, rest = kids.slice(keep + 1).filter(k => !k.classList.contains("r3d-finpic"));
     if (rest.length) { const w = document.createElement("div"); w.className = "r3d-fin"; w.append(...rest); fold().before(w); } }
