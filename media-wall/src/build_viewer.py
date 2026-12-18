@@ -1255,7 +1255,7 @@ def _page(site=False):
 <link rel="stylesheet" href="{ICON_CSS}&display=block" media="print" onload="this.media='all'">
 {STYLE_V25}
 <button type="button" class="skip" data-tools-toggle>Open the room's controls</button>
-<div class="landing" id="landing" aria-hidden="true">{LANDING_SVG}<i><b></b></i></div>
+<div class="landing" id="landing" aria-hidden="true">{LANDING_SVG}<i><b></b></i><span class="landslow">Getting the house ready. The first visit takes longest.</span></div>
 <script>{LANDING_JS}</script>
 <h1 class="sr-only">Home Plan: the house in 3D</h1><p class="sr-only" id="r3d-where" role="status" aria-live="polite"></p>
 <div class="brandrow"><div class="brand" role="button" tabindex="0" title="Welcome" aria-controls="r3d-welcome"><span class="mark" aria-hidden="true"><i style="background:var(--peach)"></i><i style="background:var(--mint)"></i><i style="background:var(--lilac)"></i><i style="background:var(--butter)"></i></span>

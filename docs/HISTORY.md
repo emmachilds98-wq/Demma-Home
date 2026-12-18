@@ -125,3 +125,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.09** (18 Dec 2026): The open button on the dock is plain to see
 - **V6.10** (18 Dec 2026): Handover rewritten for V6.07
 - **V6.11** (18 Dec 2026): One Undo, and Share and Settings under the ⋯ menu
+- **V6.12** (18 Dec 2026): A slow start says it's getting the house ready
