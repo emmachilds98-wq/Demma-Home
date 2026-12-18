@@ -620,7 +620,9 @@ SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's s
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
 # switch on the wall by its door, a pull cord from the ceiling just inside on the right (walking in toward the back: the low-x side)
 NO_DOOR_SWITCH = {"bath_door", "wc_door"}
-PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64.2, drop=125.0, src="client (where: their words; the cord's length E)"),
+# the client (18 Dec 2026): "the bathroom upstairs, the pull light switch is actually on the left of the door": just inside on the
+# stairs' side (the high-x end; the 3D mirrors x), clear of the door's swing
+PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=346.0, z=-64.2, drop=125.0, src="client (where: their words; the cord's length E)"),
               # the client: "light switch is a rope pull on the right as you walk in like this in lower bathroom" (their picture: just inside, by the kitchen wall)
               dict(id="wc", floor="lower", room="wc", x=384.0, z=-150.0, drop=125.0, src="client (where: their words and picture; the cord's length E)")]
 # the client: "the stairway switch is at the bottom of the stairs on the side wall on the left" (looking down the lower stairs to
