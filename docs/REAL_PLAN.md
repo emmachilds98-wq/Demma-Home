@@ -457,3 +457,10 @@ Emma, 18 Dec: "i also want ability to save my current build plan and name it so 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N541 | **Your plans.** Look's saved looks become named build plans: each one also keeps the living room's picks, lights and decor (the look link's own, no view or camera), with the rooms' colours, floors, Designs picks and piece edits it already held. Save this plan, tap a chip to switch (Put back on the toast), × to delete; 12 on this device | `23_finish.js`, `24_ideas.js`, `room3d_page.py` | | Done |
+
+## 78. The stairwell's paint one shade from both ends (18 Dec 2026)
+Emma, 18 Dec: "living room wall at the back is still making a square that differs in shade to the upper stairwell sharing the same wall, then the stairwell wall on the left as you walk up appears the wrong colour then glitches to the right colour when at the top, shifts as you walk around"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
