@@ -48,6 +48,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Screen readers (N332): one hidden h1; the 3D's name says where you are; a polite line (`#r3d-where`) says the new place when it changes.
 - The page's words (N333): one word each (The plan's, Take it out, Done ...), the list in `docs/DESIGN.md`; `checks.py`'s `words` check fails on a retired one.
 - The page's CSS and its Measure module are files named by their contents (`page.<hash>.css`, `page.<hash>.js`, N325), kept by the service worker till they change; `index.html` is about 166 KB.
+- The UI's finish (N503, 18 Dec): one soft ink-tinted lift with a hairline edge on everything floating, pressed buttons shrink a touch, hover lifts only with a mouse, More rows a chevron line, plain lines for dashed (`page.css`'s last block).
 - A tap's card stands beside its piece on a PC; on a phone it's a sheet over the dock, a swipe down closes it (V3.88).
 - Try options' Back to my plan sits top left; on a phone under the view pills, never behind them (N293).
 - **Places (N286):** every room has its places (`house/places.py`: a named area inside its real walls, what belongs there, what never, why), in `data/ideas.json` v2. Ideas (N287) puts a piece only in a place that takes it; + Add names what it adds; a moved piece snaps to a place or says why.
