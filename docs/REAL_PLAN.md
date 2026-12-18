@@ -198,6 +198,7 @@ These rows were being built in their own PRs when the session stopped; their ful
 | N403 | **Drag a piece into place.** Hold a piece and drag it, instead of the number menu | `room3d/` | | Done (section 50, PR 495) |
 | N405, N406 | **The office's desks.** Two gaming PCs under the desk, a slim mini fridge between the desks (options), a folding table 80 × 60 on industrial folding brackets; the windows kept visible | `model.py`, `room3d/` | | In progress, PR 497 (check PR 465, N381, for overlap) |
 | N411 | **Bedroom 2's fixes.** The sloped corner's colours overlap; lay the room out around the canvas; the monitor is too close to the window (rain concern) | `model.py`, `23_finish.js` | | Done |
+| N413 | **The larder and the cupboard, finished and shut.** Emma (16 Dec 2026): "make larder and cupboard design better and leave the doors shut until i open". Their doors start shut every visit, aren't remembered, open on a tap only (not walking up, not Open every door); oak-nosed shelves, a warm strip under the larder's top shelf | `model.py`, `14_views_walk.js`, `19_controls.js`, `20_4_house_build.js` | | Done (PR 503) |
 | N412 | **Emma's answers.** Garden length (Measure), bin cupboard door style, her screenshot of the living room's ceiling strip light, bathroom radiator photos, the fridge gap and hob cut-out on the tape | `house/survey_data.py`, `house/measure.py` | her answers | Waiting on Emma |
 
 ## 49. The living room stairwell tidied (16 Dec 2026)
