@@ -156,10 +156,14 @@ SWAP = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   const added = await wait(() => D.PICK.first.some(p => p.id === 'add.check'));
   await Promise.all(Object.entries(ds.rows('edits')).filter(([, v]) => v && /^(master[.]chest|add[.]check)$/.test(v.item)).map(([k]) => ds.del('edits', k)));
   const gone = await wait(() => !D.PICK.first.some(p => p.id === 'add.check') && !D.HEDITS['master.chest']);
-  if (D.actId) q('#r3d-act .x').click();
-  D.openAct('fin:bed2:5'); await sl(600); q('#r3d-act [data-finplant="snake"]').click();   // N5: the room's plant, from Look's floor card
+  if (D.actId) { q('#r3d-act .x').click(); await sl(300); }
+  const pl = s => q('#r3d-act [data-finplant="' + s + '"]');   // N5: the room's plant, from its Designs (N551)
+  for (let i = 0; i < 3 && !pl('snake'); i++) { D.openAct('fin:bed2:120'); await sl(600); await wait(() => pl('snake')); }
+  if (!pl('snake')) return { swapped, added, gone, err: 'no plant in Designs', card: D.actId, h: (q('#r3d-act-h') || {}).textContent };
+  await sl(600); pl('snake').click();   // a fresh button: the card draws again just after it opens
   const planted = await wait(() => D.PICK.first.some(p => p.id === 'plant.bed2')) && JSON.stringify(R3D.finishes().bed2 || {}).includes('snake');
   q('#r3d-act [data-finplant=""]').click(); const unplanted = await wait(() => !D.PICK.first.some(p => p.id === 'plant.bed2'));
+  D.openAct('fin:bed2:5'); await wait(() => q('#r3d-act [data-finf="oak"]'));   // the floor's own card (Designs no longer holds floors, N552)
   const fl = () => [q('#r3d-act-h').textContent, ((JSON.parse(localStorage.getItem('mw18-3d') || '{}').fin || {}).bed2 || {})[5]];   // N209: the floor's card, and what's kept
   const f0 = fl(); q('#r3d-act [data-finf="oak"]').click(); await sl(300); const f1 = fl(); q('#r3d-act [data-finf="plan"]').click(); await sl(300); const f2 = fl();
   const floor = [f0[0], f0[1], f1[0], f1[1], f2[1]].join('|'); if (D.actId) q('#r3d-act .x').click();
@@ -239,8 +243,8 @@ STORE = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
   const ids = () => [...new Set(D.PICK.first.map(p => p.id))].filter(k => /^idea[.]/.test(k) && H.items[k] && H.items[k].look === 'bed2'), all = H.storage.filter(i => i.room === 'bed2').reduce((n, i) => n + i.parts.length, 0);
-  D.openAct('fin:bed2:5'); await sl(600); const m = q('#r3d-act .r3d-actmore'); if (m && !m.open) m.querySelector('summary').click(); await sl(200);
-  const b = q('#r3d-act [aria-label="Storage ideas"] [data-finidea="*"]'); if (!b) return { err: 'no All under More' }; b.click();
+  D.openAct('fin:bed2:120'); await sl(600);   // N551: a room's storage ideas are in its Designs
+  const b = q('#r3d-act [aria-label="Storage ideas"] [data-finidea="*"]'); if (!b) return { err: 'no Storage ideas in Designs' }; b.click();
   await wait(() => ids().length >= all); await sl(300); const n = ids().length;
   const over = (p, k) => [0, 1, 2].every(j => p[j] < k[j + 3] - 1 && p[j + 3] > k[j] + 1), inway = ids().flatMap(k => (H.fit.keep || []).filter(([, c]) => over(H.items[k].b, c)).map(([w]) => k + ': ' + w));
   q('#r3d-act [aria-label="Storage ideas"] [data-finidea=""]').click();
@@ -367,6 +371,7 @@ ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
     const c = new D.THREE.Vector3(-x / 100, 2.6, z / 100).project(D.camera), r = cv.getBoundingClientRect(); if (Math.abs(c.x) > 0.9 || Math.abs(c.y) > 0.8 || c.z > 1) continue;
     const o = { clientX: r.left + (c.x + 1) / 2 * cv.clientWidth, clientY: r.top + (1 - c.y) / 2 * cv.clientHeight, bubbles: true, pointerId: 1, button: 0, isPrimary: true };
     cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); await sl(600); card = D.actId; if (card === 'fin:bed2:5') break; }
+  const g = q('#r3d-act [data-actopen^="fin:bed2:1"]'); if (g) { g.click(); await sl(400); }   // N553: the floor's Designs, then Add a piece (the tap's spot kept)
   const b = q('#r3d-act [data-hadd]'); if (!b) return { card }; b.click(); await sl(300);
   const id = (D.actId || '').split(':')[1]; q('#r3d-act [data-hcatk$=":shelves"]').click();
   const E = D.HEDITS, ok = await wait(() => E[id] && E[id].add === 'bookcase' && D.PICK.first.some(p => p.id === id)); await sl(300);
