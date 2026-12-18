@@ -192,8 +192,13 @@ function finFitTray(room) {
   const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
   return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
-    + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "");
+    + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "")
+    // Emma, 17 Dec: "light bar still cant be rotated": the 360° bar's strip turned about its pole, any angle
+    + (now === "rotabar" && hall ? `<span class="r3d-finlab">Turn its strip: ${barTurn(room)}°</span>`
+      + finChips("finbarturn", [["-15", "⟲ 15°"], ["15", "⟳ 15°"]], "", "Turn its strip") : "");
 }
+function barTurn(room) { const L = finFitOpt(room), set = finGet(room, 98) || "";   // the strip's turn now: a number, Down (0) or the plan's (up the ceiling)
+  return /^-?\d+/.test(set) ? parseInt(set) : set === "down" ? 0 : (((L || {}).opt || {}).rotabar || {}).turn || 0; }
 function finFloorApply() {   // every room with a floor chosen: a thin floor on its pieces, in that material (only then: nothing added otherwise)
   if (!finSetup() || !FIN.mat3 || !houseG) return;
   for (const m of FIN_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } FIN_LAID = [];
@@ -608,15 +613,24 @@ const SLOTS = [
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 100, name: "cooking", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitOptUps(add); } },   // N395
   { n: 101, name: "the fridge", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply() },
+  { n: 108, name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395, 18 Dec
+  { n: 105, name: "the extractor", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply() },
   { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225
   { n: 96, name: "bath panel", ok: (v, r, k) => bathOk(r, k, v), plan: "white", apply: () => bathApply() },
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() },
   { n: 102, name: "the breakfast bar", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(), ups: (r, o, add) => { if (r === "kitchen") koptUps(add); } },   // N396
   { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
+  { n: 104, name: "under the stairs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N480: the larder
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
-  { n: 111, to: 114, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
+  { n: 111, to: 116, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
+  { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
+    ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
+  { n: 130, to: 133, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
+    ups: (r, o, add) => { if (r === "landing") koptUps(add, "landing"); } },
+  { n: 140, to: 142, name: "the hall's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N464
+    ups: (r, o, add) => { if (r === "hall") koptUps(add, "hall"); } },
   { n: 107, name: "the mini fridge", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(), ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];   // N405
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
@@ -864,9 +878,12 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 5) return finFloorCard(room);
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
-  if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
+  if (slot === 100 || slot === 102 || slot === 103 || slot === 104) return kitOptCard();   // N395: the kitchen's designs
   if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
-  if (slot >= 110 && slot <= 114 && room === "master") return bedOptCard();   // N410: bedroom 1's
+  if (slot >= 110 && slot <= 116 && room === "master") return bedOptCard();   // N410: bedroom 1's
+  if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
+  if (slot >= 140 && slot <= 142 && room === "hall") return bedOptCard("hall");   // N464: the hall's
+  if (slot >= 130 && slot <= 133 && room === "landing") return bedOptCard("landing");   // N470: the landing's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",
@@ -920,7 +937,7 @@ function nowMode(on) {
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("nowfade")));
   }, 160);
 }
-{ const set0 = store.set.bind(store); store.set = (k, v) => { if ((NOWV || ASIDE) && k === KEY) return; set0(k, v); }; }
+{ const set0 = store.set.bind(store); store.set = (k, v) => (NOWV || ASIDE) && k === KEY ? true : set0(k, v); }   // its answer kept: lampsOnce reads it
 qs("#r3d-now")?.addEventListener("click", () => nowMode(!NOWV));
 qs("#r3d-finschsave")?.addEventListener("click", finSchSave);
 qs("#r3d-finschname")?.addEventListener("keydown", e => { if (e.key === "Enter") finSchSave(); });
@@ -948,6 +965,8 @@ cardOn("[data-winkind],[data-winfab],[data-winplan]", id => id.startsWith("win:"
 cardOn("[data-finfit]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;
   finWrite(room, { 8: d.finfit, 98: null }); toast(`${roomName(room)}: ${finSaid(FIN_FITS, d.finfit, "", "the light as planned")}`); });
 cardOn("[data-finlamp]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false; finWrite(room, { 99: d.finlamp }); });   // N349
+cardOn("[data-finbarturn]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;
+  finWrite(room, { 98: String((barTurn(room) + +d.finbarturn + 360) % 360) }); });
 cardOn("[data-finfitset]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false; finWrite(room, { 98: d.finfitset }); });   // N349
 cardOn("[data-finslope]", onFin, (d, id) => finSet(cardRoom(id), 29, d.finslope || null));   // N214: the slopes with the ceiling or the walls
 cardOn("[data-finpic2]", onFin, (d, id) => { const room = cardRoom(id), v = d.finpic2;

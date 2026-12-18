@@ -311,5 +311,17 @@
   "size": 0.57,
   "url": "",
   "licence": "ours"
+ },
+ "slub": {
+  "asset": "made by build_textures.slub",
+  "size": 0.2,
+  "url": "",
+  "licence": "ours"
+ },
+ "slub_pile": {
+  "asset": "made by build_textures.slub",
+  "size": 0.2,
+  "url": "",
+  "licence": "ours"
  }
 }

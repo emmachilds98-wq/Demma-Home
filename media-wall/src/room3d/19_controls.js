@@ -96,14 +96,15 @@ function wholeRoom() {
   setView(R.HOUSE ? "house" : "room"); qs("#r3d-home")?.classList.remove("lost");
 }
 /* v68, the client: the lift-up bed: Lift the bed raises the ottoman's lid from the foot on its struts (the four boxes inside), again lowers it */
-function liftBed(on) {
-  const P = HPARTS.bed_lift; if (!P) return;
+function liftBed(on, k = "bed_lift") {   // N450: bedroom 2's leather bed too (bed2_lift_door, bed2_lift_wall)
+  const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
   if (GS.actId === "hbed") renderAct();                             // the card follows (where the lid is going)
 }
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
-  if (P.axis === "y") P.g.rotation.y = -t * P.angle * Math.PI / 180; else P.g.rotation.z = -t * P.angle * Math.PI / 180;
+  const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
+  if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
   for (const K of P.kids || []) partPose(K, t);
 }
@@ -269,7 +270,8 @@ root.addEventListener("click", e => {
   if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
   if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
-  if (d.hbed) { liftBed(d.hbed === "up"); return; }                          // the bed's card
+  if (d.hbed) { liftBed(d.hbed === "up"); return; }
+  if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
   if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }
   if (d.walk) { if (e.detail === 0) walk(d.walk); return; }   // a pointer moves on pointerdown (held, it repeats); Enter or Space here
@@ -277,12 +279,13 @@ root.addEventListener("click", e => {
   if (d.level) { levelView(); return; }
   if (d.site) { S.site = d.site; applyState(); if (S.view === "dining") setView("dining"); }
   else if (d.dining) { S.dining = d.dining; S.tdoor = false; applyState(); if (S.view === "dining") setView("dining"); }   // folding it shuts the door too
-  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa !== "bed") S.sbed = false; applyState(); }       // your sofa or the green sofa bed
+  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa === "mine") S.sbed = false; applyState();          // N440: a sofa's card follows to the one shown
+    if (/^mov:(sofa\d?|chaise2|ott3)$/.test(GS.actId || "")) { GS.actId = "mov:" + { mine: "sofa", bed: "sofa2", grey: "sofa3" }[S.sofa]; renderAct(); } }       // your sofa or the green sofa bed
   else if (d.stools) { S.stools = d.stools === "out"; if (S.stools) S.sofa = "bed"; applyState(); }   // the sofa bed's stools out or in
   else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
-  else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed) S.sofa = "bed"; else S.made = false; applyState(); }
-  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
+  else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed && S.sofa !== "grey") S.sofa = "bed"; else if (!S.sbed) S.made = false; applyState(); }
+  else if (d.made) { S.made = d.made === "on"; if (S.made) { if (S.sofa !== "grey") S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
   else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // the table 90 or 80 wide
   else if (d.tdoor) { S.tdoor = d.tdoor === "open"; if (S.tdoor && S.chairs === "open") S.chairs = "cupboard"; applyState(); }
   else if (d.scene) S.scene = d.scene, S.lv = Object.assign({}, SCENES[d.scene].levels), S.master = 100, applyLight(), updateCaption(), store.set(KEY, S);   // tapping the tile again resets it
@@ -333,6 +336,7 @@ root.addEventListener("click", e => {
   else if (d.showopen) { showOpen(d.showopen); return; }                                           // "bed", the sofa bed's
   else if (d.blind) { S.blind = d.blind; applyState(); }
   else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // the drinks cabinet's front
+  else if (d.gtray) { S.gtray = d.gtray === "out"; applyState(); }                                // N440: the grey sofa's tray
   else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid
   else if (d.lp) { S.lp = d.lp === "out"; applyState(); }
   else if (d.trolley) { S.trolley = d.trolley; if (d.trolley === "out") { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; } applyState(); }

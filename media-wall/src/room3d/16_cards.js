@@ -213,6 +213,9 @@ function actItems(id) {     // [title, how it is now, buttons]
     return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn(it.op ? "Change its size" : "Move or resize", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
       ...(pieceDelta(k).some(Boolean) && !it.add ? [btn("The plan's", { hreset: k })] : []), ...(it.op ? [] : [btn("Take it out", { hremove: k })]),
       ...(kitDesignOf(k) ? [btn("Designs", { actopen: "fin:kitchen:100" })] : []), ...(bedDesignOf(k) ? [btn("Designs", { actopen: "fin:master:110" })] : []),
+      ...(bed2DesignOf(k) ? [btn("Designs", { actopen: "fin:bed2:120" })] : []),   // N450
+      ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:140" })] : []),   // N464
+      ...bed2Lift(k),
       ...(/^(office[.](desk|pc2?)|kopt[.]ofridge[.].+)$/.test(k) ? [btn("Mini fridge", { actopen: "fin:bed3:107" })] : []),   // N405
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
@@ -299,11 +302,30 @@ function actItems(id) {     // [title, how it is now, buttons]
       btn("Read about it", { actideas: (sg ? "sugg-" : "idea-") + k })]]; }
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
+/* N440: the three sofas, one row on each one's card (the Room panel's switch too) */
+function bed2Lift(k) {   // N450: her leather bed's lid, from its card
+  if (!/^kopt[.]bed2[.](door|wall)[.]bed$/.test(k)) return []; const q = `bed2_lift_${k.split(".")[2]}`, up = doorOpen(HPARTS[q]);
+  return [btn(up ? "Lower the bed" : "Lift the bed", { hlift: `${q}:${up ? "down" : "up"}` })];
+}
+const sofaRow = () => `<div class="r3d-fin"><span class="r3d-finlab">The sofa</span><div class="r3d-finsc" role="group" aria-label="The sofa">${
+  [["mine", "Yours"], ["bed", "Green sofa bed"], ["grey", "Grey corner"]]
+    .map(([v, t]) => `<button type="button" data-sofa="${v}" aria-pressed="${(S.sofa || "mine") === v}">${t}</button>`).join("")}</div></div>`;
   if (id === "mov:sofa") return ["Your sofa", "Blue corduroy, as now", [   // the swap is on its card
-      btn("Try the green sofa bed", { sofa: "bed" }), btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })]];
+      btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })], null, sofaRow()];
+  if (id === "mov:sofa3" || id === "mov:ott3") { const B = R.SOFABED2;   // N440: the BTM grey corner sofa bed, to try
+    if (id === "mov:ott3") return ["Its storage ottoman", `${B.ott.w} × ${B.ott.d}, ${B.ott.h} high · dark grey chenille`,
+      [btn(S.lid ? "Shut the lid" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "ott3" }), btn("Take it out", { takeout: id }),
+       btn("The sofa", { actopen: "mov:sofa3" })]];
+    return [B.name, S.sbed ? `Pulled out: ${B.pull.w} × ${B.pull.d} beside the side seats, at seat height` : `${B.w} × ${B.d}, ${B.h} high · seat ${B.seat_h} high, ${B.seat_d} deep · dark grey`, [
+      btn(S.sbed ? "Push the bed in" : "Pull the bed out", { sbed: S.sbed ? "in" : "out" }),
+      ...(S.sbed ? [btn(S.made ? "Strip the bed" : "Make up the bed", { made: S.made ? "off" : "on" })] : []),
+      btn(S.gtray ? "Fold the tray away" : "Fold the tray out", { gtray: S.gtray ? "in" : "out" }),
+      btn(S.lid ? "Shut the storage" : "Open the storage", { lid: S.lid ? "on" : "off" }), btn("Watch the bed open", { showopen: "grey" }),
+      btn("Move", { actedit: "sofa3" }), btn("Take it out", { takeout: id }),
+      btn("The listing", { actlink: B.link }), btn("From above", { view: "plan" })], null, sofaRow()]; }
   if (id === "mov:sofa2" || id === "mov:chaise2") { const B = R.SOFABED, ch = id === "mov:chaise2", up = Object.values(S.hr || {}).some(Boolean);
     /* what it does first (the bed, the headrests a row of their own, the stools), then the chaise, the show, moving it, taking it out, the listing */
-    const heads = `<div class="r3d-fin"><span class="r3d-finlab">Headrests: tap one to flip it up or down</span><div class="r3d-finsc" role="group" aria-label="Headrests">${
+    const heads = `<div class="r3d-fin">${sofaRow().slice(21, -6)}<span class="r3d-finlab">Headrests: tap one to flip it up or down</span><div class="r3d-finsc" role="group" aria-label="Headrests">${
       ["Arm seat", "Middle", "Corner", "Corner side", "Side end"].map((nm, i) => `<button type="button" data-hr="${i}" aria-pressed="${!!(S.hr && S.hr[i])}">${nm}</button>`).join("")}</div>${
       R.SOFABED_IN ? `<span class="r3d-finlab">Will it go in? ${R.SOFABED_IN}</span>` : ""}</div>`;   // its boxes through the doors (Measure's widths)
     if (ch) return ["Its storage chaise", S.lid ? "Open: the bed's bedding folded inside" : `${B.chaise.w} × ${B.chaise.d}, ${B.chaise.h} high · the lid lifts on gas struts`, [
@@ -315,7 +337,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       btn(up ? "Headrests down" : "Headrests up", { hrall: up ? "down" : "up" }),
       btn(S.stools ? "Push the stools in" : "Pull the stools out", { stools: S.stools ? "in" : "out" }),
       btn(S.lid ? "Shut the chaise" : "Open the chaise", { lid: S.lid ? "on" : "off" }), btn("Watch the bed open", { showopen: "bed" }),
-      btn("Move", { actedit: "sofa2" }), btn("Take it out", { takeout: id }), btn("Back to my sofa", { sofa: "mine" }),
+      btn("Move", { actedit: "sofa2" }), btn("Take it out", { takeout: id }),
       btn("The listing", { actlink: "https://www.amazon.co.uk/dp/B0HDC8WYBT" }), btn("From above", { view: "plan" })], null, heads]; }
   if (id.startsWith("mov:")) { const it = MOV[id.slice(4)]; if (!it) return null; const C = HCAT[it.swk];   // N220: Move, Turn, Swap it, Take it out, as the house's
     return [C ? C.n : it.label.replace(/ \(suggested\)$/, ""), it.fixed ? "Built in: it comes off, but doesn't move" : C ? hcLine(it.id, C, livWhy(it.id)) : `${Math.round(it.w)} × ${Math.round(it.d)} cm`, [   // its size; turn or take it out from here

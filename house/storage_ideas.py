@@ -291,10 +291,10 @@ def _new_spots():
     sp("k_airer", "kitchen", "Over the floor by the washer", "ceiling", [105.0, yl + C - 34, -250.0, 225.0, yl + C, -204.0], "y1", ["laundry"])
     # ------------------------------------------------ the WC
     w = _room("wc")
-    sp("wc_shelf", "wc", "Beside the window, over the toilet", "wall", [w["x1"] - 18, yl + 130, w["z0"] + 14, w["x1"], yl + 225, w["z0"] + 57], "x1",
+    sp("wc_shelf", "wc", "Past the pipe box, over the toilet", "wall", [w["x1"] - 18, yl + 130, w["z0"] + 25, w["x1"], yl + 225, w["z0"] + 70], "x1",
        ["boxes", "display", "plants"])
     sp("wc_cab", "wc", "Past the basin", "wall", [w["x0"], yl + 140, -245.0, w["x0"] + 15, yl + 200, -200.0], "x0", ["boxes", "display"])
-    sp("wc_corner", "wc", "The corner past the toilet", "floor", [w["x1"] - 28, yl, -237.0, w["x1"] - 2, yl + 80, -200.0], "x1", ["boxes", "laundry"])
+    sp("wc_corner", "wc", "The corner past the toilet", "floor", [w["x1"] - 28, yl, -237.0, w["x1"] - 2, yl + 80, -208.0], "x1", ["boxes", "laundry"])
     # ------------------------------------------------ the bathroom (the back slope over its east side)
     bt, bd = _room("bathroom"), _door("bath_door")
     sp("bath_overdoor", "bathroom", "Over the bathroom door", "over door", [bd["a"], hd("first"), bt["z1"] - 22, bd["b"], top("first"), bt["z1"] - 2], "z1",
@@ -321,22 +321,17 @@ def _new_spots():
        ["books", "display", "plants", "boxes"])
     # ------------------------------------------------ under the stairs (the store)
     st = _room("lower_store")
-    sp("store_overwasher", "lower_store", "Over the washer dryer", "wall", [st["x0"], yl + 92, st["z1"] - 25, st["x0"] + 60, top("lower"), st["z1"]], "z1",
-       ["laundry", "boxes"])
-    sd, sx1 = _door("store_door"), _box("lower.stair_box")[0]
-    H, r = M.hang("lower", sd, 1.75), sd["b"] - sd["a"]
-    zs = sd["line"] + H["side"] * ((r * r - (sx1 - 30.5 - H["hinge"]) ** 2) ** 0.5 + 2.0) + 90.0   # past the store idea's shelves
-    sp("store_end", "lower_store", "The store's far end, past the shelves", "floor", [st["x0"] + 61.0, yl, zs, sx1 - 0.5, yl + 200, st["z1"] - 2], "x1",
-       ["boxes", "media", "toys", "laundry", "shoes"])
-    sp("store_high", "lower_store", "High over the way in", "wall", [st["x0"], yl + 206, st["z0"] + 9, st["x0"] + 20, top("lower"), st["z1"] - 63], "x0",
-       ["boxes", "coats"])
+    # N448: the larder's own shelves fill its stair wall, the back over the washer dryer and high over the way in: what's left, over its door
+    sd = _door("store_door")
+    sp("store_overdoor", "lower_store", "Over the larder door, inside", "over door", [sd["a"], hd("lower"), _room("lower_store_1")["z0"] + 2, sd["b"], top("lower"), _room("lower_store_1")["z0"] + 32], "z0",
+       ["boxes"])
     # ------------------------------------------------ bedroom 2
     b2, d2 = _room("bed2"), _door("bed2_door")
     sp("bed2_overdoor", "bed2", "Over its door", "over door", [b2["x1"] - 20, hd("first"), d2["a"] - 3, b2["x1"], top("first"), d2["b"] + 3], "x1",
        ["records", "books", "boxes", "display"])
     # ------------------------------------------------ the master bedroom
     ms, m1 = _room("master"), _room("master_1")
-    sp("master_corner", "master", "The corner past the bedside", "floor", [ms["x0"] + 2, y1, 453.0, 47.0, y1 + 200, ms["z1"] - 2], "x0",
+    sp("master_corner", "master", "The corner past the bedside", "floor", [ms["x0"] + 2, y1, 453.0, 47.0, y1 + 200, ms["z1"] - 20], "x0",
        ["laundry", "plants", "lamp", "books", "display"])
     sp("master_bywindow", "master", "Past the bed's foot, by the window", "floor", [m1["x1"] - 37, y1, 410.0, m1["x1"] - 2, y1 + 200, 452.0], "x1",
        ["books", "display", "boxes", "shoes", "chest"])
@@ -348,7 +343,7 @@ def _new_spots():
        ["books", "games", "boxes"])
     # ------------------------------------------------ the garage
     g = _room("garage")
-    sp("garage_wall", "garage", "The garage's side wall", "floor", [g["x0"], yg - 15, 100.0, g["x0"] + 45, yg + 200, 235.0], "x0",
+    sp("garage_wall", "garage", "The garage's side wall, past the desk", "floor", [g["x0"], yg - 15, 290.0, g["x0"] + 45, yg + 165, 430.0], "x0",   # N445: the L desk takes the back
        ["boxes", "toys", "shoes", "coats"])
     return out
 
@@ -509,6 +504,8 @@ def checks():
         bad = []
         for p in i["parts"]:
             bad += why(p["box"], i["room"], p["back"])
+        if i["id"] == "store":                                           # N448: shelves from a shop in place of the larder's own, on its wall
+            bad = [n for n in bad if " of larder." not in n]
         for ref in (i["ref"] if isinstance(i["ref"], list) else [i["ref"]]):
             if ref not in fit.SOURCES:
                 bad.append(f"no source {ref}")
