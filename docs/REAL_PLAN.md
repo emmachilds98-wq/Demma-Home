@@ -421,4 +421,4 @@ Emma, 18 Dec: "all items should be able to be clicked and dragged with the mouse
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N507 | **Click and drag any piece with the mouse.** On a PC a press on a piece and a drag moves it at once (no hold, no card, no Edit): the house's pieces (N403's drag, snapping to a wall within 15 cm) and the living room's own (the plant and vinyl stands, the lamp, added pieces). A click without moving still opens its card; a drag off the pieces still looks round; a finger still holds a moment first | `08_house_edits.js`, `13_edit_room.js` | | Claimed (`claude/project-thread-5fgihy`) |
+| N507 | **Click and drag any piece with the mouse.** On a PC a press on a piece and a drag moves it at once (no hold, no card, no Edit): the house's pieces (N403's drag, snapping to a wall within 15 cm) and the living room's own (the plant and vinyl stands, the lamp, added pieces). A click without moving still opens its card; a drag off the pieces still looks round; a finger still holds a moment first | `08_house_edits.js`, `13_edit_room.js` | | Done |
