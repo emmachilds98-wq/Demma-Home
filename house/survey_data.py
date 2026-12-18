@@ -313,7 +313,8 @@ BED2 = dict(block_z=_block_z, block_x=98.0, low_wall=LOW_WALL,   # from the slop
 # the client's photo from the door (17 Dec): about 50 to walk past the bed's foot to the stick-out wall: the frame 199 long (was 212)
 MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0, boxes=dict(w=60.0, d=40.0, h=25.0)),
               bedsides=[(203.5, 243.5), (409.5, 449.5)],   # the photo's look about 50 wide, but 40 keeps the wardrobes 60 clear (the client; Measure); v72: centred on the wall past the alcove; V1.20 17.5 along with the wardrobes (60 clear of them); the king 150 × 200 in its pine frame
-              chest=dict(x=(107.5, 187.5), z=(454.4, 499.4), h=72.0), wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
+              chest=dict(x=(2.0, 54.0), z=(469.4, 499.4), h=110.0),   # N511 (client: "pine chest was a suggestion"): slim, left of the radiator
+              wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
               drawer_h=16.0, drawers=3, top_boxes=30.0),   # no BILLY (it blocked a wardrobe): only floor-free storage
               alcove=(0.0, 202.0), src="client (layout, the wardrobes' gap) + standard sizes (E) + ikea.com (KOMPLEMENT, BILLY)")
 # N410 (the client, 16 Dec 2026: "improve storage solutions in the bedroom and layout without removing wardrobe or bed ... keep current as
@@ -326,7 +327,7 @@ MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0
 BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame=3.0),
                  double=dict(rails=(166.0, 81.0)), tower=dict(drawers=6, shelves=(130.0, 152.0)),
                  tall=dict(h=74.0, drawers=5), float=dict(y=(42.0, 62.0), d=30.0, basket=dict(h=26.0, d=30.0)),
-                 under=dict(x=(52.0, 190.0), d=30.0), seat=dict(h=82.0, slat=2.0, gap=2.5), low=dict(x=(2.0, 56.0), h=110.0, drawers=5),   # N510: clear of the radiator
+                 under=dict(x=(55.0, 190.0), d=30.0), seat=dict(h=82.0, slat=2.0, gap=2.5), low=dict(y=82.0, d=25.0, t=3.0),   # N510, N511: clear of the radiator
                  shelf=dict(y=136.0, d=20.0, t=3.0, z=(262.0, 391.0)), cab=dict(y=(165.0, 205.0), d=33.0, n=3),
                  src="client (16 Dec 2026: storage and layouts as options) + ikea.com (PAX doors 49.5 × 201, KOMPLEMENT 16) + E")
 

@@ -55,9 +55,11 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["tall", "Taller pine", "Five drawers, 74 high, just under the sockets (E)", "#b98d55", [180, 320], ["kopt.bed1.sides.tall"]],
     ["float", "Wall-hung oak", "40 × 30 with a drawer, a basket under each (E)", "#b8844f", [90, 170], ["kopt.bed1.sides.float"]]] },
   113: { room: "master", name: "Under the window", plan: "now", c: [
-    ["now", "As now", "The pine chest, 80 wide", "#c8a06a", [0, 0], ["master.chest"]],
-    ["seat", "Radiator cover", "138 × 30 slatted oak over the radiator, its top a deep sill at 82; the heat out through the slats (E)", "#ebeae6", [150, 300], ["kopt.bed1.window.seat"]],
-    ["low", "Slim chest", "54 × 30 × 110, five drawers, in the corner left of the radiator; 60 to walk past the bed (E)", "#b98d55", [220, 380], ["kopt.bed1.window.low"]]] },
+    ["now", "Slim chest", "54 × 30 × 110 pine, left of the radiator; 60 to walk past the bed (E)", "#c8a06a", [0, 0], ["master.chest"]],
+    ["seat", "Radiator cover", "135 × 30 slatted oak over the radiator, a deep top at 82, heat out through the slats; slim chest kept (E)",
+      "#b8844f", [150, 280], ["master.chest", "kopt.bed1.window.seat"]],
+    ["low", "Deep oak sill", "135 × 25 oak at 82 on brackets, 12 over the radiator: plants and a lamp; slim chest kept (E)",
+      "#c9a06a", [40, 80], ["master.chest", "kopt.bed1.window.low"]]] },
   114: { room: "master", name: "Over the bed", plan: "now", c: [
     ["now", "As now", "The print", "#9b8b6e", [0, 0], ["master.print"]],
     ["shelf", "Oak shelf", "129 × 20 at 136 on black brackets, books and a box (E)", "#b8844f", [30, 70], ["kopt.bed1.over.shelf"]],

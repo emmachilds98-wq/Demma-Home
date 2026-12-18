@@ -100,8 +100,8 @@ sides = [s_ for s_ in MA["bedsides"] if s_[1] <= bd["z"][0] or s_[0] >= bd["z"][
 check("master: a bedside each side of the bed", len(sides) == 2 and MA["bedsides"][0][1] <= bd["z"][0] and MA["bedsides"][1][0] >= bd["z"][1],
       f"bed z {bd['z'][0]:.0f}–{bd['z'][1]:.0f}, bedsides {', '.join(f'{a_:.0f}–{b_:.0f}' for a_, b_ in MA['bedsides'])}")
 mw = next(p_ for p_ in D.OPENINGS if p_["id"] == "master_window")
-check("master: the chest under the window, below its sill", mw["x"][0] <= MA["chest"]["x"][0] and MA["chest"]["x"][1] <= mw["x"][1] and MA["chest"]["h"] < mw["sill"],
-      f"chest x {MA['chest']['x'][0]:.0f}–{MA['chest']['x'][1]:.0f}, {MA['chest']['h']:.0f} high; the window x {mw['x'][0]:.0f}–{mw['x'][1]:.0f}, sill {mw['sill']:.0f}")
+check("master: the chest beside the radiator (N511), clear of it", MA["chest"]["x"][1] <= D.RADIATORS["master"]["x"][0] - 4,
+      f"chest x {MA['chest']['x'][0]:.0f}–{MA['chest']['x'][1]:.0f}, the radiator from x {D.RADIATORS['master']['x'][0]:.0f}")
 mz0 = next(r["z0"] for r in Mo.rooms("first") if r["id"] == "master"); wf = mz0 + MA["wardrobes"]["d"]
 inway = [n for n, z in (("a bedside", MA["bedsides"][0][0]), ("the bed", bd["z"][0])) if z < wf + 60]
 check("master: 60 clear in front of the wardrobes (client: nothing blocks them)", not inway, ", ".join(inway) or f"the fronts at z {wf:.0f}, the nearest piece from {min(MA['bedsides'][0][0], bd['z'][0]):.0f}")
