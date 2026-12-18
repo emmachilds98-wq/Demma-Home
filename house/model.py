@@ -3998,11 +3998,16 @@ def bed1_screen(o):
     S = P["screen"]; xs, (za, zb), yt, r = S["x"], S["z"], y + S["top"], S["case_r"]
     o.item("kopt.bed1.screen.pull", "A pull-down projector screen", "master", src=P["src"], axis="z", measure=False)
     o.tube("rail_white", "z", za - 2, zb + 2, xs, yt, r, 12)                                   # the case
-    o.box("black", xs - 0.5, yt - S["drop"], za, xs + 0.1, yt - 1, zb)                          # the black drop
-    o.box("paper", xs - 0.5, yt - S["drop"] - S["w"], za, xs + 0.1, yt - S["drop"], zb)         # the fabric, pulled down
-    o.box("black", xs - 0.8, yt - S["drop"] - S["w"] - 1.5, za, xs + 0.4, yt - S["drop"] - S["w"], zb)   # the bar at its foot
+    # N535 (the client: "make it possible to pull down and put up"): the cloth rolls up into the case from its top, its bar riding up
+    # with it to just under the case (a part, so Edit's move or resize carries it); a tap's card pulls it down or rolls it up
+    yf = yt - S["drop"] - S["w"]
+    cloth = o.part("bed1_screen", (xs, yt - r, (za + zb) / 2), "roll", 0, label="The projector screen")
+    cloth.box("black", xs - 0.5, yt - S["drop"], za, xs + 0.1, yt - 1, zb)                      # the black drop
+    cloth.box("paper", xs - 0.5, yf, za, xs + 0.1, yt - S["drop"], zb)                          # the fabric, pulled down
+    bar = cloth.part("bed1_screen_bar", (xs, yf, (za + zb) / 2), "keep", 0)
+    bar.box("black", xs - 0.8, yf - 1.5, za, xs + 0.4, yf, zb)                                  # the bar at its foot
+    bar.box("black", xs - 0.3, yf - 14, zb - 6, xs + 0.1, yf - 1.5, zb - 5.5)                    # its pull cord
     zc = (za + zb) / 2
-    o.box("black", xs - 0.3, yt - S["drop"] - S["w"] - 14, zb - 6, xs + 0.1, yt - S["drop"] - S["w"] - 1.5, zb - 5.5)   # its pull cord
     Q = P["proj"]; zc0 = zc - Q["w"] / 2; zc1 = zc + Q["w"] / 2
     sh = P["shelf"]; (sa, sb) = sh["z"]; ys = y + sh["y"]
     o.item("kopt.bed1.proj.shelf", "A projector on a shelf over the bed", "master", src=P["src"], axis="z", measure=False)
