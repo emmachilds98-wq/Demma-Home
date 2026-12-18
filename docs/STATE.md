@@ -58,6 +58,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **The landing (N520, 18 Dec 2026):** the beer shelf runs the whole wall (293, floating, no brackets over the frames), 35 bottles; the mirror 65 × 150 or a 78 × 196 floor-to-ceiling HOVET; display boxes on the wall ahead.
 - **The landing's designs (N470, 17 Dec 2026):** Designs card `fin:landing:130` (first on the landing's card from the dock): the mirror
   (none · NISSEDAL 40 × 150 white or black on the right at the top), the wall ahead (peg rail and shelf · big print), up the stairs
   (gallery · picture ledges), over the stairwell (big print · three prints); bare walls the plan. The landing's pendant: Dunelm Phuket, olive (her photo).
