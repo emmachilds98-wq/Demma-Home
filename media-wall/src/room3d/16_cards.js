@@ -216,7 +216,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(bed2DesignOf(k) ? [btn("Designs", { actopen: "fin:bed2:120" })] : []),   // N450
       ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:140" })] : []),   // N464
       ...bed2Lift(k),
-      ...(/^(office[.](desk|pc2?)|kopt[.]ofridge[.].+)$/.test(k) ? [btn("Mini fridge", { actopen: "fin:bed3:107" })] : []),   // N405
+      ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
@@ -454,6 +454,7 @@ function placeAct() {
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
     fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, Math.round(sh * 0.5))); return; }
   fit(sh - 90 - top0);
+  if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
   act.classList.remove("beside", "onright");
   /* N146: beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */

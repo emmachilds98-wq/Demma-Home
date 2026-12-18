@@ -102,7 +102,7 @@ const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14,
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
-  rotabar: [["", "Up the ceiling"], ["90", "To the prints"], ["down", "Down"]] };
+  rotabar: [["", "Up the ceiling"], ["180", "Straight up"], ["90", "To the prints"], ["270", "To the far wall"], ["down", "Down"]] };   // N486: both sides
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -154,7 +154,7 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       fitPut(new THREE.CylinderGeometry(1.4 * M, 1.6 * M, 0.8 * M, 16), null, x, cy - 0.4, zz),   // N378: their ceiling cups and grips on the pole
       fitPut(new THREE.CylinderGeometry(0.5 * M, 0.5 * M, 1.4 * M, 8), null, x, py + O.dia / 2 + 0.6, zz));
     white.push(fitPut(new THREE.CylinderGeometry(0.3 * M, 0.3 * M, (cy - py) * M, 5), null, (x + L.pt[0]) / 2, (cy + py) / 2, L.pt[1]));   // the feed from the ceiling point
-    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x, py - 1, z0 + len * (i + 0.5) / 4), 30); }
+    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x - 6 * Math.sin(sg * Math.PI / 180), py - 6 * Math.cos(sg * Math.PI / 180), z0 + len * (i + 0.5) / 4), 30); }   // N486: the glow follows the aim
   fitLay(into, by, L.room);
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
@@ -624,14 +624,15 @@ const SLOTS = [
   { n: 104, name: "under the stairs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N480: the larder
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
-  { n: 111, to: 116, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
+  { n: 111, to: 119, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
   { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
     ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
-  { n: 130, to: 133, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
+  { n: 130, to: 134, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
     ups: (r, o, add) => { if (r === "landing") koptUps(add, "landing"); } },
   { n: 140, to: 142, name: "the hall's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N464
     ups: (r, o, add) => { if (r === "hall") koptUps(add, "hall"); } },
-  { n: 107, name: "the mini fridge", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(), ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];   // N405
+  { n: 107, to: 109, name: "the office's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(),   // N405, N485
+    ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
 const slotPlan = (k, room) => (slotOf(k, room) || {}).plan || null;
@@ -879,11 +880,11 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
   if (slot === 100 || slot === 102 || slot === 103 || slot === 104) return kitOptCard();   // N395: the kitchen's designs
-  if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
-  if (slot >= 110 && slot <= 116 && room === "master") return bedOptCard();   // N410: bedroom 1's
+  if (slot >= 107 && slot <= 109 && room === "bed3") return officeCard();   // N405: the office's mini fridge (N485: and storage)
+  if (slot >= 110 && slot <= 119 && room === "master") return bedOptCard();   // N410: bedroom 1's
   if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
   if (slot >= 140 && slot <= 142 && room === "hall") return bedOptCard("hall");   // N464: the hall's
-  if (slot >= 130 && slot <= 133 && room === "landing") return bedOptCard("landing");   // N470: the landing's
+  if (slot >= 130 && slot <= 134 && room === "landing") return bedOptCard("landing");   // N470: the landing's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",

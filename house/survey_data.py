@@ -618,6 +618,9 @@ PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64
               dict(id="wc", floor="lower", room="wc", x=384.0, z=-150.0, drop=125.0, src="client (where: their words and picture; the cord's length E)")]
 # the client: "the stairway switch is at the bottom of the stairs on the side wall on the left" (looking down the lower stairs to
 # the WC, their picture): on the party wall at the stairs' foot, 117 up as the others
+# N484: bedroom 2's switch on the landing: its frame meets the airing cupboard's (trim to 65.3), so the 8.5 plate sat 3.8 under the trim; on the
+# trim instead (z start, width), proud of it (the plate 0.9 off a 1.2 trim)
+SWITCH_ON_TRIM = {("bed2_door", "landing"): (58.7, 6.4)}
 SWITCHES_EXTRA = [dict(id="lower_stairs", floor="lower", room="lower_landing", axis="z", face=467.0, out=-1, pos=-52.0, src="client (where: their words; 117 up E)")]
 METERS = dict(electric=dict(w=28.0, h=50.0, d=18.0, y=115.0), gas=dict(w=26.0, h=36.0, d=16.0, y=25.0),   # to fit the 38-wide cupboard
               src="client (the electric box and the gas meter in it) + standard meter boxes (E)")
@@ -705,6 +708,15 @@ WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0),
                            over=dict(x=(306.0, 376.0), y=211.0, d=20.0, t=2.5), cup=dict(x=(306.0, 376.0), y=(208.0, 232.0), d=22.0),
                            ledges=dict(z=(115.0, 265.0), ys=(125.0, 165.0), d=10.0), slim=dict(z=(115.0, 265.0), y=(120.0, 180.0), d=15.0, n=3)),
                  src="client (17 Dec 2026: more wall storage ideas, as options) + ikea.com (METOD wall cabinet 60 × 37 × 60, SKÅDIS 76 × 56) + E")
+# N485 (the client, 18 Dec 2026: "make more custom furniture and storage solutions or find more that fit with my room shapes and small
+# spaces making sure we take account for space to walk and radiators etc"): the office (bedroom 3), options only. Under the cube shelves
+# on the side wall (x 264): two low units either side of the folding table, 20 deep (flush with the cubes over them), clear of the
+# bifold's fold (to z 312), the table's drop-down (z 346.5-426.5) and the radiator (x 319 on), 60 left to walk behind a seated chair
+# (its back about 25 behind its middle, E). Over the bifold: a shelf or a cupboard
+# between its head (204) and the ceiling (235). Made to fit (E).
+OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 485.0))), over=dict(x=(289.0, 365.0), y=211.0, d=20.0, t=2.5),
+                   cup=dict(x=(289.0, 365.0), y=(208.0, 232.0), d=22.0), walk=60.0, chair_back=25.0,
+                   src="client (18 Dec 2026: storage for small spaces, the walk and the radiators kept clear) + E (made to fit)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
@@ -717,7 +729,25 @@ LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)
                     ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
                     well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
                     well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
+                    # N481 (the client, 18 Dec 2026: "a shelf that can go above all the upstairs 3 doors together ... various beer and pale ale
+                    # bottles from UK"): on the landing face (x 282.7) over bedroom 2's, the airing cupboard's and bedroom 1's doors, edge to edge
+                    # (FIT_DOORS), its top 210 (the doors' frames end about 205; the ceiling is 235, a 330 ml bottle 22), 14 deep (the passage is 99)
+                    beer=dict(x=282.7, z=(-23.5, 225.5), y=210.0, d=14.0, t=2.5, n=26),
                     src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
+# N482 (the client, 18 Dec 2026: "a small projector pull down screen for the bedroom 1 that would go infront of any shelves etc opposite the
+# bed and the projector would be somewhere above the bed"): options only. The screen on the wall facing the bed's foot (x 251, MASTER bed x 0-199,
+# the shelves option 20 deep there), its case 24 off the wall so it hangs in front of them; 150 wide, 84 of fabric (16:9, a 68" diagonal) and an 8
+# black drop (E: a manual wall or ceiling pull-down, the listings' 70-84" sizes). The projector over the bed's head, its lens facing the screen:
+# on a 30 deep shelf on the head wall (throw ~2.0 m, 1.3:1) or hung 50 off the head wall on a drop (throw 1.8 m, 1.2:1), centred on the bed.
+# N483 (the client, 18 Dec 2026: "more custom furniture and storage ... fit my room shapes and small spaces, space to walk and radiators"; for
+# bedroom 1): wall-hung only, nothing on the floor, so the walking space stays. On the head wall (x 0): a shelf over each bedside (their z,
+# BED1 bedsides 203-243 and 409-449), 18 deep at 128 (clear of the bedsides' 74 and the lamps), or a high shelf for bags and boxes in the
+# gap by the wardrobes (z 146-200, 175 up, 18 deep: head height clear). No radiator is on that wall (E, as the plan).
+BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(147.0, 200.0), y=175.0, d=18.0, t=2.5),
+                  src="client (18 Dec 2026: small-space storage, room to walk) + E")
+PROJ_OPTS = dict(screen=dict(x=227.0, z=(251.0, 401.0), top=212.0, w=84.0, drop=8.0, case_r=3.2),
+                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=192.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=216.0, drop=14.0),
+                 src="client (18 Dec 2026: a pull-down screen and a projector over the bed) + E (a 68-inch 16:9 pull-down, a pocket projector's size)")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

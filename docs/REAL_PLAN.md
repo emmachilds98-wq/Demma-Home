@@ -189,7 +189,7 @@ wardrobe layout if wanted, keep current as default and add options to look at ot
 |---|---|---|---|---|
 | N410 | **Bedroom 1's Designs card.** Wardrobe doors (white hinged, mirror sliders); the insides (a double rail, a drawer tower); taller or wall-hung bedsides; a window seat or a long low chest under the window; an oak shelf or wall cupboards over the bed. Each a `kopt.bed1.*` piece, slots 110-114 | `model.py`, `survey_data.py`, `22_kitopts.js` | | Done: options on the Designs card, the plan as it is |
 
-## 48. Rooms in progress when usage ran out (16 Dec 2026)
+## 48. Rooms in progress when usage ran out (16 Dec 2026; all done by V5.104, see HANDOVER)
 These rows were being built in their own PRs when the session stopped; their full text is on those PRs' branches. Rebase each on
 `main`, finish, merge. `docs/HANDOVER.md` "Where we stopped" lists what shipped and what waits on Emma.
 
@@ -339,3 +339,32 @@ Emma, 18 Dec: "i see what youve done with the larder and think this is great but
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N480 | **Pull-outs under the stairs, an option.** Designs (kitchen card, slot 104): Shelves (as now, the plan) · Pull-outs under the stairs: the void under the lower flight (85 wide, its soffit 61 up at the larder's front to 207 at the back) opened as five pull-outs 80 deep, flush birch fronts stepped to the slope, the middle one shown out; the stair wall's shelves off with it. Look only (E, made to fit, £700–1,300) | `survey_data.py` `LARDER["under"]`, `model.py` `kitchen_stores`, `22_kitopts.js`, `23_finish.js`, `22_kitchen.js` | | Done |
+
+## 67. Beer shelf, projector screen, odd-space storage (18 Dec 2026)
+Emma, 18 Dec: "add a shelf that can go above all the upstairs 3 doors together and give it various beer and pale ale bottles from UK. add a small projector pull down screen for the bedroom 1 that would go infront of any shelves etc opposite the bed and the projector would be somewhere above the bed but we will explore options or give some if easy. make more custom furniture and storage solutions or find more that fit with my room shapes and small spaces making sure we take account for space to walk and radiators"; "the bathroom has the same stick out wall covering pipes as the living room, so downstairs bathroom on the back left. larger sink is right side and smaller on the left". She asked for these, so the frozen-furniture rule does not apply to them. All are options (nothing the plan), on Designs cards. The WC's pipe box is N478 and the kitchen's larger-right, smaller-left sink is already in (`LARDER`/kitchen `sink`, 18 Dec): checked, nothing new. The draggable menus are another thread's.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N481 | **A beer shelf over the three landing doors.** Landing Designs card (slot 134): nothing (plan) · one long oak shelf over bedroom 2's, the airing cupboard's and bedroom 1's doors together, UK beer and pale ale bottles on it (Hobgoblin, Doom Bar, Tribute, Old Speckled Hen, London Pride, Punk IPA, Neck Oil, Camden Hells, Landlord, Spitfire, Bishops Finger, Greene King IPA), a few on their sides | `survey_data.py` `LANDING_OPTS["beer"]`, `model.py`, `22_kitopts.js`, `23_finish.js` | | Done |
+| N482 | **A pull-down projector screen in bedroom 1, and where the projector goes.** Bedroom 1's card (slots 117 screen, 118 projector): screen: none (plan) · a 150 wide pull-down on the wall opposite the bed, hung in front of any shelves, drawn half pulled; projector: none · on a shelf over the bed's head · hung from the ceiling over the bed · on the headboard wall at the bed's foot... options only | `survey_data.py` `PROJ_OPTS`, `model.py`, `22_kitopts.js`, `23_finish.js` | her screen and throw | Done: the screen 150 × 84 on the facing wall in front of the shelves; the projector on a shelf over the head or hung 40 off the head wall |
+| N483 | **More small-space storage as options** that keep the walking space and clear the radiators: the WC's over-toilet shelf and a slim pole-wall cupboard beside the pipe box; others if room in budget | `survey_data.py`, `model.py`, `22_kitopts.js` | her answer: bedroom 1, bathroom left as it is | Done: bedroom 1 (slot 119): a shelf over each bedside, or a high shelf by the wardrobes, wall-hung on the head wall |
+
+## 69. The office's small spaces (18 Dec 2026)
+Emma, 18 Dec: "make more custom furniture and storage solutions or find more that fit with my room shapes and small spaces making sure we take account for space to walk and radiators etc". Bedroom 1 got its own in N483 and the bathroom stays as it is, so this round is the office (bedroom 3), the room with no storage options yet.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N485 | **The office's Designs card gets storage** (slots 108-109, `kopt.office.*`, `OFFICE_OPTS`): under the cubes (nothing · two low push-to-open oak cupboards · two low open shelves with boxes), 60 high and 20 deep either side of the folding table, so 60 stays to walk behind a seated chair, clear of the bifold's fold, the table's drop and the radiator (a check proves it); over the door (nothing · an oak shelf at 211 · a white cupboard 208 to 232). The card is now "Office: designs" with the mini fridge. Look only (E, made to fit) | `survey_data.py`, `model.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js` | | Done |
+
+## 68. The landing's door frames clipping (18 Dec 2026)
+Emma, 18 Dec: "bathroom and bedroom 2 walls and doorway are overlapping and bugged" (a picture from the landing looking into bedroom 2's door: doubled frame edges, speckled strips, a fuzzy edge by the light switch). No layout change.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N484 | **Frames without overlap, the switch clear of the trim.** Every door's architrave legs ran up through the head board, so each top corner (6.8 × 6.8) drew two woodwork faces in one plane (bedroom 2's, the bathroom's, the airing cupboard's, all of them): the legs now stop where the head starts. Bedroom 2's switch on the landing sat 3.8 under the airing cupboard's trim (frames meet, no wall between): it is now on the trim, proud 0.9, 6.4 wide | `model.py` (`_door_face`, `switches`), `survey_data.py` (`SWITCH_ON_TRIM`) | | Done |
+Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N485 | **Menus drag out of the way.** On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
+| N486 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR 510) |

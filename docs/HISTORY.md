@@ -115,3 +115,8 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.104** (18 Dec 2026): The kitchen's Designs: a 50 cm electric cooker (no gas needed); with your raised oven, the hob as induction or gas in the gap or induction beside it; extractor hoods over the cooker
 - **V6** (18 Dec 2026): Version 6: the garden a bit shorter, the bin cupboard doors plain wood with a metal handle, the landing's draws limit
 - **V6.01** (18 Dec 2026): Handover: where we stopped at V6.00, parked rows and her answers closed
+- **V6.02** (18 Dec 2026): the landing's door frames no longer overlap and bedroom 2's switch sits on the trim
+- **V6.03** (18 Dec 2026): a beer shelf over the three landing doors, a pull-down projector screen and projector options, and shelves by the bed in bedroom 1
+- **V6.04** (18 Dec 2026): Menus drag out of the way
+- **V6.05** (18 Dec 2026): the hall's light bar can aim up, down or at either side
+- **V6.06** (18 Dec 2026): storage for the office's small spaces: low cupboards or open shelves under the cubes and a shelf or cupboard over the door, the walk and the radiator kept clear
