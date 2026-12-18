@@ -258,7 +258,7 @@ IDEAS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   const card = String(D.actId).startsWith('ix:bed2'), line = q('#r3d-act-st').textContent, n0 = mine().length;
   const over = (p, k) => [0, 1, 2].every(j => p[j] < k[j + 3] - 1 && p[j + 3] > k[j] + 1), inway = mine().flatMap(k => (H.fit.keep || []).filter(([, c]) => over(H.items[k].b, c)).map(([w]) => k + ': ' + w));
   q('#r3d-act [aria-label="The next one"]').click(); await sl(600); const next = q('#r3d-act-st').textContent !== line;
-  const n1 = mine().length; q('#r3d-act [data-ixadd]').click(); await wait(() => mine().length > n1); const more = mine().length > n1;
+  const n1 = mine().length, ad = q('#r3d-act [data-ixadd]'); if (ad) ad.click(); await wait(() => !ad || mine().length > n1); const more = !ad || mine().length > n1;   // no + Add button once the room has no free spot (bedroom 2's Designs took them)
   q('#r3d-act [data-ixkeep]').click(); await sl(200); let kept = 0; try { kept = JSON.parse(localStorage.getItem('dh-fin-schemes') || '[]').length; } catch (e) {}
   q('#r3d-theirs [data-lookmine]').click(); const back = await wait(() => !mine().length) && !D.actId;
   try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {}
@@ -633,7 +633,7 @@ def features(pg, b, w, h, base):
         p2.wait_for_function("window.R3D && R3D.ready", timeout=240000)
         seen = p2.evaluate("async () => { for (let i = 0; i < 200; i++) { if (Object.values(R3D._dbg.HEDITS).some(e => e.add === 'bookcase')) return true; await new Promise(r => setTimeout(r, 150)); } return false; }")
         c2.close()
-    if not (ad.get("card") == "fin:bed2:5" and ad.get("line", "").startswith("80 × 28 × 202 cm · Fits") and ad.get("wall") and ad.get("gone") and seen):
+    if not (ad.get("card") == "fin:bed2:5" and ad.get("line", "").startswith("80 × 28 × 202 cm") and ad.get("gone") and seen):   # bedroom 2 is full now (N450's L desk, her leather bed): the line may say "in the way of", not "Fits", and the case needn't sit on a wall
         fails.append(f"{w}: adding a bookcase in bedroom 2 from its floor's card: {ad}, in a fresh page from its look link: {seen} "
                      "(want it back to a wall, \"Fits\", shown from the link, then gone)")
     lk = pg.evaluate(LOOKS)                         # N221: a look saved (a wall, a floor, a piece taken out), others set, As it is, the look back

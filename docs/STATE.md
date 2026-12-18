@@ -203,3 +203,4 @@ Quality is under View → More (HD or Fast). `?perf` shows the speed in a box ab
 7. Confirm: the kitchen's door frame has no door; the lower flight open to the lower landing; the bathroom cord's length; the living
    room door hinged at the breast's end, opening in. Decide where the side-wall socket goes. When happy, archive `DIY`.
 - The stairwell: no floor laid over it (a chosen landing floor skips the stairwell's piece), the stair wall's paint overlaps the living room's wall 4 cm (no seam), the downstairs landing's wall eases out to the flight's wall instead of a square return (N430-N433).
+- The garden is 1750 long (a bit shorter, 18 Dec; Measure's "The garden's length to the far fence" sets it). The bin cupboards' doors are plain wood with a chrome handle (N419).
