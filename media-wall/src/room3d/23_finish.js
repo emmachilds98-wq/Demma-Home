@@ -64,6 +64,7 @@ function histSeen() {   // the house's edits rows changed: a step, unless Undo, 
 function histPill() {
   const p = document.getElementById("r3d-hist"); undoBtn(); if (!p) return;
   p.querySelector("[data-hist=undo]").disabled = !UNDO_H.past.length; p.querySelector("[data-hist=redo]").disabled = !UNDO_H.future.length;
+  const dk = document.querySelector(".r3d-dock")?.getBoundingClientRect(); if (dk?.width) p.style.setProperty("--dockr", dk.right + "px");   // N502: beside the dock on a computer
   p.hidden = !UNDO_H.past.length && !UNDO_H.future.length; clearTimeout(UNDO_H.t); UNDO_H.t = setTimeout(() => { p.hidden = true; }, 8000);
 }
 addEventListener("demma-rows", e => { if (e.detail === "edits" && DS()) histSeen(); });

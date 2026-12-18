@@ -541,6 +541,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 @media (max-width: 599px) { .r3d-theirs { top: 118px; } }
 .r3d-theirs.r3d-hist { top: auto; left: auto; right: 16px; transform: none; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px); padding: 6px; }   /* N263: Undo · Redo after a change, over the dock's right end */
 .r3d-hist button:disabled { opacity: .45; cursor: default; }   /* under the floors, clear of the stick and the toasts (at the foot on a phone) */
+@media (min-width: 900px) { .r3d-theirs.r3d-hist { right: auto; left: calc(var(--dockr, 70vw) + 12px); bottom: 26px; } }   /* N502: on a computer beside the dock (its right end, set when the pill shows), clear of the cards and panels over it and the peg */
 @media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist, body:has(.r3d-toast.act:not([hidden])) #r3d-hist { top: 128px; bottom: auto; right: 8px; } }   /* N492: a card open on a phone: Undo · Redo move up under the pills (the card no longer has its own Undo) */
 .r3d-nudge { display: inline-flex; gap: 2px; } .r3d-nudge button { min-width: 36px; padding-left: 0; padding-right: 0; }
 .r3d-nudge[hidden] { display: none; }
