@@ -53,7 +53,9 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
 # 16 Dec 2026: "width is great but it seems too long right now the back of the garden is probably infront of where the trees are
 # now by 30cm": the far fence 30 in front of the nearest tree's trunk (the conifer, 1900 out), so the trees stand just past it (was
 # 25 m, the client's 24 Oct guess). Everything else follows it: the fences, the ground, the walk, Measure's row.
-GARDEN_DEPTH = 1870.0
+# 18 Dec 2026, the client: "just shorten the garden a bit for now or give me ability to adjust and eyeball it": 120 shorter (was 1870);
+# Measure's row "The garden's length to the far fence" sets it (E until she measures).
+GARDEN_DEPTH = 1750.0
 
 # the back garden's ground, from the back photo, the summer photo from the dormer and the view photos (E, sized against the
 # house's openings and the garden's width; x as the house's: the east fence at -12, the west at 479). Looking out, from the west fence:
