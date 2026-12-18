@@ -192,6 +192,8 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id.startsWith("fin:")) { const c = finCard(id), [, rm, sl] = id.split(":");   // a wall's or a ceiling's colours (23_finish.js)
     if (c && sl === "5" && DS() && TAPAT && R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living") c[2].unshift(btn("Add a piece here", { hadd: rm }), btn("Your own piece", { hownadd: rm }));   // N7: from the catalogue; N219: hers
     const outs = sl === "5" ? roomOuts(rm) : []; if (c && outs.length) c[2].splice(1, 0, btn(`Taken out (${outs.length})`, { actopen: "hout:" + rm }));   // N149: what's out of the room, to put back
+    if (c && typeof HERE_DESIGNS !== "undefined" && HERE_DESIGNS[rm] === id && DS()) {   // N506: one place to add or swap (Ideas, Add a piece in Designs)
+      const sh = designShops(rm); c[4] = c[4] ? c[4].replace(/<\/div>\s*$/, sh + "</div>") : `<div class="r3d-fin">${sh}</div>`; }
     if (c) c[2].push(...upsBtn(rm));   // N23: the room's changes (N68: after the card's own buttons)
     return c; }
   if (id.startsWith("hout:")) { const rm = id.slice(5), outs = roomOuts(rm); if (!outs.length) return null;   // N149: a room's taken-out pieces, a tap each to put back

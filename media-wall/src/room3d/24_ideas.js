@@ -112,7 +112,7 @@ function ixMadeSetup(room) {
 const heArr = v => [v.item, v.field, v.value, ...(v.field === "add" ? [v.room, v.x, v.z, v.y] : [])];
 function ixShow(room, i) {   // set-up i over hers: her colours, edits and pieces, the room's storage ideas and the set-up's pieces its own
   const s = IX.L[i], r = H3R(room); if (!s) return; IX.i = i;
-  if (!ASIDE) lookAside(s.n); if (!ASIDE || !ASIDE.real) return; ASIDE.ix = room; ASIDE.plan = false; ASIDE.title = `Ideas: ${s.n}`;
+  if (!ASIDE) lookAside(s.n); if (!ASIDE || !ASIDE.real) return; ASIDE.ix = room; ASIDE.plan = false; ASIDE.title = `Set-up: ${s.n}`;   // N506: Ideas folded into Designs
   S.fin = JSON.parse(JSON.stringify(JSON.parse(ASIDE.s).fin || {}));
   const o = S.fin[room] = S.fin[room] || {}, v = Object.entries(s.ideas).map(([id, k]) => k ? `${id}:${k}` : id).join(",");
   if (v) o[28] = v; else delete o[28];
@@ -153,7 +153,7 @@ function ixNow(room) {   // what the set-up shown has in the room now: its piece
 function ixCard(room) {   // "Records wall · 4 pieces · £320–480": ‹ ›, Keep this, a chip a set-up and + Add storage
   if (!ixOn() || ASIDE.ix !== room || !IX.L) return null; const s = IX.L[IX.i], t = ixNow(room), nx = ixAddWhat(room);
   const line = `${s.n} · ${t.n ? `${t.n} piece${t.n === 1 ? "" : "s"}${t.hi ? " · " + upRange(t.lo, t.hi) : ""}` : "as planned"}`;
-  return [`Ideas · ${roomName(room)}`, line, [...hcNav(room, IX.i, "ixset"), btn("Keep this", { ixkeep: room }, true), btn("Back to mine", { lookmine: "1" })], null,
+  return [`Set-ups · ${roomName(room)}`, line, [...hcNav(room, IX.i, "ixset"), btn("Keep this", { ixkeep: room }, true), btn("Back to mine", { lookmine: "1" })], null,
     // N284: one element (renderAct puts in the tray's first and removes .r3d-fin): the why inside it, or the chips and + Add storage were lost
     `<div class="r3d-fin">` + (s.why ? `<p class="r3d-ixwhy"><b>${s.why}.</b>${ixNotes(s).map(t => `<span>${t}</span>`).join("")}</p>` : "")
     + `<div class="r3d-finsc" role="group" aria-label="Set-ups">${IX.L.map((q, j) => `<button type="button" data-ixset="${room}:${j}" aria-pressed="${j === IX.i}">${q.n}</button>`).join("")}`
