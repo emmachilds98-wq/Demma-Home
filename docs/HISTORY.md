@@ -139,3 +139,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.23** (18 Dec 2026): The checks press the floating Undo
 - **V6.24** (18 Dec 2026): A finer finish for the floating UI
 - **V6.25** (18 Dec 2026): Fewer draws: the back-bar's bottles as one
+- **V6.26** (18 Dec 2026): Drag any piece with the mouse
