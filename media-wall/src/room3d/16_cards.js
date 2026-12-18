@@ -452,7 +452,7 @@ function placeAct() {
   for (const el of document.querySelectorAll(".brand, .r3d-gear, .hnav, .r3d-mini")) { const r = el.getBoundingClientRect(); if (r.height && r.top - sr.top < sh / 3) top0 = Math.max(top0, r.bottom - sr.top + 8); }
   const fit = room => { if (act.offsetHeight > room) { const cs = getComputedStyle(act); act.style.maxHeight = Math.max(160, room - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) + "px"; act.style.overflowY = "auto"; } };
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
-    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, Math.round(sh * 0.5))); return; }
+    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, act.classList.contains("low") ? 150 : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
   fit(sh - 90 - top0);
   if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
@@ -493,20 +493,26 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
   act.addEventListener("touchmove", e => { if (!sw0) return; sw0.dy = e.touches[0].clientY - sw0.y;
     if (sw0.dy > 8) { act.style.transform = `translateY(${sw0.dy}px)`; act.style.transition = "none"; } }, { passive: true });
   const end = () => { if (!sw0) return; const dy = sw0.dy; sw0 = null; act.style.transition = ""; act.style.transform = "";
-    if (dy < -40 && !act.classList.contains("full")) { act.classList.add("full"); placeAct(); }   // N285: up, the whole card
-    else if (dy > 70 && act.classList.contains("full") && !actMoreOpen) { act.classList.remove("full"); placeAct(); }   // down, back to its peek
+    const c = act.classList;   // N497: three heights, low · half · full; up a step, down a step, down from low closes
+    if (dy < -40 && c.contains("low")) { c.remove("low"); placeAct(); }
+    else if (dy < -40 && !c.contains("full")) { c.add("full"); placeAct(); }   // N285: up, the whole card
+    else if (dy > 70 && c.contains("full") && !actMoreOpen) { c.remove("full"); placeAct(); }   // down, back to its peek
+    else if (dy > 70 && !c.contains("low") && !actMoreOpen) { c.add("low"); placeAct(); }
     else if (dy > 70) closeAct(); };
+  act.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low, so the change shows above it
+    if (!matchMedia("(max-width: 899px)").matches || !e.target.closest(".r3d-fin button")) return;
+    setTimeout(() => { if (act.hidden) return; act.classList.remove("full"); act.classList.add("low"); placeAct(); }); });
   act.addEventListener("touchend", end); act.addEventListener("touchcancel", end); }
 let actMoreOpen = false;
 function openAct(id, xy) {
   if (popId) closePop(); clearAim();
-  if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full"); }   // a new card opens folded (N285: at its peek)
+  if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full", "low"); }   // a new card opens folded (N285: at its peek)
   GS.actId = id; actXY = xy; act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
   if (!act.hidden) { const f = qs("#r3d-acts button"); if (f) f.focus({ preventScroll: true }); }
 }
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
 let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
-function closeAct() { GS.actId = null; root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full"); } clearAim(); clearSel(); }
+function closeAct() { GS.actId = null; root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
 if (act) {
   act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap
     // a mouse's too (a double-click's second click pressed the card's button under it: the bed's "See it from above", a floor's colour)
