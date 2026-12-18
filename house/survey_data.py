@@ -720,7 +720,25 @@ LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)
                     ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
                     well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
                     well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
+                    # N481 (the client, 18 Dec 2026: "a shelf that can go above all the upstairs 3 doors together ... various beer and pale ale
+                    # bottles from UK"): on the landing face (x 282.7) over bedroom 2's, the airing cupboard's and bedroom 1's doors, edge to edge
+                    # (FIT_DOORS), its top 210 (the doors' frames end about 205; the ceiling is 235, a 330 ml bottle 22), 14 deep (the passage is 99)
+                    beer=dict(x=282.7, z=(-23.5, 225.5), y=210.0, d=14.0, t=2.5, n=26),
                     src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
+# N482 (the client, 18 Dec 2026: "a small projector pull down screen for the bedroom 1 that would go infront of any shelves etc opposite the
+# bed and the projector would be somewhere above the bed"): options only. The screen on the wall facing the bed's foot (x 251, MASTER bed x 0-199,
+# the shelves option 20 deep there), its case 24 off the wall so it hangs in front of them; 150 wide, 84 of fabric (16:9, a 68" diagonal) and an 8
+# black drop (E: a manual wall or ceiling pull-down, the listings' 70-84" sizes). The projector over the bed's head, its lens facing the screen:
+# on a 30 deep shelf on the head wall (throw ~2.0 m, 1.3:1) or hung 50 off the head wall on a drop (throw 1.8 m, 1.2:1), centred on the bed.
+# N483 (the client, 18 Dec 2026: "more custom furniture and storage ... fit my room shapes and small spaces, space to walk and radiators"; for
+# bedroom 1): wall-hung only, nothing on the floor, so the walking space stays. On the head wall (x 0): a shelf over each bedside (their z,
+# BED1 bedsides 203-243 and 409-449), 18 deep at 128 (clear of the bedsides' 74 and the lamps), or a high shelf for bags and boxes in the
+# gap by the wardrobes (z 146-200, 175 up, 18 deep: head height clear). No radiator is on that wall (E, as the plan).
+BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(147.0, 200.0), y=175.0, d=18.0, t=2.5),
+                  src="client (18 Dec 2026: small-space storage, room to walk) + E")
+PROJ_OPTS = dict(screen=dict(x=227.0, z=(251.0, 401.0), top=212.0, w=84.0, drop=8.0, case_r=3.2),
+                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=192.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=216.0, drop=14.0),
+                 src="client (18 Dec 2026: a pull-down screen and a projector over the bed) + E (a 68-inch 16:9 pull-down, a pocket projector's size)")
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

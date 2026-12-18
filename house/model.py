@@ -3800,6 +3800,77 @@ def landing(o):
 
 
 
+# N481: UK beer and pale ale, a bottle each (glass, label): the shelf over the landing's three doors
+BEERS = [("btl_brown", "pnt_red"), ("btl_brown", "pnt_navy"), ("btl_amber", "pnt_tan"), ("btl_brown", "pnt_tan"), ("btl_green", "pnt_navy"),
+         ("btl_brown", "black"), ("btl_green", "pnt_green"), ("btl_amber", "paper"), ("btl_brown", "pnt_green"), ("btl_amber", "pnt_navy"),
+         ("btl_brown", "pnt_red"), ("btl_green", "pnt_tan")]
+
+
+def landing_beer(o):
+    """N481 (the client, 18 Dec 2026): an oak shelf over bedroom 2's, the airing cupboard's and bedroom 1's doors with UK beer and pale ale
+    on it, one piece `kopt.landing.beer.shelf`, hidden by the page till picked (22_kitopts.js). survey_data.LANDING_OPTS["beer"]."""
+    B, y = D.LANDING_OPTS["beer"], FLOOR_Y["first"]
+    xw, (za, zb), yt, d, t = B["x"], B["z"], y + B["y"], B["d"], B["t"]
+    o.item("kopt.landing.beer.shelf", "A beer shelf over the three doors", "landing", kind="decor", src=D.LANDING_OPTS["src"] + " (N481)", data=("LANDING_OPTS", "beer"), axis="z", measure=False)
+    o.box("oak", xw, yt - t, za, xw + d, yt, zb)
+    for bz in (za + 8, (za * 2 + zb) / 3, (za + zb * 2) / 3, zb - 10):                          # four black brackets
+        o.box("black", xw, yt - t - 13, bz, xw + 1.5, yt - t, bz + 2)
+        o.box("black", xw, yt - t - 1.5, bz, xw + d - 3, yt - t, bz + 2)
+    n, gap = B["n"], (zb - za - 8) / B["n"]
+    for i in range(n):
+        g, lab = BEERS[(i * 5) % len(BEERS)]; k = 0.93 + 0.035 * ((i * 7) % 3)               # a mix of heights and brands, not a pattern
+        z = za + 4 + gap * (i + 0.5); x = xw + d / 2 + (1.2 if i % 2 else -1.2)
+        o.lathe(g, x, yt, z, [(0, 0), (2.9, 0), (3.2, 0.6), (3.2, 13 * k), (2.4, 16.5 * k), (1.3, 19.5 * k), (1.3, 22 * k), (1.55, 22 * k), (1.55, 22.8 * k), (0, 22.8 * k)])
+        o.lathe(lab, x, yt + 4.5, z, [(0, 0), (3.26, 0), (3.26, 7.5 * k), (0, 7.5 * k)])
+
+
+def bed1_small(o):
+    """N483 (the client, 18 Dec 2026): bedroom 1's small-space storage, wall-hung on the head wall (x 0), pieces `kopt.bed1.small.*`, hidden
+    till picked (22_kitopts.js). survey_data.BED1_SMALL."""
+    Q, y, src = D.BED1_SMALL, FLOOR_Y["first"], D.BED1_SMALL["src"]
+    s_ = Q["over_sides"]
+    o.item("kopt.bed1.small.sides", "A shelf over each bedside", "master", src=src, axis="x", measure=False)
+    for za, zb in s_["z"]:
+        _shelf_x(o, 0.0, 1, y + s_["y"], za, zb, s_["d"], s_["t"], brackets=False)
+        _books_on_x(o, 0.0, 1, y + s_["y"], za + 3, 6)
+    h_ = Q["high"]; za, zb = h_["z"]
+    o.item("kopt.bed1.small.high", "A high shelf for bags and boxes", "master", src=src, axis="x", measure=False)
+    _shelf_x(o, 0.0, 1, y + h_["y"], za, zb, h_["d"], h_["t"])
+    _boxes_on_x(o, 0.0, 1, y + h_["y"], za, zb, h_["d"], ("storebox", "rattan"))
+
+
+def bed1_screen(o):
+    """N482 (the client, 18 Dec 2026): bedroom 1's pull-down projector screen on the wall facing the bed, in front of any shelves, and the
+    projector over the bed's head (a shelf, or hung on a drop), each its own piece `kopt.bed1.screen.*`, `kopt.bed1.proj.*`.
+    survey_data.PROJ_OPTS."""
+    P, y = D.PROJ_OPTS, FLOOR_Y["first"]
+    S = P["screen"]; xs, (za, zb), yt, r = S["x"], S["z"], y + S["top"], S["case_r"]
+    o.item("kopt.bed1.screen.pull", "A pull-down projector screen", "master", src=P["src"], axis="x", measure=False)
+    o.tube("rail_white", "z", za - 2, zb + 2, xs, yt, r, 12)                                   # the case
+    o.box("black", xs - 0.5, yt - S["drop"], za, xs + 0.1, yt - 1, zb)                          # the black drop
+    o.box("paper", xs - 0.5, yt - S["drop"] - S["w"], za, xs + 0.1, yt - S["drop"], zb)         # the fabric, pulled down
+    o.box("black", xs - 0.8, yt - S["drop"] - S["w"] - 1.5, za, xs + 0.4, yt - S["drop"] - S["w"], zb)   # the bar at its foot
+    zc = (za + zb) / 2
+    o.box("black", xs - 0.3, yt - S["drop"] - S["w"] - 14, zb - 6, xs + 0.1, yt - S["drop"] - S["w"] - 1.5, zb - 5.5)   # its pull cord
+    Q = P["proj"]; zc0 = zc - Q["w"] / 2; zc1 = zc + Q["w"] / 2
+    sh = P["shelf"]; (sa, sb) = sh["z"]; ys = y + sh["y"]
+    o.item("kopt.bed1.proj.shelf", "A projector on a shelf over the bed", "master", src=P["src"], axis="x", measure=False)
+    o.box("oak", sh["x"], ys - sh["t"], sa, sh["x"] + sh["d"], ys, sb)
+    for bz in (sa + 6, sb - 8):
+        o.box("black", sh["x"], ys - sh["t"] - 12, bz, sh["x"] + 1.5, ys - sh["t"], bz + 2)
+        o.box("black", sh["x"], ys - sh["t"] - 1.5, bz, sh["x"] + sh["d"] - 4, ys - sh["t"], bz + 2)
+    px = sh["x"] + 5
+    o.box("pc_white", px, ys, zc0, px + Q["d"], ys + Q["h"], zc1)
+    o.box("black", px + Q["d"], ys + 2.5, zc - 3.5, px + Q["d"] + 1.2, ys + 7.5, zc + 3.5)      # the lens, towards the screen
+    H = P["hang"]; hx, hy = H["x"], y + H["y"]
+    o.item("kopt.bed1.proj.hang", "A projector hung over the bed", "master", src=P["src"], axis="x", measure=False)
+    o.tube("black", "y", hy + Q["h"], y + CEIL, hx + Q["d"] / 2, zc, 1.1, 8)                  # the drop pole to the ceiling
+    o.box("black", hx + Q["d"] / 2 - 6, y + CEIL - 1.0, zc - 6, hx + Q["d"] / 2 + 6, y + CEIL, zc + 6)   # its ceiling plate
+    o.box("black", hx + Q["d"] / 2 - 5, hy + Q["h"], zc - 5, hx + Q["d"] / 2 + 5, hy + Q["h"] + 1.2, zc + 5)
+    o.box("pc_white", hx, hy, zc0, hx + Q["d"], hy + Q["h"], zc1)
+    o.box("black", hx + Q["d"], hy + 2.5, zc - 3.5, hx + Q["d"] + 1.2, hy + 7.5, zc + 3.5)
+
+
 def landing_options(o):
     """N470 (the client, 17 Dec 2026): the top floor's landing and stair walls designed, each choice its own piece `kopt.landing.*`,
     hidden by the page till picked (22_kitopts.js), the bare walls staying the plan. survey_data.LANDING_OPTS."""
@@ -4037,7 +4108,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
@@ -4075,6 +4146,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "pegboard": ("#f4f4f2", 0.6), "ivy": ("#2f5a2b", 0.8), "blind": ("#4a4d52", 0.9), "blind_cloth": ("#4a4d52", 0.9), "books": ("#8a3b2e", 0.8), "jar": ("#d9a441", 0.4), "pot": ("#e8e3d8", 0.5),
     "carpet_grey": ("#6f6f73", 1.0), "red_gloss": ("#c8201e", 0.15), "red_back": ("#9d1714", 0.4), "cat": ("#bdbcb8", 1.0), "sisal": ("#cdb88f", 0.9),
     # N276: the shops' woven and painted pieces in textured finishes (rattan: the hessian photo's weave; pnt_*: painted timber, joinery's grain tinted)
+    "btl_brown": ("#4a2a12", 0.12), "btl_green": ("#2e5a30", 0.12), "btl_amber": ("#b8741f", 0.12),   # N481: the beer bottles' glass
     "rattan": ("#cdb88f", 0.85), "pnt_green": ("#3c5a3a", 0.45), "pnt_beige": ("#d9cfb8", 0.45), "pnt_grey": ("#6c7072", 0.45), "pnt_red": ("#b25a43", 0.45), "pnt_navy": ("#2c3b63", 0.45), "pnt_tan": ("#b8873d", 0.45),
     "pink": ("#e8607a", 0.8), "bathmat": ("#1c1c1e", 0.97), "pine": ("#c99a55", 0.55), "pine_dark": ("#7a5a30", 0.6), "knob": ("#7a5a30", 0.45), "shoe_black": ("#1b1b1d", 0.45), "shoe_white": ("#ecebe6", 0.5), "shoe_tan": ("#8a5a34", 0.55), "shoe_grey": ("#6b6e73", 0.75), "canvas": ("#d6cdb9", 0.95), "bar_lit": ("#fff4e6", 0.3), "newel": ("#f4f3ef", 0.35), "rail_white": ("#f4f3ef", 0.35), "handle_black": ("#151517", 0.4), "bin_white": ("#f1f1ef", 0.3), "paper": ("#f7f6f2", 0.9), "monitor_back": ("#202124", 0.45), "mouse": ("#1a1a1c", 0.35), "key_dark": ("#2b2c30", 0.55), "key_pink": ("#f6cddb", 0.5),
     "book0": ("#7a2f2f", 0.8), "book1": ("#2f4a6b", 0.8), "book2": ("#d9cfb8", 0.85), "book3": ("#3c5a3a", 0.8), "book4": ("#1f1f22", 0.7), "book5": ("#b8873d", 0.8), "wardrobe": ("#f2f1ec", 0.35), "duvet": ("#efede8", 0.95), "leather": ("#1f1d1d", 0.45), "check": ("#7d7e86", 0.95),
