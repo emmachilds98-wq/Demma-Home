@@ -154,3 +154,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.37** (18 Dec 2026): Designs and Ideas in one place
 - **V6.38** (18 Dec 2026): The stairwell one shade from both ends: no bright square on the stair wall, the left wall no longer changes colour as you walk up
 - **V6.39** (18 Dec 2026): Every change for a room in one place: its Designs card
+- **V6.40** (18 Dec 2026): The site check follows Designs (main green again)
+- **V6.40** (18 Dec 2026): The site check follows Designs (main green again)

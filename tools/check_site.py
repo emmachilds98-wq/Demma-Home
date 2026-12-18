@@ -156,10 +156,14 @@ SWAP = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   const added = await wait(() => D.PICK.first.some(p => p.id === 'add.check'));
   await Promise.all(Object.entries(ds.rows('edits')).filter(([, v]) => v && /^(master[.]chest|add[.]check)$/.test(v.item)).map(([k]) => ds.del('edits', k)));
   const gone = await wait(() => !D.PICK.first.some(p => p.id === 'add.check') && !D.HEDITS['master.chest']);
-  if (D.actId) q('#r3d-act .x').click();
-  D.openAct('fin:bed2:120'); await sl(600); q('#r3d-act [data-finplant="snake"]').click();   // N5: the room's plant, from its Designs (N551)
+  if (D.actId) { q('#r3d-act .x').click(); await sl(300); }
+  const pl = s => q('#r3d-act [data-finplant="' + s + '"]');   // N5: the room's plant, from its Designs (N551)
+  for (let i = 0; i < 3 && !pl('snake'); i++) { D.openAct('fin:bed2:120'); await sl(600); await wait(() => pl('snake')); }
+  if (!pl('snake')) return { swapped, added, gone, err: 'no plant in Designs', card: D.actId, h: (q('#r3d-act-h') || {}).textContent };
+  await sl(600); pl('snake').click();   // a fresh button: the card draws again just after it opens
   const planted = await wait(() => D.PICK.first.some(p => p.id === 'plant.bed2')) && JSON.stringify(R3D.finishes().bed2 || {}).includes('snake');
   q('#r3d-act [data-finplant=""]').click(); const unplanted = await wait(() => !D.PICK.first.some(p => p.id === 'plant.bed2'));
+  D.openAct('fin:bed2:5'); await wait(() => q('#r3d-act [data-finf="oak"]'));   // the floor's own card (Designs no longer holds floors, N552)
   const fl = () => [q('#r3d-act-h').textContent, ((JSON.parse(localStorage.getItem('mw18-3d') || '{}').fin || {}).bed2 || {})[5]];   // N209: the floor's card, and what's kept
   const f0 = fl(); q('#r3d-act [data-finf="oak"]').click(); await sl(300); const f1 = fl(); q('#r3d-act [data-finf="plan"]').click(); await sl(300); const f2 = fl();
   const floor = [f0[0], f0[1], f1[0], f1[1], f2[1]].join('|'); if (D.actId) q('#r3d-act .x').click();
