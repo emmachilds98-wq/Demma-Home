@@ -150,3 +150,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.34** (18 Dec 2026): Bathroom corner: bedroom 2's door now starts right at the bathroom wall, no stub or floating switch
 - **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
 - **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
+- **V6.36** (18 Dec 2026): Your plans: save and name your whole build plan, tap to switch between them
