@@ -149,3 +149,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.33** (18 Dec 2026): bedroom 1 under the window: a slim chest beside the radiator, and a radiator cover or deep sill over it
 - **V6.34** (18 Dec 2026): Bathroom corner: bedroom 2's door now starts right at the bathroom wall, no stub or floating switch
 - **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
+- **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
