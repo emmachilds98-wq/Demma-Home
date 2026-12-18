@@ -2003,6 +2003,48 @@ def office_fridges(o, O, y0, W, d):
         o.box("steel", x0 - 1.2, yb + f["h"] * 0.35, zb - 3.5, x0, yb + f["h"] * 0.75, zb - 2.3)       # the handle at the free edge
 
 
+def office_options(o):
+    """N485 (the client, 18 Dec 2026: storage that fits the small spaces, the walk and the radiators kept clear): the office's options
+    (survey_data.OFFICE_OPTS), each its own piece `kopt.office.<group>.<choice>`, hidden by the page till picked (22_kitopts.js slots
+    108-109). Under the cubes: two low push-to-open oak cupboards, or two low open shelves with boxes, either side of the folding table; over the
+    bifold: an oak shelf with boxes, or a white cupboard. Nothing is the plan."""
+    P, y, src = D.OFFICE_OPTS, FLOOR_Y["first"], D.OFFICE_OPTS["src"]
+    L = P["low"]; xw, d, h = L["x"], L["d"], L["h"]
+    o.item("kopt.office.low.cup", "Low oak cupboards under the cubes", "bed3", src=src, axis="z", measure=False)
+    for za, zb in L["z"]:
+        o.box("oak", xw, y + 6, za, xw + d - 1.8, y + h, zb)                                     # the carcass on a plinth
+        o.box("black", xw, y, za + 1, xw + d - 4, y + 6, zb - 1)
+        o.box("oak", xw, y + h, za - 0.5, xw + d + 0.5, y + h + 2, zb + 0.5)                     # the top, a ledge for a plant or a lamp
+        n = 1 if zb - za < 40 else 2; dw = (zb - za) / n
+        for i in range(n):
+            a, b = za + i * dw + 0.2, za + (i + 1) * dw - 0.2
+            o.box("oak", xw + d - 1.8, y + 6.3, a, xw + d, y + h - 0.3, b)                       # a door, push to open (no handle in the walk)
+    o.item("kopt.office.low.open", "Low open shelves with boxes under the cubes", "bed3", src=src, axis="z", measure=False)
+    for za, zb in L["z"]:
+        o.box("oak", xw, y, za, xw + d, y + 2, zb)                                               # bottom, middle and top boards
+        o.box("oak", xw, y + h / 2 - 1, za, xw + d, y + h / 2 + 1, zb)
+        o.box("oak", xw, y + h, za, xw + d, y + h + 2, zb)
+        for zz in (za, zb - 2):
+            o.box("oak", xw, y, zz, xw + d, y + h, zz + 2)                                       # the sides
+        mats = ("storebox",) if zb - za < 40 else ("rattan", "storebox")
+        _boxes_on_x(o, xw, 1, y + 2, za + 1, zb - 1, d, mats)
+        _boxes_on_x(o, xw, 1, y + h / 2 + 1, za + 1, zb - 1, d, tuple(reversed(mats)))
+    V = P["over"]; xa, xb = V["x"]
+    zw = next(r["z0"] for r in rooms("first") if r["id"] == "bed3")
+    o.item("kopt.office.door.shelf", "An oak shelf over the office door", "bed3", src=src, axis="x", measure=False)
+    o.box("oak", xa, y + V["y"], zw, xb, y + V["y"] + V["t"], zw + V["d"])
+    bw = (xb - xa - 12) / 3
+    for i, m in enumerate(("storebox", "rattan", "storebox")):
+        o.box(m, xa + 3 + i * (bw + 3), y + V["y"] + V["t"], zw + 2, xa + 3 + i * (bw + 3) + bw, y + V["y"] + V["t"] + (16 if m == "rattan" else 19), zw + V["d"] - 2)
+    C = P["cup"]; xa, xb = C["x"]; ya, yb = y + C["y"][0], y + C["y"][1]
+    o.item("kopt.office.door.cup", "A cupboard over the office door", "bed3", src=src, axis="x", measure=False)
+    o.box("wardrobe", xa, ya, zw, xb, yb, zw + C["d"] - 1.8)
+    xm = (xa + xb) / 2
+    for a, b in ((xa, xm - 0.15), (xm + 0.15, xb)):
+        o.box("wardrobe", a + 0.15, ya + 0.2, zw + C["d"] - 1.8, b - 0.15, yb - 0.2, zw + C["d"])
+        o.box("chrome", (a + b) / 2 - 6, ya + 2.5, zw + C["d"], (a + b) / 2 + 6, ya + 3.5, zw + C["d"] + 2.4)
+
+
 def keyboard(o, base, key, x0, x1, z0, z1, y):
     """V2.17 (REAL_PLAN R4): a keyboard as itself: a low case and its rows of keys (E: 19 mm keys, 5 rows, a wider space bar)."""
     o.box(base, x0, y, z0, x1, y + 1.6, z1)
@@ -4112,7 +4154,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
+            steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
