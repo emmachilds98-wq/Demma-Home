@@ -415,3 +415,11 @@ motion) of V6.21 at phone and PC size; the old style kept (CLAUDE.md), nothing m
 |---|---|---|---|---|
 | N503 | **A finer finish.** One soft, ink-tinted lift with a hairline edge for everything floating on the 3D (the pills, dock, panels, menus: was a heavy black drop that smudged on grass and vanished in dark rooms); the dock solid cream; a press you can feel (buttons 96 %, dock and swatches 92 %); hover lifts only with a mouse (a phone kept them after a tap); the dashed lines plain; a More row a 44 px line with a turning chevron (was "+ More"); headings a touch tighter, prices in even figures, captions wrap evenly; Be there's label readable. One block at the end of `page.css` | `page.css` | | Done |
 | N504 | **Cards and Designs easier to read** (Emma, 18 Dec: "review and upgrade how we use the app ... better looking as well as easier to use"). From a review of V6.25 at phone and PC size: a Designs card's group names (Cooking, Breakfast bar …) now bold ink with space above, the line saying what's chosen muted under its row (they looked the same, so the card read as one list); swatch names wrap between words (were broken mid-word: "Ch arcoal boar d") with a little more width; More's "▾" the same turning chevron as the panels'; a phone's first-time tips under the top pills (they sat over Be there and the walking stick) | `page.css` | | Done |
+
+## 73. Drag any piece with the mouse (18 Dec 2026)
+
+Emma, 18 Dec: "all items should be able to be clicked and dragged with the mouse to adjust placement also".
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N507 | **Click and drag any piece with the mouse.** On a PC a press on a piece and a drag moves it at once (no hold, no card, no Edit): the house's pieces (N403's drag, snapping to a wall within 15 cm) and the living room's own (the plant and vinyl stands, the lamp, added pieces). A click without moving still opens its card; a drag off the pieces still looks round; a finger still holds a moment first | `08_house_edits.js`, `13_edit_room.js` | | Done |

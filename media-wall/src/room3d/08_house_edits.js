@@ -246,6 +246,7 @@ canvas.addEventListener("pointerdown", e => {
   if (hdrag || S.edit || MEAS.on || GS.tween || e.button > 0 || !e.isPrimary || !DS()) return;
   const pk = pickItem(e); if (!pk || !pk.startsWith("hitem:")) return;
   const id = pk.slice(6), it = HIT(id); if (!it || it.idea || ixMine(id)) return;
+  if (e.pointerType === "mouse") { if (hdragStart(e, id, e.pointerId)) hdrag.lazy = true; return; }   // N507: a mouse drags at once; a click without moving still opens its card
   const d = { x: e.clientX, y: e.clientY, pid: e.pointerId, pointerType: e.pointerType, clientX: e.clientX, clientY: e.clientY };
   hhold = { pid: e.pointerId, x: e.clientX, y: e.clientY, t: setTimeout(() => {
     const H = hhold; hhold = null; if (!H || hdrag || !hdragStart(d, id, H.pid)) return;
@@ -261,8 +262,10 @@ addEventListener("pointermove", e => {   // first in line: while a piece is lift
 addEventListener("pointerdown", e => { if (hhold && e.pointerId !== hhold.pid) { clearTimeout(hhold.t); hhold = null; } }, true);   // a second finger: a pinch
 function hdragMove(e) {
   const D = hdrag; if (!D) return;
-  if (!D.moved && Math.hypot(e.clientX - D.x, e.clientY - D.y) < 4) return;
-  const f = hfloorAt(e, D.b0[1] * M); if (!f) return; D.moved = true;
+  if (!D.moved && Math.hypot(e.clientX - D.x, e.clientY - D.y) < (D.lazy ? 6 : 4)) return;
+  const f = hfloorAt(e, D.b0[1] * M); if (!f) return;
+  if (D.lazy && !D.moved) { D.held = true; selOf(D.id); try { canvas.setPointerCapture(D.pid); } catch (err) { /* gone */ } }   // N507: lifted once it moves
+  D.moved = true;
   const it = HIT(D.id), ko = 2 - D.k, d = [0, 0, 0]; d[D.k] = (D.k === 2 ? f.z - D.f.z : f.x - D.f.x); if (!it.op) d[ko] = (ko === 2 ? f.z - D.f.z : f.x - D.f.x);
   const r = H3R(it.r), b = D.b0.slice(); b[0] += d[0]; b[3] += d[0]; b[2] += d[2]; b[5] += d[2];
   if (r && !it.op) { const snap = (lo, hi, r0, r1) => Math.abs(lo - r0) < 15 ? r0 - lo : Math.abs(r1 - hi) < 15 ? r1 - hi : 0;   // against its room's wall within 15 cm
