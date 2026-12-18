@@ -116,3 +116,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6** (18 Dec 2026): Version 6: the garden a bit shorter, the bin cupboard doors plain wood with a metal handle, the landing's draws limit
 - **V6.01** (18 Dec 2026): Handover: where we stopped at V6.00, parked rows and her answers closed
 - **V6.02** (18 Dec 2026): the landing's door frames no longer overlap and bedroom 2's switch sits on the trim
+- **V6.03** (18 Dec 2026): a beer shelf over the three landing doors, a pull-down projector screen and projector options, and shelves by the bed in bedroom 1
