@@ -499,9 +499,9 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
     else if (dy > 70 && c.contains("full") && !actMoreOpen) { c.remove("full"); placeAct(); }   // down, back to its peek
     else if (dy > 70 && !c.contains("low") && !actMoreOpen) { c.add("low"); placeAct(); }
     else if (dy > 70) closeAct(); };
-  act.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low, so the change shows above it
-    if (!matchMedia("(max-width: 899px)").matches || !e.target.closest(".r3d-fin button")) return;
-    setTimeout(() => { if (act.hidden) return; act.classList.remove("full"); act.classList.add("low"); placeAct(); }); });
+  document.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low; N502: in capture, before the cards' router stops it
+    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fin button")) return;
+    setTimeout(() => { if (act.hidden) return; act.classList.remove("full"); act.classList.add("low"); placeAct(); }); }, true);
   act.addEventListener("touchend", end); act.addEventListener("touchcancel", end); }
 let actMoreOpen = false;
 function openAct(id, xy) {
