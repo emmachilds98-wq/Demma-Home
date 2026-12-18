@@ -17,6 +17,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["oak", "Oak slats", "Oak box to the ceiling, slatted front that lifts off; the maker's service gaps kept (Alpha E-Tec Plus manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "A housing in the units' gloss, a lift-off front (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
     ["chalk", "Chalkboard", "MDF in chalkboard paint like the cubby's doors, a lift-off front", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
+  104: { name: "Under the stairs", plan: "now", c: [   // N480: the larder's stair wall
+    ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
+    ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
+      "#c9a06a", [700, 1300], ["kopt.larder.pull"]]] },
   107: { name: "Mini fridge", room: "bed3", card: 107, plan: "none", c: [   // N405: between the two seats (survey_data.OFFICE fridges)
     ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
     ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],

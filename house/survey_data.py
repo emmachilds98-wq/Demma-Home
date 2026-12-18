@@ -220,6 +220,12 @@ KITCHEN["options"] = dict(
 LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
               back=dict(d=30.0, levels=(100.0, 136.0, 172.0)), high=dict(z=(115.0, 228.0), d=25.0, h=200.0),
               cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 and 17 Dec 2026: designed, clear of the doorway) + E (standard pantry shelving)")
+# N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): the
+# void under the lower flight (x 382-467, its soffit 61 up at the larder's front to 207 at the back) opened from the larder as five
+# pull-outs 80 deep on full-extension runners, birch ply fronts flush with the stair wall, each 3 under the soffit at its low end. E:
+# made to fit, as under-stairs pull-out joinery is (runners 750 to 800 long, 70 to 100 kg)
+LARDER["under"] = dict(z=((81.5, 114.5), (115.0, 151.0), (151.5, 187.5), (188.0, 224.0), (224.5, 260.5)), d=80.0, clear=3.0, shown=2, shown_out=40.0,
+                       src="client (18 Dec 2026: the under-stairs space, a separate design) + E (made-to-fit pull-outs, full-extension runners)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set

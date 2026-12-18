@@ -322,3 +322,10 @@ Emma, 17 Dec: "id also like more wall storage ideas in bedroom 2, bedroom 1, and
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N464 | **Wall storage on the Designs cards, nothing the plan.** Bedroom 2: side wall (a high oak shelf at 198 past the slope · three METOD wall cupboards), over the radiator (a SKÅDIS pegboard · two oak shelves). Bedroom 1: facing the bed (two oak shelves · a peg rail with a shelf, shallow: 39 to the bed's foot), over the door (an oak shelf · a cupboard). The hall gets a Designs card (`fin:hall:140`): over the bench (shelf and coat hooks · a wall cabinet), over the living room door (a shelf · a cupboard), the corridor wall past the door's swing (picture ledges · a slim cabinet). Slots 115-116, 123-124, 140-142; `kopt.bed1.facing/door.*`, `kopt.bed2.side/rad.*`, `kopt.hall.*` | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | | Done |
+
+## 66. The space under the stairs, from the larder (18 Dec 2026)
+Emma, 18 Dec: "i see what youve done with the larder and think this is great but is there anyway we can utilise the under stair space, happy to have another seperate design"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N480 | **Pull-outs under the stairs, an option.** Designs (kitchen card, slot 104): Shelves (as now, the plan) · Pull-outs under the stairs: the void under the lower flight (85 wide, its soffit 61 up at the larder's front to 207 at the back) opened as five pull-outs 80 deep, flush birch fronts stepped to the slope, the middle one shown out; the stair wall's shelves off with it. Look only (E, made to fit, £700–1,300) | `survey_data.py` `LARDER["under"]`, `model.py` `kitchen_stores`, `22_kitopts.js`, `23_finish.js`, `22_kitchen.js` | | Done |
