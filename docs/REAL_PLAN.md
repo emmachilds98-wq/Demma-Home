@@ -464,3 +464,4 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
+| N555 | **Bedroom 2's radiator moves off the landing wall.** It sat beside bedroom 2's open door (the overlap she saw); now on the wall shared with bedroom 1, 60 wide at x 201–261, next to the bed (clear of the chair-bed, the slat panels and the plan's bed option) | `survey_data.py` (RADIATORS), `model.py`, `measure.py` | | Done |

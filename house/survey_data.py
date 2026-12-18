@@ -807,7 +807,10 @@ GARAGE = dict(desk=dict(len=223.0, ret=100.0, d=60.0, h=74.0, t=2.5, z0=46.0, sr
 # runs along x or z; each a Measure row (house/measure.py)
 RADIATORS = dict(master=dict(axis="x", x=(62.5, 182.5), y=(10.0, 70.0)),     # 17 Dec, the client: "under the window"; their photos the same day:
                  # a 1200 × 600 panel (E, standard), centred under the window, about 17 short of the reveal each side
-                 bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
+                 # 18 Dec 2026, the client: "that radiator goes next to the bed on the wall between bedroom 1 and 2": off the landing's wall (clear of
+                 # bedroom 2's door), on the shared wall z 79.5 past the chair-bed (ends x 180) and the slat panels (end x 200), the plan's
+                 # 51-off-the-wall bed option too (ends x 195); 60 wide (E)
+                 bed2=dict(axis="x", x=(201.0, 261.0), y=(15.0, 65.0)),
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
