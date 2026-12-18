@@ -137,3 +137,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.21** (18 Dec 2026): A phone's pick drops the sheet low; a computer's Undo · Redo beside the dock
 - **V6.22** (18 Dec 2026): The phone's first-visit budget 7 MB, every photo kept
 - **V6.23** (18 Dec 2026): The checks press the floating Undo
+- **V6.24** (18 Dec 2026): A finer finish for the floating UI
