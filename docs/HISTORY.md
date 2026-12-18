@@ -123,3 +123,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.07** (18 Dec 2026): A plan to make the app easier to use on phone and computer
 - **V6.08** (18 Dec 2026): larder and cupboard: doors shut until tapped, oak-nosed shelves and a warm strip
 - **V6.09** (18 Dec 2026): The open button on the dock is plain to see
+- **V6.10** (18 Dec 2026): Handover rewritten for V6.07
