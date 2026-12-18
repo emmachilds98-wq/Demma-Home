@@ -160,3 +160,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.42** (18 Dec 2026): Bathroom: the wall behind the bath and the wall by the sink tiled to the ceiling
 - **V6.43** (18 Dec 2026): Bedroom 2's door: the cupboard wall on the frame, one switch inside right of it
 - **V6.44** (18 Dec 2026): Bedroom 2's radiator next to the bed, off the landing wall
+- **V6.45** (18 Dec 2026): The air vent boxing a plain rectangle, one run through bedroom 2 and the bathroom

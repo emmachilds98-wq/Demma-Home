@@ -97,6 +97,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **The bathroom door and vent (N475, N476, 17 Dec):** the front wall 2.2 back, the door stops on the bath's end at about 76°; a 40 wide vent box (E) across the bathroom at the dormer's front, on through bedroom 2, full-height ceiling either side.
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.
 - **Bedroom radiators (17 Dec):** the office's centred under its window. The master's from the client's photos (17 Dec): a 1200 × 600 panel centred under the window, 17 short of it each side.
+- **The air vent boxing (N556, 18 Dec):** a plain rectangle, 40 wide, straight sides, one run through bedroom 2 and the bathroom (E).
 - **Bedroom 2's radiator (N555, 18 Dec):** a 60 wide panel on the wall shared with bedroom 1 (x 201–261, 15 up), beside the bed; not on the landing wall by the door (E: width; where: the client).
 - **Bedroom 2's door (N558, 18 Dec):** the boiler cupboard face meets the frame (z 50.3); one switch, inside, right of the frame (none on the landing trim).
 - **Bathroom tiles (N557, 18 Dec):** the wall behind the bath and the wall by the sink tiled to the ceiling (up the slope, under the vent).

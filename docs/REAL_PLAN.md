@@ -487,6 +487,9 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 | N554 | **The site check follows Designs.** The features check opens bedroom 2's Designs card, waits for it to finish drawing before it picks the plant, then opens the floor's own card for the floor step (V6.39 turned main's features check red) | `tools/check_site.py` | | Done |
 | N557 | **Bathroom tiles to the ceiling.** The wall behind the bath tiled all the way up (was 200 of 235). The wall by the sink tiled too, up the slope and under the vent to the ceiling | `survey_data.py` (BATH tiles), `model.py` | | Done |
 | N555 | **Bedroom 2's radiator moves off the landing wall.** It sat beside bedroom 2's open door (the overlap she saw); now on the wall shared with bedroom 1, 60 wide at x 201–261, next to the bed (clear of the chair-bed, the slat panels and the plan's bed option) | `survey_data.py` (RADIATORS), `model.py`, `measure.py` | | Done |
+| N556 | **The air vent's boxing is a rectangle.** Straight sides (the splay gone) and one run from bedroom 2 over the landing wall through the bathroom, no break between them | `model.py` (`vent_box`), `survey_data.py` (VENT) | | Done |
+
+
 
 
 
