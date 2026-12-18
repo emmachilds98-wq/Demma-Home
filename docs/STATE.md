@@ -58,6 +58,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Her two lamps (N380, 12 Dec 2026):** the wooden walking-figure lamp (master bedroom, by the window) and the gold RPG-7 lava lamp
   (bedroom 2, in the corner beside the guitars), catalogue lamps put in once a device as added pieces (`LAMPS_AT`, `lampsOnce` in `08_house_catalogue.js`).
   Tap one: Move or resize, Change piece, Take it out, Undo; Add a piece here → Lamps puts one in any room. Their shade and lava glow; no light of their own.
+- **Mirror glass (N551, 18 Dec 2026):** the painted sheen on every mirror without a live room probe is a soft room reflection (warm light, a pale window, a darker floor, vignette, bevel edge) instead of a grey ramp. Texture only; no new shader or map.
 - **The landing (N520, 18 Dec 2026):** the beer shelf runs the whole wall (293, floating, no brackets over the frames), 35 bottles; the mirror 65 × 150 or a 78 × 196 floor-to-ceiling HOVET; display boxes on the wall ahead.
 - **The landing's designs (N470, 17 Dec 2026):** Designs card `fin:landing:130` (first on the landing's card from the dock): the mirror
   (none · NISSEDAL 40 × 150 white or black on the right at the top), the wall ahead (peg rail and shelf · big print), up the stairs
@@ -97,6 +98,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.
 - **Bedroom radiators (17 Dec):** the office's centred under its window. The master's from the client's photos (17 Dec): a 1200 × 600 panel centred under the window, 17 short of it each side.
 - **Bedroom 2's radiator (N555, 18 Dec):** a 60 wide panel on the wall shared with bedroom 1 (x 201–261, 15 up), beside the bed; not on the landing wall by the door (E: width; where: the client).
+- **Bedroom 2's door (N558, 18 Dec):** the boiler cupboard face meets the frame (z 50.3); one switch, inside, right of the frame (none on the landing trim).
+- **Bathroom tiles (N557, 18 Dec):** the wall behind the bath and the wall by the sink tiled to the ceiling (up the slope, under the vent).
 - **The master from the client's photos (17 Dec):** the window 163 wide, 40 from the left wall and 47 from the stick-out wall, sill 90, head 215; the bed's frame 199 long, about 50 to walk past its foot. The stick-out by the door kept (19 out, 42 past the door frame): the photos agree within a few cm.
 - **The hall's plan (N385, 13 Dec):** the house's pine boards restored, the CorDuo cable spots (5 cups), Shaker panelling to 120 on the garage-side wall in French Gray (F&B 18), School House White (F&B 291) elsewhere; a made-to-fit shoe bench (oak top, baskets) with the peg rail over it, IKEA BISSA by the front door, a round black mirror over the radiator and its shelf, three black-framed prints down the stair box. The tapestry and the shoe racks gone. The landing and stairs keep their grey carpet.
 - The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
