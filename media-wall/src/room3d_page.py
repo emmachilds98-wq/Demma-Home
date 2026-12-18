@@ -232,7 +232,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
 }
 body.r3d-dragging, body.r3d-dragging * { cursor: grabbing !important; user-select: none; }
 @media (min-width: 900px) {
-  .r3d-panel { left: auto; right: 16px; top: 16px; bottom: auto; transform: none; width: min(420px, 38vw); max-height: calc(100dvh - 200px); }   /* V3.27: as tall as it needs */
+  .r3d-panel { left: auto; right: 16px; top: auto; bottom: 96px; transform: none; width: min(420px, 38vw); max-height: calc(100dvh - 250px); }   /* N495: by the dock that opened it, under the view's pills (they no longer move) */
 }
 @media (max-width: 899px) {
   .r3d-dock { left: 8px; right: 8px; transform: none; bottom: max(8px, env(safe-area-inset-bottom)); justify-content: center; padding: 6px 4px 4px; border-radius: var(--r-xl); }
@@ -411,7 +411,6 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home { display: none; }   /* the house: Out
 .r3d .r3d-mini .r3d-minib .ms { font-size: var(--fs-xl); }
 .r3d.nogl .r3d-mini, .r3d.editing .r3d-mini { display: none; }
 .r3d.touring .r3d-mini { visibility: hidden; }
-@media (min-width: 900px) { .r3d.tools-open .r3d-mini { right: calc(min(420px, 38vw) + 32px); max-width: calc(100vw - min(420px, 38vw) - 48px); } }
 @media (max-width: 899px) { .r3d-mini { top: max(64px, calc(env(safe-area-inset-top) + 52px)); right: 12px; }
   .r3d .r3d-mini .r3d-minib { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }   /* N494: 44 px, a finger's size */
   .r3d .r3d-mini .r3d-minib .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
@@ -500,7 +499,6 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 /* N293: on a phone the view pills fill the top row (N285), so Back to my plan sits under them, not behind them */
 @media (max-width: 899px) { .r3d-back { top: max(124px, calc(env(safe-area-inset-top) + 112px)); }
   body:has(.r3d-mini > #r3d-hrooms:not([hidden])) .r3d-back { top: max(170px, calc(env(safe-area-inset-top) + 158px)); } }
-@media (min-width: 900px) { .r3d-panel { top: 80px; } }   /* v39: under Plan · Build · Buy */
 .r3d-find .seg { flex-wrap: nowrap; } .r3d-find input { flex: 1; min-width: 0; min-height: 44px; border: 1.5px solid #e1d6c2; border-radius: var(--r-pill); padding: 0 16px; font: 500 16px Figtree, system-ui, sans-serif; background: #fff; color: var(--ink); }
 .r3d-mysc { display: inline-flex; } .r3d-mysc button:first-child { border-radius: var(--r-pill) 0 0 999px !important; } .r3d-myx { border-radius: 0 999px 999px 0 !important; padding: 0 12px !important; }
 .r3d.measuring canvas { cursor: crosshair; }
@@ -529,7 +527,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 .r3d-finsc button { text-wrap: balance; }
 .r3d-toast { pointer-events: none; }
 .r3d-keysb { display: none; } @media (hover: hover) and (pointer: fine) { .r3d .r3d-keysb { display: inline-flex; } }   /* N266: the keys, on a computer (N285: in Settings) */
-.r3d-toast.tips { white-space: normal; max-width: min(560px, calc(100vw - 32px)); } .r3d-toast .tip { display: inline-block; margin: 2px 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); }
+.r3d-toast.tips { white-space: normal; max-width: min(560px, calc(100vw - 32px)); } @media (min-width: 900px) { .r3d-toast.tips { top: 124px; } }   /* N495: the first-time tips under the view's pills, not over them */ .r3d-toast .tip { display: inline-block; margin: 2px 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); }
 .r3d-toast.act { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; }   /* V3.75: Put back on it */
 .r3d-toast.act[hidden] { display: none; }
 .r3d-toast button, .r3d-theirs button { font: 600 14px Fredoka, system-ui, sans-serif; background: var(--cream); color: var(--ink); border: 0; border-radius: var(--r-pill); padding: 8px 14px; min-height: 44px; cursor: pointer; }
