@@ -179,9 +179,14 @@ function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its ro
 }
 function koptPlan(r = "kitchen") { return koptOf(r).every(n => koptNow(+n) === KOPT()[n].plan); }
 function koptSay(r = "kitchen") { return koptOf(r).map(n => koptNow(+n) === KOPT()[n].plan ? "" : koptPick(+n)[1].toLowerCase()).filter(Boolean).join(", "); }
+const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
+  [/drawer|pull-out|box|basket/, "inventory_2"], [/shel|ledge/, "shelves"], [/cupboard|cabinet|wardrobe|door/, "door_sliding"], [/light|lamp/, "light"],
+  [/table|desk|bar\b/, "table_restaurant"], [/bed|sofa/, "bed"], [/fridge|oven|cooker|hob|hood|sink/, "kitchen"]];
+const koptIcon = (sw, t) => {   // N499: a swatch shows what it is, an icon on its colour
+  const m = KOPT_IC.find(([re]) => re.test(t.toLowerCase())); return m ? sw.replace("<i></i>", `<i><span class="ms" aria-hidden="true">${m[1]}</span></i>`) : sw; };
 function koptTrays(r = "kitchen") {   // a tray a group on the Designs card, the picked one's line under it
   return koptOf(r).map(n => { const G = KOPT()[n], p = koptPick(+n);
-    return finTray(G.name, G.c.map(([k, t, , c]) => finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k)).join(""))
+    return finTray(G.name, G.c.map(([k, t, , c]) => koptIcon(finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k), t)).join(""))
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
 const KOPT_CARDS = ["fin:kitchen:100", "fin:master:110", "fin:bed3:107", "fin:bed2:120", "fin:landing:130", "fin:hall:140"];   // N464

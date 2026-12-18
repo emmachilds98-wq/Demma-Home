@@ -103,6 +103,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-fintray .sw { flex: 0 0 auto; display: grid; justify-items: center; gap: 3px; width: 58px; padding: 0; border: 0; background: none; font: 500 11px Figtree, system-ui, sans-serif; color: #2a2723; cursor: pointer; }
 .r3d-fintray .sw i, .r3d-fintray .sw.any input { width: 40px; height: 40px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); display: block; }
 .r3d-fintray .sw[aria-pressed="true"] i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2a2723; }
+.r3d-fintray .sw i:has(.ms) { display: grid; place-items: center; } .r3d-fintray .sw i .ms { font-size: 21px; color: rgba(30,26,22,.62); }   /* N499 */
 .r3d-fintray .sw span { max-width: 58px; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
 .r3d-fintray .sw.any input { padding: 0; border: 0; -webkit-appearance: none; appearance: none; background: conic-gradient(#e66, #ee6, #6e6, #6ee, #66e, #e6e, #e66); cursor: pointer; }
 .r3d-fintray .sw.pic i { display: grid; place-items: center; background: #efe7d8; } .r3d-fintray .sw.pic input { position: absolute; width: 1px; height: 1px; opacity: 0; }

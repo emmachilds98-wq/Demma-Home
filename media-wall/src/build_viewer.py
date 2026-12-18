@@ -897,7 +897,8 @@ def page(site=False):
 # name in the page, its markup and its scripts alike, and the ones a script swaps in by name (ICONS_SET)
 ICON_CSS = "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,500,1,0"
 ICONS_SET = ("add", "check", "close", "construction", "how_to_vote", "label", "label_off", "menu", "pause", "play_arrow", "shopping_bag",
-             "tune", "visibility", "visibility_off")
+             "tune", "visibility", "visibility_off", "remove", "sports_bar", "tv", "checkroom", "inventory_2", "shelves", "door_sliding", "light",
+             "table_restaurant", "bed", "kitchen")   # N499: the Designs swatches' icons (22_kitopts.js KOPT_IC)
 
 
 def icon_names(html_):
