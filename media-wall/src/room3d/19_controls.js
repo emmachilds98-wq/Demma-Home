@@ -96,14 +96,15 @@ function wholeRoom() {
   setView(R.HOUSE ? "house" : "room"); qs("#r3d-home")?.classList.remove("lost");
 }
 /* v68, the client: the lift-up bed: Lift the bed raises the ottoman's lid from the foot on its struts (the four boxes inside), again lowers it */
-function liftBed(on) {
-  const P = HPARTS.bed_lift; if (!P) return;
+function liftBed(on, k = "bed_lift") {   // N450: bedroom 2's leather bed too (bed2_lift_door, bed2_lift_wall)
+  const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
   if (GS.actId === "hbed") renderAct();                             // the card follows (where the lid is going)
 }
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
-  if (P.axis === "y") P.g.rotation.y = -t * P.angle * Math.PI / 180; else P.g.rotation.z = -t * P.angle * Math.PI / 180;
+  const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
+  if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
   for (const K of P.kids || []) partPose(K, t);
 }
@@ -165,8 +166,8 @@ function setRmode(m, quiet) {
     planes.push(P(0, -1, 0, top));                                                    // the ceiling and everything over it off
     if (GS.RMODE === "alone") planes.push(P(1, 0, 0, x1 + g), P(-1, 0, 0, -(x0 - g)), P(0, 1, 0, -(fy - 30)), P(0, 0, 1, -(z0 - g)), P(0, 0, -1, z1 + g)); }
   RPLANES = planes;
-  for (const m_ of Object.values(HMATS || {})) houseClip(m_, planes, false);   // union: outside any plane goes (V2.64: padded to 6, the same shaders)
-  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // and the ceilings' shade   // the roof's tiles off too (its low eaves lay over the bathroom's corner from above); v82 the ceilings and slopes below the cut (the bathroom's dormer ceiling)
+  for (const m_ of Object.values(HMATS || {})) houseClip(m_, planes, false);   // union: outside any plane goes (padded to 6, the same shaders)
+  for (const k of ["tile", "ceiling", "shade_ceil"]) if (HMATS && HMATS[k]) HMATS[k].visible = !rr;   // and the ceilings' shade   // the roof's tiles off too (its low eaves lay over the bathroom's corner from above); the ceilings and slopes below the cut (the bathroom's dormer ceiling)
   hidMode.forEach(o => o.visible = true); hidMode = []; applyFloors();
   if (rr && (GS.RMODE === "alone" || rr[4] < 0)) scene.children.forEach(o => { if (o !== houseG && o !== lightRig && !o.isLight && o !== (sun && sun.target) && o.visible) { o.visible = false; hidMode.push(o); } });
   if (rr && GS.RMODE === "alone") { const fk = { "-260": "lower", "0": "ground", "260": "first" }[String(rr[4])];   // only the room's own floor
@@ -176,7 +177,7 @@ function setRmode(m, quiet) {
     // far enough that the room fills the screen, whatever its shape (a phone stands it up the screen's long side)
     const fit = (fov, sx, sy) => { const v = fitFov(fov) * Math.PI / 360, h = Math.atan(Math.tan(v) * camera.aspect); return 1.35 * Math.max(sx / 2 / Math.tan(h), sy / 2 / Math.tan(v)); };   // a margin, the room clear of the buttons
     if (GS.RMODE === "above") fromAbove(cx, fy, cz + d * 0.04, 40 + fit(32, w, d), 32);   // between a phone's buttons   // U2: flown, not cut; a longer lens, from above (it was held to 6 m)
-    else { const r = 0.5 * Math.hypot(w, d, 235), v = 22.5 * Math.PI / 180, h = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.62 : 0.85) * r / Math.sin(Math.min(v, h));   // the room's sphere in the narrower side (v72: a phone stands closer)
+    else { const r = 0.5 * Math.hypot(w, d, 235), v = 22.5 * Math.PI / 180, h = Math.atan(Math.tan(v) * camera.aspect), D = (camera.aspect < 1 ? 0.62 : 0.85) * r / Math.sin(Math.min(v, h));   // the room's sphere in the narrower side (a phone stands closer)
       const sx = Math.sign(233 - cx) || 1, sz = Math.sign(95 - cz) || 1;   // from the house's middle: over its inside walls, the outside wall behind
       flyTo([cx + sx * D * 0.4, fy + 60 + D * 0.78, cz + sz * D * 0.48], [cx, fy + 50, cz], 45, true, REDUCE); } }
   else if (GS.RMODE === "stand") standIn();
@@ -265,11 +266,12 @@ root.addEventListener("click", e => {
   if (d.view) { setView(d.view); return; }
   if (d.takeout) { takeOut(d.takeout); return; }                             // a piece out of the room (Room → Taken out puts it back)
   if (d.outback) { putBack(d.outback); return; }
-  if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // a house piece back, from the toast (V3.80: or its room's floor card)
+  if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // a house piece back, from the toast (or its room's floor card)
   if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
   if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
-  if (d.hbed) { liftBed(d.hbed === "up"); return; }                          // the bed's card
+  if (d.hbed) { liftBed(d.hbed === "up"); return; }
+  if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
   if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }
   if (d.walk) { if (e.detail === 0) walk(d.walk); return; }   // a pointer moves on pointerdown (held, it repeats); Enter or Space here
@@ -277,12 +279,13 @@ root.addEventListener("click", e => {
   if (d.level) { levelView(); return; }
   if (d.site) { S.site = d.site; applyState(); if (S.view === "dining") setView("dining"); }
   else if (d.dining) { S.dining = d.dining; S.tdoor = false; applyState(); if (S.view === "dining") setView("dining"); }   // folding it shuts the door too
-  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa !== "bed") S.sbed = false; applyState(); }       // your sofa or the green sofa bed
+  else if (d.sofa) { S.sofa = d.sofa; if (S.sofa === "mine") S.sbed = false; applyState();          // N440: a sofa's card follows to the one shown
+    if (/^mov:(sofa\d?|chaise2|ott3)$/.test(GS.actId || "")) { GS.actId = "mov:" + { mine: "sofa", bed: "sofa2", grey: "sofa3" }[S.sofa]; renderAct(); } }       // your sofa or the green sofa bed
   else if (d.stools) { S.stools = d.stools === "out"; if (S.stools) S.sofa = "bed"; applyState(); }   // the sofa bed's stools out or in
   else if (d.hr) { S.hr = Object.assign({}, S.hr, { [d.hr]: !(S.hr || {})[d.hr] }); applyState(); }   // a headrest up or down
   else if (d.hrall) { S.hr = d.hrall === "up" ? { 0: true, 1: true, 2: true, 3: true, 4: true } : {}; applyState(); }
-  else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed) S.sofa = "bed"; else S.made = false; applyState(); }
-  else if (d.made) { S.made = d.made === "on"; if (S.made) { S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
+  else if (d.sbed) { S.sbed = d.sbed === "out"; if (S.sbed && S.sofa !== "grey") S.sofa = "bed"; else if (!S.sbed) S.made = false; applyState(); }
+  else if (d.made) { S.made = d.made === "on"; if (S.made) { if (S.sofa !== "grey") S.sofa = "bed"; S.sbed = true; } applyState(); }   // N138: made up once it's out          // its bed pulled out
   else if (d.cabw) { S.cabw = d.cabw; applyState(); if (S.view === "dining" || S.view === "chairs") setView(S.view); }              // the table 90 or 80 wide
   else if (d.tdoor) { S.tdoor = d.tdoor === "open"; if (S.tdoor && S.chairs === "open") S.chairs = "cupboard"; applyState(); }
   else if (d.scene) S.scene = d.scene, S.lv = Object.assign({}, SCENES[d.scene].levels), S.master = 100, applyLight(), updateCaption(), store.set(KEY, S);   // tapping the tile again resets it
@@ -313,7 +316,7 @@ root.addEventListener("click", e => {
   else if (b.id === "r3d-link") { copyLook(); return; }
   else if (d.decor) {           // decor; picking what's in the case (or its frame) shows the case, which hangs with the table by the stairs
     const [k, v] = d.decor.split(":"), was = caseOn(); S.decor = Object.assign({}, S.decor, { [k]: v });
-    if ((k === "fill" || k === "frame") && S.site === "A") S.site = "C";                              // the case needs the breast free (v34: it's the plan)
+    if ((k === "fill" || k === "frame") && S.site === "A") S.site = "C";                              // the case needs the breast free (it's the plan)
     applyState(); if ((k === "fill" || k === "frame") && !was) setView(caseBreast() ? "breast" : "corner"); }
   else if (d.idea) histPush(), S.ideas = Object.assign({}, S.ideas, { [d.idea]: !S.ideas[d.idea] }), applyLight(), placeAll(), updateCaption(), store.set(KEY, S);
   else if (d.plants) {           // the layout puts the stand and the shelf back on their spots for it
@@ -333,6 +336,7 @@ root.addEventListener("click", e => {
   else if (d.showopen) { showOpen(d.showopen); return; }                                           // "bed", the sofa bed's
   else if (d.blind) { S.blind = d.blind; applyState(); }
   else if (d.barflap) { S.barflap = d.barflap === "open"; applyState(); }                          // the drinks cabinet's front
+  else if (d.gtray) { S.gtray = d.gtray === "out"; applyState(); }                                // N440: the grey sofa's tray
   else if (d.lid) { S.lid = d.lid === "off"; applyState(); }                                       // the storage ottoman's lid
   else if (d.lp) { S.lp = d.lp === "out"; applyState(); }
   else if (d.trolley) { S.trolley = d.trolley; if (d.trolley === "out") { S.beside = "trolley"; S.site = "C"; S.cab = "compact"; } applyState(); }

@@ -157,8 +157,8 @@ function buildCab(C = cabC()) {
     bx(tg, W - C.back, C.plinth, b + t, C.back, C.h - C.plinth - C.t_top, span, K.oakIn);
   }
   const [bt0, bt1] = C.bay_tz, [bc0, bc1] = C.bay_cz;
-  bx(cab, C.rail_x[0], C.rail[0], bt1, C.rail_x[1] - C.rail_x[0], 7, bt0 - bt1, K.oak);         // the hinge rail (v31: set back behind the pads)
-  bx(cab, xi + C.pads, C.linen[0] - t, bt1, C.linen_d, t, bt0 - bt1, K.oakIn);                    // the linen shelf (v31: the same)
+  bx(cab, C.rail_x[0], C.rail[0], bt1, C.rail_x[1] - C.rail_x[0], 7, bt0 - bt1, K.oak);         // the hinge rail (set back behind the pads)
+  bx(cab, xi + C.pads, C.linen[0] - t, bt1, C.linen_d, t, bt0 - bt1, K.oakIn);                    // the linen shelf
   bx(cbox, xi, C.shelf_y, bc1, deepIn, t, bc0 - bc1, K.oakIn);                                    // the chair bay's shelf
   [[0, 0], [1, 1], [2, 2]].forEach(([i, c]) => bx(cab, xi + C.pads + 1 + i * 0.4, C.linen[0] + i * 3.2, bt1 + 8 + i * 6, deepIn - C.pads - 2, 3, 34, K.cloth[c]));   // the cloth, napkins, runner
   cabIn = new THREE.Group();   // the chairs: two lying in the base, two deep; four standing in the chair bay, two deep on its floor and on its shelf
@@ -183,7 +183,7 @@ function buildCab(C = cabC()) {
   door("T", C.door_t[0], C.door_t[1], C.door_t[1] - C.hinge_gap / 2);
   door("C", C.door_c[0], C.door_c[1], C.door_c[0] + C.hinge_gap / 2); cbox.add(cabDoor.C);
   cab.add(cbox);
-  cabPads = new THREE.Group();   // the six pads on the table door's back, two across, three high (v31: 40 × 40 tie-on pads, their ties hanging)
+  cabPads = new THREE.Group();   // the six pads on the table door's back, two across, three high (40 × 40 tie-on pads, their ties hanging)
   const hzT = C.door_t[1] - C.hinge_gap / 2, mid = (C.door_t[0] + C.door_t[1]) / 2, [pw, ph, pt] = C.pad;
   for (let r = 0; r < 3; r++) for (const s of [-1, 1]) {
     const y0 = C.pad_zone[0] + 0.3 + r * (ph + 0.2), z0 = mid + s * (pw / 2 + 0.2) - pw / 2 - hzT;
@@ -391,7 +391,7 @@ function buildBeside() {
       bx(g, W - td - 0.3, y + 2, z0 + 1, 0.3, th - 4, tw - 2, seam);                                             // the tip-down front's line
       bx(g, W - td - 0.6, y + th - 7, zc - 6, 0.6, 1.2, 12, seam); }                                            // its finger-pull
   }
-  // the slim trolley: three trays on a frame, four castors; it parks along the wall and pulls out for dinner (v34: WORK.trolley)
+  // the slim trolley: three trays on a frame, four castors; it parks along the wall and pulls out for dinner (WORK.trolley)
   if (B.trolley) {
     const tr = B.trolley, g = new THREE.Group(); g.name = "trolley"; BES.trolley = g; beside.add(g);
     const body = mat({ color: tr.col || "#2b2b2b", roughness: 0.5, metalness: 0.3 }), x0 = W - 1.5 - tr.d, z0 = zc - tr.w / 2;
@@ -433,6 +433,8 @@ function placeWork() {
   twTo(WORK.lid, S.lid ? 1 : 0, 1500);
   twTo(WORK.lid2, S.lid ? 1 : 0, 1500); twTo(WORK.stools, S.stools ? 1 : 0, 1400);           // the stools out; each headrest up
   (WORK.hr || []).forEach((a, i) => twTo(a, S.hr && S.hr[i] ? 1 : 0, 700)); twTo(WORK.sbed, S.sbed ? 1 : 0, 3200, S.sbed ? 500 : 0, true);   // out, up, back in three stages (their own easing)
+  twTo(WORK.sbed2, S.sbed && S.sofa === "grey" ? 1 : 0, 2200); twTo(WORK.lid3, S.lid ? 1 : 0, 1400); twTo(WORK.arm2, S.lid ? 1 : 0, 1200);
+  twTo(WORK.tray2, S.gtray ? 1 : 0, 1000);   // N440: the grey one's pull-out
   twTo(WORK.cof, S.sbed && S.sofa === "bed" ? 1 : 0, 1200, S.sbed ? 0 : 1300);                     // the coffee table clear of it, back once it's in                  // the sofa bed's chaise lid and its bed
   twTo(WORK.lp, S.lp ? 1 : 0, 1300);
   // the trolley parks behind the table door's line: back it goes once the door has shut (the open door lies over its spot)

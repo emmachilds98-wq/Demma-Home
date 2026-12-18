@@ -40,12 +40,12 @@ function buildHouse() {
     const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
-      const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : k === "mirror" ? 0.25 : 0, transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
+      const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
         emissive: GLOWS[k] ? GLOWS[k][0] : "#000000", emissiveIntensity: GLOWS[k] ? GLOWS[k][1] : 0 }));
       m.envMapIntensity = 0.15;   // the reflections are the living room's (its LEDs tinted the kitchen's white walls pink)
       const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
-      if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (V1.13: the iPhones too)
+      if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
       if ((!m.map || T.tint) && !WHITE_KEEP.has(k)) capWhite(m.color);   // N184: a white under the clip, the palette's too (finPatch); the bedding as N113 left it
       if (k === "mirror") { m.color.set("#ffffff"); m.map = MIRROR_SHEEN; mirrorFirst(m); }   // the hall's and the bathroom's mirrors as the living room's (grey before; as metal, black)
@@ -75,7 +75,7 @@ function buildHouse() {
         for (const i of ord) { const q = geos[i], n = q.index ? q.index.count : q.attributes.position.count, id = V[i] ? V[i][0] : "", L = rooms[rooms.length - 1];
           if (L && L[0] === id) L[2] += n; else rooms.push([id, at, n]); at += n; }
         geos = ord.map(i => geos[i]); if (rooms.length === 1 && !rooms[0][0]) rooms = null; }
-      const mg = mergeGeometries(geos), me = new THREE.Mesh(worldUV(mg, m.userData.hk, m.userData.hk === "tile_w" ? gridFrom(mg) : null), m); me.receiveShadow = true;   // the stair wall takes shadows as the living room's stair wall below it does (V2.2 took them off: two shades along the flight)
+      const mg = mergeGeometries(geos), me = new THREE.Mesh(worldUV(mg, m.userData.hk, m.userData.hk === "tile_w" ? gridFrom(mg) : null), m); me.receiveShadow = true;   // the stair wall takes shadows as the living room's stair wall below it does (without them: two shades along the flight)
       if (rooms) me.userData.rooms = rooms;
       me.castShadow = !m.transparent; g.add(me); geos.forEach(q => q.dispose()); return me; };   // the house's walls and pieces cast the sun's shadow (as the living room's)
     const mx = new THREE.Matrix4();
@@ -83,7 +83,7 @@ function buildHouse() {
     const ROUND = { pine: 0.8, pine_dark: 0.3, knob: 1.4, handle_black: 0.7, khandle: 0.7, kunit: 0.8, bfit: 0.7, newel: 1.2, rail_white: 1.8, monitor_back: 1.5, mouse: 1.5, key_dark: 0.25, key_pink: 0.25, book0: 0.3, book1: 0.3, book2: 0.3, book3: 0.3, book4: 0.3, book5: 0.3, birch: 0.6, oak: 0.6, wardrobe: 0.5, gloss: 0.8, door_white: 0.4, door_leaf: 0.4, door_wood: 0.4, fitting: 6, porcelain: 1, sanitary: 1,
       primrose: 4, duvet: 3, pot: 4, lycksele: 5, storebox: 1.5, leather: 2, check: 1, curtain: 1, mattress: 4, pillow: 6,
       /* every piece's edges catch the light (a bevel to its size); the worktop a little */
-      black: 0.6, black_app: 1.2, worktop: 0.4, steel: 0.5, steel_dark: 0.5, chrome: 0.4, screen: 0.4, glass_dark: 0.3, pc_white: 0.8, panel: 0.5,
+      black: 0.6, black_app: 1.2, worktop: 0.4, steel: 0.5, steel_dark: 0.5, sink: 0.5, sink_bowl: 0.5, sink_floor: 0.5, chrome: 0.4, screen: 0.4, glass_dark: 0.3, pc_white: 0.8, panel: 0.5,
       rug: 0.8, bathmat: 0.8, recycle: 1, bin: 1, bin_white: 1, tapestry: 0.6, chalk: 0.3, mirror: 0.3, blind_cloth: 0.3 };
     const SOFT = { pillow: 4, mattress: 3, duvet: 3 };
     const CLOTH = { lycksele: 1, leather: 1, pillow: 1, mattress: 1, duvet: 1, cloth0: 1, cloth1: 1, cloth2: 1, cloth3: 1, cloth4: 1, cloth5: 1, cloth6: 1 };   // drawn as cloth (clothBox)   // the soft things' edges round in steps (one step read as a chamfer: slabs)
@@ -122,19 +122,10 @@ function buildHouse() {
       b.translate(c.x, c.y, c.z); return b; };
     /* R4: the soft things as cloth: a finely divided rounded box, shaped: a pillow plumped, a duvet in soft folds (two crossing waves),
        a mattress crowned, a hanging garment narrowing to its shoulders */
-    const clothBox = (mk, x0, y0, z0, x1, y1, z1, r) => {
-      const w = x1 - x0, h = y1 - y0, d = z1 - z0, a = w / 2, bb = h / 2, cc = d / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
-      const seg = v => Math.min(40, Math.max(3, Math.round(v / 3))), B = new THREE.BoxGeometry(w, h, d, seg(w), seg(h), seg(d));
-      const rr = Math.max(0.05, Math.min(r, a - 0.05, bb - 0.05, cc - 0.05)), P0 = B.attributes.position, I0 = B.index.array, map = new Map(), pos = [], idx = [];
-      const remap = new Int32Array(P0.count);
-      for (let i = 0; i < P0.count; i++) { const k = Math.round(P0.getX(i) * 100) + "," + Math.round(P0.getY(i) * 100) + "," + Math.round(P0.getZ(i) * 100);
-        let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(P0.getX(i), P0.getY(i), P0.getZ(i)); } remap[i] = j; }
-      for (let i = 0; i < I0.length; i++) idx.push(remap[I0[i]]);
-      B.dispose();
-      const hang = mk.startsWith("cloth") && h > 40 && Math.min(w, d) < 12;   // a garment on its hanger (seen edge on), not a folded pile
-      for (let i = 0; i < pos.length; i += 3) {
-        let x = pos[i], y = pos[i + 1], z = pos[i + 2];
+    /* one point of a cloth box, from the box's centre (x, y, z) to where it's drawn (and its outward normal) */
+    const clothPt = (mk, a, bb, cc, rr, cx, cz, w, h, d, x, y, z) => {
         const sx = x / a, sy = y / bb, sz = z / cc;
+        const hang = mk.startsWith("cloth") && h > 40 && Math.min(w, d) < 12;   // a garment on its hanger (seen edge on), not a folded pile
         if (hang) { const top = Math.max(0, sy - 0.62) / 0.38, dd = d > w;   // the shoulders slope in to the hanger's hook, the hem falls in folds
           if (dd) z *= 1 - 0.55 * top * top; else x *= 1 - 0.55 * top * top;
           const f = Math.sin((dd ? z : x) * 0.9 + y * 0.05) * 0.5 * (1 - top); if (dd) x += f * Math.sign(x || 1) * 0.4; else z += f * Math.sign(z || 1) * 0.4; }
@@ -154,6 +145,34 @@ function buildHouse() {
           else { const loft = Math.min(4, 0.04 * Math.min(w, d)) * (1 - Math.pow(Math.abs(sx), 4)) * (1 - Math.pow(Math.abs(sz), 4)),   // lofty in the middle, rolled at its edges
               g = 1.1 * Math.sin(wx * 0.09 + Math.sin(wz * 0.04) * 1.6) * Math.sin(wz * 0.07 + 0.6);   // long, slow folds on the top
             x += nx * f * (ny > 0.5 ? 0.6 : 1); y += ny > 0.3 ? ny * (0.5 * f + g + loft) : ny * f; z += nz * f * (ny > 0.5 ? 0.6 : 1); } }
+        return [x, y, z, nx, ny, nz]; };
+    /* the duvets of what's being built (a floor's, or a part's: the master's lid); a cloth laid on one (a throw) rides its folds */
+    let DUVETS = [];
+    const onDuvet = (x0, y0, z0, x1, y1, z1) => DUVETS.filter(([a0, b0, c0, a1, b1, c1]) =>
+      x0 <= a1 + 1 && x1 >= a0 - 1 && y0 <= b1 + 1 && y1 >= b0 - 1 && z0 <= c1 + 1 && z1 >= c0 - 1 && (Math.abs(y0 - b1) < 0.6 || Math.abs(z1 - c0) < 0.6 || Math.abs(z0 - c1) < 0.6));
+    const duvetMove = (D, X, Y, Z) => {   // the duvet's own move at the point of its surface nearest (X, Y, Z): the throw over it moves the same
+      let best = null, bd = 1e9;
+      for (const q of D) { const px = Math.max(q[0], Math.min(q[3], X)), py = Math.max(q[1], Math.min(q[4], Y)), pz = Math.max(q[2], Math.min(q[5], Z)),
+          dd = Math.hypot(X - px, Y - py, Z - pz); if (dd < bd - 1e-6 || (dd < bd + 1e-6 && q[4] > best[0][4])) { bd = dd; best = [q, px, py, pz]; } }
+      const [q, px, py, pz] = best, w = q[3] - q[0], h = q[4] - q[1], d = q[5] - q[2], cx = (q[0] + q[3]) / 2, cy = (q[1] + q[4]) / 2, cz = (q[2] + q[5]) / 2;
+      const rr = Math.max(0.05, Math.min(SOFT.duvet, w / 2 - 0.05, h / 2 - 0.05, d / 2 - 0.05));
+      const [x, y, z, nx, ny, nz] = clothPt("duvet", w / 2, h / 2, d / 2, rr, cx, cz, w, h, d, px - cx, py - cy, pz - cz);
+      return [x - (px - cx) + nx * 0.3, y - (py - cy) + ny * 0.3, z - (pz - cz) + nz * 0.3]; };   // a hair proud, so it never shows through
+    /* R4: the soft things as cloth: a finely divided rounded box, shaped: a pillow plumped, a duvet in soft folds (two crossing waves),
+       a mattress crowned, a hanging garment narrowing to its shoulders */
+    const clothBox = (mk, x0, y0, z0, x1, y1, z1, r) => {
+      const w = x1 - x0, h = y1 - y0, d = z1 - z0, a = w / 2, bb = h / 2, cc = d / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, cz = (z0 + z1) / 2;
+      const seg = v => Math.min(40, Math.max(3, Math.round(v / 3))), B = new THREE.BoxGeometry(w, h, d, seg(w), seg(h), seg(d));
+      const rr = Math.max(0.05, Math.min(r, a - 0.05, bb - 0.05, cc - 0.05)), P0 = B.attributes.position, I0 = B.index.array, map = new Map(), pos = [], idx = [];
+      const remap = new Int32Array(P0.count);
+      for (let i = 0; i < P0.count; i++) { const k = Math.round(P0.getX(i) * 100) + "," + Math.round(P0.getY(i) * 100) + "," + Math.round(P0.getZ(i) * 100);
+        let j = map.get(k); if (j === undefined) { j = pos.length / 3; map.set(k, j); pos.push(P0.getX(i), P0.getY(i), P0.getZ(i)); } remap[i] = j; }
+      for (let i = 0; i < I0.length; i++) idx.push(remap[I0[i]]);
+      B.dispose();
+      const under = mk.startsWith("cloth") ? onDuvet(x0, y0, z0, x1, y1, z1) : [];   // the master's throw on the duvet's foot (it showed the duvet through it)
+      for (let i = 0; i < pos.length; i += 3) {
+        let [x, y, z] = clothPt(mk, a, bb, cc, rr, cx, cz, w, h, d, pos[i], pos[i + 1], pos[i + 2]);
+        if (under.length) { const m = duvetMove(under, cx + x, cy + y, cz + z); x += m[0]; y += m[1]; z += m[2]; }
         pos[i] = -(cx + x) * M; pos[i + 1] = (cy + y) * M; pos[i + 2] = (cz + z) * M;
       }
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
@@ -165,7 +184,7 @@ function buildHouse() {
       if (cur) { for (const c of [...cur.children]) { if (c.userData.hlabel) continue; cur.remove(c); c.traverse(o => o.geometry && o.geometry.dispose()); } }
       else { cur = HFLOOR[fk] = new THREE.Group(); houseG.add(cur); }
       const fresh = !cur.userData.built; cur.userData.built = true;
-      SHARED = sharedFaces(F);
+      SHARED = sharedFaces(F); DUVETS = F.boxes.duvet || [];
       /* V2.15 (FINISHES F5): each room's ceiling light (its item "light.<room>") its own group, so a fitting chosen in the tray can stand in for it */
       const tg = F.tags || [], lid = t => (t != null && t >= 0 && typeof tg[t] === "string" && tg[t].startsWith("light.")) ? tg[t].slice(6) : null, LG = {};
       const lgOf = r => LG[r] || (LG[r] = (() => { const g = new THREE.Group(); g.userData.finLight = r; cur.add(g); FIN_PEND[r] = g; return g; })());
@@ -200,9 +219,10 @@ function buildHouse() {
       { const es = edgeShade(F, m3.shade_edge || (m3.shade_edge = edgeShadeMat())); if (es) cur.add(es); }   // N112
       if (fresh) for (const L of F.labels || []) { label([L.name, [L.use, `about ${L.w.toFixed(1)} × ${L.d.toFixed(1)} m`].filter(Boolean).join(" · ")], L.x, L.y, L.z);
         cur.children[cur.children.length - 1].userData.area = L.w * L.d; }   // the bigger room's name wins where two overlap
-      const partG = (P, into, at) => {                 // a part's group on its pivot, its own parts inside it (V1.26b: a bifold's second panel)
+      const partG = (P, into, at) => {                 // a part's group on its pivot, its own parts inside it (a bifold's second panel)
         const pv = v3(...P.pivot), g = new THREE.Group(); g.position.copy(pv).sub(at); into.add(g);
         const pm = {}, bb = new THREE.Box3(), ad = (mk, q) => { if (into === cur) { q.computeBoundingBox(); bb.union(q.boundingBox); } (pm[mk] = pm[mk] || []).push(q.translate(-pv.x, -pv.y, -pv.z)); };   // N37: a material one draw (boxes and profiles)
+        DUVETS = P.boxes.duvet || [];
         for (const [mk, list] of Object.entries(P.boxes)) for (const [x0, y0, z0, x1, y1, z1] of list) ad(mk, houseBox(mk, x0, y0, z0, x1, y1, z1));
         for (const Q of P.prisms || []) ad(Q.m, prismGeo(Q));
         for (const [mk, geos] of Object.entries(pm)) put(g, geos, mat3(mk), true);
@@ -210,7 +230,7 @@ function buildHouse() {
         const kids = Object.values(P.parts || {}).map(Q => Object.assign(partG(Q, g, pv), { angle: Q.angle, axis: Q.axis }));
         return { g, kids };
       };
-      for (const [pk, P] of Object.entries(F.parts || {})) {   // a piece that moves, its boxes round its hinge (V1.26: the doors too)
+      for (const [pk, P] of Object.entries(F.parts || {})) {   // a piece that moves, its boxes round its hinge (the doors too)
         const { g, kids } = partG(P, cur, new THREE.Vector3());
         const was = HPARTS[pk], kept = SHUT.includes(pk) ? null : (S.doors || {})[pk];   // a door stays as you left it (this device; not the bin cupboards')
         HPARTS[pk] = { g, kids, angle: P.angle, axis: P.axis, label: P.label, floor: fk, t: was ? was.t : kept != null ? kept : (P.t0 || 0) };
@@ -319,8 +339,8 @@ function joinStill(root) {
 }
 function bakeApply() {
   if (!BAKE.use || BAKE.done) return;   // in hand before the house is built (start), never applied after
-  BAKE.done = true; const j = BAKE.use, ld = u => { const x = new THREE.TextureLoader().load("tex/" + u, () => (GS.need = true)); x.colorSpace = THREE.NoColorSpace; x.flipY = false; x.channel = 1; return x; };   // a fourth root of the light (bake.py write)
-  BAKE.day = ld(j.day); BAKE.eve = ld(j.eve); BAKE.mats = new Set();
+  BAKE.done = true; const j = BAKE.use;
+  BAKE.day = bakeTex(j.day); BAKE.eve = bakeTex(j.eve); BAKE.mats = new Set(); BAKE.fg = new Map();
   let off = 0; BAKE.at = {}; BAKE.pre = new Set(); for (const [k, n] of j.meshes) { BAKE.at[k] = [off, n]; off += n * 2; BAKE.pre.add(k.slice(0, k.lastIndexOf(":"))); }
   houseG.updateMatrixWorld(true); bakeUV(houseG);
   BAKE.gain = Math.PI * j.scale * (j.gain || 1) * (+(location.search.match(/[?&]bake=([\d.]+)/) || [])[1] || 1);   // ?bake=N to try a level
@@ -335,9 +355,58 @@ function bakeUV(root) {   // each shell under root found by its material, its co
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
     const src = j.buf.subarray(e[0], e[0] + e[1] * 2), uv = new Uint16Array(P.count * 2);   // each corner's UVs onto its vertex (the mesh keeps its index)
     for (let c = 0; c < n; c++) { const vi = I ? I.getX(c) : c; uv[vi * 2] = src[c * 2]; uv[vi * 2 + 1] = src[c * 2 + 1]; }
+    const flat = BK_FLAT.has(m.material.userData.hk) ? bakeFlat(g, uv) : null;   // the walls and ceilings: one light a surface
+    for (let i = 1; i < uv.length; i += 2) if (!flat || !flat[i >> 1]) uv[i] = Math.round(uv[i] * BK_F);   // the atlas' rows above the strip
     g.setAttribute("uv1", new THREE.BufferAttribute(uv, 2, true)); BAKE.mats.add(m.material); });
   // the rest of a baked material's meshes (a part the bake didn't see) at the atlas' (0,0), the mean bounce; a piece laid later reads it too
   root.traverse(m => { if (m.isMesh && BAKE.mats.has(m.material) && !m.geometry.attributes.uv1) m.geometry.setAttribute("uv1", new THREE.BufferAttribute(new Uint16Array(m.geometry.attributes.position.count * 2), 2, true)); });
+}
+/* Emma (17 Dec): "walls occasionally showing straight lines in the middle of a wall and colours changing slightly when they are the same
+   wall": the bake lights each piece of a wall as its own island (its own grain, blurred only inside it), so two pieces of one wall met
+   at a line in two shades. Each wall (its room, side and line) and each ceiling (its room and height) now takes one light: the mean of
+   its pieces' baked light, kept in a strip under the atlas (BK_F of the height the atlas', 256 × 16 blocks); the floors keep theirs */
+const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex"]);
+function bakeTex(u) {   // the atlas as a canvas with the strip under it, its texels untouched (no colour conversion)
+  const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.channel = 1;
+  fetch("tex/" + u).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).then(im => {
+    const c = document.createElement("canvas"), H = im.height; c.width = im.width; c.height = Math.round(H / BK_F);
+    const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0); im.close();
+    t.userData = { g, W: c.width, H, done: new Set() }; t.image = c; bakePaint(t); GS.need = true; }).catch(e => caught(e, "bakeTex"));
+  return t;
+}
+function bakeFlat(g, uv) {   // each wall's and ceiling's triangles to its surface's block; their baked light kept to average (bakePaint)
+  const P = g.attributes.position, N = g.attributes.normal, I = g.index, n = I ? I.count : P.count, d = FIN.map && FIN.map.image.data; if (!d) return null;
+  const at = (x, z, fl) => d[(Math.min(FIN.H - 1, Math.max(0, Math.floor((z + 309) / 2))) + fl * FIN.H) * FIN.W + Math.min(FIN.W - 1, Math.max(0, Math.floor(x / 2)))];
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3(), on = new Uint8Array(P.count), U = 1 / 65535;
+  for (let t = 0; t + 2 < n; t += 3) {
+    const vi = [0, 1, 2].map(q => I ? I.getX(t + q) : t + q); A.fromBufferAttribute(P, vi[0]); B.fromBufferAttribute(P, vi[1]); C.fromBufferAttribute(P, vi[2]);
+    B.sub(A); C.sub(A); fn.crossVectors(B, C); const area = fn.length() / 2; if (area < 1e-9) continue;
+    if (N) fn.fromBufferAttribute(N, vi[0]).normalize(); else fn.normalize();
+    B.add(A); C.add(A); const xc = -(A.x + B.x + C.x) / 3 * 100, yc = (A.y + B.y + C.y) / 3 * 100, zc = (A.z + B.z + C.z) / 3 * 100, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
+    let k = null;
+    if (Math.abs(fn.y) < 0.2) { const rm = at(xc - fn.x * 3, zc + fn.z * 3, fl), nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+      if (rm) k = `w${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
+    else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
+    else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
+    if (!k) continue;
+    let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
+    const su = vi.map(v => uv[v * 2] * U), sv = vi.map(v => uv[v * 2 + 1] * U), mu = (su[0] + su[1] + su[2]) / 3, mv = (sv[0] + sv[1] + sv[2]) / 3;
+    if (!G.done && !(mu > 0.99 && mv < 0.01) && Math.max(...su, ...sv) > 0) for (let q = -1; q < 3; q++) G.s.push(q < 0 ? mu : (su[q] + mu) / 2, q < 0 ? mv : (sv[q] + mv) / 2, area / 4);   // a face the bake saw
+    const bu = Math.round((G.i % 256 + 0.5) / 256 * 65535), bv = Math.round((BK_F + (Math.floor(G.i / 256) + 0.5) / 16 * (1 - BK_F)) * 65535);
+    for (const v of vi) { uv[v * 2] = bu; uv[v * 2 + 1] = bv; on[v] = 1; }
+  }
+  bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
+}
+function bakePaint(t) {   // each new surface's block: the mean of its light (the atlas holds its fourth root)
+  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false;
+  for (const G of BAKE.fg.values()) { if (D.done.has(G.i)) continue; D.done.add(G.i); any = true; if (++G.p > 1) G.done = true;   // both maps painted: no more samples kept
+    px = px || D.g.getImageData(0, 0, D.W, D.H).data; const m = [0, 0, 0]; let w = 0;
+    for (let q = 0; q < G.s.length; q += 3) { const o = (Math.min(D.H - 1, Math.floor(G.s[q + 1] * D.H)) * D.W + Math.min(D.W - 1, Math.floor(G.s[q] * D.W))) * 4;
+      for (let c = 0; c < 3; c++) m[c] += Math.pow(px[o + c] / 255, 4) * G.s[q + 2]; w += G.s[q + 2]; }
+    const col = w > 0 ? m.map(v => Math.round(Math.pow(v / w, 0.25) * 255)) : [0, 1, 2].map(c => px[(D.W + 1) * 4 + c]);   // none seen: the mean bounce (the atlas' corner)
+    const bw = D.W / 256, bh = (D.g.canvas.height - D.H) / 16;
+    D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); if (G.done) G.s = []; }
+  if (any) { t.needsUpdate = true; GS.need = true; }
 }
 function bakeMat(mt) {   // a baked material's map and its shader's fourth power, once
   if (mt.userData.baked) return; mt.userData.baked = true; const pre = mt.onBeforeCompile, key = mt.customProgramCacheKey;

@@ -947,7 +947,8 @@ SHEETS_JS = r"""(() => { const D = document.getElementById("sheets-data"); let t
     const again = () => dispatchEvent(new CustomEvent("demma-open", { detail: e.detail })); if (build()) again(); else W.load().then(again, () => {}); }, true);
   const routed = () => { const h = location.hash; if (!built && h && h !== "#" && h !== "#room") W.load().catch(() => {}); };   // the router reads the hash once built
   addEventListener("popstate", routed); addEventListener("hashchange", routed); routed();
-  addEventListener("r3d-first", () => { const idle = window.requestIdleCallback || (f => setTimeout(f, 1500)); idle(() => fetchIt().catch(() => {}), { timeout: 5000 }); }, { once: true });
+  /* fetched only when wanted (the phone's first visit stays in its budget): a press on Plan, Build, Buy or a sticker starts the fetch before its click */
+  addEventListener("pointerdown", e => { if (!built && e.target.closest && e.target.closest(NEED)) fetchIt().catch(() => {}); }, true);
 })();"""
 
 

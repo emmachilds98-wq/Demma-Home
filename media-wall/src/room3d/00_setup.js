@@ -63,7 +63,7 @@ const DEF = { site: "C", dining: "folded",   // the dining cabinet is the plan
               sugg: {},     // the suggested furniture and decor, all off
               seat: "off",
               cab: "compact", cabw: "90", tdoor: false,   // cabw, the compact cabinet's table: 90 wide (the plan) or 80 (10 shorter)
-              cam: "orbit", pad: false, foot: false, beside: "clear", sofa: R.SOFABED && R.SOFABED.default ? "bed" : "mine", sbed: false, stools: false, hr: {},   // your sofa or the green sofa bed; its bed out (V3.73: the sofa bed by default)
+              cam: "orbit", pad: false, foot: false, beside: "clear", sofa: R.SOFABED && R.SOFABED.default ? "bed" : "mine", sbed: false, stools: false, hr: {},   // your sofa or the green sofa bed; its bed out (the sofa bed by default)
               blind: "down", lp: false, trolley: "park", lid: false, barflap: false, ctop: false, sdraw: false, scopen: false };   // the step drawers out   // the blind (a suggestion) down or rolled up; a record lifted out of the vinyl stand; the trolley parked or at the table   // what's beside the compact cabinet   // a drag circles round a spot or looks round from where you stand; the move buttons on the room   // the compact cabinet (the plan) or the sliding one; the table door open with the table folded   // the fold-down seat at the stair end (an option): "off", "up" (folded) or "down"   // the chair cupboard beside the table (doors shut); "open", "hooks" or "away" (the garage)
 DEF.lamp = R.LAMP_DEFAULT || "sofa";
 if (R.FIRM) { DEF.sugg = Object.fromEntries(R.FIRM.sugg.map(k => [k, true])); DEF.svar = Object.assign({}, R.FIRM.svar);   // the room opens on the client's plan (geometry.FIRM); every other choice is an option to look at
@@ -109,7 +109,7 @@ if (!(S.plants in R.PLANT_LAYOUTS)) S.plants = DEF.plants;
 S.edit = false;
 if (!S.seen21) { S.view = "room"; S.seen21 = true; }   // everyone starts once on the new whole-room view
 if (!/[?&]room\b/.test(location.search) && !/^#look-/.test(location.hash)) S.view = "house";   // the page opens on the house (?room opens the living room; a #look- link its look)
-if (S.dining === "eight") S.dining = "six";                              // the cabinet seats six (v26 had eight)
+if (S.dining === "eight") S.dining = "six";                              // the cabinet seats six (once eight)
 if (!(S.paint in R.PAINTS) && S.paint !== "custom") S.paint = DEF.paint;
 /* each wall a named surface; S.walls holds a colour for a wall that differs ("match" or missing: the walls' paint) */
 const WALLS = [["media", "Media wall"], ["breast", "Chimney breast"], ["door", "Door wall"], ["stairs", "Stairs wall"], ["window", "Window wall"], ["pc", "PC wall"]];

@@ -10,7 +10,7 @@ const OUT = { sky: null, ground: null, sunOut: false };
 const sunLux = () => S.view === "house" || (S.quality === "hd" && S.tod === "day") ? SUNCFG.lux * (OUT.sunOut ? SUNCFG.out : 1) : 0;   // the whole house in sun in Fast too (it was a third as bright as in HD; the sun is in every shader already)
 /* the same sky and land out of the rooms' windows by day; by evening the dusk plane */
 const INSIDE = () => !!ROOMV() && (GS.RMODE === "in" || GS.RMODE === "stand");   // standing in one of the house's rooms (In it, Be there)
-const roomOut = () => !!(R.HOUSE3 && ((S.tod === "day" && !HOUSEV(S.view) && !(VIEWS[S.view] || {}).above) || INSIDE()));   // and every room's windows; V1.47, the client: "see in and out of the windows at all times": the house's rooms by evening too, through a dusk veil (the living room keeps its dusk picture)
+const roomOut = () => !!(R.HOUSE3 && ((S.tod === "day" && !HOUSEV(S.view) && !(VIEWS[S.view] || {}).above) || INSIDE()));   // and every room's windows, the client: "see in and out of the windows at all times": the house's rooms by evening too, through a dusk veil (the living room keeps its dusk picture)
 /* by evening the outside through a room's windows is dusk: a see-through dark blue shell just outside the walls, drawn last */
 let VEIL = null;
 function duskVeil(on) {
@@ -49,7 +49,7 @@ function outdoor() {
       worldUV(g2, "lawn");
       Q.push([g2, !!alley, !!slope]); };
     quad(-E, E, -E, yb, zb, yb);                                                                    // the gardens' side, a storey down
-    quad(-E, A0, zb, yb, zf, yt, false, true); quad(A0, A1, zb, yb, zf, yt, true, true); quad(482, E, zb, yb, zf, yt, false, true);   // the slope the terrace is built into (by it, the alley's own steps with Gardens on); V1.47, the client: "the garden green floor can be seen through the window of the kitchen": not across the house (A1 to its party wall, 482), where it ran through the lower floor's rooms
+    quad(-E, A0, zb, yb, zf, yt, false, true); quad(A0, A1, zb, yb, zf, yt, true, true); quad(482, E, zb, yb, zf, yt, false, true);   // the slope the terrace is built into (by it, the alley's own steps with Gardens on), the client: "the garden green floor can be seen through the window of the kitchen": not across the house (A1 to its party wall, 482), where it ran through the lower floor's rooms
     quad(-E, E, zf, yt, E, yt);                                                                     // the street's side, out to the horizon
     const lg = mergeGeometries(Q.map(q => q[0])), m = OUT.lawn = new THREE.Mesh(lg, mat); Q.forEach(q => q[0].dispose());   // N193: the strips one draw, those shown first in its index (below)
     m.receiveShadow = true; m.raycast = () => {}; m.userData.quads = Q.map(q => q.slice(1)); m.userData.idx = lg.index.array.slice(); g.add(m);

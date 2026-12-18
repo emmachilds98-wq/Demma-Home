@@ -8,7 +8,7 @@ const VIEWS = {
   hall:    { label: "Entrance hall", eye: [345, 165, 402], at: [372, 25, 110], fov: 68, box: [310, 398, 15, 225, 50, 416] },   // N170: down the hall from the front door's corner, the stairs down in view, the mirror at the edge
   garage:  { label: "Garage", eye: [272, 150, 488], at: [90, 70, 110], fov: 68, box: [8, 284, -10, 215, 52, 493] },          // from inside its door
   wc:      { label: "WC", eye: [390, -92, -141], at: [432, -168, -305], fov: 68, box: [380, 462, -255, -30, -304, -140] },      // from its door
-  bath:    { label: "Bathroom", eye: [300, 425, -50], at: [432, 335, -245], fov: 70, box: [288, 462, 275, 485, -282, -44] },   // v75/v76/v77: from its door (v77 in the corner)   // from its door, as the client's photos
+  bath:    { label: "Bathroom", eye: [300, 425, -50], at: [432, 335, -245], fov: 70, box: [288, 462, 275, 485, -282, -44] },   // from its door, as the client's photos
   master:  { label: "Master bedroom", eye: [262, 428, 200], at: [20, 330, 300], fov: 82, box: [10, 266, 275, 485, 126, 494] },   // past the 1 m cupboard   // from its door, the bed facing you
   bed2:    { label: "Music room", eye: [44, 428, 30], at: [222, 318, -205], fov: 82, box: [12, 262, 275, 485, -280, 48] },   // bigger behind the master   // the music room from over the day bed: the keyboard, the desk under the window, the guitars
   office:  { label: "The office", eye: [298, 440, 282], at: [445, 340, 440], fov: 82, box: [290, 460, 275, 485, 282, 492] },   // 225 deep   // bedroom 3 from its door, the new desk ahead
@@ -22,7 +22,7 @@ const VIEWS = {
   stairs:  { label: "From the stairs", eye: [438, 205, 4], at: [190, 70, -205], fov: 62 },
   dining:  { label: "The dining table", A: { eye: [250, 140, -262], at: [246, 88, 0] }, B: { eye: [250, 150, -150], at: [467, 112, -185] }, C: { eye: [196, 175, -232], at: [430, 78, -130] }, fov: 60 },   // back from the lamp
   unfold:  { label: "The table unfolding", C: { eye: [168, 200, -262], at: [392, 84, -138] }, eye: [168, 200, -262], at: [392, 84, -138], fov: 60 },   // "Watch it open", the whole table in view
-  chairs:  { label: "The chair cupboard", eye: [255, 200, -190], at: [460, 95, -262], C: { eye: [262, 170, -120], at: [462, 92, -200] }, fov: 54 },   // clear of the lamp; v30 the compact's chair bay
+  chairs:  { label: "The chair cupboard", eye: [255, 200, -190], at: [460, 95, -262], C: { eye: [262, 170, -120], at: [462, 92, -200] }, fov: 54 },   // clear of the lamp; the compact's chair bay
   windowwall: { label: "Out of the window", eye: [236, 150, -70], at: [236, 120, -309], fov: 66 },   // for the ideas' stills
   breast:  { label: "The chimney breast", eye: [246, 140, -250], at: [246, 120, 0], fov: 54 },   // for the ideas' stills
   corner:  { label: "Left of the window", eye: [330, 140, -70], at: [392, 120, -309], fov: 56 },   // the vinyl stand, the ledge, the glass case
@@ -35,9 +35,9 @@ const VIEWS = {
 };
 /* the camera stays in the room: x, y and z inside its walls, in front of the chimney breast, the alcove only within it */
 let walked = false;
-const freeAbove = () => (GS.RMODE !== "in" && GS.RMODE !== "stand") || ((VIEWS[S.view] || {}).above && !walked);   // Above and On its own orbit freely (V1.28: Be there keeps to the room too)
+const freeAbove = () => (GS.RMODE !== "in" && GS.RMODE !== "stand") || ((VIEWS[S.view] || {}).above && !walked);   // Above and On its own orbit freely (Be there keeps to the room too)
 function clampRoom(p, target = false) {   // the target (what you orbit round) may sit on a wall's face or a little past it
-  const KB = ROOMV();                                                          // in the kitchen (v61: any room of the house), its own walls
+  const KB = ROOMV();                                                          // in the kitchen (any room of the house), its own walls
   if (KB) { const [x0, x1, y0, y1, z0, z1] = KB, g = target ? 15 : 0, q = v3(Math.min(Math.max(-p.x / M, x0 - g), x1 + g), Math.min(Math.max(p.y / M, y0 - g), y1 + g), Math.min(Math.max(p.z / M, z0 - g), z1 + g));
     const moved = q.distanceToSquared(p) > 1e-10; p.copy(q); return moved; }
   const lo = target ? -10 : 15, x = Math.min(Math.max(-p.x / M, lo), R.W - lo), y = Math.min(Math.max(p.y / M, target ? 0 : 20), R.CEIL - (target ? 0 : 15));   // 15 off the walls (was 4)
@@ -138,7 +138,7 @@ const walking = () => (GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand
 const LIV = () => R.HOUSE3.living;   // the living room's shell from the house file (house/model.py living_shell)
 const FLIGHT = () => LIV().flight;
 const livSolids = () => livWalls().concat(livFurn());
-function livFurn() {                        // what stands in it (V3.48: only the head meets it on a walk)
+function livFurn() {                        // what stands in it (only the head meets it on a walk)
   return solidBoxes().map(q => [-q.max.x / M + 12, q.min.y / M, q.min.z / M + 12, -q.min.x / M - 12, q.max.y / M, q.max.z / M - 12]);   // three's x flipped; without the eye's 12 cm (the body has its own 18: the two closed the stairs' foot)
 }
 function livWalls() {                       // room cm [x0, y0, z0, x1, y1, z1]: its walls (the door's gap), the flight's open side, the ceiling, the pipe box
@@ -165,7 +165,7 @@ function floorAtCm(x, z, feet) {            // a foot, not a point: a hairline g
   let b = f; for (const [dx, dz] of [[8, 0], [-8, 0], [0, 8], [0, -8]]) b = Math.max(b, floorAt1(x + dx, z + dz, feet));
   return b > feet - 30 ? b : f;
 }
-function floorAt1(x, z, feet) {             // the top of what's underfoot: the highest at or under a step up (24: the stairs' 20, not a bed's base: V1.53)
+function floorAt1(x, z, feet) {             // the top of what's underfoot: the highest at or under a step up (24: the stairs' 20, not a bed's base)
   let best = -Infinity;
   const under = q => { if (x > q[0] && x < q[3] && z > q[2] && z < q[5] && q[4] <= feet + 24 && q[4] > best) best = q[4]; };
   for (const S_ of Object.values(HSOLID)) if (S_.g) (S_.fl || S_.b).forEach(under);   // not onto the furnishings
@@ -230,7 +230,7 @@ function walkRoom(x, feet, z) {             // walked into another room with its
   if (x > L.x0 - 4 && x < L.x1 && z > L.z0 - 12 && z < L.zl1 && feet < 200 && feet > -60 && feet > L.r * Math.max(0, (z - L.z0) / L.g) - 45) {   // not from the kitchen under it   // on the living room's flight: its room low down, the landing's view higher
     const want = feet < 60 ? "livstand" : "landing"; if (want !== S.view) enterRoom(want); return; }
   const LB = LIV().box;
-  if (x > LB[0] && x < LB[1] && z > LB[2] && z < LB[3] + 2 && feet < 120 && feet > -60) {   // in the living room (V1.53: not the kitchen under it)
+  if (x > LB[0] && x < LB[1] && z > LB[2] && z < LB[3] + 2 && feet < 120 && feet > -60) {   // in the living room (not the kitchen under it)
     if (S.view !== "livstand" && z < LB[3] - 12) enterRoom("livstand"); return; }   // well past the door's line (to the hall's box, 45: no flicker in the doorway)
   const rooms = R.HOUSE3.rooms || {};
   for (const [id, r] of Object.entries(rooms)) {
@@ -338,7 +338,7 @@ function walkTick(dt) {
   outWalkSet();   // N310: the drive, the alley and the back garden to walk on   // the living room opened on its own: the house to walk out into
   const k = WALK.keys, f = (k.has("f") ? 1 : 0) - (k.has("b") ? 1 : 0) + WALK.stick[1], sd = (k.has("r") ? 1 : 0) - (k.has("l") ? 1 : 0) + WALK.stick[0];
   const want = new THREE.Vector2(sd, f); if (want.lengthSq() > 1) want.normalize();
-  WALK.v.lerp(want, Math.min(1, dt * 12));   // eases in and out (V2.30: snappier, as a game's walk: was 8)
+  WALK.v.lerp(want, Math.min(1, dt * 12));   // eases in and out (snappier, as a game's walk: was 8)
   /* a short press a careful step; held over half a second the walk eases up to half as quick again (1.4 to 2.1 m/s) */
   WALK.held = want.lengthSq() > 0.25 ? WALK.held + dt : 0;
   { const u = Math.min(1, Math.max(0, WALK.held - 0.5)); WALK.pace = 1 + 0.5 * u * u * (3 - 2 * u); }
@@ -366,7 +366,7 @@ if (!COARSE) { addEventListener("keydown", e => { if (/^(Key[WASDQE]|Arrow)/.tes
     if (Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < 170) root.classList.remove("keyed"); }); }
 function syncStick() {
   const on = GS.RMODE === "stand" && !!ROOMV() || S.view === "livstand"; STICK.hidden = !(COARSE && S.view !== "house" || on); root.classList.toggle("walking", on && COARSE); root.classList.toggle("standing", on);   // N368: standing, the figure steps aside   // the stick on touch in a room or a view (N365: not over the whole house or a floor: a drag moves the map there); N331: on a computer only once you walk
-  if (on && !WALK.hinted) { WALK.hinted = true;   // N117: once on a device again, and short (V2.42 had it each visit)
+  if (on && !WALK.hinted) { WALK.hinted = true;   // N117: once on a device again, and short (it once had it each visit)
     const seen = store.raw("demma-walkhint") === "1"; store.put("demma-walkhint", "1");
     if (!seen) setTimeout(() => toast(COARSE ? "Stick to walk, drag to look" : "W A S D to walk, drag to look"), 700); }
 }
@@ -385,7 +385,7 @@ function collide(p = camera.position) {    // true if it moved the eye
 /* a double-tap on the floor stands you there at eye height (155), facing the room's middle */
 function floorHop(e) {
   if (R.HOUSE3) { const out = mapOut(e); if (out) return mapCentre(e, out);   // N168: a PC's double-click on the house's outside centres on that spot (19)
-    const sp = spotAt(e); return sp ? goStand(sp.x, sp.fy, sp.z) : mapCentre(e); }   // from any view, stand where you double-click (V2.74: over the house, no room there: centre on it)
+    const sp = spotAt(e); return sp ? goStand(sp.x, sp.fy, sp.z) : mapCentre(e); }   // from any view, stand where you double-click (over the house, no room there: centre on it)
   ray.setFromCamera(ndc(e), camera);
   const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && shown(h.object) && !clippedAt(h));
   const KB = ROOMV();
@@ -665,7 +665,7 @@ function setView(name, instant, dur) {
   standLook(!!v.stand);                                                     // the living room's Be there looks round from where you stand
   let p = v[S.site] || v;
   if (name === "house" && camera.aspect < 1.2 && !fitted) { const f = Math.min(0.95, 0.42 / camera.aspect) * 0.72 / freeFrame()[0];   // a tenth closer   // and back by the share the buttons leave free (the roof was under the floors row)
-      // a phone stands further back to take in every floor (V1.30: less far: the buttons take less room)
+      // a phone stands further back to take in every floor (less far: the buttons take less room)
     p = { eye: p.at.map((a, i) => a + (p.eye[i] - a) * f), at: p.at }; }
   else if (name === "house" && !fitted) p = { eye: p.at.map((a, i) => a + (p.eye[i] - a) * 1.25), at: p.at };   // a computer a little further back, the roof clear of the rows
   flyTo(p.eye, p.at, v.fov, !!v.above, instant, dur);   // N170: each room its own lens (a floor of 82 bowed the small rooms)

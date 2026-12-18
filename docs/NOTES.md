@@ -185,6 +185,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   N176 (V4.7): `checks.py` `lean` now watches for it. A comment-only trim is proved by esbuild: the joined parts minified (`--minify-whitespace
   --minify-syntax`) before and after must be byte-identical; a one-line comment goes at the end of the line it explains.
 
+- **One light a wall (N455, 17 Dec):** the bake's islands each carry their own grain, so a wall built of pieces showed a line and two shades. `bakeFlat` (20_4) groups the paint, ceiling and artex triangles by room (the palette's map), side and line, gives each group one block in a strip under the atlas (the canvas 17/16 the atlas' height; every other uv1's v × 16/17) holding the mean of its pieces' light. A new baked shell key that should be even joins `BK_FLAT`. The test without Blender: `bake.write` with a made-up atlas and random UVs over `bake.export`'s meshes.
 - **Ceilings not yellow (16 Dec, Emma: "the lighting keeps making ceilings appear yellow"):** the house's ceilings and slopes (`finPatch`, finKind 1) keep the light's brightness but 80% of its tint is taken out at `opaque_fragment` (warm bulbs, the bake's floor bounce, the hemi's brown ground), so a ceiling reads as its chosen colour; walls and floors keep the warmth. Don't warm the ceilings back through the lights.
 - **A room's light (N80):** `applyLight` zeroes every light but the fill in a room of the house; it must leave the house's own (`userData.houseLight`) and the sun alone, as `placeRoomLights` runs before it, not after (a second change of a light left rooms lit by the fill alone). To compare a room with the living room, shoot both and take the mean grey (about 150 is the living room's by day).
 - **A material that's lost (N82):** a key with no row in `model.MATS` draws as `mat3`'s grey `#cccccc`, matt, with no error. A `# note` mid-line in that dict once dropped three (V3.14 to V3.32). To check: every quoted first argument of `o.box`/`o.prism`/... in `model.py` against `model.MATS`; a raycast in the page shows `material.color` `cccccc`.
@@ -370,6 +371,8 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
   no colour draws black.
   V3.82 (N138): Make up the bed (`S.made`, `WORK.made.sync`, shown once `WORK.sbed.p` is 1; `restMerge` skips it and the chaise's `fold`).
   The chaise is hollow: a base and four 3.2-thick walls round the lining, the folded bedding on its floor.
+- **The grey corner sofa bed** (N440): `12` `buildSofaBed2`, movables `sofa3` and `ott3`, shown by `S.sofa === "grey"`; your sofa and the
+  navy ottoman by `sofaMine()` (not `S.sofa !== "bed"` any more: three values). Its pull-out is `WORK.sbed2`, on `S.sbed` (05).
 - **The iPhone path's `draws_living` once read 680** (#260, V3.87; budget 273): the same build gave 195 locally and main's run passed;
   a frame's count (`FT.calls`, `gl.info.render.calls` after the frame) takes in any shadows redrawn that frame, and after a room change
   `shStag` spreads those over the next frames; all three frames read carried some. V4.4 (N165) reads six and keeps the least.
@@ -621,3 +624,5 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
   (axis "y", its folds in plan), `SMOOTH` in 20_4's prismGeo; never strips of boxes.
 - A prism with a tag taps (08 pickable). A storage spot's back can lean on the tapestry's prism (storage_ideas `fixed`).
 - The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
+
+16 Dec 2026 (main green): the Plan, Build and Buy sheets (about 0.9 MB) are no longer fetched at idle after the first picture; a press on Plan, Build, Buy or a sticker starts the fetch (`SHEETS_JS` in `build_viewer.py`). The phone's first_visit_mb 6.54 to 5.56 locally, inside its 6.0 budget (kept).

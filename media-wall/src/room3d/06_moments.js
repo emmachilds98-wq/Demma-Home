@@ -8,7 +8,7 @@ const MOMENTS = {
              say: "Film night: everything packed away, the lights down" },
   morning: { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "bright", tod: "day", curtains: false }, view: "room",
              say: "An everyday morning: the cabinet shut, the room clear" },
-  // the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (v38: the record table's lid stays down to play on)
+  // the ottoman's games out, cosy; and drinks at the bar built in beside the cabinet, its doors open (the record table's lid stays down to play on)
   games:   { set: { dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", curtains: true, lid: true, ctop: false },
              aim: { eye: [300, 150, -60], at: [200, 35, -170], fov: 52 }, say: "Games night: the ottoman's lid off, the lights cosy" },
   drinks:  { set: { site: "C", cab: "compact", dining: "folded", tdoor: false, chairs: "cupboard", scene: "cosy", tod: "evening", beside: "bar", barflap: true },
@@ -64,14 +64,27 @@ function bedSteps() {
     { title: "Put it away", text: "Pull it off the seats, lower the top, push it back under.", dur: 5, acts: [[WORK.sbed, 0.8, 0, 1.2, true], [WORK.sbed, 0.5, 1.4, 1.6, true], [WORK.sbed, 0, 3.2, 1.8, true]] },
     { title: "The coffee table back", text: "", dur: 3, acts: [[WORK.cof, 0, 0, 2.4]] }];
 }
+/* N440: the grey corner's show: the pull-out rolls out beside the side seats and lifts level, its bedding from the ottoman, then all back */
+function greySteps() {
+  const B = R.SOFABED2, wide = Math.round(B.seat_d + B.pull.w), long = Math.round(B.pull.d);
+  return [
+    { title: "The sofa", text: "Seats up; the coffee table stays where it is.", dur: 2.4, acts: [], aim: [[250, 150, -40], [70, 30, -190], 58] },
+    { title: "Pull it out", text: "From under the side seats, by its handle: it rolls out on castors beside them.", dur: 3, acts: [[WORK.sbed2, 0.6, 0, 2.4]] },
+    { title: "Lift it level", text: "The top rises on its metal frame to the seats' 44.", dur: 2.6, acts: [[WORK.sbed2, 1, 0, 2]] },
+    { title: "A bed", text: `The side seats and the pull-out: about ${wide} × ${long} to sleep on.`, dur: 2.6, acts: [] },
+    { title: "The bedding", text: "In the ottoman, under its lid; the arm's box holds the small things.", dur: 3.4, acts: [[WORK.lid3, 1, 0, 1.4], [WORK.arm2, 1, 0.3, 1.2]] },
+    { title: "Put it away", text: "Lids down, the top lowered, pushed back under.", dur: 5,
+      acts: [[WORK.lid3, 0, 0, 1.2], [WORK.arm2, 0, 0, 1.2], [WORK.sbed2, 0.6, 1.4, 1.6], [WORK.sbed2, 0, 3.2, 1.6]] }];
+}
 function showOpen(kind) {
   showStop(false); if (tourSt) tourEnd(); closeAct();
-  const bed = kind === "bed";
-  if (bed) Object.assign(S, { sofa: "bed", sbed: false }); else Object.assign(S, { site: "C", dining: "folded", tdoor: false, chairs: "cupboard" });
+  if (kind === "bed" && S.sofa === "grey") kind = "grey";   // N440: the shown sofa bed's own show
+  const bed = kind === "bed" || kind === "grey";
+  if (bed) Object.assign(S, { sofa: kind, sbed: false, lid: false }); else Object.assign(S, { site: "C", dining: "folded", tdoor: false, chairs: "cupboard" });
   GS.cabSnap = true; applyState(); GS.cabSnap = false; syncButtons();
   const P = bed ? {} : cabP(); if (!P) return;
   CAB_TW.clear();
-  const steps = bed ? bedSteps() : showSteps(P), tracks = new Map();   // each part's keyframes: [time s, p, linear], held between its moves
+  const steps = kind === "grey" ? greySteps() : bed ? bedSteps() : showSteps(P), tracks = new Map();   // each part's keyframes: [time s, p, linear], held between its moves
   let T = 0;
   for (const s of steps) {
     s.t0 = T;
