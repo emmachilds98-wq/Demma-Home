@@ -482,3 +482,26 @@ details.owned .notice { margin: 8px 0 0; }
 .hlist li.done .ht { text-decoration: line-through; opacity: .6; }
 .hlist .hr { color: var(--muted); font-size: var(--fs-xs); } .hlist .hp { white-space: nowrap; }
 .hlist input { width: 20px; height: 20px; margin: 0; }
+/* N503: the UI refresh (Emma, 18 Dec 2026: "start upgrading ui design"). Same look, finer finish: one soft, ink-tinted lift with a hairline edge for
+   everything that floats on the 3D (it reads on pale grass and dark rooms alike); a press you can feel; plain lines for the dashed ones; More rows with
+   a turning chevron; hover lifts only where there's a mouse. No layout, size or word changes. */
+:root, .r3d { --shade: 0 0 0 1px #2b263812, 0 1px 2px #2b26381a, 0 10px 28px -10px #2b263859; --shadow: var(--shade); --shadow-s: 0 0 0 1px #2b26380f, 0 6px 16px -8px #2b263852; }
+.r3d-floors, body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { box-shadow: var(--shade); }
+body:not(.bare) .r3d .r3d-mini > .r3d-menu { box-shadow: var(--shade); }
+.r3d-dock { background: var(--cream); }
+.r3d-panel h2, .r3d-act h3, #r3d-act-h, .brand b, .hello { letter-spacing: -.01em; }
+.r3d-hint, .r3d-hint2, .r3d-ui .caption, .caption, .r3d-ixwhy { text-wrap: pretty; }
+.r3d-cost, .r3d-size, .hlist .hp, .money { font-variant-numeric: tabular-nums; }
+.r3d-fold, .panel > .doc h2:not(:first-child), .money .added { border-top: 1px solid var(--line); }
+details.r3d-more > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 -8px; padding: 0 8px; border-radius: var(--r-s); }
+details.r3d-more > summary::-webkit-details-marker { display: none; }
+details.r3d-more > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 3px 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+details.r3d-more[open] > summary::before { content: ""; transform: translateY(3px) rotate(-135deg); }
+@media (hover: hover) { details.r3d-more > summary:hover { background: var(--soft); } }
+.r3d-peg .t { padding: 2px 8px; font-size: var(--fs-xs); box-shadow: var(--shadow-s); }
+:is(.r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn, .r3d-edit button, .r3d-finsc button, .r3d-floors button, .seg button, .btn, .chip, .chback, .r3d-px, .r3d-gear) { transition: transform .18s var(--spring), background .2s, color .2s; }
+:is(.r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn, .r3d-edit button, .r3d-finsc button, .seg button, .btn, .chip, .chback, .r3d-px, .r3d-gear, .r3d-peg, .hnav a, .hnav button):active { transform: scale(.96); }
+.r3d-bub:active i, .r3d-fintray .sw:active i, .r3d-swatches button:active i { transform: scale(.92); }
+@media (hover: none) {   /* a phone keeps no hover lift after a tap */
+  .seg button:hover, .btn:hover, .chip:hover, .r3d-ui .seg button:hover, .r3d-ui .chip:hover, .r3d-toolsbtn:hover, .ctile:hover, .upnext .done-btn:hover { transform: none; }
+  .r3d-bub:hover i { transform: none; } .shd .close:hover { transform: none; } }

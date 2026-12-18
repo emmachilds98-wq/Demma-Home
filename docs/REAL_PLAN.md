@@ -405,3 +405,12 @@ by side with no hint of the difference; swatches are plain colour dots; dragging
 | N501 | **Plan takes you there.** Found already there: a room's row in Plan (Kitchen · 0/3 …) closes Plan, takes you into that room and opens its Changes card (`upsGo`). Now that card stands by the dock on a computer (N496). The living room isn't a row because its work is the media wall's line under it; kept so | `16_cards.js` | | Done |
 | N502 | **Two fixes from the after-look.** A phone's pick didn't drop the sheet low (the cards' router stops the click first: listen in capture); on a computer the Undo · Redo pill sat under a card or panel by the dock: it moves beside the dock | `16_cards.js`, `room3d_page.py`, `23_finish.js` | | Done |
 
+
+## 72. The UI refresh (18 Dec 2026)
+
+Emma, 18 Dec: "start upgrading ui design now you have more skills and plugins". A design-skills review (hierarchy, elevation, feedback,
+motion) of V6.21 at phone and PC size; the old style kept (CLAUDE.md), nothing moved, no new words.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N503 | **A finer finish.** One soft, ink-tinted lift with a hairline edge for everything floating on the 3D (the pills, dock, panels, menus: was a heavy black drop that smudged on grass and vanished in dark rooms); the dock solid cream; a press you can feel (buttons 96 %, dock and swatches 92 %); hover lifts only with a mouse (a phone kept them after a tap); the dashed lines plain; a More row a 44 px line with a turning chevron (was "+ More"); headings a touch tighter, prices in even figures, captions wrap evenly; Be there's label readable. One block at the end of `page.css` | `page.css` | | Done |
