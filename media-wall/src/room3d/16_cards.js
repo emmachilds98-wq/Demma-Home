@@ -217,6 +217,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:140" })] : []),   // N464
       ...(bathDesignOf(k) ? [btn("Designs", { actopen: bathDesignOf(k) })] : []),   // N510
       ...bed2Lift(k),
+      ...screenRoll(k),
       ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
@@ -304,6 +305,10 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
 /* N440: the three sofas, one row on each one's card (the Room panel's switch too) */
+function screenRoll(k) {   // N535: bedroom 1's pull-down screen, from its card
+  if (k !== "kopt.bed1.screen.pull" || !HPARTS.bed1_screen) return []; const up = doorOpen(HPARTS.bed1_screen);
+  return [btn(up ? "Pull it down" : "Roll it up", { hroll: `bed1_screen:${up ? "down" : "up"}` })];
+}
 function bed2Lift(k) {   // N450: her leather bed's lid, from its card
   if (!/^kopt[.]bed2[.](door|wall)[.]bed$/.test(k)) return []; const q = `bed2_lift_${k.split(".")[2]}`, up = doorOpen(HPARTS[q]);
   return [btn(up ? "Lower the bed" : "Lift the bed", { hlift: `${q}:${up ? "down" : "up"}` })];
