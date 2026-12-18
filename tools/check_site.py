@@ -70,7 +70,7 @@ FIN3 = """async () => { const sl = ms => new Promise(r => setTimeout(r, ms)), cv
       const h = card(); if (h && h.startsWith(name + ': the') && /wall/.test(h)) { got = h; break; }   /* a wall's card, not the kitchen's splashback (main's run 923) */ const c = document.querySelector('#r3d-act button'); if (h && c) c.click(); await sl(150); } if (got) break; }
     if (got) { const sw = document.querySelector('[data-finc="#899081"]'); if (sw) sw.click(); await sl(300);
       const kept = JSON.stringify((R3D._dbg.S.fin || {})); out[view] = [got, kept.includes('#899081')];
-      const un = document.querySelector('[data-finundo]'); if (un) un.click(); await sl(200); const c = document.querySelector('#r3d-act button'); if (c) c.click(); await sl(150); }
+      const un = document.querySelector('#r3d-hist [data-hist=undo]'); if (un) un.click(); await sl(200); const c = document.querySelector('#r3d-act button'); if (c) c.click(); await sl(150); }
     else out[view] = [null, false]; }
   return out; }"""
 DROP = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas');
@@ -175,7 +175,7 @@ WOOD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   wb.click(); await sl(500); const wt = q('#r3d-act-h').textContent, yours = !!q('#r3d-act [aria-label="Your colours"] [data-finc="#3a6b5a"]');
   q('#r3d-act [aria-label="Your colours"] [data-finc="#3a6b5a"]').click(); await sl(400); const wood = kept(17);
   const ab = [...document.querySelectorAll('#r3d-act button')].find(b => ['As planned', "The plan's"].includes(b.textContent.trim())); ab && ab.click(); await sl(300);
-  const back = kept(17); for (let i = 0; i < 3; i++) { const u = q('#r3d-act [data-finundo]'); if (u) u.click(); await sl(300); }   // the three changes undone
+  const back = kept(17); for (let i = 0; i < 3; i++) { const u = q('#r3d-hist [data-hist=undo]'); if (u) u.click(); await sl(300); }   // the three changes undone
   const restored = kept(0) === was[0] && kept(17) === was[1]; if (D.actId) q('#r3d-act .x').click();
   return { wall, wt, yours, wood, back, restored };
 }"""
@@ -186,7 +186,7 @@ EACH = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   const t1 = await put('fin:master:31', 'wall', '3a6b5a'), t2 = await put('fin:master:30', 'wall', 'c98a5e'), both = [kept('master')[31], kept('master')[30]];
   await put('fin:master:30', 'room', 'dbffc8'); const room = [kept('master')[31] || null, kept('master')[0]];
   D.openAct('fin:bed2:29'); await sl(600); const st = q('#r3d-act-h').textContent; q('#r3d-act [data-finslope="walls"]').click(); await sl(500); const slope = kept('bed2')[29];
-  for (let i = 0; i < 4; i++) { const u = q('#r3d-act [data-finundo]'); if (u) u.click(); await sl(400); }   // the four changes undone
+  for (let i = 0; i < 4; i++) { const u = q('#r3d-hist [data-hist=undo]'); if (u) u.click(); await sl(400); }   // the four changes undone
   const restored = JSON.stringify([kept('master'), kept('bed2')]) === was; if (D.actId) q('#r3d-act .x').click();
   return { t1, t2, both, room, st, slope, restored };
 }"""
@@ -291,7 +291,7 @@ TILE = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   q('#r3d-act [data-finhold]').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await sl(200); const held = m.map === map0;
   q('#r3d-act').dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); await sl(200); const again = m.map !== map0;
   q('#r3d-act [data-tileplan]').click(); await sl(300); const gone = !kept()[90] && m.map === map0;
-  q('#r3d-act [data-finundo]').click(); await sl(300); const undone = kept()[90]; q('#r3d-act [data-tileplan]').click(); await sl(300);
+  q('#r3d-hist [data-hist=undo]').click(); await sl(300); const undone = kept()[90]; q('#r3d-act [data-tileplan]').click(); await sl(300);
   const swap = async (id, n) => { D.openAct('hitem:' + id); await sl(600); const b = q('#r3d-act [data-actopen^="hswap:"]'); if (!b) return 'no Swap it';
     b.click(); await sl(300);
     for (let i = 1; i <= n; i++) { const was = (E[id] || {}).swap, nx = q(`#r3d-act [data-hswapgo="${id}:${i}"]`); if (!nx) return 'no › to ' + i;   // › one at a time (only the next is on the card)
@@ -314,7 +314,7 @@ WIN = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
   const st = q('#r3d-act-st').textContent, k1 = kept(), drawn = n(); if (D.actId) q('#r3d-act .x').click(); await sl(200);
   navigator.clipboard.writeText = u => { window.__link = u; return Promise.resolve(); }; window.__link = null; document.getElementById('r3d-link').click(); await wait(() => window.__link);
   D.openAct(id); await sl(600); q('#r3d-act [data-winplan]').click(); await sl(500); const back = [kept(), n(), q('#r3d-act-st').textContent];
-  q('#r3d-act [data-finundo]').click(); await sl(500); const undone = [kept(), n()];
+  q('#r3d-hist [data-hist=undo]').click(); await sl(500); const undone = [kept(), n()];
   q('#r3d-act [data-winplan]').click(); await sl(500); const left = kept(); if (D.actId) q('#r3d-act .x').click();
   return { title, plan, st, k1, drawn, back, undone, left, link: window.__link };
 }"""
@@ -339,7 +339,7 @@ DOOR = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   const one = [st(), kept(), n()];
   q('#r3d-act [data-doorsc="all"]').click(); await sl(200); q('#r3d-act [data-doorst="four"]').click(); await sl(500); const all = [st(), kept()];
   q('#r3d-act [data-doorplan]').click(); await sl(500); const back = [kept(), n()];
-  q('#r3d-act [data-finundo]').click(); await sl(500); const undone = kept(); q('#r3d-act [data-doorplan]').click(); await sl(500);
+  q('#r3d-hist [data-hist=undo]').click(); await sl(500); const undone = kept(); q('#r3d-act [data-doorplan]').click(); await sl(500);
   q('#r3d-act [data-doorsc="door"]').click(); const left = kept(); if (D.actId) q('#r3d-act .x').click();
   return { plan, one, all, back, undone, left };
 }"""
@@ -352,7 +352,7 @@ KIT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
   const plan = [q('#r3d-act-h').textContent, q('#r3d-act-st').textContent];
   for (const s of ['[data-kitf="navy"]', '[data-kith="brass"]', '[data-kitt="quartz"]']) { q('#r3d-act ' + s).click(); await sl(500); }
   const mine = [q('#r3d-act-st').textContent, kept()];
-  q('#r3d-act [data-kitplan]').click(); await sl(500); const back = kept(); q('#r3d-act [data-finundo]').click(); await sl(500); const undone = kept();
+  q('#r3d-act [data-kitplan]').click(); await sl(500); const back = kept(); q('#r3d-hist [data-hist=undo]').click(); await sl(500); const undone = kept();
   q('#r3d-act [data-kitplan]').click(); await sl(500); const left = kept(); if (D.actId) q('#r3d-act .x').click();
   return { plan, mine, back, undone, left };
 }"""
