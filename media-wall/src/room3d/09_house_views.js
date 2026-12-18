@@ -81,7 +81,11 @@ function livStand() {
   LIVSTAND = ["bar1", "bar2"].map((k, i) => { const hs = lights[k] || [];
     if (!hs.length) return { room: "living", liv: k, x: (B[0] + B[1]) / 2, y, z: i ? B[3] - d : B[2] + d };
     const c = hs.map(cmAt).reduce((s, p) => s.map((v, j) => v + p[j] / hs.length), [0, 0, 0]);
-    return { room: "living", liv: k, x: c[0], y: Math.min(y, c[1] - 50), z: c[2] }; });
+    /* Emma (18 Dec: "living room wall at the back is still making a square that differs in shade ... the stairwell wall on the left
+       ... glitches to the right colour when at the top"): the stairs' bar sat 54 cm off the stair wall, so from the stairwell its
+       stand-in lit a bright patch on the room's part of that wall and lit the stairwell's far wall, which the living room's own view
+       never does; 120 cm in from either side wall, as the room's spots spread it */
+    return { room: "living", liv: k, x: Math.min(Math.max(c[0], B[0] + 120), B[1] - 120), y: Math.min(y, c[1] - 50), z: c[2] }; });
   return LIVSTAND;
 }
 function livLevel(k) {   // a bar's level as the room has it: its slider, each head's own switch and level
