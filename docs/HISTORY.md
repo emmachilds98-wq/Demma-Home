@@ -107,3 +107,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
 - **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
 - **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
+- **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
