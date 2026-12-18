@@ -3623,6 +3623,10 @@ def wc(o):
     the wall to the right of the door with four white tiles over it, the roll holder, white pipes (survey_data.WC)."""
     W, y = D.WC, FLOOR_Y["lower"]
     zb = BACK + 0.3
+    o.item("wc.pipebox", "The pipe box", "wc", kind="fixed", src="client (18 Dec: as the living room's)", measure=False)
+    pb = W["pipe_box"]                                                                        # N478: the living room's box, below it
+    o.box("paint", pb["x"][0], y, pb["z"][0], pb["x"][1], y + CEIL, pb["z"][1])
+    o.end()
     o.item("wc.toilet", "The WC toilet", "wc", src="client's photo + E", data=("WC", "toilet"), axis="x")
     ring = lambda cx_, cy_, r_, n=20: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
     c = W["cistern"]; cx0, cx1, cy0, cy1, cz = c["x"][0], c["x"][1], y + c["y"][0], y + c["y"][1], zb + c["d"]
@@ -3662,13 +3666,13 @@ def wc(o):
     o.prism("paper", "z", ra + 4, rb - 4, ring(xe + 5.8, y + 86.5, 5.5))                      # a roll, round, under its bar
     o.item("wc.pipes", "The pipes", "wc", kind="fitting", src="client's photo", measure=False)
     o.prism("upvc", "x", 374.6 + 1, WIDTH - 1, [(zb + 1.5 + 1.6 * math.cos(i * math.pi / 6), y + 61.5 + 1.6 * math.sin(i * math.pi / 6)) for i in range(12)])   # the white pipes (V2.22: round)
-    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up the right of the window to the ceiling
+    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up inside the pipe box (N478)
     o.item("wc.basin", "The small basin", "wc")                                               # N225: its trap goes with it (a swap took the basin and left it)
     o.lathe("chrome", xe + bs["d"] / 2, rim - 34, bc, [(0, 0), (2.6, 0), (2.8, 9), (1.2, 10), (1.2, 18), (0, 18)])   # N198: the basin's bottle trap to the wall
     o.prism("chrome", "x", xe, xe + bs["d"] / 2, ring(bc, rim - 29, 1.2, 12))
     # the black pedal bin and the toilet brush in the corner by the basin's wall, a black mat round the pan
     o.item("wc.bin", "The pedal bin and brush", "wc", kind="decor", src="client's photo (30 Oct) + E (a 3 L pedal bin)", measure=False)
-    bx_, bz_ = xe + 14, zb + 14
+    bx_, bz_ = W["pipe_box"]["x"][0] + 10, W["pipe_box"]["z"][1] + 12                         # N478: by the pipe box's face
     o.lathe("bin", bx_, y, bz_, [(0, 0), (8, 0), (8.5, 24), (8.5, 25.5), (0, 26)])
     o.box("black", bx_ - 2, y + 0.5, bz_ + 8.5, bx_ + 2, y + 2, bz_ + 11.5)                     # its pedal
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
