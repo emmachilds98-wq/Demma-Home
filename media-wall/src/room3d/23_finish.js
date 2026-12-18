@@ -613,7 +613,7 @@ const SLOTS = [
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 100, name: "cooking", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitOptUps(add); } },   // N395
   { n: 101, name: "the fridge", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply() },
-  { n: 104, name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395, 18 Dec
+  { n: 108, name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395, 18 Dec
   { n: 105, name: "the extractor", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply() },
   { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225
@@ -621,6 +621,7 @@ const SLOTS = [
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() },
   { n: 102, name: "the breakfast bar", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(), ups: (r, o, add) => { if (r === "kitchen") koptUps(add); } },   // N396
   { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
+  { n: 104, name: "under the stairs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N480: the larder
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
   { n: 111, to: 116, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
@@ -877,7 +878,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 5) return finFloorCard(room);
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
-  if (slot === 100 || slot === 102 || slot === 103) return kitOptCard();   // N395: the kitchen's designs
+  if (slot === 100 || slot === 102 || slot === 103 || slot === 104) return kitOptCard();   // N395: the kitchen's designs
   if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
   if (slot >= 110 && slot <= 116 && room === "master") return bedOptCard();   // N410: bedroom 1's
   if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's

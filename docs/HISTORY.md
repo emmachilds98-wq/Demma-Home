@@ -108,3 +108,7 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.98** (17 Dec 2026): Bedroom 1 matches your photos: a narrower window, a 1200 radiator centred under it, room to walk past the bed
 - **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
 - **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
+- **V5.100** (18 Dec 2026): A slim WC basin, so the WC door is a full-size 71
+- **V5.101** (18 Dec 2026): The kitchen sink: the big bowl on the right, the half bowl on the left
+- **V5.102** (18 Dec 2026): Pull-outs under the stairs, a design for the larder
+- **V5.103** (18 Dec 2026): The WC's pipe box in the back left corner, as the living room's

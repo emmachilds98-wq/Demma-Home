@@ -1789,6 +1789,33 @@ def kitchen_stores(o):
     z = hz0 + 4
     while z + 30 < hz1:
         o.box("storebox", x0 + 2, Y(Hs["h"] + 1.8), z, x0 + Hs["d"] - 2, Y(Hs["h"] + 26), z + 30); z += 34
+    # N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): an
+    # option (22_kitopts.js slot 104) in place of the stair wall's shelves: the void under the flight (85 wide) opened from the larder,
+    # pull-out units on full-extension runners, each as tall as the soffit lets it be at its low end, birch ply fronts flush with the
+    # wall, a black finger pull on each; the second shown pulled out. The low one by the door for bottles and bulk packs.
+    U = L["under"]
+    sb = stair(); rise, going = sb["rise"], sb["going"]
+    soff = lambda z: (z - sb["z0"]) / going * rise - rise - 14          # the soffit's height over the larder's floor at z
+    o.item("kopt.larder.pull", "Pull-outs under the stairs", "lower_store", src=U["src"], measure=False)
+    ux1 = xe + U["d"]                                                # the units' backs, in the void
+    for k, (za, zb) in enumerate(U["z"]):
+        h = soff(za) - U["clear"]                                    # under the slope at its low end
+        dx = -U["shown_out"] if k == U["shown"] else 0.0
+        fx0, fx1 = xe - 1.4 + dx, xe + dx                            # its front, flush with the wall's face when shut
+        o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(h), zb - 0.2)
+        o.box("black", fx0 - 1.2, Y(h - 9), (za + zb) / 2 - 7, fx0, Y(h - 6), (za + zb) / 2 + 7)   # the finger pull
+        if dx:                                                       # pulled out: its sides, its shelves, what's on them
+            for zs in (za + 0.6, zb - 2.4):
+                o.box("birch", fx1, Y(1.0), zs, ux1 + dx, Y(h - 2), zs + 1.8)
+            lv_ = [6.0] + [t for t in (38.0, 70.0, 102.0) if t < h - 20]
+            for t in lv_:
+                o.box("birch", fx1, Y(t), za + 2.4, ux1 + dx, Y(t + 1.8), zb - 2.4)
+                o.box("steel", fx1, Y(t + 1.8), za + 2.4, ux1 + dx, Y(t + 9), za + 2.8)     # its rail, so nothing slides off
+                top, xc = Y(t + 1.8), fx1 + 6
+                while xc < xe - 4:                                   # the part out in the larder shows its jars and tins
+                    o.lathe("jar" if int(xc + t) % 2 else "steel", xc, top, (za + zb) / 2, [(0, 0), (4.0, 0), (4.0, 14), (0, 14)])
+                    xc += 10
+    o.box("gap", xe - 0.3, Y(0), U["z"][0][0] - 0.4, xe, Y(1.0), U["z"][-1][1] + 0.4)         # the shadow line under them
     # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
     # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
@@ -3659,6 +3686,10 @@ def wc(o):
     the wall to the right of the door with four white tiles over it, the roll holder, white pipes (survey_data.WC)."""
     W, y = D.WC, FLOOR_Y["lower"]
     zb = BACK + 0.3
+    o.item("wc.pipebox", "The pipe box", "wc", kind="fixed", src="client (18 Dec: as the living room's)", measure=False)
+    pb = W["pipe_box"]                                                                        # N478: the living room's box, below it
+    o.box("paint", pb["x"][0], y, pb["z"][0], pb["x"][1], y + CEIL, pb["z"][1])
+    o.end()
     o.item("wc.toilet", "The WC toilet", "wc", src="client's photo + E", data=("WC", "toilet"), axis="x")
     ring = lambda cx_, cy_, r_, n=20: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
     c = W["cistern"]; cx0, cx1, cy0, cy1, cz = c["x"][0], c["x"][1], y + c["y"][0], y + c["y"][1], zb + c["d"]
@@ -3698,13 +3729,13 @@ def wc(o):
     o.prism("paper", "z", ra + 4, rb - 4, ring(xe + 5.8, y + 86.5, 5.5))                      # a roll, round, under its bar
     o.item("wc.pipes", "The pipes", "wc", kind="fitting", src="client's photo", measure=False)
     o.prism("upvc", "x", 374.6 + 1, WIDTH - 1, [(zb + 1.5 + 1.6 * math.cos(i * math.pi / 6), y + 61.5 + 1.6 * math.sin(i * math.pi / 6)) for i in range(12)])   # the white pipes (V2.22: round)
-    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up the right of the window to the ceiling
+    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up inside the pipe box (N478)
     o.item("wc.basin", "The small basin", "wc")                                               # N225: its trap goes with it (a swap took the basin and left it)
     o.lathe("chrome", xe + bs["d"] / 2, rim - 34, bc, [(0, 0), (2.6, 0), (2.8, 9), (1.2, 10), (1.2, 18), (0, 18)])   # N198: the basin's bottle trap to the wall
     o.prism("chrome", "x", xe, xe + bs["d"] / 2, ring(bc, rim - 29, 1.2, 12))
     # the black pedal bin and the toilet brush in the corner by the basin's wall, a black mat round the pan
     o.item("wc.bin", "The pedal bin and brush", "wc", kind="decor", src="client's photo (30 Oct) + E (a 3 L pedal bin)", measure=False)
-    bx_, bz_ = xe + 14, zb + 14
+    bx_, bz_ = W["pipe_box"]["x"][0] + 10, W["pipe_box"]["z"][1] + 12                         # N478: by the pipe box's face
     o.lathe("bin", bx_, y, bz_, [(0, 0), (8, 0), (8.5, 24), (8.5, 25.5), (0, 26)])
     o.box("black", bx_ - 2, y + 0.5, bz_ + 8.5, bx_ + 2, y + 2, bz_ + 11.5)                     # its pedal
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
