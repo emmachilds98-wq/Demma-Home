@@ -623,23 +623,7 @@ root.addEventListener("pointerdown", e => {
   drag = { id, dx: p.x - f.x, dz: p.z - f.z, x0: p.x, z0: p.z, moved: false, before: histNow() };
   e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
 }, true);
-/* N507 (Emma, 18 Dec: "all items should be able to be clicked and dragged with the mouse"): out of Edit, a mouse's press on one of
-   the living room's own pieces drags it once it moves 6 px (the look round doesn't move meanwhile); a click still opens its card */
-canvas.addEventListener("pointerdown", e => {
-  if (S.edit || drag || MEAS.on || GS.tween || e.pointerType !== "mouse" || e.button > 0 || !e.isPrimary) return;
-  const pk = pickItem(e); if (!pk || !/^(mov:|records$|id:|sg:)/.test(pk)) return;
-  const id = hitMovable(e), it = id && MOV[id]; if (!it || it.fixed) return;
-  const p = spotOf(id), f = floorAt(e); if (!f) return;
-  drag = { id, dx: p.x - f.x, dz: p.z - f.z, x0: p.x, z0: p.z, moved: false, before: histNow(), free: [e.clientX, e.clientY], pid: e.pointerId };
-});
-addEventListener("pointermove", e => {   // first in line, as the house's pieces' (08)
-  if (!drag || !drag.free || e.pointerId !== drag.pid) return;
-  e.stopImmediatePropagation();
-  if (!drag.moved && Math.hypot(e.clientX - drag.free[0], e.clientY - drag.free[1]) < 6) return;
-  if (!drag.moved) try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* gone */ }
-  dragTo(e);
-}, true);
-canvas.addEventListener("pointermove", e => { if (drag && !drag.free) dragTo(e); });
+canvas.addEventListener("pointermove", dragTo);
 function dragTo(e) {
   if (!drag) return;
   const f = floorAt(e); if (!f) return;
@@ -663,7 +647,6 @@ function endDrag(e) {
 }
 canvas.addEventListener("pointerup", endDrag);
 canvas.addEventListener("pointercancel", () => { if (drag) { drag = null; placeAll(); } });
-addEventListener("pointerup", e => { if (drag && drag.free && e.target !== canvas) endDrag(e); });   // let go off the 3D
 qs("#r3d-editbtn").addEventListener("click", () => setEdit(!S.edit));
 qs("#r3d-editdone")?.addEventListener("click", () => setEdit(false));   // a way out of Edit room with the Tools panel shut
 qs("#r3d-addfrom")?.addEventListener("click", () => {   // Extras' "Add a piece of furniture": Edit room, its list open

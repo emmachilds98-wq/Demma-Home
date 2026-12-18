@@ -128,9 +128,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The WC door (18 Dec): 71 wide (a standard door), its frame against the outside wall; a slim 40 × 20 basin, clear of its swing; the radiator past the basin.
 - Options (18 Dec, N481/N482): the landing's Designs card has a beer shelf over the three doors (26 UK bottles, slot 134); bedroom 1's has a 150 wide pull-down projector screen on the wall facing the bed (slot 117) and the projector on a shelf over the head or hung from the ceiling (slot 118). Nothing is the plan.
 - The WC pipe box (18 Dec): in the back left corner as the living room's, the window and toilet beside it.
-- Hold a piece a moment and drag it: it lifts, goes where you let go (against a wall within 15 cm), no card needed (N403); with its card open a press drags at once.
-- With a mouse, press any piece and drag: it moves at once, no hold, card or Edit (the house's pieces and the living room's own; a click still opens its card, N507).
-- Tap a piece: its size, Move or resize (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
+- A piece moves or resizes only from its card's Edit (N508, Emma: "dont move items unless i click and choose edit"): drag the piece to move it (against a wall within 15 cm), its round ↔ handle to resize its width and ↕ its height; the card's steppers split into Size and Place. No hold-to-drag or drag without a card any more.
+- Tap a piece: its size, Edit (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it
   back; the room's floor card lists what's out, a tap each to put back, V3.80; Measure's list too).
 - Tap a floor: Add a piece here (31 catalogue pieces, each a real product's size, cited, in its oak, cloth, weave or metal, V3.83).
 - A room's Changes card ticks each change done with a rough cost; Plan leads with the whole house's changes and their total.
