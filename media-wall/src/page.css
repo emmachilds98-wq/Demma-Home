@@ -528,7 +528,7 @@ html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true]::after {
   border: solid oklch(0.5 0.13 165); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); flex: none; }
 html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] .ms { color: oklch(0.5 0.13 165); }
 @media (hover: hover) { html body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: var(--soft); } }
-.r3d-act #r3d-acts > button:first-child:not([aria-pressed=true]) { background: oklch(0.82 0.1 var(--h)); font-weight: 700; }
+.r3d-act #r3d-acts > button[data-actopen]:first-child:not([aria-pressed=true]) { background: oklch(0.82 0.1 var(--h)); font-weight: 700; }
 .r3d-act .r3d-actmore { margin-top: 2px; }
 .r3d-act .r3d-actmore > summary { justify-content: flex-start; min-height: 40px; padding: 0 4px; border: 0; border-radius: var(--r-s); background: none; color: var(--mut); font: 600 var(--fs-m) Figtree, system-ui, sans-serif; font-size: 0; }
 .r3d-act .r3d-actmore > summary::before { content: "More"; font-size: var(--fs-m); }
@@ -541,3 +541,4 @@ html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] .ms { co
   .r3d-act .r3d-actmore > summary { min-height: 44px; font-size: 0; }
   .r3d-act .r3d-actmore > summary::before { font-size: var(--fs-m); }
   .r3d-act .r3d-actmore > .acts button { min-height: 44px; font-size: var(--fs-m); padding: 0 16px; } }
+.r3d-act .r3d-shops { flex-wrap: wrap; }   /* N506: Designs' From the shops row, all three in sight */

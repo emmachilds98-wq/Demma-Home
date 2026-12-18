@@ -208,7 +208,7 @@ const stBook = (B, c, u, w, v, hh, t0, t1, k) => { const dark = c !== 2 && c !==
   B("book" + c, u, v, t0, u + w, v + hh, t1); B("paper", u + 0.1, v + hh, t0 + 0.3, u + w - 0.1, v + hh + 0.1, t1 - 0.3);
   if (w > 1.2) { B(dark ? "brass" : "book4", u + 0.2, v + hh * 0.86, t1, u + w - 0.2, v + hh * 0.86 + 0.4, t1 + 0.1);
     if (k % 3 === 1) B(dark ? "paper" : "book1", u + 0.3, v + hh * 0.48, t1, u + w - 0.3, v + hh * 0.66, t1 + 0.1); } };
-const stBooks = (B, u0, u1, v, h, t0, t1, k = 0) => { const s = Math.min(1, h / 24);
+const stBooks = (B, u0, u1, v, h, t0, t1, k = 0) => { const s = Math.min(1, h / 24); k = Math.abs(Math.round(k));   // N506: a fitted width's seed is fractional (ST_BK[k % 9] was undefined)
   for (let u = u0; u < u1 - 2; k++) { const [bw, bh] = ST_BK[k % 9], w = Math.round(bw * Math.max(0.7, s) * 10) / 10, hh = bh * s, c = k * 5 % 6;
     if (k % 11 === 10 && u + bh * s + 1 < u1 && t1 - t0 > 10) {   // a pair lying flat, the longer under
       B("book2", u + 0.5, v, t0 + 1, u + 0.5 + bh * s, v + 3.4, t1 - 0.5); B("book0", u + 1.2, v + 3.4, t0 + 1.5, u + bh * s - 0.2, v + 6.2, t1 - 1); u += bh * s + 1.5; continue; }
