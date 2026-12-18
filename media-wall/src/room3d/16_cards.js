@@ -210,7 +210,7 @@ function actItems(id) {     // [title, how it is now, buttons]
     if (it.idea) return ideaCard(k);   // N212: a storage idea, to look at
     if (ixMine(k)) return ixPieceCard(k);   // N244: an idea set-up's piece: ‹ › what fits its spot
     const sw = pieceNow(k).swap, SC = HCAT[sw || it.add], shop = SC && SC.url ? `<div class="r3d-fin"><a href="${SC.url}" target="_blank" rel="noopener" aria-label="See it at ${SC.shop} (a new tab)">${SC.shop} ↗</a></div>` : null;   // N232: a shop's piece, its page
-    return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn(it.op ? "Change its size" : "Move or resize", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
+    return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn("Edit", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
       ...(pieceDelta(k).some(Boolean) && !it.add ? [btn("The plan's", { hreset: k })] : []), ...(it.op ? [] : [btn("Take it out", { hremove: k })]),
       ...(kitDesignOf(k) ? [btn("Designs", { actopen: "fin:kitchen:100" })] : []), ...(bedDesignOf(k) ? [btn("Designs", { actopen: "fin:master:110" })] : []),
       ...(bed2DesignOf(k) ? [btn("Designs", { actopen: "fin:bed2:120" })] : []),   // N450
@@ -227,7 +227,7 @@ function actItems(id) {     // [title, how it is now, buttons]
     const any = Object.entries(HPARTS).some(([q, Q]) => q.startsWith("door.") && doorOpen(Q));
     return [P.label || "The door", [op ? (Math.abs(P.angle) < 89 ? "Open as far as it goes" : "Open") : "Shut", doorIds().includes(k) ? doorLine(k) : ""].filter(Boolean).join(" · "), [
       btn(op ? "Shut it" : "Open it", { hdoor: k }), ...(k === "door.hall_porch" ? [btn("Colour outside", { actopen: "fin:outside:10" })] : []),   // F12
-      btn(any ? "Shut all doors" : "Open all doors", { hdoors: any ? "shut" : "open" }), ...(DS() && HIT(k.slice(5)) ? [btn("Change its size", { actopen: "hsize:" + k.slice(5) })] : []),
+      btn(any ? "Shut all doors" : "Open all doors", { hdoors: any ? "shut" : "open" }), ...(DS() && HIT(k.slice(5)) ? [btn("Edit", { actopen: "hsize:" + k.slice(5) })] : []),
       ...(doorIds().includes(k) ? finButtons(!doorNow(k).plan && ["The plan's", { doorplan: "1" }]) : [])],
       null, doorIds().includes(k) ? doorTray(k) : null]; }   // N226: its leaf and handle
   if (id === "nowplay") return ["Now playing", `${NOWP[S.nowp % NOWP.length].name}`, [   // which LP faces out
@@ -412,9 +412,11 @@ function renderAct() {
   qsa(".r3d-actfields").forEach(m => m.remove()); qsa(".r3d-fin", act).forEach(m => m.remove());
   if (tray) { const w = document.createElement("div"); w.innerHTML = tray; box.before(w.firstElementChild); }   // a wall's colours
   if (fields) { const w = document.createElement("div"); w.className = "r3d-actfields";   // a piece's sizes, a stepper each
-    w.innerHTML = fields.map(([f, t, v]) => `<div class="fld"><span>${t}</span><span class="stp"><button type="button" data-hstep="${f}" data-by="-1" aria-label="${t}: 1 cm less">−</button>`
+    const sz = /^hsize:/.test(GS.actId), lab = n => `<span class="r3d-finlab">${n}</span>`;   // N508: its size apart from its place
+    const hd = f => !sz ? "" : f === "w" ? lab("Size") : f === "up" || (f === "along" && !fields.some(q => q[0] === "up")) ? lab("Place") : "";
+    w.innerHTML = fields.map(([f, t, v]) => hd(f) + `<div class="fld"><span>${t}</span><span class="stp"><button type="button" data-hstep="${f}" data-by="-1" aria-label="${t}: 1 cm less">−</button>`
       + `<input type="number" inputmode="decimal" step="1" value="${v}" data-hfield="${f}" aria-label="${t} in cm"><button type="button" data-hstep="${f}" data-by="1" aria-label="${t}: 1 cm more">+</button></span></div>`).join("")
-      + `<p class="note">${/^hsize:/.test(GS.actId) ? "Drag it on the floor to move it. " : ""}${DS() && DS().mode === "shared" ? "Saved for you both" : "Saved on this device"}</p>`;   // N150
+      + `<p class="note">${/^hsize:/.test(GS.actId) ? "Drag it to move, ↔ ↕ to resize. " : ""}${DS() && DS().mode === "shared" ? "Saved for you both" : "Saved on this device"}</p>`;   // N150
     box.before(w); }
   if (/^(hitem|hsize|hswap|hadd|ixp):/.test(GS.actId)) selOf(GS.actId.split(":")[1]); else if (/^ixpl:/.test(GS.actId)) ixPlaceSel(); else clearSel();
   // (the approved redesign): a card shows its first three buttons; everything else sits under More (N265: ⋯)
