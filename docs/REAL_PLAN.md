@@ -488,3 +488,4 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 | N557 | **Bathroom tiles to the ceiling.** The wall behind the bath tiled all the way up (was 200 of 235). The wall by the sink tiled too, up the slope and under the vent to the ceiling | `survey_data.py` (BATH tiles), `model.py` | | Done |
 
 
+| N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
