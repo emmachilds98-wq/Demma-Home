@@ -226,6 +226,18 @@ b2 = next(r for r in Mo.rooms("first") if r["id"] == "bed2"); dr2 = next(d_ for 
 dw = dr2["b"] - dr2["a"] - 4; spare = (b2["x1"] - b2["x0"]) - Mu["double_bed"]["l"] - dw
 check("music room: a double bed in front of the door, the door fully open (client)", spare >= 0,
       f"the bed {Mu['double_bed']['l']:.0f} + the door's swing {dw:.0f} in {b2['x1'] - b2['x0']:.0f}: {spare:.0f} spare")
+# N485: the office's storage options keep the walk, the bifold's fold, the folding table's drop and the radiator clear
+O5, P5 = D.OFFICE, D.OFFICE_OPTS; L5 = P5["low"]; d5 = next(q for q in Mo.doors("first") if q["id"] == "bed3_door")
+face5 = L5["x"] + L5["d"] + 0.5                                            # the top's lip (push-to-open doors, no handles)
+walk5 = O5["chair"][0] - P5["chair_back"] - face5
+fold5 = d5["line"] + 6 + (d5["b"] - d5["a"] - 4) / 2
+check("office designs: low units leave the walk behind the chairs, clear of the bifold, the table and the radiator",
+      walk5 >= P5["walk"] and min(z for z, _ in L5["z"]) >= fold5 and all(b <= O5["flip"]["z"][0] or a >= O5["flip"]["z"][1] for a, b in L5["z"])
+      and face5 < O5["radiator"]["x"][0] - 10,
+      f"{walk5:.0f} to walk, from z {min(z for z, _ in L5['z']):.0f} (the fold to {fold5:.0f}), the radiator from x {O5['radiator']['x'][0]:.0f}")
+check("office designs: the shelf and cupboard over the door clear its frame and the ceiling",
+      P5["over"]["y"] - P5["over"]["t"] >= D.DOOR_H + 6.8 and P5["cup"]["y"][0] >= D.DOOR_H + 6.8 and P5["cup"]["y"][1] <= Mo.CEIL - 2,
+      f"from {min(P5['over']['y'] - P5['over']['t'], P5['cup']['y'][0]):.1f} up, the frame's top {D.DOOR_H + 6.8:.1f}")
 # N450: bedroom 2's designs: her leather bed by the door clear of the door's swing; the Kallax drawers clear of the moved amp; the shelf
 # and cupboard over the door clear of its frame and under the ceiling
 Q2 = D.BED2_OPTS; sw = 270.0 - (dr2["b"] - dr2["a"] - 4) - 3            # the swing reaches x 195 (clear swing above)

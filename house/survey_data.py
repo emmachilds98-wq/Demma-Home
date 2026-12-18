@@ -708,6 +708,15 @@ WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0),
                            over=dict(x=(306.0, 376.0), y=211.0, d=20.0, t=2.5), cup=dict(x=(306.0, 376.0), y=(208.0, 232.0), d=22.0),
                            ledges=dict(z=(115.0, 265.0), ys=(125.0, 165.0), d=10.0), slim=dict(z=(115.0, 265.0), y=(120.0, 180.0), d=15.0, n=3)),
                  src="client (17 Dec 2026: more wall storage ideas, as options) + ikea.com (METOD wall cabinet 60 × 37 × 60, SKÅDIS 76 × 56) + E")
+# N485 (the client, 18 Dec 2026: "make more custom furniture and storage solutions or find more that fit with my room shapes and small
+# spaces making sure we take account for space to walk and radiators etc"): the office (bedroom 3), options only. Under the cube shelves
+# on the side wall (x 264): two low units either side of the folding table, 20 deep (flush with the cubes over them), clear of the
+# bifold's fold (to z 312), the table's drop-down (z 346.5-426.5) and the radiator (x 319 on), 60 left to walk behind a seated chair
+# (its back about 25 behind its middle, E). Over the bifold: a shelf or a cupboard
+# between its head (204) and the ceiling (235). Made to fit (E).
+OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 485.0))), over=dict(x=(289.0, 365.0), y=211.0, d=20.0, t=2.5),
+                   cup=dict(x=(289.0, 365.0), y=(208.0, 232.0), d=22.0), walk=60.0, chair_back=25.0,
+                   src="client (18 Dec 2026: storage for small spaces, the walk and the radiators kept clear) + E (made to fit)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
