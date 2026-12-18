@@ -74,6 +74,8 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-pop .x { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
 /* v30: the card for an item you tap in the room: what it is, how it is now, and its controls */
 .r3d-act { width: 300px; --h: 50; }
+#r3d-act-h, #r3d-pop-h, .r3d-panel h2 { cursor: grab; touch-action: none; }   /* N422: the heading drags its menu */
+.r3d-pop.dragged::before { display: none; }
 .r3d-act .st { margin: -2px 34px 12px 0; font-size: var(--fs-s); color: var(--mut); }
 .r3d-act .acts { flex-wrap: wrap; }
 .r3d-act .acts button { flex: 1 1 calc(50% - 4px); padding: 0 12px; }
