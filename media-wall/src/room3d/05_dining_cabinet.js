@@ -433,6 +433,8 @@ function placeWork() {
   twTo(WORK.lid, S.lid ? 1 : 0, 1500);
   twTo(WORK.lid2, S.lid ? 1 : 0, 1500); twTo(WORK.stools, S.stools ? 1 : 0, 1400);           // the stools out; each headrest up
   (WORK.hr || []).forEach((a, i) => twTo(a, S.hr && S.hr[i] ? 1 : 0, 700)); twTo(WORK.sbed, S.sbed ? 1 : 0, 3200, S.sbed ? 500 : 0, true);   // out, up, back in three stages (their own easing)
+  twTo(WORK.sbed2, S.sbed && S.sofa === "grey" ? 1 : 0, 2200); twTo(WORK.lid3, S.lid ? 1 : 0, 1400); twTo(WORK.arm2, S.lid ? 1 : 0, 1200);
+  twTo(WORK.tray2, S.gtray ? 1 : 0, 1000);   // N440: the grey one's pull-out
   twTo(WORK.cof, S.sbed && S.sofa === "bed" ? 1 : 0, 1200, S.sbed ? 0 : 1300);                     // the coffee table clear of it, back once it's in                  // the sofa bed's chaise lid and its bed
   twTo(WORK.lp, S.lp ? 1 : 0, 1300);
   // the trolley parks behind the table door's line: back it goes once the door has shut (the open door lies over its spot)

@@ -53,6 +53,8 @@ ROWS = [
     ("master_front", "master", "Wardrobes' front to the front wall", "along the carpet", _master_front, None),
     ("master_alcove", "master", "The wardrobes' alcove width", "wall to wall", lambda: round(D.MASTER["alcove"][1] - D.MASTER["alcove"][0], 1), None),
     ("airing_bed2", "bed2", "How far the boiler cupboard sticks into the room", "from the wall beside it", lambda: D.AIRING["into_bed2"], ("set", ("AIRING", "into_bed2"))),
+    ("bed2_oldbed_l", "bed2", "Your black leather bed's length", "headboard to the foot, outside", lambda: D.BED2_OPTS["bed"]["l"], ("set", ("BED2_OPTS", "bed", "l"))),   # N450: E, the door must open past it
+    ("bed2_oldbed_w", "bed2", "Your black leather bed's width", "side to side, outside", lambda: D.BED2_OPTS["bed"]["w"], ("set", ("BED2_OPTS", "bed", "w"))),
     ("bed2_long", "bed2", "Bathroom wall to the wall behind the wardrobes", "along the carpet, the longest way", lambda: 388.0, None),   # the wall 25 into the master
     ("stairs_tread", "living", "One stair tread's depth", "nose to nose", lambda: __import__("model").Gm.STAIR_GOING, None),
     ("stairs_width", "living", "The stairs' width in the living room", "wall to the banister, not counting it", lambda: (lambda g: g.STAIR_X[1] - g.STAIR_X[0])(__import__("model").Gm), None),   # the first floor's stairwell measured 85; V2.93: the flight drawn 85 too
@@ -61,6 +63,8 @@ ROWS = [
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
+    ("garage_ldesk", "garage", "The L desk's long run", "along the wall", lambda: D.GARAGE["desk"]["len"], ("set", ("GARAGE", "desk", "len"))),
+    ("garage_ldesk_d", "garage", "The L desk's depth", "front to back", lambda: D.GARAGE["desk"]["d"], ("set", ("GARAGE", "desk", "d"))),
     ("garage_box", "garage", "The chipboard box's depth", "out from the back wall", lambda: D.GARAGE_BOX["d"], ("set", ("GARAGE_BOX", "d"))),
     ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),
     ("garden_border", "garden", "The bed by the path, fence to path", "across the bed", lambda: D.BACK_GARDEN["border"], ("set", ("BACK_GARDEN", "border"))),

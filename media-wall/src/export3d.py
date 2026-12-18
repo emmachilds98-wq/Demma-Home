@@ -285,6 +285,7 @@ def scene():
     room_spec["SHOP"] = [shop_row(q) for q in _fit.shop_pieces()]   # N219: the real pieces to swap or add (08_house_catalogue.js hcShop)
     room_spec["SOFABED_IN"] = _fit.sofabed_fit_line()   # will it go in (the doors' Measure rows)
     room_spec["SOFABED"] = G.SOFABED; room_spec["LAMP_READ"] = G.LAMP_READ   # the lamp's reading spot           # the green corner sofa bed, to swap in for the sofa and ottoman
+    room_spec["SOFABED2"] = G.SOFABED2   # N440: the grey corner sofa bed, a third sofa to try
     # a third bar, the ottoman's games and cards, the blankets' basket, more storage, the plant shelf
     for k in ("BAR_SIDE", "OTTO_GAMES", "GAME_BOX", "CARD_DECK", "THROW_FOLDED", "BLANKET_BASKET", "LIFT_COFFEE", "KUGGIS", "DOOR_SHELF", "SHELF_BOXES", "ARCHITRAVE",
               "THROW_LONG", "BLANKET_COTSWOLD", "RECORD_TABLE", "KALLAX", "CEIL_DESIGNS"):   # the better basket, the record table, the ceiling designs

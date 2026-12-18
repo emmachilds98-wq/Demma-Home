@@ -137,6 +137,7 @@ person roam around the house and need design also." Choices are options to pick 
 | N396 | **The fridge and the bar.** The fridge into the larder; the bar's replacements (a slim oak counter, a round table for two, a tall larder unit and shelves) | `model.py`, `22_kitchen.js` | | Done: the fridge with N395 (slot 101); the bar's replacements in N397's PR (slot 102, `kopt.bar.*`) |
 | N397 | **Boiler covers.** A slatted oak box, a gloss white housing to match the wall units, a chalkboard box like their doors; each with a lift-off front | `model.py`, `22_kitchen.js` | | Done: oak slats, gloss white, chalkboard (slot 103), the maker's service gaps kept, a lift-off front; Kitchen: designs card (a tap on the bar or the boiler, or Units → Designs) |
 | N398 | **Handles and vinyl wrap.** Handle shapes (bar, knob, cup, none); the fronts' colours priced as vinyl wrap on the gloss doors, not new doors | `22_kitchen.js` | | Done: fronts as vinyl wrap (£6 a door yourself to £45 fitted; pale mint and matt black added), handle shapes bar, knob, cup, none (push to open) in slot 106 |
+| N477 | **Cooking without gas, the hob's places, extractors** (Emma, 18 Dec: "i currently dont have gas where the oven is and maybe need other designs for where the hob could go especially if we use the midi oven", "put the extractor fan options in too"). Cooking adds a 50 cm electric cooker; gas choices say they need a pipe run from the boiler; with her raised oven a hob slot (108): induction in the gap (the plan's), gas in the gap, or induction over the 70 unit with a telescopic hood in the cupboard over; an extractor slot (105): none, a 60 chimney hood, angled black glass, on the tiles between the cupboards | `model.kitchen_cooking`, `22_kitchen.js`, `22_kitopts.js` | | Done |
 
 **How to build N395–N398 (the plan left for the next team, 16 Dec 2026):**
 - **Options as slots:** each group a kitchen finish slot in `23_finish.js` `SLOTS` (free numbers 100–105: 100 cooking, 101 fridge, 102 bar,
@@ -237,4 +238,98 @@ Emma, 16 Dec: "continue from last team"; "write all work in plans first then wor
 | N415 | **The same light through the living room's door** (N270's first part): the living room's shell baked like the rest of the house, so the light doesn't change at its door | `house/bake.py`, lighting files | | Starting |
 | N416 | **Main's red checks (found 16 Dec).** The page check failed on the chimney breast's empty place (fixed, PR 504, V5.68). The site check still fails: the phone's first visit is 6.54 MB against the 6.0 budget (photo sets 42 to 51 since 12 Dec). Cut photos or raise `tools/perf_budget.json` (her call: the photos budget) | `tools/perf_budget.json`, `house/textures/` | Emma | Waiting on her |
 | N417 | **Main red on V5.75 (found 16 Dec, run 49774923093).** (a) features: the bedroom 2 bookcase check finds no bare floor to tap since V5.66 moved the room's pieces: more spots tried (`tools/check_site.py` ADD). (b) hitch: the PC's landing draws 251 over the 249 limit (V5.67's stairwell or V5.73's hall). (c) site: the hall's mouse drag at 1920 doesn't turn the view (V5.73's hall?). (b) and (c) are for the threads that changed those | `tools/check_site.py`, `20_*.js` | | (a) in PR; (b), (c) open |
-| N418 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR open) |
+
+## 54. A grey corner sofa bed to try (16 Dec 2026)
+Emma, 16 Dec: "can you please add this sofa to the living room as another option to the current build, it shouldnt be the default though just ability to switch this one in and view ... get the sizing and textures the same as the real product to scale in my living room so i know if it will fit" (a BTM L-shaped sofa bed on Amazon UK; its drawing, from her screenshot: 261 × 203 × 88).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N440 | **The BTM grey corner sofa bed, a third sofa.** Room → The sofa: Yours · Green sofa bed · Grey corner (the green stays the default). Built to the listing's drawing: 261 along the window, 203 down the side, 88 high, seat 44 high and 60 deep, arms 12.5 wide and 60 high, a loose storage ottoman 61.5 square, a pull-out 55 × 114.5 at seat height beside the side run, a fold-down wood tray and a reading light on the arm, three 40 cushions, dark grey chenille. An option: no buy rows | `geometry.py`, `fit.py`, `12_furniture_options.js`, `room3d_page.py`, `19_controls.js` | | Done |
+
+## 55. The office's L desk to the garage, with storage (17 Dec 2026)
+Emma, 17 Dec: "i currently have an L desk in the office that covers the whole wall where pc is and has a 1m stick out against the window for the L side. when we fit the oak desk we're going to put this in the garage. assess best spot to put it and add appropriate garage storage to make the most of the space. make sure furniture is movable as usual"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N445 | **The L desk in the garage, and its storage.** The desk (223 + a 100 return, 60 deep: E) in the back corner on the alley side; four 5-tier boltless units (Screwfix 957RK) with totes down the hall wall; a pegboard over the desk; two ceiling racks over the back half. Every piece its own item, so it drags; Measure rows for the desk | `survey_data.py`, `model.py`, `measure.py`, `storage_ideas.py`, `fit.py` | Her desk's depth | Done |
+| N447 | **The WC door clear of the basin.** The client: the frame starts at the wall, not 10 off it, which made the door hit the sink. The frame (58) now against the outside wall it hinges on, its swing clear of the basin; the WC radiator (E) moved under the shelf past the basin, out of the swing | `survey_data.py`, `model.py` | | Done |
+
+## 56. The bathroom radiator's bars (17 Dec 2026)
+Emma, 17 Dec: "radiator still appears with the verticals bars too, mine have horizontal bars and is raised"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N446 | **Horizontal bars.** N401 drew it as vertical tubes; now two side columns with flat black bars across, 6 apart, still 10 up and 120 high | `model.py` | her photos for the width | Done |
+
+## 57. The larder clear of its doorway (17 Dec 2026)
+Emma, 17 Dec: "larder storage sticks in the doorway, make custom furniture and storage in there or use items you can find listings for to redecorate that room"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N448 | **The larder's storage clear of its door.** Its door is 71 of the room's 89, so the west (latch) side stays bare to head height. Fitted birch ply shelves 28 deep on the stair wall (the hinge side, 13 past the jamb), past the door's swing to the back wall, five levels, three veg crates under; three shelves 30 deep over the washer dryer's corner on the back wall; one high shelf at 200 over the way in. The way to the back 61 wide. The fridge in the larder (Designs) now in that back corner, facing the door, the corner's shelves off. Each piece its own item, so it drags | `survey_data.py` `LARDER`, `model.py` `kitchen_stores`, `22_kitchen.js`, `storage_ideas.py` | | Done |
+## 58. The bedroom radiators under the windows (17 Dec 2026)
+Emma, 17 Dec: "radiators in the bedroom 3/office and bedroom 1 should both be under the window and the bedroom 1 rad should go along the width of the whole window"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N449 | **Under the windows.** The office's (85 wide) centred under its window; the master's the window's full width (183), 15 up, 45 high under the 75 sill; the chest stays in front of it (pulling it out left 34 to the bed) | `survey_data.py` | | Done |
+
+## 59. Bedroom 2: her leather bed back, layouts and storage (17 Dec 2026)
+Emma, 17 Dec: "add option to put the original black leather double storage bed back into bedroom 2, make sure design and placement fit while still keeping what we can in the room other than the chair. make it easy to switch between designs in the menu. recommend other layouts and add more storage in that room i can review for the plans"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N450 | **Bedroom 2's Designs card.** Layout: the music room (plan) · her black leather ottoman double by the door (foot at the door's swing; amp by the Kallax, guitars on wall hooks) · head to the front wall (guitars' stand beside it). The Kallax: all drawers · doors on top. Over the door: an oak shelf · a cupboard. Designs first on each room's card from the dock. Slots 120-122, `kopt.bed2.*` | `survey_data.py`, `model.py`, `measure.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | her bed's size (Measure) | Done |
+
+## 60. Walls one shade, ceilings white (17 Dec 2026)
+Emma, 17 Dec: "fix other wall paint issues with walls occasionally showing straight lines in the middle of a wall and colours changing slightly when they are the same wall and set at the same colour. white ceilings also need to appear properly like the entrance hall, still some yellowing in areas"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N455 | **One light a wall, white ceilings.** The bake lit each piece of a wall as its own island (its own grain, a JPEG atlas), so two pieces of one wall met at a line in two shades. Each wall (its room, side and line), ceiling and slope now takes one baked light, the mean of its pieces' (a strip under the atlas, `bakeFlat`); floors keep theirs. Ceilings take the light's brightness and none of its tint (was 80% out) | `20_4_house_build.js`, `20_1_house_materials.js` | | Done |
+
+## 61. The master's bedding without clipping (17 Dec 2026)
+Emma, 17 Dec: "fix the main bedroom bedding also, some clipping on the colours"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N461 | **The throw rides the duvet.** The duvet's top lofts and folds (up to ~6 cm, clothBox) but the throw across its foot was a flat box at the duvet's line, so the white duvet showed through the throw's colour in patches, and its sides pushed through the throw's hanging edges. A cloth laid on a duvet now takes the duvet's own move at the nearest point of it (a hair proud), so it follows the folds over the top and down the sides | `20_4_house_build.js` | | Done |
+
+## 62. Bedroom 2's leather bed lifts, the monitor's stand, the wall's slot (17 Dec 2026)
+Emma, 17 Dec: "bedroom 2's original bed should be able to lift from the end up to view the storage, move the lava lamp rpg when we put this design in too, put the monitor in that room on a stand too. fix the gap in the wall shown in the pic too"; "bedroom 2 bed covers could be improved too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N456 | **Her leather bed lifts, and the rest.** The ottoman's lid (rim, mattress, bedding) lifts 50° from the foot (its card: Lift the bed), four boxes and a spare duvet inside; the bedding as the master's (lofty duvet turned down, draped, a throw, plump pillows). With a bed layout the lava lamp moves out from under it. The monitor on a stand (a foot and a neck). The slot between the desk's end and the closed-off corner filled | `model.py`, `survey_data.py`, `19_controls.js`, `16_cards.js`, `22_kitopts.js`, `08_house_catalogue.js` | | Done |
+
+## 63. The top floor's landing and stair walls (17 Dec 2026)
+Emma, 17 Dec: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well hole in the empty wall next to the bathroom"; "keep original plans for now but make it an option"; "Green Phuket dunelm shade in top floor hallway too"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N470 | **The landing's Designs card** `fin:landing:130` (slots 130-133, `kopt.landing.*`, `LANDING_OPTS`): the mirror (none · IKEA NISSEDAL 40 × 150 white or black, on the stair wall at the top, the right coming up, its foot 40 up); the wall ahead (nothing · oak peg rail and shelf · a 50 × 70 print); up the stairs (nothing · four RÖDALM 30 × 40 stepped with the flight · three MOSSLANDA ledges); over the stairwell (nothing · a 50 × 70 · three 21 × 30). The landing's pendant now her olive Phuket shade (plan) | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `25_dock.js`, `fit.py` | | Done |
+
+## 64. The bathroom's door, front wall and vent boxing (17 Dec 2026)
+Emma, 17 Dec: "bathroom sticks out causing wall issues, my actual bathroom door doesnt open all the way because of my bath, which might be the issue" (a picture from above, a red line where her door stops), and "the air vent ceiling boxes in bathroom are shaped slightly different coming across the room close the door leaving full height ceiling either side ... It links the same in bedroom 2" (two photos).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N475 | **The bathroom's front wall back, its door stops on the bath.** The wall 2.2 back (its room side on the stairwell's edge, -41), so the door stops where its edge meets the bath's end, about 76° (was 84°, 15 off the wall behind it). Bedroom 2's frame now 5 off the corner. | survey_data, model, check_model | — | Done |
+| N476 | **The vent's boxing.** A 40 wide box across the bathroom at the dormer's front edge (underside 219, sides splayed up), on through bedroom 2; the ceiling full height either side (the low dormer ceiling over the bath and toilet gone). Width E. | survey_data (VENT), model | her tape on its width | Done |
+
+## 65. Wall storage ideas as options (17 Dec 2026)
+Emma, 17 Dec: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans for now but make it an option view these designs like the bedroom 2 bed"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N464 | **Wall storage on the Designs cards, nothing the plan.** Bedroom 2: side wall (a high oak shelf at 198 past the slope · three METOD wall cupboards), over the radiator (a SKÅDIS pegboard · two oak shelves). Bedroom 1: facing the bed (two oak shelves · a peg rail with a shelf, shallow: 39 to the bed's foot), over the door (an oak shelf · a cupboard). The hall gets a Designs card (`fin:hall:140`): over the bench (shelf and coat hooks · a wall cabinet), over the living room door (a shelf · a cupboard), the corridor wall past the door's swing (picture ledges · a slim cabinet). Slots 115-116, 123-124, 140-142; `kopt.bed1.facing/door.*`, `kopt.bed2.side/rad.*`, `kopt.hall.*` | `survey_data.py`, `model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js`, `25_dock.js` | | Done |
+| N477 | **A smaller WC basin, a full-size WC door.** The client: "make the lower bathroom sink smaller so the doorframe can be larger to match real life". The door 71 (a standard 686 leaf, E; was 58), the basin a slim 40 × 20 (E; was 46 × 30), its swing clear | `survey_data.py` | The door's and basin's real sizes | Done |
+| N478 | **The WC's pipe box.** The client: "the bathroom has the same stick out wall covering pipes as the living room, so downstairs bathroom on the back left". The living room's 22 × 23 box under it, full height, the riser inside; the window 5 off its side, the toilet and cistern centred under the window, the bin by the box | `survey_data.py`, `model.py`, `storage_ideas.py` | The box's size in the WC | Done |
+
+## 66. The space under the stairs, from the larder (18 Dec 2026)
+Emma, 18 Dec: "i see what youve done with the larder and think this is great but is there anyway we can utilise the under stair space, happy to have another seperate design"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N480 | **Pull-outs under the stairs, an option.** Designs (kitchen card, slot 104): Shelves (as now, the plan) · Pull-outs under the stairs: the void under the lower flight (85 wide, its soffit 61 up at the larder's front to 207 at the back) opened as five pull-outs 80 deep, flush birch fronts stepped to the slope, the middle one shown out; the stair wall's shelves off with it. Look only (E, made to fit, £700–1,300) | `survey_data.py` `LARDER["under"]`, `model.py` `kitchen_stores`, `22_kitopts.js`, `23_finish.js`, `22_kitchen.js` | | Done |
+| N481 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR 510) |

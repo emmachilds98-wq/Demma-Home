@@ -8,7 +8,7 @@ const SUNCFG = { lux: 80, out: 0.5 };   // tuned on stills: the bars' shadows re
    lawn, concrete, paving, road, carpet, tiles, boards. Each: the canvas and the metres it covers */
 const HTEX = {}, HI_T = new Set(["tile_w", "tile_f", "door_wood", "chalk"]);
 /* R3: finishes without a photo take one of ours (build_textures.finishes), their own colour over a white detail map (TINT) */
-const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "composite", bin_door: "matchboard", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", wardrobe: "melamine",
+const HTEX_AS = { kunit: "gloss", bpanel: "gloss", artisan: "oak", frame_out: "upvc", door_out: "composite", bin_door: "matchboard", gutter: "upvc", sill_board: "upvc", skirting: "gloss", door_white: "joinery", door_leaf: "joinery", door_cream: "joinery", door_wood: "joinery", woodwork: "upvc", newel: "joinery", rail_white: "gloss", steel: "brushed", steel_dark: "brushed", sink: "brushed", sink_bowl: "brushed", sink_floor: "brushed", wardrobe: "melamine",
   rattan: "lr_hessian", pnt_green: "joinery", pnt_beige: "joinery", pnt_grey: "joinery", pnt_red: "joinery", pnt_navy: "joinery", pnt_tan: "joinery",
   /* N392: the last flat or drawn surfaces get a made texture (build_textures.textiles): the rugs' wool, sisal's jute, the fabric boxes',
      canvases' and tapestry's weave, painted doors' timber, the eaves' and wardrobe backs' boards, the timber's grain */
@@ -103,11 +103,11 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
         finD *= vec3(0.95, 0.95, 0.96) * (0.94 + 0.1 * gm) * (1.0 - (0.08 + 0.08 * gd) * exp(-max(gh + 15.0, 0.0) / 30.0)); }` : ""} } }
   vec4 diffuseColor = vec4( finD, opacity );`);
     /* Emma (16 Dec): "the lighting keeps making ceilings appear yellow when they shouldnt": a ceiling (and slope) takes the light's
-       brightness but mostly not its tint (warm bulbs, the floors' bounce in the bake, the hemi's brown ground), so it reads as its own
-       colour, as the eye sees a white ceiling under warm bulbs; walls and floors keep the warmth. Same program, no new shader */
+       brightness but not its tint (warm bulbs, the floors' bounce in the bake, the hemi's brown ground), so it reads as its own
+       colour, as the eye sees a white ceiling under warm bulbs (17 Dec: all of it, "like the entrance hall"); walls and floors keep the warmth. Same program */
     if (!wall) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `if (finKind > 0.5 && finKind < 1.5) {
     vec3 lw = vec3(0.2126, 0.7152, 0.0722); float ly = dot(outgoingLight, lw), ld = max(dot(diffuseColor.rgb, lw), 1e-4);
-    outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), 0.8); }
+    outgoingLight = diffuseColor.rgb * (ly / ld); }
   #include <opaque_fragment>`);
     if (wall) paintGrain(sh);   // N172: the emulsion's tone and sheen
   };

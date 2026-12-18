@@ -548,6 +548,11 @@ def first_walls(o, rs, ds, y0, y1):
         l0, l1, a0, a1 = (z0, z1, x0, x1) if axis == "x" else (x0, x1, z0, z1)
         for seg in _split_dormer(fl, axis, a0, a1):
             top = min(y1, _wall_top(axis, seg, l0, l1))
+            # 17 Dec, Emma: the bathroom's and the office's doors have an internal window "above the door frame to the ceiling with
+            # a door frame edge": no wall over those two (the 16 Dec hole was in the old walls, which the first floor doesn't use)
+            if k == 2 and any(d["id"] in FANLIGHT_DOORS and d["axis"] == axis and seg[0] - 1 <= d["a"] and d["b"] <= seg[1] + 1
+                              and l0 - 0.1 <= d["line"] <= l1 + 0.1 for d in ds):
+                continue
             for ya, yb in ((y0 - SLAB, head), (head, top)) if k == 1 else ((head, top),):
                 if yb - ya > 0.2:
                     wall(o, "paint", axis, l0, l1, seg[0], seg[1], ya, yb)
@@ -565,7 +570,31 @@ def first_walls(o, rs, ds, y0, y1):
         for low, u in ((True, l0 - 5), (False, l1 + 5)):
             _door_face(o, d, d["axis"], l0, l1, low, y0, D.HEAD_CAP.get(d["id"]) == rid(u))
         _door_lining(o, d, d["axis"], l0, l1, y0)
+        if d["id"] in FANLIGHT_DOORS:
+            _fanlight(o, d, d["axis"], l0, l1, y0, y1)
     o.end()
+
+
+def _fanlight(o, d, axis, l0, l1, y0, y1):
+    """The internal window over a door (the bathroom's, the office's): glazed from the door's head to the ceiling, the lining and the
+    architrave's legs running on up to the ceiling, a transom on the door's head, a lining under the ceiling (the landing photos)."""
+    o.end()
+    o.item("landing.fanlights", "The internal windows over the doors", "landing", kind="fitting", src="client v78, 17 Dec + E", data=("LANDING", "fanlight"), measure=False)
+    fa, fb = D.LANDING["fanlight"]
+    put = (lambda m, xa, ya, xb, yb, za, zb: o.box(m, xa, ya, za, xb, yb, zb)) if axis == "x" else \
+        (lambda m, xa, ya, xb, yb, za, zb: o.box(m, za, ya, xa, zb, yb, xb))
+    h, g0, g1, c = y0 + D.DOOR_H, y0 + fa, y0 + fb, y1
+    mid = (l0 + l1) / 2
+    put("glass", d["a"], g0, d["b"], g1, mid - 0.3, mid + 0.3)                       # the pane, in the middle of the wall
+    put("woodwork", d["a"], h, d["a"] + 0.6, c, l0, l1); put("woodwork", d["b"] - 0.6, h, d["b"], c, l0, l1)   # the lining, on up
+    put("woodwork", d["a"] + 0.6, h, d["b"] - 0.6, g0, l0, l1)                      # the transom over the door
+    put("woodwork", d["a"] + 0.6, g1, d["b"] - 0.6, c, l0, l1)                      # the head lining under the ceiling
+    for zf in (l0 - 1.2, l1):                                                       # the architrave's legs on both faces, to the ceiling
+        put("woodwork", d["a"] - 6, h + 6, d["a"] + 0.8, c, zf, zf + 1.2); put("woodwork", d["b"] - 0.8, h + 6, d["b"] + 6, c, zf, zf + 1.2)
+        put("woodwork", d["a"] + 0.8, g1 - 0.8, d["b"] - 0.8, c, zf, zf + 1.2)       # a thin top under the ceiling
+    for zz in (mid - 1.6, mid + 0.6):                                               # the glazing beads round the pane
+        put("woodwork", d["a"] + 0.6, g0, d["a"] + 1.6, g1, zz, zz + 1); put("woodwork", d["b"] - 1.6, g0, d["b"] - 0.6, g1, zz, zz + 1)
+        put("woodwork", d["a"] + 0.6, g0, d["b"] - 0.6, g0 + 1, zz, zz + 1); put("woodwork", d["a"] + 0.6, g1 - 1, d["b"] - 0.6, g1, zz, zz + 1)
 
 
 def _covers(spans, a0, a1):
@@ -991,11 +1020,12 @@ def roof(o):
             # line: the slope's white end showed as a strip along it) and, by the alcove, on down to the floor (the slot to the closed-off
             # corner's face showed the tiles' underside as a dark line by the desk's end)
             bz = D.BED2["block_z"]
-            o.prism("paint", "x", xi, xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
-                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only
+            o.prism("paint", "x", D.BED2["block_x"], xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
+                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + B["beam_y"]), (DORMER_BACK, yf + B["beam_y"]), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])
+            vz0 = vent_z()[0]; ys = yf + B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
+            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, ys), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
     # flat roof meets the slope
@@ -1300,9 +1330,10 @@ def kitchen(o):
             o.box("khandle", c - 0.8, y - 5, z0 - 4.5, c + 0.8, y + 5, z0 - 1.8)
         else:
             o.box("khandle", x1 + 1.8, y - 5, c - 0.8, x1 + 4.5, y + 5, c + 0.8)
-    def unit(x0, x1, z0, z1, face, corner=False, pans=False):
-        # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395)
-        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(TOP - WT), z1 - 1)
+    def unit(x0, x1, z0, z1, face, corner=False, pans=False, top=None):
+        # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395); top: where
+        # the carcass stops (the sink unit's under the bowls, 17 Dec 2026: its top read as the bowls' floor 4 down)
+        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
         # N198: a kickboard over the legs, set back 5 (the units on legs before)
@@ -1356,7 +1387,9 @@ def kitchen(o):
                 if kind == "dishwasher":
                     front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3)
                 continue
-            unit(x0, x1, z0, z1, face, corner=kind == "corner")
+            sk = K["sink"]
+            unit(x0, x1, z0, z1, face, corner=kind == "corner",
+                 top=TOP - sk["deep"] - 1.5 if run == "north" and x0 < sk["bowls"][-1][1] and sk["bowls"][0][0] < x1 else None)
     # the worktops (black speckled) and the sink
     o.item("kitchen.worktop", "The worktops and sink", "kitchen", src="client's photos + E", data=("KITCHEN", "sink"), axis="x")
     SK = K["sink"]; (fx0, fx1), (bz0, bz1), bd = SK["x"], SK["bowl_z"], SK["deep"]
@@ -1369,21 +1402,32 @@ def kitchen(o):
     o.box("worktop", 0, Y(TOP - WT), BACK, DEEP + 2, Y(TOP), 36.2)
     o.box("worktop", 0, Y(TOP - WT), 36.2 - DEEP - 2, 135, Y(TOP), 36.2)
     # the client (16 Dec 2026): "add my real double sink to the kitchen with the drainer and spray nozzle adjustable tap": an inset
-    # stainless sink, two bowls over the sink unit where the sink was, its ribbed drainer over the washer (the photo's dish rack), the
-    # flange round them on the worktop
-    o.box("steel", fx0, Y(TOP), BACK + bz0 - 4, b1a, Y(TOP + 0.4), BACK + bz1 + 4)                  # the flange: the end, the back, the front
-    o.box("steel", b1a, Y(TOP), BACK + bz0 - 4, b2b, Y(TOP + 0.4), BACK + bz0)
-    o.box("steel", b1a, Y(TOP), BACK + bz1, b2b, Y(TOP + 0.4), BACK + bz1 + 4)
-    o.box("steel", b1b, Y(TOP - bd), BACK + bz0, b2a, Y(TOP + 0.4), BACK + bz1)                      # the bridge between the bowls
-    for xa, xb in SK["bowls"]:                                     # each bowl: its sides, its floor, the plug
-        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xa + 0.6, Y(TOP), BACK + bz1)
-        o.box("steel", xb - 0.6, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz1)
-        o.box("steel", xa, Y(TOP - bd), BACK + bz0, xb, Y(TOP), BACK + bz0 + 0.6)
-        o.box("steel", xa, Y(TOP - bd), BACK + bz1 - 0.6, xb, Y(TOP), BACK + bz1)
-        o.box("steel_dark", xa + 0.6, Y(TOP - bd), BACK + bz0 + 0.6, xb - 0.6, Y(TOP - bd + 0.4), BACK + bz1 - 0.6)
-        o.lathe("chrome", (xa + xb) / 2, Y(TOP - bd + 0.4), BACK + (bz0 + bz1) / 2, [(0, 0), (4.2, 0), (4.2, 0.2), (0, 0.3)])
-        o.lathe("steel_dark", (xa + xb) / 2, Y(TOP - bd + 0.5), BACK + (bz0 + bz1) / 2, [(0, 0), (2.4, 0), (2.4, 0.15), (0, 0.15)])
-    o.box("steel", b2b, Y(TOP), BACK + bz0 - 4, fx1, Y(TOP + 0.6), BACK + bz1 + 4)                  # the drainer, its ribs running to the bowl
+    # stainless sink, its ribbed drainer over the washer (the photo's dish rack), the flange round them on the worktop; 17 Dec 2026:
+    # "make left hand side sink half size. make sure both sinks visibly have a water bowl i can see": a 1.5-bowl sink, each bowl 18
+    # deep in satin steel, rounded inside corners, its floor falling to the waste, a darker floor so the depth reads
+    o.box("sink", fx0, Y(TOP), BACK + bz0 - 4, b1a, Y(TOP + 0.4), BACK + bz1 + 4)                   # the flange: the end, the back, the front
+    o.box("sink", b1a, Y(TOP), BACK + bz0 - 4, b2b, Y(TOP + 0.4), BACK + bz0)
+    o.box("sink", b1a, Y(TOP), BACK + bz1, b2b, Y(TOP + 0.4), BACK + bz1 + 4)
+    o.box("sink", b1b, Y(TOP - bd), BACK + bz0, b2a, Y(TOP + 0.4), BACK + bz1)                       # the bridge between the bowls
+    for xa, xb in SK["bowls"]:                                     # each bowl: its rim, its sides, rounded corners, its floor, the waste
+        za, zb, R = BACK + bz0, BACK + bz1, 3.0
+        for (x0_, x1_, z0_, z1_) in ((xa - 0.5, xb + 0.5, za - 0.5, za), (xa - 0.5, xb + 0.5, zb, zb + 0.5),
+                                     (xa - 0.5, xa, za, zb), (xb, xb + 0.5, za, zb)):
+            o.box("chrome", x0_, Y(TOP + 0.4), z0_, x1_, Y(TOP + 0.7), z1_)                      # the rolled rim, catching the light
+        o.box("sink_bowl", xa, Y(TOP - bd), za, xa + 0.6, Y(TOP), zb)
+        o.box("sink_bowl", xb - 0.6, Y(TOP - bd), za, xb, Y(TOP), zb)
+        o.box("sink_bowl", xa, Y(TOP - bd), za, xb, Y(TOP), za + 0.6)
+        o.box("sink_bowl", xa, Y(TOP - bd), zb - 0.6, xb, Y(TOP), zb)
+        for cx_, cz_, sx_, sz_ in ((xa, za, 1, 1), (xb, za, -1, 1), (xa, zb, 1, -1), (xb, zb, -1, -1)):   # the corners' radius
+            o.prism("sink_bowl", "y", Y(TOP - bd), Y(TOP), [(cx_ + sx_ * 0.6, cz_ + sz_ * 0.6), (cx_ + sx_ * R, cz_ + sz_ * 0.6),
+                    (cx_ + sx_ * (0.6 + (R - 0.6) * 0.3), cz_ + sz_ * (0.6 + (R - 0.6) * 0.3)), (cx_ + sx_ * 0.6, cz_ + sz_ * R)])
+        o.box("sink_floor", xa + 0.6, Y(TOP - bd), za + 0.6, xb - 0.6, Y(TOP - bd + 0.4), zb - 0.6)
+        wx, wz = (xa + xb) / 2, (za + zb) / 2
+        o.lathe("sink_floor", wx, Y(TOP - bd + 0.4), wz, [(0, 0), (1, 0), (1, 0.6), (0, 0.15)], (xb - xa) / 2 - 1.2, (zb - za) / 2 - 1.2)   # the fall to the waste
+        o.lathe("chrome", wx, Y(TOP - bd + 0.4), wz, [(0, 0), (4.2, 0), (4.2, 0.25), (0, 0.35)])
+        o.lathe("steel_dark", wx, Y(TOP - bd + 0.55), wz, [(0, 0), (2.4, 0), (2.4, 0.15), (0, 0.15)])
+        o.box("steel_dark", wx - 2.5, Y(TOP - 4.5), za + 0.6, wx + 2.5, Y(TOP - 3.5), za + 0.7)   # the overflow slot on the back wall
+    o.box("sink", b2b, Y(TOP), BACK + bz0 - 4, fx1, Y(TOP + 0.6), BACK + bz1 + 4)                   # the drainer, its ribs running to the bowl
     for k in range(7):
         zr = BACK + bz0 + 3 + k * (bz1 - bz0 - 6) / 6
         o.box("steel_dark", b2b + 3, Y(TOP + 0.6), zr - 0.4, fx1 - 4, Y(TOP + 0.75), zr + 0.4)
@@ -1510,23 +1554,33 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
             for d in (-1, 1):                                        # its support: two bars each way, on four feet
                 o.box("black", bx - r - 3, y + 2.4, bz + d * (r * 0.55) - 0.5, bx + r + 3, y + 3.4, bz + d * (r * 0.55) + 0.5)
                 o.box("black", bx + d * (r * 0.55) - 0.5, y + 2.4, bz - r - 3, bx + d * (r * 0.55) + 0.5, y + 3.4, bz + r + 3)
-    # (b) a 50 cm freestanding gas cooker, twin cavity, black, in the cooker's gap (Currys: Hotpoint HDG5GCB, 50 × 60 × 90)
-    G = O["gas50"]; z0, z1, x1 = ca + 0.5, cb - 0.5, DEEP
-    o.item("kopt.cook.gas50", "A 50 cm gas cooker", "kitchen", kind="appliance", src=G["src"], measure=False)
-    o.box("black_app", 0.5, Y(0), z0, x1, Y(G["h"] - 1), z1)
-    o.box("black", x1 - 4, Y(0), z0 + 1, x1, Y(8), z1 - 1)                                    # the plinth, set in
-    front("+x", 0, x1, z0, z1, Y(9), Y(52), "glass_dark", inset=3.5)                         # the main oven's door
-    front("+x", 0, x1, z0, z1, Y(55), Y(77), "glass_dark", inset=3.5)                        # the grill's
-    for hy in (49.5, 74.5):                                          # their bar handles on stand-offs
-        o.box("chrome", x1 + 4, Y(hy), z0 + 6, x1 + 5.4, Y(hy + 1.4), z1 - 6)
-        for hz in (z0 + 7, z1 - 8):
-            o.box("chrome", x1 + 1.8, Y(hy + 0.2), hz, x1 + 4, Y(hy + 1.2), hz + 1)
-    front("+x", 0, x1, z0, z1, Y(79), Y(89), "black", inset=1.5)                             # the panel, its five knobs
-    for i in range(5):
-        knob(x1 + 1.8, Y(84), z0 + 7 + i * (z1 - z0 - 14) / 4)
-    o.box("black", 0.5, Y(G["h"] - 1), z0, x1, Y(G["h"]), z1)                                 # the hob's top
-    zm = (z0 + z1) / 2
-    burners(30, zm, [((-11, -11), 3.6), ((-11, 11), 4.6), ((11, -11), 4.6), ((11, 11), 3.0)], Y(G["h"]))
+    def zones(cx, cz, rs, y):                                        # an induction or ceramic top's zones: thin rings on the glass
+        for (u, v), r in rs:
+            o.lathe("steel_dark", cx + u, y, cz + v, [(r - 0.4, 0), (r, 0), (r, 0.25), (r - 0.4, 0.25)])
+    def cooker50(iid, name, src, gas):
+        # (b) a 50 cm freestanding cooker, twin cavity, black, in the cooker's gap: gas (Hotpoint HDG5GCB) or electric (Beko KDVC563AK)
+        z0, z1, x1 = ca + 0.5, cb - 0.5, DEEP
+        o.item(iid, name, "kitchen", kind="appliance", src=src, measure=False)
+        o.box("black_app", 0.5, Y(0), z0, x1, Y(89), z1)
+        o.box("black", x1 - 4, Y(0), z0 + 1, x1, Y(8), z1 - 1)                                    # the plinth, set in
+        front("+x", 0, x1, z0, z1, Y(9), Y(52), "glass_dark", inset=3.5)                         # the main oven's door
+        front("+x", 0, x1, z0, z1, Y(55), Y(77), "glass_dark", inset=3.5)                        # the grill's
+        for hy in (49.5, 74.5):                                          # their bar handles on stand-offs
+            o.box("chrome", x1 + 4, Y(hy), z0 + 6, x1 + 5.4, Y(hy + 1.4), z1 - 6)
+            for hz in (z0 + 7, z1 - 8):
+                o.box("chrome", x1 + 1.8, Y(hy + 0.2), hz, x1 + 4, Y(hy + 1.2), hz + 1)
+        front("+x", 0, x1, z0, z1, Y(79), Y(89), "black", inset=1.5)                             # the panel, its knobs
+        for i in range(5):
+            knob(x1 + 1.8, Y(84), z0 + 7 + i * (z1 - z0 - 14) / 4)
+        zm = (z0 + z1) / 2
+        if gas:
+            o.box("black", 0.5, Y(89), z0, x1, Y(90), z1)                                         # the hob's top, its burners
+            burners(30, zm, [((-11, -11), 3.6), ((-11, 11), 4.6), ((11, -11), 4.6), ((11, 11), 3.0)], Y(90))
+        else:
+            o.box("glass_dark", 0.5, Y(89), z0, x1, Y(90), z1)                                    # the ceramic top, four zones
+            zones(30, zm, [((-11, -11), 7.5), ((-11, 11), 9.0), ((11, -11), 9.0), ((11, 11), 6.5)], Y(90))
+    cooker50("kopt.cook.gas50", "A 50 cm gas cooker", O["gas50"]["src"], True)
+    cooker50("kopt.cook.elec50", "A 50 cm electric cooker", O["elec50"]["src"], False)
     # (c) her own built-in single oven raised in a tall housing in the fridge's gap, the fridge to the larder
     H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
     o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
@@ -1545,16 +1599,42 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     o.box("chrome", fa + 6, Y(oy1 - 9), zf0 - 5.4, fb - 6, Y(oy1 - 7.6), zf0 - 4)            # the door's bar handle on stand-offs
     for hx in (fa + 7, fb - 8):
         o.box("chrome", hx, Y(oy1 - 8.8), zf0 - 4, hx + 1, Y(oy1 - 7.8), zf0 - 1.8)
-    # and in the cooker's gap a gas hob over a pan-drawer unit
-    B = O["hob"]
-    o.item("kopt.cook.hob", "A gas hob over pan drawers", "kitchen", kind="appliance", src=B["src"], measure=False)
+    # and in the cooker's gap pan drawers, the hob over them (gas or induction), or the hob over the 70 unit beside it (N395, 18 Dec)
+    o.item("kopt.cook.pans", "Pan drawers in the cooker's gap", "kitchen", src="E (a 50 pan-drawer base unit)", measure=False)
     unit(0.0, DEEP, ca, cb, "+x", pans=True)
+    B = O["hob"]
+    o.item("kopt.cook.hob.gas", "A gas hob", "kitchen", kind="appliance", src=B["src"], measure=False)
     hw, hd = B["w"], B["d"]; hz0, hx0 = (ca + cb - hw) / 2, 4.0
     o.box("black_app", hx0, Y(TOP), hz0, hx0 + hd, Y(TOP + 0.6), hz0 + hw)                   # the glass top
     burners(hx0 + hd / 2 - 3, (ca + cb) / 2, [((-9, -13), 3.6), ((-9, 13), 4.6), ((9, -13), 4.6), ((9, 13), 3.0)], Y(TOP + 0.6))
     for i in range(4):                                               # its knobs along the front
         kz = hz0 + 9 + i * (hw - 18) / 3
         o.lathe("black", hx0 + hd - 3.5, Y(TOP + 0.6), kz, [(0, 0), (1.9, 0), (1.9, 2.2), (0, 2.4)])
+    I = O["ind"]
+    def induction(iid, name, z0_, z1_):                              # a plug-in induction hob, flush black glass, its touch strip
+        o.item(iid, name, "kitchen", kind="appliance", src=I["src"], measure=False)
+        zc, x0_ = (z0_ + z1_) / 2, 4.0
+        o.box("glass_dark", x0_, Y(TOP), zc - I["w"] / 2, x0_ + I["d"], Y(TOP + 0.5), zc + I["w"] / 2)
+        zones(x0_ + I["d"] / 2 - 3, zc, [((-9, -14), 7.0), ((-9, 14), 9.0), ((9, -14), 9.0), ((9, 14), 6.0)], Y(TOP + 0.5))
+        o.box("steel_dark", x0_ + I["d"] - 6, Y(TOP + 0.5), zc - 18, x0_ + I["d"] - 3, Y(TOP + 0.75), zc + 18)
+    induction("kopt.cook.hob.ind", "An induction hob", ca, cb)
+    (ua, ub) = O["unit70"]
+    induction("kopt.cook.hob.u70", "An induction hob over the 70 unit", ua, ub)
+    o.box("steel", 22.0, Y(142), ua + 3, 31.0, Y(145), ua + 60)                              # the telescopic hood's visor under the cupboard
+    o.box("black", 2.0, Y(144.4), ua + 3, 22.0, Y(145), ua + 60)                             # and its filter
+    # the extractor over the cooker's gap: 60 wide on the tiles between the wall cupboards, ducted out through the outside wall behind
+    V = O["hood"]; (va, vb), vy = V["z"], V["y"]; vm = (va + vb) / 2
+    o.item("kopt.hood.chimney", "A chimney hood", "kitchen", kind="appliance", src=V["src"], measure=False)
+    o.box("steel", 0.8, Y(vy), va + 0.5, 50.0, Y(vy + 5), vb - 0.5)                          # the canopy's lip, then its slope in steps
+    for k, xd in enumerate((44.0, 36.0, 28.0)):
+        o.box("steel", 0.8, Y(vy + 5 + k * 3), va + 0.5 + (50 - xd) / 4, xd, Y(vy + 8 + k * 3), vb - 0.5 - (50 - xd) / 4)
+    o.box("steel", 0.8, Y(vy + 14), vm - 13, 26.0, Y(CEIL), vm + 13)                          # the chimney to the ceiling
+    o.box("steel_dark", 6.0, Y(vy - 0.2), va + 4, 46.0, Y(vy), vb - 4)                       # its filters
+    o.item("kopt.hood.glass", "An angled glass hood", "kitchen", kind="appliance", src=V["src"], measure=False)
+    o.box("black", 0.8, Y(vy + 30), vm - 13, 24.0, Y(CEIL), vm + 13)                          # the chimney
+    o.box("black", 0.8, Y(vy), va + 0.5, 22.0, Y(vy + 44), vb - 0.5)                          # the motor's box on the wall
+    o.prism("glass_dark", "z", va + 0.5, vb - 0.5, [(22.0, Y(vy + 44)), (24.0, Y(vy + 44)), (50.0, Y(vy + 6)), (48.0, Y(vy + 4))])   # the glass, angled out
+    o.box("steel_dark", 22.0, Y(vy), va + 3, 48.0, Y(vy + 0.4), vb - 3)                       # the filter under it
     # the fridge to the larder leaves its gap: a unit to match the run's and the worktop over it (when the oven doesn't take it)
     o.item("kopt.fridge.gap", "A unit where the fridge was", "kitchen", src=O["src_gap"], measure=False)
     unit(fa, fb, zf0, zf1, "-z")
@@ -1627,30 +1707,34 @@ def kitchen_stores(o):
     Y = lambda h: y0 + h
     rs = {r["id"]: r for r in rooms("lower")}
     st, cu = rs["lower_store"], rs["kitchen_cupboard"]
-    # ---- the larder: shelves along its west wall (x0), past the door's swing, to the washer dryer's corner
+    # ---- the larder (N448, the client 17 Dec 2026: "larder storage sticks in the doorway, make custom furniture and storage in there"):
+    # the door is nearly the room's width, so nothing stands on the floor on its latch side. Fitted birch ply shelves on the stair
+    # wall (the hinge side, 13 past the jamb's line), clear of the door's swing; shelves over the washer dryer's corner on the back wall
+    # (its 85 under kept); one high shelf over the way in for spare boxes, over your head. The way to the back stays 60 wide.
+    x0, xe = st["x0"], stair()["x0"] - 2.5                           # the west wall, the stair wall's face (lower_stairs' wall up the flight)
+    S = L["shelves"]; dp, lv = S["d"], S["levels"]
+    xf = xe - dp                                                     # the shelves' front
     o.item("larder.shelves", "The larder shelves", "lower_store", src=L["src"], data=("LARDER", "shelves"), axis="z")
-    x0, dp, lv = st["x0"], L["shelves"]["d"], L["shelves"]["levels"]
-    x1 = x0 + dp
-    def pantry(za, zb, crates=True):                                 # the shelves from za to zb along the wall, what's on them
+    def pantry(za, zb, crates=True):                                 # the shelves from za to zb along the stair wall, what's on them
         for zu in (za, (za + zb) / 2 - 0.9, zb - 1.8):                   # three uprights
-            o.box("birch", x0, Y(0), zu, x1, Y(lv[-1] + 1.8), zu + 1.8)
+            o.box("birch", xf, Y(0), zu, xe, Y(lv[-1] + 1.8), zu + 1.8)
         for k, h in enumerate(lv):
-            o.box("birch", x0, Y(h), za, x1, Y(h + 1.8), zb)
-            o.box("pine", x1 - 1.2, Y(h + 1.8), za + 1.8, x1, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
+            o.box("birch", xf, Y(h), za, xe, Y(h + 1.8), zb)
+            o.box("pine", xf, Y(h + 1.8), za + 1.8, xf + 1.2, Y(h + 3.4), zb - 1.8)      # a lip on each, so jars don't walk off
             top = Y(h + 1.8)
             z = za + 4.0
+            xc = xe - dp / 2
             while z < zb - 8:                                            # what's on it: jars, tins, packets, bottles, by the shelf
                 kind = (k * 3 + int(z)) % 5
-                xc = x0 + dp / 2
                 if k == len(lv) - 1:                                     # the top shelf: spare boxes
                     w = min(26.0, zb - 4 - z)
                     if w > 10:
-                        o.box("storebox", x0 + 3, top, z, x1 - 4, top + 22, z + w); o.box("birch", x0 + 2.6, top + 22, z - 0.4, x1 - 3.6, top + 23, z + w + 0.4)
+                        o.box("storebox", xf + 4, top, z, xe - 3, top + 22, z + w); o.box("birch", xf + 3.6, top + 22, z - 0.4, xe - 2.6, top + 23, z + w + 0.4)
                     z += w + 4; continue
                 if kind == 0:                                            # three jars, their lids
                     for j in range(3):
                         if z + 9 > zb - 4: break
-                        o.lathe("jar", xc + (j - 1) * 0.0, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
+                        o.lathe("jar", xc, top, z + 4.5, [(0, 0), (4.2, 0), (4.4, 15), (3.6, 16.5), (0, 16.5)])
                         o.lathe("pine", xc, top + 16.5, z + 4.5, [(0, 0), (3.8, 0), (3.8, 2.4), (0, 2.4)])
                         z += 10
                 elif kind == 1:                                          # a stack of tins
@@ -1663,7 +1747,7 @@ def kitchen_stores(o):
                 elif kind == 2:                                          # cereal and pasta packets, face out
                     for j in range(2):
                         if z + 8 > zb - 4: break
-                        o.box("book%d" % ((j + k) % 6), x0 + 6, top, z, x1 - 3, top + 26 - j * 4, z + 7); z += 8
+                        o.box("book%d" % ((j + k) % 6), xf + 3, top, z, xe - 6, top + 26 - j * 4, z + 7); z += 8
                 elif kind == 3:                                          # bottles: oil, vinegar
                     for j in range(3):
                         if z + 7 > zb - 4: break
@@ -1672,21 +1756,73 @@ def kitchen_stores(o):
                 else:                                                    # a rattan basket
                     w = min(30.0, zb - 4 - z)
                     if w > 12:
-                        o.box("rattan", x0 + 3, top, z, x1 - 2, top + 14, z + w)
+                        o.box("rattan", xf + 2, top, z, xe - 3, top + 14, z + w)
                     z += w + 3
                 z += 3
-        for k, zc in enumerate((za + 16, za + 52) if crates else ()):                     # under the shelves: the vegetable crates
-            o.box("pine", x0 + 3, Y(0), zc - 15, x1 - 3, Y(24), zc + 15)
-            o.box("book%d" % (k + 1), x0 + 5, Y(18), zc - 13, x1 - 5, Y(23), zc + 13)
-    pantry(*L["shelves"]["z"])
-    # N395: the fridge in the larder (22_kitchen.js KIT_FRIDGE): on its west wall past the door's swing, the shelves short of it
+        for k, zc in enumerate((za + 18, za + 54, za + 90) if crates else ()):            # under the shelves: the vegetable crates
+            o.box("pine", xf + 3, Y(0), zc - 15, xe - 3, Y(24), zc + 15)
+            o.box("book%d" % (k + 1), xf + 5, Y(18), zc - 13, xe - 5, Y(23), zc + 13)
+    pantry(*S["z"])
+    # over the washer dryer's corner: shelves on the back wall, the corner's floor kept for it
+    B = L["back"]; bz1 = st["z1"]; bz0 = bz1 - B["d"]; bx1 = xf - 0.8
+    o.item("larder.back", "The shelves over the washer dryer's corner", "lower_store", src=L["src"], data=("LARDER", "back"), axis="x")
+    for h in B["levels"]:
+        o.box("birch", x0, Y(h), bz0, bx1, Y(h + 1.8), bz1)
+        o.box("pine", x0 + 1.8, Y(h + 1.8), bz0, bx1 - 1.8, Y(h + 3.4), bz0 + 1.2)
+    for xb in (x0, bx1 - 1.8):                                         # its two battens
+        o.box("pine", xb, Y(B["levels"][0] - 4), bz0 + 2, xb + 1.8, Y(B["levels"][0]), bz1)
+    for k, (h, kind) in enumerate(zip(B["levels"], ("laundry", "boxes", "boxes"))):
+        top = Y(h + 1.8)
+        if kind == "laundry":                                        # the laundry basket and the detergent
+            o.box("rattan", x0 + 4, top, bz0 + 4, x0 + 44, top + 26, bz1 - 3)
+            o.box("pc_white", bx1 - 14, top, bz0 + 8, bx1 - 4, top + 24, bz0 + 22)
+        else:
+            for j in range(2):
+                o.box("storebox", x0 + 3 + j * 29, top, bz0 + 3, x0 + 29 + j * 29, top + 24, bz1 - 3)
+    # one high shelf over the way in, its two brackets, spare boxes on it
+    Hs = L["high"]
+    o.item("larder.high", "The high shelf over the way in", "lower_store", src=L["src"], data=("LARDER", "high"), axis="z")
+    hz0, hz1 = Hs["z"]
+    o.box("birch", x0, Y(Hs["h"]), hz0, x0 + Hs["d"], Y(Hs["h"] + 1.8), hz1)
+    for zb_ in (hz0 + 8, hz1 - 10):
+        o.box("black", x0, Y(Hs["h"] - 16), zb_, x0 + Hs["d"] - 4, Y(Hs["h"]), zb_ + 2)
+    z = hz0 + 4
+    while z + 30 < hz1:
+        o.box("storebox", x0 + 2, Y(Hs["h"] + 1.8), z, x0 + Hs["d"] - 2, Y(Hs["h"] + 26), z + 30); z += 34
+    # N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): an
+    # option (22_kitopts.js slot 104) in place of the stair wall's shelves: the void under the flight (85 wide) opened from the larder,
+    # pull-out units on full-extension runners, each as tall as the soffit lets it be at its low end, birch ply fronts flush with the
+    # wall, a black finger pull on each; the second shown pulled out. The low one by the door for bottles and bulk packs.
+    U = L["under"]
+    sb = stair(); rise, going = sb["rise"], sb["going"]
+    soff = lambda z: (z - sb["z0"]) / going * rise - rise - 14          # the soffit's height over the larder's floor at z
+    o.item("kopt.larder.pull", "Pull-outs under the stairs", "lower_store", src=U["src"], measure=False)
+    ux1 = xe + U["d"]                                                # the units' backs, in the void
+    for k, (za, zb) in enumerate(U["z"]):
+        h = soff(za) - U["clear"]                                    # under the slope at its low end
+        dx = -U["shown_out"] if k == U["shown"] else 0.0
+        fx0, fx1 = xe - 1.4 + dx, xe + dx                            # its front, flush with the wall's face when shut
+        o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(h), zb - 0.2)
+        o.box("black", fx0 - 1.2, Y(h - 9), (za + zb) / 2 - 7, fx0, Y(h - 6), (za + zb) / 2 + 7)   # the finger pull
+        if dx:                                                       # pulled out: its sides, its shelves, what's on them
+            for zs in (za + 0.6, zb - 2.4):
+                o.box("birch", fx1, Y(1.0), zs, ux1 + dx, Y(h - 2), zs + 1.8)
+            lv_ = [6.0] + [t for t in (38.0, 70.0, 102.0) if t < h - 20]
+            for t in lv_:
+                o.box("birch", fx1, Y(t), za + 2.4, ux1 + dx, Y(t + 1.8), zb - 2.4)
+                o.box("steel", fx1, Y(t + 1.8), za + 2.4, ux1 + dx, Y(t + 9), za + 2.8)     # its rail, so nothing slides off
+                top, xc = Y(t + 1.8), fx1 + 6
+                while xc < xe - 4:                                   # the part out in the larder shows its jars and tins
+                    o.lathe("jar" if int(xc + t) % 2 else "steel", xc, top, (za + zb) / 2, [(0, 0), (4.0, 0), (4.0, 14), (0, 14)])
+                    xc += 10
+    o.box("gap", xe - 0.3, Y(0), U["z"][0][0] - 0.4, xe, Y(1.0), U["z"][-1][1] + 0.4)         # the shadow line under them
+    # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
+    # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
     o.item("kopt.fridge.larder", "The fridge-freezer in the larder", "lower_store", kind="appliance", src="client (16 Dec 2026: \"maybe to the larder\") + the fridge as drawn", measure=False)
-    fz0, fz1 = O["larder_fridge_z"]
-    fridge_freezer(o, x0, x0 + 60.0, fz0, fz1, "+x", Y)
-    o.box("bin_white", x0, Y(190), (fz0 + fz1) / 2 - 7, x0 + 1.2, Y(198.6), (fz0 + fz1) / 2 + 7)   # its socket over it (a new one)
-    o.item("kopt.fridge.shelves", "The larder shelves, short of the fridge", "lower_store", src=L["src"], measure=False)
-    pantry(*O["larder_shelves_z"], crates=False)
+    fw = O["larder_fridge_w"]
+    fridge_freezer(o, x0 + 1.0, x0 + 1.0 + fw, bz1 - 61.4, bz1, "-z", Y)
+    o.box("bin_white", x0 + 1.0 + fw / 2 - 7, Y(190), bz1 - 1.2, x0 + 1.0 + fw / 2 + 7, Y(198.6), bz1)   # its socket over it (a new one)
     # ---- the cupboard: a cleaning cupboard
     o.item("cupboard.shelves", "The cleaning cupboard's shelves", "kitchen_cupboard", src=L["src"], data=("LARDER", "cupboard"), axis="z")
     C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
@@ -1781,10 +1917,16 @@ def office(o):
         o.box("screen", W - 21.3, y0 + du["y0"] + 0.8, za + 0.8, W - 21, y0 + du["y0"] + du["h"] - 0.8, zb - 0.8)
     keyboard(o, "black", "key_dark", d["x"][0] + 6, d["x"][0] + 20, zm - 22, zm + 22, y0 + d["h"])           # its black keyboard
     o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zm + 29, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zm + 33)
-    mz = du["z"][1] - 6                                                                                       # the mic on its boom arm
-    o.box("black", W - 6, y0 + d["h"], mz - 3, W - 2, y0 + d["h"] + 40, mz + 3)
-    o.box("black", W - 30, y0 + d["h"] + 38, mz - 1.5, W - 4, y0 + d["h"] + 41, mz + 1.5)
-    o.box("steel", W - 34, y0 + d["h"] + 22, mz - 3, W - 28, y0 + d["h"] + 38, mz + 3)
+    o.item("office.mic", "The mic on a boom arm off the shelf", "bed3", kind="decor", src="client (on the shelf over the desk); E (a shelf-clamp boom arm)", measure=False, on="office.shelf")
+    mc = O["mic"]; mz = zm + mc["dz"]; xs, ys = W - s["d"], y0 + s["y"]                                    # 17 Dec, the client: the mic on a boom arm
+    o.box("black", xs - 3, ys - 4, mz - 3, xs + 4, ys + s["t"] + 2, mz + 3)                               # clamped to the shelf's front edge, hanging
+    def arm(a, b, r=1.0):                                                                                     # a slanted arm in x, y
+        ux, uy = b[0] - a[0], b[1] - a[1]; n = math.hypot(ux, uy); nx, ny = -uy / n * r, ux / n * r
+        o.prism("steel", "z", mz - r, mz + r, [(a[0] + nx, a[1] + ny), (b[0] + nx, b[1] + ny), (b[0] - nx, b[1] - ny), (a[0] - nx, a[1] - ny)], sm=True)
+    p0, p1, p2 = (xs, ys - 4), (xs - mc["elbow"][0], y0 + mc["elbow"][1]), (xs - mc["x"], y0 + mc["y"] + 4)
+    arm(p0, p1); arm(p1, p2)
+    o.box("black", p1[0] - 2, p1[1] - 2, mz - 2, p1[0] + 2, p1[1] + 2, mz + 2)                               # its elbow
+    o.box("black", p2[0] - 3, y0 + mc["y"] - 16, mz - 3, p2[0] + 3, y0 + mc["y"] + 4, mz + 3)               # the mic in its shock mount, above the screens
     # the client: two of the artisan oak wall cube shelves on the wall behind the seats, and under them the 80 oak flip-up table on
     # its two lift-up arms, folded down (survey_data.OFFICE cubes, flip)
     C = O["cubes"]; xa, xb, t = C["x"], C["x"] + C["d"], C["t"]
@@ -2244,6 +2386,353 @@ def bed1_options(o):
         o.box("chrome", d, y + ya + 2.5, (a + b) / 2 - 8, d + 2.4, y + ya + 3.5, (a + b) / 2 + 8)   # a pull along the bottom
 
 
+def kallax(o, kx, y, drawers, doors=0):
+    """The Kallax, white, open to the room (music(); N450 its options): `drawers` 2-drawer inserts from the bottom, `doors` door inserts
+    from the top, the rest DRÖNA boxes and records. As KALLAX is (ikea.com): the outer frame 3.8 thick, the shelves and the divider 1.6,
+    cells about 33.5 square; the inserts set just in."""
+    ka, kb_ = kx["x"]; kz0, kz1 = kx["z0"], kx["z0"] + kx["d"]; T, t_ = 3.8, 1.6
+    o.box("wardrobe", ka, y, kz0, ka + T, y + kx["h"], kz1); o.box("wardrobe", kb_ - T, y, kz0, kb_, y + kx["h"], kz1)
+    o.box("wardrobe", ka + T, y, kz0, kb_ - T, y + T, kz1); o.box("wardrobe", ka + T, y + kx["h"] - T, kz0, kb_ - T, y + kx["h"], kz1)
+    o.box("wardrobe", (ka + kb_ - t_) / 2, y + T, kz0, (ka + kb_ + t_) / 2, y + kx["h"] - T, kz1)
+    cell = (kx["h"] - 2 * T - (kx["rows"] - 1) * t_) / kx["rows"]
+    for k in range(1, kx["rows"]):
+        yy = y + T + k * (cell + t_) - t_
+        o.box("wardrobe", ka + T, yy, kz0, kb_ - T, yy + t_, kz1)
+    o.box("wardrobe_back", ka + T, y + T, kz0, kb_ - T, y + kx["h"] - T, kz0 + 0.6)
+    cw = (kb_ - ka - 2 * T - t_) / 2
+    n, cells = 0, kx["rows"] * kx["cols"]
+    for k in range(kx["rows"]):                                    # the drawer inserts in the bottom rows, two drawers each
+        for c in range(kx["cols"]):
+            xa = ka + T + c * (cw + t_); ya = y + T + k * (cell + t_)
+            if n < drawers:
+                for dd in range(2):
+                    yy = ya + dd * cell / 2
+                    o.box("wardrobe", xa + 0.3, yy + 0.3, kz1 - 1.9, xa + cw - 0.3, yy + cell / 2 - 0.3, kz1 - 0.3)
+                    o.box("chrome", xa + cw / 2 - 5, yy + cell / 4 - 0.6, kz1 - 0.3, xa + cw / 2 + 5, yy + cell / 4 + 0.6, kz1 + 0.9)
+            elif n >= cells - doors:                               # N450: a door insert, its knob by the divider
+                o.box("wardrobe", xa + 0.3, ya + 0.3, kz1 - 1.9, xa + cw - 0.3, ya + cell - 0.3, kz1 - 0.3)
+                kx_ = xa + cw - 4 if c == 0 else xa + 3
+                o.box("chrome", kx_, ya + cell / 2 - 1, kz1 - 0.3, kx_ + 1.2, ya + cell / 2 + 1, kz1 + 1.5)
+            elif (k + c) % 2:                                      # a DRÖNA box (33 × 38 × 33), its hand hole
+                o.box("cloth%d" % (0 if c else 6), xa + 0.4, ya, kz0 + 1.5, xa + cw - 0.4, ya + cell - 0.6, kz1 - 1.2)
+                o.box("black", xa + cw / 2 - 5, ya + cell - 9, kz1 - 1.2, xa + cw / 2 + 5, ya + cell - 6, kz1 - 1.0)
+            else:                                                  # records on end, their spines to the room
+                xx = xa + 0.6
+                for j, th in enumerate((2.4, 1.2, 3.0, 1.6, 2.2, 1.0, 2.8, 1.8, 2.0, 1.4)):
+                    o.box("book%d" % (j % 6), xx, ya, kz1 - 32.5, xx + th, ya + 31.5, kz1 - 1.5)
+                    xx += th + 0.1
+            n += 1
+
+
+def music_amp(o, a, y):
+    """The amp, a 1 × 12 combo, its face to the room (+x), a pedalboard in front of it (music(); N450 moved by a layout)."""
+    ax0, ax1 = a["x"]; az0, az1 = a["z"]
+    o.box("black", ax0, y, az0, ax1, y + a["h"], az1)
+    o.box("grille", ax1, y + 4, az0 + 3, ax1 + 0.4, y + a["h"] - 12, az1 - 3)
+    o.box("amp_grille", ax1 + 0.1, y + 5, az0 + 4, ax1 + 0.5, y + a["h"] - 13, az1 - 4)
+    o.box("steel", ax0 + 4, y + a["h"], az0 + 6, ax1 - 4, y + a["h"] + 0.6, az1 - 6)     # the control panel, the handle
+    o.box("black", (ax0 + ax1) / 2 - 2, y + a["h"] + 0.6, (az0 + az1) / 2 - 9, (ax0 + ax1) / 2 + 2, y + a["h"] + 3, (az0 + az1) / 2 + 9)
+    o.box("black", ax1 + 4, y, (az0 + az1) / 2 - 20, ax1 + 18, y + 4, (az0 + az1) / 2 + 20)  # a pedalboard in front of it
+
+
+def music_guitars(o, G, y, hung=None):
+    """Two guitars, face to the room (+x): an electric and an acoustic (E: standard sizes), on a double stand, or (N450) `hung` that high
+    off the floor on wall hooks, each by its head."""
+    if hung is None:
+        gx_ = G[0][0]
+        o.box("black", gx_ - 14, y + 0.5, G[0][1] - 22, gx_ + 14, y + 3, G[1][1] + 22)   # the double stand's foot
+    def outline(gz, y0, r1, r2, c2, n=18):                         # a guitar's body, its two bouts as circles, the waist between
+        def w(h): return max(r1 * math.sqrt(max(0.0, 1 - ((h - r1) / r1) ** 2)), r2 * math.sqrt(max(0.0, 1 - ((h - c2) / r2) ** 2)))
+        L = c2 + r2; hs = [L * i / n for i in range(n + 1)]
+        return [(gz + w(h), y0 + h) for h in hs] + [(gz - w(h), y0 + h) for h in reversed(hs)]
+    b0 = y + (8 if hung is None else hung)                         # the body's bottom
+    for k, (gx, gz) in enumerate(G):
+        body = "guitar_red" if k == 0 else "pine"
+        r1, r2, c2, t = (16.0, 12.0, 32.0, 2.4) if k == 0 else (19.0, 14.5, 40.0, 5.0)   # the electric's solid body, the acoustic's deep one
+        top = b0 + c2 + r2
+        o.prism(body, "x", gx - t, gx + t, outline(gz, b0, r1, r2, c2))
+        o.box("pine_dark", gx - 1.5, top - 2, gz - 2.3, gx + 2, b0 + 96, gz + 2.3)    # the neck
+        o.box("black", gx - 1.6, b0 + 96, gz - 3.4, gx + 2.2, b0 + 110, gz + 3.4)      # the head
+        if k == 0:                                                 # the pickguard
+            o.prism("black", "x", gx + t, gx + t + 0.3, outline(gz + 4, b0 + 7, 6.0, 4.0, 14.0, 12))
+        else:                                                      # the sound hole and its ring
+            hole = [(gz + 5 * math.cos(i * math.pi / 10), b0 + 33 + 5 * math.sin(i * math.pi / 10)) for i in range(20)]
+            o.prism("black", "x", gx + t, gx + t + 0.3, hole)
+        if hung is None:
+            o.box("black", gx - 6, y + 4, gz - 1, gx - 2, y + 60, gz + 1)             # the stand's upright
+        else:                                                      # the hook: a wall plate, an arm out to the neck, two prongs
+            o.box("black", 0, b0 + 92, gz - 3, 1.2, b0 + 100, gz + 3)
+            o.box("black", 1.2, b0 + 94, gz - 1, gx - 2.5, b0 + 96, gz + 1)
+            for sz in (-3.2, 2.2):
+                o.box("black", gx - 2.5, b0 + 94, gz + sz, gx + 3, b0 + 97, gz + sz + 1)
+
+
+def leather_bed(o, x0, x1, z0, z1, y, head, part):
+    """N450: her black faux-leather ottoman double (survey_data.BED2_OPTS bed): a tall padded headboard stitched in three bands, the base on
+    low feet, hollow, four boxes and a folded spare duvet inside; the lid (its upholstered rim, the mattress and the bedding) lifts from
+    the foot on its struts, a part `part` (the viewer's Lift the bed). The bedding as the master's: a lofty duvet turned down at the
+    pillows, draped down the sides and over the foot, a throw across it, two plump pillows. `head`: "x0" (the side wall) or "z1" (the front)."""
+    B = D.BED2_OPTS["bed"]
+    if head == "x0":
+        def mk(t):
+            return lambda m, u0, y0_, v0, u1, y1_, v1: t.box(m, x0 + min(u0, u1), y + y0_, z0 + min(v0, v1), x0 + max(u0, u1), y + y1_, z0 + max(v0, v1))
+        L, W = x1 - x0, z1 - z0
+    else:
+        def mk(t):
+            return lambda m, u0, y0_, v0, u1, y1_, v1: t.box(m, x0 + min(v0, v1), y + y0_, z1 - max(u0, u1), x0 + max(v0, v1), y + y1_, z1 - min(u0, u1))
+        L, W = z1 - z0, x1 - x0
+    bx = mk(o)
+    h, hh, bh, mt, T = B["head"], B["head_h"], B["base_h"], B["mat"], 2.0
+    bx("leather", 0, 0, 0, h - 2, hh, W)                                          # the headboard
+    bx("leather", h - 2, bh + 4, 3, h, hh - 3, W - 3)                             # its padded face
+    for k in (1, 2):
+        yy = bh + 4 + (hh - 3 - bh - 4) * k / 3
+        bx("gap", h, yy - 0.3, 4, h + 0.3, yy + 0.3, W - 4)                       # the stitched bands
+    for u, v in ((h + 3, 3), (h + 3, W - 7), (L - 7, 3), (L - 7, W - 7)):
+        bx("black", u, 0, v, u + 4, 3, v + 4)                                     # its feet
+    yl = bh - 6                                                                   # where the lid sits on the base
+    bx("leather", h, 3, 0, L, 5, W)                                               # the ottoman: its floor, its four sides
+    bx("leather", h, 5, 0, L, yl, T); bx("leather", h, 5, W - T, L, yl, W)
+    bx("leather", L - T, 5, T, L, yl, W - T); bx("leather", h, 5, T, h + T, yl, W - T)
+    bw = (W - 2 * T - 12) / 2; bl = (L - h - 2 * T - 18) / 3
+    for i in range(2):                                                            # inside: four boxes, the spare duvet folded at the foot
+        for j in range(2):
+            u = h + T + 4 + i * (bl + 4); v = T + 4 + j * (bw + 4)
+            bx("storebox", u, 5, v, u + bl, 5 + min(20, yl - 7), v + bw)
+    bx("cloth6", h + T + 12 + 2 * (bl + 4), 5, T + 4, L - T - 3, 19, W - T - 4)
+    pv_u, pv_y = h, yl
+    if head == "x0":
+        lid_t = o.part(part, (x0 + pv_u, y + pv_y, (z0 + z1) / 2), "z", B["lift"])
+    else:
+        lid_t = o.part(part, ((x0 + x1) / 2, y + pv_y, z1 - pv_u), "x", B["lift"])
+    lb = mk(lid_t)
+    lb("leather", h, yl, 0, L, bh, W)                                             # the lid: its upholstered rim and board
+    lb("gap", h + 0.5, yl, -0.3, L + 0.3, yl + 0.5, W + 0.3)                      # the lid's line, round the base
+    lb("mattress", h + 2, bh, 3, L - 3, bh + mt, W - 3)
+    for yy in (bh + 0.6, bh + mt - 0.6):                                          # its piping
+        lb("gap", h + 1.6, yy - 0.6, 2.6, L - 2.6, yy + 0.6, 3.4); lb("gap", h + 1.6, yy - 0.6, W - 3.4, L - 2.6, yy + 0.6, W - 2.6)
+    top = bh + mt
+    lb("duvet", h + 42, top - 1, 0.5, L + 0.5, top + 9, W - 0.5)                  # the duvet, lofty
+    lb("duvet", h + 40, top + 3, 1, h + 58, top + 13, W - 1)                      # turned down at the pillows
+    for va, vb in ((0.5, 2.5), (W - 2.5, W - 0.5)):
+        lb("duvet", h + 44, bh - 6, va, L - 1, top + 3, vb)                       # draped down the sides
+    lb("duvet", L - 2.5, bh - 6, 3, L - 0.5, top + 3, W - 3)                      # and over the foot
+    lb("cloth3", L - 46, top + 8, -0.5, L - 2, top + 10, W + 0.5)                 # a throw across the foot
+    for va, vb in ((-0.5, 0.5), (W - 0.5, W + 0.5)):
+        lb("cloth3", L - 46, bh - 4, va, L - 2, top + 8, vb)
+    for v in (5, W / 2 + 1.5):
+        lb("pillow", h + 3, top, v, h + 40, top + 15, v + (W / 2 - 6.5))          # two plump pillows
+
+
+def bed2_options(o):
+    """N450 (the client, 17 Dec 2026: her black leather double storage bed back in bedroom 2 as an option, other layouts, more storage):
+    bedroom 2's designs (survey_data.BED2_OPTS), each its own piece `kopt.bed2.<group>.<choice>`, hidden by the page till picked
+    (22_kitopts.js), so the bake never sees them. The music room as it is stays the plan."""
+    Q, Mu, y, src = D.BED2_OPTS, D.MUSIC, FLOOR_Y["first"], D.BED2_OPTS["src"]
+    B = Q["bed"]
+    # by the door: head on the side wall, along the front wall; the amp beside the Kallax, the guitars on hooks over it
+    d_ = Q["door"]; x0, z1 = d_["x0"], d_["z1"]
+    o.item("kopt.bed2.door.bed", "Your black leather bed (by the door)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="x", measure=False)
+    leather_bed(o, x0, x0 + B["l"], z1 - B["w"], z1, y, "x0", "bed2_lift_door")
+    o.item("kopt.bed2.door.amp", "The amp, by the Kallax", "bed2", src=src, data=("BED2_OPTS", "door"), axis="z", measure=False)
+    music_amp(o, dict(Mu["amp"], x=d_["amp"]["x"], z=d_["amp"]["z"]), y)
+    o.item("kopt.bed2.door.guitars", "The guitars on wall hooks", "bed2", src=src + " (wall hooks, about £20 the pair: E)", measure=False)
+    music_guitars(o, [(9.0, d_["hooks"]["z"][0]), (9.0, d_["hooks"]["z"][1])], y, hung=d_["hooks"]["y"])
+    # along the side: head on the front wall, 51 off the side wall; the guitars' stand beside it (the amp stays in its corner)
+    w_ = Q["wall"]; x0, z1 = w_["x0"], w_["z1"]
+    o.item("kopt.bed2.wall.bed", "Your black leather bed (head to the front wall)", "bed2", src=src, data=("BED2_OPTS", "bed"), axis="z", measure=False)
+    leather_bed(o, x0, x0 + B["w"], z1 - B["l"], z1, y, "z1", "bed2_lift_wall")
+    o.item("kopt.bed2.wall.guitars", "The guitars beside the bed", "bed2", src=src, measure=False)
+    music_guitars(o, w_["guitars"], y)
+    # the Kallax: eight drawer inserts, or the four as now and door inserts on the top two rows
+    o.item("kopt.bed2.kallax.drawers", "The Kallax, all drawers", "bed2", src=src, data=("MUSIC", "kallax"), axis="x", measure=False)
+    kallax(o, Mu["kallax"], y, 8)
+    o.item("kopt.bed2.kallax.doors", "The Kallax, doors on top", "bed2", src=src, data=("MUSIC", "kallax"), axis="x", measure=False)
+    kallax(o, Mu["kallax"], y, Mu["kallax"]["drawers"], doors=4)
+    # over the door (on the landing wall): an oak shelf with three boxes, or a white cupboard to the ceiling
+    xw = next(r["x1"] for r in rooms("first") if r["id"] == "bed2")
+    s_ = Q["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed2.over.shelf", "An oak shelf over the door", "bed2", src=src, data=("BED2_OPTS", "shelf"), axis="z", measure=False)
+    o.box("oak", xw - s_["d"], y + s_["y"], za, xw, y + s_["y"] + s_["t"], zb)
+    bw = (zb - za - 8) / 3
+    for i in range(3):
+        o.box("storebox", xw - s_["d"] + 2, y + s_["y"] + s_["t"], za + 2 + i * (bw + 2), xw - 2, y + s_["y"] + s_["t"] + 18, za + 2 + i * (bw + 2) + bw)
+    c_ = Q["cup"]; (ya, yb), za, zb = c_["y"], *c_["z"]
+    o.item("kopt.bed2.over.cup", "A cupboard over the door", "bed2", src=src, data=("BED2_OPTS", "cup"), axis="z", measure=False)
+    o.box("wardrobe", xw - c_["d"] + 1.8, y + ya, za, xw, y + yb, zb)
+    zm = (za + zb) / 2
+    for a, b in ((za, zm - 0.15), (zm + 0.15, zb)):
+        o.box("wardrobe", xw - c_["d"], y + ya + 0.2, a + 0.15, xw - c_["d"] + 1.8, y + yb - 0.2, b - 0.15)
+        kz = b - 5 if a == za else a + 4
+        o.box("chrome", xw - c_["d"] - 2.4, y + ya + 2, kz, xw - c_["d"], y + ya + 3, kz + 1)   # a pull along the bottom
+
+
+
+def _shelf_x(o, xw, sgn, y, za, zb, d, t, brackets=True):
+    """An oak shelf on a wall along z at x = xw, out into the room by `sgn` (1: towards +x), black brackets under it."""
+    o.box("oak", xw, y - t, za, xw + sgn * d, y, zb)
+    if brackets:
+        for bz in (za + 10, zb - 12):
+            o.box("black", xw, y - t - 14, bz, xw + sgn * 1.5, y - t, bz + 2)
+            o.box("black", xw, y - t - 1.5, bz, xw + sgn * (d - 4), y - t, bz + 2)
+
+
+def _cupboards_x(o, xw, sgn, ya, yb, za, zb, d, n):
+    """White wall cupboards on a wall along z at x = xw, `n` doors, a pull along each door's bottom."""
+    o.box("wardrobe", xw, ya, za, xw + sgn * (d - 1.8), yb, zb)
+    xf = xw + sgn * (d - 1.8); dw = (zb - za) / n
+    for i in range(n):
+        a, b = za + i * dw + 0.15, za + (i + 1) * dw - 0.15
+        o.box("wardrobe", xf, ya + 0.2, a, xf + sgn * 1.8, yb - 0.2, b)
+        o.box("chrome", xf + sgn * 1.8, ya + 2.5, (a + b) / 2 - 6, xf + sgn * 4.2, ya + 3.5, (a + b) / 2 + 6)
+
+
+def _boxes_on_x(o, xw, sgn, y, za, zb, d, mats=("storebox", "rattan", "storebox")):
+    """Boxes and baskets along a shelf top (at y) on a wall along z."""
+    n = len(mats); bw = (zb - za - 4 * (n + 1)) / n
+    for i, m in enumerate(mats):
+        z0 = za + 4 + i * (bw + 4)
+        o.box(m, xw + sgn * 2, y, z0, xw + sgn * (d - 2), y + (16 if m == "rattan" else 20), z0 + bw)
+
+
+def _books_on_x(o, xw, sgn, y, z0, n, d=16):
+    """A row of books standing on a shelf top (at y), from z0."""
+    z = z0
+    for i, (m, t, h) in enumerate([("book0", 3, 22), ("book2", 2.5, 20), ("book5", 3.5, 23), ("book0", 2.5, 19), ("book2", 3, 21)] * 4):
+        if i >= n:
+            break
+        o.box(m, xw + sgn * 2, y, z, xw + sgn * d, y + h, z + t); z += t + 0.2
+    return z
+
+
+def wall_store_first(o):
+    """N464 (the client, 17 Dec 2026: "more wall storage ideas in bedroom 2, bedroom 1 ... keep original plans for now but make it an
+    option"): wall storage for bedroom 2 and bedroom 1 (survey_data.WALL_OPTS), each its own piece `kopt.bed2.side.*`, `kopt.bed2.rad.*`,
+    `kopt.bed1.facing.*`, `kopt.bed1.door.*`, hidden by the page till picked (22_kitopts.js). Nothing is the plan."""
+    W, y, src = D.WALL_OPTS, FLOOR_Y["first"], D.WALL_OPTS["src"]
+    B = W["bed2"]
+    # bedroom 2, the side wall (x 0) past the slope: a long high oak shelf, or three white wall cupboards
+    s_ = B["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed2.side.shelf", "A high oak shelf on the side wall", "bed2", src=src, axis="z", measure=False)
+    _shelf_x(o, 0.0, 1, y + s_["y"], za, zb, s_["d"], s_["t"])
+    for bz in (za + 70, zb - 70):
+        o.box("black", 0, y + s_["y"] - s_["t"] - 14, bz, 1.5, y + s_["y"] - s_["t"], bz + 2)
+        o.box("black", 0, y + s_["y"] - s_["t"] - 1.5, bz, s_["d"] - 4, y + s_["y"] - s_["t"], bz + 2)
+    z = _books_on_x(o, 0.0, 1, y + s_["y"], za + 6, 12)
+    _boxes_on_x(o, 0.0, 1, y + s_["y"], z + 10, zb - 4, s_["d"])
+    c_ = B["cup"]; za, zb = c_["z"]
+    o.item("kopt.bed2.side.cup", "White wall cupboards on the side wall", "bed2", src=src, axis="z", measure=False)
+    _cupboards_x(o, 0.0, 1, y + c_["y"][0], y + c_["y"][1], za, zb, c_["d"], c_["n"])
+    # bedroom 2, the landing wall over the radiator (x 270): a SKÅDIS pegboard, or two oak ledges
+    xw = next(r["x1"] for r in rooms("first") if r["id"] == "bed2")
+    p_ = B["peg"]; za, zb = p_["z"]; ya, yb = y + p_["y"][0], y + p_["y"][1]
+    o.item("kopt.bed2.rad.peg", "A pegboard over the radiator", "bed2", src=src, axis="z", measure=False)
+    o.box("wardrobe", xw - 2.5, ya, za, xw, yb, zb)
+    for i in range(4):
+        hz = za + 10 + i * 18
+        o.box("black", xw - 8, ya + 30, hz, xw - 2.5, ya + 31, hz + 1)                     # hooks: cables, a lead, the pedals' bag
+        o.box("black", xw - 8, ya + 31, hz, xw - 7, ya + 34, hz + 1)
+    o.box("wardrobe", xw - 14, ya + 44, za + 8, xw - 2.5, ya + 45.5, za + 40)                 # a little shelf
+    o.box("storebox", xw - 12, ya + 45.5, za + 10, xw - 3.5, ya + 53, za + 24)
+    o.box("wardrobe", xw - 12, ya + 6, zb - 30, xw - 2.5, ya + 20, zb - 8)                    # a container for picks and cables
+    o.box("black", xw - 6, ya + 12, za + 6, xw - 2.5, ya + 26, za + 8)                       # a coiled cable on a hook
+    l_ = B["ledge"]; za, zb = l_["z"]
+    o.item("kopt.bed2.rad.ledge", "Two oak shelves over the radiator", "bed2", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["ys"]):
+        _shelf_x(o, xw, -1, y + yy, za, zb, l_["d"], l_["t"])
+        if k == 0:
+            _boxes_on_x(o, xw, -1, y + yy, za, zb, l_["d"], ("storebox", "storebox"))
+        else:
+            _books_on_x(o, xw, -1, y + yy, za + 6, 9)
+    # bedroom 1, the wall facing the bed's foot (x 251): two oak shelves, or a Shaker peg rail with a shelf on it
+    M = W["master"]; xw = M["x"]; my = y
+    s_ = M["shelf"]; za, zb = s_["z"]
+    o.item("kopt.bed1.facing.shelf", "Two oak shelves facing the bed", "master", src=src, axis="z", measure=False)
+    for k, yy in enumerate(s_["ys"]):
+        _shelf_x(o, xw, -1, my + yy, za, zb, s_["d"], s_["t"])
+        if k == 0:
+            z = _books_on_x(o, xw, -1, my + yy, za + 8, 14)
+            _boxes_on_x(o, xw, -1, my + yy, z + 30, zb - 4, s_["d"], ("rattan", "storebox"))
+        else:
+            _boxes_on_x(o, xw, -1, my + yy, za + 4, za + 90, s_["d"], ("storebox", "storebox"))
+            _books_on_x(o, xw, -1, my + yy, zb - 40, 8)
+    p_ = M["peg"]; za, zb = p_["z"]; py = my + p_["y"]
+    o.item("kopt.bed1.facing.peg", "A peg rail with a shelf, facing the bed", "master", src=src, axis="z", measure=False)
+    o.box("oak", xw - 2, py - 5, za, xw, py + 5, zb)                                          # the rail
+    o.box("oak", xw - p_["shelf"], py + 9, za, xw, py + 11, zb)                               # the shelf on it
+    for bz in (za + 4, zb - 6):
+        o.box("oak", xw - p_["shelf"] + 2, py + 5, bz, xw - 2, py + 9, bz + 2)
+    gap = (zb - za) / (p_["n"] + 1)
+    for i in range(p_["n"]):
+        pz = za + (i + 1) * gap
+        o.box("oak", xw - 9, py - 1, pz - 1, xw - 2, py + 1, pz + 1)
+    for i, m in ((1, "cloth3"), (4, "cloth1"), (7, "rattan")):                                 # a robe, a bag, a basket on the pegs
+        pz = za + (i + 1) * gap
+        o.box(m, xw - 9, py - (70 if m == "cloth3" else 34 if m == "cloth1" else 24), pz - 12, xw - 3, py - 2, pz + 12)
+    _boxes_on_x(o, xw, -1, py + 11, za + 20, za + 80, p_["shelf"], ("storebox", "storebox"))
+    # bedroom 1, over its door (x 270): an oak shelf with three boxes, or a white cupboard
+    xw = M["door_x"]                                                                          # the landing wall the door is in
+    v_ = M["over"]; za, zb = v_["z"]
+    o.item("kopt.bed1.door.shelf", "An oak shelf over the door", "master", src=src, axis="z", measure=False)
+    _shelf_x(o, xw, -1, my + v_["y"] + v_["t"], za, zb, v_["d"], v_["t"], brackets=False)
+    _boxes_on_x(o, xw, -1, my + v_["y"] + v_["t"], za, zb, v_["d"])
+    c_ = M["cup"]; za, zb = c_["z"]
+    o.item("kopt.bed1.door.cup", "A cupboard over the door", "master", src=src, axis="z", measure=False)
+    _cupboards_x(o, xw, -1, my + c_["y"][0], my + c_["y"][1], za, zb, c_["d"], 2)
+
+
+def wall_store_hall(o):
+    """N464: the entrance hall's wall storage (survey_data.WALL_OPTS hall), pieces `kopt.hall.*`, hidden till picked. Nothing is the plan."""
+    H, y, src = D.WALL_OPTS["hall"], FLOOR_Y["ground"], D.WALL_OPTS["src"]
+    hr = next(r for r in rooms("ground") if r["id"] == "hall")
+    xe, xw_ = hr["x1"], hr["x0"]
+    # over the bench (the east wall): an oak shelf with hooks under it, or a white wall cabinet with hooks under it
+    k_ = H["hooks"]; za, zb = k_["z"]
+    o.item("kopt.hall.bench.hooks", "A shelf and coat hooks over the bench", "hall", src=src, axis="z", measure=False)
+    _shelf_x(o, xe, -1, y + k_["y"], za, zb, k_["d"], k_["t"])
+    _boxes_on_x(o, xe, -1, y + k_["y"], za, zb, k_["d"], ("rattan", "rattan"))
+    o.box("oak", xe - 2, y + k_["hook_y"] - 4, za + 2, xe, y + k_["hook_y"] + 4, zb - 2)        # the hooks' board
+    gap = (zb - za) / (k_["n"] + 1)
+    for i in range(k_["n"]):
+        hz = za + (i + 1) * gap
+        o.box("black", xe - 7, y + k_["hook_y"] - 1, hz - 0.8, xe - 2, y + k_["hook_y"] + 0.6, hz + 0.8)
+        o.box("black", xe - 7, y + k_["hook_y"] + 0.6, hz - 0.8, xe - 5.8, y + k_["hook_y"] + 3.5, hz + 0.8)
+        if i in (1, 3):                                                                       # two coats hanging
+            o.box("cloth1" if i == 1 else "cloth5", xe - 16, y + k_["hook_y"] - 82, hz - 22, xe - 3, y + k_["hook_y"] - 1, hz + 22)
+    c_ = H["cab"]; za, zb = c_["z"]
+    o.item("kopt.hall.bench.cab", "A wall cabinet over the bench, hooks under", "hall", src=src, axis="z", measure=False)
+    _cupboards_x(o, xe, -1, y + c_["y"][0], y + c_["y"][1], za, zb, c_["d"], 2)
+    for i in range(4):
+        hz = za + 8 + i * (zb - za - 16) / 3
+        o.box("black", xe - 20, y + c_["y"][0] - 6, hz - 0.8, xe - 18.5, y + c_["y"][0], hz + 0.8)   # hooks under it, for keys and bags
+    # over the living room door (the hall side of its wall): an oak shelf with baskets, or a white cupboard
+    zw = hr["z0"]; v_ = H["over"]; xa, xb = v_["x"]
+    o.item("kopt.hall.door.shelf", "An oak shelf over the living room door", "hall", src=src, axis="x", measure=False)
+    o.box("oak", xa, y + v_["y"], zw, xb, y + v_["y"] + v_["t"], zw + v_["d"])
+    bw = (xb - xa - 12) / 3
+    for i, m in enumerate(("rattan", "storebox", "rattan")):
+        o.box(m, xa + 3 + i * (bw + 3), y + v_["y"] + v_["t"], zw + 2, xa + 3 + i * (bw + 3) + bw, y + v_["y"] + v_["t"] + 16, zw + v_["d"] - 2)
+    c_ = H["cup"]; xa, xb = c_["x"]; ya, yb = y + c_["y"][0], y + c_["y"][1]
+    o.item("kopt.hall.door.cup", "A cupboard over the living room door", "hall", src=src, axis="x", measure=False)
+    o.box("wardrobe", xa, ya, zw, xb, yb, zw + c_["d"] - 1.8)
+    xm = (xa + xb) / 2
+    for a, b in ((xa, xm - 0.15), (xm + 0.15, xb)):
+        o.box("wardrobe", a + 0.15, ya + 0.2, zw + c_["d"] - 1.8, b - 0.15, yb - 0.2, zw + c_["d"])
+        o.box("chrome", (a + b) / 2 - 6, ya + 2.5, zw + c_["d"], (a + b) / 2 + 6, ya + 3.5, zw + c_["d"] + 2.4)
+    # the corridor's wall (the west wall, past the living room door's swing): two picture ledges, or a slim white cabinet
+    l_ = H["ledges"]; za, zb = l_["z"]
+    o.item("kopt.hall.wall.ledges", "Two picture ledges in the corridor", "hall", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["ys"]):
+        o.box("oak", xw_, y + yy - 2, za, xw_ + l_["d"], y + yy, zb)
+        o.box("oak", xw_ + l_["d"] - 1.2, y + yy, za, xw_ + l_["d"], y + yy + 3, zb)            # its lip
+        for j, (zz, w_, h_) in enumerate(((za + 12, 30, 40), (za + 55, 24, 30), (za + 95, 40, 30)) if k else ((za + 20, 36, 28), (za + 70, 22, 30), (za + 108, 26, 20))):
+            o.box("black", xw_ + 2, y + yy, zz, xw_ + 4, y + yy + h_, zz + w_)                     # a frame leaning
+            o.box("book5" if j % 2 else "book2", xw_ + 4, y + yy + 3, zz + 3, xw_ + 4.3, y + yy + h_ - 3, zz + w_ - 3)
+    s_ = H["slim"]; za, zb = s_["z"]
+    o.item("kopt.hall.wall.slim", "A slim cabinet in the corridor", "hall", src=src, axis="z", measure=False)
+    _cupboards_x(o, xw_, 1, y + s_["y"][0], y + s_["y"][1], za, zb, s_["d"], s_["n"])
+
+
 def music(o):
     """v66: bedroom 2 as the best music room for the space (the client: "remove everything ... 2 guitars, amp, large keyboard with more to
     come, you can choose other items"); v68 (survey_data.MUSIC): the custom L desk under the window and along the landing wall, the 88-key
@@ -2314,6 +2803,9 @@ def music(o):
         o.box("ring", mx + 6, my + 17, mz + 22, mx + 11, my + 22, mz + 22.4)
     cx_ = (dx0 + dx1) / 2
     o.box("screen", cx_ - 28, my + 6, dz0 + 4 + SH, cx_ + 28, my + 38, dz0 + 6 + SH)
+    ry = dy + dk["riser"]                                          # N450 (the client: "put the monitor ... on a stand"): its stand, a foot and a neck
+    o.box("black", cx_ - 11, ry, dz0 + 2 + SH, cx_ + 11, ry + 1, dz0 + 18 + SH)
+    o.box("steel_dark", cx_ - 2.5, ry + 1, dz0 + 1.5 + SH, cx_ + 2.5, my + 26, dz0 + 4 + SH)
     o.box("black", cx_ - 22, dy, dz1 - 20, cx_ + 22, dy + 2.5, dz1 - 6)              # a computer keyboard
     o.item("music.interface", "The audio interface", "bed2", kind="decor", src="E", measure=False, on="music.desk")   # N217: its own, on the return
     o.box("red_gloss", rt["x"][0] + 20, dy, rt["z"][0] + 30, rt["x"][0] + 42, dy + 4.5, rt["z"][0] + 50)
@@ -2336,63 +2828,11 @@ def music(o):
     hx, hz = Mu["chair"]                                           # the chair, facing the desk
     desk_chair(o, hx, hz, y, "-z")                                 # a real swivel chair
     o.item("music.kallax", "The Kallax with drawers", "bed2", src="IKEA KALLAX (E placed)", data=("MUSIC", "kallax"), axis="x")
-    kx = Mu["kallax"]; ka, kb_ = kx["x"]; kz0, kz1 = kx["z0"], kx["z0"] + kx["d"]; T, t_ = 3.8, 1.6   # the Kallax, white, open to the room
-    # as KALLAX is (ikea.com): the outer frame 3.8 thick, the shelves and the divider 1.6 (they were all 3.8), cells
-    # about 33.5 square; the two-drawer inserts set just in; DRÖNA boxes with their hand hole and a row of records in the top cells
-    o.box("wardrobe", ka, y, kz0, ka + T, y + kx["h"], kz1); o.box("wardrobe", kb_ - T, y, kz0, kb_, y + kx["h"], kz1)
-    o.box("wardrobe", ka + T, y, kz0, kb_ - T, y + T, kz1); o.box("wardrobe", ka + T, y + kx["h"] - T, kz0, kb_ - T, y + kx["h"], kz1)
-    o.box("wardrobe", (ka + kb_ - t_) / 2, y + T, kz0, (ka + kb_ + t_) / 2, y + kx["h"] - T, kz1)
-    cell = (kx["h"] - 2 * T - (kx["rows"] - 1) * t_) / kx["rows"]
-    for k in range(1, kx["rows"]):
-        yy = y + T + k * (cell + t_) - t_
-        o.box("wardrobe", ka + T, yy, kz0, kb_ - T, yy + t_, kz1)
-    o.box("wardrobe_back", ka + T, y + T, kz0, kb_ - T, y + kx["h"] - T, kz0 + 0.6)
-    cw = (kb_ - ka - 2 * T - t_) / 2
-    n = 0
-    for k in range(kx["rows"]):                                    # the drawer inserts in the bottom rows, two drawers each
-        for c in range(kx["cols"]):
-            xa = ka + T + c * (cw + t_); ya = y + T + k * (cell + t_)
-            if n < kx["drawers"]:
-                for dd in range(2):
-                    yy = ya + dd * cell / 2
-                    o.box("wardrobe", xa + 0.3, yy + 0.3, kz1 - 1.9, xa + cw - 0.3, yy + cell / 2 - 0.3, kz1 - 0.3)
-                    o.box("chrome", xa + cw / 2 - 5, yy + cell / 4 - 0.6, kz1 - 0.3, xa + cw / 2 + 5, yy + cell / 4 + 0.6, kz1 + 0.9)
-            elif (k + c) % 2:                                      # a DRÖNA box (33 × 38 × 33), its hand hole
-                o.box("cloth%d" % (0 if c else 6), xa + 0.4, ya, kz0 + 1.5, xa + cw - 0.4, ya + cell - 0.6, kz1 - 1.2)
-                o.box("black", xa + cw / 2 - 5, ya + cell - 9, kz1 - 1.2, xa + cw / 2 + 5, ya + cell - 6, kz1 - 1.0)
-            else:                                                  # records on end, their spines to the room
-                xx = xa + 0.6
-                for j, th in enumerate((2.4, 1.2, 3.0, 1.6, 2.2, 1.0, 2.8, 1.8, 2.0, 1.4)):
-                    o.box("book%d" % (j % 6), xx, ya, kz1 - 32.5, xx + th, ya + 31.5, kz1 - 1.5)
-                    xx += th + 0.1
-            n += 1
+    kallax(o, Mu["kallax"], y, Mu["kallax"]["drawers"])
     o.item("music.amp", "The amp", "bed2", src="E (1 × 12 combo)", data=("MUSIC", "amp"), axis="z")
-    a = Mu["amp"]; ax0, ax1 = a["x"]; az0, az1 = a["z"]            # the amp, a 1 × 12 combo, its face to the room
-    o.box("black", ax0, y, az0, ax1, y + a["h"], az1)
-    o.box("grille", ax1, y + 4, az0 + 3, ax1 + 0.4, y + a["h"] - 12, az1 - 3)
-    o.box("amp_grille", ax1 + 0.1, y + 5, az0 + 4, ax1 + 0.5, y + a["h"] - 13, az1 - 4)
-    o.box("steel", ax0 + 4, y + a["h"], az0 + 6, ax1 - 4, y + a["h"] + 0.6, az1 - 6)     # the control panel, the handle
-    o.box("black", (ax0 + ax1) / 2 - 2, y + a["h"] + 0.6, (az0 + az1) / 2 - 9, (ax0 + ax1) / 2 + 2, y + a["h"] + 3, (az0 + az1) / 2 + 9)
-    o.box("black", 30.0, y, (az0 + az1) / 2 - 20, 44.0, y + 4, (az0 + az1) / 2 + 20)  # a pedalboard in front of it
+    music_amp(o, Mu["amp"], y)
     o.item("music.guitars", "The two guitars", "bed2", src="client + E", data=("MUSIC", "guitars"), axis="z")
-    o.box("black", 46, y + 0.5, Mu["guitars"][0][1] - 22, 74, y + 3, Mu["guitars"][1][1] + 22)   # the double stand's foot
-    def outline(gz, y0, r1, r2, c2, n=18):                         # a guitar's body, its two bouts as circles, the waist between
-        def w(h): return max(r1 * math.sqrt(max(0.0, 1 - ((h - r1) / r1) ** 2)), r2 * math.sqrt(max(0.0, 1 - ((h - c2) / r2) ** 2)))
-        L = c2 + r2; hs = [L * i / n for i in range(n + 1)]
-        return [(gz + w(h), y0 + h) for h in hs] + [(gz - w(h), y0 + h) for h in reversed(hs)]
-    for k, (gx, gz) in enumerate(Mu["guitars"]):                   # two guitars, face to the room: an electric and an acoustic (E: standard sizes)
-        body = "guitar_red" if k == 0 else "pine"
-        r1, r2, c2, t = (16.0, 12.0, 32.0, 2.4) if k == 0 else (19.0, 14.5, 40.0, 5.0)   # the electric's solid body, the acoustic's deep one
-        top = y + 8 + c2 + r2
-        o.prism(body, "x", gx - t, gx + t, outline(gz, y + 8, r1, r2, c2))
-        o.box("pine_dark", gx - 1.5, top - 2, gz - 2.3, gx + 2, y + 104, gz + 2.3)    # the neck
-        o.box("black", gx - 1.6, y + 104, gz - 3.4, gx + 2.2, y + 118, gz + 3.4)      # the head
-        if k == 0:                                                 # the pickguard
-            o.prism("black", "x", gx + t, gx + t + 0.3, outline(gz + 4, y + 15, 6.0, 4.0, 14.0, 12))
-        else:                                                      # the sound hole and its ring
-            hole = [(gz + 5 * math.cos(i * math.pi / 10), y + 8 + 33 + 5 * math.sin(i * math.pi / 10)) for i in range(20)]
-            o.prism("black", "x", gx + t, gx + t + 0.3, hole)
-        o.box("black", gx - 6, y + 4, gz - 1, gx - 2, y + 60, gz + 1)                 # the stand's upright
+    music_guitars(o, Mu["guitars"], y)
     o.item("music.panels", "The acoustic panels", "bed2", kind="decor", src="E", data=("MUSIC", "panels"), measure=False)
     for kind, a1, a2, py, *mk in Mu["panels"]:                     # acoustic panels at the desk's side reflection points
         m_ = mk[0] if mk else "panel"
@@ -2482,7 +2922,7 @@ def bathroom(o):
     o.box("chrome", rx - 1, ry, bz0 + 4, rx + 1, ry + 2, bz1)
     o.box("chrome", bx0 + 0.5, ry, bz1 - 2, rx + 1, ry + 2, bz1)
     for (cx, cz) in ((rx, bz0 + 6), (rx, bz1 - 1), (bx0 + 3, bz1 - 1)):        # up to the dormer's ceiling (the beam's, by the door end)
-        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if cz < DORMER_BACK else CEIL), cz + 0.5)
+        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if vent_z()[0] <= cz <= vent_z()[1] else CEIL), cz + 0.5)
     for k in range(12):                                            # the curtain, drawn back to the door end (v69: in folds; V2.17: finer)
         za_ = bz1 - 17 + k * 1.3; dx = 1.4 * math.sin(k * 1.3)
         o.box("curtain", rx - 2 + dx, y + 50 + (k % 3), za_, rx - 0.8 + dx, ry, za_ + 1.5)
@@ -2633,7 +3073,7 @@ def hang(floor, d, th):
     else:
         pivot, sign = (d["line"] + s_ * th, y, hx), s_ * u
     deg = h.get("deg", 90.0)
-    if deg is None:                                                # the bathroom's: it stops on the bath, BATH_DOOR_GAP off the wall behind it
+    if deg is None:                                                # the bathroom's: it stops on the bath's end it
         deg = bath_door_deg(floor, d, end)
     return dict(end=end, side=s_, u=u, hinge=hx, pivot=pivot, angle=sign * deg, t0=h.get("open", 0), deg=deg, fold=d["id"] in D.BIFOLD)
 
@@ -2688,13 +3128,12 @@ def swing_into(d, H, b, y0, every=2.0):
 
 
 def bath_door_deg(floor, d, end):
-    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door": the
-    angle at which its free edge stands BATH_DOOR_GAP off the wall it would fold back against."""
+    """V1.26, the client: the bathroom door "hits the bath just before it gets to fully open". 17 Dec 2026 (her red line from above): it
+    stops where its free edge meets the bath's end (survey_data.BATH), however far from the wall behind that leaves it."""
     import math
-    r = next(q for q in rooms(floor) if q["id"] == "bathroom")
-    a, b = d["a"] + 0.8, d["b"] - 0.8
-    hx, wall = (a, r["x0"]) if end == "a" else (b, r["x1"])
-    return round(math.degrees(math.acos(max(-1.0, min(1.0, (D.BATH_DOOR_GAP - abs(hx - wall)) / (b - a))))), 1)
+    th, leaf = 1.75, d["b"] - d["a"] - 1.6
+    pz = abs(d["line"] - (DM["face"] + DM["t"] + D.BATH["bath"]["l"])) - th      # from the hinge's line to the bath's end
+    return round(math.degrees(math.asin(max(0.0, min(1.0, pz / leaf)))), 1)
 
 
 def door_leaves(o, floor):
@@ -2995,27 +3434,25 @@ def radiator(o, axis, wall, out, a0, a1, y0, y1):
 
 
 def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
-    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor: a vertical column radiator, two rows
-    of round tubes joined at the top and bottom, on two brackets, a black valve each end. axis, wall and out as radiator()."""
+    """N401, the client (16 Dec 2026): the bathroom's is a tall black radiator, 10 off the floor; 17 Dec: "mine have horizontal bars":
+    two upright side columns, flat horizontal bars between them all the way up, on two brackets, a black valve under each column.
+    axis, wall and out as radiator()."""
     def put(m, p0, p1, d0, d1, ya, yb):
         if axis == "x":
             o.box(m, p0, ya, wall + out * d0, p1, yb, wall + out * d1)
         else:
             o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
-    ring = lambda u, v, r, n=10: [(u + r * math.cos(i * 2 * math.pi / n), v + r * math.sin(i * 2 * math.pi / n)) for i in range(n)]
-    n = max(4, int((a1 - a0) / 4.5))
-    for k in range(n):                                             # the columns, two rows deep
-        p = a0 + (a1 - a0) * (k + 0.5) / n
-        for d in (4.5, 8.0):
-            cx, cz = (p, wall + out * d) if axis == "x" else (wall + out * d, p)
-            o.lathe("black", cx, y0 + 1, cz, [(0, 0), (1.4, 0), (1.4, y1 - y0 - 2), (0, y1 - y0 - 2)])
-    put("black", a0, a1, 3.2, 9.3, y0, y0 + 2.5)                       # the bottom and top headers
-    put("black", a0, a1, 3.2, 9.3, y1 - 2.5, y1)
-    for yy in (y0 + 15, y1 - 15):                                  # the brackets
-        for p in (a0 + 4, a1 - 5):
-            put("black", p, p + 1, 0.0, 3.5, yy, yy + 1.5)
-    for p in (a0 - 4, a1 + 1):                                     # the valves
-        put("black", p, p + 3, 5.0, 8.0, y0 - 6, y0 + 2)
+    for p in (a0, a1 - 4):                                         # the side columns
+        put("black", p, p + 4, 3.0, 8.0, y0, y1)
+    n = max(8, int((y1 - y0) / 6))
+    for k in range(n):                                             # the horizontal bars, 6 apart
+        yy = y0 + 2 + (y1 - y0 - 6) * k / (n - 1)
+        put("black", a0 + 4, a1 - 4, 4.0, 7.0, yy, yy + 3.2)
+    for yy in (y0 + 20, y1 - 20):                                  # the brackets
+        for p in (a0 + 1.5, a1 - 2.5):
+            put("black", p, p + 1, 0.0, 3.0, yy, yy + 1.5)
+    for p in (a0, a1 - 4):                                         # the valves
+        put("black", p + 0.5, p + 3.5, 4.0, 7.0, y0 - 6, y0)
 
 
 def thresholds(o, floor):
@@ -3055,7 +3492,7 @@ def radiators(o, floor):
     R, y = D.RADIATORS, FLOOR_Y[floor]
     rs = {r["id"]: r for r in rooms(floor)}
     if floor == "lower":
-        want = (("wc", "The WC radiator", "wc", WIDTH - 0.5, -1),)
+        want = (("wc", "The WC radiator", "wc", rs["wc"]["x0"], 1),)   # N447: off the door's swing, on the basin's wall
     elif floor == "first":   # 27 Nov: none at the top of the stairs; one low at the back of the boiler cupboard
         want = (("master", "The master's radiator", "master", FRONT - 3, -1), ("bed2", "Bedroom 2's radiator", "bed2", rs["bed2"]["x1"], -1),
                 ("airing", "The boiler cupboard radiator", "airing", rs["airing"]["x0"], 1),
@@ -3090,6 +3527,51 @@ def secret(o):
     o.item("secret.fill", "Solid to the front", "secret", src="client (something blocks it)", measure=False)
     fr = max(q["z1"] for q in rooms("ground") if q["id"] == "garage")
     o.box("earth", r["x0"], y, r["z1"] + 5.1, r["x1"], top, fr)                  # behind its new front wall (5)
+    o.end()
+
+
+def garage_store(o):
+    """N445: the office's old L desk in the garage's back corner on the alley side, and the garage's storage round it
+    (survey_data.GARAGE): the boltless shelving down the hall wall, the pegboard over the desk, two ceiling racks. Every piece its own."""
+    g = next(q for q in rooms("ground") if q["id"] == "garage")
+    G, y0, top = D.GARAGE, D.LEVELS["garage"], FLOOR_Y["ground"] + CEIL
+    k = G["desk"]; xw, zb, yt = g["x0"], max(g["z0"], k["z0"] - 1.3), y0 + k["h"]
+    o.item("garage.ldesk", "The L desk (from the office)", "garage", src=k["src"], data=("GARAGE", "desk", "len"), axis="z")
+    o.box("black", xw, yt - k["t"], zb, xw + k["d"], yt, zb + k["len"])                       # the long run, down the side wall
+    o.box("black", xw + k["d"], yt - k["t"], zb, xw + k["ret"], yt, zb + k["d"])              # the return, along the back wall
+    for lx, lz in ((xw + 3, zb + 3), (xw + k["d"] - 7, zb + k["len"] - 7), (xw + 3, zb + k["len"] - 7), (xw + k["ret"] - 7, zb + 3),
+                   (xw + k["ret"] - 7, zb + k["d"] - 7)):
+        o.box("steel_dark", lx, y0, lz, lx + 4, yt - k["t"], lz + 4)                           # its legs
+    S, T = G["shelves"], G["tote"]
+    x1 = g["x1"]
+    for n in range(S["n"]):
+        za = S["z0"] + n * S["w"]
+        o.item(f"garage.shelf{n + 1}", f"Shelving unit {n + 1}", "garage", src=S["src"], data=("GARAGE", "shelves", "w"), axis="z")
+        for px in (x1 - S["d"], x1 - 3.5):
+            for pz in (za, za + S["w"] - 3.5):
+                o.box("steel", px, y0, pz, px + 3.5, y0 + S["h"], pz + 3.5)                    # the uprights
+        for t in range(S["tiers"]):
+            yy = y0 + 4 + t * (S["h"] - 8) / (S["tiers"] - 1)
+            o.box("chipboard", x1 - S["d"] + 1, yy, za + 1, x1 - 1, yy + 1.6, za + S["w"] - 1)
+            if t < 3:
+                for j in range(2):                                                            # two totes a tier
+                    zc = za + 4 + j * (T["w"] + 2)
+                    o.box("storebox", x1 - S["d"] + 2, yy + 1.6, zc, x1 - 2, yy + 1.6 + T["h"] - 3, zc + T["w"])
+                    o.box("black", x1 - S["d"] + 1.5, yy + T["h"] - 1.4, zc - 0.5, x1 - 1.5, yy + T["h"], zc + T["w"] + 0.5)
+    P = G["peg"]
+    o.item("garage.peg", "The pegboard", "garage", src="E (120 × 60)", data=("GARAGE", "peg"), axis="z")
+    o.box("pegboard", xw, y0 + P["y"][0], P["z"][0], xw + 1.5, y0 + P["y"][1], P["z"][1])
+    R = G["racks"]
+    for n, (za, zb2) in enumerate(R["z"]):
+        o.item(f"garage.rack{n + 1}", f"Ceiling rack {n + 1}", "garage", src=R["src"], data=("GARAGE", "racks", "drop"), axis="x")
+        yd = top - R["drop"]
+        o.box("steel_dark", R["x"][0], yd, za, R["x"][1], yd + 2, zb2)                          # the deck
+        for rx in (R["x"][0], R["x"][1] - 3):
+            for rz in (za, zb2 - 3):
+                o.box("steel_dark", rx, yd + 2, rz, rx + 3, top, rz + 3)                         # its hangers
+        for j in range(2):                                                                    # two totes on it
+            xa = R["x"][0] + 3 + j * 60
+            o.box("storebox", xa, yd + 2, za + 1, xa + 56, yd + 2 + T["h"] - 3, zb2 - 1)
     o.end()
 
 
@@ -3204,6 +3686,10 @@ def wc(o):
     the wall to the right of the door with four white tiles over it, the roll holder, white pipes (survey_data.WC)."""
     W, y = D.WC, FLOOR_Y["lower"]
     zb = BACK + 0.3
+    o.item("wc.pipebox", "The pipe box", "wc", kind="fixed", src="client (18 Dec: as the living room's)", measure=False)
+    pb = W["pipe_box"]                                                                        # N478: the living room's box, below it
+    o.box("paint", pb["x"][0], y, pb["z"][0], pb["x"][1], y + CEIL, pb["z"][1])
+    o.end()
     o.item("wc.toilet", "The WC toilet", "wc", src="client's photo + E", data=("WC", "toilet"), axis="x")
     ring = lambda cx_, cy_, r_, n=20: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
     c = W["cistern"]; cx0, cx1, cy0, cy1, cz = c["x"][0], c["x"][1], y + c["y"][0], y + c["y"][1], zb + c["d"]
@@ -3243,13 +3729,13 @@ def wc(o):
     o.prism("paper", "z", ra + 4, rb - 4, ring(xe + 5.8, y + 86.5, 5.5))                      # a roll, round, under its bar
     o.item("wc.pipes", "The pipes", "wc", kind="fitting", src="client's photo", measure=False)
     o.prism("upvc", "x", 374.6 + 1, WIDTH - 1, [(zb + 1.5 + 1.6 * math.cos(i * math.pi / 6), y + 61.5 + 1.6 * math.sin(i * math.pi / 6)) for i in range(12)])   # the white pipes (V2.22: round)
-    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up the right of the window to the ceiling
+    o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up inside the pipe box (N478)
     o.item("wc.basin", "The small basin", "wc")                                               # N225: its trap goes with it (a swap took the basin and left it)
     o.lathe("chrome", xe + bs["d"] / 2, rim - 34, bc, [(0, 0), (2.6, 0), (2.8, 9), (1.2, 10), (1.2, 18), (0, 18)])   # N198: the basin's bottle trap to the wall
     o.prism("chrome", "x", xe, xe + bs["d"] / 2, ring(bc, rim - 29, 1.2, 12))
     # the black pedal bin and the toilet brush in the corner by the basin's wall, a black mat round the pan
     o.item("wc.bin", "The pedal bin and brush", "wc", kind="decor", src="client's photo (30 Oct) + E (a 3 L pedal bin)", measure=False)
-    bx_, bz_ = xe + 14, zb + 14
+    bx_, bz_ = W["pipe_box"]["x"][0] + 10, W["pipe_box"]["z"][1] + 12                         # N478: by the pipe box's face
     o.lathe("bin", bx_, y, bz_, [(0, 0), (8, 0), (8.5, 24), (8.5, 25.5), (0, 26)])
     o.box("black", bx_ - 2, y + 0.5, bz_ + 8.5, bx_ + 2, y + 2, bz_ + 11.5)                     # its pedal
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
@@ -3307,17 +3793,82 @@ def landing(o):
     o.box("gap", hx[0], yc - 1.6, hz[0], hx[1], yc - 1.5, hz[1])
     o.item("landing.smoke", "The smoke alarm", "landing", kind="fitting", src="E", measure=False)
     o.box("upvc", 330, yc - 4, 60, 342, yc - 0.3, 72)                                          # the smoke alarm
-    o.item("landing.fanlights", "The fanlights over the doors", "landing", kind="fitting", src="client v78 + E", data=("LANDING", "fanlight"), measure=False)
-    fa, fb = L["fanlight"]
-    rs = {r["id"]: r for r in rooms("first")}
-    # the bathroom door's fanlight; v78, the client: "the bedroom 3 also has the same window above the door that the bathroom has"
-    for did, faces in (("bath_door", ((rs["landing"]["z0"] - 0.1, rs["landing"]["z0"] + 0.4), (rs["bathroom"]["z1"] - 0.4, rs["bathroom"]["z1"] + 0.1))),
-                       ("bed3_door", ((rs["landing"]["z1"] - 0.4, rs["landing"]["z1"] + 0.1), (rs["bed3"]["z0"] - 0.1, rs["bed3"]["z0"] + 0.4)))):
-        d = next(d_ for d_ in doors("first") if d_["id"] == did)
-        for za_, zb_ in faces:
-            o.box("glass", d["a"], y + fa, za_, d["b"], y + fb, zb_)                          # in the wall's opening (walls_for)
-            o.box("woodwork", d["a"] - 6, y + fb, za_ - 0.4, d["b"] + 6, y + fb + 5, zb_ + 0.4)
+    # the fanlights' glass and frames are drawn with the walls (first_walls → _fanlight)
 
+
+
+def landing_options(o):
+    """N470 (the client, 17 Dec 2026): the top floor's landing and stair walls designed, each choice its own piece `kopt.landing.*`,
+    hidden by the page till picked (22_kitopts.js), the bare walls staying the plan. survey_data.LANDING_OPTS."""
+    Q, y, src = D.LANDING_OPTS, FLOOR_Y["first"], D.LANDING_OPTS["src"]
+    rs = {r["id"]: r for r in rooms("first")}
+    top, fs = rs["landing_top"], rs["first_stairs"]
+    xp, ze, zw = WIDTH - 0.3, top["z1"], fs["z0"]                     # the stair wall's paint face, the wall ahead, the wall over the stairwell
+    xc = (top["x0"] + top["x1"]) / 2
+    fl = living_shell()["flight"]                                       # the flight's nosing line
+    nose = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1)
+    # the mirror on the right at the top: NISSEDAL 40 x 150, white or black, its foot 40 up (a whole outfit from the landing, 1.5 m back)
+    m = Q["mirror"]; (za, zb), ya, yb = m["z"], y + m["y"], y + m["y"] + m["h"]
+    for c, mat in (("white", "rail_white"), ("black", "black")):
+        o.item(f"kopt.landing.mirror.{c}", f"A long mirror, {c} frame", "landing", kind="decor", src=src, data=("LANDING_OPTS", "mirror"), axis="z", measure=False)
+        o.box(mat, xp - m["t"], ya, za, xp, yb, zb)                                         # the frame
+        o.box("mirror", xp - m["t"] - 0.2, ya + 3, za + 3, xp - m["t"], yb - 3, zb - 3)    # the glass
+    # the wall ahead at the top: a Shaker peg rail with a shelf over it (tomorrow's outfit, a bag), or a big print
+    P = Q["pegs"]; (xa, xb) = P["x"]; sh = P["shelf"]
+    o.item("kopt.landing.ahead.pegs", "A peg rail and shelf", "landing", kind="decor", src=src + " + E (a 70 cm Shaker rail, five pegs)", data=("LANDING_OPTS", "pegs"), axis="x", measure=False)
+    o.box("oak", xa, y + P["y"] - 4.5, ze - 1.8, xb, y + P["y"] + 4.5, ze)
+    for k in range(P["n"]):
+        px = xa + (k + 0.5) * (xb - xa) / P["n"]
+        o.tube("oak", "z", ze - 9, ze - 1.8, px, y + P["y"], 1.1, 10)
+        o.tube("oak", "z", ze - 9.6, ze - 9, px, y + P["y"], 1.6, 10)
+    o.box("oak", xa, y + sh["y"], ze - sh["d"], xb, y + sh["y"] + sh["t"], ze)
+    for bx in (xa + 6, xb - 8):                                                              # its two black brackets
+        o.box("black", bx, y + sh["y"] - 12, ze - sh["d"] + 3, bx + 2, y + sh["y"], ze)
+    a_ = Q["ahead_print"]
+    o.item("kopt.landing.ahead.print", "A big print ahead", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ahead_print"), axis="x", measure=False)
+    _frame_z(o, xc - a_["w"] / 2, xc + a_["w"] / 2, y + a_["y"][0], y + a_["y"][1], ze, -1, "pnt_navy")
+    # up the stairs, on the stair wall: four RÖDALM 30 x 40 stepped with the flight, or three MOSSLANDA ledges with frames leaning
+    G = Q["gallery"]
+    o.item("kopt.landing.stairs.gallery", "A gallery up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "gallery"), axis="z", measure=False)
+    for k, zc in enumerate(G["z"]):
+        yc = nose(zc) + G["over"]
+        _frame_x(o, zc - G["w"] / 2, zc + G["w"] / 2, yc - G["h"] / 2, yc + G["h"] / 2, xp, ("pnt_navy", "pnt_tan", "pnt_green")[k % 3])
+    L = Q["ledges"]
+    o.item("kopt.landing.stairs.ledges", "Picture ledges up the stairs", "landing", kind="decor", src=src, data=("LANDING_OPTS", "ledges"), axis="z", measure=False)
+    for k, zc in enumerate(L["z"]):
+        z0, z1, yl = zc - L["l"] / 2, zc + L["l"] / 2, nose(zc) + L["y"]
+        o.box("oak", xp - L["d"], yl, z0, xp, yl + 2.5, z1)                                  # the ledge
+        o.box("oak", xp - L["d"], yl + 2.5, z0, xp - L["d"] + 1.2, yl + 5, z1)               # its lip
+        for j, (w, h, dz) in enumerate(((21.0, 30.0, 4.0), (30.0, 40.0, 28.0))):            # a small and a big frame leaning on it
+            zz = z0 + dz
+            _frame_x(o, zz, min(zz + w, z1 - 1), yl + 2.5, yl + 2.5 + h, xp - 3 - j * 3, ("pnt_tan", "pnt_green", "pnt_navy")[(k + j) % 3])
+    # over the stairwell, on the bathroom's wall: one RÖDALM 50 x 70, or three 21 x 30 in a row
+    xw = (fs["x0"] + fs["x1"]) / 2
+    B = Q["well_big"]
+    o.item("kopt.landing.well.big", "A big print over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_big"), axis="x", measure=False)
+    _frame_z(o, xw - B["w"] / 2, xw + B["w"] / 2, y + B["y"][0], y + B["y"][1], zw, 1, "pnt_green")
+    T = Q["well_three"]; x0 = xw - (3 * T["w"] + 2 * T["gap"]) / 2
+    o.item("kopt.landing.well.three", "Three prints over the stairwell", "landing", kind="decor", src=src, data=("LANDING_OPTS", "well_three"), axis="x", measure=False)
+    for k in range(3):
+        a = x0 + k * (T["w"] + T["gap"])
+        _frame_z(o, a, a + T["w"], y + T["y"][0], y + T["y"][1], zw, 1, ("pnt_navy", "pnt_tan", "pnt_green")[k])
+    o.end()
+
+
+def _frame_x(o, z0, z1, y0, y1, xw, art):
+    """A black frame on a wall facing -x (its face at xw): the frame, a white mount, the picture."""
+    o.box("black", xw - 2.4, y0, z0, xw, y1, z1)
+    o.box("paper", xw - 2.7, y0 + 2, z0 + 2, xw - 2.4, y1 - 2, z1 - 2)
+    m = min(z1 - z0, y1 - y0) * 0.18
+    o.box(art, xw - 3.0, y0 + m, z0 + m, xw - 2.7, y1 - m, z1 - m)
+
+
+def _frame_z(o, x0, x1, y0, y1, zw, s, art):
+    """A black frame on a wall facing along z (its face at zw, s = +1 facing +z, -1 facing -z)."""
+    a, b = sorted((zw, zw + 2.4 * s)); o.box("black", x0, y0, a, x1, y1, b)
+    a, b = sorted((zw + 2.4 * s, zw + 2.7 * s)); o.box("paper", x0 + 2, y0 + 2, a, x1 - 2, y1 - 2, b)
+    m = min(x1 - x0, y1 - y0) * 0.18
+    a, b = sorted((zw + 2.7 * s, zw + 3.0 * s)); o.box(art, x0 + m, y0 + m, a, x1 - m, y1 - m, b)
 
 def pendants(o, floor):
     """v67: a ceiling rose, flex and bulb where the photos show one (the WC's has its shade)."""
@@ -3373,6 +3924,14 @@ def pendants(o, floor):
             o.lathe("shade_lit", px, y - 48, pz, [(17, 0), (17.5, 0), (17.5, 22), (17, 22)])   # N345: the linen lit by its bulb
             o.lathe("chrome", px, y - 31, pz, [(0, 0), (16.8, 0), (16.8, 0.4), (0, 0.4)])
             o.lathe("bulb", px, y - 40, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
+        elif st == "phuket":                                       # the client (17 Dec, a photo): Dunelm's Phuket easy-fit shade in olive velvet,
+            # a velvet cone lined white over a cane cone, a cane band at its top (the large, a GLS bulb; sizes E from the photo: 45 across)
+            o.box("upvc", px - 0.35, y - 30, pz - 0.35, px + 0.35, y - 2, pz + 0.35)
+            o.lathe("rattan", px, y - 36, pz, [(8.6, 0), (9.2, 0), (9.2, 5), (8.6, 5)])                       # the cane band at the top
+            o.lathe("cloth3", px, y - 52, pz, [(22.0, 0), (22.6, 0), (9.2, 16), (8.6, 16)])                   # the velvet cone
+            o.lathe("shade_lit", px, y - 51.8, pz, [(21.4, 0), (21.9, 0), (8.5, 15.8), (8.0, 15.8)])          # its white lining, lit
+            o.lathe("rattan", px, y - 59, pz, [(18.0, 0), (18.6, 0), (10.6, 15), (10.0, 15)])                 # the cane cone under it
+            o.lathe("bulb", px, y - 50, pz, [(0, 0), (1.6, 0.3), (2.7, 1.4), (3.1, 3), (2.7, 4.8), (1.6, 6.6), (1.3, 8.5), (0, 8.5)])
         elif rid == "wc":                                            # its yellow drum shade with the white band (the photo)
             # 10 across and 22 down (the photo on its camera; was 15 and 28)
             o.lathe("primrose", px, y - 26, pz, [(0, 0), (5, 0), (5, 20), (1.5, 20), (1.5, 22), (0, 22)])
@@ -3403,15 +3962,30 @@ def upper_ceilings(o):
         for xa, xb in zip(cuts, cuts[1:]):
             inside = DM["x"][0] <= xa and xb <= DM["x"][1]
             za = max(r["z0"], DM["face"] + DM["t"]) if inside else max(r["z0"], zc)   # inside the dormer's face, not through it
-            if r["room"] == "bathroom":
-                za = max(r["z0"], DORMER_BACK)                         # behind the beam the dormer's ceiling is lower (below)
             if za < r["z1"] - 1:
                 o.box("ceiling", xa, y, za, xb, y + 2, r["z1"])
-    # the client's photo from the bathroom's door: the dormer's ceiling over the toilet and the bath just over the window, and the
-    # beam across the whole room at the dormer's front, its face to the door, up to the ceiling there
-    yb_ = FLOOR_Y["first"] + D.BATH["beam_y"]; bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
-    o.box("ceiling", bx0, yb_, DM["face"] + DM["t"], DM["x"][1] - DM["t"], yb_ + 2, DORMER_BACK - 2)
-    o.box("ceiling", bx0, yb_, DORMER_BACK - 2, WIDTH, y + 2, DORMER_BACK)
+    vent_box(o)
+
+
+def vent_box(o):
+    """The client (17 Dec 2026, two photos): the vent's boxing across the bathroom near its door and on through bedroom 2, its underside
+    at the beam's height (BATH beam_y), its sides splayed up to the full-height ceiling either side (survey_data.VENT)."""
+    V, yf = D.VENT, FLOOR_Y["first"]
+    z0, z1 = vent_z()
+    yb_, yc = yf + D.BATH["beam_y"], yf + CEIL
+    prof = [(z0, yc + 2), (z0 + V["splay"], yb_), (z1 - V["splay"], yb_), (z1, yc + 2)]
+    bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
+    o.item("bath.vent", "The vent's boxing", "bathroom", kind="finish", src=V["src"], measure=False)
+    o.prism("ceiling", "x", bx0, WIDTH, prof)                      # the bathroom's, wall to wall (the slope by the sink meets its underside)
+    o.item("bed2.vent", "The vent's boxing", "bed2", kind="finish", src=V["src"], measure=False)
+    b2 = next(r for r in rooms("first") if r["id"] == "bed2")
+    o.prism("ceiling", "x", DM["x"][0] + DM["t"], b2["x1"], prof)   # and on through bedroom 2, inside the dormer's cheek
+    o.end()
+
+
+def vent_z():
+    """Where the vent's boxing runs (z0, z1): centred on the dormer's front edge, where the beam was."""
+    return DORMER_BACK - D.VENT["w"] / 2, DORMER_BACK + D.VENT["w"] / 2
 
 
 def ground_ceilings(o):
@@ -3456,11 +4030,11 @@ def build():
         if floor == "lower":
             steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o)]
         if floor == "ground":
-            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: garage_box(o)]
+            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: landing(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
@@ -3489,7 +4063,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
-    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
+    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
     "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
