@@ -1654,3 +1654,6 @@ SOURCES["landingpieces"] = ("The landing's options (N470, read 17 Dec 2026): IKE
                             "IKEA RÖDALM frames, black, 50 × 70 £15, smaller sizes less; IKEA MOSSLANDA picture ledge 55 × 12, oak effect, £6; "
                             "a Shaker peg rail and oak shelf (E); the pendant: Dunelm Phuket easy-fit shade, olive green, £14–40 by size (dunelm.com 1000233653)")
 ORDER.append("landingpieces")
+SOURCES["n477hob"] = ("Cooking without gas and extractors (N477, read 18 Dec 2026; options to look at): Currys, Beko Pro KDVC563AK 50 cm electric ceramic "
+                      "cooker; Currys, Beko HIIP64430QT 60 cm plug-in induction hob (13 A plug); Appliances Direct, Hotpoint HSFX1.1 60 cm chimney hood; "
+                      "B&Q, Bosch DWK67EM60B 60 cm angled glass hood, black; Currys, Bosch Series 2 DFM063W57B 60 cm telescopic hood (fits a 60 wall cupboard)")

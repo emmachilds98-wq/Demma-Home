@@ -210,7 +210,14 @@ KITCHEN["options"] = dict(
     gas50=dict(h=90.0, src="Currys: Hotpoint HDG5GCB 50 cm gas cooker, twin cavity, black, 50 × 60 × 90 (currys.co.uk 10283615)"),
     housing=dict(h=220.0, oven_y=(88.0, 148.0), src="client (16 Dec 2026: her own built-in single oven) + E (a single oven 59.5 × 59.5 × 56.8; a tall single oven housing, 60 wide, as DIY Kitchens / B&Q sell)"),
     hob=dict(w=58.0, d=51.0, src="Currys: Beko HIAW64225SX 58 cm gas hob, four burners (cut-out 56 × 48: wider than the 50 unit's inside, measure) + E (a 50 pan-drawer base unit)"),
-    src_gap="E (a 50 base unit and a 5 filler to match the run's, the worktop carried over)")
+    src_gap="E (a 50 base unit and a 5 filler to match the run's, the worktop carried over)",
+    # the client (18 Dec 2026): "i currently dont have gas where the oven is and maybe need other designs for where the hob could go
+    # especially if we use the midi oven", "put the extractor fan options in too": electric choices, the hob's places, the hoods
+    elec50=dict(h=90.0, src="Currys: Beko Pro KDVC563AK 50 cm electric ceramic cooker, black (50 × 60 × 90: E, the usual 50 cooker)"),
+    ind=dict(w=59.0, d=52.0, src="Currys: Beko HIIP64430QT 60 cm plug-in induction hob, a 13 A plug (59 × 52: E)"),
+    unit70=(-154.0, -84.0),
+    hood=dict(z=(-214.0, -154.0), y=155.0, src="Hotpoint HSFX1.1 60 cm chimney hood (Appliances Direct); Bosch DWK67EM60B 60 cm angled glass hood, black (B&Q); "
+              "Bosch Series 2 DFM063W57B 60 cm telescopic hood, built into a 60 wall cupboard (Currys); 65 over a gas hob (makers' manuals)"))
 # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and need
 # design also" (model.kitchen_stores); N448 (17 Dec 2026): "larder storage sticks in the doorway, make custom furniture and storage in
 # there". The larder's door (71) is nearly its width (89), so its west wall stays bare to head height: fitted birch ply shelves 28 deep
