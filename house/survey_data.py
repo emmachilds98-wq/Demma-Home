@@ -745,9 +745,11 @@ LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)
 # gap by the wardrobes (z 146-200, 175 up, 18 deep: head height clear). No radiator is on that wall (E, as the plan).
 BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(147.0, 200.0), y=175.0, d=18.0, t=2.5),
                   src="client (18 Dec 2026: small-space storage, room to walk) + E")
-PROJ_OPTS = dict(screen=dict(x=227.0, z=(251.0, 401.0), top=212.0, w=84.0, drop=8.0, case_r=3.2),
-                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=192.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=216.0, drop=14.0),
+PROJ_OPTS = dict(screen=dict(x=227.0, z=(261.0, 411.0), top=231.8, w=84.0, drop=8.0, case_r=3.2),
+                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=192.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=222.8, drop=0.0),
                  src="client (18 Dec 2026: a pull-down screen and a projector over the bed) + E (a 68-inch 16:9 pull-down, a pocket projector's size)")
+# N509 (the client, 18 Dec 2026: "i cant get it slightly to the left and flush with the ceiling"): the screen 10 to the left as you face it
+# (house z up: the viewer mirrors x), its case's top at the ceiling (235 - its 3.2 radius); the hung projector up against its ceiling plate
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 

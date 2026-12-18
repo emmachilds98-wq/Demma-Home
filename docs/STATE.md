@@ -126,7 +126,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
   by the tiled area with a tiler (V4.52, `22_bath.js`). Their toilets and basins swap for real Wickes ones (Swap it on the piece).
 - The WC (16 Dec): its rectangular basin by the door, a real low-level pan (pedestal, bowl, seat and lid), a slim mirror over the tiles.
 - The WC door (18 Dec): 71 wide (a standard door), its frame against the outside wall; a slim 40 × 20 basin, clear of its swing; the radiator past the basin.
-- Options (18 Dec, N481/N482): the landing's Designs card has a beer shelf over the three doors (26 UK bottles, slot 134); bedroom 1's has a 150 wide pull-down projector screen on the wall facing the bed (slot 117) and the projector on a shelf over the head or hung from the ceiling (slot 118). Nothing is the plan.
+- Options (18 Dec, N481/N482): the landing's Designs card has a beer shelf over the three doors (26 UK bottles, slot 134); bedroom 1's has a 150 wide pull-down projector screen on the wall facing the bed, its case flush with the ceiling, Edit moving it left and right (slot 117, N509) and the projector on a shelf over the head or hung from the ceiling (slot 118). Nothing is the plan.
 - The WC pipe box (18 Dec): in the back left corner as the living room's, the window and toilet beside it.
 - A piece moves or resizes only from its card's Edit (N508, Emma: "dont move items unless i click and choose edit"): drag the piece to move it (against a wall within 15 cm), its round ↔ handle to resize its width and ↕ its height; the card's steppers split into Size and Place. No hold-to-drag or drag without a card any more.
 - Tap a piece: its size, Edit (typed, or drag it on the floor, V3.91), Turn, Swap it, Take it out (its toast puts it

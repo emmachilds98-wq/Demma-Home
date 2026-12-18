@@ -3888,10 +3888,10 @@ def bed1_small(o):
 def bed1_screen(o):
     """N482 (the client, 18 Dec 2026): bedroom 1's pull-down projector screen on the wall facing the bed, in front of any shelves, and the
     projector over the bed's head (a shelf, or hung on a drop), each its own piece `kopt.bed1.screen.*`, `kopt.bed1.proj.*`.
-    survey_data.PROJ_OPTS."""
+    survey_data.PROJ_OPTS. N509: their walls run along z, so Edit's "along the wall" is left and right."""
     P, y = D.PROJ_OPTS, FLOOR_Y["first"]
     S = P["screen"]; xs, (za, zb), yt, r = S["x"], S["z"], y + S["top"], S["case_r"]
-    o.item("kopt.bed1.screen.pull", "A pull-down projector screen", "master", src=P["src"], axis="x", measure=False)
+    o.item("kopt.bed1.screen.pull", "A pull-down projector screen", "master", src=P["src"], axis="z", measure=False)
     o.tube("rail_white", "z", za - 2, zb + 2, xs, yt, r, 12)                                   # the case
     o.box("black", xs - 0.5, yt - S["drop"], za, xs + 0.1, yt - 1, zb)                          # the black drop
     o.box("paper", xs - 0.5, yt - S["drop"] - S["w"], za, xs + 0.1, yt - S["drop"], zb)         # the fabric, pulled down
@@ -3900,7 +3900,7 @@ def bed1_screen(o):
     o.box("black", xs - 0.3, yt - S["drop"] - S["w"] - 14, zb - 6, xs + 0.1, yt - S["drop"] - S["w"] - 1.5, zb - 5.5)   # its pull cord
     Q = P["proj"]; zc0 = zc - Q["w"] / 2; zc1 = zc + Q["w"] / 2
     sh = P["shelf"]; (sa, sb) = sh["z"]; ys = y + sh["y"]
-    o.item("kopt.bed1.proj.shelf", "A projector on a shelf over the bed", "master", src=P["src"], axis="x", measure=False)
+    o.item("kopt.bed1.proj.shelf", "A projector on a shelf over the bed", "master", src=P["src"], axis="z", measure=False)
     o.box("oak", sh["x"], ys - sh["t"], sa, sh["x"] + sh["d"], ys, sb)
     for bz in (sa + 6, sb - 8):
         o.box("black", sh["x"], ys - sh["t"] - 12, bz, sh["x"] + 1.5, ys - sh["t"], bz + 2)
@@ -3909,7 +3909,7 @@ def bed1_screen(o):
     o.box("pc_white", px, ys, zc0, px + Q["d"], ys + Q["h"], zc1)
     o.box("black", px + Q["d"], ys + 2.5, zc - 3.5, px + Q["d"] + 1.2, ys + 7.5, zc + 3.5)      # the lens, towards the screen
     H = P["hang"]; hx, hy = H["x"], y + H["y"]
-    o.item("kopt.bed1.proj.hang", "A projector hung over the bed", "master", src=P["src"], axis="x", measure=False)
+    o.item("kopt.bed1.proj.hang", "A projector hung over the bed", "master", src=P["src"], axis="z", measure=False)
     o.tube("black", "y", hy + Q["h"], y + CEIL, hx + Q["d"] / 2, zc, 1.1, 8)                  # the drop pole to the ceiling
     o.box("black", hx + Q["d"] / 2 - 6, y + CEIL - 1.0, zc - 6, hx + Q["d"] / 2 + 6, y + CEIL, zc + 6)   # its ceiling plate
     o.box("black", hx + Q["d"] / 2 - 5, hy + Q["h"], zc - 5, hx + Q["d"] / 2 + 5, hy + Q["h"] + 1.2, zc + 5)
