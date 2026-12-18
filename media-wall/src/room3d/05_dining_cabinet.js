@@ -364,13 +364,14 @@ function buildBeside() {
     for (let i = 0; i < 3; i++) { const gl2 = new THREE.Mesh(glassGeo, clear); gl2.position.copy(v3(W - 7.5, ey + 1.2, ez0 + 8 + i * 12)); g.add(gl2); }   // three wine glasses on the bottom
     const steel = mat({ color: "#c9cbcd", roughness: 0.25, metalness: 0.9 });
     const bottleGeo = new THREE.LatheGeometry([[0, 0], [4.2, 0], [4.4, 1], [4.4, 21], [3.6, 24], [1.4, 27.5], [1.4, 32], [1.6, 32.5], [1.6, 34], [0, 34]].map(([r, y]) => new THREE.Vector2(r * M, y * M)), 16);
-    const glassC = ["#3f6b3a", "#c48a3a", "#e8eef0", "#6b2e1f", "#2f4e6e", "#d9c27a"].map(c => reg(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.08, transmission: 0.35, transparent: true, opacity: 0.88 })));
+    const glassC = ["#3f6b3a", "#c48a3a", "#e8eef0", "#6b2e1f", "#2f4e6e", "#d9c27a"].map(c => new THREE.Color(c)), bottles = [];   // N424: every bottle one mesh, its glass by vertex colour (was a draw a colour)
+    const bottle = (ci, k, p) => { const q = bottleGeo.clone().scale(1, k, 1).translate(p.x, p.y, p.z), c = glassC[ci % glassC.length], n = q.attributes.position.count;
+      q.setAttribute("color", new THREE.Float32BufferAttribute(Array.from({ length: n * 3 }, (_, j) => [c.r, c.g, c.b][j % 3]), 3)); bottles.push(q); };
     const r = rnd(41), pitch = (w - 2 * t) / b.across;
-    for (const y of [b.floor, b.mid + t]) for (let i = 0; i < b.across; i++) {                                 // the front row of each shelf
-      const bo = new THREE.Mesh(bottleGeo, glassC[(i + (y > 20 ? 3 : 0)) % glassC.length]), k = 0.78 + r() * 0.22; bo.scale.set(1, k, 1);
-      bo.position.copy(v3(x0 + b.door + 6, y, z1 + t + pitch * (i + 0.5))); g.add(bo); }
-    for (const [dz, k] of [[-12, 0.62], [-2, 0.55], [9, 0.6]]) { const bo = new THREE.Mesh(bottleGeo, glassC[(dz + 20) % 6]); bo.scale.set(1, k, 1);
-      bo.position.copy(v3(W - 7, ey + eh / 3 + 1.2, (z0 + z1) / 2 + dz)); g.add(bo); }                          // three short bottles on its first shelf
+    for (const y of [b.floor, b.mid + t]) for (let i = 0; i < b.across; i++)                                   // the front row of each shelf
+      bottle(i + (y > 20 ? 3 : 0), 0.78 + r() * 0.22, v3(x0 + b.door + 6, y, z1 + t + pitch * (i + 0.5)));
+    for (const [dz, k] of [[-12, 0.62], [-2, 0.55], [9, 0.6]]) bottle(dz + 20, k, v3(W - 7, ey + eh / 3 + 1.2, (z0 + z1) / 2 + dz));   // three short bottles on its first shelf
+    g.add(new THREE.Mesh(mergeGeometries(bottles), reg(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.08, transmission: 0.35, transparent: true, opacity: 0.88 })))); bottles.forEach(q => q.dispose());
     const shaker = new THREE.Mesh(new THREE.CylinderGeometry(3.4 * M, 4 * M, 20 * M, 18), steel); shaker.position.copy(v3(W - 9, b.counter + 10, z1 + 9)); g.add(shaker);
     bx(g, W - 16, b.counter, (z0 + z1) / 2 - 12, 12, 1.2, 24, K.oakIn);                                        // a small oak tray
     for (const dz of [-6, 4]) { const tu = new THREE.Mesh(new THREE.CylinderGeometry(3.8 * M, 3.3 * M, 9 * M, 18), clear); tu.position.copy(v3(W - 10, b.counter + 1.2 + 4.5, (z0 + z1) / 2 + dz)); g.add(tu); }
