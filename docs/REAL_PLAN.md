@@ -465,6 +465,13 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 80. Mirror textures (18 Dec 2026)
+Emma, 18 Dec: "improve mirror textures"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N551 | **Mirror glass reads as glass.** The painted sheen (`MIRROR_SHEEN`, used by every mirror that has no live room probe: the living room's, bedroom 1's sliders, the landing's, the floor mirror) is a flat grey gradient with two stripes. Redraw it, same canvas, same material (no new shader, no new map): a warm room glow and a pale window shape, a darker floor edge, a soft vignette and a faint bevel edge, a few fine streaks. Furniture and lighting untouched | `07_suggestions_ideas.js` | | Done at merge |
+
 ## 79. Every change for a room in one place (18 Dec 2026)
 Emma, 18 Dec: "some ideas still cant be found in room design and changes, we need full collated menus for making changes so we dont have
 mixed areas to do the same things". Found after N506: a room's rug, plant and storage ideas still sat under More on its Floor card; rooms
@@ -478,6 +485,13 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 | N552 | **The room card without repeats.** Designs first in every room (Ideas, Add a piece and Your own piece live in Designs), then Lights, Walls, Floor, Taken out, Changes, Move a piece, Be there | `25_dock.js` | | Done |
 | N553 | **Every way in leads to Designs.** A storage idea's card ("This room's ideas") and the floor tap's Add a piece here open the room's Designs card | `08_house_catalogue.js`, `16_cards.js` | | Done |
 | N554 | **The site check follows Designs.** The features check opens bedroom 2's Designs card, waits for it to finish drawing before it picks the plant, then opens the floor's own card for the floor step (V6.39 turned main's features check red) | `tools/check_site.py` | | Done |
+| N557 | **Bathroom tiles to the ceiling.** The wall behind the bath tiled all the way up (was 200 of 235). The wall by the sink tiled too, up the slope and under the vent to the ceiling | `survey_data.py` (BATH tiles), `model.py` | | Done |
+| N555 | **Bedroom 2's radiator moves off the landing wall.** It sat beside bedroom 2's open door (the overlap she saw); now on the wall shared with bedroom 1, 60 wide at x 201–261, next to the bed (clear of the chair-bed, the slat panels and the plan's bed option) | `survey_data.py` (RADIATORS), `model.py`, `measure.py` | | Done |
 | N556 | **The air vent's boxing is a rectangle.** Straight sides (the splay gone) and one run from bedroom 2 over the landing wall through the bathroom, no break between them | `model.py` (`vent_box`), `survey_data.py` (VENT) | | Done |
 
 
+
+
+
+
+| N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
