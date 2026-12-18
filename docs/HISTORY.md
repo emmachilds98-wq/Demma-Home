@@ -156,3 +156,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.39** (18 Dec 2026): Every change for a room in one place: its Designs card
 - **V6.40** (18 Dec 2026): The site check follows Designs (main green again)
 - **V6.40** (18 Dec 2026): The site check follows Designs (main green again)
+- **V6.41** (18 Dec 2026): Mirror glass is a soft room reflection, not a grey ramp
