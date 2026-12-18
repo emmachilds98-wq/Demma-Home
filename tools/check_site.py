@@ -258,7 +258,7 @@ IDEAS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   const card = String(D.actId).startsWith('ix:bed2'), line = q('#r3d-act-st').textContent, n0 = mine().length;
   const over = (p, k) => [0, 1, 2].every(j => p[j] < k[j + 3] - 1 && p[j + 3] > k[j] + 1), inway = mine().flatMap(k => (H.fit.keep || []).filter(([, c]) => over(H.items[k].b, c)).map(([w]) => k + ': ' + w));
   q('#r3d-act [aria-label="The next one"]').click(); await sl(600); const next = q('#r3d-act-st').textContent !== line;
-  const n1 = mine().length; q('#r3d-act [data-ixadd]').click(); await wait(() => mine().length > n1); const more = mine().length > n1;
+  const n1 = mine().length, ad = q('#r3d-act [data-ixadd]'); if (ad) ad.click(); await wait(() => !ad || mine().length > n1); const more = !ad || mine().length > n1;   // no + Add button once the room has no free spot (bedroom 2's Designs took them)
   q('#r3d-act [data-ixkeep]').click(); await sl(200); let kept = 0; try { kept = JSON.parse(localStorage.getItem('dh-fin-schemes') || '[]').length; } catch (e) {}
   q('#r3d-theirs [data-lookmine]').click(); const back = await wait(() => !mine().length) && !D.actId;
   try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {}
