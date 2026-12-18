@@ -130,3 +130,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.14** (18 Dec 2026): On a computer the panels open by the dock and the top buttons stay put
 - **V6.15** (18 Dec 2026): On a computer a room's cards stand by the dock, so what they change stays in view
 - **V6.16** (18 Dec 2026): On a phone a card drops low after a pick so you see the change
+- **V6.17** (18 Dec 2026): On a phone a room's Designs card shows every spot
