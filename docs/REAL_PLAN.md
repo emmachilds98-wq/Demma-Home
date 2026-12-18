@@ -242,7 +242,7 @@ Emma, 16 Dec: "continue from last team"; "write all work in plans first then wor
 | N419 | **Her answers, 18 Dec.** The living room's ceiling strip light: fine now, closed (N412). The garden: "just shorten the garden a bit for now or give me ability to adjust and eyeball it": its length adjustable in the room's card (a slider), else a bit shorter. The bin cupboard doors: "just wood with a metal handle for now but we can upgrade them": plain wood doors, a metal handle | `house/survey_data.py`, `house/model.py`, `23_finish.js` | | Done: the garden 120 shorter (1870 to 1750; Measure's row sets it), the bin doors plain wood with the chrome handle; the ceiling light closed (PR 539) |
 | N420 | **Older open rows parked (Emma, 18 Dec: "Park them all"; only the quality fixes go ahead).** N228, N229, N234, N235, N262, N267, N270 (PR 499 is its first part), N275, N340 to N344, N245, N256, N258, N260, N265. N274 is closed: done as V5.55. Rewrite HANDOVER's "Where we stopped" | `docs/HANDOVER.md`, this file | | Done (HANDOVER rewritten V6.00) |
 | N421 | **Her photo and tape items: estimates (Emma, 18 Dec: "Use estimates").** The bathroom radiator's width, the fridge's gap (about 55 cm) and the hob cut-out (56 against a 50 cm unit) stay as the current sizes, "estimated, can be corrected later"; no geometry changes. Closed in HANDOVER's waiting list | `docs/HANDOVER.md` | | Done (HANDOVER) |
-| N422 | **Draggable menus** (Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"). Cards and panels (a piece's or room's card, the dock's panels, Ideas) can be dragged by their heading on phone and PC, kept inside the screen, back in place on close; no new buttons | `room3d_page.py` (CSS), `16_cards.js`, `25_dock.js` | | Planned, after N419 |
+| N422 | **Draggable menus** (Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"). Cards and panels (a piece's or room's card, the dock's panels, Ideas) can be dragged by their heading on phone and PC, kept inside the screen, back in place on close; no new buttons | `room3d_page.py` (CSS), `16_cards.js`, `25_dock.js` | | Done V6.04 as N487 (section 70, `26_drag_menus.js`); marked done by mistake before it shipped |
 | N423 | **Version 6** (Emma, 18 Dec: "make it v6 now"). The next merge is V6.00 (`tools/ship.py ... --version 6.00`), later ones V6.01, V6.02 ... Emma reviews when everything is live; bedroom 1 and the open questions wait for that | `VERSION`, `docs/HISTORY.md` | | In PR 539 |
 | N424 | **Fewer draws on the landing.** rtx landing draws crept 250 to 255 over 16 to 18 Dec (about ten small pieces, each its own mesh and material): the limit is now 256 (Emma: "just raise for now"). Do: merge same-material meshes across a floor in `20_4_house_build.js` so the count falls, then lower the limit again; no change to the look | `20_4_house_build.js`, `tools/perf_budget.json` | | Planned |
 
@@ -362,9 +362,44 @@ Emma, 18 Dec: "bathroom and bedroom 2 walls and doorway are overlapping and bugg
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N484 | **Frames without overlap, the switch clear of the trim.** Every door's architrave legs ran up through the head board, so each top corner (6.8 × 6.8) drew two woodwork faces in one plane (bedroom 2's, the bathroom's, the airing cupboard's, all of them): the legs now stop where the head starts. Bedroom 2's switch on the landing sat 3.8 under the airing cupboard's trim (frames meet, no wall between): it is now on the trim, proud 0.9, 6.4 wide | `model.py` (`_door_face`, `switches`), `survey_data.py` (`SWITCH_ON_TRIM`) | | Done |
+
+## 70. Menus that drag (18 Dec 2026)
 Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N485 | **Menus drag out of the way.** On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
-| N486 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR 510) |
+| N487 | **Menus drag out of the way** (shipped labelled N485, a number section 69 also used). On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
+| N486 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Done V6.05 (PR 510) |
+
+## 71. Easier to use on phone and PC (18 Dec 2026)
+Emma, 18 Dec: "review all of the app and how our menus interact with the designs and app of the house, how can you make this design easier
+to use and give it a full upgrade, write plans first". A review of V6.06 on the live site at PC (1024 × 768) and phone (390 × 844) size
+(a design critique: first look, usability, hierarchy, consistency, access). Page and card code only: no furniture or layout change, no
+new 3D draws or textures (`tools/perf_budget.json` untouched). Nothing here is built until Emma picks. Three batches, one PR a row.
+
+What works: the house fills the screen, five round dock buttons with the same meaning in every room, short words, a room's card with its
+changes and cost, Designs as swatches with the plan's choice ringed, Measure's list by room with "you're here", drag on a computer.
+
+What gets in the way: the dock's buttons don't always show or open what they say (two lit at once, a first tap that does nothing); on a
+computer a panel opens top right, far from its button and over Be there · Above · Whole house, which jump side to side as panels open and
+close; a Designs card sits over the wall it changes, its last row runs under the dock, and on a phone it shows only the first spot; two
+Undos (the card's and the floating pill), four "more" menus (the gear, the top More, View's +More, a card's More); Designs and Ideas side
+by side with no hint of the difference; swatches are plain colour dots; dragging only on a computer; a blank loading screen.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| **A** | **Quick fixes (S each)** | | | |
+| N491 | **The dock tells the truth.** One dock button lit at a time, the one whose panel or card is open (Room lights too); the first tap after closing a card opens its panel (today it takes two); tapping a lit button closes it | `25_dock.js`, `room3d_page.py` | | Open |
+| N492 | **One Undo, one menu.** Undo · Redo only on the floating pill (the card's Undo goes; "The plan's" stays); the gear and the top More become one ⋯ menu: views and toggles first, then Share, Full screen, Help, Keys, the version | `16_cards.js`, `23_finish.js`, `room3d_page.py` | | Open |
+| N493 | **Says what it's doing while it loads.** Under the house drawing: "Getting the house ready" and how far (the bar's %), "the first visit takes longer"; no change to what loads | `build_viewer.py` | | Open |
+| N494 | **Keys and reach on a computer, easier to read everywhere.** Esc closes the top card or panel, Ctrl+Z / Ctrl+Shift+Z undo and redo, 1–5 the dock; captions' grey to at least 4.5:1 on cream, a visible focus ring, 44 px for the top pills | `19_controls.js`, `room3d_page.py`, `page.css` | | Open |
+| **B** | **Menus work with the house, not over it (M each)** | | | |
+| N495 | **Panels open by their button.** On a computer the dock's panels open just above the dock (as phones' sheets do), so Be there · Above · Whole house never move or get covered; the first-time tips sit under those pills and fade after 6 s | `room3d_page.py` (CSS), `25_dock.js`, `09_house_views.js` | | Open |
+| N496 | **A card never hides what it changes.** Picking a Designs option or a swap eases the camera to frame that spot (the house's own views, no new draws) and the card moves to the far side of it; a card's body stops above the dock and scrolls inside, so its last row (Hold to compare, Changes) is never cut | `16_cards.js`, `23_finish.js`, `26_drag_menus.js` | | Open |
+| N497 | **Phone sheets in three heights.** Drag the grab bar: peek (title and the chosen row), half, full; picking an option drops it to peek so the change shows above it; swipe down from peek closes. Answers "use it while seeing what I'm doing" on a phone (N487 is computer only) | `16_cards.js`, `26_drag_menus.js`, `room3d_page.py` | | Open |
+| N498 | **Every spot on a phone's Designs card.** The phone shows only the first spot (Over the bench) and hides the rest under More: all spots as on a computer, each heading a tap to jump to it | `23_finish.js`, `room3d_page.py` | | Open |
+| **C** | **Clearer choices (S–M)** | | | |
+| N499 | **Swatches that show the thing.** Each Designs swatch gets the piece's icon on its colour (shelf, cupboard, hooks, ledges; the icon font already loads) and its price under the name, so the choice reads without trying it | `23_finish.js`, `22_kitopts.js` | | Open |
+| N500 | **Designs and Ideas, told apart.** On a room's card: "Designs: made to fit" and "Ideas: from the shops", one line each; a step to N262's one Ideas (still open, L) | `25_dock.js`, `16_cards.js` | | Open |
+| N501 | **Plan takes you there.** In Plan, a room's chip closes Plan and flies to that room with its card open; the living room gets a chip like the others (today it's the media wall line only) | `room3d_page.py`, `25_dock.js` | | Open |
+
