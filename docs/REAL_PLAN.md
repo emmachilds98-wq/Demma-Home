@@ -349,6 +349,13 @@ Emma, 18 Dec: "add a shelf that can go above all the upstairs 3 doors together a
 | N482 | **A pull-down projector screen in bedroom 1, and where the projector goes.** Bedroom 1's card (slots 117 screen, 118 projector): screen: none (plan) · a 150 wide pull-down on the wall opposite the bed, hung in front of any shelves, drawn half pulled; projector: none · on a shelf over the bed's head · hung from the ceiling over the bed · on the headboard wall at the bed's foot... options only | `survey_data.py` `PROJ_OPTS`, `model.py`, `22_kitopts.js`, `23_finish.js` | her screen and throw | Done: the screen 150 × 84 on the facing wall in front of the shelves; the projector on a shelf over the head or hung 40 off the head wall |
 | N483 | **More small-space storage as options** that keep the walking space and clear the radiators: the WC's over-toilet shelf and a slim pole-wall cupboard beside the pipe box; others if room in budget | `survey_data.py`, `model.py`, `22_kitopts.js` | her answer: bedroom 1, bathroom left as it is | Done: bedroom 1 (slot 119): a shelf over each bedside, or a high shelf by the wardrobes, wall-hung on the head wall |
 
+## 69. The office's small spaces (18 Dec 2026)
+Emma, 18 Dec: "make more custom furniture and storage solutions or find more that fit with my room shapes and small spaces making sure we take account for space to walk and radiators etc". Bedroom 1 got its own in N483 and the bathroom stays as it is, so this round is the office (bedroom 3), the room with no storage options yet.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N485 | **The office's Designs card gets storage** (slots 108-109, `kopt.office.*`, `OFFICE_OPTS`): under the cubes (nothing · two low push-to-open oak cupboards · two low open shelves with boxes), 60 high and 20 deep either side of the folding table, so 60 stays to walk behind a seated chair, clear of the bifold's fold, the table's drop and the radiator (a check proves it); over the door (nothing · an oak shelf at 211 · a white cupboard 208 to 232). The card is now "Office: designs" with the mini fridge. Look only (E, made to fit) | `survey_data.py`, `model.py`, `check_model.py`, `22_kitopts.js`, `23_finish.js`, `16_cards.js` | | Done |
+
 ## 68. The landing's door frames clipping (18 Dec 2026)
 Emma, 18 Dec: "bathroom and bedroom 2 walls and doorway are overlapping and bugged" (a picture from the landing looking into bedroom 2's door: doubled frame edges, speckled strips, a fuzzy edge by the light switch). No layout change.
 
