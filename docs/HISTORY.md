@@ -111,3 +111,9 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.100** (18 Dec 2026): A slim WC basin, so the WC door is a full-size 71
 - **V5.101** (18 Dec 2026): The kitchen sink: the big bowl on the right, the half bowl on the left
 - **V5.102** (18 Dec 2026): Pull-outs under the stairs, a design for the larder
+- **V5.103** (18 Dec 2026): The WC's pipe box in the back left corner, as the living room's
+- **V5.104** (18 Dec 2026): The kitchen's Designs: a 50 cm electric cooker (no gas needed); with your raised oven, the hob as induction or gas in the gap or induction beside it; extractor hoods over the cooker
+- **V6** (18 Dec 2026): Version 6: the garden a bit shorter, the bin cupboard doors plain wood with a metal handle, the landing's draws limit
+- **V6.01** (18 Dec 2026): Handover: where we stopped at V6.00, parked rows and her answers closed
+- **V6.02** (18 Dec 2026): the landing's door frames no longer overlap and bedroom 2's switch sits on the trim
+- **V6.03** (18 Dec 2026): a beer shelf over the three landing doors, a pull-down projector screen and projector options, and shelves by the bed in bedroom 1

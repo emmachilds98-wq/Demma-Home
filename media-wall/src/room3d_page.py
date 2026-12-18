@@ -225,7 +225,7 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-sel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .r3d-size { font-size: var(--fs-s); color: var(--mut); font-variant-numeric: tabular-nums; }
 .r3d.editing canvas { cursor: pointer; }
-@media (min-width: 900px) {   /* N481: a menu drags by its top (26_drag_menus.js) */
+@media (min-width: 900px) {   /* N485: a menu drags by its top (26_drag_menus.js) */
   #r3d-panel .r3d-dpanel > h2, #r3d-act-h, #r3d-act .st, #r3d-pop-h { cursor: grab; touch-action: none; }
   .r3d-pop.pinned::before { display: none; }
 }

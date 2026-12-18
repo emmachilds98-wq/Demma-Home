@@ -21,6 +21,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
       "#c9a06a", [700, 1300], ["kopt.larder.pull"]]] },
+  105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
+    ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
+    ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
+    ["glass", "Angled glass", "60 black glass, angled, quieter to work under (Bosch DWK67EM60B, B&Q)", "#26282a", [300, 480], ["kopt.hood.glass"]]] },
   107: { name: "Mini fridge", room: "bed3", card: 107, plan: "none", c: [   // N405: between the two seats (survey_data.OFFICE fridges)
     ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
     ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],
@@ -57,6 +61,18 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "118 × 25 at 211, three boxes on it (E)", "#b8844f", [40, 80], ["kopt.bed1.door.shelf"]],
     ["cup", "White cupboard", "118 × 30, two doors, 210 to 234 (E)", "#ebeae6", [100, 180], ["kopt.bed1.door.cup"]]] },
+  // N482: bedroom 1's pull-down projector screen and where the projector goes (survey_data.PROJ_OPTS)
+  117: { room: "master", name: "Projector screen", plan: "now", c: [
+    ["now", "None", "The wall bare, as now", "#d6cdbf", [0, 0], []],
+    ["pull", "Pull-down screen", "150 wide, 16:9 (a 68\"), on the wall facing the bed, hung in front of any shelves; pull it down to watch (E)", "#e9e6dc", [30, 80], ["kopt.bed1.screen.pull"]]] },
+  119: { room: "master", name: "Small-space storage", plan: "now", c: [
+    ["now", "Nothing", "The head wall bare, as now", "#d6cdbf", [0, 0], []],
+    ["sides", "Shelf over each bedside", "Two 40 × 18 oak shelves at 128 over the bedsides: books and a lamp, nothing on the floor (E)", "#b8844f", [30, 70], ["kopt.bed1.small.sides"]],
+    ["high", "High shelf by the wardrobes", "53 × 18 at 175 in the gap by the wardrobes: bags and boxes above head height (E)", "#c9a06a", [15, 35], ["kopt.bed1.small.high"]]] },
+  118: { room: "master", name: "Projector", plan: "now", c: [
+    ["now", "None", "No projector, as now", "#d6cdbf", [0, 0], []],
+    ["shelf", "On a shelf", "On a 55 × 30 oak shelf on the head wall, 192 up, 2 m from the screen (projector £80-250 extra, E)", "#b8844f", [25, 45], ["kopt.bed1.proj.shelf"]],
+    ["hang", "Hung from the ceiling", "On a drop pole 40 off the head wall, 1.8 m from the screen (projector £80-250 extra, E)", "#26282a", [20, 40], ["kopt.bed1.proj.hang"]]] },
   // N450: bedroom 2 (the music room), its card fin:bed2:120; the desk, chair, keyboard and Kallax stay
   120: { room: "bed2", card: 120, name: "Layout", plan: "now", c: [
     ["now", "Music room", "As now: the chair-bed, the amp and guitars in the corner", "#2e4a48", [0, 0], ["music.chairbed", "music.amp", "music.guitars"]],
@@ -106,6 +122,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The stair wall bare, as now", "#d6cdbf", [0, 0], []],
     ["gallery", "Gallery", "Four 30 × 40 black frames stepped with the stairs (IKEA RÖDALM)", "#26282a", [40, 100], ["kopt.landing.stairs.gallery"]],
     ["ledges", "Picture ledges", "Three 55 cm oak ledges stepped up, frames leaning, easy to swap (IKEA MOSSLANDA)", "#b8844f", [40, 90], ["kopt.landing.stairs.ledges"]]] },
+  134: { room: "landing", card: 130, name: "Over the three doors", plan: "now", c: [
+    ["now", "Nothing", "The wall over the doors bare, as now", "#d6cdbf", [0, 0], []],
+    ["beer", "Beer shelf", "249 × 14 oak, over all three doors, 26 UK beer and pale ale bottles (Hobgoblin, Doom Bar, Punk IPA...) (E)", "#b8844f", [60, 130], ["kopt.landing.beer.shelf"]]] },
   133: { room: "landing", card: 130, name: "Over the stairwell", plan: "now", c: [
     ["now", "Nothing", "The wall by the bathroom bare, as now", "#d6cdbf", [0, 0], []],
     ["big", "Big print", "One 50 × 70 black frame, at eye level from the landing (IKEA RÖDALM)", "#3f5a48", [25, 60], ["kopt.landing.well.big"]],

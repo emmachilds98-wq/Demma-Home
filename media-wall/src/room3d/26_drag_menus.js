@@ -1,5 +1,5 @@
 
-/* N481 (Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"): on a computer or a wide
+/* N485 (Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"): on a computer or a wide
    tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top (the 56 px under the edge, not its
    buttons). Each stays where it was put, this visit and the next (localStorage); a double-click on its top puts it back. A card that's
    been put somewhere loses its arrow and no longer follows its piece. A phone keeps its sheets. Functions, not consts: 15 and 16 call

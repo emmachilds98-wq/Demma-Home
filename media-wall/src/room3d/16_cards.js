@@ -454,7 +454,7 @@ function placeAct() {
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
     fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, Math.round(sh * 0.5))); return; }
   fit(sh - 90 - top0);
-  if (menuPut(act)) return;   // N481: put somewhere by a drag, it stays there
+  if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
   act.classList.remove("beside", "onright");
   /* N146: beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */
