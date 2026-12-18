@@ -294,7 +294,7 @@ def _new_spots():
     sp("wc_shelf", "wc", "Beside the window, over the toilet", "wall", [w["x1"] - 18, yl + 130, w["z0"] + 14, w["x1"], yl + 225, w["z0"] + 57], "x1",
        ["boxes", "display", "plants"])
     sp("wc_cab", "wc", "Past the basin", "wall", [w["x0"], yl + 140, -245.0, w["x0"] + 15, yl + 200, -200.0], "x0", ["boxes", "display"])
-    sp("wc_corner", "wc", "The corner past the toilet", "floor", [w["x1"] - 28, yl, -237.0, w["x1"] - 2, yl + 80, -200.0], "x1", ["boxes", "laundry"])
+    sp("wc_corner", "wc", "The corner past the toilet", "floor", [w["x1"] - 28, yl, -237.0, w["x1"] - 2, yl + 80, -208.0], "x1", ["boxes", "laundry"])
     # ------------------------------------------------ the bathroom (the back slope over its east side)
     bt, bd = _room("bathroom"), _door("bath_door")
     sp("bath_overdoor", "bathroom", "Over the bathroom door", "over door", [bd["a"], hd("first"), bt["z1"] - 22, bd["b"], top("first"), bt["z1"] - 2], "z1",
