@@ -168,10 +168,11 @@ KITCHEN = dict(
           ("unit_dd", -154, -84), ("unit_dd", -84, -14), ("corner", -14, 36)],                               # fronts face west
     south=[("unit_dd", 60, 97.5), ("unit_dd", 97.5, 135), ("fridge", 135, 190)],                              # fronts face north
     # the client (16 Dec 2026): "add my real double sink ... with the drainer": an inset sink with a drainer, all under the window;
-    # 17 Dec 2026, the client: "make left hand side sink half size": a 1.5-bowl sink (E: 101 × 48, the half bowl 17 and the main
-    # bowl 34, both 40 front to back and 18 deep, a 4 bridge), both bowls over the sink unit, the drainer over the washer; its x, and
-    # z from the back wall
-    sink=dict(x=(104.0, 205.0), bowls=((107.0, 124.0), (128.0, 162.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
+    # 17 Dec 2026, the client: "make left hand side sink half size"; 18 Dec: "larger sink is right side and smaller on the left": a
+    # 1.5-bowl sink (E: 101 × 48, the main bowl 34 by the dishwasher, the half bowl 17 by the drainer, both 40 front to back and 18
+    # deep, a 4 bridge), both over the sink unit, the drainer over the washer; its x (x is mirrored in the viewer: higher x is on the
+    # left as you face the window), and z from the back wall
+    sink=dict(x=(104.0, 205.0), bowls=((107.0, 141.0), (145.0, 162.0)), bowl_z=(9.0, 49.0), deep=18.0), tiles_to_ceiling=(-214, -154),
     # the client: "two wall cupboards to the left of the oven ... pretty much flush with the wall bar around 5cm for where pipes run
     # up the corner", "3 cabinets on the wall to the right of the oven then 3 small cabinets on the right wall towards the fridge":
     # (from, to, doors)
