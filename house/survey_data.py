@@ -536,11 +536,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # leaf), the 15 kept, the master's door 10 nearer the switch (the switch stays: 6 off the frame now)
              # the client: "further adjust the boiler cupboard door to fit between the two bedrooms without moving bedroom doors":
              # its frames meet theirs (the 15 gone), the leaf 73 (E: a 711 leaf in its lining), the cupboard 85 behind it
-             "airing_door": (64.5, 135.5),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
+             "airing_door": (59.3, 130.3),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
              # the client: "adjust my bedroom door/master bedroom and boiler cupboard door to fit better within their gaps": the
              # frames as their v69 words, edge to edge: bedroom 2's 3 off the corner, the cupboard's straight after (no sliver between),
              # 15, the master's (76, as bedroom 2's: a 762 door, E), 40 to the corridor's end
-             "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
+             "cupboard_door": (-19.0, 31.0), "bed2_door": (-28.7, 47.3), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
              "bath_door": (290.2, 358.2),
@@ -549,6 +549,10 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # wall it hinges on, so its leaf's edge swings clear of the basin
              "wc_door": (396.0, 467.0)}   # N477 (18 Dec): 71, a standard 686 leaf in its lining (E), the basin smaller to fit its swing   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # 17 Dec 2026: the bathroom's front wall 2.2 back leaves bedroom 2's frame 5 off its corner (the cupboard and the master's kept)
+# the client (18 Dec 2026, picked "B: by bedroom 2's door"): "adjust the right hand bathroom wall so it aligns or shares with the bedroom 2
+# wall and there is no overlap. same goes for the floating light switch": bedroom 2's frame starts at the bathroom's front corner (no
+# wall stub between them), the boiler cupboard's door 5.2 along with it (frames still edge to edge) and its cupboard 5.2 further into
+# bedroom 2 to hold it; bedroom 2's switch on its own wall beyond the frame
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -609,7 +613,7 @@ BED2_1 = None                                         # bedroom 2's door fits it
 # off bedroom 2's door frame): the wall between the bedrooms (and the wardrobes) 17.5 further into the master (bedroom 2 to z 79.5), the
 # wardrobes' front in line with the cupboard (into_master 0); the cupboard's bedroom 2 side at z 58.5, past bedroom 2's door and its frame
 # (it stood 8 into the doorway), 21 out into bedroom 2; inside 75 × 71, its standard door as before
-AIRING = dict(into_bed2=21.0, into_master=0.0, wall_bed2=4.0, wall_master=6.0)
+AIRING = dict(into_bed2=26.2, into_master=0.0, wall_bed2=4.0, wall_master=6.0)
 MASTER_1 = dict(x=(202.0, 251.0), z=(268.1, 499.4))   # the master past its alcove by the door (the wall 19 in for the office)
 SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's switch in the middle of the gap to the corridor's end
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
