@@ -1554,23 +1554,33 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
             for d in (-1, 1):                                        # its support: two bars each way, on four feet
                 o.box("black", bx - r - 3, y + 2.4, bz + d * (r * 0.55) - 0.5, bx + r + 3, y + 3.4, bz + d * (r * 0.55) + 0.5)
                 o.box("black", bx + d * (r * 0.55) - 0.5, y + 2.4, bz - r - 3, bx + d * (r * 0.55) + 0.5, y + 3.4, bz + r + 3)
-    # (b) a 50 cm freestanding gas cooker, twin cavity, black, in the cooker's gap (Currys: Hotpoint HDG5GCB, 50 × 60 × 90)
-    G = O["gas50"]; z0, z1, x1 = ca + 0.5, cb - 0.5, DEEP
-    o.item("kopt.cook.gas50", "A 50 cm gas cooker", "kitchen", kind="appliance", src=G["src"], measure=False)
-    o.box("black_app", 0.5, Y(0), z0, x1, Y(G["h"] - 1), z1)
-    o.box("black", x1 - 4, Y(0), z0 + 1, x1, Y(8), z1 - 1)                                    # the plinth, set in
-    front("+x", 0, x1, z0, z1, Y(9), Y(52), "glass_dark", inset=3.5)                         # the main oven's door
-    front("+x", 0, x1, z0, z1, Y(55), Y(77), "glass_dark", inset=3.5)                        # the grill's
-    for hy in (49.5, 74.5):                                          # their bar handles on stand-offs
-        o.box("chrome", x1 + 4, Y(hy), z0 + 6, x1 + 5.4, Y(hy + 1.4), z1 - 6)
-        for hz in (z0 + 7, z1 - 8):
-            o.box("chrome", x1 + 1.8, Y(hy + 0.2), hz, x1 + 4, Y(hy + 1.2), hz + 1)
-    front("+x", 0, x1, z0, z1, Y(79), Y(89), "black", inset=1.5)                             # the panel, its five knobs
-    for i in range(5):
-        knob(x1 + 1.8, Y(84), z0 + 7 + i * (z1 - z0 - 14) / 4)
-    o.box("black", 0.5, Y(G["h"] - 1), z0, x1, Y(G["h"]), z1)                                 # the hob's top
-    zm = (z0 + z1) / 2
-    burners(30, zm, [((-11, -11), 3.6), ((-11, 11), 4.6), ((11, -11), 4.6), ((11, 11), 3.0)], Y(G["h"]))
+    def zones(cx, cz, rs, y):                                        # an induction or ceramic top's zones: thin rings on the glass
+        for (u, v), r in rs:
+            o.lathe("steel_dark", cx + u, y, cz + v, [(r - 0.4, 0), (r, 0), (r, 0.25), (r - 0.4, 0.25)])
+    def cooker50(iid, name, src, gas):
+        # (b) a 50 cm freestanding cooker, twin cavity, black, in the cooker's gap: gas (Hotpoint HDG5GCB) or electric (Beko KDVC563AK)
+        z0, z1, x1 = ca + 0.5, cb - 0.5, DEEP
+        o.item(iid, name, "kitchen", kind="appliance", src=src, measure=False)
+        o.box("black_app", 0.5, Y(0), z0, x1, Y(89), z1)
+        o.box("black", x1 - 4, Y(0), z0 + 1, x1, Y(8), z1 - 1)                                    # the plinth, set in
+        front("+x", 0, x1, z0, z1, Y(9), Y(52), "glass_dark", inset=3.5)                         # the main oven's door
+        front("+x", 0, x1, z0, z1, Y(55), Y(77), "glass_dark", inset=3.5)                        # the grill's
+        for hy in (49.5, 74.5):                                          # their bar handles on stand-offs
+            o.box("chrome", x1 + 4, Y(hy), z0 + 6, x1 + 5.4, Y(hy + 1.4), z1 - 6)
+            for hz in (z0 + 7, z1 - 8):
+                o.box("chrome", x1 + 1.8, Y(hy + 0.2), hz, x1 + 4, Y(hy + 1.2), hz + 1)
+        front("+x", 0, x1, z0, z1, Y(79), Y(89), "black", inset=1.5)                             # the panel, its knobs
+        for i in range(5):
+            knob(x1 + 1.8, Y(84), z0 + 7 + i * (z1 - z0 - 14) / 4)
+        zm = (z0 + z1) / 2
+        if gas:
+            o.box("black", 0.5, Y(89), z0, x1, Y(90), z1)                                         # the hob's top, its burners
+            burners(30, zm, [((-11, -11), 3.6), ((-11, 11), 4.6), ((11, -11), 4.6), ((11, 11), 3.0)], Y(90))
+        else:
+            o.box("glass_dark", 0.5, Y(89), z0, x1, Y(90), z1)                                    # the ceramic top, four zones
+            zones(30, zm, [((-11, -11), 7.5), ((-11, 11), 9.0), ((11, -11), 9.0), ((11, 11), 6.5)], Y(90))
+    cooker50("kopt.cook.gas50", "A 50 cm gas cooker", O["gas50"]["src"], True)
+    cooker50("kopt.cook.elec50", "A 50 cm electric cooker", O["elec50"]["src"], False)
     # (c) her own built-in single oven raised in a tall housing in the fridge's gap, the fridge to the larder
     H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
     o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
@@ -1589,16 +1599,42 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     o.box("chrome", fa + 6, Y(oy1 - 9), zf0 - 5.4, fb - 6, Y(oy1 - 7.6), zf0 - 4)            # the door's bar handle on stand-offs
     for hx in (fa + 7, fb - 8):
         o.box("chrome", hx, Y(oy1 - 8.8), zf0 - 4, hx + 1, Y(oy1 - 7.8), zf0 - 1.8)
-    # and in the cooker's gap a gas hob over a pan-drawer unit
-    B = O["hob"]
-    o.item("kopt.cook.hob", "A gas hob over pan drawers", "kitchen", kind="appliance", src=B["src"], measure=False)
+    # and in the cooker's gap pan drawers, the hob over them (gas or induction), or the hob over the 70 unit beside it (N395, 18 Dec)
+    o.item("kopt.cook.pans", "Pan drawers in the cooker's gap", "kitchen", src="E (a 50 pan-drawer base unit)", measure=False)
     unit(0.0, DEEP, ca, cb, "+x", pans=True)
+    B = O["hob"]
+    o.item("kopt.cook.hob.gas", "A gas hob", "kitchen", kind="appliance", src=B["src"], measure=False)
     hw, hd = B["w"], B["d"]; hz0, hx0 = (ca + cb - hw) / 2, 4.0
     o.box("black_app", hx0, Y(TOP), hz0, hx0 + hd, Y(TOP + 0.6), hz0 + hw)                   # the glass top
     burners(hx0 + hd / 2 - 3, (ca + cb) / 2, [((-9, -13), 3.6), ((-9, 13), 4.6), ((9, -13), 4.6), ((9, 13), 3.0)], Y(TOP + 0.6))
     for i in range(4):                                               # its knobs along the front
         kz = hz0 + 9 + i * (hw - 18) / 3
         o.lathe("black", hx0 + hd - 3.5, Y(TOP + 0.6), kz, [(0, 0), (1.9, 0), (1.9, 2.2), (0, 2.4)])
+    I = O["ind"]
+    def induction(iid, name, z0_, z1_):                              # a plug-in induction hob, flush black glass, its touch strip
+        o.item(iid, name, "kitchen", kind="appliance", src=I["src"], measure=False)
+        zc, x0_ = (z0_ + z1_) / 2, 4.0
+        o.box("glass_dark", x0_, Y(TOP), zc - I["w"] / 2, x0_ + I["d"], Y(TOP + 0.5), zc + I["w"] / 2)
+        zones(x0_ + I["d"] / 2 - 3, zc, [((-9, -14), 7.0), ((-9, 14), 9.0), ((9, -14), 9.0), ((9, 14), 6.0)], Y(TOP + 0.5))
+        o.box("steel_dark", x0_ + I["d"] - 6, Y(TOP + 0.5), zc - 18, x0_ + I["d"] - 3, Y(TOP + 0.75), zc + 18)
+    induction("kopt.cook.hob.ind", "An induction hob", ca, cb)
+    (ua, ub) = O["unit70"]
+    induction("kopt.cook.hob.u70", "An induction hob over the 70 unit", ua, ub)
+    o.box("steel", 22.0, Y(142), ua + 3, 31.0, Y(145), ua + 60)                              # the telescopic hood's visor under the cupboard
+    o.box("black", 2.0, Y(144.4), ua + 3, 22.0, Y(145), ua + 60)                             # and its filter
+    # the extractor over the cooker's gap: 60 wide on the tiles between the wall cupboards, ducted out through the outside wall behind
+    V = O["hood"]; (va, vb), vy = V["z"], V["y"]; vm = (va + vb) / 2
+    o.item("kopt.hood.chimney", "A chimney hood", "kitchen", kind="appliance", src=V["src"], measure=False)
+    o.box("steel", 0.8, Y(vy), va + 0.5, 50.0, Y(vy + 5), vb - 0.5)                          # the canopy's lip, then its slope in steps
+    for k, xd in enumerate((44.0, 36.0, 28.0)):
+        o.box("steel", 0.8, Y(vy + 5 + k * 3), va + 0.5 + (50 - xd) / 4, xd, Y(vy + 8 + k * 3), vb - 0.5 - (50 - xd) / 4)
+    o.box("steel", 0.8, Y(vy + 14), vm - 13, 26.0, Y(CEIL), vm + 13)                          # the chimney to the ceiling
+    o.box("steel_dark", 6.0, Y(vy - 0.2), va + 4, 46.0, Y(vy), vb - 4)                       # its filters
+    o.item("kopt.hood.glass", "An angled glass hood", "kitchen", kind="appliance", src=V["src"], measure=False)
+    o.box("black", 0.8, Y(vy + 30), vm - 13, 24.0, Y(CEIL), vm + 13)                          # the chimney
+    o.box("black", 0.8, Y(vy), va + 0.5, 22.0, Y(vy + 44), vb - 0.5)                          # the motor's box on the wall
+    o.prism("glass_dark", "z", va + 0.5, vb - 0.5, [(22.0, Y(vy + 44)), (24.0, Y(vy + 44)), (50.0, Y(vy + 6)), (48.0, Y(vy + 4))])   # the glass, angled out
+    o.box("steel_dark", 22.0, Y(vy), va + 3, 48.0, Y(vy + 0.4), vb - 3)                       # the filter under it
     # the fridge to the larder leaves its gap: a unit to match the run's and the worktop over it (when the oven doesn't take it)
     o.item("kopt.fridge.gap", "A unit where the fridge was", "kitchen", src=O["src_gap"], measure=False)
     unit(fa, fb, zf0, zf1, "-z")
