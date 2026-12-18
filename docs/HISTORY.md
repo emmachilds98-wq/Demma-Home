@@ -110,3 +110,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.99** (18 Dec 2026): The site opens again: bedroom 2's leather bed no longer stops the house loading
 - **V5.100** (18 Dec 2026): A slim WC basin, so the WC door is a full-size 71
 - **V5.101** (18 Dec 2026): The kitchen sink: the big bowl on the right, the half bowl on the left
+- **V5.102** (18 Dec 2026): Pull-outs under the stairs, a design for the larder

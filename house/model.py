@@ -1753,6 +1753,33 @@ def kitchen_stores(o):
     z = hz0 + 4
     while z + 30 < hz1:
         o.box("storebox", x0 + 2, Y(Hs["h"] + 1.8), z, x0 + Hs["d"] - 2, Y(Hs["h"] + 26), z + 30); z += 34
+    # N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): an
+    # option (22_kitopts.js slot 104) in place of the stair wall's shelves: the void under the flight (85 wide) opened from the larder,
+    # pull-out units on full-extension runners, each as tall as the soffit lets it be at its low end, birch ply fronts flush with the
+    # wall, a black finger pull on each; the second shown pulled out. The low one by the door for bottles and bulk packs.
+    U = L["under"]
+    sb = stair(); rise, going = sb["rise"], sb["going"]
+    soff = lambda z: (z - sb["z0"]) / going * rise - rise - 14          # the soffit's height over the larder's floor at z
+    o.item("kopt.larder.pull", "Pull-outs under the stairs", "lower_store", src=U["src"], measure=False)
+    ux1 = xe + U["d"]                                                # the units' backs, in the void
+    for k, (za, zb) in enumerate(U["z"]):
+        h = soff(za) - U["clear"]                                    # under the slope at its low end
+        dx = -U["shown_out"] if k == U["shown"] else 0.0
+        fx0, fx1 = xe - 1.4 + dx, xe + dx                            # its front, flush with the wall's face when shut
+        o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(h), zb - 0.2)
+        o.box("black", fx0 - 1.2, Y(h - 9), (za + zb) / 2 - 7, fx0, Y(h - 6), (za + zb) / 2 + 7)   # the finger pull
+        if dx:                                                       # pulled out: its sides, its shelves, what's on them
+            for zs in (za + 0.6, zb - 2.4):
+                o.box("birch", fx1, Y(1.0), zs, ux1 + dx, Y(h - 2), zs + 1.8)
+            lv_ = [6.0] + [t for t in (38.0, 70.0, 102.0) if t < h - 20]
+            for t in lv_:
+                o.box("birch", fx1, Y(t), za + 2.4, ux1 + dx, Y(t + 1.8), zb - 2.4)
+                o.box("steel", fx1, Y(t + 1.8), za + 2.4, ux1 + dx, Y(t + 9), za + 2.8)     # its rail, so nothing slides off
+                top, xc = Y(t + 1.8), fx1 + 6
+                while xc < xe - 4:                                   # the part out in the larder shows its jars and tins
+                    o.lathe("jar" if int(xc + t) % 2 else "steel", xc, top, (za + zb) / 2, [(0, 0), (4.0, 0), (4.0, 14), (0, 14)])
+                    xc += 10
+    o.box("gap", xe - 0.3, Y(0), U["z"][0][0] - 0.4, xe, Y(1.0), U["z"][-1][1] + 0.4)         # the shadow line under them
     # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
     # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
