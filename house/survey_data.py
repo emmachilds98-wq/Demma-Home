@@ -339,7 +339,7 @@ BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame
 # the mirror 58 wide (was 45), the photo from the door fitted to the window, toilet, vanity and hinge (E)
 BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219.0, mirror=dict(z=(-157.5, -99.5), y=(115.0, 163.0)), vanity=dict(z=(-171.0, -86.0), d=33.0, top=86.0, basin_d=45.0),
             slim=dict(z=(-191.0, -171.0), d=30.0, h=80.0), toilet=dict(x=(359.0, 395.0), d=65.0, cistern_h=80.0),
-            bath=dict(x=(283.3, 353.0), l=184.0, h=55.0), rail_y=205.0, tiles=dict(sill=90.0, bath=200.0, sink=125.0, cheek=125.0),
+            bath=dict(x=(283.3, 353.0), l=184.0, h=55.0), rail_y=205.0, tiles=dict(sill=90.0, bath=235.0, sink=125.0, cheek=125.0),   # 18 Dec, the client: tiled "all the way to the ceiling on the other side" (the bath wall; was 200)
             src="client's photos (what goes where) + standard sizes (E)")
 # the bath 184 (was 170, E): the client's bathroom door stops on it 15 short of the wall behind it, so its end meets the door's
 # free edge there (DOOR_HANG; the photo from the door shows its end just inside the door). Still in Measure.
