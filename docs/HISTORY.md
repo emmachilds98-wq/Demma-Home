@@ -141,3 +141,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.25** (18 Dec 2026): Fewer draws: the back-bar's bottles as one
 - **V6.26** (18 Dec 2026): Drag any piece with the mouse
 - **V6.27** (18 Dec 2026): Designs cards easier to read, swatch names by word, phone tips under the pills
+- **V6.28** (18 Dec 2026): Slimmer, clearer menus

@@ -514,8 +514,30 @@ details.r3d-more[open] > summary::before { content: ""; transform: translateY(3p
 .r3d-fintray .sw span { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
 .r3d-fintray .sw { width: 64px; } .r3d-fintray .sw span { max-width: 64px; }
 .r3d-actmore > summary::after { content: ""; width: 6px; height: 6px; margin: 0 2px 3px 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
-.r3d-actmore[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+.r3d-actmore[open] > summary::after { content: ""; transform: translateY(3px) rotate(-135deg); }
 @media (max-width: 899px) {
   .r3d-fintray .sw { width: 70px; } .r3d-fintray .sw span { max-width: 70px; }
   .r3d-act .r3d-actmore > summary::after { font-size: inherit; margin-left: 8px; }
   html body .r3d .r3d-toast.tips { top: calc(max(12px, env(safe-area-inset-top)) + 112px) !important; bottom: auto !important; } }
+/* N505: slimmer, clearer menus (Emma, 18 Dec: "our drop downs and menus just seem bulky and sometimes confusing"). The ⋯ menu: what's on gets a
+   tick at the end, not a dark bar (two dark rows read as two picks at once), rows 44 px; a card's one main button filled in its colour; its More a quiet
+   line, and what's under it small wrapping chips, not a wall of big buttons; the computer's More says "More" too. */
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button { min-height: 40px; padding: 0 12px; border-radius: var(--r-s); font-size: var(--fs-m); }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: transparent; color: var(--ink); font-weight: 700; }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true]::after { content: ""; margin-left: auto; width: 5px; height: 10px; margin-bottom: 3px;
+  border: solid oklch(0.5 0.13 165); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); flex: none; }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] .ms { color: oklch(0.5 0.13 165); }
+@media (hover: hover) { html body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: var(--soft); } }
+.r3d-act #r3d-acts > button:first-child:not([aria-pressed=true]) { background: oklch(0.82 0.1 var(--h)); font-weight: 700; }
+.r3d-act .r3d-actmore { margin-top: 2px; }
+.r3d-act .r3d-actmore > summary { justify-content: flex-start; min-height: 40px; padding: 0 4px; border: 0; border-radius: var(--r-s); background: none; color: var(--mut); font: 600 var(--fs-m) Figtree, system-ui, sans-serif; font-size: 0; }
+.r3d-act .r3d-actmore > summary::before { content: "More"; font-size: var(--fs-m); }
+.r3d-act .r3d-actmore > summary::after { font-size: var(--fs-m); }
+.r3d-act .r3d-actmore > .acts { gap: 6px; justify-content: flex-start; }
+.r3d-act .r3d-actmore > .acts button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); font: 600 var(--fs-s) Figtree, system-ui, sans-serif; }
+@media (hover: hover) { .r3d-act .r3d-actmore > .acts button:hover { background: var(--soft); } }
+@media (max-width: 899px) {
+  html body:not(.bare) .r3d .r3d-mini .r3d-menu button { min-height: 44px; }
+  .r3d-act .r3d-actmore > summary { min-height: 44px; font-size: 0; }
+  .r3d-act .r3d-actmore > summary::before { font-size: var(--fs-m); }
+  .r3d-act .r3d-actmore > .acts button { min-height: 44px; font-size: var(--fs-m); padding: 0 16px; } }
