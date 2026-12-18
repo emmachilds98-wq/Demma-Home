@@ -684,7 +684,7 @@ let FIN_COPY = null;   // F6: Copy / Paste a room's look
    Send carries them (R3D.looks, Measure's link) to the plan (tools/pull_edits.py: house/looks.json, the PDF's Saved looks).
    N222: a look shown, not worn (a link from another device, The plan): the device's own set aside (ASIDE: its S, its edits rows in a
    copy), nothing saved till Keep it; Back to mine (or Esc) puts it back as it was */
-const FSK = "dh-fin-schemes", LOOK_MAX = 8;
+const FSK = "dh-fin-schemes", LOOK_MAX = 12;
 let ASIDE = null, LOOK_PREV = null;
 function finSchemes() { const L = store.get(FSK, []); return Array.isArray(L) ? L.filter(x => x && typeof x.name === "string" && x.fin && typeof x.fin === "object") : []; }
 const heRow = q => { if (!Array.isArray(q)) return null; const [item, field, value, room, x, z, y] = q, v = field === "add" ? { item, field, value, room, x, z, y } : { item, field, value }; return heOk(v) ? v : null; };
@@ -704,12 +704,20 @@ function lookMem() {   // N222: while a look is shown the edits rows are a copy 
 }
 function lookHe(a) { const go = () => { lookMem(); if (DS()) heWear(a, DS()); }; if (DS()) go(); else addEventListener("demma-rows", go, { once: true }); }   // a link opens before Measure's store is up
 const layNow = () => JSON.parse(JSON.stringify({ layout: S.layout || {}, added: S.added || [] }));
-const lookNow = () => ({ fin: finClean(finAll()), he: heOf(), lay: layNow() });
-const lookKey = (x, now) => JSON.stringify([finClean(now ? finAll(!!(x.fin || {})[LIVR]) : x.fin), x.he ? (now ? heOf() : x.he) : 0, x.lay ? (now ? layNow() : x.lay) : 0]);
+/* N541 (Emma, 18 Dec: "save my current build plan and name it so i can try various configs"): a look is the whole build plan: also the
+   living room's picks and lights (st, the look link's own, lookOf without the view, the camera or what fin and he already hold) */
+const stNow = () => { const o = lookOf(); for (const k of ["v", "c", "fl", "fc", "he", "layout", "added"]) delete o[k]; return o; };
+const lookNow = () => ({ fin: finClean(finAll()), he: heOf(), lay: layNow(), st: stNow() });
+const lookKey = (x, now) => JSON.stringify([finClean(now ? finAll(!!(x.fin || {})[LIVR]) : x.fin), x.he ? (now ? heOf() : x.he) : 0,
+  x.lay ? (now ? layNow() : x.lay) : 0, x.st ? (now ? stNow() : x.st) : 0]);
 function planFin() { const c = finClean((((R.HOUSE3 || {}).plan_finishes || {}).rooms) || {}); delete c[LIVR]; return c; }
 function nowOff() { if (!NOWV) return; finHold(false); NOWV = false; root.classList.remove("nowfade"); const b = qs("#r3d-now"); if (b) b.setAttribute("aria-pressed", "false"); placeAll(); }
 function lookPut(L) {   // a look onto the page: its colours and floors, the living room's moves, the house's edits (saved unless one is shown)
-  nowOff(); finRestore(L.fin || {}); if (L.lay) restoreLayout({ layout: L.lay.layout || {}, added: Array.isArray(L.lay.added) ? L.lay.added : [] });
+  nowOff();
+  if (L.st && typeof L.st === "object") {   // N541: the living room's picks; you stay where you are
+    const cur = lookOf(), lay = L.lay || {}, o = Object.assign({}, L.st, { v: cur.v, c: cur.c, layout: lay.layout || {}, added: lay.added || [] });
+    delete o.he; delete o.fl; delete o.fc; applyLook(b64u(JSON.stringify(o)), ASIDE ? ASIDE.title : null); }   // shown (Hold to compare): not kept
+  finRestore(L.fin || {}); if (L.lay) restoreLayout({ layout: L.lay.layout || {}, added: Array.isArray(L.lay.added) ? L.lay.added : [] });
   if (Array.isArray(L.he)) lookHe(L.he); store.set(KEY, S); finApplyAll();
 }
 function lookAside(title, plan) {   // N222: the device's own set aside, once, before a look is shown over it
@@ -771,7 +779,7 @@ function finSchDraw() {
     + L.map((x, i) => { const [lo, hi] = lookCost(x); return `<span class="r3d-mysc"><button type="button" data-finsch="${i}" aria-pressed="${!ASIDE && !NOWV && lookKey(x) === lookKey(x, true)}" title="Hold to compare">${esc(x.name)}${hi ? ` · ${upRange(lo, hi)}` : ""}</button><button type="button" class="r3d-myx" data-finschdel="${i}" aria-label="Delete ${esc(x.name)}">×</button></span>`; }).join("");
 }
 function finSchSave() {
-  const inp = qs("#r3d-finschname"), name = ((inp && inp.value.trim()) || `Look ${finSchemes().length + 1}`).slice(0, 24);
+  const inp = qs("#r3d-finschname"), name = ((inp && inp.value.trim()) || `Plan ${finSchemes().length + 1}`).slice(0, 24);
   const L = finSchemes().filter(x => x.name !== name); L.push(Object.assign({ name }, lookNow()));
   if (!store.set(FSK, L.slice(-LOOK_MAX))) { toast("That didn't save: this device is full"); return; }
   if (inp) inp.value = ""; finSchDraw(); toast(`Saved: ${name}`);

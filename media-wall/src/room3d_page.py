@@ -910,9 +910,9 @@ def controls(gallery=""):
                  + "".join(f'<button type="button" class="chip" data-herecard="{k}"><span class="ms" aria-hidden="true">{ic}</span> {t}</button>' for k, t, ic in (
                      ("0", "Walls", "format_paint"), ("4", "Ceiling", "roofing"), ("5", "Floor", "grid_on")))
                  + '</div><span class="caption">Or tap a wall, the ceiling or the floor.</span></div>'
-                 '<div class="grp" id="r3d-finsch"><span class="label">Your looks</span><div class="seg" id="r3d-finschl"></div>'   # N221: colours, floors and furniture
-                 '<div class="seg r3d-find"><input type="text" id="r3d-finschname" placeholder="Our look" aria-label="Name for this look" maxlength="24">'
-                 '<button type="button" class="chip" id="r3d-finschsave">Save this look</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
+                 '<div class="grp" id="r3d-finsch"><span class="label">Your plans</span><div class="seg" id="r3d-finschl"></div>'   # N221: colours, floors and furniture; N541: the whole build plan, named
+                 '<div class="seg r3d-find"><input type="text" id="r3d-finschname" placeholder="Plan A" aria-label="Name for this plan" maxlength="24">'
+                 '<button type="button" class="chip" id="r3d-finschsave">Save this plan</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
                  '<button type="button" data-feature="breast">The breast in Green Smoke</button><button type="button" data-feature="media">The media wall in Green Smoke</button>'
                  '<button type="button" data-feature="none">All one colour</button></div></div>' + decor_main + '<details class="r3d-more r3d-fold"><summary>More: the oak, the floor, cushions, curtains</summary>' + trims + decor_g + '</details>'
                  # the house's ceilings, white or any colour (N265: here in Look, out of View)
