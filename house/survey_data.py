@@ -348,7 +348,9 @@ WC = dict(toilet=dict(x=(417.0, 453.0), d=62.0), cistern=dict(x=(412.0, 458.0), 
           # were by the door; the basin runs past the tiles toward the window), the roll holder in the back corner over the pipe, the riser up the right of the window (was the left corner)
           # 16 Dec 2026, the client: "the more rectangular sink near the door" (photo_wc_sink_stairs_30oct: right by the frame): a
           # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
-          basin=dict(z=(-186.0, -140.0), d=30.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=386.0,
+          # 18 Dec 2026, the client (N477): "make the lower bathroom sink smaller so the doorframe can be larger to match real life":
+          # a slim 40 × 20 cloakroom basin (E), 10 off the door wall, clear of the 71 door's swing
+          basin=dict(z=(-185.0, -145.0), d=20.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=386.0,
           mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
@@ -525,7 +527,7 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # the client (17 Dec 2026, N447): the WC's "door frame also needs to start at the wall rather than leaving the left hand
              # 10cm gap, this is what causes the issue with the door hitting the sink": the frame (58 as the plan) against the outside
              # wall it hinges on, so its leaf's edge swings clear of the basin
-             "wc_door": (408.9, 467.0)}   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
+             "wc_door": (396.0, 467.0)}   # N477 (18 Dec): 71, a standard 686 leaf in its lining (E), the basin smaller to fit its swing   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # 17 Dec 2026: the bathroom's front wall 2.2 back leaves bedroom 2's frame 5 off its corner (the cupboard and the master's kept)
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
