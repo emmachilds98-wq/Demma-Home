@@ -330,3 +330,9 @@ Emma, 18 Dec: "i see what youve done with the larder and think this is great but
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N480 | **Pull-outs under the stairs, an option.** Designs (kitchen card, slot 104): Shelves (as now, the plan) · Pull-outs under the stairs: the void under the lower flight (85 wide, its soffit 61 up at the larder's front to 207 at the back) opened as five pull-outs 80 deep, flush birch fronts stepped to the slope, the middle one shown out; the stair wall's shelves off with it. Look only (E, made to fit, £700–1,300) | `survey_data.py` `LARDER["under"]`, `model.py` `kitchen_stores`, `22_kitopts.js`, `23_finish.js`, `22_kitchen.js` | | Done |
+
+Emma, 18 Dec: "make menus draggable across the screen so i can use it while seeing what im doing"
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N481 | **Menus drag out of the way.** On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
