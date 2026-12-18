@@ -128,3 +128,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.12** (18 Dec 2026): A slow start says it's getting the house ready
 - **V6.13** (18 Dec 2026): Keys 1 to 5 open the dock's buttons, bigger top buttons on a phone
 - **V6.14** (18 Dec 2026): On a computer the panels open by the dock and the top buttons stay put
+- **V6.15** (18 Dec 2026): On a computer a room's cards stand by the dock, so what they change stays in view
