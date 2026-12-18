@@ -3821,6 +3821,21 @@ def landing_beer(o):
         o.lathe(lab, x, yt + 4.5, z, [(0, 0), (3.26, 0), (3.26, 7.5 * k), (0, 7.5 * k)])
 
 
+def bed1_small(o):
+    """N483 (the client, 18 Dec 2026): bedroom 1's small-space storage, wall-hung on the head wall (x 0), pieces `kopt.bed1.small.*`, hidden
+    till picked (22_kitopts.js). survey_data.BED1_SMALL."""
+    Q, y, src = D.BED1_SMALL, FLOOR_Y["first"], D.BED1_SMALL["src"]
+    s_ = Q["over_sides"]
+    o.item("kopt.bed1.small.sides", "A shelf over each bedside", "master", src=src, axis="x", measure=False)
+    for za, zb in s_["z"]:
+        _shelf_x(o, 0.0, 1, y + s_["y"], za, zb, s_["d"], s_["t"], brackets=False)
+        _books_on_x(o, 0.0, 1, y + s_["y"], za + 3, 6)
+    h_ = Q["high"]; za, zb = h_["z"]
+    o.item("kopt.bed1.small.high", "A high shelf for bags and boxes", "master", src=src, axis="x", measure=False)
+    _shelf_x(o, 0.0, 1, y + h_["y"], za, zb, h_["d"], h_["t"])
+    _boxes_on_x(o, 0.0, 1, y + h_["y"], za, zb, h_["d"], ("storebox", "rattan"))
+
+
 def bed1_screen(o):
     """N482 (the client, 18 Dec 2026): bedroom 1's pull-down projector screen on the wall facing the bed, in front of any shelves, and the
     projector over the bed's head (a shelf, or hung on a drop), each its own piece `kopt.bed1.screen.*`, `kopt.bed1.proj.*`.
@@ -4090,7 +4105,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o)]
+            steps += [lambda: office(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]

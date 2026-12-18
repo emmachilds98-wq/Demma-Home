@@ -65,6 +65,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   117: { room: "master", name: "Projector screen", plan: "now", c: [
     ["now", "None", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["pull", "Pull-down screen", "150 wide, 16:9 (a 68\"), on the wall facing the bed, hung in front of any shelves; pull it down to watch (E)", "#e9e6dc", [30, 80], ["kopt.bed1.screen.pull"]]] },
+  119: { room: "master", name: "Small-space storage", plan: "now", c: [
+    ["now", "Nothing", "The head wall bare, as now", "#d6cdbf", [0, 0], []],
+    ["sides", "Shelf over each bedside", "Two 40 × 18 oak shelves at 128 over the bedsides: books and a lamp, nothing on the floor (E)", "#b8844f", [30, 70], ["kopt.bed1.small.sides"]],
+    ["high", "High shelf by the wardrobes", "53 × 18 at 175 in the gap by the wardrobes: bags and boxes above head height (E)", "#c9a06a", [15, 35], ["kopt.bed1.small.high"]]] },
   118: { room: "master", name: "Projector", plan: "now", c: [
     ["now", "None", "No projector, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "On a shelf", "On a 55 × 30 oak shelf on the head wall, 192 up, 2 m from the screen (projector £80-250 extra, E)", "#b8844f", [25, 45], ["kopt.bed1.proj.shelf"]],
