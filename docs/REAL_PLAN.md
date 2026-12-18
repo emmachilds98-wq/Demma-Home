@@ -360,3 +360,4 @@ Emma, 18 Dec: "make menus draggable across the screen so i can use it while seei
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N485 | **Menus drag out of the way.** On a computer or wide tablet (900 px up) the dock's panel, a piece's card and a sticker's card drag by their top; each stays where it's put (this visit and the next), a double-click on its top puts it back. A moved card loses its arrow and stays put while you work. Phones keep their sheets | `26_drag_menus.js`, `16_cards.js`, `15_tour_link_stickers.js`, `room3d_page.py` | | Done |
+| N486 | **The hall light bar aims to either side as well.** Emma, 16 Dec: it should spin about its own long axis to aim the light up, down or at the room's sides, not turn across the room. It already turned about the pole (N373) but only up, to the prints or down. Adds straight up and to the far wall; the bulb glow now follows the aim. Option only, no furniture change | `23_finish.js` | Built (PR 510) |
