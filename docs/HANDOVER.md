@@ -23,6 +23,9 @@ Done to V6.03: the kitchen (section 43 and V5.104's cookers), bedrooms 1 and 2's
 table and L desk in the garage, drag a piece into place, the grey corner sofa bed, radiators under the windows, the bathroom (radiator,
 window, door, vent boxing), the landing and stair walls, wall storage ideas, pull-outs under the stairs. `docs/HISTORY.md` has each line.
 
+**0. In progress: REAL_PLAN section 71 (easier to use, N491–N501).** Emma picked all of it, A then B then C, one PR a row; the rows
+not marked Done are next, in order. The review's sketches: the project files' `ui-upgrade/plan.md`.
+
 **1. Finish the open PRs first** (rebase on `main`, finish, merge): PR 543 (N422 menus draggable by their heading), PR 510 (N418 hall
 light bar aims either side), PR 503 (N413 larder and cupboard, doors shut until tapped), PR 500 (N490 bathroom radiator raised, top just
 under the mirror), PR 499 (N270/N415 bake the living room so its light matches the rest through its door).
