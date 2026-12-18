@@ -505,3 +505,17 @@ details.r3d-more[open] > summary::before { content: ""; transform: translateY(3p
 @media (hover: none) {   /* a phone keeps no hover lift after a tap */
   .seg button:hover, .btn:hover, .chip:hover, .r3d-ui .seg button:hover, .r3d-ui .chip:hover, .r3d-toolsbtn:hover, .ctile:hover, .upnext .done-btn:hover { transform: none; }
   .r3d-bub:hover i { transform: none; } .shd .close:hover { transform: none; } }
+/* N504: the cards and Designs, easier to read (a design review of V6.25, phone and PC). A Designs card's group names stand out from the line that
+   says what's chosen; swatch names wrap between words, never mid-word; More's arrow the same turning chevron as the panels'; the first-time tips on a
+   phone sit under the top pills, clear of Be there and the walking stick. */
+.r3d-fin .r3d-finlab:has(+ .r3d-finsc, + .r3d-fintray) { margin-top: 10px; font-size: var(--fs-s); font-weight: 700; color: var(--ink); }
+.r3d-fin .r3d-finlab:first-child { margin-top: 0; }
+.r3d-fin :is(.r3d-finsc, .r3d-fintray) + .r3d-finlab { margin-top: -2px; font-weight: 500; color: var(--mut); }
+.r3d-fintray .sw span { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
+.r3d-fintray .sw { width: 64px; } .r3d-fintray .sw span { max-width: 64px; }
+.r3d-actmore > summary::after { content: ""; width: 6px; height: 6px; margin: 0 2px 3px 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.r3d-actmore[open] > summary::after { transform: translateY(3px) rotate(-135deg); }
+@media (max-width: 899px) {
+  .r3d-fintray .sw { width: 70px; } .r3d-fintray .sw span { max-width: 70px; }
+  .r3d-act .r3d-actmore > summary::after { font-size: inherit; margin-left: 8px; }
+  html body .r3d .r3d-toast.tips { top: calc(max(12px, env(safe-area-inset-top)) + 112px) !important; bottom: auto !important; } }
