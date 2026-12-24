@@ -3580,10 +3580,13 @@ def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
             o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
     for p in (a0, a1 - 4):                                         # the side columns
         put("black", p, p + 4, 3.0, 8.0, y0, y1)
-    n = max(8, int((y1 - y0) / 6))
-    for k in range(n):                                             # the horizontal bars, 6 apart
-        yy = y0 + 2 + (y1 - y0 - 6) * k / (n - 1)
-        put("black", a0 + 4, a1 - 4, 4.0, 7.0, yy, yy + 3.2)
+    yy = y1 - 6                                                    # N490, her photos (24 Dec): the bars in groups of 4, 4 apart, a gap of 12 between groups, from the top down
+    while yy > y0 + 2:
+        for _ in range(4):
+            if yy > y0 + 2:
+                put("black", a0 + 4, a1 - 4, 4.0, 6.5, yy, yy + 2.0)
+            yy -= 4.0
+        yy -= 8.0
     for yy in (y0 + 20, y1 - 20):                                  # the brackets
         for p in (a0 + 1.5, a1 - 2.5):
             put("black", p, p + 1, 0.0, 3.0, yy, yy + 1.5)

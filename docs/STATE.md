@@ -92,7 +92,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
-- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, raised to 40 up so its top is just under the mirror's top (N490), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, bars in groups of four with gaps, 10 up to 155, its top just under the mirror's top (N490, her 24 Dec photos), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The bathroom door and vent (N475, N476, 17 Dec):** the front wall 2.2 back, the door stops on the bath's end at about 76°; a 40 wide vent box (E) across the bathroom at the dormer's front, on through bedroom 2, full-height ceiling either side.
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.

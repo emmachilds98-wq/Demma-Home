@@ -734,7 +734,7 @@ OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 
 # for a mirror cabinet, under the light bar and over the tap; over the bath on its side wall, two glass shelves, or a caddy across it.
 # The WC: beside the toilet on the east wall, past the pipe box and the door's open leaf (to z -202), a slim cabinet or two shelves above
 # a seated head; over the radiator on the west wall, a shelf or a basket for the rolls. Made to fit or standard sizes (E).
-BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=145.0, shelf=170.0, d=20.0, t=2.5, cab=dict(y=(150.0, 200.0), d=20.0)),
+BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=160.0, shelf=185.0, d=20.0, t=2.5, cab=dict(y=(160.0, 210.0), d=20.0)),
                  mcab=dict(z=(-157.5, -99.5), y=(108.0, 162.0), d=14.0),
                  bath=dict(z=(-230.0, -170.0), ys=(130.0, 155.0), d=12.0, caddy=dict(z=(-202.0, -180.0), t=1.6)),
                  src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
@@ -821,7 +821,7 @@ RADIATORS = dict(master=dict(axis="x", x=(62.5, 182.5), y=(10.0, 70.0)),     # 1
                  wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
                  # is roughly 1.2m tall maybe"; 17 Dec: "mine have horizontal bars": a tall black radiator, horizontal bars, 120 high (width E);
-                 # N490, 18 Dec (asked 16 Dec): "raise the bathroom radiator ... and make it come to just below height as the mirror": 40 up, its top 3
-                 # under the mirror's top (BATH mirror y 163)
-                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(40.0, 160.0)),  # on the stairs' wall, past the vanity
+                 # N490 (asked 16 Dec; her photos 24 Dec): "raise the bathroom radiator ... and make it come to just below height as the mirror":
+                 # her photos show it standing on the floor pipes (10 up), its top just under the mirror's top (BATH mirror y 163): 10 to 155
+                 bathroom=dict(axis="x", x=(386.0, 428.0), y=(10.0, 155.0)),  # on the stairs' wall, past the vanity
                  src="E (standard panel sizes; where: the upgrade review's guess; the bathroom's: the client, 16 Dec)")
