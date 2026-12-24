@@ -64,6 +64,7 @@ function histSeen() {   // the house's edits rows changed: a step, unless Undo, 
 function histPill() {
   const p = document.getElementById("r3d-hist"); undoBtn(); if (!p) return;
   p.querySelector("[data-hist=undo]").disabled = !UNDO_H.past.length; p.querySelector("[data-hist=redo]").disabled = !UNDO_H.future.length;
+  const dk = document.querySelector(".r3d-dock")?.getBoundingClientRect(); if (dk?.width) p.style.setProperty("--dockr", dk.right + "px");   // N502: beside the dock on a computer
   p.hidden = !UNDO_H.past.length && !UNDO_H.future.length; clearTimeout(UNDO_H.t); UNDO_H.t = setTimeout(() => { p.hidden = true; }, 8000);
 }
 addEventListener("demma-rows", e => { if (e.detail === "edits" && DS()) histSeen(); });
@@ -102,7 +103,7 @@ const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14,
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
-  rotabar: [["", "Up the ceiling"], ["90", "To the prints"], ["down", "Down"]] };
+  rotabar: [["", "Up the ceiling"], ["180", "Straight up"], ["90", "To the prints"], ["270", "To the far wall"], ["down", "Down"]] };   // N486: both sides
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -154,7 +155,7 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
       fitPut(new THREE.CylinderGeometry(1.4 * M, 1.6 * M, 0.8 * M, 16), null, x, cy - 0.4, zz),   // N378: their ceiling cups and grips on the pole
       fitPut(new THREE.CylinderGeometry(0.5 * M, 0.5 * M, 1.4 * M, 8), null, x, py + O.dia / 2 + 0.6, zz));
     white.push(fitPut(new THREE.CylinderGeometry(0.3 * M, 0.3 * M, (cy - py) * M, 5), null, (x + L.pt[0]) / 2, (cy + py) / 2, L.pt[1]));   // the feed from the ceiling point
-    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x, py - 1, z0 + len * (i + 0.5) / 4), 30); }
+    for (let i = 0; i < 4; i++) fitGlow(into, H, v3(x - 6 * Math.sin(sg * Math.PI / 180), py - 6 * Math.cos(sg * Math.PI / 180), z0 + len * (i + 0.5) / 4), 30); }   // N486: the glow follows the aim
   fitLay(into, by, L.room);
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
@@ -624,14 +625,19 @@ const SLOTS = [
   { n: 104, name: "under the stairs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N480: the larder
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
-  { n: 111, to: 116, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
+  { n: 111, to: 119, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
   { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
     ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
-  { n: 130, to: 133, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
+  { n: 130, to: 134, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
     ups: (r, o, add) => { if (r === "landing") koptUps(add, "landing"); } },
   { n: 140, to: 142, name: "the hall's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N464
     ups: (r, o, add) => { if (r === "hall") koptUps(add, "hall"); } },
-  { n: 107, name: "the mini fridge", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(), ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];   // N405
+  { n: 150, to: 152, name: "the bathroom's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N510
+    ups: (r, o, add) => { if (r === "bathroom") koptUps(add, "bathroom"); } },
+  { n: 160, to: 161, name: "the WC's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),
+    ups: (r, o, add) => { if (r === "wc") koptUps(add, "wc"); } },
+  { n: 107, to: 109, name: "the office's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(),   // N405, N485
+    ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
 function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
 const slotPlan = (k, room) => (slotOf(k, room) || {}).plan || null;
@@ -678,7 +684,7 @@ let FIN_COPY = null;   // F6: Copy / Paste a room's look
    Send carries them (R3D.looks, Measure's link) to the plan (tools/pull_edits.py: house/looks.json, the PDF's Saved looks).
    N222: a look shown, not worn (a link from another device, The plan): the device's own set aside (ASIDE: its S, its edits rows in a
    copy), nothing saved till Keep it; Back to mine (or Esc) puts it back as it was */
-const FSK = "dh-fin-schemes", LOOK_MAX = 8;
+const FSK = "dh-fin-schemes", LOOK_MAX = 12;
 let ASIDE = null, LOOK_PREV = null;
 function finSchemes() { const L = store.get(FSK, []); return Array.isArray(L) ? L.filter(x => x && typeof x.name === "string" && x.fin && typeof x.fin === "object") : []; }
 const heRow = q => { if (!Array.isArray(q)) return null; const [item, field, value, room, x, z, y] = q, v = field === "add" ? { item, field, value, room, x, z, y } : { item, field, value }; return heOk(v) ? v : null; };
@@ -698,12 +704,20 @@ function lookMem() {   // N222: while a look is shown the edits rows are a copy 
 }
 function lookHe(a) { const go = () => { lookMem(); if (DS()) heWear(a, DS()); }; if (DS()) go(); else addEventListener("demma-rows", go, { once: true }); }   // a link opens before Measure's store is up
 const layNow = () => JSON.parse(JSON.stringify({ layout: S.layout || {}, added: S.added || [] }));
-const lookNow = () => ({ fin: finClean(finAll()), he: heOf(), lay: layNow() });
-const lookKey = (x, now) => JSON.stringify([finClean(now ? finAll(!!(x.fin || {})[LIVR]) : x.fin), x.he ? (now ? heOf() : x.he) : 0, x.lay ? (now ? layNow() : x.lay) : 0]);
+/* N541 (Emma, 18 Dec: "save my current build plan and name it so i can try various configs"): a look is the whole build plan: also the
+   living room's picks and lights (st, the look link's own, lookOf without the view, the camera or what fin and he already hold) */
+const stNow = () => { const o = lookOf(); for (const k of ["v", "c", "fl", "fc", "he", "layout", "added"]) delete o[k]; return o; };
+const lookNow = () => ({ fin: finClean(finAll()), he: heOf(), lay: layNow(), st: stNow() });
+const lookKey = (x, now) => JSON.stringify([finClean(now ? finAll(!!(x.fin || {})[LIVR]) : x.fin), x.he ? (now ? heOf() : x.he) : 0,
+  x.lay ? (now ? layNow() : x.lay) : 0, x.st ? (now ? stNow() : x.st) : 0]);
 function planFin() { const c = finClean((((R.HOUSE3 || {}).plan_finishes || {}).rooms) || {}); delete c[LIVR]; return c; }
 function nowOff() { if (!NOWV) return; finHold(false); NOWV = false; root.classList.remove("nowfade"); const b = qs("#r3d-now"); if (b) b.setAttribute("aria-pressed", "false"); placeAll(); }
 function lookPut(L) {   // a look onto the page: its colours and floors, the living room's moves, the house's edits (saved unless one is shown)
-  nowOff(); finRestore(L.fin || {}); if (L.lay) restoreLayout({ layout: L.lay.layout || {}, added: Array.isArray(L.lay.added) ? L.lay.added : [] });
+  nowOff();
+  if (L.st && typeof L.st === "object") {   // N541: the living room's picks; you stay where you are
+    const cur = lookOf(), lay = L.lay || {}, o = Object.assign({}, L.st, { v: cur.v, c: cur.c, layout: lay.layout || {}, added: lay.added || [] });
+    delete o.he; delete o.fl; delete o.fc; applyLook(b64u(JSON.stringify(o)), ASIDE ? ASIDE.title : null); }   // shown (Hold to compare): not kept
+  finRestore(L.fin || {}); if (L.lay) restoreLayout({ layout: L.lay.layout || {}, added: Array.isArray(L.lay.added) ? L.lay.added : [] });
   if (Array.isArray(L.he)) lookHe(L.he); store.set(KEY, S); finApplyAll();
 }
 function lookAside(title, plan) {   // N222: the device's own set aside, once, before a look is shown over it
@@ -765,7 +779,7 @@ function finSchDraw() {
     + L.map((x, i) => { const [lo, hi] = lookCost(x); return `<span class="r3d-mysc"><button type="button" data-finsch="${i}" aria-pressed="${!ASIDE && !NOWV && lookKey(x) === lookKey(x, true)}" title="Hold to compare">${esc(x.name)}${hi ? ` · ${upRange(lo, hi)}` : ""}</button><button type="button" class="r3d-myx" data-finschdel="${i}" aria-label="Delete ${esc(x.name)}">×</button></span>`; }).join("");
 }
 function finSchSave() {
-  const inp = qs("#r3d-finschname"), name = ((inp && inp.value.trim()) || `Look ${finSchemes().length + 1}`).slice(0, 24);
+  const inp = qs("#r3d-finschname"), name = ((inp && inp.value.trim()) || `Plan ${finSchemes().length + 1}`).slice(0, 24);
   const L = finSchemes().filter(x => x.name !== name); L.push(Object.assign({ name }, lookNow()));
   if (!store.set(FSK, L.slice(-LOOK_MAX))) { toast("That didn't save: this device is full"); return; }
   if (inp) inp.value = ""; finSchDraw(); toast(`Saved: ${name}`);
@@ -868,7 +882,7 @@ function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, bo
   const bs = finButtons(now !== plan && !own && ["The plan's", { finf: "plan" }], "the room as it is", finCopyBtns(room));
   const tray = own ? null : `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Where it goes">${[["room", "This room"], ["floor", "Whole floor"]].map(([k, t]) => `<button type="button" data-finsc="${k}" aria-pressed="${finScope === k}">${t}</button>`).join("")}</div>`
     + finTray("Floors", FIN_FLOORS.map(([k, t]) => finSwatch("finf", k, t, finFloorCol(k), now === k)).join(""), false) + `</div>`;
-  const more = `<div class="r3d-fin">${finRugTray(room)}${room !== LIVR && (R.HOUSE3.rooms || {})[room] ? plantTray(room) + ideaTray(room) : ""}</div>`;   // N5: the rug, a plant (N68: under More); N212: its storage ideas
+  const more = room === LIVR || !(R.HOUSE3.rooms || {})[room] ? `<div class="r3d-fin">${finRugTray(room)}</div>` : null;   // N5: the rug; N551: a house room's rug, plant and storage ideas are in its Designs
   return [`${roomName(room)} · ${finFloorName(now || laid)}`, st, bs, null, tray, more];
 }
 let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture · Curtains) and the card it's on
@@ -879,11 +893,12 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
   if (slot === 100 || slot === 102 || slot === 103 || slot === 104) return kitOptCard();   // N395: the kitchen's designs
-  if (slot === 107 && room === "bed3") return officeCard();   // N405: the office's mini fridge
-  if (slot >= 110 && slot <= 116 && room === "master") return bedOptCard();   // N410: bedroom 1's
+  if (slot >= 107 && slot <= 109 && room === "bed3") return officeCard();   // N405: the office's mini fridge (N485: and storage)
+  if (slot >= 110 && slot <= 119 && room === "master") return bedOptCard();   // N410: bedroom 1's
   if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
   if (slot >= 140 && slot <= 142 && room === "hall") return bedOptCard("hall");   // N464: the hall's
-  if (slot >= 130 && slot <= 133 && room === "landing") return bedOptCard("landing");   // N470: the landing's
+  if ((slot >= 150 && slot <= 152 && room === "bathroom") || (slot >= 160 && slot <= 161 && room === "wc")) return bedOptCard(room);   // N510
+  if (slot >= 130 && slot <= 134 && room === "landing") return bedOptCard("landing");   // N470: the landing's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",

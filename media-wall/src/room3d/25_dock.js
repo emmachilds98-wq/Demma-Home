@@ -31,19 +31,28 @@ function dockAt(room) {   // where + a piece goes: by you, in the room (Add a pi
   const r = H3R(room); if (!r) return; const x = -camera.position.x / M, z = camera.position.z / M, inR = p => p && p[0] >= r[0] && p[0] <= r[1] && p[2] >= r[2] && p[2] <= r[3];
   if (!inR(TAPAT)) TAPAT = [Math.min(r[1] - 30, Math.max(r[0] + 30, x)), r[4], Math.min(r[3] - 30, Math.max(r[2] + 30, z))];
 }
-const dockMid = () => [stage.clientWidth / 2, stage.clientHeight * 0.3];
+const dockMid = () => Object.assign([stage.clientWidth / 2, stage.clientHeight * 0.3], { dock: true });   // N496: a card from the dock stands by it, as the panels do
 function dockOpen(id) { if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); if (GS.actId === id) { closeAct(); return; } openAct(id, dockMid()); }
-const HERE_DESIGNS = { kitchen: "fin:kitchen:100", master: "fin:master:110", bed2: "fin:bed2:120", landing: "fin:landing:130", hall: "fin:hall:140", bed3: "fin:bed3:107" };
+const HERE_DESIGNS = { kitchen: "fin:kitchen:100", master: "fin:master:110", bed2: "fin:bed2:120", landing: "fin:landing:130", hall: "fin:hall:140",
+  bed3: "fin:bed3:107", bathroom: "fin:bathroom:150", wc: "fin:wc:160" };   // N510
 function hereCard(room) {   // [title, how it is now, buttons]: a room's card from the dock
-  if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room), ds = DS();
+  if (!R.HOUSE3 || !H3R(room)) return null; const s = upSum(roomUps(room)), outs = roomOuts(room);
   return [roomName(room), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "The plan's", [
-    ...(HERE_DESIGNS[room] ? [btn("Designs", { actopen: HERE_DESIGNS[room] })] : []),   // N450: a room's layouts and options, first
-    ...(typeof ixRoom === "function" && ixRoom() === room ? [btn("Ideas", { hereix: room })] : []),
-    ...(ds ? [btn("Add a piece", { hadd: room })] : []), btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
-    ...(ds ? [btn("Your own piece", { hownadd: room })] : []),
+    btn("Designs", { actopen: designsOf(room) }),   // N450, N552: everything to add or swap, first, in every room (its ideas and pieces in there)
+    btn("Lights", { actopen: "hlit:" + room }),   // N362: its lights (the hall's options) in sight, not under More
     ...(outs.length ? [btn(`Taken out (${outs.length})`, { actopen: "hout:" + room })] : []), ...upsBtn(room),
     btn("Walls", { actopen: `fin:${room}:0` }), btn("Floor", { actopen: `fin:${room}:5` }), btn("Move a piece", { hmovehint: room }),
-    GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })]];
+    GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
+    '<div class="r3d-fin"><span class="r3d-finlab">Designs: everything to add or swap here.</span></div>'];   // N500, N506
+}
+function designsOf(room) { return HERE_DESIGNS[room] || `fin:${room}:199`; }   // N551: a room without made-to-fit designs still has a Designs card
+function designsAll(room) {   // N551: the rest of a room's things under its designs: its rug, a plant, its storage ideas, then the shops
+  return finRugTray(room) + plantTray(room) + ideaTray(room) + (DS() ? designShops(room) : ""); }
+function designShops(room) {   // N506 (Emma: "ideas and designs are kind of the same"): the shops' set-ups and pieces under a room's made-to-fit designs
+  const ix = typeof ixRoom === "function" && ixRoom() === room;
+  const b = [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "Add a piece"], ["data-hownadd", "Your own piece"]].filter(Boolean);
+  const bt = ([a, t]) => `<button type="button" ${a}="${room}">${t}</button>`;
+  return `<span class="r3d-finlab">From the shops</span><div class="r3d-finsc r3d-shops" role="group" aria-label="From the shops">${b.map(bt).join("")}</div>`;
 }
 function litCard(room) {   // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
   if (!R.HOUSE3 || !H3R(room)) return null; const fb = finBulb(room);
@@ -68,4 +77,12 @@ if (act) act.addEventListener("click", e => {   // the room card's Ideas: the ro
 }, true);
 window.addEventListener("demma-tools", e => { if (e.detail && GS.actId) closeAct();   // N369: one at a time: a panel opening closes the card (it already did the other way)
   const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
+if (act) new MutationObserver(() => {   // N491: Room stays lit while its card (or one it opened) is up, as View, Look and Measure do for their panels
+  const b = qs("#r3d-dt-room"), on = !act.hidden && /^(here|fin|hlit|hout|ix):/.test(GS.actId || "");
+  if (b) { b.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)); }
+}).observe(act, { attributes: true, attributeFilter: ["hidden"], childList: true });
+document.addEventListener("keydown", e => {   // N494: 1 to 5 press the dock's buttons in order (View, Room, Look, Measure, then Edit or Plan)
+  if (!/^[1-5]$/.test(e.key) || e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  const b = [...document.querySelectorAll(".r3d-bubbles > .r3d-bub")].filter(x => x.offsetParent)[+e.key - 1]; if (b) { e.preventDefault(); b.click(); }
+});
 dockSync();

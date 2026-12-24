@@ -104,7 +104,9 @@ function liftBed(on, k = "bed_lift") {   // N450: bedroom 2's leather bed too (b
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
   const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
-  if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
+  if (P.axis === "roll") P.g.scale.y = 1 - t * 0.99;                     // N535: a roller screen rolls up into its case from its top
+  else if (P.axis === "keep") P.g.scale.y = 1 / (1 - t * 0.99);           // its bar rides up with it, its own size
+  else if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
   for (const K of P.kids || []) partPose(K, t);
 }
@@ -115,19 +117,20 @@ function liftTick(now) {   // each frame while a part moves (the frame loop, lik
     partPose(P); on = true; if (k >= 1) P.tw = null; }
   return on;
 }
+function rollScreen(k, up) { const P = HPARTS[k]; if (!P) return; P.tw = { a: P.t, to: up ? 1 : 0, t0: performance.now() }; dirty(); }   // N535: the pull-down screen
 /* tap a door, it opens or shuts on its hinge; its card opens or shuts every door; the bathroom's stops on the bath (DOOR_HANG) */
 const doorOpen = P => !!(P && (P.tw ? P.tw.to === 1 : P.t > 0.5));
 function swingDoor(k, on) {
   const P = HPARTS[k]; if (!P) return;
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
-  if (BINS.includes(k)) { if (on) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // one at a time, not kept
+  if (SHUT.includes(k)) { if (on && BINS.includes(k)) BINS.forEach(b => b !== k && doorOpen(HPARTS[b]) && swingDoor(b, false)); }   // not kept (the bins one at a time)
   else { S.doors = Object.assign({}, S.doors, { [k]: on ? 1 : 0 }); store.set(KEY, S); }   // remembered
   const onLanding = R.HOUSE3 && R.HOUSE3.rooms && roomDoors().list.some(([pk, a, b]) => pk === k && (a === "landing" || b === "landing"));   // N101: the stairwell seen through it
   if (k === "door.living_door" || onLanding) setTimeout(() => { applyFloors(); reshadow(); }, on ? 0 : 950);   // what's seen through it (once it's shut)
   else setTimeout(() => roomCull(true), on ? 0 : 950);   // N16: the room behind it drawn (left out once it's shut)
   if (typeof placeRoomLights === "function") setTimeout(() => { placeRoomLights(); dirty(); }, on ? 0 : 950);   // N108: the room behind it lit (its lights already on at their level)
 }
-function swingAll(on) { for (const k of Object.keys(HPARTS)) if (k.startsWith("door.") && !(on && BINS.includes(k))) swingDoor(k, on); if (GS.actId) renderAct(); }
+function swingAll(on) { for (const k of Object.keys(HPARTS)) if (k.startsWith("door.") && !(on && SHUT.includes(k))) swingDoor(k, on); if (GS.actId) renderAct(); }
 /* three ways to view a room: in it, from above (cut away over it), on its own (the house cut to its walls) */
 const VIEW_ROOM = Object.fromEntries(Object.entries(ROOM_VIEW).map(([r, v]) => [v, r]));
 /* B5: Above writes the room's name faint on its floor; On its own a soft shadow under it. One small group, rebuilt on each change */
@@ -271,6 +274,7 @@ root.addEventListener("click", e => {
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
   if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
   if (d.hbed) { liftBed(d.hbed === "up"); return; }
+  if (d.hroll) { const [k, w] = d.hroll.split(":"); rollScreen(k, w === "up"); renderAct(); return; }   // N535: bedroom 1's screen, from its card
   if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
   if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }

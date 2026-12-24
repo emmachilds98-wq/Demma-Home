@@ -623,7 +623,8 @@ root.addEventListener("pointerdown", e => {
   drag = { id, dx: p.x - f.x, dz: p.z - f.z, x0: p.x, z0: p.z, moved: false, before: histNow() };
   e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
 }, true);
-canvas.addEventListener("pointermove", e => {
+canvas.addEventListener("pointermove", dragTo);
+function dragTo(e) {
   if (!drag) return;
   const f = floorAt(e); if (!f) return;
   const it = MOV[drag.id], p = spotOf(drag.id), c = clampItem(it, f.x + drag.dx, f.z + drag.dz, p.rot);
@@ -631,7 +632,7 @@ canvas.addEventListener("pointermove", e => {
   if (it.lamp) { lamp.position.set(-(c.x - drag.x0) * M, 0, (c.z - drag.z0) * M); }
   else it.pivot.position.copy(v3(c.x, 0, c.z));
   if (selBox) selBox.update(); dirty();
-});
+}
 function endDrag(e) {
   if (drag) {
     const d = drag; drag = null;

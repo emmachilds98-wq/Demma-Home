@@ -49,6 +49,8 @@ html body :is(.r3d-floors, .r3d-fintray, .r3d-momrow, .r3d-addlist, .r3d-sel, #p
 .landing i { display: block; width: 132px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .landing b { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, oklch(0.78 0.12 50), oklch(0.78 0.12 165), oklch(0.78 0.12 300)); transform-origin: left; transform: scaleX(.04); animation: landgo 14s cubic-bezier(.1, .7, .25, 1) forwards; }
 .landing.done { opacity: 0; pointer-events: none; }
+.landslow { font: 500 var(--fs-s)/1.4 var(--body); color: var(--muted); opacity: 0; animation: landslow .5s 6s forwards; }   /* N493: words only when it takes a while (the client: no words on a quick start) */
+@keyframes landslow { to { opacity: 1; } }
 .landing.done b { animation: none; transform: none; transition: transform .25s; }
 @keyframes landgo { to { transform: scaleX(.92); } }
 @media (max-width: 899px) {
@@ -480,3 +482,63 @@ details.owned .notice { margin: 8px 0 0; }
 .hlist li.done .ht { text-decoration: line-through; opacity: .6; }
 .hlist .hr { color: var(--muted); font-size: var(--fs-xs); } .hlist .hp { white-space: nowrap; }
 .hlist input { width: 20px; height: 20px; margin: 0; }
+/* N503: the UI refresh (Emma, 18 Dec 2026: "start upgrading ui design"). Same look, finer finish: one soft, ink-tinted lift with a hairline edge for
+   everything that floats on the 3D (it reads on pale grass and dark rooms alike); a press you can feel; plain lines for the dashed ones; More rows with
+   a turning chevron; hover lifts only where there's a mouse. No layout, size or word changes. */
+:root, .r3d { --shade: 0 0 0 1px #2b263812, 0 1px 2px #2b26381a, 0 10px 28px -10px #2b263859; --shadow: var(--shade); --shadow-s: 0 0 0 1px #2b26380f, 0 6px 16px -8px #2b263852; }
+.r3d-floors, body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { box-shadow: var(--shade); }
+body:not(.bare) .r3d .r3d-mini > .r3d-menu { box-shadow: var(--shade); }
+.r3d-dock { background: var(--cream); }
+.r3d-panel h2, .r3d-act h3, #r3d-act-h, .brand b, .hello { letter-spacing: -.01em; }
+.r3d-hint, .r3d-hint2, .r3d-ui .caption, .caption, .r3d-ixwhy { text-wrap: pretty; }
+.r3d-cost, .r3d-size, .hlist .hp, .money { font-variant-numeric: tabular-nums; }
+.r3d-fold, .panel > .doc h2:not(:first-child), .money .added { border-top: 1px solid var(--line); }
+details.r3d-more > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 -8px; padding: 0 8px; border-radius: var(--r-s); }
+details.r3d-more > summary::-webkit-details-marker { display: none; }
+details.r3d-more > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 3px 2px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+details.r3d-more[open] > summary::before { content: ""; transform: translateY(3px) rotate(-135deg); }
+@media (hover: hover) { details.r3d-more > summary:hover { background: var(--soft); } }
+.r3d-peg .t { padding: 2px 8px; font-size: var(--fs-xs); box-shadow: var(--shadow-s); }
+:is(.r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn, .r3d-edit button, .r3d-finsc button, .r3d-floors button, .seg button, .btn, .chip, .chback, .r3d-px, .r3d-gear) { transition: transform .18s var(--spring), background .2s, color .2s; }
+:is(.r3d-ui .seg button, .r3d-ui .chip, .r3d-ui .btn, .r3d-edit button, .r3d-finsc button, .seg button, .btn, .chip, .chback, .r3d-px, .r3d-gear, .r3d-peg, .hnav a, .hnav button):active { transform: scale(.96); }
+.r3d-bub:active i, .r3d-fintray .sw:active i, .r3d-swatches button:active i { transform: scale(.92); }
+@media (hover: none) {   /* a phone keeps no hover lift after a tap */
+  .seg button:hover, .btn:hover, .chip:hover, .r3d-ui .seg button:hover, .r3d-ui .chip:hover, .r3d-toolsbtn:hover, .ctile:hover, .upnext .done-btn:hover { transform: none; }
+  .r3d-bub:hover i { transform: none; } .shd .close:hover { transform: none; } }
+/* N504: the cards and Designs, easier to read (a design review of V6.25, phone and PC). A Designs card's group names stand out from the line that
+   says what's chosen; swatch names wrap between words, never mid-word; More's arrow the same turning chevron as the panels'; the first-time tips on a
+   phone sit under the top pills, clear of Be there and the walking stick. */
+.r3d-fin .r3d-finlab:has(+ .r3d-finsc, + .r3d-fintray) { margin-top: 10px; font-size: var(--fs-s); font-weight: 700; color: var(--ink); }
+.r3d-fin .r3d-finlab:first-child { margin-top: 0; }
+.r3d-fin :is(.r3d-finsc, .r3d-fintray) + .r3d-finlab { margin-top: -2px; font-weight: 500; color: var(--mut); }
+.r3d-fintray .sw span { overflow-wrap: normal; word-break: normal; hyphens: manual; text-wrap: balance; }
+.r3d-fintray .sw { width: 64px; } .r3d-fintray .sw span { max-width: 64px; }
+.r3d-actmore > summary::after { content: ""; width: 6px; height: 6px; margin: 0 2px 3px 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s ease; }
+.r3d-actmore[open] > summary::after { content: ""; transform: translateY(3px) rotate(-135deg); }
+@media (max-width: 899px) {
+  .r3d-fintray .sw { width: 70px; } .r3d-fintray .sw span { max-width: 70px; }
+  .r3d-act .r3d-actmore > summary::after { font-size: inherit; margin-left: 8px; }
+  html body .r3d .r3d-toast.tips { top: calc(max(12px, env(safe-area-inset-top)) + 112px) !important; bottom: auto !important; } }
+/* N505: slimmer, clearer menus (Emma, 18 Dec: "our drop downs and menus just seem bulky and sometimes confusing"). The ⋯ menu: what's on gets a
+   tick at the end, not a dark bar (two dark rows read as two picks at once), rows 44 px; a card's one main button filled in its colour; its More a quiet
+   line, and what's under it small wrapping chips, not a wall of big buttons; the computer's More says "More" too. */
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button { min-height: 40px; padding: 0 12px; border-radius: var(--r-s); font-size: var(--fs-m); }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] { background: transparent; color: var(--ink); font-weight: 700; }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true]::after { content: ""; margin-left: auto; width: 5px; height: 10px; margin-bottom: 3px;
+  border: solid oklch(0.5 0.13 165); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); flex: none; }
+html body:not(.bare) .r3d .r3d-mini .r3d-menu button[aria-pressed=true] .ms { color: oklch(0.5 0.13 165); }
+@media (hover: hover) { html body:not(.bare) .r3d .r3d-mini .r3d-menu button:hover { background: var(--soft); } }
+.r3d-act #r3d-acts > button[data-actopen]:first-child:not([aria-pressed=true]) { background: oklch(0.82 0.1 var(--h)); font-weight: 700; }
+.r3d-act .r3d-actmore { margin-top: 2px; }
+.r3d-act .r3d-actmore > summary { justify-content: flex-start; min-height: 40px; padding: 0 4px; border: 0; border-radius: var(--r-s); background: none; color: var(--mut); font: 600 var(--fs-m) Figtree, system-ui, sans-serif; font-size: 0; }
+.r3d-act .r3d-actmore > summary::before { content: "More"; font-size: var(--fs-m); }
+.r3d-act .r3d-actmore > summary::after { font-size: var(--fs-m); }
+.r3d-act .r3d-actmore > .acts { gap: 6px; justify-content: flex-start; }
+.r3d-act .r3d-actmore > .acts button { flex: 0 0 auto; min-height: 36px; padding: 0 14px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); font: 600 var(--fs-s) Figtree, system-ui, sans-serif; }
+@media (hover: hover) { .r3d-act .r3d-actmore > .acts button:hover { background: var(--soft); } }
+@media (max-width: 899px) {
+  html body:not(.bare) .r3d .r3d-mini .r3d-menu button { min-height: 44px; }
+  .r3d-act .r3d-actmore > summary { min-height: 44px; font-size: 0; }
+  .r3d-act .r3d-actmore > summary::before { font-size: var(--fs-m); }
+  .r3d-act .r3d-actmore > .acts button { min-height: 44px; font-size: var(--fs-m); padding: 0 16px; } }
+.r3d-act .r3d-shops { flex-wrap: wrap; }   /* N506: Designs' From the shops row, all three in sight */

@@ -200,7 +200,8 @@ KITCHEN = dict(
 # ceiling, 2 in front of the case; no vents needed (its manual, 4.2: no air vents for cooling in a cupboard).
 KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -128.0), stools=((322.0, -244.0), (322.0, -190.0))),
                     round=dict(c=(300.0, -216.0), r=35.0, h=74.0, chairs=((300.0, -268.0, "+z"), (300.0, -164.0, "-z"))),
-                    tall=dict(z=(-173.0, -123.0), h=212.0, plinth=15.0, shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
+                    tall=dict(z=(-168.0, -123.0), h=212.0, plinth=15.0,   # N510: 45 wide, clear of the radiator
+                              shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
                     cover=dict(side=0.5, below=15.0, front=2.0, t=1.8, slat=(3.6, 1.4)),
                     src="client (16 Dec 2026: replacements and covers wanted) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
@@ -312,7 +313,8 @@ BED2 = dict(block_z=_block_z, block_x=98.0, low_wall=LOW_WALL,   # from the slop
 # the client's photo from the door (17 Dec): about 50 to walk past the bed's foot to the stick-out wall: the frame 199 long (was 212)
 MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0, boxes=dict(w=60.0, d=40.0, h=25.0)),
               bedsides=[(203.5, 243.5), (409.5, 449.5)],   # the photo's look about 50 wide, but 40 keeps the wardrobes 60 clear (the client; Measure); v72: centred on the wall past the alcove; V1.20 17.5 along with the wardrobes (60 clear of them); the king 150 × 200 in its pine frame
-              chest=dict(x=(107.5, 187.5), z=(454.4, 499.4), h=72.0), wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
+              chest=dict(x=(2.0, 54.0), z=(469.4, 499.4), h=110.0),   # N511 (client: "pine chest was a suggestion"): slim, left of the radiator
+              wardrobes=dict(x0=0.0, w=100.0, n=2, d=58.0, h=201.0,
               drawer_h=16.0, drawers=3, top_boxes=30.0),   # no BILLY (it blocked a wardrobe): only floor-free storage
               alcove=(0.0, 202.0), src="client (layout, the wardrobes' gap) + standard sizes (E) + ikea.com (KOMPLEMENT, BILLY)")
 # N410 (the client, 16 Dec 2026: "improve storage solutions in the bedroom and layout without removing wardrobe or bed ... keep current as
@@ -325,7 +327,7 @@ MASTER = dict(bed=dict(x=(0.0, 199.0), z=(245.5, 407.5), head_h=118.0, lift=50.0
 BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame=3.0),
                  double=dict(rails=(166.0, 81.0)), tower=dict(drawers=6, shelves=(130.0, 152.0)),
                  tall=dict(h=74.0, drawers=5), float=dict(y=(42.0, 62.0), d=30.0, basket=dict(h=26.0, d=30.0)),
-                 under=dict(x=(52.0, 186.0), d=45.0), seat=dict(h=44.0, cushion=7.0), low=dict(h=72.0),
+                 under=dict(x=(55.0, 190.0), d=30.0), seat=dict(h=82.0, slat=2.0, gap=2.5), low=dict(y=82.0, d=25.0, t=3.0),   # N510, N511: clear of the radiator
                  shelf=dict(y=136.0, d=20.0, t=3.0, z=(262.0, 391.0)), cab=dict(y=(165.0, 205.0), d=33.0, n=3),
                  src="client (16 Dec 2026: storage and layouts as options) + ikea.com (PAX doors 49.5 × 201, KOMPLEMENT 16) + E")
 
@@ -337,7 +339,7 @@ BED1_OPTS = dict(hinged=dict(t=1.8, gap=0.3), slide=dict(t=1.8, track=6.0, frame
 # the mirror 58 wide (was 45), the photo from the door fitted to the window, toilet, vanity and hinge (E)
 BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219.0, mirror=dict(z=(-157.5, -99.5), y=(115.0, 163.0)), vanity=dict(z=(-171.0, -86.0), d=33.0, top=86.0, basin_d=45.0),
             slim=dict(z=(-191.0, -171.0), d=30.0, h=80.0), toilet=dict(x=(359.0, 395.0), d=65.0, cistern_h=80.0),
-            bath=dict(x=(283.3, 353.0), l=184.0, h=55.0), rail_y=205.0, tiles=dict(sill=90.0, bath=200.0, sink=125.0, cheek=125.0),
+            bath=dict(x=(283.3, 353.0), l=184.0, h=55.0), rail_y=205.0, tiles=dict(sill=90.0, bath=235.0, sink=125.0, cheek=125.0),   # 18 Dec, the client: tiled "all the way to the ceiling on the other side" (the bath wall; was 200)
             src="client's photos (what goes where) + standard sizes (E)")
 # the bath 184 (was 170, E): the client's bathroom door stops on it 15 short of the wall behind it, so its end meets the door's
 # free edge there (DOOR_HANG; the photo from the door shows its end just inside the door). Still in Measure.
@@ -352,8 +354,8 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 # the client (17 Dec 2026, two photos looking up): "the air vent ceiling boxes in bathroom are shaped slightly different coming across
 # the room close the door leaving full height ceiling either side ... It links the same in bedroom 2": not a low dormer ceiling over
 # the bath and toilet but a boxed run across both rooms at the dormer's front edge (its underside beam_y, as the photo from the door),
-# its sides splayed up to the ceiling, the ceiling full height either side. Width and splay E (Measure: bath_vent).
-VENT = dict(w=40.0, splay=8.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
+# its sides splayed up to the ceiling, the ceiling full height either side. Width E (Measure: bath_vent). 18 Dec: "rectangular and link smoothly to the other side": straight sides, one run through both rooms.
+VENT = dict(w=40.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
 
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in
@@ -534,11 +536,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # leaf), the 15 kept, the master's door 10 nearer the switch (the switch stays: 6 off the frame now)
              # the client: "further adjust the boiler cupboard door to fit between the two bedrooms without moving bedroom doors":
              # its frames meet theirs (the 15 gone), the leaf 73 (E: a 711 leaf in its lining), the cupboard 85 behind it
-             "airing_door": (64.5, 135.5),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
+             "airing_door": (59.3, 130.3),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
              # the client: "adjust my bedroom door/master bedroom and boiler cupboard door to fit better within their gaps": the
              # frames as their v69 words, edge to edge: bedroom 2's 3 off the corner, the cupboard's straight after (no sliver between),
              # 15, the master's (76, as bedroom 2's: a 762 door, E), 40 to the corridor's end
-             "cupboard_door": (-19.0, 31.0), "bed2_door": (-23.5, 52.5), "master_door": (149.5, 225.5),
+             "cupboard_door": (-19.0, 31.0), "bed2_door": (-28.7, 47.3), "master_door": (149.5, 225.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
              "bath_door": (290.2, 358.2),
@@ -547,6 +549,10 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # wall it hinges on, so its leaf's edge swings clear of the basin
              "wc_door": (396.0, 467.0)}   # N477 (18 Dec): 71, a standard 686 leaf in its lining (E), the basin smaller to fit its swing   # the two photos: in the corner by bedroom 2's door, 68 wide (E: against its 198 height)   # v69/v72/v73: the landing's doors in the client's order
 # 17 Dec 2026: the bathroom's front wall 2.2 back leaves bedroom 2's frame 5 off its corner (the cupboard and the master's kept)
+# the client (18 Dec 2026, picked "B: by bedroom 2's door"): "adjust the right hand bathroom wall so it aligns or shares with the bedroom 2
+# wall and there is no overlap. same goes for the floating light switch": bedroom 2's frame starts at the bathroom's front corner (no
+# wall stub between them), the boiler cupboard's door 5.2 along with it (frames still edge to edge) and its cupboard 5.2 further into
+# bedroom 2 to hold it; bedroom 2's switch on its own wall beyond the frame
 # the client: "the bedroom 2 door opens from the bathroom side of the door frame outwards into the bedroom ... allowing better room
 # to pass in": drawn open, hinged at the frame's bathroom end (a), swung 90° into the room (-1: towards smaller x)
 # the client (an overhead picture, an arrow from the bathroom end to the boiler cupboard): "fix this door to come out the right way
@@ -607,17 +613,24 @@ BED2_1 = None                                         # bedroom 2's door fits it
 # off bedroom 2's door frame): the wall between the bedrooms (and the wardrobes) 17.5 further into the master (bedroom 2 to z 79.5), the
 # wardrobes' front in line with the cupboard (into_master 0); the cupboard's bedroom 2 side at z 58.5, past bedroom 2's door and its frame
 # (it stood 8 into the doorway), 21 out into bedroom 2; inside 75 × 71, its standard door as before
-AIRING = dict(into_bed2=21.0, into_master=0.0, wall_bed2=4.0, wall_master=6.0)
+AIRING = dict(into_bed2=29.2,   # N558 (18 Dec, the client: "the wall ... stick out ... on the left of the room's door frame, it should align"): its face on the frame's edge (z 50.3), was 2 off it
+                   into_master=0.0, wall_bed2=4.0, wall_master=6.0)
 MASTER_1 = dict(x=(202.0, 251.0), z=(268.1, 499.4))   # the master past its alcove by the door (the wall 19 in for the office)
 SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's switch in the middle of the gap to the corridor's end
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
 # switch on the wall by its door, a pull cord from the ceiling just inside on the right (walking in toward the back: the low-x side)
 NO_DOOR_SWITCH = {"bath_door", "wc_door"}
-PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=302.0, z=-64.2, drop=125.0, src="client (where: their words; the cord's length E)"),
+# the client (18 Dec 2026): "the bathroom upstairs, the pull light switch is actually on the left of the door": just inside on the
+# stairs' side (the high-x end; the 3D mirrors x), clear of the door's swing
+PULL_CORDS = [dict(id="bathroom", floor="first", room="bathroom", x=346.0, z=-64.2, drop=125.0, src="client (where: their words; the cord's length E)"),
               # the client: "light switch is a rope pull on the right as you walk in like this in lower bathroom" (their picture: just inside, by the kitchen wall)
               dict(id="wc", floor="lower", room="wc", x=384.0, z=-150.0, drop=125.0, src="client (where: their words and picture; the cord's length E)")]
 # the client: "the stairway switch is at the bottom of the stairs on the side wall on the left" (looking down the lower stairs to
 # the WC, their picture): on the party wall at the stairs' foot, 117 up as the others
+# N484: bedroom 2's switch on the landing: its frame meets the airing cupboard's (trim to 65.3), so the 8.5 plate sat 3.8 under the trim; on the
+# trim instead (z start, width), proud of it (the plate 0.9 off a 1.2 trim)
+SWITCH_ON_TRIM = {}   # N558: bedroom 2's switch only inside, right of its frame (the client, 18 Dec: it stuck out on the landing side)
+NO_LANDING_SWITCH = {("bed2_door", "landing")}
 SWITCHES_EXTRA = [dict(id="lower_stairs", floor="lower", room="lower_landing", axis="z", face=467.0, out=-1, pos=-52.0, src="client (where: their words; 117 up E)")]
 METERS = dict(electric=dict(w=28.0, h=50.0, d=18.0, y=115.0), gas=dict(w=26.0, h=36.0, d=16.0, y=25.0),   # to fit the 38-wide cupboard
               src="client (the electric box and the gas meter in it) + standard meter boxes (E)")
@@ -687,17 +700,18 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 # More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
 # boxes, or a white cupboard 30 deep.
 BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0, lift=50.0),
-                 door=dict(x0=0.0, z1=79.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
-                 wall=dict(x0=51.0, z1=79.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
+                 door=dict(x0=0.0, z1=76.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
+                 wall=dict(x0=51.0, z1=76.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
+                 # N510: z1 76.5, off the oak slat panels on the back wall (79.5, 3 deep)
                  src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
 # N464 (the client, 17 Dec 2026: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans
 # for now but make it an option"): wall storage on each room's Designs card, nothing as the plan. Placed on walls the plan leaves bare:
 # bedroom 2's side wall past the slope (the roof is 220 up at z -160) and the landing wall over the radiator (clear of the panel, the
 # switch); bedroom 1's wall facing the bed's foot (39 to the foot: shallow and high only) and over its door; the hall over the bench (coats
 # clear of the lamp), over the living room's door (clear of the light bar) and on the corridor's wall past the living room door's swing.
-WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-140.0, 40.0), y=(170.0, 230.0), d=37.0, n=3),
-                           peg=dict(z=(-112.0, -36.0), y=(130.0, 186.0)), ledge=dict(z=(-112.0, -36.0), ys=(140.0, 175.0), d=20.0, t=2.5)),
+WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-80.0, 40.0), y=(170.0, 230.0), d=37.0, n=2),
+                           peg=dict(z=(-88.0, -32.0), y=(130.0, 186.0)), ledge=dict(z=(-88.0, -32.0), ys=(140.0, 175.0), d=20.0, t=2.5)),   # N510: past the acoustic panels
                  master=dict(x=251.0, door_x=270.0, shelf=dict(z=(290.0, 470.0), ys=(140.0, 175.0), d=20.0, t=2.5),
                              peg=dict(z=(285.0, 475.0), y=160.0, n=9, shelf=14.0),
                              over=dict(z=(147.0, 265.0), y=211.0, d=25.0, t=2.5), cup=dict(z=(147.0, 265.0), y=(210.0, 234.0), d=30.0)),
@@ -705,19 +719,62 @@ WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0),
                            over=dict(x=(306.0, 376.0), y=211.0, d=20.0, t=2.5), cup=dict(x=(306.0, 376.0), y=(208.0, 232.0), d=22.0),
                            ledges=dict(z=(115.0, 265.0), ys=(125.0, 165.0), d=10.0), slim=dict(z=(115.0, 265.0), y=(120.0, 180.0), d=15.0, n=3)),
                  src="client (17 Dec 2026: more wall storage ideas, as options) + ikea.com (METOD wall cabinet 60 × 37 × 60, SKÅDIS 76 × 56) + E")
+# N485 (the client, 18 Dec 2026: "make more custom furniture and storage solutions or find more that fit with my room shapes and small
+# spaces making sure we take account for space to walk and radiators etc"): the office (bedroom 3), options only. Under the cube shelves
+# on the side wall (x 264): two low units either side of the folding table, 20 deep (flush with the cubes over them), clear of the
+# bifold's fold (to z 312), the table's drop-down (z 346.5-426.5) and the radiator (x 319 on), 60 left to walk behind a seated chair
+# (its back about 25 behind its middle, E). Over the bifold: a shelf or a cupboard
+# between its head (204) and the ceiling (235). Made to fit (E).
+OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 485.0))), over=dict(x=(289.0, 365.0), y=211.0, d=20.0, t=2.5),
+                   cup=dict(x=(289.0, 365.0), y=(208.0, 232.0), d=22.0), walk=60.0, chair_back=25.0,
+                   src="client (18 Dec 2026: storage for small spaces, the walk and the radiators kept clear) + E (made to fit)")
+# N510 (the client, 18 Dec 2026: "more ideas for storage and display, make them more fit to go in the rooms exactly wherever you can ...
+# this goes for all rooms design"): the bathroom's and the WC's, options only, each on a wall the plan leaves bare. The bathroom: over the
+# radiator on the stairs' wall (z -51.65), a towel rail and shelf 15 over its top, or a slim cabinet; the mirror over the vanity swapped
+# for a mirror cabinet, under the light bar and over the tap; over the bath on its side wall, two glass shelves, or a caddy across it.
+# The WC: beside the toilet on the east wall, past the pipe box and the door's open leaf (to z -202), a slim cabinet or two shelves above
+# a seated head; over the radiator on the west wall, a shelf or a basket for the rolls. Made to fit or standard sizes (E).
+BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=145.0, shelf=170.0, d=20.0, t=2.5, cab=dict(y=(150.0, 200.0), d=20.0)),
+                 mcab=dict(z=(-157.5, -99.5), y=(108.0, 162.0), d=14.0),
+                 bath=dict(z=(-230.0, -170.0), ys=(130.0, 155.0), d=12.0, caddy=dict(z=(-202.0, -180.0), t=1.6)),
+                 src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
+WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0, 180.0), sd=12.0),
+               rad=dict(z=(-255.0, -200.0), y=110.0, d=12.0, t=2.0, basket=dict(y=(90.0, 108.0), d=20.0, z=(-248.0, -208.0))),
+               src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
 # flight's top and the wall ahead; the gallery stepped with the stairs (centres 150 over the nosings); the prints on the bathroom's wall
 # over the stairwell, at eye level from the landing. Sizes from the listings (fit.SOURCES landingpieces).
-LANDING_OPTS = dict(mirror=dict(w=40.0, h=150.0, t=3.0, y=40.0, z=(209.0, 249.0)),          # IKEA NISSEDAL 40 x 150, its foot 40 up
+LANDING_OPTS = dict(mirror=dict(w=65.0, h=150.0, t=3.0, y=40.0, z=(196.5, 261.5)),          # 18 Dec, "bigger upstairs mirror": NISSEDAL 65 x 150, the wall's width, its foot 40 up
+                    tall=dict(w=78.0, h=196.0, t=3.0, y=25.0, z=(183.5, 261.5)),                    # HOVET 78 x 196, 25 up, past the top step (the treads under it at 0..6)
                     pegs=dict(y=160.0, n=5, shelf=dict(y=200.0, d=15.0, t=2.0), x=(390.0, 460.0)),   # a Shaker peg rail, a shelf over it
                     ahead_print=dict(w=50.0, h=70.0, y=(110.0, 180.0)),                           # RÖDALM 50 x 70 on the wall ahead
-                    gallery=dict(w=30.0, h=40.0, z=(55.0, 95.0, 135.0, 175.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
-                    ledges=dict(l=55.0, d=12.0, z=(50.0, 112.0, 174.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
+                    gallery=dict(w=30.0, h=40.0, z=(45.0, 85.0, 125.0, 165.0), over=150.0),       # RÖDALM 30 x 40, four, with the rake
+                    ledges=dict(l=55.0, d=12.0, z=(38.0, 96.0, 154.0), y=125.0),                # MOSSLANDA 55, stepped, 125 over the nosing
                     well_big=dict(w=50.0, h=70.0, y=(115.0, 185.0)),                              # over the stairwell, from the landing's floor
                     well_three=dict(w=21.0, h=30.0, gap=6.0, y=(135.0, 165.0)),
+                    # N481 (the client, 18 Dec 2026: "a shelf that can go above all the upstairs 3 doors together ... various beer and pale ale
+                    # bottles from UK"): on the landing face (x 282.7) over bedroom 2's, the airing cupboard's and bedroom 1's doors, edge to edge
+                    # (FIT_DOORS), its top 210 (the doors' frames end about 205; the ceiling is 235, a 330 ml bottle 22), 14 deep (the passage is 99)
+                    beer=dict(x=282.7, z=(-33.0, 260.0), y=211.5, d=14.0, t=3.5, pitch=8.2),   # 18 Dec: the whole wall, bathroom frame to office frame, floating over the doors' caps (207.5)
                     src="client (17 Dec 2026: a long mirror at the top of the stairs, the landing and stair walls designed) + ikea.com (NISSEDAL, RÖDALM, MOSSLANDA)")
+# N482 (the client, 18 Dec 2026: "a small projector pull down screen for the bedroom 1 that would go infront of any shelves etc opposite the
+# bed and the projector would be somewhere above the bed"): options only. The screen on the wall facing the bed's foot (x 251, MASTER bed x 0-199,
+# the shelves option 20 deep there), its case 24 off the wall so it hangs in front of them; 150 wide, 84 of fabric (16:9, a 68" diagonal) and an 8
+# black drop (E: a manual wall or ceiling pull-down, the listings' 70-84" sizes). The projector over the bed's head, its lens facing the screen:
+# on a 30 deep shelf on the head wall (throw ~2.0 m, 1.3:1) or hung 50 off the head wall on a drop (throw 1.8 m, 1.2:1), centred on the bed.
+# N483 (the client, 18 Dec 2026: "more custom furniture and storage ... fit my room shapes and small spaces, space to walk and radiators"; for
+# bedroom 1): wall-hung only, nothing on the floor, so the walking space stays. On the head wall (x 0): a shelf over each bedside (their z,
+# BED1 bedsides 203-243 and 409-449), 18 deep at 128 (clear of the bedsides' 74 and the lamps), or a high shelf for bags and boxes in the
+# gap by the wardrobes (z 146-200, 175 up, 18 deep: head height clear). No radiator is on that wall (E, as the plan).
+BED1_SMALL = dict(over_sides=dict(z=((203.5, 243.5), (409.5, 449.5)), y=128.0, d=18.0, t=2.5), high=dict(z=(152.0, 200.0), y=175.0, d=18.0, t=2.5),
+                  src="client (18 Dec 2026: small-space storage, room to walk) + E")
+PROJ_OPTS = dict(screen=dict(x=227.0, z=(261.0, 411.0), top=231.8, w=84.0, drop=8.0, case_r=3.2),
+                 proj=dict(w=24.0, d=20.0, h=10.0), shelf=dict(x=0.0, y=214.0, d=30.0, t=2.5, z=(299.0, 354.0)), hang=dict(x=40.0, y=222.8, drop=0.0),
+                 src="client (18 Dec 2026: a pull-down screen and a projector over the bed) + E (a 68-inch 16:9 pull-down, a pocket projector's size)")
+# N509 (the client, 18 Dec 2026: "i cant get it slightly to the left and flush with the ceiling"): the screen 10 to the left as you face it
+# (house z up: the viewer mirrors x), its case's top at the ceiling (235 - its 3.2 radius); the hung projector up against its ceiling plate
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
 
@@ -754,7 +811,10 @@ GARAGE = dict(desk=dict(len=223.0, ret=100.0, d=60.0, h=74.0, t=2.5, z0=46.0, sr
 # runs along x or z; each a Measure row (house/measure.py)
 RADIATORS = dict(master=dict(axis="x", x=(62.5, 182.5), y=(10.0, 70.0)),     # 17 Dec, the client: "under the window"; their photos the same day:
                  # a 1200 × 600 panel (E, standard), centred under the window, about 17 short of the reveal each side
-                 bed2=dict(axis="z", z=(-110.0, -40.0), y=(15.0, 65.0)),      # the landing's wall, between the desk's return and the door
+                 # 18 Dec 2026, the client: "that radiator goes next to the bed on the wall between bedroom 1 and 2": off the landing's wall (clear of
+                 # bedroom 2's door), on the shared wall z 79.5 past the chair-bed (ends x 180) and the slat panels (end x 200), the plan's
+                 # 51-off-the-wall bed option too (ends x 195); 60 wide (E)
+                 bed2=dict(axis="x", x=(201.0, 261.0), y=(15.0, 65.0)),
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),

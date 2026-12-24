@@ -14,25 +14,29 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Where we stopped (16 Dec 2026, V5.65, usage ran out)
-Main is at V5.65; PR 477 (faster deploys) merged. Rules from Emma this round: every wall, ceiling and floor stays customisable;
-light soft and natural, the same through doorways; parallel threads, rebase first, never undo another thread's fix; merge each PR to
-`main` as soon as it's ready, without asking and without waiting for CI. Her "office" is bedroom 3.
+## Next team: start here (18 Dec 2026, V6.07)
+Emma's standing rules: the address is never written; every wall, ceiling and floor stays customisable; light soft and natural, the same
+through doorways; few parallel threads (3 to 5), plan rows written first, push early and often (she is near her weekly limit); merge each
+green PR to `main` when ready. Versions are V6.xx (N423). Her "office" is bedroom 3. Options stay options; the plan stays as it is.
 
-Shipped today: V5.53 (PR 477), test prices (PR 487), V5.55 handles and vinyl wrap (PR 484, N398), V5.56 cooking options and the fridge in
-the larder (PR 483, N395/N396), V5.57 breakfast bar replacements and boiler covers (PR 485, N396/N397), V5.58 sofa bed stools (PR 488,
-N400), V5.59 living room basket and over-door shelf off by default (PR 489), V5.60 bifold knob flicker (PR 490), V5.61 top floor landing
-ceiling, hatch and fanlights (PR 491), V5.62 bedroom 3 window 1.23 m wide, sill 80 cm a guess, book tower option gone (PR 493), V5.63
-bathroom black column radiator (PR 492, N401), V5.64 bathroom window to the right wall (PR 496, N402), V5.65 bedroom 1's Designs card (PR 494, N410). Section 43 (kitchen) is done.
+Done to V6.07: the kitchen, bedrooms 1 and 2's Designs cards, the office's PCs, mini fridge, fold-down table, drag a piece into place,
+draggable menus (N481/N422, one copy: `26_drag_menus.js`), the grey corner sofa bed, radiators, the bathroom, the landing and stair walls,
+wall storage ideas, the office's small-space storage (N485), garden 1750 long, bin doors plain wood. `docs/HISTORY.md` has each line.
 
-Open PRs to finish (each has its row; rebase on `main`, finish, merge): PR 497 (N405, N406: bedroom 3's two gaming PCs under the desk, a
-slim mini fridge between the desks as options, the 80 × 60 folding table on industrial folding brackets, windows kept visible); PR 495
-(N403: hold a piece and drag it into place, instead of the number menu); PR 465 (N381, older: the office bifold knob and the folding table; check against PR 497 before merging, one of them
-may be superseded). Not started: N411, bedroom 2 (REAL_PLAN section 48).
+**0. Done: section 71 (easier to use) and section 79 (every change for a room in one place: Designs = things, Walls and Floor = surfaces, Lights = light).** New ways to add or swap go in the room's Designs card (`designsAll` in `25_dock.js`), never a new button elsewhere. The living room keeps its own panels (its Room panel is its one place).
 
-Waiting on Emma: a screenshot of the living room's ceiling strip light, the one she says is missing (the spot bars and the red lamp checked fine; maybe the media wall's upright strips, dimmed today); the garden's length (Measure row "The
-garden's length to the far fence"); the bin cupboard doors, flat, panelled or tongue-and-groove; bathroom radiator photos (width 42 is a
-guess); a tape measure on the fridge's gap (about 55 cm, a 60 cm housing needs it) and the hob cut-out (56 cm against a 50 cm unit).
+**1. Open PRs, owners to merge main in and ship:** PR 499 (N270 bake the living room), PR 500 (N490 bathroom radiator raised), PR 503
+(N413 larder, doors shut until tapped). Each conflicts with main in REAL_PLAN/STATE/`model.py`/`20_4_house_build.js`: keep main's side
+and add yours. PR 510 (N418 hall light bar) if still open.
+
+**2. Open rows in `docs/REAL_PLAN.md`:** the UI batches N491 to N501 (dock tells the truth, one Undo and menu, loading message, keys and
+reach, panels by their button, camera framing, phone sheet heights, every spot on the phone card, swatches that show the thing, Designs
+vs Ideas, Plan takes you there); N424 merge same-material meshes on the landing to cut draws (rtx limit now 256); N416/N417 main's checks.
+
+**3. Parked by Emma (don't start):** N228, N229, N234, N235, N245, N256, N258, N260, N262, N265, N267, N270 (until its PR), N275, N340 to N344.
+
+**4. Waiting on Emma** (ask once): bathroom radiator photos (width 42 a guess); the fridge gap (about 55) and hob cut-out (56 against 50)
+on the tape; the rest of Measure's guesses (`docs/STATE.md` "Open with the client" item 6). Sizes stay estimates until she measures.
 
 ## How the work runs
 - Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.

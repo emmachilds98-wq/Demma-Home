@@ -100,8 +100,8 @@ sides = [s_ for s_ in MA["bedsides"] if s_[1] <= bd["z"][0] or s_[0] >= bd["z"][
 check("master: a bedside each side of the bed", len(sides) == 2 and MA["bedsides"][0][1] <= bd["z"][0] and MA["bedsides"][1][0] >= bd["z"][1],
       f"bed z {bd['z'][0]:.0f}–{bd['z'][1]:.0f}, bedsides {', '.join(f'{a_:.0f}–{b_:.0f}' for a_, b_ in MA['bedsides'])}")
 mw = next(p_ for p_ in D.OPENINGS if p_["id"] == "master_window")
-check("master: the chest under the window, below its sill", mw["x"][0] <= MA["chest"]["x"][0] and MA["chest"]["x"][1] <= mw["x"][1] and MA["chest"]["h"] < mw["sill"],
-      f"chest x {MA['chest']['x'][0]:.0f}–{MA['chest']['x'][1]:.0f}, {MA['chest']['h']:.0f} high; the window x {mw['x'][0]:.0f}–{mw['x'][1]:.0f}, sill {mw['sill']:.0f}")
+check("master: the chest beside the radiator (N511), clear of it", MA["chest"]["x"][1] <= D.RADIATORS["master"]["x"][0] - 4,
+      f"chest x {MA['chest']['x'][0]:.0f}–{MA['chest']['x'][1]:.0f}, the radiator from x {D.RADIATORS['master']['x'][0]:.0f}")
 mz0 = next(r["z0"] for r in Mo.rooms("first") if r["id"] == "master"); wf = mz0 + MA["wardrobes"]["d"]
 inway = [n for n, z in (("a bedside", MA["bedsides"][0][0]), ("the bed", bd["z"][0])) if z < wf + 60]
 check("master: 60 clear in front of the wardrobes (client: nothing blocks them)", not inway, ", ".join(inway) or f"the fronts at z {wf:.0f}, the nearest piece from {min(MA['bedsides'][0][0], bd['z'][0]):.0f}")
@@ -148,7 +148,7 @@ endg = L_["z1"] - (dd["master_door"]["b"] + AR_)
 # it, straight after bedroom 2's; the wall from it to the master's door plain (v81's frames meeting no longer holds)
 wf_ = next(r for r in Mo.rooms("first") if r["id"] == "master")["z0"] + D.MASTER["wardrobes"]["d"]
 check("landing: bedroom 2's door in the corner, the boiler cupboard's straight after it and within the cupboard, about 40 to the end (client)",
-      gaps[0] <= 5.5 and 0 <= gaps[1] < 1 and gaps[2] >= 0 and air_["z0"] <= dd["airing_door"]["a"] and dd["airing_door"]["b"] <= air_["z1"]
+      gaps[0] <= 1 and 0 <= gaps[1] < 1 and gaps[2] >= 0 and air_["z0"] <= dd["airing_door"]["a"] and dd["airing_door"]["b"] <= air_["z1"]
       and abs(air_["z1"] + D.AIRING["wall_master"] - wf_ - D.AIRING["into_master"]) < 1 and 25 <= endg <= 50,   # out past the wardrobes' front
       f"gaps {', '.join(f'{g:.0f}' for g in gaps)}, the cupboard {air_['z1'] - air_['z0']:.0f}, {D.AIRING['into_master']:.1f} past the wardrobes' front, {endg:.0f} to the corridor's end")
 sw_ = D.SWITCHES_AT[("master_door", "landing")] + 4.25
@@ -226,6 +226,18 @@ b2 = next(r for r in Mo.rooms("first") if r["id"] == "bed2"); dr2 = next(d_ for 
 dw = dr2["b"] - dr2["a"] - 4; spare = (b2["x1"] - b2["x0"]) - Mu["double_bed"]["l"] - dw
 check("music room: a double bed in front of the door, the door fully open (client)", spare >= 0,
       f"the bed {Mu['double_bed']['l']:.0f} + the door's swing {dw:.0f} in {b2['x1'] - b2['x0']:.0f}: {spare:.0f} spare")
+# N485: the office's storage options keep the walk, the bifold's fold, the folding table's drop and the radiator clear
+O5, P5 = D.OFFICE, D.OFFICE_OPTS; L5 = P5["low"]; d5 = next(q for q in Mo.doors("first") if q["id"] == "bed3_door")
+face5 = L5["x"] + L5["d"] + 0.5                                            # the top's lip (push-to-open doors, no handles)
+walk5 = O5["chair"][0] - P5["chair_back"] - face5
+fold5 = d5["line"] + 6 + (d5["b"] - d5["a"] - 4) / 2
+check("office designs: low units leave the walk behind the chairs, clear of the bifold, the table and the radiator",
+      walk5 >= P5["walk"] and min(z for z, _ in L5["z"]) >= fold5 and all(b <= O5["flip"]["z"][0] or a >= O5["flip"]["z"][1] for a, b in L5["z"])
+      and face5 < O5["radiator"]["x"][0] - 10,
+      f"{walk5:.0f} to walk, from z {min(z for z, _ in L5['z']):.0f} (the fold to {fold5:.0f}), the radiator from x {O5['radiator']['x'][0]:.0f}")
+check("office designs: the shelf and cupboard over the door clear its frame and the ceiling",
+      P5["over"]["y"] - P5["over"]["t"] >= D.DOOR_H + 6.8 and P5["cup"]["y"][0] >= D.DOOR_H + 6.8 and P5["cup"]["y"][1] <= Mo.CEIL - 2,
+      f"from {min(P5['over']['y'] - P5['over']['t'], P5['cup']['y'][0]):.1f} up, the frame's top {D.DOOR_H + 6.8:.1f}")
 # N450: bedroom 2's designs: her leather bed by the door clear of the door's swing; the Kallax drawers clear of the moved amp; the shelf
 # and cupboard over the door clear of its frame and under the ceiling
 Q2 = D.BED2_OPTS; sw = 270.0 - (dr2["b"] - dr2["a"] - 4) - 3            # the swing reaches x 195 (clear swing above)
@@ -443,6 +455,38 @@ for _n, _ok, _note in _PL.checks():
 import bespoke as _BS
 for _n, _ok, _note in _BS.checks():
     check(_n, _ok, _note)
+
+# N510 (the client, 18 Dec 2026: "improve the existing ones to stop clashes"): every Designs choice (`kopt.*`) clear of the room's own
+# pieces (radiators, panels, beds, doors' insides) and of the other slots' choices it can be shown with. The kitchen's choices swap pieces
+# out by their own rule (22_kitchen.js kitHidden), so it and the larder are left to their own checks.
+import re as _re
+_res = Mo.build(); _bx = {}
+for _o in _res.values():
+    for _m, _L in _o.boxes.items():
+        for _b, _t in zip(_L, _o.bt[_m]):
+            if _t >= 0:
+                _bx.setdefault(_o.tags[_t], []).append(_b)
+_js = (ROOT.parent / "media-wall/src/room3d/22_kitopts.js").read_text()
+_slot = {}
+for _g in _re.finditer(r"\n  (\d+): \{(.*?)\]\] \}", _js, _re.S):
+    for _i in _re.findall(r'"([a-z0-9_]+(?:\.[a-z0-9_]+)+)"', _g.group(2)):
+        _slot.setdefault(_i, set()).add(int(_g.group(1)))
+_skip = _re.compile(r"tiles|threshold|skirt|light\.|pull\.|socket|switch|blind|curtain|rug|\.mat$|window|_door$")
+_cl = []
+for _k in (i for i in _bx if i.startswith("kopt.")):
+    _r = Mo.ITEMS[_k]["room"]
+    if _r in ("kitchen", "lower_store"):
+        continue
+    for _j, _B in _bx.items():
+        if _j <= _k and _j.startswith("kopt.") or _j == _k or _skip.search(_j) or Mo.ITEMS.get(_j, {}).get("room") != _r:
+            continue
+        if _slot.get(_j, set()) & _slot.get(_k, set()):
+            continue                                                       # the same slot: never shown together
+        if any(all(min(a[q + 3], b[q + 3]) - max(a[q], b[q]) > 0.5 for q in range(3)) for a in _bx[_k] for b in _B):
+            _cl.append(f"{_k} × {_j}")
+_ok_cl = {"kopt.bed1.window.seat × master.radiator"}                       # the cover goes round it, its valve inside
+check("designs: every choice clear of its room's pieces and the other slots' choices (N510)", not set(_cl) - _ok_cl,
+      "; ".join(sorted(set(_cl) - _ok_cl)) or f"{sum(1 for i in _bx if i.startswith('kopt.'))} choices")
 
 w = max(len(r[1]) for r in rows)
 for st_, n, note in rows:

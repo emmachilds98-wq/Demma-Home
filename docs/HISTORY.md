@@ -114,4 +114,51 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V5.103** (18 Dec 2026): The WC's pipe box in the back left corner, as the living room's
 - **V5.104** (18 Dec 2026): The kitchen's Designs: a 50 cm electric cooker (no gas needed); with your raised oven, the hob as induction or gas in the gap or induction beside it; extractor hoods over the cooker
 - **V6** (18 Dec 2026): Version 6: the garden a bit shorter, the bin cupboard doors plain wood with a metal handle, the landing's draws limit
-- **V6.01** (18 Dec 2026): The bathroom radiator is raised, its top just under the mirror's top.
+- **V6.01** (18 Dec 2026): Handover: where we stopped at V6.00, parked rows and her answers closed
+- **V6.02** (18 Dec 2026): the landing's door frames no longer overlap and bedroom 2's switch sits on the trim
+- **V6.03** (18 Dec 2026): a beer shelf over the three landing doors, a pull-down projector screen and projector options, and shelves by the bed in bedroom 1
+- **V6.04** (18 Dec 2026): Menus drag out of the way
+- **V6.05** (18 Dec 2026): the hall's light bar can aim up, down or at either side
+- **V6.06** (18 Dec 2026): storage for the office's small spaces: low cupboards or open shelves under the cubes and a shelf or cupboard over the door, the walk and the radiator kept clear
+- **V6.07** (18 Dec 2026): A plan to make the app easier to use on phone and computer
+- **V6.08** (18 Dec 2026): larder and cupboard: doors shut until tapped, oak-nosed shelves and a warm strip
+- **V6.09** (18 Dec 2026): The open button on the dock is plain to see
+- **V6.10** (18 Dec 2026): Handover rewritten for V6.07
+- **V6.11** (18 Dec 2026): One Undo, and Share and Settings under the ⋯ menu
+- **V6.12** (18 Dec 2026): A slow start says it's getting the house ready
+- **V6.13** (18 Dec 2026): Keys 1 to 5 open the dock's buttons, bigger top buttons on a phone
+- **V6.14** (18 Dec 2026): On a computer the panels open by the dock and the top buttons stay put
+- **V6.15** (18 Dec 2026): On a computer a room's cards stand by the dock, so what they change stays in view
+- **V6.16** (18 Dec 2026): On a phone a card drops low after a pick so you see the change
+- **V6.17** (18 Dec 2026): On a phone a room's Designs card shows every spot
+- **V6.18** (18 Dec 2026): The Designs choices show what they are
+- **V6.19** (18 Dec 2026): A room's card says what Designs and Ideas are
+- **V6.20** (18 Dec 2026): From Plan, a room's row takes you there with its card by the dock
+- **V6.21** (18 Dec 2026): A phone's pick drops the sheet low; a computer's Undo · Redo beside the dock
+- **V6.22** (18 Dec 2026): The phone's first-visit budget 7 MB, every photo kept
+- **V6.23** (18 Dec 2026): The checks press the floating Undo
+- **V6.24** (18 Dec 2026): A finer finish for the floating UI
+- **V6.25** (18 Dec 2026): Fewer draws: the back-bar's bottles as one
+- **V6.26** (18 Dec 2026): Drag any piece with the mouse
+- **V6.27** (18 Dec 2026): Designs cards easier to read, swatch names by word, phone tips under the pills
+- **V6.28** (18 Dec 2026): Slimmer, clearer menus
+- **V6.29** (18 Dec 2026): Move or resize from Edit, with handles
+- **V6.30** (18 Dec 2026): Bedroom 1's projector screen moves, flush with the ceiling
+- **V6.31** (18 Dec 2026): The landing: the beer shelf runs the whole wall with real-looking bottles and no brackets over the door frames; a bigger mirror (65 × 150, or 78 × 196 floor to ceiling); display boxes
+- **V6.32** (18 Dec 2026): storage and display without clashes in every room, and the bathroom's and WC's designs
+- **V6.33** (18 Dec 2026): bedroom 1 under the window: a slim chest beside the radiator, and a radiator cover or deep sill over it
+- **V6.34** (18 Dec 2026): Bathroom corner: bedroom 2's door now starts right at the bathroom wall, no stub or floating switch
+- **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
+- **V6.35** (18 Dec 2026): Bedroom 1's projector screen pulls down and rolls up from its card
+- **V6.36** (18 Dec 2026): Your plans: save and name your whole build plan, tap to switch between them
+- **V6.37** (18 Dec 2026): Designs and Ideas in one place
+- **V6.38** (18 Dec 2026): The stairwell one shade from both ends: no bright square on the stair wall, the left wall no longer changes colour as you walk up
+- **V6.39** (18 Dec 2026): Every change for a room in one place: its Designs card
+- **V6.40** (18 Dec 2026): The site check follows Designs (main green again)
+- **V6.40** (18 Dec 2026): The site check follows Designs (main green again)
+- **V6.41** (18 Dec 2026): Mirror glass is a soft room reflection, not a grey ramp
+- **V6.42** (18 Dec 2026): Bathroom: the wall behind the bath and the wall by the sink tiled to the ceiling
+- **V6.43** (18 Dec 2026): Bedroom 2's door: the cupboard wall on the frame, one switch inside right of it
+- **V6.44** (18 Dec 2026): Bedroom 2's radiator next to the bed, off the landing wall
+- **V6.45** (18 Dec 2026): The air vent boxing a plain rectangle, one run through bedroom 2 and the bathroom
+- **V6.46** (18 Dec 2026): Bathroom: the pull cord is on the left of the door as you walk in

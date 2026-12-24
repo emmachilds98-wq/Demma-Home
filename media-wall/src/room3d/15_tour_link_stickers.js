@@ -270,6 +270,7 @@ function placeStickers() {
   }
 }
 function placePop(el) {
+  if (menuPut(pop)) return;   // N485
   const sw = stage.clientWidth, x = parseFloat(el.style.left), y = parseFloat(el.style.top), pw = 290;
   const left = Math.max(12, Math.min(sw - pw - 12, x - pw / 2));
   pop.style.left = left + "px"; pop.style.top = (y + 30) + "px"; pop.style.setProperty("--ax", (x - left) + "px");

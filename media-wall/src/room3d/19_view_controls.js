@@ -248,5 +248,7 @@ function backdrop() {   // each frame, before it's drawn (01_renderer.js draw): 
 const MORE = qs("#r3d-more"), moreOpen = on => { MORE.closest(".r3d-mini").classList.toggle("more", on); MORE.setAttribute("aria-expanded", String(on)); };
 if (MORE) { MORE.addEventListener("click", () => moreOpen(MORE.getAttribute("aria-expanded") !== "true"));
   qs("#r3d-menu")?.addEventListener("click", e => { if (e.target.closest("button")) setTimeout(() => moreOpen(false)); });
+  qs("#r3d-menu")?.addEventListener("click", e => { const b = e.target.closest("[data-mset]"); if (!b) return;   // N492: the gear's Share and Settings, from ⋯
+    if (b.dataset.mset === "share") qs("#r3d-link")?.click(); else window.DemmaTools?.open("settings"); });
   document.addEventListener("pointerdown", e => { if (MORE.getAttribute("aria-expanded") === "true" && !e.target.closest(".r3d-mini")) moreOpen(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && MORE.getAttribute("aria-expanded") === "true") moreOpen(false); }); }

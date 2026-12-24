@@ -109,7 +109,7 @@ def ideas():
         what="two oak shelves on through-tenoned brackets over bedroom 2's and the boiler cupboard's doors: paperbacks and game cases, 1.6 m",
         where="the landing, over the doors", src=f"{MADE}; the media wall's wedged tenons",
         parts=[dict(cat="st_tenshelf", box=[la["x0"], sy, z0, la["x0"] + 20.0, y1 + M.CEIL - 0.5, z0 + 80.0], back="x0")
-               for z0 in (b2["a"] - 7.0, b2["a"] + 73.0)])
+               for z0 in (max(la["z0"] + 1.3, b2["a"] - 7.0), max(la["z0"] + 1.3, b2["a"] - 7.0) + 80.0)])   # 18 Dec: clear of the bathroom's corner
     lt = _room("landing_top")
     gl = max(0.3, (0.51 * 0.76 + 2 * 0.51 * 0.09))                        # its front and two shelves (m², the 0.3 the least charged)
     add(id="glasscase", room="landing", n="A lit glass case", ref=["snowdonoak", "glasscut", "wickesply", "cablight"],
@@ -331,8 +331,7 @@ def _new_spots():
        ["records", "books", "boxes", "display"])
     # ------------------------------------------------ the master bedroom
     ms, m1 = _room("master"), _room("master_1")
-    sp("master_corner", "master", "The corner past the bedside", "floor", [ms["x0"] + 2, y1, 453.0, 47.0, y1 + 200, ms["z1"] - 20], "x0",
-       ["laundry", "plants", "lamp", "books", "display"])
+    # N511: the corner past the bedside now holds the slim chest
     sp("master_bywindow", "master", "Past the bed's foot, by the window", "floor", [m1["x1"] - 37, y1, 410.0, m1["x1"] - 2, y1 + 200, 452.0], "x1",
        ["books", "display", "boxes", "shoes", "chest"])
     # ------------------------------------------------ bedroom 3, the office

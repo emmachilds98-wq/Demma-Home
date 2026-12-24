@@ -82,7 +82,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-act .acts button.sm { flex: 1 1 calc(33.3% - 6px); }
 .r3d-act .acts button.q { flex: 0 0 48px; padding: 0; font-size: var(--fs-xl); }
 .r3d-actsep { flex: 1 1 100%; margin: 6px 0 -2px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--mut); }
-.r3d-act.above::before { top: auto; bottom: -7px; }
+.r3d-act.above::before { top: auto; bottom: -7px; } .r3d-act.docked::before { display: none; }
 .r3d-act.beside::before { top: var(--ay, 50%); left: auto; right: -7px; transform: translateY(-50%) rotate(45deg); }   /* V3.88 (N146): beside the piece, its arrow at it */
 .r3d-act.beside.onright::before { right: auto; left: -7px; }
 .r3d-act .grab { display: none; }
@@ -103,6 +103,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-fintray .sw { flex: 0 0 auto; display: grid; justify-items: center; gap: 3px; width: 58px; padding: 0; border: 0; background: none; font: 500 11px Figtree, system-ui, sans-serif; color: #2a2723; cursor: pointer; }
 .r3d-fintray .sw i, .r3d-fintray .sw.any input { width: 40px; height: 40px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); display: block; }
 .r3d-fintray .sw[aria-pressed="true"] i { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2a2723; }
+.r3d-fintray .sw i:has(.ms) { display: grid; place-items: center; } .r3d-fintray .sw i .ms { font-size: 21px; color: rgba(30,26,22,.62); }   /* N499 */
 .r3d-fintray .sw span { max-width: 58px; text-align: center; line-height: 1.15; overflow-wrap: anywhere; }
 .r3d-fintray .sw.any input { padding: 0; border: 0; -webkit-appearance: none; appearance: none; background: conic-gradient(#e66, #ee6, #6e6, #6ee, #66e, #e6e, #e66); cursor: pointer; }
 .r3d-fintray .sw.pic i { display: grid; place-items: center; background: #efe7d8; } .r3d-fintray .sw.pic input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -129,7 +130,8 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-bub { display: grid; justify-items: center; gap: 2px; width: 58px; padding: 0; border: 0; background: none; color: var(--ink); font: 600 11.5px Figtree, system-ui, sans-serif; cursor: pointer; }
 .r3d-bub i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: oklch(0.92 0.06 var(--h)); color: var(--ink); transition: transform .3s var(--spring), background .2s; font-style: normal; }
 .r3d-bub:hover i { transform: translateY(-3px) scale(1.06); }
-.r3d-bub[aria-selected=true] i, .r3d-bub[aria-pressed=true] i { background: oklch(0.8 0.11 var(--h)); }
+.r3d-bub[aria-selected=true] i, .r3d-bub[aria-pressed=true] i, .r3d-bub.on i { background: oklch(0.8 0.11 var(--h)); box-shadow: 0 0 0 2.5px var(--ink); }   /* N491: the open one, plain to see */
+.r3d-bub[aria-selected=true], .r3d-bub[aria-pressed=true], .r3d-bub.on { font-weight: 800; }
 .r3d-panel { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(430px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 140px));
   display: flex; flex-direction: column; overflow: hidden; background: var(--cream); color: var(--ink); border-radius: var(--r-xl); box-shadow: var(--shade); z-index: var(--z-dock); }
 .r3d-panel[hidden] { display: none; }
@@ -225,8 +227,13 @@ details.r3d-more[open] > summary::before { content: "– "; }
 .r3d-sel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .r3d-size { font-size: var(--fs-s); color: var(--mut); font-variant-numeric: tabular-nums; }
 .r3d.editing canvas { cursor: pointer; }
+@media (min-width: 900px) {   /* N485: a menu drags by its top (26_drag_menus.js) */
+  #r3d-panel .r3d-dpanel > h2, #r3d-act-h, #r3d-act .st, #r3d-pop-h { cursor: grab; touch-action: none; }
+  .r3d-pop.pinned::before { display: none; }
+}
+body.r3d-dragging, body.r3d-dragging * { cursor: grabbing !important; user-select: none; }
 @media (min-width: 900px) {
-  .r3d-panel { left: auto; right: 16px; top: 16px; bottom: auto; transform: none; width: min(420px, 38vw); max-height: calc(100dvh - 200px); }   /* V3.27: as tall as it needs */
+  .r3d-panel { left: auto; right: 16px; top: auto; bottom: 96px; transform: none; width: min(420px, 38vw); max-height: calc(100dvh - 250px); }   /* N495: by the dock that opened it, under the view's pills (they no longer move) */
 }
 @media (max-width: 899px) {
   .r3d-dock { left: 8px; right: 8px; transform: none; bottom: max(8px, env(safe-area-inset-bottom)); justify-content: center; padding: 6px 4px 4px; border-radius: var(--r-xl); }
@@ -385,6 +392,8 @@ body.bare .r3d .r3d-mini .r3d-minib.r3d-bare { background: var(--ink); color: #f
 .r3d .r3d-mini > .r3d-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 2; flex-direction: column; gap: 2px; min-width: 210px;
   padding: 6px; border-radius: 20px; background: var(--surface); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
 .r3d .r3d-mini.more > .r3d-menu { display: flex; }
+.r3d-mgrp.r3d-mset { border-bottom: 0; margin: 2px 0 0; padding: 4px 0 0; border-top: 1px solid rgba(0,0,0,.08); }
+.r3d-gear { display: none !important; }   /* N492: one menu: Share and Settings are the last rows of ⋯ */
 .r3d-mgrp { display: flex; flex-direction: column; gap: 2px; padding-bottom: 4px; margin-bottom: 2px; border-bottom: 1px solid rgba(0,0,0,.08); } .r3d-mgrp[hidden] { display: none; }
 body:not(.bare) .r3d .r3d-mini .r3d-menu button, body:not(.bare) .r3d .r3d-mini .r3d-menu .r3d-minib.r3d-bare { display: flex; align-items: center; justify-content: flex-start; gap: 10px; width: 100%; height: auto; min-height: 42px;
   padding: 0 14px 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--ink); font: 600 14px Figtree, system-ui, sans-serif; text-align: left; cursor: pointer; box-shadow: none; transform: none; }
@@ -403,9 +412,8 @@ body.hv:not(.hroom) .r3d-mini > #r3d-home { display: none; }   /* the house: Out
 .r3d .r3d-mini .r3d-minib .ms { font-size: var(--fs-xl); }
 .r3d.nogl .r3d-mini, .r3d.editing .r3d-mini { display: none; }
 .r3d.touring .r3d-mini { visibility: hidden; }
-@media (min-width: 900px) { .r3d.tools-open .r3d-mini { right: calc(min(420px, 38vw) + 32px); max-width: calc(100vw - min(420px, 38vw) - 48px); } }
 @media (max-width: 899px) { .r3d-mini { top: max(64px, calc(env(safe-area-inset-top) + 52px)); right: 12px; }
-  .r3d .r3d-mini .r3d-minib { width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; }
+  .r3d .r3d-mini .r3d-minib { width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; }   /* N494: 44 px, a finger's size */
   .r3d .r3d-mini .r3d-minib .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 /* V1.2, the client: "too many lists and menus": on a phone the floors and a floor's rooms are one row each, sliding sideways, not blocks */
 /* V1.32 (U7): the walk's stick on a phone */
@@ -492,7 +500,6 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 /* N293: on a phone the view pills fill the top row (N285), so Back to my plan sits under them, not behind them */
 @media (max-width: 899px) { .r3d-back { top: max(124px, calc(env(safe-area-inset-top) + 112px)); }
   body:has(.r3d-mini > #r3d-hrooms:not([hidden])) .r3d-back { top: max(170px, calc(env(safe-area-inset-top) + 158px)); } }
-@media (min-width: 900px) { .r3d-panel { top: 80px; } }   /* v39: under Plan · Build · Buy */
 .r3d-find .seg { flex-wrap: nowrap; } .r3d-find input { flex: 1; min-width: 0; min-height: 44px; border: 1.5px solid #e1d6c2; border-radius: var(--r-pill); padding: 0 16px; font: 500 16px Figtree, system-ui, sans-serif; background: #fff; color: var(--ink); }
 .r3d-mysc { display: inline-flex; } .r3d-mysc button:first-child { border-radius: var(--r-pill) 0 0 999px !important; } .r3d-myx { border-radius: 0 999px 999px 0 !important; padding: 0 12px !important; }
 .r3d.measuring canvas { cursor: crosshair; }
@@ -521,7 +528,7 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 .r3d-finsc button { text-wrap: balance; }
 .r3d-toast { pointer-events: none; }
 .r3d-keysb { display: none; } @media (hover: hover) and (pointer: fine) { .r3d .r3d-keysb { display: inline-flex; } }   /* N266: the keys, on a computer (N285: in Settings) */
-.r3d-toast.tips { white-space: normal; max-width: min(560px, calc(100vw - 32px)); } .r3d-toast .tip { display: inline-block; margin: 2px 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); }
+.r3d-toast.tips { white-space: normal; max-width: min(560px, calc(100vw - 32px)); } @media (min-width: 900px) { .r3d-toast.tips { top: 124px; } }   /* N495: the first-time tips under the view's pills, not over them */ .r3d-toast .tip { display: inline-block; margin: 2px 4px; padding: 4px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.14); }
 .r3d-toast.act { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 18px; }   /* V3.75: Put back on it */
 .r3d-toast.act[hidden] { display: none; }
 .r3d-toast button, .r3d-theirs button { font: 600 14px Fredoka, system-ui, sans-serif; background: var(--cream); color: var(--ink); border: 0; border-radius: var(--r-pill); padding: 8px 14px; min-height: 44px; cursor: pointer; }
@@ -534,7 +541,8 @@ body:not(.dock-room) .r3d-here { display: none !important; }
 @media (max-width: 599px) { .r3d-theirs { top: 118px; } }
 .r3d-theirs.r3d-hist { top: auto; left: auto; right: 16px; transform: none; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 92px); padding: 6px; }   /* N263: Undo · Redo after a change, over the dock's right end */
 .r3d-hist button:disabled { opacity: .45; cursor: default; }   /* under the floors, clear of the stick and the toasts (at the foot on a phone) */
-@media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist, body:has(.r3d-toast.act:not([hidden])) #r3d-hist { display: none; } }   /* a card open on a phone: its buttons, not Undo over them (the taps check) */
+@media (min-width: 900px) { .r3d-theirs.r3d-hist { right: auto; left: calc(var(--dockr, 70vw) + 12px); bottom: 26px; } }   /* N502: on a computer beside the dock (its right end, set when the pill shows), clear of the cards and panels over it and the peg */
+@media (max-width: 899px) { body:has(#r3d-act:not([hidden])) #r3d-hist, body:has(.r3d-toast.act:not([hidden])) #r3d-hist { top: 128px; bottom: auto; right: 8px; } }   /* N492: a card open on a phone: Undo · Redo move up under the pills (the card no longer has its own Undo) */
 .r3d-nudge { display: inline-flex; gap: 2px; } .r3d-nudge button { min-width: 36px; padding-left: 0; padding-right: 0; }
 .r3d-nudge[hidden] { display: none; }
 @media (pointer: coarse), (max-width: 599px) {   /* N285: a phone by its width too */
@@ -902,9 +910,9 @@ def controls(gallery=""):
                  + "".join(f'<button type="button" class="chip" data-herecard="{k}"><span class="ms" aria-hidden="true">{ic}</span> {t}</button>' for k, t, ic in (
                      ("0", "Walls", "format_paint"), ("4", "Ceiling", "roofing"), ("5", "Floor", "grid_on")))
                  + '</div><span class="caption">Or tap a wall, the ceiling or the floor.</span></div>'
-                 '<div class="grp" id="r3d-finsch"><span class="label">Your looks</span><div class="seg" id="r3d-finschl"></div>'   # N221: colours, floors and furniture
-                 '<div class="seg r3d-find"><input type="text" id="r3d-finschname" placeholder="Our look" aria-label="Name for this look" maxlength="24">'
-                 '<button type="button" class="chip" id="r3d-finschsave">Save this look</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
+                 '<div class="grp" id="r3d-finsch"><span class="label">Your plans</span><div class="seg" id="r3d-finschl"></div>'   # N221: colours, floors and furniture; N541: the whole build plan, named
+                 '<div class="seg r3d-find"><input type="text" id="r3d-finschname" placeholder="Plan A" aria-label="Name for this plan" maxlength="24">'
+                 '<button type="button" class="chip" id="r3d-finschsave">Save this plan</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
                  '<button type="button" data-feature="breast">The breast in Green Smoke</button><button type="button" data-feature="media">The media wall in Green Smoke</button>'
                  '<button type="button" data-feature="none">All one colour</button></div></div>' + decor_main + '<details class="r3d-more r3d-fold"><summary>More: the oak, the floor, cushions, curtains</summary>' + trims + decor_g + '</details>'
                  # the house's ceilings, white or any colour (N265: here in Look, out of View)
@@ -1025,7 +1033,7 @@ def section(gallery=""):
     return f"""<div class="r3d" id="r3d">
   <div class="r3d-stage">
     <!-- V2.97 (N42): the view's buttons first, in the order they read across the top, then the 3D (Tab goes as the eye does) -->
-    <div class="r3d-mini" role="group" aria-label="The view"><div class="r3d-floors r3d-rmode" id="r3d-rmode" role="group" aria-label="How to see the room" hidden><button type="button" data-rmode="stand" aria-pressed="false" title="Stand in it, first person: W S or the wheel walk, ← → turn, drag to look (a stick on a phone)"><span class="ms" aria-hidden="true">accessibility_new</span><span class="t">Be there</span></button><button type="button" data-rmode="above" aria-pressed="false" title="From above, the ceiling off"><span class="ms" aria-hidden="true">map</span><span class="t">Above</span></button></div><div class="r3d-floors" id="r3d-floors" role="group" aria-label="Floors" hidden><button type="button" data-hfloor="all" aria-pressed="true">Outside</button><button type="button" data-hfloor="first" aria-pressed="false">First</button><button type="button" data-hfloor="ground" aria-pressed="false">Ground</button><button type="button" data-hfloor="lower" aria-pressed="false">Lower</button></div><button type="button" class="r3d-minib" id="r3d-home" title="The whole house: pick a floor, then a room (H)"><span class="ms" aria-hidden="true">home</span><span class="t">Whole house</span></button><button type="button" class="r3d-minib" id="r3d-more" aria-expanded="false" aria-controls="r3d-menu" title="More ways to look"><span class="ms" aria-hidden="true">more_horiz</span><span class="t">More</span></button><div class="r3d-menu" id="r3d-menu" role="group" aria-label="More ways to look"><div class="r3d-mgrp" id="r3d-rmode2" hidden><button type="button" data-rmode="in" aria-pressed="true" title="In the room, wide"><span class="ms" aria-hidden="true">visibility</span><span class="t">Wide view</span></button><button type="button" data-rmode="alone" aria-pressed="false" title="The room on its own, the rest of the house away"><span class="ms" aria-hidden="true">deployed_code</span><span class="t">On its own</span></button></div><div class="r3d-mgrp" id="r3d-fview" hidden><button type="button" data-hfview="angle" aria-pressed="true" title="The whole floor from an angle"><span class="ms" aria-hidden="true">view_in_ar</span><span class="t">Angled</span></button><button type="button" data-hfview="top" aria-pressed="false" title="The whole floor from straight above"><span class="ms" aria-hidden="true">map</span><span class="t">Overhead</span></button></div><div class="r3d-mgrp" id="r3d-htogs" hidden><button type="button" class="tog" data-htog="hgarden" aria-pressed="true" title="Your drive, paths, fences and gardens"><span class="ms" aria-hidden="true">yard</span><span class="t">Gardens</span></button><button type="button" class="tog" data-htog="hstreet" aria-pressed="false" title="The neighbours' houses and gardens"><span class="ms" aria-hidden="true">holiday_village</span><span class="t">Next door</span></button></div><button type="button" class="r3d-minib" id="r3d-now" aria-pressed="false" title="As it is now, without your colours and changes (tap again for your plan)"><span class="ms" aria-hidden="true">history</span><span class="t">As it is</span></button><button type="button" class="r3d-minib r3d-bare" id="r3d-pick" aria-pressed="false" title="Hide labels"><span class="ms" aria-hidden="true">label_off</span><span class="t">Hide labels</span></button></div><span class="r3d-break" aria-hidden="true"></span><div class="r3d-floors r3d-hrooms" id="r3d-hrooms" role="group" aria-label="Rooms" hidden></div></div>
+    <div class="r3d-mini" role="group" aria-label="The view"><div class="r3d-floors r3d-rmode" id="r3d-rmode" role="group" aria-label="How to see the room" hidden><button type="button" data-rmode="stand" aria-pressed="false" title="Stand in it, first person: W S or the wheel walk, ← → turn, drag to look (a stick on a phone)"><span class="ms" aria-hidden="true">accessibility_new</span><span class="t">Be there</span></button><button type="button" data-rmode="above" aria-pressed="false" title="From above, the ceiling off"><span class="ms" aria-hidden="true">map</span><span class="t">Above</span></button></div><div class="r3d-floors" id="r3d-floors" role="group" aria-label="Floors" hidden><button type="button" data-hfloor="all" aria-pressed="true">Outside</button><button type="button" data-hfloor="first" aria-pressed="false">First</button><button type="button" data-hfloor="ground" aria-pressed="false">Ground</button><button type="button" data-hfloor="lower" aria-pressed="false">Lower</button></div><button type="button" class="r3d-minib" id="r3d-home" title="The whole house: pick a floor, then a room (H)"><span class="ms" aria-hidden="true">home</span><span class="t">Whole house</span></button><button type="button" class="r3d-minib" id="r3d-more" aria-expanded="false" aria-controls="r3d-menu" title="More ways to look"><span class="ms" aria-hidden="true">more_horiz</span><span class="t">More</span></button><div class="r3d-menu" id="r3d-menu" role="group" aria-label="More ways to look"><div class="r3d-mgrp" id="r3d-rmode2" hidden><button type="button" data-rmode="in" aria-pressed="true" title="In the room, wide"><span class="ms" aria-hidden="true">visibility</span><span class="t">Wide view</span></button><button type="button" data-rmode="alone" aria-pressed="false" title="The room on its own, the rest of the house away"><span class="ms" aria-hidden="true">deployed_code</span><span class="t">On its own</span></button></div><div class="r3d-mgrp" id="r3d-fview" hidden><button type="button" data-hfview="angle" aria-pressed="true" title="The whole floor from an angle"><span class="ms" aria-hidden="true">view_in_ar</span><span class="t">Angled</span></button><button type="button" data-hfview="top" aria-pressed="false" title="The whole floor from straight above"><span class="ms" aria-hidden="true">map</span><span class="t">Overhead</span></button></div><div class="r3d-mgrp" id="r3d-htogs" hidden><button type="button" class="tog" data-htog="hgarden" aria-pressed="true" title="Your drive, paths, fences and gardens"><span class="ms" aria-hidden="true">yard</span><span class="t">Gardens</span></button><button type="button" class="tog" data-htog="hstreet" aria-pressed="false" title="The neighbours' houses and gardens"><span class="ms" aria-hidden="true">holiday_village</span><span class="t">Next door</span></button></div><button type="button" class="r3d-minib" id="r3d-now" aria-pressed="false" title="As it is now, without your colours and changes (tap again for your plan)"><span class="ms" aria-hidden="true">history</span><span class="t">As it is</span></button><button type="button" class="r3d-minib r3d-bare" id="r3d-pick" aria-pressed="false" title="Hide labels"><span class="ms" aria-hidden="true">label_off</span><span class="t">Hide labels</span></button><div class="r3d-mgrp r3d-mset"><button type="button" data-mset="share"><span class="ms" aria-hidden="true">ios_share</span><span class="t">Share</span></button><button type="button" data-mset="settings"><span class="ms" aria-hidden="true">settings</span><span class="t">Settings and help</span></button></div></div><span class="r3d-break" aria-hidden="true"></span><div class="r3d-floors r3d-hrooms" id="r3d-hrooms" role="group" aria-label="Rooms" hidden></div></div>
     <canvas tabindex="0" aria-label="The whole house in 3D: drag to look round, scroll or pinch to zoom"></canvas>
     <img class="r3d-poster" data-art="3d_room" alt="" aria-hidden="true">
     <div class="r3d-msg" id="r3d-msg" role="status">Building the house…</div>
@@ -1052,7 +1060,7 @@ def section(gallery=""):
       <div class="r3d-editbar" id="r3d-editbar" hidden><button type="button" id="r3d-editdone" class="primary">✓ Done</button><button type="button" id="r3d-add">+ Add</button><button type="button" id="r3d-undo" disabled title="Undo (Ctrl+Z)">↶ Undo</button>
         <details class="r3d-editmore"><summary aria-label="More">⋯</summary><div><button type="button" id="r3d-layreset">Reset layout</button></div></details>
         <span class="r3d-hint r3d-hint1" id="r3d-edithint" hidden>Drag a thing to move it, its ⟳ to turn it. Tap a wall to paint it.</span></div>
-      <button type="button" class="r3d-turnh" id="r3d-turnh" hidden aria-label="Turn it: drag round" title="Drag round to turn it (15° steps)"><span class="ms" aria-hidden="true">rotate_right</span></button><span class="r3d-selmeas" id="r3d-selmeas" hidden></span>
+      <button type="button" class="r3d-turnh" id="r3d-turnh" hidden aria-label="Turn it: drag round" title="Drag round to turn it (15° steps)"><span class="ms" aria-hidden="true">rotate_right</span></button><button type="button" class="r3d-turnh" id="r3d-sizew" hidden aria-label="Resize: drag to make it wider or narrower" title="Drag to resize its width"><span class="ms" aria-hidden="true">width</span></button><button type="button" class="r3d-turnh" id="r3d-sizeht" hidden aria-label="Resize: drag to make it taller or lower" title="Drag to resize its height"><span class="ms" aria-hidden="true">height</span></button><span class="r3d-selmeas" id="r3d-selmeas" hidden></span>
       <div class="r3d-addlist" id="r3d-addlist" hidden></div>
       <div class="r3d-sel" id="r3d-sel" hidden><b id="r3d-selname"></b><span class="r3d-size" id="r3d-selsize"></span><button type="button" data-sel="turn" title="A quarter turn; against a wall it stays against it">⟳ Turn</button><button type="button" data-sel="turn45" title="An eighth of a turn">45°</button><button type="button" data-sel="turn15" title="15°; hold Shift for 5°">15°</button><button type="button" data-sel="wall" title="Push it to the nearest wall, its back to the wall">⇥ Back to the wall</button><span class="r3d-nudge" role="group" aria-label="Nudge it 5 cm (Shift: 1 cm)"><button type="button" data-sel="nl" aria-label="Nudge it left">←</button><button type="button" data-sel="nu" aria-label="Nudge it away">↑</button><button type="button" data-sel="nd" aria-label="Nudge it nearer">↓</button><button type="button" data-sel="nr" aria-label="Nudge it right">→</button></span>
         <label>Colour <input type="color" id="r3d-selcol" value="#888888"></label><span id="r3d-swatches" hidden></span>

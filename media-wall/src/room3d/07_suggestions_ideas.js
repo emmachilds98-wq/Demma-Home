@@ -27,10 +27,20 @@ function lazyApply() {
   try { applyState(); } finally { GS.cabSnap = was; if (out) livingFromOutside(); }
 }
 /* a mirror's glass: no live reflection (it would draw the room twice); a soft daylight sheen with two diagonal highlights reads as one */
-const MIRROR_SHEEN = canvasTex(128, 512, (c, w, h) => {
-  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#eef3f4"); gr.addColorStop(0.55, "#cdd8db"); gr.addColorStop(1, "#aab7bb");
-  c.fillStyle = gr; c.fillRect(0, 0, w, h); c.globalAlpha = 0.35; c.fillStyle = "#ffffff";
-  for (const [y, t] of [[90, 60], [230, 26]]) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y - 70); c.lineTo(w, y - 70 + t); c.lineTo(0, y + t); c.fill(); }
+const MIRROR_SHEEN = canvasTex(256, 1024, (c, w, h) => {   // N551: a room's soft reflection, not a grey ramp: warm light up top, a pale window, a darker floor, a vignette, a bevel edge, fine streaks
+  const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#f3efe6"); gr.addColorStop(0.35, "#dfe6e6"); gr.addColorStop(0.7, "#bcc8ca"); gr.addColorStop(1, "#8f9c9f");
+  c.fillStyle = gr; c.fillRect(0, 0, w, h);
+  c.fillStyle = "#fff6e0"; c.globalAlpha = 0.28; c.fillRect(w * 0.08, h * 0.04, w * 0.84, h * 0.1);                       // the ceiling light's warm band
+  c.globalAlpha = 0.22; c.fillStyle = "#ffffff"; c.fillRect(w * 0.12, h * 0.28, w * 0.5, h * 0.3);                        // a pale window
+  c.globalAlpha = 0.3; c.fillStyle = "#cfd8da"; c.fillRect(w * 0.36, h * 0.28, w * 0.03, h * 0.3); c.fillRect(w * 0.12, h * 0.42, w * 0.5, h * 0.025);   // its bars
+  c.globalAlpha = 0.18; c.fillStyle = "#6f5f4c"; c.fillRect(0, h * 0.8, w, h * 0.2);                                     // the floor's warm dark
+  c.globalAlpha = 0.3; c.fillStyle = "#ffffff";
+  for (const [y, t] of [[260, 150], [620, 60]]) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y - 170); c.lineTo(w, y - 170 + t); c.lineTo(0, y + t); c.fill(); }   // two diagonal highlights
+  c.globalAlpha = 0.05; c.fillStyle = "#ffffff";
+  for (let i = 0; i < 14; i++) c.fillRect(((i * 53) % 97) / 97 * w, 0, 1 + i % 3, h);                                      // fine polish streaks
+  c.globalAlpha = 1; const v = c.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, h * 0.75); v.addColorStop(0, "rgba(40,50,52,0)"); v.addColorStop(1, "rgba(40,50,52,0.28)");
+  c.fillStyle = v; c.fillRect(0, 0, w, h);                                                                                 // the edges a shade darker
+  c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);                             // the bevel's bright edge
 });
 const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // a film on the TV (the backlight idea): a dusk sky, a sun, hills
   const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2a3c8f"); sky.addColorStop(0.45, "#c44fb0"); sky.addColorStop(0.75, "#ff8a3d"); sky.addColorStop(1, "#ffcf6a");

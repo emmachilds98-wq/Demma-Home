@@ -57,11 +57,13 @@ function editedFloor(fk, F) {
     const c = f([L.c[0], L.c[1], L.c[2], L.c[0], L.c[1], L.c[2]]), s = [L.s[0] * sx, L.s[1] * sz];
     return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }); });
   const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HE[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
-  const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
+  const mapPart = P => { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
     const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // a resized door swings from its hinge, its handle with it
     const pv = f ? f([P.pivot[0], P.pivot[1], P.pivot[2], P.pivot[0], P.pivot[1], P.pivot[2]]) : null;
     const moved = pv ? { pivot: pv.slice(0, 3), prisms: (P.prisms || []).map(Q => mapPrism(Q, f)) } : f ? { prisms: [] } : {};   // taken out (a design not picked): empty
-    parts[k] = Object.assign({}, P, { boxes: pb, bt: pt }, moved); }
+    const kids = {}; for (const [q, Q] of Object.entries(P.parts || {})) kids[q] = mapPart(Q);   // N535: its own parts moved with it (the screen's bar)
+    return Object.assign({}, P, { boxes: pb, bt: pt, parts: kids }, moved); };
+  const parts = {}; for (const [k, P] of Object.entries(F.parts || {})) parts[k] = mapPart(P);
   const shade = (F.shade || []).map(q => { const f = xf[q[0]]; if (!f) return q; const b = f([q[1], q[5], q[2], q[3], q[5] + q[6], q[4]]);   // a piece's shade goes with it
     return b && [q[0], b[0], b[2], b[3], b[5], q[5], b[4] - b[1]]; }).filter(Boolean);
   return Object.assign({}, F, { boxes, bt, lathes, prisms, parts, shade });
@@ -122,7 +124,51 @@ function selPiece(o) {
     const d = camera.position.distanceTo(c), s = Math.max(0.12, Math.min(0.9, d * 0.09)); sp.scale.set(s, s * 112 / 320, 1);
     sp.position.set(c.x, bx.min.y - s * 0.28, c.z); g.add(sp);
   }
-  g.traverse(q => { q.raycast = () => {}; }); SEL.g = g; scene.add(g); dirty();
+  g.traverse(q => { q.raycast = () => {}; }); SEL.g = g; scene.add(g); dirty(); if (!o.keep) sizeLoop();
+}
+/* N508 (Emma, 18 Dec: "make resizing vs moving easier so i dont have to fiddle with the item box"): with a piece's Edit open, two round
+   handles sit on it: ↔ at its end resizes its width, ↕ on its top its height, the way you drag. Dragging the piece itself moves it */
+const SZW = qs("#r3d-sizew"), SZH = qs("#r3d-sizeht"); let szRaf = 0, szDrag = null;
+const szId = () => { const m = /^hsize:(.+)$/.exec(String(GS.actId || "")), id = m && m[1], it = id && HIT(id);
+  return it && !it.idea && DS() && !S.edit && !MEAS.on && !pieceNow(id).removed ? id : null; };
+function szAxis(id) { const k = HIT(id).ax === "z" ? 2 : 0; return pieceNow(id).turn % 2 ? 2 - k : k; }   // the way its width runs, turned or not
+function szPts(id, b) {   // where each handle sits, and a cm its way further, on screen
+  const r = canvas.getBoundingClientRect(), bx = wbox(b), c = bx.getCenter(new THREE.Vector3()), a = szAxis(id);
+  const scr = v => { const q = v.clone().project(camera); return q.z > 1 ? null : [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height]; };
+  const we = c.clone(); if (a === 0) we.x = bx.min.x; else we.z = bx.max.z;   // the end that grows (house x is mirrored)
+  const wd = we.clone(); if (a === 0) wd.x -= M; else wd.z += M;
+  const te = c.clone(); te.y = bx.max.y; const td = te.clone(); td.y += M;
+  return { w: scr(we), w1: scr(wd), h: scr(te), h1: scr(td), r };
+}
+function sizeLoop() { if (!szRaf && SZW && SZH) szRaf = requestAnimationFrame(sizePlace); }
+function sizePlace() {
+  szRaf = 0; const id = szDrag ? szDrag.id : szId();
+  if (!id || hdrag) { SZW.hidden = SZH.hidden = true; if (id) szRaf = requestAnimationFrame(sizePlace); return; }   // back once it's put down
+  const P = szPts(id, szDrag ? szDrag.b : pieceBox(id)), cl = (v, a, c) => Math.min(Math.max(v, a), c);
+  const away = (p, q) => { if (!p || !q) return [0, 0]; const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[0] - p[0]) / L * 30, (q[1] - p[1]) / L * 30]; };
+  const put = (el, p, q) => { el.hidden = !p; if (!p) return; const [dx, dy] = away(p, q);
+    el.style.left = cl(p[0] + dx, P.r.left + 24, P.r.right - 24) + "px"; el.style.top = cl(p[1] + dy, P.r.top + 24, P.r.bottom - 24) + "px"; };
+  put(SZW, P.w, P.w1); if (HIT(id).k === "door") SZH.hidden = true; else put(SZH, P.h, P.h1);   // a door's height stays its frame's
+  szRaf = requestAnimationFrame(sizePlace);
+}
+for (const [el, f] of [[SZW, "w"], [SZH, "h"]]) if (el) {
+  el.addEventListener("pointerdown", e => {
+    const id = szId(); if (!id || e.button > 0) return; e.preventDefault(); e.stopPropagation();
+    const b = pieceBox(id), P = szPts(id, b), p0 = P[f], p1 = P[f + "1"]; if (!p0 || !p1) return;
+    const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); if (L < 0.05) return;   // seen end on: no way to drag
+    const v0 = pieceNow(id)[f]; szDrag = { id, f, v0, v: v0, x: e.clientX, y: e.clientY, u: [(p1[0] - p0[0]) / L, (p1[1] - p0[1]) / L], L, b, b0: b };
+    el.setPointerCapture(e.pointerId); el.style.cursor = "grabbing";
+  });
+  el.addEventListener("pointermove", e => {
+    const D = szDrag; if (!D || D.f !== f) return;
+    const v = clampF(f, Math.round(D.v0 + ((e.clientX - D.x) * D.u[0] + (e.clientY - D.y) * D.u[1]) / D.L)); if (v === D.v) return;
+    D.v = v; const b = D.b0.slice(); if (f === "h") b[4] += v - D.v0; else b[szAxis(D.id) + 3] += v - D.v0;
+    D.b = b; const c = pieceNow(D.id); selPiece({ box: b, label: `${Math.round(f === "w" ? v : c.w)} × ${Math.round(f === "h" ? v : c.h)}`, keep: true });
+  });
+  const end = async () => { const D = szDrag; if (!D || D.f !== f) return; szDrag = null; el.style.cursor = "";
+    if (D.v !== D.v0) await setPiece(D.id, f, D.v); else selOf(D.id);
+    if (GS.actId === "hsize:" + D.id) renderAct(); sizeLoop(); };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
 }
 let pend = null;   // edits: rebuild only the floors whose pieces changed
 function applyHEdits(map) {
@@ -233,32 +279,17 @@ function hdragStart(e, id, pid) {   // N403: lift a piece where the press landed
   const c = pieceNow(id); hdrag = { id, f, b0, along: c.along, out: c.out, k: it.ax === "z" ? 2 : 0, x: e.clientX, y: e.clientY, moved: false, dA: 0, dO: 0, pid };
   return true;
 }
-root.addEventListener("pointerdown", e => {   // its card open: a press on the piece drags it at once
-  if (S.edit || e.target !== canvas || e.button > 0 || !e.isPrimary || !GS.actId || !/^h(size|item):/.test(String(GS.actId))) return;
+root.addEventListener("pointerdown", e => {   // N508: only with its card's Edit open does a press on the piece drag it
+  if (S.edit || e.target !== canvas || e.button > 0 || !e.isPrimary || !GS.actId || !/^hsize:/.test(String(GS.actId))) return;
   const id = String(GS.actId).split(":")[1]; if (!HIT(id) || HIT(id).idea || !hdragOn(e, id) || !hdragStart(e, id, e.pointerId)) return;
   e.stopPropagation(); canvas.setPointerCapture(e.pointerId);
 }, true);
-/* N403 (Emma, 16 Dec: "make furniture grabbable and movable"): no card needed. Press and hold a piece about a third of a second and
-   it lifts (its outline shows); drag it and let go. A press that moves first is still a look round */
-let hhold = null;
-canvas.addEventListener("pointerdown", e => {
-  if (hhold) { clearTimeout(hhold.t); hhold = null; }
-  if (hdrag || S.edit || MEAS.on || GS.tween || e.button > 0 || !e.isPrimary || !DS()) return;
-  const pk = pickItem(e); if (!pk || !pk.startsWith("hitem:")) return;
-  const id = pk.slice(6), it = HIT(id); if (!it || it.idea || ixMine(id)) return;
-  const d = { x: e.clientX, y: e.clientY, pid: e.pointerId, pointerType: e.pointerType, clientX: e.clientX, clientY: e.clientY };
-  hhold = { pid: e.pointerId, x: e.clientX, y: e.clientY, t: setTimeout(() => {
-    const H = hhold; hhold = null; if (!H || hdrag || !hdragStart(d, id, H.pid)) return;
-    hdrag.held = true; tapDown = null; selOf(id); if (navigator.vibrate) navigator.vibrate(12);
-    try { canvas.setPointerCapture(H.pid); } catch (err) { /* the pointer already gone */ }
-  }, 350) };
-});
+/* N508 (Emma, 18 Dec: "dont move items unless i click and choose edit ... or resize"): N403's press-and-hold and N507's mouse drag
+   are gone; a piece moves or resizes only from its card's Edit */
 addEventListener("pointermove", e => {   // first in line: while a piece is lifted, the look, the orbit and the map don't move
-  if (hhold && e.pointerId === hhold.pid && Math.hypot(e.clientX - hhold.x, e.clientY - hhold.y) > 6) { clearTimeout(hhold.t); hhold = null; }
   if (!hdrag || e.pointerId !== hdrag.pid) return;
   e.stopImmediatePropagation(); hdragMove(e);
 }, true);
-addEventListener("pointerdown", e => { if (hhold && e.pointerId !== hhold.pid) { clearTimeout(hhold.t); hhold = null; } }, true);   // a second finger: a pinch
 function hdragMove(e) {
   const D = hdrag; if (!D) return;
   if (!D.moved && Math.hypot(e.clientX - D.x, e.clientY - D.y) < 4) return;
@@ -272,7 +303,6 @@ function hdragMove(e) {
   dirty();
 }
 async function hdragEnd(e) {
-  if (hhold && (!e || e.pointerId === hhold.pid)) { clearTimeout(hhold.t); hhold = null; }
   const D = hdrag; if (!D || (e && D.pid != null && e.pointerId !== D.pid)) return; hdrag = null;
   const drop = () => { if (D.held && !/^h(size|item):/.test(String(GS.actId || ""))) clearSel(); };   // a lifted piece's outline goes with it
   if (!D.moved || (!D.dA && !D.dO)) { if (SEL.g) SEL.g.position.set(0, 0, 0); drop(); dirty(); return; }
@@ -291,7 +321,7 @@ async function hdragEnd(e) {
   drop(); if (GS.actId === "hsize:" + D.id) renderAct();
 }
 canvas.addEventListener("pointerup", hdragEnd);
-canvas.addEventListener("pointercancel", () => { if (hhold) { clearTimeout(hhold.t); hhold = null; }
+canvas.addEventListener("pointercancel", () => {
   if (hdrag) { const h = hdrag.held; hdrag = null; if (SEL.g) SEL.g.position.set(0, 0, 0); if (h) clearSel(); dirty(); } });
 const pieceLine = id => { const it = HIT(id), c = pieceNow(id), ed = pieceDelta(id).some(Boolean);
   const why = fitWhy(id);   // the fit check, on the card (N217: the walls, the slope, the swings and the walks too)
