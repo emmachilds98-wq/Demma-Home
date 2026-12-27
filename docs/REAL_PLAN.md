@@ -507,7 +507,14 @@ stops at the fridge run's end and by the pipes' corner with a raw edge; the hall
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N600 | **Wall join list.** Walk every house room's corners (paint to paint, paint to tile, paint to brick, stairwell, dormer cheeks, sloped ceilings) and list each odd join or split here with the room and the fix; fix those that are geometry (a gap, a step, two coats) one row each | `model.py`, `20_4_house_build.js` | | Open |
+| N600 | **Wall join list.** Walk every house room's corners (paint to paint, paint to tile, paint to brick, stairwell, dormer cheeks, sloped ceilings) and list each odd join or split here with the room and the fix; fix those that are geometry (a gap, a step, two coats) one row each | `model.py`, `20_4_house_build.js` | | Scanned 27 Dec: see below |
 | N601 | **Bathroom tile ends.** One tile depth all round; the bath wall, window wall, box side and sink wall meet corner to corner with no step or gap; the sink wall's top meets the ceiling and the vent box with no strip; the tile top on the box and cheek level, as the photos | `survey_data.py` (BATH tiles), `model.py` | Her 24 Dec photos | Open |
 | N602 | **Kitchen tile ends.** The splashback runs corner to corner on both runs (the pipes' corner, the fridge run's end), to the units' undersides and up behind the cooker; its edges return to the wall, not stop in the air | `survey_data.py` (KITCHEN), `model.py` | Her kitchen photos | Open |
 | N603 | **Paint splits.** Where one wall shows two shades or a line across it (a wall built of pieces, a corner where two rooms' paints meet) the paint is one colour to the corner; walls stay paintable per wall | `20_4_house_build.js`, `model.py` | | Open |
+
+N600 scan, 27 Dec (every wall and ceiling painted a strong colour, then each room looked at; `R3D.finish(room, "walls", hex)`): every house room's
+walls and ceilings take the colour edge to edge, no wall shows two shades or a seam. Same-material wall boxes overlap only inside
+corners (hidden). Left for Emma to decide, each possibly deliberate: (1) the landing's stair-side wall stays pale green and the hall's
+stair-side wall stays grey (the living room's stair-wall paint, `23_finish.js`), so they do not follow the landing's or hall's paint; (2) bedroom 2's
+slanted vent-boxing face stays grey; (3) the WC's stair-soffit triangle stays pale; (4) the hall's stair wall changes colour at a corner.
+No geometry fault found yet in the bathroom or kitchen tiles against her photos; waiting for her to point at spots.
