@@ -233,7 +233,7 @@ class Out:
 
     def box(self, m, x0, y0, z0, x1, y1, z1):
         x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1)); z0, z1 = sorted((z0, z1))
-        if x1 - x0 < 0.2 or y1 - y0 < 0.2 or z1 - z0 < 0.2:
+        if min(x1 - x0, y1 - y0, z1 - z0) < 0.1999:   # an exact 0.2 kept (rounding lost the print over bedroom 1's bed)
             return
         self.boxes.setdefault(m, []).append([round(v, 1) for v in (x0, y0, z0, x1, y1, z1)])
         self.bt.setdefault(m, []).append(self._t())
