@@ -1336,13 +1336,13 @@ def kitchen(o):
         o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
-        # N198: a kickboard over the legs, set back 5 (the units on legs before)
+        # N198/N559: a kickboard over the legs, its face flush with the doors' (the client, 27 Dec 2026: the plinth at the front of the unit)
         if face == "+z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 - 5)
+            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 + 1.8)
         elif face == "-z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 5, x1 - 0.5, Y(LEG), z1 - 1)
+            o.box("kunit", x0 + 0.5, Y(0), z0 - 1.8, x1 - 0.5, Y(LEG), z1 - 1)
         else:
-            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 - 5, Y(LEG), z1 - 0.5)
+            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 + 1.8, Y(LEG), z1 - 0.5)
         if corner:
             return
         # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
@@ -1585,7 +1585,7 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
     o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
     o.box("gloss", fa + 0.5, Y(12), zf0 + 1, fb - 0.5, Y(H["h"]), zf1)                        # the carcass, floor to the wall units' tops
-    o.box("kunit", fa + 0.5, Y(0), zf0 + 5, fb - 0.5, Y(12), zf1 - 1)                         # its plinth
+    o.box("kunit", fa + 0.5, Y(0), zf0 - 1.8, fb - 0.5, Y(12), zf1 - 1)                     # its plinth, flush with the doors
     (oy0, oy1) = H["oven_y"]
     front("-z", fa, fb, zf0, zf1, Y(12.3), Y(oy0 - 0.3), "kunit", inset=0.8)                 # the cupboard under it
     o.box("khandle", (fa + fb) / 2 - 5, Y(oy0 - 8.8), zf0 - 4.5, (fa + fb) / 2 + 5, Y(oy0 - 7.2), zf0 - 1.8)
@@ -1819,6 +1819,52 @@ def kitchen_stores(o):
                     o.lathe("jar" if int(xc + t) % 2 else "steel", xc, top, (za + zb) / 2, [(0, 0), (4.0, 0), (4.0, 14), (0, 14)])
                     xc += 10
     o.box("gap", xe - 0.3, Y(0), U["z"][0][0] - 0.4, xe, Y(1.0), U["z"][-1][1] + 0.4)         # the shadow line under them
+    # N571: bins and a store (the client, 27 Dec 2026): two pull-out bin units by the door, cupboards behind them to the soffit, all
+    # fronts flush with the stair wall like the pull-outs; the recycling one shown pulled out with its bin
+    Bn = L["bins"]
+    o.item("kopt.larder.bins", "Bin pull-outs and cupboards under the stairs", "lower_store", src=Bn["src"], measure=False)
+    for k, (za, zb) in enumerate(Bn["z"]):
+        dx = -Bn["shown_out"] if k == 1 else 0.0
+        fx0, fx1 = xe - 1.4 + dx, xe + dx
+        o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(Bn["h"]), zb - 0.2)
+        o.box("black", fx0 - 1.2, Y(Bn["h"] - 8), (za + zb) / 2 - 7, fx0, Y(Bn["h"] - 5), (za + zb) / 2 + 7)
+        if dx:
+            bw, bd, bh = Bn["bin"]; zc = (za + zb) / 2
+            for zs in (za + 0.6, zb - 2.4):
+                o.box("birch", fx1, Y(1.0), zs, xe + 40 + dx, Y(Bn["h"] - 2), zs + 1.8)
+            o.box("birch", fx1, Y(6), za + 2.4, xe + 40 + dx, Y(7.8), zb - 2.4)               # the carriage floor
+            o.box("steel", fx1 + 3, Y(7.8), zc - bw / 2, fx1 + 3 + bd, Y(7.8 + bh), zc + bw / 2)  # the bin
+            o.box("black", fx1 + 3 - 0.4, Y(7.8 + bh), zc - bw / 2 - 0.4, fx1 + 3 + bd + 0.4, Y(7.8 + bh + 2), zc + bw / 2 + 0.4)   # its lid, ajar
+    for za, zb in Bn["cup"]:
+        h = soff(za) - U["clear"]
+        o.box("kunit", xe - 1.4, Y(1.0), za + 0.2, xe, Y(h), zb - 0.2)
+        o.box("khandle", xe - 3.4, Y(h - 12), (za + zb) / 2 - 0.8, xe - 1.4, Y(h - 2), (za + zb) / 2 + 0.8)
+    o.box("gap", xe - 0.3, Y(0), Bn["z"][0][0] - 0.4, xe, Y(1.0), Bn["cup"][-1][1] + 0.4)
+    # N572: made-to-fit cupboards (the client, 27 Dec 2026): base cupboards on the stair wall, a worktop, oak shelves over, a tall slim one
+    Cm = L["custom"]; zc0, zc1 = Cm["z"]; bd, bh = Cm["base_d"], Cm["base_h"]
+    o.item("kopt.larder.custom", "Made-to-fit larder cupboards", "lower_store", src=Cm["src"], measure=False)
+    o.box("black", xe - bd + 3, Y(0), zc0, xe, Y(8), zc1)                                           # the plinth, set back, in the dark
+    nb = 3; wb = (zc1 - zc0) / nb
+    for i in range(nb):
+        za, zb = zc0 + i * wb, zc0 + (i + 1) * wb
+        o.box("kunit", xe - bd, Y(8), za + 0.3, xe - bd + 1.8, Y(bh - 0.3), zb - 0.3)             # a door, a 3 mm gap each side
+        o.box("khandle", xe - bd - 1.8, Y(bh - 12), (za + zb) / 2 - 0.8, xe - bd, Y(bh - 2), (za + zb) / 2 + 0.8)
+    o.box("kunit", xe - bd + 1.8, Y(8), zc0, xe, Y(bh), zc1)                                         # the carcass behind the doors
+    o.box("birch", xe - Cm["top_d"], Y(bh), zc0, xe, Y(bh + 2.4), Cm["shelf_z"][1] + 0.0)             # the worktop for the shopping
+    o.box("birch", xe - bd, Y(bh), Cm["shelf_z"][1], xe, Y(bh + 2.4), zc1)
+    sz0, sz1 = Cm["shelf_z"]
+    for h in Cm["shelves"]:
+        o.box("oak", xe - Cm["shelf_d"], Y(h), sz0, xe, Y(h + 2.4), sz1)
+        o.box("oak", xe - Cm["shelf_d"], Y(h + 2.4), sz0, xe - Cm["shelf_d"] + 1.0, Y(h + 4.4), sz1)   # a lip
+        for z in range(int(sz0) + 4, int(sz1) - 20, 26):
+            o.box("storebox", xe - Cm["shelf_d"] + 3, Y(h + 2.4), z, xe - 3, Y(h + 20), z + 22)
+    o.box("rattan", xe - 26, Y(bh + 2.4), sz0 + 6, xe - 3, Y(bh + 16), sz0 + 34)                  # a basket and a crate on the worktop
+    o.box("storebox", xe - 24, Y(bh + 2.4), sz0 + 50, xe - 4, Y(bh + 18), sz0 + 76)
+    tz0, tz1 = Cm["tall_z"]
+    o.box("kunit", xe - bd, Y(8), tz0, xe - bd + 1.8, Y(Cm["tall_h"]), tz1)
+    o.box("khandle", xe - bd - 1.8, Y(100), tz0 + 3, xe - bd, Y(130), tz0 + 4.6)
+    o.box("kunit", xe - bd + 1.8, Y(8), tz0, xe, Y(Cm["tall_h"]), tz1)
+    o.box("led", xe - Cm["shelf_d"] + 2, Y(Cm["shelves"][-1] - 0.6), sz0 + 3, xe - Cm["shelf_d"] + 3.5, Y(Cm["shelves"][-1]), sz1 - 3)
     # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
     # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
