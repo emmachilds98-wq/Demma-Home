@@ -236,7 +236,7 @@ function buildHouse() {
         list.forEach((q, i) => { if (covers.skip.has(q)) return; const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1)); }); }
       for (const [mk, q] of covers.geos) add(cur, mk, q);
       SHARED = new Set();
-      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7 }, SMOOTH = { tapestry: 1 };   // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
+      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 1.6 }, SMOOTH = { tapestry: 1 };   // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
       const prismGeo = P => {                         // a profile extruded: along x the profile is (z, y), along z it is (x, y)
         const r = SMALL && !GOOD_PHONE ? 0 : Math.min(PSOFT[P.m] ?? (P.m.startsWith("cloth") ? PSOFT.cloth : 0), (P.b - P.a) / 2 - 0.1);
         const g = new THREE.ExtrudeGeometry(new THREE.Shape(P.pts.map(([u, w]) => new THREE.Vector2(u * M, w * M))), r > 0
