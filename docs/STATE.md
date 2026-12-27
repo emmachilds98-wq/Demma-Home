@@ -38,6 +38,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 | `_site/` (built, never committed) | `index.html`, `sheet.<plan|build|buy|ideas>.<hash>.html` and `sheetjs.<hash>.json` (N326), `sw.js`, `version.txt`, `three.<hash>.js`, `addon.<name>.<hash>.js` (KTX2 loader, the area lights' tables: fetched only when used), `tex/` (a photo a file), `data/`, the PDFs |
 
 ## The site now
+
+- Her saved edits (27 Dec, two Share links from her PC) are the base: doors 80 wide, the cupboard door 60, her finishes in `house/client_finishes.json`. Bedroom 2's door has no cap over its head (N607). The rest of her moves: REAL_PLAN N608.
 **The frame (the old design):**
 - A cream first screen, then the whole house; a welcome card once a device (Walk in · Look round; the name brings it back).
 - Pills over the 3D: the brand, Plan · Build · Buy; two rows at most under them (views, floors, Whole house, Hide); a floor's rooms.

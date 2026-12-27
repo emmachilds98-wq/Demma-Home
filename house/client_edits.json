@@ -1,1 +1,43 @@
-{"changes": []}
+{
+ "changes": [
+  {
+   "path": [
+    "OFFICE",
+    "monitors",
+    "z"
+   ],
+   "value": [
+    293.0,
+    355.0
+   ],
+   "src": "the client, in the app, 27 Dec 2026",
+   "what": "The stacked monitors (bed3): along +3.0, out +8.0"
+  },
+  {
+   "path": [
+    "LANDING_OPTS",
+    "mirror",
+    "z"
+   ],
+   "value": [
+    183.5,
+    248.5
+   ],
+   "src": "the client, in the app, 27 Dec 2026",
+   "what": "A long mirror, white frame (landing): along -13.0"
+  },
+  {
+   "path": [
+    "OFFICE",
+    "shelf",
+    "z"
+   ],
+   "value": [
+    290.0,
+    479.0
+   ],
+   "src": "the client, in the app, 27 Dec 2026",
+   "what": "The shelf over the desk (bed3): along -10.0, width +1.0"
+  }
+ ]
+}

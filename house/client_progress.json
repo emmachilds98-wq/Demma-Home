@@ -1,1 +1,9 @@
-{}
+{
+ "from": "the client, in the app, 27 Dec 2026",
+ "tasks": {
+  "connect:13:d2": false
+ },
+ "at": {
+  "tasks|connect:13:d2": 29973311
+ }
+}
