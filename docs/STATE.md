@@ -40,6 +40,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 ## The site now
 
 - Her saved edits (27 Dec, two Share links from her PC) are the base: doors 80 wide, the cupboard door 60, her finishes in `house/client_finishes.json`. Bedroom 2's door has no cap over its head (N607). The rest of her moves: REAL_PLAN N608.
+- Walls and tiles (27 Dec, V6.55 on): same-plane wall paint pieces are merged into slabs, so no seam lines; the kitchen's metro tiles run to the window wall; the bathroom's bath-wall and sink-wall tiles run to the door wall. Open: the bathroom wall at bedroom 2's door and the stair wall's bake step (REAL_PLAN N605, N606).
 **The frame (the old design):**
 - A cream first screen, then the whole house; a welcome card once a device (Walk in · Look round; the name brings it back).
 - Pills over the 3D: the brand, Plan · Build · Buy; two rows at most under them (views, floors, Whole house, Hide); a floor's rooms.
