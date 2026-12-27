@@ -105,9 +105,9 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
     /* Emma (16 Dec): "the lighting keeps making ceilings appear yellow when they shouldnt": a ceiling (and slope) takes the light's
        brightness but not its tint (warm bulbs, the floors' bounce in the bake, the hemi's brown ground), so it reads as its own
        colour, as the eye sees a white ceiling under warm bulbs (17 Dec: all of it, "like the entrance hall"); walls and floors keep the warmth. Same program */
-    if (!wall) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `if (finKind > 0.5 && finKind < 1.5) {
+    if (!wall) sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `if (finKind > 0.5 && finKind < 1.5 || finKind > 2.5) {   // N588: the white woodwork too, most of it
     vec3 lw = vec3(0.2126, 0.7152, 0.0722); float ly = dot(outgoingLight, lw), ld = max(dot(diffuseColor.rgb, lw), 1e-4);
-    outgoingLight = diffuseColor.rgb * (ly / ld); }
+    outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), finKind > 2.5 ? 0.7 : 1.0); }
   #include <opaque_fragment>`);
     if (wall) paintGrain(sh);   // N172: the emulsion's tone and sheen
   };
@@ -163,9 +163,24 @@ function wornMap() {
       d[i] = d[i + 1] = d[i + 2] = c; d[i + 3] = 255; }
     g.putImageData(im, 0, 0); });
 }
+/* N589: the rugs' own weave over their colour, drawn here: rows of tufts (rug, 20 cm a repeat) and plaited jute cords (sisal, 30 cm) */
+function rugMap(k) {
+  const n = SMALL ? 256 : 512, jute = k === "sisal", R = jute ? 12 : 14;
+  return canvasTex(n, n, g => { const im = g.createImageData(n, n), d = im.data; let s = 9173; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const tone = Array.from({ length: R * R * 2 }, rnd);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = R * y / n, r = Math.floor(v), fy = v - r - 0.5; let c;
+      if (jute) { const u = 2 * R * x / n + (r % 2 ? 1 : -1) * fy * 1.6 + 2 * R, q = Math.floor(u) % (2 * R), fx = u - Math.floor(u) - 0.5;   // each cord's strands lean the other way
+        c = (1.04 - 1.5 * Math.pow(Math.abs(fy), 2.8)) * (1 - 0.8 * Math.pow(Math.abs(fx), 2.4)) - 0.16 * tone[(r * 2 * R + q) % tone.length]; }
+      else { const u = R * x / n + (r % 2) * 0.5, q = Math.floor(u) % R, fx = u - Math.floor(u) - 0.5;
+        c = 1.08 - 0.95 * (fx * fx + fy * fy) - 0.2 * tone[r * R + q]; }
+      c = 255 * Math.max(0, Math.min(1, c + 0.12 * (rnd() - 0.5))); const i = 4 * (y * n + x); d[i] = d[i + 1] = d[i + 2] = c; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0); });
+}
 function houseTex(k) {
   if (k in HTEX) return HTEX[k];
   if (k === "paint") return (HTEX[k] = null);
+  if (k === "rug" || k === "sisal") { const J = houseTex(k === "rug" ? "wool" : "jute");
+    return (HTEX[k] = J ? { map: rugMap(k), normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }
   const worn = /^cloth\d$/.test(k), rel = worn ? "check" : SOFT_REL[k];
   if (rel) { const J = houseTex(rel), W = worn && J ? { map: HTEX.worn || (HTEX.worn = wornMap()) } : houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
     return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // the client: "ensure walls are all smooth": flat emulsion, no plaster relief
@@ -191,13 +206,27 @@ function houseTex(k) {
     chipboard: [0.6, 0.6, (g, w, h) => { g.fillStyle = "#c8ad80"; g.fillRect(0, 0, w, h);   // the garage's chipboard box: pressed flakes
       noise(g, w, h, 9000, 0.55, ["#a88a5a", "#ddc596", "#8d7046", "#e8d4ab", "#b49461"]); }],
   };
-  T.chalk = [0.8, 1.0, (g, w, h) => {                // chalkboard paint, chalk doodles (no words)
-    g.fillStyle = "#1f2120"; g.fillRect(0, 0, w, h); noise(g, w, h, 8000, 0.15, ["#fff", "#000"]);
-    const cs = ["#ff6fb5", "#7fc8ff", "#ffa04d", "#f4f4f4", "#c58bff", "#ff5a5a"];
-    for (let i = 0; i < 26; i++) { g.strokeStyle = cs[i % cs.length]; g.globalAlpha = 0.55 + rnd() * 0.3; g.lineWidth = 2 + rnd() * 2; g.beginPath();
-      const x = rnd() * w, y = rnd() * h, s = 20 + rnd() * 60;
-      if (i % 3 === 0) g.arc(x, y, s / 2, 0, Math.PI * 2); else { g.moveTo(x, y); g.bezierCurveTo(x + s, y - s * rnd(), x - s * rnd(), y + s, x + s * rnd(), y + s * 1.2); }
-      g.stroke(); }
+  /* N596: a chalkboard door: one drawing for its height, chalk wiped with a cloth and doodled over (no words) */
+  T.chalk = [0.8, 2.05, (g, w, h) => {
+    g.fillStyle = "#232524"; g.fillRect(0, 0, w, h); g.scale(1, 0.8 / 2.05); h *= 2.05 / 0.8;   // drawn in square units
+    g.lineCap = "round";
+    for (let i = 0; i < 70; i++) { const x = rnd() * w, y = rnd() * h, a = rnd() * 0.9 - 0.45, l = 60 + rnd() * 150;   // the cloth's wide pale sweeps
+      g.strokeStyle = "#e9ece8"; g.globalAlpha = 0.012 + rnd() * 0.022; g.lineWidth = 24 + rnd() * 46;
+      g.beginPath(); g.moveTo(x - l, y - l * a); g.quadraticCurveTo(x, y + 30 * rnd(), x + l, y + l * a); g.stroke(); }
+    const cs = ["#f2a7c8", "#a6d4f2", "#f6c08e", "#f1f1ec", "#cfb0ee", "#f3a5a0", "#bfe3b0"];
+    const chalk = (c, path) => { g.strokeStyle = c; for (let p = 0; p < 4; p++) { g.globalAlpha = 0.34; g.lineWidth = p ? 1.1 + rnd() : 3.2;   // a dry stick's thin lines
+      g.save(); g.translate(rnd() * 1.6 - 0.8, rnd() * 1.6 - 0.8);
+      g.setLineDash(p ? [3 + rnd() * 9, 1 + rnd() * 2] : []); g.beginPath(); path(); g.stroke(); g.restore(); } g.setLineDash([]); };
+    for (let r = 0; r < 7; r++) for (let q = 0; q < 3; q++) { const x = w * (q + 0.3 + rnd() * 0.4) / 3, y = h * (r + 0.3 + rnd() * 0.4) / 7, z = 24 + rnd() * 24,
+      c = cs[Math.floor(rnd() * cs.length)], t = Math.floor(rnd() * 5);
+      if (t === 0) chalk(c, () => { for (let a = 0; a <= 5; a++) { const f = a * Math.PI * 0.8 - Math.PI / 2; g[a ? "lineTo" : "moveTo"](x + z * Math.cos(f), y + z * Math.sin(f)); } });   // a star
+      else if (t === 1) { chalk(cs[3], () => g.arc(x, y, z * 0.3, 0, 7));
+        for (let a = 0; a < 6; a++) chalk(c, () => g.arc(x + z * 0.62 * Math.cos(a * 1.047), y + z * 0.62 * Math.sin(a * 1.047), z * 0.3, 0, 7)); }   // a flower
+      else if (t === 2) chalk(c, () => { for (let a = 0; a < 44; a++) { const f = a * 0.36, m = z * a / 44; g[a ? "lineTo" : "moveTo"](x + m * Math.cos(f), y + m * Math.sin(f)); } });   // a swirl
+      else if (t === 3) chalk(c, () => { g.moveTo(x, y + z * 0.8); g.bezierCurveTo(x - z * 1.6, y - z * 0.4, x - z * 0.5, y - z * 1.2, x, y - z * 0.3);
+        g.bezierCurveTo(x + z * 0.5, y - z * 1.2, x + z * 1.6, y - z * 0.4, x, y + z * 0.8); });   // a heart
+      else chalk(c, () => { g.moveTo(x - z * 1.2, y);
+        for (let a = 1; a < 5; a++) g.quadraticCurveTo(x - z * 1.2 + z * (a - 0.5) * 0.6, y + (a % 2 ? -z : z) * 0.7, x - z * 1.2 + z * a * 0.6, y); }); }   // a wave
     g.globalAlpha = 1; }];
   /* B2: a fine bump where the real thing has texture */
   const grain = (g, w, h, base, line, n, wave) => { g.fillStyle = base; g.fillRect(0, 0, w, h);
