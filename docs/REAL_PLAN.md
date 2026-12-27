@@ -471,7 +471,7 @@ Main's site check had failed on and off since at least 18 Dec (the hall's stick 
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N600 | **The 3D freezing till a reload.** Two frames given the same time by the browser stopped the drawing loop for good (in since N321, 27 Nov): the second was dropped and nothing could ask for the next. Now it asks again. The mouse-look check waits for the look to move, not 1.5 s | `17_render_loop.js`, `check_site.py` | | Done |
+| N610 | **The 3D freezing till a reload.** Two frames given the same time by the browser stopped the drawing loop for good (in since N321, 27 Nov): the second was dropped and nothing could ask for the next. Now it asks again. The mouse-look check waits for the look to move, not 1.5 s | `17_render_loop.js`, `check_site.py` | | Done |
 
 ## 81. Open faster (27 Dec 2026)
 Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is

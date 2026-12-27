@@ -106,7 +106,7 @@ function busy(now) {   // something still due: keep asking for frames
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
 }
 function frame(now) {
-  /* N600: a browser can give two frames running the same time. The second was dropped with no next one asked, and LOOP.raf, never
+  /* N610: a browser can give two frames running the same time. The second was dropped with no next one asked, and LOOP.raf, never
      cleared, kept wake() from asking: the picture stood still till a reload */
   if (now === LOOP.t) { wake(); return; }
   LOOP.t = now; LOOP.on = true;   // one frame a vsync, whoever asked
