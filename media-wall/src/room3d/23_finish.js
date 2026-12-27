@@ -75,7 +75,7 @@ document.addEventListener("keydown", e => {
 });
 const FIN_NAMES = ["back", "front", "east", "west", "ceiling", "floor"];
 /* F4: the floors: the house's own floor photos; each swatch the photo's mean colour */
-const FIN_FLOORS = [["carpet_grey", "Grey carpet"], ["carpet", "Oatmeal carpet"], ["laminate", "Laminate"], ["oak", "Oak boards"], ["pine", "Pine boards"],
+const FIN_FLOORS = [["carpet_grey", "Grey carpet"], ["carpet_loop", "Looped carpet"], ["carpet", "Oatmeal carpet"], ["laminate", "Laminate"], ["oak", "Oak boards"], ["pine", "Pine boards"],
   ["tile_f", "Pale tiles"], ["marble", "Black marble"], ["quarry", "Quarry tiles"],
   ["herring", "Herringbone oak"], ["lvt_grey", "Grey oak LVT"], ["porcelain", "Stone porcelain"],   // N56: upgrades to try (fit.SOURCES upfloors)
   ["pine_old", "Original pine, restored"]];   // N372: the house's own boards sanded (fit.SOURCES pineold)
@@ -628,6 +628,8 @@ const SLOTS = [
   { n: 111, to: 119, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
   { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
     ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
+  { n: 135, to: 136, name: "the stairs' finish", plan: null, apply: () => stairFinApply(),   // N621, N622: the flights' treads
+    ok: (v, r, k) => r === "landing" && STAIR_OPTS[k].some(([q]) => q === v) },
   { n: 130, to: 134, name: "the landing's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N470
     ups: (r, o, add) => { if (r === "landing") koptUps(add, "landing"); } },
   { n: 140, to: 142, name: "the hall's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N464
@@ -822,7 +824,7 @@ function finApplyAll() {   // what's kept, into the palette (on start, after Und
   if (houseG) { houseG.updateMatrixWorld(true); FIN.inv.copy(houseG.matrixWorld).invert(); }   // N5d: the bedding finds its room in the house's own frame
   for (const [room, sl] of Object.entries(S.fin || {})) if (FIN.rooms.includes(room)) for (const [s, v] of Object.entries(sl)) { const k = +s, d = slotOf(k, room);   // N253: the rows drawn through the palette
     if (d && d.paint) finish(room, ...d.paint(room, k, v)); }
-  finFloorApply(); tileApply(); kitApply(); bathApply(); koptApply(); doorApply(); finOut(); storeEdits(); if (typeof placeRoomLights === "function") { GS.roomKey = ""; placeRoomLights(); } finTakes(); finSchDraw();
+  finFloorApply(); stairFinApply(); tileApply(); kitApply(); bathApply(); koptApply(); doorApply(); finOut(); storeEdits(); if (typeof placeRoomLights === "function") { GS.roomKey = ""; placeRoomLights(); } finTakes(); finSchDraw();
 }
 /* F12: the window frames' and front door's outside colours (RAL), S.fin.outside[9] and [10] */
 const FIN_OUT = [["#f5f5f2", "White"], ["#383e42", "Anthracite grey (RAL 7016)"], ["#b5b8b1", "Agate grey (RAL 7038)"], ["#0a0a0a", "Black (RAL 9005)"], ["#fdf4e3", "Cream (RAL 9001)"]];
@@ -875,6 +877,34 @@ const FIN_OWN = "garage", FIN_AS = { board: "Floorboards", concrete: "Concrete s
 const finPlanFloor = room => ((((R.HOUSE3 || {}).plan_finishes || {}).rooms || {})[room] || {})[5] || null;
 const finLaid = room => ((((R.HOUSE3 || {}).finish_areas || {})[room]) || {}).fk || null;
 const finFloorName = k => (FIN_FLOORS.find(([q]) => q === k) || [0, FIN_AS[k] || k || "As it is"])[1];
+/* N621, N622: each flight's treads, a choice on the landing's card: slot 135 the flight up from the living room (oak as built), 136 the one down to the kitchen
+   (grey carpet as built); the maps are swapped on the flight's own material, each at its own metres a repeat, the geometry untouched */
+const STAIR_OPTS = { 135: [["oak", "Oak (as now)"], ["carpet_loop", "Looped carpet"], ["carpet_grey", "Grey carpet"], ["pine_old", "Original pine, restored"]],
+  136: [["carpet_grey", "Grey carpet (as now)"], ["carpet_loop", "Looped carpet"], ["pine_old", "Original pine, restored"], ["oak", "Oak, as the stairs up"]] };
+const STAIR_ASIS = { 135: "oak", 136: "carpet_grey" };
+function stairSwap(m, k, size0) {   // m: the flight's material; k: the finish; size0: the metres its geometry's uv counts a repeat
+  if (!m) return;
+  const o = m.userData.st0 || (m.userData.st0 = { c: m.color.getHex(), map: m.map, nor: m.normalMap, rgh: m.roughnessMap, r: m.roughness, ns: m.normalScale.x });
+  const T = k ? (k === "oak" ? { map: OAK_TEX, size: [GRAIN, GRAIN], oak: true } : houseTex(k)) : null;
+  m.userData.stk = k;
+  const cl = (t, sz) => { if (!t) return null; const c = t.clone(); c.repeat.set(size0 / sz[0], size0 / sz[1]); c.wrapS = c.wrapT = THREE.RepeatWrapping; c.needsUpdate = true; return c; };
+  if (!T) { Object.assign(m, { map: o.map, normalMap: o.nor, roughnessMap: o.rgh, roughness: o.r }); m.color.setHex(o.c); m.normalScale.set(o.ns, o.ns); }
+  else { const sz = T.size || [0.5, 0.5];
+    m.map = cl(T.map, sz); m.normalMap = cl(T.normal, sz); m.roughnessMap = cl(T.rough, sz); m.roughness = T.oak ? 0.55 : T.rough ? 1 : 0.9;
+    m.color.set(T.oak ? "#b07a46" : T.tint ? (((R.HOUSE3 || {}).mats || {})[k] || ["#cccccc"])[0] : "#ffffff"); m.normalScale.set(1, 1); }
+  m.needsUpdate = true;
+}
+function stairFinApply() {
+  const g = n => { const v = finGet("landing", n); return v && STAIR_OPTS[n].some(([q]) => q === v) ? v : STAIR_ASIS[n]; };
+  const up = g(135), dn = g(136);
+  stairSwap(typeof stairOak !== "undefined" ? stairOak : null, up === STAIR_ASIS[135] ? null : up, GRAIN);
+  stairSwap(HMATS && HMATS.stair_dn, dn === STAIR_ASIS[136] ? null : dn, (houseTex("stair_dn") || { size: [0.5] }).size[0]);
+  dirty();
+}
+function stairTray(room) {
+  const on = n => finGet(room, n) || STAIR_ASIS[n], one = (n, t) => finTray(t, STAIR_OPTS[n].map(([k, l]) => finSwatch("finst", `${n}:${k}`, l, k === "oak" ? "#b07a46" : finFloorCol(k), on(n) === k)).join(""));
+  return `<div class="r3d-fin">${one(136, "Stairs down to the kitchen")}${one(135, "Stairs up from the living room")}</div>`;
+}
 function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, boards and tiles; N209: "Bedroom 2 · Grey carpet"
   if (finScope !== "room" && finScope !== "floor") finScope = "room";
   const now = finGet(room, 5), plan = finPlanFloor(room), laid = finLaid(room), own = room === FIN_OWN, u = now && now !== plan && now !== laid && roomUps(room).find(q => q.k === "5=" + now);
@@ -882,7 +912,7 @@ function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, bo
   const bs = finButtons(now !== plan && !own && ["The plan's", { finf: "plan" }], "the room as it is", finCopyBtns(room));
   const tray = own ? null : `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Where it goes">${[["room", "This room"], ["floor", "Whole floor"]].map(([k, t]) => `<button type="button" data-finsc="${k}" aria-pressed="${finScope === k}">${t}</button>`).join("")}</div>`
     + finTray("Floors", FIN_FLOORS.map(([k, t]) => finSwatch("finf", k, t, finFloorCol(k), now === k)).join(""), false) + `</div>`;
-  const more = room === LIVR || !(R.HOUSE3.rooms || {})[room] ? `<div class="r3d-fin">${finRugTray(room)}</div>` : null;   // N5: the rug; N551: a house room's rug, plant and storage ideas are in its Designs
+  const more = room === LIVR || !(R.HOUSE3.rooms || {})[room] ? `<div class="r3d-fin">${finRugTray(room)}</div>` : room === "landing" ? stairTray(room) : null;   // N5: the rug; N551: a house room's rug, plant and storage ideas are in its Designs
   return [`${roomName(room)} · ${finFloorName(now || laid)}`, st, bs, null, tray, more];
 }
 let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture · Curtains) and the card it's on
@@ -1002,6 +1032,8 @@ cardOn("[data-finbulb],[data-finlux]", onFinItem, (d, id) => { const room = card
   const fb = finBulb(room); toast(`${roomName(room)}: ${(FIN_BULBS.find(([v]) => v === (fb.k || "2700")) || [0, ""])[1].toLowerCase()} bulbs, ${(FIN_LUX.find(([v]) => +v === fb.lux) || [0, "normal"])[1].toLowerCase()}`); });
 cardOn("[data-finpicimg]", onFin, (d, id, b, e) => { const hex = finPicAt(b, e); if (!hex) return false; finSet(cardRoom(id), +id.split(":")[2], hex); });
 cardOn("[data-fintab]", onFin, (d, id) => { FIN_TAB = { id, k: d.fintab }; });   // N265: a wall card's chip
+cardOn("[data-finst]", onFin, (d, id) => { const [, room] = id.split(":"), [n, k] = d.finst.split(":");   // N621, N622
+  finWrite(room, { [n]: k }); toast(`Stairs ${n === "136" ? "down to the kitchen" : "up from the living room"}: ${(STAIR_OPTS[n].find(([q]) => q === k) || [0, k])[1].replace(/ \(as now\)/, "")}`); });
 cardOn("[data-finc],[data-finf],[data-finsc],[data-fincopy],[data-finpaste]", onFin, (d, id) => { const [, room, s] = id.split(":");
   if (d.finsc) finScope = d.finsc;
   else if (d.fincopy) { FIN_COPY = { room, sl: Object.assign({}, finAll()[room]) }; toast(`Copied ${roomName(room)}: tap another room, then Paste`); }

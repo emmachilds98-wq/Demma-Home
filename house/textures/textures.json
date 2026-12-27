@@ -323,5 +323,18 @@
   "size": 0.2,
   "url": "",
   "licence": "ours"
+ },
+ "carpet_loop": {
+  "asset": "made by build_textures.carpet_loop (drawn)",
+  "size": 0.4,
+  "url": "",
+  "licence": "ours"
+ },
+ "stair_dn": {
+  "asset": "Carpet012",
+  "size": 0.5,
+  "url": "https://ambientcg.com/view?id=Carpet012",
+  "licence": "CC0",
+  "like": "carpet_grey"
  }
 }

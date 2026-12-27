@@ -428,6 +428,37 @@ def floors():
 # drawn as they'd be sanded and lacquered: about 10 cm boards (E, from the photos), long, tight square joints, pale honey pine with its
 # rings (flat-sawn arches and straight runs), a few small knots, the nails filled in rows over 40 cm joists. Made here (no photo):
 # key: (texture's size m, px, board w × l cm)
+def carpet_loop():
+    """python3 house/textures/build_textures.py --loop   writes carpet_loop_map, _nor and _rough.jpg: the landing's looped pile (N620), drawn:
+    rows of loops on a slant, each loop's tone a step light or dark in warm greys (Emma's photo, 27 Dec); it tiles (whole cycles across)"""
+    import numpy as np
+    meta = json.loads((HERE / "textures.json").read_text())
+    px, size = 512, 0.4
+    y, x = (np.mgrid[0:px, 0:px].astype(np.float32) + 0.5) / px
+    A, B, K1, K2 = 3, 2, 22, 30                                   # the rib (A x + B y) and the loop along it (-B x + A y): whole cycles, so it wraps
+    rib = (A * x + B * y) * K1; ri = np.floor(rib).astype(np.int64)
+    lp = (-B * x + A * y) * K2 + 0.5 * (ri % 2); li = np.floor(lp).astype(np.int64)
+    fr, fl = rib - ri - 0.5, lp - li - 0.5
+    cell = np.sqrt((fr * 1.1) ** 2 + (fl * 0.9) ** 2)
+    hh = np.clip(1.15 - cell * 2.1, 0, 1) ** 0.8                 # each loop a rounded tuft, a dip between
+    t = np.random.default_rng(7).random((97, 101))[ri % 97, li % 101]
+    big = np.kron(np.random.default_rng(9).random((8, 8)), np.ones((px // 8, px // 8)))
+    big = (big + np.roll(big, 17, 0) + np.roll(big, 17, 1)) / 3   # a slow light and dark across it, as the photo's
+    light = np.array([172, 160, 142], np.float32); dark = np.array([84, 78, 68], np.float32)
+    k = np.clip(0.18 + 0.7 * t * (0.7 + 0.3 * big) + 0.25 * (hh - 0.5), 0, 1)
+    col = (dark + (light - dark) * k[..., None]) * (0.55 + 0.45 * hh)[..., None]   # the dips between loops dark
+    h = hh * 0.6 + t * 0.15
+    gy, gx = np.gradient(h, size / px * 100)
+    nrm = np.dstack([-gx * 0.9, gy * 0.9, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    save = lambda a, n, q, f: Image.fromarray(a).resize((px // f,) * 2, Image.LANCZOS if f == 1 else Image.BOX).save(HERE / f"carpet_loop_{n}.jpg", quality=q)
+    save(np.clip(col, 0, 255).astype("uint8"), "map", 82, 1)
+    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 2)
+    save((np.clip(0.95 - 0.1 * hh, 0, 1) * 255).astype("uint8"), "rough", 80, 4)
+    meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (drawn)", size=size, url="", licence="ours")
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print("carpet_loop written")
+
+
 PINE_OLD = {"pine_old": (2.4, 1024, (10, 240))}
 
 
@@ -786,4 +817,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--loop": carpet_loop, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()

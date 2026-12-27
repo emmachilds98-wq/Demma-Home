@@ -28,7 +28,7 @@ def _house_draft():   # the whole house, drafted from the client's corrected pla
 
 # a living-room photo scaled to its drawn texture's average (02_textures.js), so each part keeps its colour and only the
 # grain, the weave and the pile are real. The oak's and the hessian's are their drawn textures' averages, measured; the carpets' are their fills
-TINT = {"lr_oak": (213.6, 202.1, 188.5), "lr_hessian": (200.5, 189.1, 166.6), "carpet_grey": G.CARPET_COL, "carpet": "#cdbfa8"}
+TINT = {"lr_oak": (213.6, 202.1, 188.5), "lr_hessian": (200.5, 189.1, 166.6), "carpet_grey": G.CARPET_COL, "stair_dn": G.CARPET_COL, "carpet": "#cdbfa8"}
 
 
 def _tinted(f, want):
