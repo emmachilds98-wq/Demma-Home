@@ -1,0 +1,158 @@
+{
+ "from": "the client, in the app, 27 Dec 2026 (two Share links): her Measure rows, seeded once on a device (08_house_edits.js seedBase); the doors are in survey_data.FIT_DOORS",
+ "rows": {
+  "add.rpglamp~add": {
+   "item": "add.rpglamp",
+   "field": "add",
+   "value": "rpglamp",
+   "room": "bed2",
+   "x": 0.5,
+   "z": 14,
+   "y": 260
+  },
+  "add.rpglamp~along": {
+   "item": "add.rpglamp",
+   "field": "along",
+   "value": 22
+  },
+  "add.rpglamp~out": {
+   "item": "add.rpglamp",
+   "field": "out",
+   "value": -11
+  },
+  "add.figlamp~add": {
+   "item": "add.figlamp",
+   "field": "add",
+   "value": "rpglamp",
+   "room": "master",
+   "x": 28,
+   "z": 498.9,
+   "y": 260
+  },
+  "master.chest~removed": {
+   "item": "master.chest",
+   "field": "removed",
+   "value": true
+  },
+  "add.figlamp~along": {
+   "item": "add.figlamp",
+   "field": "along",
+   "value": -127
+  },
+  "add.figlamp~out": {
+   "item": "add.figlamp",
+   "field": "out",
+   "value": -27
+  },
+  "office.monitors~along": {
+   "item": "office.monitors",
+   "field": "along",
+   "value": 18.6
+  },
+  "office.dual~along": {
+   "item": "office.dual",
+   "field": "along",
+   "value": 100.6
+  },
+  "office.dual~out": {
+   "item": "office.dual",
+   "field": "out",
+   "value": 6
+  },
+  "office.monitors~out": {
+   "item": "office.monitors",
+   "field": "out",
+   "value": 8
+  },
+  "music.chair~along": {
+   "item": "music.chair",
+   "field": "along",
+   "value": 106.9
+  },
+  "music.chair~out": {
+   "item": "music.chair",
+   "field": "out",
+   "value": -37
+  },
+  "music.keyboard~along": {
+   "item": "music.keyboard",
+   "field": "along",
+   "value": 0
+  },
+  "music.keyboard~out": {
+   "item": "music.keyboard",
+   "field": "out",
+   "value": -65
+  },
+  "kopt.bed1.screen.pull~h": {
+   "item": "kopt.bed1.screen.pull",
+   "field": "h",
+   "value": 121
+  },
+  "master.print~removed": {
+   "item": "master.print",
+   "field": "removed",
+   "value": true
+  },
+  "kopt.bed1.screen.pull~along": {
+   "item": "kopt.bed1.screen.pull",
+   "field": "along",
+   "value": 192.5
+  },
+  "kopt.bed1.screen.pull~up": {
+   "item": "kopt.bed1.screen.pull",
+   "field": "up",
+   "value": 116.8
+  },
+  "kopt.bed1.screen.pull~w": {
+   "item": "kopt.bed1.screen.pull",
+   "field": "w",
+   "value": 149
+  },
+  "kopt.landing.mirror.white~along": {
+   "item": "kopt.landing.mirror.white",
+   "field": "along",
+   "value": 218.2
+  },
+  "pull.bathroom~w": {
+   "item": "pull.bathroom",
+   "field": "w",
+   "value": 7
+  },
+  "pull.bathroom~along": {
+   "item": "pull.bathroom",
+   "field": "along",
+   "value": 91.3
+  },
+  "pull.bathroom~out": {
+   "item": "pull.bathroom",
+   "field": "out",
+   "value": 13
+  },
+  "larder.shelves~removed": {
+   "item": "larder.shelves",
+   "field": "removed",
+   "value": true
+  },
+  "office.shelf~w": {
+   "item": "office.shelf",
+   "field": "w",
+   "value": 189
+  },
+  "office.shelf~along": {
+   "item": "office.shelf",
+   "field": "along",
+   "value": 15.6
+  },
+  "bed2.radiator~along": {
+   "item": "bed2.radiator",
+   "field": "along",
+   "value": 35
+  },
+  "bed2.radiator~out": {
+   "item": "bed2.radiator",
+   "field": "out",
+   "value": 32
+  }
+ }
+}

@@ -258,7 +258,17 @@ document.addEventListener("click", e => {
   if (v && v !== S.view) setView(v);
   let n = 0; const mark = () => (GS.tween && n++ < 60) ? setTimeout(mark, 150) : selOf(id); setTimeout(mark, 300);   // outlined once the fly ends
 });
-window.addEventListener("demma-rows", e => { if (e.detail !== "edits") return; storeEdits(); paintEdits();
+/* 27 Dec (the client: "make this version the base"): her own Measure rows (house/base_edits.json) go into a device's store once, the rows it
+   doesn't have yet; a device's own rows always win, and putting a piece back afterwards isn't undone (the flag) */
+let seeded = false;
+function seedBase() {
+  const ds = DS(), rows = (R.HOUSE3 || {}).base_edits; if (seeded || !ds || !rows) return; seeded = true;
+  let done = false; try { done = localStorage.getItem("demma_base_seeded_v1") === "1"; } catch (e) { done = false; }
+  if (done) return; try { localStorage.setItem("demma_base_seeded_v1", "1"); } catch (e) { seeded = true; }
+  const have = ds.rows("edits") || {};
+  for (const [rid, row] of Object.entries(rows)) if (!have[rid]) ds.put("edits", rid, Object.assign({}, row));
+}
+window.addEventListener("demma-rows", e => { if (e.detail !== "edits") return; seedBase(); storeEdits(); paintEdits();
   if (GS.actId && /^hsize:|^hitem:|^hswap:|^hadd:/.test(GS.actId)) { const id = GS.actId.split(":")[1]; selOf(id); const st = qs("#r3d-act-st"), ai = actItems(GS.actId); if (!ai) closeAct(); else if (st) st.textContent = ai[1]; } });
 const cmR = v => Math.round(v * 10) / 10;
 const clampF = (f, v) => Math.max(f === "along" || f === "up" || f === "out" ? -500 : 1, Math.min(1000, v));
