@@ -758,7 +758,8 @@ function ideaOptKey(I, key) {   // a shop's buy for idea I: its catalogue piece 
   const r = key && (I.o || []).find(q => q[0] === key); if (!r) return null; const hk = `opt.${I.id}.${key}`; if (HCAT[hk]) return hk;
   const [, k, look, n, shop, w, d, h, p, url, m, m2, c, on] = r, own = k === "idea" && HCAT[look];
   HCAT[hk] = { n, k: "idea", w, d, h, ref: key, src: `${shop}, ${n}`, shop, p, url, on, look, opt: true,
-    b: own ? (W, H, D, B, L, ...x) => own.b(W, H, D, Object.assign((q, ...a) => B(q === ST || q === "oak" ? m : q, ...a), { P: (q, ...a) => B.P(q === "oak" ? m : q, ...a) }), L, ...x) : hcMake(k, look, m, m2, c) };
+    b: own ? (W, H, D, B, L, ...x) => { const as = q => q === ST || q === "oak" ? m : q;   // its own shape in this look's material
+      return own.b(W, H, D, Object.assign((q, ...a) => B(as(q), ...a), { P: (q, ...a) => B.P(as(q), ...a) }), L, ...x); } : hcMake(k, look, m, m2, c) };
   return hk;
 }
 function optBox(p, C, r) {   // N242: its back on the idea's wall, centred on its spot, its own size; on the floor or from the ceiling if so

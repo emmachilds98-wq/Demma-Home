@@ -168,9 +168,9 @@ function buildHouse() {
           const u = Math.abs(nt) >= Math.abs(ns) ? (t < 0 ? s : 2 * L + W - s) : L + t + W / 2;   // along the hem, down one side, across the foot, up the other
           const flat = 2.4 * lie + 1.0 * Math.sin(s * 0.08 + Math.sin(t * 0.045) * 1.7) * Math.sin(t * 0.06 + 0.5)
             + 0.45 * Math.sin(s * 0.21 - t * 0.13 + Math.sin(t * 0.07)) + 0.16 * Math.sin(t * 0.52 + s * 0.17);
-          const folds = dn * (1.8 + 1.5 * Math.sin(u * 0.17 + Math.sin(u * 0.043) * 2) + 0.7 * Math.sin(u * 0.39 + 1.1) * dn) + 0.25 * Math.sin(y * 0.3 + u * 0.07);
+          const folds = dn * (1.8 + 1.2 * Math.sin(u * 0.12 + Math.sin(u * 0.043) * 2) + 0.45 * Math.sin(u * 0.29 + 1.1) * dn) + 0.25 * Math.sin(y * 0.3 + u * 0.07);
           const e = out + up * flat + (1 - up) * folds + 3.2 * (1 - smooth(fold - 1.6, fold, s)) * (1 - 0.45 * dn);   // the last: turned down at the pillows, double there
-          const a = is + ns * (R0 + e), b = it + nt * (R0 + e), h = iy + ny * (R0 + e) + (1 - up) * dn * 0.5 * Math.sin(u * 0.17 + 0.7);
+          const a = is + ns * (R0 + e), b = it + nt * (R0 + e), h = iy + ny * (R0 + e) + (1 - up) * dn * 0.3 * Math.sin(u * 0.05 + 0.7);
           return X ? [head + dir * a, h, mid + b] : [mid + b, h, head + dir * a]; };
         const line = (a, b, ends) => { const v = new Set([a, b]);   // close together where the cloth turns over an edge
           for (const [e, w] of ends) for (const k of LOWD ? [0.5, 1] : [0.15, 0.35, 0.55, 0.75, 1]) v.add(e + w * k);
@@ -236,7 +236,8 @@ function buildHouse() {
         list.forEach((q, i) => { if (covers.skip.has(q)) return; const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1)); }); }
       for (const [mk, q] of covers.geos) add(cur, mk, q);
       SHARED = new Set();
-      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 1.6 }, SMOOTH = { tapestry: 1 };   // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
+      const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 1.6 }, SMOOTH = { tapestry: 1 };
+      // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
       const prismGeo = P => {                         // a profile extruded: along x the profile is (z, y), along z it is (x, y)
         const r = SMALL && !GOOD_PHONE ? 0 : Math.min(PSOFT[P.m] ?? (P.m.startsWith("cloth") ? PSOFT.cloth : 0), (P.b - P.a) / 2 - 0.1);
         const g = new THREE.ExtrudeGeometry(new THREE.Shape(P.pts.map(([u, w]) => new THREE.Vector2(u * M, w * M))), r > 0
