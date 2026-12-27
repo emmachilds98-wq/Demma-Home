@@ -94,7 +94,7 @@ const SPIN = { t0: 0, at: 0 };
 /* N321: the loop rests when nothing is due (no draw asked, no move, glide, walk, warm-up, upload or mirror step) and 2 s have passed:
    no frame asked each vsync for ever (battery, fans). dirty(), GS.need, a press, a key or the wheel wake it */
 const LOOP = { raf: 0, busyT: 0, asleep: false, t: -1, on: false };   // on: from the first frame (20_5_go.js starts it)
-function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asleep = false; frame.last = 0; mvLast = 0; } LOOP.raf = requestAnimationFrame(frame); }
+function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asleep = false; frame.last = 0; mvLast = 0; } LOOP.raf = requestAnimationFrame(t => { LOOP.raf = 0; frame(t); }); }
 { let n = GS.need; Object.defineProperty(GS, "need", { get: () => n, set: v => { n = v; if (v > 0) wake(); } }); }
 ["pointerdown", "pointermove", "keydown", "keyup", "wheel", "touchstart"].forEach(t => addEventListener(t, e => { if (t !== "pointermove" || e.buttons) wake(); }, { passive: true, capture: true }));
 addEventListener("visibilitychange", wake); addEventListener("focus", wake);
@@ -106,7 +106,10 @@ function busy(now) {   // something still due: keep asking for frames
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
 }
 function frame(now) {
-  if (now === LOOP.t) return; LOOP.t = now; LOOP.raf = 0; LOOP.on = true;   // one frame a vsync, whoever asked
+  /* N610: a browser can give two frames running the same time. The second was dropped with no next one asked, and LOOP.raf, never
+     cleared, kept wake() from asking: the picture stood still till a reload */
+  if (now === LOOP.t) { wake(); return; }
+  LOOP.t = now; LOOP.on = true;   // one frame a vsync, whoever asked
   tick(now); if (frame.drawn === now) LOOP.busyT = now;
   if (!canvas.clientWidth) { LOOP.asleep = true; return; }   // the ResizeObserver wakes it
   if (busy(now)) wake(); else LOOP.asleep = !LOOP.raf;
