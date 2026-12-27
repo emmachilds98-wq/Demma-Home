@@ -142,7 +142,7 @@ function finish(room, surface, hex) {   // R3D.finish: a room's walls (or one si
 }
 /* N96: a plain colour darker than #383838 is raised to it, its hue kept, so black pieces show their form; screens, glass and
    the shade stay as they are */
-const BLACK_MIN = 0x38 / 255, BLACK_KEEP = new Set(["contact", "screen", "glass_dark", "pc_glow", "led"]);
+const BLACK_MIN = 0x38 / 255, BLACK_KEEP = new Set(["contact", "screen", "glass_dark", "pc_glow", "led", "black_app", "ring"]);   // N586: a cooker's black enamel and hotplates
 function liftBlack(c) { const t = {}; c.getRGB(t, THREE.SRGBColorSpace); const mx = Math.max(t.r, t.g, t.b); if (mx >= BLACK_MIN) return c;
   if (mx < 1e-3) return c.setRGB(BLACK_MIN, BLACK_MIN, BLACK_MIN, THREE.SRGBColorSpace);
   const f = BLACK_MIN / mx; return c.setRGB(t.r * f, t.g * f, t.b * f, THREE.SRGBColorSpace); }
@@ -151,11 +151,23 @@ function liftBlack(c) { const t = {}; c.getRGB(t, THREE.SRGBColorSpace); const m
 const WHITE_MAX = 0xdc / 255, WHITE_KEEP = new Set(["led", "bulb", "bar_lit", "dome_lit", "shade_lit", "pc_glow", "mirror", "glass", "glass_frost", "contact"]);
 function capWhite(c) { const t = {}; c.getRGB(t, THREE.SRGBColorSpace); const mx = Math.max(t.r, t.g, t.b); if (mx <= WHITE_MAX) return c;
   const f = WHITE_MAX / mx; return c.setRGB(t.r * f, t.g * f, t.b * f, THREE.SRGBColorSpace); }
+/* N585: worn cloth over a garment's own colour, drawn here (nothing to download): soft hanging folds and flecked thread. One picture
+   for every garment, 30 cm a repeat as the weave's relief (its folds meet at the edges) */
+function wornMap() {
+  const n = SMALL ? 256 : 512, T2 = Math.PI * 2;
+  return canvasTex(n, n, g => { const im = g.createImageData(n, n), d = im.data; let s = 4177; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const warp = Array.from({ length: n }, rnd), weft = Array.from({ length: n }, rnd);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = T2 * x / n, v = T2 * y / n, w = u + 0.35 * Math.sin(v) + 0.12 * Math.sin(2 * v + 1);
+      const fold = 0.5 * Math.sin(3 * w) + 0.3 * Math.sin(5 * w + 1.3) + 0.2 * Math.sin(8 * w + 0.4 * Math.sin(v) + 2.1);
+      const c = 255 * Math.min(1, 0.85 + 0.15 * fold - 0.09 * warp[x] - 0.09 * weft[y] + 0.1 * (rnd() - 0.5)), i = 4 * (y * n + x);
+      d[i] = d[i + 1] = d[i + 2] = c; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0); });
+}
 function houseTex(k) {
   if (k in HTEX) return HTEX[k];
   if (k === "paint") return (HTEX[k] = null);
-  const rel = /^cloth\d$/.test(k) ? "check" : SOFT_REL[k];
-  if (rel) { const J = houseTex(rel), W = houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
+  const worn = /^cloth\d$/.test(k), rel = worn ? "check" : SOFT_REL[k];
+  if (rel) { const J = houseTex(rel), W = worn && J ? { map: HTEX.worn || (HTEX.worn = wornMap()) } : houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
     return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // the client: "ensure walls are all smooth": flat emulsion, no plaster relief
   /* CC0 photos (house/SOURCES.md) and our own (build_textures.py) where we have them; the drawn ones below for the rest */
   const pkey = { party: "brick", soldier: "brick", pillow: "duvet", mattress: "duvet", ceiling: "artex", knob: "pine_dark", ...HTEX_AS }[k] || k, pm = PMETA[pkey];   // the bedding's one cotton

@@ -339,6 +339,13 @@ function glassTod(m) {
 const STREET_LIT = [];
 const streetTod = () => { const eve = S.tod !== "day"; for (const m of STREET_LIT) { m.emissive.set(m.userData.glowCol); m.emissiveIntensity = eve ? m.userData.glow : 0; } };
 const glassAll = () => { if (HMATS) for (const k of ["glass", "glass_frost"]) if (HMATS[k]) glassTod(HMATS[k]); streetTod(); };
+/* N587: a window's own frame stands behind its daylight, so white plastic read mid grey beside white walls: from inside a room the
+   frames and sills send back half as much again, the same in every room (from outside, in the sun, as they were) */
+function frameLift(inside) {
+  for (const k of ["upvc", "sill_board"]) { const m = HMATS && HMATS[k]; if (!m) continue;
+    if (!m.userData.c0) m.userData.c0 = m.color.clone();
+    m.color.copy(m.userData.c0).multiplyScalar(inside ? 1.5 : 1); }
+}
 function houseEnvK(k) {   // the house's reflections scaled (an evening in a room: its own light leads)
   if (!HMATS || k === HENVK) return; HENVK = k;
   for (const m of Object.values(HMATS)) if (m && m.envMap && "envMapIntensity" in m) m.envMapIntensity = m.userData.real ? 1 : finishEnv(m) * k;   // a mirror shows its room as it is
