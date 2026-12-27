@@ -165,3 +165,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.47** (27 Dec 2026): the kitchen plinth at the front of the unit, larder bin and made-to-fit cupboard designs
 - **V6.48** (27 Dec 2026): Media wall plan: picture and upscaling page, RetroTINK SCART adapter, boiler cover sizes
 - **V6.49** (27 Dec 2026): Opens faster: the start's files load together, photos sooner, second visits from the device
+- **V6.50** (27 Dec 2026): The bathroom radiator as your photos: black ladder bars in groups of four with gaps, standing 10 up with its top just under the mirror's; the towel shelf and cabinet options sit above it.
