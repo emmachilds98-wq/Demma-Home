@@ -3470,6 +3470,57 @@ def contacts(o, floor):
 SHADE_KINDS = {"furniture", "appliance"}
 
 
+def merge_wall_planes(o):
+    """27 Dec (N603): a wall drawn by two rooms' pieces, or split at a door's head, showed thin lines down and across its flat face (each
+    piece's end shades as a corner). Plain paint pieces (no item) of one depth on one plane are made one: the union of their faces cut into
+    the fewest slabs (a door's hole stays a hole; the same area is painted, only the joins between pieces go)."""
+    bs, bt = o.boxes.get("paint"), o.bt.get("paint")
+    if not bs:
+        return
+    groups, rest = {}, []
+    for b, t in zip(bs, bt):
+        if t != -1:
+            rest.append((b, t)); continue
+        if b[3] - b[0] <= 20 and b[3] - b[0] < b[5] - b[2]:        # a wall along z: its depth in x
+            groups.setdefault((2, b[0], b[3]), []).append(b)
+        elif b[5] - b[2] <= 20:                                      # a wall along x: its depth in z
+            groups.setdefault((0, b[2], b[5]), []).append(b)
+        else:
+            rest.append((b, t))
+    out = []
+    for (ax, d0, d1), g in groups.items():
+        if len(g) == 1:
+            out.append(g[0]); continue
+        us = sorted({v for b in g for v in (b[ax], b[ax + 3])}); ys = sorted({v for b in g for v in (b[1], b[4])})
+        cov = [[any(b[ax] <= (us[i] + us[i + 1]) / 2 <= b[ax + 3] and b[1] <= (ys[j] + ys[j + 1]) / 2 <= b[4] for b in g) for j in range(len(ys) - 1)] for i in range(len(us) - 1)]
+        runs = []                                                    # per column: its covered y runs (j0, j1)
+        for i, col in enumerate(cov):
+            r, j = [], 0
+            while j < len(col):
+                if col[j]:
+                    k = j
+                    while k + 1 < len(col) and col[k + 1]:
+                        k += 1
+                    r.append((j, k + 1)); j = k + 1
+                else:
+                    j += 1
+            runs.append(r)
+        open_ = {}                                                   # a run -> where it started, while the next column repeats it
+        for i in range(len(us)):
+            cur = set(runs[i]) if i < len(us) - 1 else set()
+            for r in list(open_):
+                if r not in cur:
+                    i0 = open_.pop(r); out.append(_slab(ax, d0, d1, us[i0], us[i], ys[r[0]], ys[r[1]]))
+            for r in cur:
+                open_.setdefault(r, i)
+    o.boxes["paint"] = [b for b, _ in rest] + [list(b) for b in out]
+    o.bt["paint"] = [t for _, t in rest] + [-1] * len(out)
+
+
+def _slab(ax, d0, d1, a0, a1, y0, y1):
+    return [a0, y0, d0, a1, y1, d1] if ax == 0 else [d0, y0, a0, d1, y1, a1]
+
+
 def piece_shade(o, floor):
     """V2.52 (REAL_PLAN R2, N8): where each standing piece meets the floor: its outline (each cluster of an item's shapes that touch, so
     two chairs are two) for the viewer's soft shade round its foot and up the wall beside it (20_go.js pieceShade), worked out once here
@@ -4328,7 +4379,7 @@ def build():
             steps.append(lambda: porch(o))
         for step in steps:                                   # no piece's tag runs on into the next builder
             o.end(); step(); o.end()
-        piece_shade(o, floor); edge_shade(o, floor)
+        merge_wall_planes(o); piece_shade(o, floor); edge_shade(o, floor)
         sizes = room_sizes()
         for rid, r in sizes.items():
             if r["floor"] == floor and r["name"] and (r["x1"] - r["x0"]) * (r["z1"] - r["z0"]) >= 5000:   # say less: no labels on the tiny stores
