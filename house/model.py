@@ -1447,7 +1447,8 @@ def kitchen(o):
     o.item("kitchen.worktop", "The worktops and sink", "kitchen")
     # the metro tiles: worktop to the wall units on the east and front walls, to the ceiling behind the cooker
     o.item("kitchen.tiles", "The metro tiles", "kitchen", kind="finish", src="client's photos", measure=False)
-    o.box("metro", 0, Y(TOP), BACK + DEEP, 0.8, Y(145), 36.2)
+    p_t = K["pipes"]["z"]
+    o.box("metro", 0, Y(TOP), p_t[1] + 0.2, 0.8, Y(145), 36.2)   # 27 Dec (N602): on past the corner unit to the window wall, up to the pipes' boxing (was from the unit's front: a bare patch under the left cupboards)
     t0, t1 = K["tiles_to_ceiling"]
     o.box("metro", 0, Y(145), t0, 0.8, Y(CEIL), t1)
     o.box("metro", 0, Y(TOP), 35.4, 135, Y(145), 36.2)
@@ -2132,6 +2133,18 @@ def bath_options(o):
     o.box("oak", bx0 + 1, y + bh, cq["z"][0], bx1 - 1, y + bh + cq["t"], cq["z"][1])
     o.box("book2", (bx0 + bx1) / 2 - 8, y + bh + cq["t"], cq["z"][0] + 3, (bx0 + bx1) / 2 + 8, y + bh + cq["t"] + 2.5, cq["z"][1] - 3)
     o.box("pc_white", bx0 + 8, y + bh + cq["t"], cq["z"][0] + 6, bx0 + 14, y + bh + cq["t"] + 8, cq["z"][0] + 12)
+    # N594: a round mirror in the cabinet's footprint, and N595: a ledge and towel hooks over the bath
+    o.item("kopt.bath.mirror.oak", "A round mirror over the basin", "bathroom", src=src, axis="z", measure=False)
+    zc, yc = (mc["z"][0] + mc["z"][1]) / 2, y + (mc["y"][0] + mc["y"][1]) / 2
+    o.tube("black", "x", xw - 1.4, xw, zc, yc, 26, 48)                                          # a 52 across ring
+    o.tube("mirror", "x", xw - 1.8, xw - 1.4, zc, yc, 24.6, 48)                                    # the glass in it
+    o.item("kopt.bath.bath.hooks", "An oak ledge and towel hooks over the bath", "bathroom", src=src, axis="z", measure=False)
+    yl = y + bq["ys"][0]
+    o.box("oak", xw0, yl - 2.5, za, xw0 + 8, yl, zb)                                              # the ledge, 8 deep
+    o.box("rattan", xw0 + 1.5, yl, zb - 18, xw0 + 6.5, yl + 7, zb - 4)                            # a small basket on it
+    for k, hz in enumerate((za + 10, (za + zb) / 2, zb - 10)):                                     # three hooks under it, a towel on one
+        o.tube("chrome", "x", xw0, xw0 + 4, hz, yl - 12, 0.5, 6)
+    o.box("cloth3", xw0 + 3.8, yl - 52, (za + zb) / 2 - 7, xw0 + 5.4, yl - 10, (za + zb) / 2 + 7)   # a towel hung from the middle hook
 
 
 def wc_options(o):
@@ -3469,6 +3482,57 @@ def contacts(o, floor):
 SHADE_KINDS = {"furniture", "appliance"}
 
 
+def merge_wall_planes(o):
+    """27 Dec (N603): a wall drawn by two rooms' pieces, or split at a door's head, showed thin lines down and across its flat face (each
+    piece's end shades as a corner). Plain paint pieces (no item) of one depth on one plane are made one: the union of their faces cut into
+    the fewest slabs (a door's hole stays a hole; the same area is painted, only the joins between pieces go)."""
+    bs, bt = o.boxes.get("paint"), o.bt.get("paint")
+    if not bs:
+        return
+    groups, rest = {}, []
+    for b, t in zip(bs, bt):
+        if t != -1:
+            rest.append((b, t)); continue
+        if b[3] - b[0] <= 20 and b[3] - b[0] < b[5] - b[2]:        # a wall along z: its depth in x
+            groups.setdefault((2, b[0], b[3]), []).append(b)
+        elif b[5] - b[2] <= 20:                                      # a wall along x: its depth in z
+            groups.setdefault((0, b[2], b[5]), []).append(b)
+        else:
+            rest.append((b, t))
+    out = []
+    for (ax, d0, d1), g in groups.items():
+        if len(g) == 1:
+            out.append(g[0]); continue
+        us = sorted({v for b in g for v in (b[ax], b[ax + 3])}); ys = sorted({v for b in g for v in (b[1], b[4])})
+        cov = [[any(b[ax] <= (us[i] + us[i + 1]) / 2 <= b[ax + 3] and b[1] <= (ys[j] + ys[j + 1]) / 2 <= b[4] for b in g) for j in range(len(ys) - 1)] for i in range(len(us) - 1)]
+        runs = []                                                    # per column: its covered y runs (j0, j1)
+        for i, col in enumerate(cov):
+            r, j = [], 0
+            while j < len(col):
+                if col[j]:
+                    k = j
+                    while k + 1 < len(col) and col[k + 1]:
+                        k += 1
+                    r.append((j, k + 1)); j = k + 1
+                else:
+                    j += 1
+            runs.append(r)
+        open_ = {}                                                   # a run -> where it started, while the next column repeats it
+        for i in range(len(us)):
+            cur = set(runs[i]) if i < len(us) - 1 else set()
+            for r in list(open_):
+                if r not in cur:
+                    i0 = open_.pop(r); out.append(_slab(ax, d0, d1, us[i0], us[i], ys[r[0]], ys[r[1]]))
+            for r in cur:
+                open_.setdefault(r, i)
+    o.boxes["paint"] = [b for b, _ in rest] + [list(b) for b in out]
+    o.bt["paint"] = [t for _, t in rest] + [-1] * len(out)
+
+
+def _slab(ax, d0, d1, a0, a1, y0, y1):
+    return [a0, y0, d0, a1, y1, d1] if ax == 0 else [d0, y0, a0, d1, y1, a1]
+
+
 def piece_shade(o, floor):
     """V2.52 (REAL_PLAN R2, N8): where each standing piece meets the floor: its outline (each cluster of an item's shapes that touch, so
     two chairs are two) for the viewer's soft shade round its foot and up the wall beside it (20_go.js pieceShade), worked out once here
@@ -4026,6 +4090,20 @@ def landing_beer(o):
         o.lathe(cap, x, yt + top - 0.25, z, [(0, 0), (1.62, 0), (1.62, 0.55), (1.45, 0.75), (0, 0.75)])   # the crown cap
 
 
+def landing_boxes(o):
+    """N593: the same floating shelf over the three doors as the beer shelf, but for storage: lidded boxes for spare bedding, towels and
+    bags, `kopt.landing.beer.boxes`, hidden till picked (22_kitopts.js slot 134). Same wall, shelf and height as survey_data.LANDING_OPTS["beer"]."""
+    B, y = D.LANDING_OPTS["beer"], FLOOR_Y["first"]
+    xw, (za, zb), yt, d, t = B["x"], B["z"], y + B["y"], B["d"], B["t"]
+    o.item("kopt.landing.beer.boxes", "Lidded storage boxes over the doors", "landing", kind="decor", src=D.LANDING_OPTS["src"] + " (N593)", data=("LANDING_OPTS", "beer"), axis="z", measure=False)
+    o.box("oak", xw, yt - t, za, xw + d, yt, zb)
+    n = 7; gap = (zb - za - 6) / n
+    for i in range(n):
+        z0 = za + 3 + gap * i + 1.5; z1 = za + 3 + gap * (i + 1) - 1.5; m = ("storebox", "rattan")[i % 2]
+        o.box(m, xw + 1, yt, z0, xw + d - 1, yt + 26, z1)                                       # the box
+        o.box("pc_white" if i % 2 == 0 else "oak", xw + 0.6, yt + 26, z0 - 0.4, xw + d - 0.6, yt + 28, z1 + 0.4)   # its lid
+
+
 def bed1_small(o):
     """N483 (the client, 18 Dec 2026): bedroom 1's small-space storage, wall-hung on the head wall (x 0), pieces `kopt.bed1.small.*`, hidden
     till picked (22_kitopts.js). survey_data.BED1_SMALL."""
@@ -4319,7 +4397,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
+            steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: landing_boxes(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
@@ -4327,7 +4405,7 @@ def build():
             steps.append(lambda: porch(o))
         for step in steps:                                   # no piece's tag runs on into the next builder
             o.end(); step(); o.end()
-        piece_shade(o, floor); edge_shade(o, floor)
+        merge_wall_planes(o); piece_shade(o, floor); edge_shade(o, floor)
         sizes = room_sizes()
         for rid, r in sizes.items():
             if r["floor"] == floor and r["name"] and (r["x1"] - r["x0"]) * (r["z1"] - r["z0"]) >= 5000:   # say less: no labels on the tiny stores
