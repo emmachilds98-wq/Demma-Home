@@ -177,6 +177,9 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   on the page's thread, so a timer or an import in that wait fires late there; `loadPhotos()` is called straight, not by a timer. What the start costs
   the processor here (about 1.4 s): the living room 0.6 (hidden from outside, N563), the house 0.6. The service worker isn't registered on
   http: register it by hand from a probe to test it.
+- **The loop stopping (N610):** headless Chromium sometimes gives two frames running the same time. A site check where the camera never moved
+  (eye still at 1461, turned +0.000, `said ''`) was most likely this (never caught in the act on CI), not a slow machine. To force it: wrap `requestAnimationFrame` before the page
+  loads and hand one callback the last time again.
 - **KTX2 (N196, was N22/N31 and #133):** the colour photos also as KTX2 (ETC1S), made at build by npm's `ktx2-encoder` (basisu as
   WebAssembly: no binary to build), cached in `.ktx2cache`; three's `KTX2Loader` (its own file, three from the one bundle) and basis
   transcoder (0.58 MB) copied into `_site`; the compressed data put into the same texture objects so no shader changes; JPEG fallback.

@@ -466,6 +466,13 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 82. The picture could freeze (27 Dec 2026)
+Main's site check had failed on and off since at least 18 Dec (the hall's stick and drag, the figure dropped in, the double-tap: the camera never moved).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N610 | **The 3D freezing till a reload.** Two frames given the same time by the browser stopped the drawing loop for good (in since N321, 27 Nov): the second was dropped and nothing could ask for the next. Now it asks again. The mouse-look check waits for the look to move, not 1.5 s | `17_render_loop.js`, `check_site.py` | | Done |
+
 ## 81. Open faster (27 Dec 2026)
 Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is
 fetched needlessly; the start waits on files one after another (page, the 3D, three.js, the area lights' tables, the bake's list, the
