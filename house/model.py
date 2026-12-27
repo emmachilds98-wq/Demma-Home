@@ -1447,7 +1447,8 @@ def kitchen(o):
     o.item("kitchen.worktop", "The worktops and sink", "kitchen")
     # the metro tiles: worktop to the wall units on the east and front walls, to the ceiling behind the cooker
     o.item("kitchen.tiles", "The metro tiles", "kitchen", kind="finish", src="client's photos", measure=False)
-    o.box("metro", 0, Y(TOP), BACK + DEEP, 0.8, Y(145), 36.2)
+    p_t = K["pipes"]["z"]
+    o.box("metro", 0, Y(TOP), p_t[1] + 0.2, 0.8, Y(145), 36.2)   # 27 Dec (N602): on past the corner unit to the window wall, up to the pipes' boxing (was from the unit's front: a bare patch under the left cupboards)
     t0, t1 = K["tiles_to_ceiling"]
     o.box("metro", 0, Y(145), t0, 0.8, Y(CEIL), t1)
     o.box("metro", 0, Y(TOP), 35.4, 135, Y(145), 36.2)

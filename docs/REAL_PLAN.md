@@ -523,7 +523,7 @@ stops at the fridge run's end and by the pipes' corner with a raw edge; the hall
 |---|---|---|---|---|
 | N600 | **Wall join list.** Walk every house room's corners (paint to paint, paint to tile, paint to brick, stairwell, dormer cheeks, sloped ceilings) and list each odd join or split here with the room and the fix; fix those that are geometry (a gap, a step, two coats) one row each | `model.py`, `20_4_house_build.js` | | Scanned 27 Dec: see below |
 | N601 | **Bathroom tile ends.** One tile depth all round; the bath wall, window wall, box side and sink wall meet corner to corner with no step or gap; the sink wall's top meets the ceiling and the vent box with no strip; the tile top on the box and cheek level, as the photos | `survey_data.py` (BATH tiles), `model.py` | Her 24 Dec photos | Open |
-| N602 | **Kitchen tile ends.** The splashback runs corner to corner on both runs (the pipes' corner, the fridge run's end), to the units' undersides and up behind the cooker; its edges return to the wall, not stop in the air | `survey_data.py` (KITCHEN), `model.py` | Her kitchen photos | Open |
+| N602 | **Kitchen tile ends.** The splashback runs corner to corner on both runs (the pipes' corner, the fridge run's end), to the units' undersides and up behind the cooker; its edges return to the wall, not stop in the air | `survey_data.py` (KITCHEN), `model.py` | Her kitchen photos | Done: tiles run to the window wall (was from the corner unit's front) |
 | N603 | **Paint splits.** Where one wall shows two shades or a line across it (a wall built of pieces, a corner where two rooms' paints meet) the paint is one colour to the corner; walls stay paintable per wall | `20_4_house_build.js`, `model.py` | | Open |
 
 N600 scan, 27 Dec: every wall and ceiling painted a strong colour through the real path (`R3D.setFinishes`), each room looked at, the living
@@ -562,3 +562,8 @@ joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's 
 | N585 | **The wardrobe's clothes as cloth.** They read as flat card: a weave you can see, drawn in the page (nothing to download), each garment its own colour as now. Everything in the house's cloth wears it. Materials only | `20_1_house_materials.js`, `MATS` | | Done |
 | N586 | **The cooker.** A flat black block: glossy enamel, dark oven glass that reflects, matt hotplates in steel rims. Materials only, its parts and size as they are | `20_1`, `MATS` | | Done |
 | N587 | **Window frames and sills white, not grey.** By day the frames read mid grey beside white walls; the same soft white in every room, the light as it is. Materials only | `09_house_views.js` (`frameLift`) | N582 | Done |
+
+27 Dec, eye-height pass (V6.52): kitchen splashback fixed (N602). Not faults: the hall's pale rectangle over the stair door is the vent grille
+(`grille`). Open, for the render thread: the tile on the bathroom's shaded faces reads brown beside the lit pale tile, and the slopes and the
+vent boxing read darker than the flat ceiling (baked light, not paint). Open (N603): thin vertical lines on the kitchen's door-side wall at
+the wall pieces' joins (edge shade at a piece's end); cause not yet fixed.
