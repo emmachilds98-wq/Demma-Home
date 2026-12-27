@@ -233,7 +233,7 @@ class Out:
 
     def box(self, m, x0, y0, z0, x1, y1, z1):
         x0, x1 = sorted((x0, x1)); y0, y1 = sorted((y0, y1)); z0, z1 = sorted((z0, z1))
-        if x1 - x0 < 0.2 or y1 - y0 < 0.2 or z1 - z0 < 0.2:
+        if min(x1 - x0, y1 - y0, z1 - z0) < 0.1999:   # an exact 0.2 kept (rounding lost the print over bedroom 1's bed)
             return
         self.boxes.setdefault(m, []).append([round(v, 1) for v in (x0, y0, z0, x1, y1, z1)])
         self.bt.setdefault(m, []).append(self._t())
@@ -1230,13 +1230,13 @@ def _seat_frame(face, cx, cz):
     return lambda f, s: (cx + f * fx - s * fz, cz + f * fz + s * fx)
 
 
-def _back(o, m, face, cx, cz, prof, w):
-    """a seat's back: its side outline [(f, y)] (f along its facing), w wide across"""
+def _back(o, m, face, cx, cz, prof, w, sm=False):
+    """a seat's back: its side outline [(f, y)] (f along its facing), w wide across; sm (N583): shaded smooth, its outline as it is"""
     to = _seat_frame(face, cx, cz)
     if face in ("+x", "-x"):
-        o.prism(m, "z", cz - w / 2, cz + w / 2, [(to(f, 0)[0], yy) for f, yy in prof])
+        o.prism(m, "z", cz - w / 2, cz + w / 2, [(to(f, 0)[0], yy) for f, yy in prof], sm=sm)
     else:
-        o.prism(m, "x", cx - w / 2, cx + w / 2, [(to(f, 0)[1], yy) for f, yy in prof])
+        o.prism(m, "x", cx - w / 2, cx + w / 2, [(to(f, 0)[1], yy) for f, yy in prof], sm=sm)
 
 
 def desk_chair(o, cx, cz, y, face):
@@ -1256,9 +1256,9 @@ def desk_chair(o, cx, cz, y, face):
     o.lathe("black", cx, y + 8, cz, [(0, 0), (5.5, 0), (4.5, 4), (3.6, 14), (0, 14)])                   # the hub and shroud
     o.lathe("chrome", cx, y + 22, cz, [(0, 0), (2.4, 0), (2.4, sy - y - 28), (0, sy - y - 28)])           # the gas lift
     o.lathe("black", cx, sy - 6, cz, [(0, 0), (9, 0), (9, 1.5), (0, 1.5)])                                # the plate
-    o.lathe("black", cx, sy - 4.5, cz, [(0, 0), (22, 0), (25, 1.5), (26, 4.5), (25, 7.5), (22, 9), (0, 9)], 1.0, 0.96)   # the seat
+    o.lathe("chair_cloth", cx, sy - 4.5, cz, [(0, 0), (22, 0), (25, 1.5), (26, 4.5), (25, 7.5), (22, 9), (0, 9)], 1.0, 0.96)   # the seat
     _back(o, "black", face, cx, cz, [(-24, sy + 2), (-19, sy + 2), (-16, sy + 14), (-21, sy + 14)], 8)  # the spine
-    _back(o, "black", face, cx, cz, [(-21, sy + 12), (-15, sy + 12), (-13, sy + 40), (-15, sy + 62), (-19, sy + 66), (-23, sy + 66), (-24, sy + 50), (-23, sy + 24)], 46)   # the back
+    _back(o, "chair_cloth", face, cx, cz, [(-21, sy + 12), (-15, sy + 12), (-13, sy + 40), (-15, sy + 62), (-19, sy + 66), (-23, sy + 66), (-24, sy + 50), (-23, sy + 24)], 46, sm=True)   # the back, in woven cloth
     for sd in (-24, 24):                                           # the arms: a post and a pad
         (ax, az), (bx, bz) = to(-10, sd - 2), to(6, sd + 2)
         o.box("black", min(ax, bx), sy + 8, min(az, bz), max(ax, bx), sy + 11, max(az, bz))
@@ -1275,7 +1275,7 @@ def bar_stool(o, cx, cz, y, face, seat=65.0):
     o.lathe("chrome", cx, y + 26, cz, [(15.5, 0), (17, 0), (17, 1.5), (15.5, 1.5), (15.5, 0)])            # the foot ring
     o.lathe("chrome", cx, sy - 6, cz, [(0, 0), (8, 0), (8, 2), (0, 2)])
     o.lathe("black", cx, sy - 4, cz, [(0, 0), (19, 0), (21, 2.5), (21.5, 5.5), (20.5, 6.5), (17, 5), (0, 4.5)], 1.0, 0.95)   # the bucket
-    _back(o, "black", face, cx, cz, [(-21, sy + 1), (-17, sy + 1), (-15, sy + 18), (-16, sy + 34), (-19, sy + 37), (-22, sy + 36), (-23, sy + 20)], 40)   # its back
+    _back(o, "black", face, cx, cz, [(-21, sy + 1), (-17, sy + 1), (-15, sy + 18), (-16, sy + 34), (-19, sy + 37), (-22, sy + 36), (-23, sy + 20)], 40, sm=True)   # its back
 
 
 def fridge_freezer(o, x0, x1, z0, z1, face, Y):
@@ -1336,13 +1336,13 @@ def kitchen(o):
         o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
-        # N198: a kickboard over the legs, set back 5 (the units on legs before)
+        # N198/N559: a kickboard over the legs, its face flush with the doors' (the client, 27 Dec 2026: the plinth at the front of the unit)
         if face == "+z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 - 5)
+            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 + 1.8)
         elif face == "-z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 5, x1 - 0.5, Y(LEG), z1 - 1)
+            o.box("kunit", x0 + 0.5, Y(0), z0 - 1.8, x1 - 0.5, Y(LEG), z1 - 1)
         else:
-            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 - 5, Y(LEG), z1 - 0.5)
+            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 + 1.8, Y(LEG), z1 - 0.5)
         if corner:
             return
         # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
@@ -1376,7 +1376,7 @@ def kitchen(o):
                         cx_, cz_ = x0 + (x1 - x0) * u, z0 + (z1 - z0) * v; rp = 7.2 if i % 3 else 9.0
                         o.lathe("chrome", cx_, Y(90.5), cz_, [(0, 0), (rp + 1.0, 0), (rp + 1.0, 0.5), (0, 0.5)])
                         o.lathe("ring", cx_, Y(90.5), cz_, [(0, 0), (rp, 0), (rp, 1.1), (rp - 0.6, 1.5), (0, 1.5)])
-                    front(face, x0, x1, z0, z1, Y(72), Y(84), "black", inset=3)
+                    front(face, x0, x1, z0, z1, Y(72), Y(84), "glass_dark", inset=3)
                     if face == "+x":                                   # its knobs along the panel, the oven door's bar handle
                         for i in range(6):
                             kz = z0 + 7 + i * (z1 - z0 - 14) / 5
@@ -1585,7 +1585,7 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
     o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
     o.box("gloss", fa + 0.5, Y(12), zf0 + 1, fb - 0.5, Y(H["h"]), zf1)                        # the carcass, floor to the wall units' tops
-    o.box("kunit", fa + 0.5, Y(0), zf0 + 5, fb - 0.5, Y(12), zf1 - 1)                         # its plinth
+    o.box("kunit", fa + 0.5, Y(0), zf0 - 1.8, fb - 0.5, Y(12), zf1 - 1)                     # its plinth, flush with the doors
     (oy0, oy1) = H["oven_y"]
     front("-z", fa, fb, zf0, zf1, Y(12.3), Y(oy0 - 0.3), "kunit", inset=0.8)                 # the cupboard under it
     o.box("khandle", (fa + fb) / 2 - 5, Y(oy0 - 8.8), zf0 - 4.5, (fa + fb) / 2 + 5, Y(oy0 - 7.2), zf0 - 1.8)
@@ -1819,6 +1819,52 @@ def kitchen_stores(o):
                     o.lathe("jar" if int(xc + t) % 2 else "steel", xc, top, (za + zb) / 2, [(0, 0), (4.0, 0), (4.0, 14), (0, 14)])
                     xc += 10
     o.box("gap", xe - 0.3, Y(0), U["z"][0][0] - 0.4, xe, Y(1.0), U["z"][-1][1] + 0.4)         # the shadow line under them
+    # N571: bins and a store (the client, 27 Dec 2026): two pull-out bin units by the door, cupboards behind them to the soffit, all
+    # fronts flush with the stair wall like the pull-outs; the recycling one shown pulled out with its bin
+    Bn = L["bins"]
+    o.item("kopt.larder.bins", "Bin pull-outs and cupboards under the stairs", "lower_store", src=Bn["src"], measure=False)
+    for k, (za, zb) in enumerate(Bn["z"]):
+        dx = -Bn["shown_out"] if k == 1 else 0.0
+        fx0, fx1 = xe - 1.4 + dx, xe + dx
+        o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(Bn["h"]), zb - 0.2)
+        o.box("black", fx0 - 1.2, Y(Bn["h"] - 8), (za + zb) / 2 - 7, fx0, Y(Bn["h"] - 5), (za + zb) / 2 + 7)
+        if dx:
+            bw, bd, bh = Bn["bin"]; zc = (za + zb) / 2
+            for zs in (za + 0.6, zb - 2.4):
+                o.box("birch", fx1, Y(1.0), zs, xe + 40 + dx, Y(Bn["h"] - 2), zs + 1.8)
+            o.box("birch", fx1, Y(6), za + 2.4, xe + 40 + dx, Y(7.8), zb - 2.4)               # the carriage floor
+            o.box("steel", fx1 + 3, Y(7.8), zc - bw / 2, fx1 + 3 + bd, Y(7.8 + bh), zc + bw / 2)  # the bin
+            o.box("black", fx1 + 3 - 0.4, Y(7.8 + bh), zc - bw / 2 - 0.4, fx1 + 3 + bd + 0.4, Y(7.8 + bh + 2), zc + bw / 2 + 0.4)   # its lid, ajar
+    for za, zb in Bn["cup"]:
+        h = soff(za) - U["clear"]
+        o.box("kunit", xe - 1.4, Y(1.0), za + 0.2, xe, Y(h), zb - 0.2)
+        o.box("khandle", xe - 3.4, Y(h - 12), (za + zb) / 2 - 0.8, xe - 1.4, Y(h - 2), (za + zb) / 2 + 0.8)
+    o.box("gap", xe - 0.3, Y(0), Bn["z"][0][0] - 0.4, xe, Y(1.0), Bn["cup"][-1][1] + 0.4)
+    # N572: made-to-fit cupboards (the client, 27 Dec 2026): base cupboards on the stair wall, a worktop, oak shelves over, a tall slim one
+    Cm = L["custom"]; zc0, zc1 = Cm["z"]; bd, bh = Cm["base_d"], Cm["base_h"]
+    o.item("kopt.larder.custom", "Made-to-fit larder cupboards", "lower_store", src=Cm["src"], measure=False)
+    o.box("black", xe - bd + 3, Y(0), zc0, xe, Y(8), zc1)                                           # the plinth, set back, in the dark
+    nb = 3; wb = (zc1 - zc0) / nb
+    for i in range(nb):
+        za, zb = zc0 + i * wb, zc0 + (i + 1) * wb
+        o.box("kunit", xe - bd, Y(8), za + 0.3, xe - bd + 1.8, Y(bh - 0.3), zb - 0.3)             # a door, a 3 mm gap each side
+        o.box("khandle", xe - bd - 1.8, Y(bh - 12), (za + zb) / 2 - 0.8, xe - bd, Y(bh - 2), (za + zb) / 2 + 0.8)
+    o.box("kunit", xe - bd + 1.8, Y(8), zc0, xe, Y(bh), zc1)                                         # the carcass behind the doors
+    o.box("birch", xe - Cm["top_d"], Y(bh), zc0, xe, Y(bh + 2.4), Cm["shelf_z"][1] + 0.0)             # the worktop for the shopping
+    o.box("birch", xe - bd, Y(bh), Cm["shelf_z"][1], xe, Y(bh + 2.4), zc1)
+    sz0, sz1 = Cm["shelf_z"]
+    for h in Cm["shelves"]:
+        o.box("oak", xe - Cm["shelf_d"], Y(h), sz0, xe, Y(h + 2.4), sz1)
+        o.box("oak", xe - Cm["shelf_d"], Y(h + 2.4), sz0, xe - Cm["shelf_d"] + 1.0, Y(h + 4.4), sz1)   # a lip
+        for z in range(int(sz0) + 4, int(sz1) - 20, 26):
+            o.box("storebox", xe - Cm["shelf_d"] + 3, Y(h + 2.4), z, xe - 3, Y(h + 20), z + 22)
+    o.box("rattan", xe - 26, Y(bh + 2.4), sz0 + 6, xe - 3, Y(bh + 16), sz0 + 34)                  # a basket and a crate on the worktop
+    o.box("storebox", xe - 24, Y(bh + 2.4), sz0 + 50, xe - 4, Y(bh + 18), sz0 + 76)
+    tz0, tz1 = Cm["tall_z"]
+    o.box("kunit", xe - bd, Y(8), tz0, xe - bd + 1.8, Y(Cm["tall_h"]), tz1)
+    o.box("khandle", xe - bd - 1.8, Y(100), tz0 + 3, xe - bd, Y(130), tz0 + 4.6)
+    o.box("kunit", xe - bd + 1.8, Y(8), tz0, xe, Y(Cm["tall_h"]), tz1)
+    o.box("led", xe - Cm["shelf_d"] + 2, Y(Cm["shelves"][-1] - 0.6), sz0 + 3, xe - Cm["shelf_d"] + 3.5, Y(Cm["shelves"][-1]), sz1 - 3)
     # N395/N448: the fridge in the larder (22_kitchen.js KIT_FRIDGE): in the washer dryer's corner, facing the door down the way in, the
     # shelves over the corner off; a new socket over it
     O = D.KITCHEN["options"]
@@ -3580,10 +3626,13 @@ def column_radiator(o, axis, wall, out, a0, a1, y0, y1):
             o.box(m, wall + out * d0, ya, p0, wall + out * d1, yb, p1)
     for p in (a0, a1 - 4):                                         # the side columns
         put("black", p, p + 4, 3.0, 8.0, y0, y1)
-    n = max(8, int((y1 - y0) / 6))
-    for k in range(n):                                             # the horizontal bars, 6 apart
-        yy = y0 + 2 + (y1 - y0 - 6) * k / (n - 1)
-        put("black", a0 + 4, a1 - 4, 4.0, 7.0, yy, yy + 3.2)
+    yy = y1 - 6                                                    # N490, her photos (24 Dec): the bars in groups of 4, 4 apart, a gap of 12 between groups, from the top down
+    while yy > y0 + 2:
+        for _ in range(4):
+            if yy > y0 + 2:
+                put("black", a0 + 4, a1 - 4, 4.0, 6.5, yy, yy + 2.0)
+            yy -= 4.0
+        yy -= 8.0
     for yy in (y0 + 20, y1 - 20):                                  # the brackets
         for p in (a0 + 1.5, a1 - 2.5):
             put("black", p, p + 1, 0.0, 3.0, yy, yy + 1.5)
@@ -4298,8 +4347,8 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
-    "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "black_app": ("#1f2023", 0.35), "glass_dark": ("#17191c", 0.1),
-    "ring": ("#2b2c2e", 0.6), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
+    "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "chair_cloth": ("#26262a", 0.95), "black_app": ("#1c1d20", 0.16), "glass_dark": ("#17191c", 0.05),
+    "ring": ("#1b1c1d", 0.5), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
     "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.35), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer

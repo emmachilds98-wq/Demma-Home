@@ -157,7 +157,7 @@ TRACK = [
     ("To buy", "Active optical HDMI cable for the PC, certified Ultra High Speed (48 Gbps), about 5 m", "8 TV, consoles and AV", "1", 20, 60),
     ("To buy", "High Speed HDMI leads, 1–2 m; two 90° HDMI adapters in case the TV's plugs need them", "8 TV, consoles and AV", "5 + 2", 25, 40),
     ("To buy", "RetroTINK-6X CE upscaler for the PS2 and PS1 (order on restock; UK price includes VAT and import fees)", "8 TV, consoles and AV", "1", 200, 240),
-    ("To buy", "PS2 component video cable, good quality", "8 TV, consoles and AV", "1", 10, 20),
+    ("To buy", "PS2 component video cable, good quality, and a component (YPbPr) to SCART adapter or lead: the RetroTINK-6X CE has a SCART input only", "8 TV, consoles and AV", "1 + 1", 20, 40),
     ("To buy", "Optical (TOSLINK) cable, 2 m, PS2 straight to the soundbar", "8 TV, consoles and AV", "1", 5, 10),
     ("To buy", "RGB SCART cable for the PS1", "8 TV, consoles and AV", "1", 8, 15),
     ("To do", "Connect the TV inputs; set up the PS2 and RetroTINK", "8 TV, consoles and AV", "", None, None),
@@ -447,6 +447,8 @@ OTHER_SOURCES = [
     "The selling agent: floor plans and listing photos for the house",
     "OpenStreetMap: the buildings and roads round the house (the back of the house faces 14° east of north); the sun's path from the NOAA solar position formulas",
     "ConsoleMods: PS2 Component Video Out setting",
+    "RetroTINK: RetroTINK-6X CE product page and launch post (SCART input only; 1080p60 default output, 1440p maximum); ConsoleMods: RetroTINK-4K and 6X output resolutions and SCART formats (YPbPr and RGsB up to 1080p60)",
+    "RTINGS: LG C6 OLED 2026 calibration settings (Game Optimizer, ALLM, VRR); LG support: How to use the Game Optimizer",
     "GOV.UK: Electrical safety, Approved Document P (2013 edition, for use in England): notifiable work is a new circuit, a replacement consumer unit, or an addition or alteration to a circuit in a special location (round a bath or shower); like-for-like replacements and additions to existing circuits elsewhere are not notifiable (gov.uk/government/publications/electrical-safety-approved-document-p)",
     "IET Electrical: Part P, England and Wales (notifiable and non-notifiable work); Planning Portal: Electrics, Building Regulations (non-notifiable work must still meet the regulations, BS 7671)",
 ]
@@ -599,7 +601,8 @@ def steps():
              check="Every bulb answers the app, the presets recall, and from the sofa no spot head shows in the screen or shines in your eyes."),
         dict(n=13, part=["AV", "Network"], title="Connect and finish", who="You", time="1 day", buy=["8 TV, consoles and AV", "9 Vinyl kit", "10 Finishing"], see=[("network", "AV"), ("network", "Network")],
              do=["TV inputs: HDMI 1 the PC, HDMI 2 the soundbar (eARC), HDMI 3 the Series X, HDMI 4 the HDMI switch (Xbox One, 360, PS3, RetroTINK).",
-                 "The PS2 by component into the RetroTINK and by optical to the soundbar; the PS1 by RGB SCART.",
+                 "The PS2 by component (through the YPbPr-to-SCART adapter) into the RetroTINK and by optical to the soundbar; the PS1 by RGB SCART.",
+                 "RetroTINK: output 1080p60, then the TV and console settings on the Picture and upscaling page.",
                  "The deck to the preamp, the preamp to the soundbar's AUX; set the tracking weight; soundbar in Music mode for vinyl.",
                  "Network stage 2: plug each Cat6 run into its Deco, check Deco B and C show \"Ethernet\", and give the Series X and PC high priority.",
                  "Label both outlets of the double socket and each HDMI switch input; set the sub and rear levels from the sofa."],
@@ -839,6 +842,32 @@ def wiring_html():
     return ("<h3>The wiring plan, before the carcass goes in</h3><p>Lay the channel's trunking, the conduits and every lead below, "
             "label both ends, then build the base over them. Mains on one side of the trunking, HDMI, Cat6 and audio on the other.</p>"
             f"<table class='tight'><tr><th>Device</th><th>Leads, and where they plug in</th><th>Route</th></tr>{tr}</table>")
+
+
+def picture_html():
+    """N590: who scales what, from each source to the TV, and the settings that keep it clean."""
+    rows = [
+        ("PC", "Up to 4K, high refresh (the TV's PC mode takes up to 165 Hz)", "Nothing: sent at the TV's own 4K", "TV HDMI 1; VRR on; the PC input icon so it stays 4:4:4"),
+        ("Series X", "4K, up to 120 Hz, HDR", "Nothing", "TV HDMI 3; VRR and ALLM on; HDR with HGiG"),
+        ("Xbox One · 360 · PS3", "720p or 1080p (many 360 and PS3 games draw below 1080p and the console scales them)", "The console to its output, the TV from there", "Set the console to 1080p, not 720p or Auto: 1080p to 4K is an exact 2 times, so the TV's scaling is clean"),
+        ("PS2", "480i, or 480p in games that offer it (component)", "The RetroTINK: deinterlaces and scales", "Console: Component Video Out on, 480p where the game allows; RetroTINK output 1080p60"),
+        ("PS1", "240p or 480i, in RGB over SCART", "The RetroTINK: deinterlaces and scales", "RGB SCART in; RetroTINK output 1080p60"),
+    ]
+    tr = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows)
+    return ("<h3>Picture and upscaling</h3>"
+            "<p>Upscaling is turning a low-resolution picture into the TV's 3840 × 2160. Two things can do it, the TV and the RetroTINK. "
+            "Each picture should be scaled <b>once</b>: at the RetroTINK for the PS2 and PS1, by the TV for the rest.</p>"
+            f"<table class='tight'><tr><th>Source</th><th>Sends</th><th>Scaled by</th><th>Set</th></tr>{tr}</table>"
+            "<ul>"
+            "<li><b>Why 1080p out of the RetroTINK:</b> it is its default, and 1080p to 4K is an exact 2 times, so the TV adds no blur. The 6X CE tops out at 1440p, "
+            "1.5 times 1080p to 4K, not whole: only worth it for the CRT-scanline looks. It has no HDMI input and takes SCART only (RGB, YPbPr, S-video, composite), "
+            "so the PS2's component lead goes through a YPbPr-to-SCART adapter.</li>"
+            "<li><b>Deinterlacing:</b> the PS2 and PS1 send 480i or 240p. Leave the RetroTINK's motion-adaptive deinterlacing on and the TV's own motion smoothing off.</li>"
+            "<li><b>The TV, every game input:</b> Game Optimizer picture mode (lowest lag; ALLM switches to it by itself from the consoles that ask; "
+            "turn it on by hand for the PC and the RetroTINK input). Motion smoothing and AI sharpening off; sharpness 0 for the retro input.</li>"
+            "<li><b>HDR:</b> HGiG tone mapping for the Series X and PC, so the TV does not re-map what the console already fitted to it.</li>"
+            "<li><b>Through the HDMI switch:</b> the retro input is 1080p60 at most, so any 4K60 switch will do; the Series X and PC stay straight to the TV for 4K120 and VRR.</li>"
+            "</ul>")
 
 
 def buy_first_html():
@@ -1223,6 +1252,7 @@ def _plan(deck=False):
 <li><b>Airflow:</b> console bays stay open-backed; the Series X has 15 cm each side and 21 above.</li>
 </ul>
 {wiring_html()}
+{picture_html()}
 <h3>Network</h3>
 <figure>{network()}</figure>
 <ul>

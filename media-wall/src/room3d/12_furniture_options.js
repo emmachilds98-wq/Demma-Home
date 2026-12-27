@@ -453,7 +453,7 @@ function applyLight() {
   if (inAny) { hemi.intensity = day ? (hd && WINLIGHTS.length ? 0.38 : 0.5) : 0.2; }   // by day in HD the window lights (less even fill); the sun, the room's light and its windows' kept (a second change of a light, Warmth, put them out)   // every light of the living room's, the spots too
   /* R1: by evening a house room is lit by its own ceiling light (placeRoomLights): the fill and studio down, a warm pool */
   if (inAny && !day && hd) { hemi.intensity = 0.08; skyFill.intensity = 0.2; }   // N86: an evening in HD lit by its own light (the 0.5 fill washed every wall alike)
-  houseEnvK(inAny && !day ? (hd ? 0.25 : 0.35) : 1);
+  houseEnvK(inAny && !day ? (hd ? 0.25 : 0.35) : 1); frameLift(inAny);
   scene.background.set((outside || inLiv && WHOLE) && R.HOUSE3 ?   /* N301: the living room's night sky as the house's */ (day ? "#c6d6e3" : "#1b2233") : "#0d100e");             // and a sky behind it
   if (gl.shadowMap.enabled !== hd) { gl.shadowMap.enabled = hd; MATS.forEach(m => m.needsUpdate = true); sizeRenderer(); if (LIVE && started) precompile(); }
   if (started) { if (ROOMV() && S.tod !== lastTod) applyFloors(); else outdoor(); lastTod = S.tod; }   // day or evening changes the living room's window; and a room's (applyFloors ends in outdoor), only when it changes (not each slider move)

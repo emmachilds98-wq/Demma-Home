@@ -165,9 +165,11 @@ const HCAT = {
   /* N380 (Emma, 12 Dec 2026): her two lamps to try round the house (fit.SOURCES hclamps) */
   figlamp: { n: "Walking figure floor lamp, rubber wood", k: "lamp", w: 77, d: 25, h: 162, ref: "hclamps", src: "TANGZON humanoid lamp, 77 × 25 × 162, shade 25 × 28",
     b: (W, H, D, B, L) => { const su = W / 77, sv = H / 162, c = D / 2, P = (u, v) => [u * su, v * sv];
-      const limb = (t, ...pts) => { for (let i = 1; i < pts.length; i++) {   // a wooden limb, stepped along its line
-        const [u0, v0] = P(...pts[i - 1]), [u1, v1] = P(...pts[i]), n = Math.ceil(Math.hypot(u1 - u0, v1 - v0) / 1.8);
-        for (let j = 0; j <= n; j++) { const u = u0 + (u1 - u0) * j / n, v = v0 + (v1 - v0) * j / n; B("oak", u - 1.5, v - 1.5, t - 1.5, u + 1.5, v + 1.5, t + 1.5); } } };
+      const limb = (t, ...q) => { const L2 = q.map(p => P(...p)), n = L2.length;   // a wooden limb in one piece, bent at its joint, its long edges eased
+        const edge = r => { const e = sd => L2.map(([u, v], i) => { const d = (p, k) => { const x = k[0] - p[0], y = k[1] - p[1], l = Math.hypot(x, y); return [x / l, y / l]; };
+            const p = i ? d(L2[i - 1], L2[i]) : d(L2[0], L2[1]), k = i < n - 1 ? d(L2[i], L2[i + 1]) : p, m = [-(p[1] + k[1]), p[0] + k[0]], l2 = 1 + p[0] * k[0] + p[1] * k[1];
+            return [u + sd * r * m[0] / l2, v + sd * r * m[1] / l2]; }); return [...e(1), ...e(-1).reverse()]; };
+        B.P("oak", t - 1.5, t + 1.5, edge(1)); B.P("oak", t - 1, t + 1, edge(1.5)); };
       L("oak", W / 2, c, 0, [[0, 0], [W / 2 - 0.5, 0], [W / 2 - 0.5, 2.5], [W / 2 - 2, 3.2], [0, 3.2]], [1, 17 / 77]);   // the oval track
       limb(c - 3.5, [38, 80], [29, 44], [20, 8]); limb(c + 3.5, [38, 80], [49, 45], [57, 8]);   // the legs, mid stride
       B("oak", 15 * su, 3, c - 5, 27 * su, 6.5, c - 2); B("oak", 52 * su, 3, c + 2, 64 * su, 6.5, c + 5);   // the feet, on the track
@@ -545,14 +547,17 @@ function hcFrame(it) {
 /* a catalogue piece's boxes and lathes, built in a box (the swapped piece's, or the added one's), tagged t */
 function hcBuild(key, it, t) {
   const C = HCAT[key], b = it.b, { a, o, flip } = hcFrame(it), W = b[a + 3] - b[a], H = b[4] - b[1], D = b[o + 3] - b[o];
-  const out = { boxes: {}, bt: {}, lathes: [] };
+  const out = { boxes: {}, bt: {}, lathes: [], prisms: [] };
   const at = (u, v, w) => { const p = [0, b[1] + v, 0]; p[a] = b[a] + u; p[o] = flip ? b[o + 3] - w : b[o] + w; return p; };
   const B = (m, u0, v0, t0, u1, v1, t1) => { const p = at(u0, v0, t0), q = at(u1, v1, t1), bx = [0, 1, 2].map(i => Math.min(p[i], q[i])).concat([0, 1, 2].map(i => Math.max(p[i], q[i])));
     if (bx[3] - bx[0] < 0.05 || bx[4] - bx[1] < 0.05 || bx[5] - bx[2] < 0.05) return;
     (out.boxes[m] = out.boxes[m] || []).push(bx.map(v => Math.round(v * 10) / 10)); (out.bt[m] = out.bt[m] || []).push(t); };
   const L = (m, u, w, v, p, sc) => out.lathes.push({ c: at(u, v, w), p, s: sc ? (a === 0 ? sc : [sc[1], sc[0]]) : [1, 1], m, t });   // N225: oval: sc along its wall, out   // a turned part round (u, w), its profile [radius, up]
   const rr = H3R(it.r), end = !!rr && (a === 2 ? rr[3] : rr[1]) - b[a + 3] < 2;   // N225: it stands in its wall's far corner (a corner basin's side)
-  C.b(W, H, D, B, L, Math.abs(Math.round(b[0] * 3 + b[1] / 7 + b[2] * 5)), end);   // N236: where it stands, for a piece that draws each copy its own
+  /* N583: a flat outline [along, up] cut from a board w0 to w1 out from the wall */
+  const P = (m, w0, w1, pts) => { const z = [w0, w1].map(w => at(0, 0, w)[o]).sort((p, q) => p - q);
+    out.prisms.push({ m, axis: a === 0 ? "z" : "x", a: z[0], b: z[1], pts: pts.map(([u, v]) => [b[a] + u, b[1] + v]), t }); };
+  C.b(W, H, D, Object.assign(B, { P }), L, Math.abs(Math.round(b[0] * 3 + b[1] / 7 + b[2] * 5)), end);   // N236: where it stands, for a piece that draws each copy its own
   return out;
 }
 const HCFK = { "-260": "lower", "0": "ground", "260": "first" };   // the floor as drawn, with the pieces swapped (their own boxes out, the new one's in their place) and those added (a new tag each)
@@ -569,7 +574,7 @@ function withCatalogue(fk, F) {
   const put = (id, key, it) => { let t = nt.indexOf(id); if (t < 0) { t = nt.length; nt.push(id); }
     const P = hcBuild(key, it, t);
     for (const [m, list] of Object.entries(P.boxes)) { (boxes[m] = boxes[m] || []).push(...list); (bt[m] = bt[m] || []).push(...P.bt[m]); }
-    lathes.push(...P.lathes); };
+    lathes.push(...P.lathes); prisms.push(...P.prisms); };
   const sb = {}; sw.forEach(id => { const P = pieceBase(id, HEDITS[id].swap); sb[tags.indexOf(id)] = P.b; put(id, HEDITS[id].swap, P); }); ad.forEach(id => put(id, HEDITS[id].add, HIT(id)));
   const shade = (F.shade || []).map(q => { const b = sb[q[0]]; return b ? [q[0], b[0], b[2], b[3], b[5], b[1], b[4] - b[1]] : q; });
   return Object.assign({}, F, { boxes, bt, lathes, prisms, tags: nt, shade });
@@ -753,7 +758,8 @@ function ideaOptKey(I, key) {   // a shop's buy for idea I: its catalogue piece 
   const r = key && (I.o || []).find(q => q[0] === key); if (!r) return null; const hk = `opt.${I.id}.${key}`; if (HCAT[hk]) return hk;
   const [, k, look, n, shop, w, d, h, p, url, m, m2, c, on] = r, own = k === "idea" && HCAT[look];
   HCAT[hk] = { n, k: "idea", w, d, h, ref: key, src: `${shop}, ${n}`, shop, p, url, on, look, opt: true,
-    b: own ? (W, H, D, B, L, ...x) => own.b(W, H, D, (q, ...a) => B(q === ST || q === "oak" ? m : q, ...a), L, ...x) : hcMake(k, look, m, m2, c) };
+    b: own ? (W, H, D, B, L, ...x) => { const as = q => q === ST || q === "oak" ? m : q;   // its own shape in this look's material
+      return own.b(W, H, D, Object.assign((q, ...a) => B(as(q), ...a), { P: (q, ...a) => B.P(as(q), ...a) }), L, ...x); } : hcMake(k, look, m, m2, c) };
   return hk;
 }
 function optBox(p, C, r) {   // N242: its back on the idea's wall, centred on its spot, its own size; on the floor or from the ceiling if so
