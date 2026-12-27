@@ -163,3 +163,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.45** (18 Dec 2026): The air vent boxing a plain rectangle, one run through bedroom 2 and the bathroom
 - **V6.46** (18 Dec 2026): Bathroom: the pull cord is on the left of the door as you walk in
 - **V6.47** (27 Dec 2026): the kitchen plinth at the front of the unit, larder bin and made-to-fit cupboard designs
+- **V6.48** (27 Dec 2026): Media wall plan: picture and upscaling page, RetroTINK SCART adapter, boiler cover sizes
