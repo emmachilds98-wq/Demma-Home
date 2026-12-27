@@ -194,6 +194,12 @@ function sunAt(house) {   // house: the house's rooms' one sun; else the living 
    over both, as bright in all as the two (k: their area over the light's); a light without shadows lit the room next door through the
    wall anyway. Upstairs the back's two bedrooms' and bathroom's */
 let WPANELS = null;
+/* N582: a window's light flat on the wall's inner face, square to the room. It was tipped 22° at the floor, so its foot sat out in the
+   window's recess: the recess's sides burnt white in wedges, and its plane cut a dark slant across the walls and ceiling beside it */
+function winLightAt(l, o) {
+  const r = R.HOUSE3.rooms[o.rooms[0]], cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
+  l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy, o.line + d * 100));
+}
 function winPanels() {
   if (WPANELS) return WPANELS;
   const ws = Object.values(R.HOUSE3.items || {}).filter(it => it.k === "window" && it.op && it.op.axis === "x" && R.HOUSE3.rooms[it.r])
@@ -218,9 +224,7 @@ function placeRoomLights() {
   if (WHOLE && hd && R.HOUSE3) {   // N299: a real card in HD: every light and window at its own room's level, always, whatever you're in
     if (POOL.key !== "whole") { POOL.key = "whole"; POOL.pts = Object.values(R.HOUSE3.floors).flatMap(F => [...(F.lights || []), ...(F.lamps || [])]); POOL.wins = winPanels().slice(); }
     ROOMLIGHTS.forEach((l, k) => { const L = POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
-    WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; const r = R.HOUSE3.rooms[o.rooms[0]];
-      const cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
-      l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy - 40, o.line + d * 100));
+    WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
       l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });
     if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); reshadow(); return; }
   const n = hd ? ROOMLIGHTS.length : Math.min(4, ROOMLIGHTS.length);   // Fast: four (20_go.js: the last two are HD's)
@@ -255,9 +259,7 @@ function placeRoomLights() {
   WINLIGHTS.forEach((l, k) => { const sp = k >= k0 && strips[k - k0];
     if (sp) { l.visible = true; l.width = sp.width; l.height = sp.height; sp.updateMatrixWorld(); sp.matrixWorld.decompose(l.position, l.quaternion, new THREE.Vector3());
       l.intensity = (sp.userData.k || 520) * Math.pow(lvl("strip") / 100, 1.6); l.color.copy(warmColour()); return; }
-    const o = POOL.wins[k]; l.visible = !!o; if (!o) return; const r = R.HOUSE3.rooms[o.rooms[0]];
-    const cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
-    l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy - 40, o.line + d * 100));
+    const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
     l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())

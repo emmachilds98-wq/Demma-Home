@@ -166,3 +166,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.48** (27 Dec 2026): Media wall plan: picture and upscaling page, RetroTINK SCART adapter, boiler cover sizes
 - **V6.49** (27 Dec 2026): Opens faster: the start's files load together, photos sooner, second visits from the device
 - **V6.50** (27 Dec 2026): The bathroom radiator as your photos: black ladder bars in groups of four with gaps, standing 10 up with its top just under the mirror's; the towel shelf and cabinet options sit above it.
+- **V6.51** (27 Dec 2026): Bedroom 1's covers as one duvet and throw, the picture over the bed back, no burnt white at the windows, whiter ceilings, woven office chairs

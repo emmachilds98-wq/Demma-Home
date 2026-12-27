@@ -19,7 +19,7 @@ const HTEX_TINT = new Set(["upvc", "gloss", "brushed", "joinery", "melamine", "w
 const BED_TINT = new Set(["duvet", "pillow", "artisan"]);   // and artisan oak, a hair warmer than the oak it shares   // N113: the bedding's own colour over its cotton photo, a hair below white (it drew the photo at full white: clipped on a phone)
 /* N87: the soft things in their own colours over the cotton's white, each with a relief of its kind (blinds woven, felt knitted,
    mats' pile); the rugs, fabric boxes and tapestry their made weaves (N392) */
-const SOFT_REL = { blind_cloth: "lycksele", panel: "check", bathmat: "carpet_grey" };
+const SOFT_REL = { blind_cloth: "lycksele", panel: "check", bathmat: "carpet_grey", chair_cloth: "check" };
 /* the house's ceilings white, or the colour picked in View (the living room's keeps Look's) */
 function hceilApply() {
   if (!HMATS) return; const hex = /^#[0-9a-f]{6}$/i.test(S.hceil || "") ? S.hceil : null;

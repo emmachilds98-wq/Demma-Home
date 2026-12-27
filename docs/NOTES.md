@@ -634,3 +634,9 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - The house's lamps and LED pieces have glow cards (09 bulbHalos `ls`), so they read as lit through doorways at no light or shader cost.
 
 16 Dec 2026 (main green): the Plan, Build and Buy sheets (about 0.9 MB) are no longer fetched at idle after the first picture; a press on Plan, Build, Buy or a sticker starts the fetch (`SHEETS_JS` in `build_viewer.py`). The phone's first_visit_mb 6.54 to 5.56 locally, inside its 6.0 budget (kept).
+
+### Lessons of 27 Dec 2026 (section 83)
+- A piece exactly 0.2 thick was dropped by float rounding (2.9 - 2.7): `Out.box` now keeps it. A blank picture or a missing trim: count what `box` returns early on.
+- A window's `RectAreaLight` is bright enough (40) to burn anything within a few cm in front of its plane: keep the plane on the wall's inner face, never tipped.
+- A bed's covers are read from the model's boxes: a duvet top at least 70 wide and 15 thin at most, a turn-down higher than it, three hanging sides; a throw is a `cloth*` box lying on the top. Keep those and `bedCovers` draws them as one cloth.
+- The bake runs here: `pip install bpy` (PyPI), then `house/bake.py _site --size 1024 --samples 32 --keep DIR` (about 3.5 minutes).
