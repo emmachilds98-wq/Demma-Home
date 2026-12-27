@@ -2132,12 +2132,11 @@ def bath_options(o):
     o.box("oak", bx0 + 1, y + bh, cq["z"][0], bx1 - 1, y + bh + cq["t"], cq["z"][1])
     o.box("book2", (bx0 + bx1) / 2 - 8, y + bh + cq["t"], cq["z"][0] + 3, (bx0 + bx1) / 2 + 8, y + bh + cq["t"] + 2.5, cq["z"][1] - 3)
     o.box("pc_white", bx0 + 8, y + bh + cq["t"], cq["z"][0] + 6, bx0 + 14, y + bh + cq["t"] + 8, cq["z"][0] + 12)
-    # N594: a framed oak mirror where the mirror is (the cabinet's footprint), and N595: a ledge and towel hooks over the bath
-    o.item("kopt.bath.mirror.oak", "An oak-framed mirror over the basin", "bathroom", src=src, axis="z", measure=False)
-    fy0, fy1 = y + mc["y"][0], y + mc["y"][1]
-    o.box("mirror", xw - 1.2, fy0 + 3, za + 3, xw - 0.6, fy1 - 3, zb - 3)
-    for a_, b_, c_, d_ in ((fy0, fy0 + 3, za, zb), (fy1 - 3, fy1, za, zb), (fy0 + 3, fy1 - 3, za, za + 3), (fy0 + 3, fy1 - 3, zb - 3, zb)):
-        o.box("oak", xw - 2.6, a_, c_, xw, b_, d_)                                               # the four frame sides
+    # N594: a round mirror in the cabinet's footprint, and N595: a ledge and towel hooks over the bath
+    o.item("kopt.bath.mirror.oak", "A round mirror over the basin", "bathroom", src=src, axis="z", measure=False)
+    zc, yc = (mc["z"][0] + mc["z"][1]) / 2, y + (mc["y"][0] + mc["y"][1]) / 2
+    o.tube("black", "x", xw - 1.4, xw, zc, yc, 26, 48)                                          # a 52 across ring
+    o.tube("mirror", "x", xw - 1.8, xw - 1.4, zc, yc, 24.6, 48)                                    # the glass in it
     o.item("kopt.bath.bath.hooks", "An oak ledge and towel hooks over the bath", "bathroom", src=src, axis="z", measure=False)
     yl = y + bq["ys"][0]
     o.box("oak", xw0, yl - 2.5, za, xw0 + 8, yl, zb)                                              # the ledge, 8 deep

@@ -120,7 +120,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   151: { room: "bathroom", card: 150, name: "The mirror", plan: "now", c: [
     ["now", "Mirror", "The mirror over the basin, as now", "#c9d3d6", [0, 0], ["bath.mirror"]],
     ["cab", "Mirror cabinet", "58 × 54 × 14, two mirror doors, under the light bar, over the tap (E)", "#ebeae6", [70, 140], ["kopt.bath.mirror.cab"]],
-    ["oak", "Oak-framed mirror", "The cabinet's size, 58 × 54, in a 3 cm oak frame: warmer than the plain glass (E)", "#b8844f", [60, 110], ["kopt.bath.mirror.oak"]]] },
+    ["oak", "Round mirror", "52 across in a thin black ring, centred on the cabinet's spot, matching the black tap and radiator (E)", "#26282a", [35, 70], ["kopt.bath.mirror.oak"]]] },
   152: { room: "bathroom", card: 150, name: "Over the bath", plan: "now", c: [
     ["now", "Nothing", "The tiles bare, as now", "#d6cdbf", [0, 0], []],
     ["glass", "Glass shelves", "Two 60 × 12 at 130 and 155 on the side wall: bottles, a plant, a candle (E)", "#dfe9ee", [30, 60], ["kopt.bath.bath.glass"]],
