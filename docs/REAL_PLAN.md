@@ -495,3 +495,14 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 
 | N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
+
+## 81. Media wall plan: picture and upscaling; designs (27 Dec 2026)
+Emma, 27 Dec: "improve the media wall plan including technical info about upscaling ... improve designs as well". Read as: the media
+wall's printed plan (`build_doc.py`, step 13 and the AV buy rows) gets a one-page "Picture and upscaling" chapter (which box scales what,
+to what, with the settings to use); and the room Designs cards' weakest entries get better wording and sizes. No furniture moved.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N590 | **Picture and upscaling page.** Per source (PC, Series X, Xbox One/360, PS3, PS2, PS1): what it sends, who scales it (console, RetroTINK-6X CE, the TV), what the TV is sent, and the TV and RetroTINK settings. Cited facts (RetroTINK-6X CE: SCART-only input, 1080p60 default out, 1440p max; LG C6 Game Optimizer, ALLM, VRR, HGiG) go in Sources | `build_doc.py` (`picture_html`, step 13, `OTHER_SOURCES`) | | Claimed |
+| N591 | **The RetroTINK's SCART-only input is in the buy list.** The PS2 component lead needs a YPbPr-to-SCART adapter (or an RGsB SCART lead); the row and its price say so | `build_doc.py` (TRACK) | | Claimed |
+| N592 | **Designs wording.** Read the Designs cards (`designsAll` in `25_dock.js`, `fin:*` rows); tighten the entries that are vague or lack a size, price or source (one line each, options only). Which ones are listed in the PR | `25_dock.js` or the catalogue's data only | N590 | Open |
