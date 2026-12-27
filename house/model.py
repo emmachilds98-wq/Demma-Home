@@ -1231,12 +1231,8 @@ def _seat_frame(face, cx, cz):
 
 
 def _back(o, m, face, cx, cz, prof, w, sm=False):
-    """a seat's back: its side outline [(f, y)] (f along its facing), w wide across; sm (N583): padded, its outline one smooth curve"""
+    """a seat's back: its side outline [(f, y)] (f along its facing), w wide across; sm (N583): shaded smooth, its outline as it is"""
     to = _seat_frame(face, cx, cz)
-    if sm:                                                         # through the same corners (Catmull-Rom), four steps between two
-        n = len(prof)
-        prof = [tuple(0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3)
-                      for k in (0, 1)) for i in range(n) for a, b, c, d in [[prof[(i + j) % n] for j in (-1, 0, 1, 2)]] for t in (0, 0.25, 0.5, 0.75)]
     if face in ("+x", "-x"):
         o.prism(m, "z", cz - w / 2, cz + w / 2, [(to(f, 0)[0], yy) for f, yy in prof], sm=sm)
     else:
@@ -1260,7 +1256,7 @@ def desk_chair(o, cx, cz, y, face):
     o.lathe("black", cx, y + 8, cz, [(0, 0), (5.5, 0), (4.5, 4), (3.6, 14), (0, 14)])                   # the hub and shroud
     o.lathe("chrome", cx, y + 22, cz, [(0, 0), (2.4, 0), (2.4, sy - y - 28), (0, sy - y - 28)])           # the gas lift
     o.lathe("black", cx, sy - 6, cz, [(0, 0), (9, 0), (9, 1.5), (0, 1.5)])                                # the plate
-    o.lathe("chair_cloth", cx, sy - 4.5, cz, [(0, 0), (22, 0), (24.4, 0.8), (25.7, 2.6), (26, 4.8), (25.3, 6.8), (23.4, 8.3), (20, 9), (0, 9.6)], 1.0, 0.96)   # the seat, padded
+    o.lathe("chair_cloth", cx, sy - 4.5, cz, [(0, 0), (22, 0), (25, 1.5), (26, 4.5), (25, 7.5), (22, 9), (0, 9)], 1.0, 0.96)   # the seat
     _back(o, "black", face, cx, cz, [(-24, sy + 2), (-19, sy + 2), (-16, sy + 14), (-21, sy + 14)], 8)  # the spine
     _back(o, "chair_cloth", face, cx, cz, [(-21, sy + 12), (-15, sy + 12), (-13, sy + 40), (-15, sy + 62), (-19, sy + 66), (-23, sy + 66), (-24, sy + 50), (-23, sy + 24)], 46, sm=True)   # the back, in woven cloth
     for sd in (-24, 24):                                           # the arms: a post and a pad

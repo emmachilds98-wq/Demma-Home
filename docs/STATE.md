@@ -92,7 +92,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
 - Windows' daylight (N582, 27 Dec): each window's light lies flat on the wall's inner face, so it reaches the ceiling and leaves no burnt wedge in the recess or dark slant beside it.
 - Beds' covers (N580, 27 Dec): one duvet cloth over the top, sides and foot, turned down at the pillows, and a throw on the same surface (`bedCovers` in `20_4_house_build.js`, read from the model's duvet and throw boxes; every bed drawn that way).
-- Office chairs (N583, 27 Dec): padded backs and seats in a dark woven cloth (`chair_cloth`); the walking-figure lamp's limbs one piece each.
+- Office chairs (N583, 27 Dec): backs and seats in a dark woven cloth (`chair_cloth`), shaded smooth; the walking-figure lamp's limbs one piece each.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
 - **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
