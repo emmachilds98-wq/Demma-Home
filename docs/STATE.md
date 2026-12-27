@@ -181,7 +181,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - A phone and a PC leave out the shade and the glow while moving and bring them back 0.25 s after you stop.
 - How hard the 3D works is one table: `TIERS` and `STEP` at the top of `01_renderer.js`, the live state in `Q`; `?q=pc|phone|low|other` forces a tier (N320).
 - The tier is a first guess from the chip's name; the speed check's verdict is kept for the next visit (an Intel, AMD, Snapdragon X or Apple M that draws HD quickly gets the pc row, N323).
-- Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`).
+- Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`; two frames given one time no longer stop it for good, N610).
 - The start's files (three.js, the area lights' tables, the bake) are asked for together as the page opens (`EARLY_JS` in `build_viewer.py`, N560); the photos while the shaders build (N561).
 - Offline: `sw.js` keeps the start's files as it installs (N562) and serves the kept page after 1 s on a weak signal. Photos are a file each, kept across versions.
 - Standing in a room, a piece down the stairwell or out of doors is drawn only where an opening lets the eye see it, its shadow
