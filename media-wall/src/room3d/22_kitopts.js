@@ -20,7 +20,11 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   104: { name: "Under the stairs", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
-      "#c9a06a", [700, 1300], ["kopt.larder.pull"]]] },
+      "#c9a06a", [700, 1300], ["kopt.larder.pull"]],
+    ["bins", "Bins and a store", "Two pull-out bins (rubbish, recycling) by the door, three cupboards behind to the stair's slope; birch fronts flush (E, made to fit)",
+      "#8a8f94", [600, 1100], ["kopt.larder.bins"]],
+    ["custom", "Made-to-fit cupboards", "Base cupboards 28 deep and a birch worktop for the shopping, oak shelves over, a tall slim cupboard at the back; 60 left to walk (E, made to fit)",
+      "#b8844f", [800, 1500], ["kopt.larder.custom"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
