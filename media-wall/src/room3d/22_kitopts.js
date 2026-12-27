@@ -119,11 +119,13 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["cab", "Slim cabinet", "46 × 20 × 50 white, 150 to 200 up: spare rolls and lotions (E)", "#ebeae6", [60, 110], ["kopt.bath.rad.cab"]]] },
   151: { room: "bathroom", card: 150, name: "The mirror", plan: "now", c: [
     ["now", "Mirror", "The mirror over the basin, as now", "#c9d3d6", [0, 0], ["bath.mirror"]],
-    ["cab", "Mirror cabinet", "58 × 54 × 14, two mirror doors, under the light bar, over the tap (E)", "#ebeae6", [70, 140], ["kopt.bath.mirror.cab"]]] },
+    ["cab", "Mirror cabinet", "58 × 54 × 14, two mirror doors, under the light bar, over the tap (E)", "#ebeae6", [70, 140], ["kopt.bath.mirror.cab"]],
+    ["oak", "Round mirror", "52 across in a thin black ring, centred on the cabinet's spot, matching the black tap and radiator (E)", "#26282a", [35, 70], ["kopt.bath.mirror.oak"]]] },
   152: { room: "bathroom", card: 150, name: "Over the bath", plan: "now", c: [
     ["now", "Nothing", "The tiles bare, as now", "#d6cdbf", [0, 0], []],
     ["glass", "Glass shelves", "Two 60 × 12 at 130 and 155 on the side wall: bottles, a plant, a candle (E)", "#dfe9ee", [30, 60], ["kopt.bath.bath.glass"]],
-    ["caddy", "Bath caddy", "Bamboo across the bath, a book and a candle; lifts off (E)", "#c9a06a", [20, 40], ["kopt.bath.bath.caddy"]]] },
+    ["caddy", "Bath caddy", "Bamboo across the bath, a book and a candle; lifts off (E)", "#c9a06a", [20, 40], ["kopt.bath.bath.caddy"]],
+    ["hooks", "Ledge and hooks", "A 60 × 8 oak ledge at 130, a basket on it, three hooks under: towel and robe within reach (E)", "#b8844f", [25, 50], ["kopt.bath.bath.hooks"]]] },
   // N510: the WC's, its card fin:wc:160
   160: { room: "wc", card: 160, name: "Beside the toilet", plan: "now", c: [
     ["now", "Nothing", "The wall past the pipe box bare, as now", "#d6cdbf", [0, 0], []],
@@ -164,7 +166,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   134: { room: "landing", card: 130, name: "Over the three doors", plan: "now", c: [
     ["now", "Nothing", "The wall over the doors bare, as now", "#d6cdbf", [0, 0], []],
     ["beer", "Beer shelf", "293 × 14 floating oak, the whole wall over the doors, 35 UK beers and pale ales (Hobgoblin, Doom Bar, Punk IPA...) (E)",
-      "#b8844f", [80, 160], ["kopt.landing.beer.shelf"]]] },
+      "#b8844f", [80, 160], ["kopt.landing.beer.shelf"]],
+    ["boxes", "Lidded boxes", "The same shelf, 293 × 14, with seven lidded boxes 26 high: spare bedding, towels, bags (E)", "#c9a06a", [90, 170], ["kopt.landing.beer.boxes"]]] },
   133: { room: "landing", card: 130, name: "Over the stairwell", plan: "now", c: [
     ["now", "Nothing", "The wall by the bathroom bare, as now", "#d6cdbf", [0, 0], []],
     ["big", "Big print", "One 50 × 70 black frame, at eye level from the landing (IKEA RÖDALM)", "#3f5a48", [25, 60], ["kopt.landing.well.big"]],
