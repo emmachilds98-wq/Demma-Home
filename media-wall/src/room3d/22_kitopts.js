@@ -14,7 +14,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["tall", "Tall larder unit", "Gloss 45 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
-    ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below, 2 in front (Alpha E-Tec Plus manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
+    ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "Units' gloss round the 40 × 70 × 30 boiler, lift-off front, 15 clear below (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
     ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
   104: { name: "Under the stairs", plan: "now", c: [   // N480: the larder's stair wall
