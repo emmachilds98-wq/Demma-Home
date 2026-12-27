@@ -93,6 +93,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Windows' daylight (N582, 27 Dec): each window's light lies flat on the wall's inner face, so it reaches the ceiling and leaves no burnt wedge in the recess or dark slant beside it.
 - Beds' covers (N580, 27 Dec): one duvet cloth over the top, sides and foot, turned down at the pillows, and a throw on the same surface (`bedCovers` in `20_4_house_build.js`, read from the model's duvet and throw boxes; every bed drawn that way).
 - Office chairs (N583, 27 Dec): backs and seats in a dark woven cloth (`chair_cloth`), shaded smooth; the walking-figure lamp's limbs one piece each.
+- Cloth, cooker, window frames (N585-N587, 27 Dec): garments wear a drawn weave (`wornMap`); the cooker is gloss black enamel with dark glass and hotplates; from inside a room the window frames and sills are lifted to a soft white (`frameLift` in `09_house_views.js`), the same in every room.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
 - **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, bars in groups of four with gaps, 10 up to 155, its top just under the mirror's top (N490, her 24 Dec photos), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
