@@ -584,3 +584,16 @@ joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's 
 (`grille`). The slopes and vent boxing: done (N597). Open, for the
 render thread: the tile on the bathroom's shaded faces reads brown beside the lit pale tile (next, its own PR). Open (N603): thin vertical lines on the kitchen's door-side wall at
 the wall pieces' joins (edge shade at a piece's end); cause not yet fixed.
+
+## 92. Landing and stairs carpet, with the restored pine as a choice (27 Dec 2026)
+Emma, 27 Dec, with a photo of the upstairs landing carpet (looped pile, mixed light and dark warm grey, diagonal ribs): "this carpet is on the
+upstairs hallway landing area above the living room and the downward stairs to the kitchen, give both options to have the same restored wood
+as the entrance hallway too"; "an option of the downward stairs matching the upwards stairs"; "same for going upstairs too". Layouts and
+furniture stay; only the floor and tread finish changes, each stays customisable. The new carpet has its own name (`carpet_loop`), drawn in
+code (no photo budget); the bedrooms' `carpet_grey` is untouched.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N620 | **The looped carpet.** `carpet_loop`: a drawn, tiling texture (map, normal, roughness) in her photo's colours; the landing and top landing take it as the plan's floor; it and the restored pine (`pine_old`) are choices on every floor card | `build_textures.py`, `textures.json`, `model.py` (MATS), `plan_finishes.json`, `23_finish.js`, `16_cards.js`, `storage_ideas.py` | Her photo | In progress |
+| N621 | **Stairs down to the kitchen.** The flight's treads and risers take a choice: grey carpet (as now), the looped carpet, restored pine, or the same as the stairs up (oak) | `model.py` (`stairs()`), `23_finish.js` (slot 136 on the landing's card) | | In progress |
+| N622 | **Stairs up from the living room.** The same choices for the flight's treads: oak (as now), the looped carpet, grey carpet, restored pine | `04_living_shell.js`, `23_finish.js` (slot 135) | | In progress |
