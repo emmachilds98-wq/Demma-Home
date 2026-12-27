@@ -496,7 +496,7 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 | N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
 
-## 81. Wall joins, paint splits and tile ends (27 Dec 2026)
+## 91. Wall joins, paint splits and tile ends (27 Dec 2026)
 Emma, 27 Dec: "improve walls and the paint where we have odd connections and splits between walls ... improve kitchen and bathroom
 tiles ending in the wrong places". Furniture and layouts stay as they are; every wall, ceiling and floor stays customisable. The
 bathroom's newer tiles (the bath wall and the wall by the sink, to the ceiling, 18 Dec) stay: only where a tile run stops is fixed.
@@ -507,7 +507,7 @@ stops at the fridge run's end and by the pipes' corner with a raw edge; the hall
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N560 | **Wall join list.** Walk every house room's corners (paint to paint, paint to tile, paint to brick, stairwell, dormer cheeks, sloped ceilings) and list each odd join or split here with the room and the fix; fix those that are geometry (a gap, a step, two coats) one row each | `model.py`, `20_4_house_build.js` | | Open |
-| N561 | **Bathroom tile ends.** One tile depth all round; the bath wall, window wall, box side and sink wall meet corner to corner with no step or gap; the sink wall's top meets the ceiling and the vent box with no strip; the tile top on the box and cheek level, as the photos | `survey_data.py` (BATH tiles), `model.py` | Her 24 Dec photos | Open |
-| N562 | **Kitchen tile ends.** The splashback runs corner to corner on both runs (the pipes' corner, the fridge run's end), to the units' undersides and up behind the cooker; its edges return to the wall, not stop in the air | `survey_data.py` (KITCHEN), `model.py` | Her kitchen photos | Open |
-| N563 | **Paint splits.** Where one wall shows two shades or a line across it (a wall built of pieces, a corner where two rooms' paints meet) the paint is one colour to the corner; walls stay paintable per wall | `20_4_house_build.js`, `model.py` | | Open |
+| N600 | **Wall join list.** Walk every house room's corners (paint to paint, paint to tile, paint to brick, stairwell, dormer cheeks, sloped ceilings) and list each odd join or split here with the room and the fix; fix those that are geometry (a gap, a step, two coats) one row each | `model.py`, `20_4_house_build.js` | | Open |
+| N601 | **Bathroom tile ends.** One tile depth all round; the bath wall, window wall, box side and sink wall meet corner to corner with no step or gap; the sink wall's top meets the ceiling and the vent box with no strip; the tile top on the box and cheek level, as the photos | `survey_data.py` (BATH tiles), `model.py` | Her 24 Dec photos | Open |
+| N602 | **Kitchen tile ends.** The splashback runs corner to corner on both runs (the pipes' corner, the fridge run's end), to the units' undersides and up behind the cooker; its edges return to the wall, not stop in the air | `survey_data.py` (KITCHEN), `model.py` | Her kitchen photos | Open |
+| N603 | **Paint splits.** Where one wall shows two shades or a line across it (a wall built of pieces, a corner where two rooms' paints meet) the paint is one colour to the corner; walls stay paintable per wall | `20_4_house_build.js`, `model.py` | | Open |
