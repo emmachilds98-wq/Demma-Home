@@ -643,4 +643,5 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - A window's `RectAreaLight` is bright enough (40) to burn anything within a few cm in front of its plane: keep the plane on the wall's inner face, never tipped.
 - A bed's covers are read from the model's boxes: a duvet top at least 70 wide and 15 thin at most, a turn-down higher than it, three hanging sides; a throw is a `cloth*` box lying on the top. Keep those and `bedCovers` draws them as one cloth.
 - The bake runs here: `pip install bpy` (PyPI), then `house/bake.py _site --size 1024 --samples 32 --keep DIR` (about 3.5 minutes).
+- A test browser has no real graphics card, so it draws WITHOUT the baked light and rooms look greyer and more contrasty than on the client's devices: open `index.html?q=pc` (or `?q=phone`) before judging any light or colour.
 - A window frame gets none of its own window's light (it stands behind the light's plane), and stronger reflections barely lift it: raise its colour instead, only from inside a room (`frameLift`), or the same white plastic burns outside in the sun.

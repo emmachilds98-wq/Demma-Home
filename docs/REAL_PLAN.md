@@ -572,8 +572,12 @@ joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's 
 | N585 | **The wardrobe's clothes as cloth.** They read as flat card: a weave you can see, drawn in the page (nothing to download), each garment its own colour as now. Everything in the house's cloth wears it. Materials only | `20_1_house_materials.js`, `MATS` | | Done |
 | N586 | **The cooker.** A flat black block: glossy enamel, dark oven glass that reflects, matt hotplates in steel rims. Materials only, its parts and size as they are | `20_1`, `MATS` | | Done |
 | N587 | **Window frames and sills white, not grey.** By day the frames read mid grey beside white walls; the same soft white in every room, the light as it is. Materials only | `09_house_views.js` (`frameLift`) | N582 | Done |
+| N588 | **White doors, linings, skirting and rails read grey-brown.** Biggest on the landing, the halls and bedroom 1: the paint takes the warm bounce's tint and its grain shines in streaks. A satin white, the same in every room; a colour picked for a door stays as picked. Materials only | `20_1_house_materials.js`, `09_house_views.js`, `MATS` | N587 | Done |
+| N589 | **The rugs in bedrooms 1 and 2.** Flat colour with a border: bedroom 2's gets rows of tufts, bedroom 1's a plaited jute. Drawn in the page, nothing to download | `20_1_house_materials.js` | | Done |
+| N597 | **Sloped ceilings and boxed-in vents darker than the ceiling beside them** (bedroom 2, the office; from the wall joins thread). Only without the baked light (a laptop's own chip, or a test browser): with it they already match. The room's fill stands in for the missing bounce there, a little shade kept | `20_1_house_materials.js` | | Done |
+| N596 | **The chalkboard doors.** The doodles repeat like wallpaper and the paint is flecked with white: one drawing a door, wiped chalk dust instead of flecks (no words) | `20_1_house_materials.js` | | Done |
 
 27 Dec, eye-height pass (V6.52): kitchen splashback fixed (N602). Not faults: the hall's pale rectangle over the stair door is the vent grille
-(`grille`). Open, for the render thread: the tile on the bathroom's shaded faces reads brown beside the lit pale tile, and the slopes and the
-vent boxing read darker than the flat ceiling (baked light, not paint). Open (N603): thin vertical lines on the kitchen's door-side wall at
+(`grille`). The slopes and vent boxing: done (N597). Open, for the
+render thread: the tile on the bathroom's shaded faces reads brown beside the lit pale tile (next, its own PR). Open (N603): thin vertical lines on the kitchen's door-side wall at
 the wall pieces' joins (edge shade at a piece's end); cause not yet fixed.

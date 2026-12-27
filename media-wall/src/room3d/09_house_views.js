@@ -342,9 +342,10 @@ const glassAll = () => { if (HMATS) for (const k of ["glass", "glass_frost"]) if
 /* N587: a window's own frame stands behind its daylight, so white plastic read mid grey beside white walls: from inside a room the
    frames and sills send back nearly twice as much, the same in every room (from outside, in the sun, as they were) */
 function frameLift(inside) {
-  for (const k of ["upvc", "sill_board"]) { const m = HMATS && HMATS[k]; if (!m) continue;
+  const lift = { upvc: 1.9, sill_board: 1.9, door_leaf: 1.5, door_white: 1.5, woodwork: 1.5, skirting: 1.5, newel: 1.5, rail_white: 1.5 };   // N588: the painted wood too, a little less
+  for (const k in lift) { const m = HMATS && HMATS[k]; if (!m) continue;
     if (!m.userData.c0) m.userData.c0 = m.color.clone();
-    m.color.copy(m.userData.c0).multiplyScalar(inside ? 1.9 : 1); }
+    m.color.copy(m.userData.c0).multiplyScalar(inside ? lift[k] : 1); }
 }
 function houseEnvK(k) {   // the house's reflections scaled (an evening in a room: its own light leads)
   if (!HMATS || k === HENVK) return; HENVK = k;
