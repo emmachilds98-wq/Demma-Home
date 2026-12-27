@@ -591,7 +591,7 @@ DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", 
              "bed3_door": dict(deg=75.0)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
-HEAD_CAP = {"bed2_door": "landing"}
+HEAD_CAP = {}   # N607 (27 Dec, the client: "remove the random bar above bedroom 2's door frame, should match height of all other doors"): the cap is gone, its head is the others'
 # the client (17 Dec 2026, a picture from above, a red line where her door stops on the bath): "bathroom sticks out causing wall issues,
 # my actual bathroom door doesnt open all the way because of my bath, which might be the issue": the bathroom's front wall 2.2 back, its
 # room side on the stairwell's edge (-41), so the door stops on the bath's end about 74° open, as her line (was 84°, 15 behind it)
