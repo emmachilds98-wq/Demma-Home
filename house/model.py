@@ -1336,13 +1336,13 @@ def kitchen(o):
         o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
-        # N198: a kickboard over the legs, set back 5 (the units on legs before)
+        # N198/N559: a kickboard over the legs, its face flush with the doors' (the client, 27 Dec 2026: the plinth at the front of the unit)
         if face == "+z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 - 5)
+            o.box("kunit", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(LEG), z1 + 1.8)
         elif face == "-z":
-            o.box("kunit", x0 + 0.5, Y(0), z0 + 5, x1 - 0.5, Y(LEG), z1 - 1)
+            o.box("kunit", x0 + 0.5, Y(0), z0 - 1.8, x1 - 0.5, Y(LEG), z1 - 1)
         else:
-            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 - 5, Y(LEG), z1 - 0.5)
+            o.box("kunit", x0 + 1, Y(0), z0 + 0.5, x1 + 1.8, Y(LEG), z1 - 0.5)
         if corner:
             return
         # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
@@ -1585,7 +1585,7 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     H = O["housing"]; zf0, zf1 = 36.2 - DEEP, 36.2
     o.item("kopt.cook.housing", "Your oven in a tall housing", "kitchen", kind="appliance", src=H["src"], measure=False)
     o.box("gloss", fa + 0.5, Y(12), zf0 + 1, fb - 0.5, Y(H["h"]), zf1)                        # the carcass, floor to the wall units' tops
-    o.box("kunit", fa + 0.5, Y(0), zf0 + 5, fb - 0.5, Y(12), zf1 - 1)                         # its plinth
+    o.box("kunit", fa + 0.5, Y(0), zf0 - 1.8, fb - 0.5, Y(12), zf1 - 1)                     # its plinth, flush with the doors
     (oy0, oy1) = H["oven_y"]
     front("-z", fa, fb, zf0, zf1, Y(12.3), Y(oy0 - 0.3), "kunit", inset=0.8)                 # the cupboard under it
     o.box("khandle", (fa + fb) / 2 - 5, Y(oy0 - 8.8), zf0 - 4.5, (fa + fb) / 2 + 5, Y(oy0 - 7.2), zf0 - 1.8)
