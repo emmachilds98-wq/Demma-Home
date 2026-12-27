@@ -170,3 +170,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.52** (27 Dec 2026): Clothes in a weave you can see, a glossy black cooker, white window frames in every room
 - **V6.53** (27 Dec 2026): The 3D no longer freezes till a reload when the browser gives two frames the same time
 - **V6.54** (27 Dec 2026): Three more Designs choices: lidded boxes over the landing doors, a round bathroom mirror, a ledge and hooks over the bath
+- **V6.55** (27 Dec 2026): Kitchen tiles run to the window wall; wall pieces of one plane are one, so no thin lines
