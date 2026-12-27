@@ -466,6 +466,13 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 82. The picture could freeze (27 Dec 2026)
+Main's site check had failed on and off since at least 18 Dec (the hall's stick and drag, the figure dropped in, the double-tap: the camera never moved).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N610 | **The 3D freezing till a reload.** Two frames given the same time by the browser stopped the drawing loop for good (in since N321, 27 Nov): the second was dropped and nothing could ask for the next. Now it asks again. The mouse-look check waits for the look to move, not 1.5 s | `17_render_loop.js`, `check_site.py` | | Done |
+
 ## 81. Open faster (27 Dec 2026)
 Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is
 fetched needlessly; the start waits on files one after another (page, the 3D, three.js, the area lights' tables, the bake's list, the
@@ -543,6 +550,9 @@ to what, with the settings to use); and the room Designs cards' weakest entries 
 | N590 | **Picture and upscaling page.** Per source (PC, Series X, Xbox One/360, PS3, PS2, PS1): what it sends, who scales it (console, RetroTINK-6X CE, the TV), what the TV is sent, and the TV and RetroTINK settings. Cited facts (RetroTINK-6X CE: SCART-only input, 1080p60 default out, 1440p max; LG C6 Game Optimizer, ALLM, VRR, HGiG) go in Sources | `build_doc.py` (`picture_html`, step 13, `OTHER_SOURCES`) | | Done |
 | N591 | **The RetroTINK's SCART-only input is in the buy list.** The PS2 component lead needs a YPbPr-to-SCART adapter (or an RGsB SCART lead); the row and its price say so | `build_doc.py` (TRACK) | | Done |
 | N592 | **Designs wording.** The boiler cover choices (oak, gloss, chalkboard) had no size; each now says the boiler it goes round (40 × 70 × 30) and the 15 clear below and 2 at the front. The other kitchen, bedroom, office, hall and bathroom choices already give size, price and source; the larder's is with its own thread | `22_kitopts.js` | | Done |
+| N593 | **Landing: lidded boxes over the three doors.** A second choice for slot 134: the beer shelf's wall and height, seven lidded boxes (spare bedding, towels, bags) instead of bottles. Default stays nothing | `model.py` (`landing_boxes`), `22_kitopts.js` | | Done |
+| N594 | **Bathroom: a round mirror.** A second mirror choice (slot 151), 57 across in a thin black ring on the cabinet's spot (an oak frame was too like the plain one); the plain mirror stays the default | `model.py` (`bath_options`), `22_kitopts.js` | | Done |
+| N595 | **Bathroom: ledge and hooks over the bath.** A third choice for slot 152 (60 × 8 oak ledge, basket, three hooks, a towel) beside the glass shelves and the caddy | `model.py` (`bath_options`), `22_kitopts.js` | | Done |
 | N570 | **The kitchen plinth at the front of the unit.** Emma (27 Dec 2026): "fix the plinth in the kitchen to be at the front of the unit". The kickboard under each unit (and the tall oven housing's) was set back 5 behind the doors; now its face is flush with the doors' face, on all three runs. Appliances' own kicks unchanged | `model.py` (`kitchen` unit(), `kitchen_cooking` housing) | | Done (this PR) |
 | N571 | **Larder design: bins and a store.** Slot 104 "Under the stairs" gains a design: two pull-out bin units (rubbish, recycling) by the door where the soffit is lowest, with a shallow made-to-fit cupboard behind, birch fronts flush with the stair wall (E, standard 2 x 35 L bins) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
 | N572 | **Larder design: made-to-fit cupboards.** Slot 104 gains a second design: base cupboards 40 deep with a worktop landing for shopping, open oak shelves over, a slim tall cupboard for the vacuum, mop and ironing board at the back; the way in kept 60 wide and the washer dryer's corner clear (E) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
