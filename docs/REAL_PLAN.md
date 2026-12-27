@@ -402,6 +402,7 @@ by side with no hint of the difference; swatches are plain colour dots; dragging
 | N498 | **Every spot on a phone's Designs card.** A Designs card (slots 100 up) no longer folds its spots after the first under More on a phone: all of them show, the sheet scrolls (N497's heights) | `16_cards.js` | | Done |
 | **C** | **Clearer choices (S–M)** | | | |
 | N499 | **Swatches that show the thing.** Each Designs swatch carries an icon of what it is on its colour (nothing, shelf, cupboard, hooks, drawers and boxes, screen, beer, light, table, bed, kitchen kit), picked from its name (`KOPT_IC`); 11 icons added to the font's subset. The price stays on the picked one's line (say less) | `22_kitopts.js`, `build_viewer.py`, `room3d_page.py` | | Done |
+| N490 | **The bathroom radiator as her photos.** 16 and 24 Dec: "raise the bathroom radiator ... just below height as the mirror"; her photos show black ladder bars in groups of four with gaps between, 10 up, top just under the mirror: 10 to 155. The upstairs door already stops on the bath end, as her photo 24 Dec (75.9°); main's WC door fix (N447, N477) stays | `survey_data.py`, `model.py` | | Done |
 | N500 | **Designs and Ideas, told apart.** A room's card with both says, in one line over its buttons: "Designs: made to fit. Ideas: from the shops." The buttons keep their words. N262's one Ideas stays parked | `25_dock.js` | | Done |
 | N501 | **Plan takes you there.** Found already there: a room's row in Plan (Kitchen · 0/3 …) closes Plan, takes you into that room and opens its Changes card (`upsGo`). Now that card stands by the dock on a computer (N496). The living room isn't a row because its work is the media wall's line under it; kept so | `16_cards.js` | | Done |
 | N502 | **Two fixes from the after-look.** A phone's pick didn't drop the sheet low (the cards' router stops the click first: listen in capture); on a computer the Undo · Redo pill sat under a card or panel by the dock: it moves beside the dock | `16_cards.js`, `room3d_page.py`, `23_finish.js` | | Done |
@@ -465,6 +466,19 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 81. Open faster (27 Dec 2026)
+Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is
+fetched needlessly; the start waits on files one after another (page, the 3D, three.js, the area lights' tables, the bake's list, the
+bake's data, each found only when the last has arrived), the photos wait for the first picture, and a second visit asks the network again
+for files the first one had. No picture changes: the same files, sooner.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N560 | **The start's files side by side.** three.js, the area lights' tables and the baked light asked for as the page opens, not one after another (the last two only on a device likely to open in HD) | `build_viewer.py`, `room3d_page.py`, `09_house_views.js` | | Done: an iPhone at 12 Mb/s starts building at 1.1 s (was 1.35), a PC at 40 Mb/s at 0.55 s (was 0.67) |
+| N561 | **The photos during the shaders' wait.** Fetched and decoded while the shaders build, not after the first picture | `20_5_go.js` | | Done: on a PC the first photo is asked for at 2.5 s (was after the first picture, at 6.4 or later) |
+| N562 | **A second visit from the device.** The service worker keeps the start's files as it installs (a first visit's were not kept); a weak signal waits 1 s for the page, not 2 | `build_viewer.py` | | Done: a second visit asks the site for the page and the bake only (was all nine files) |
+| N563 | **The living room built when first seen.** About a third of the start's own work builds the living room, hidden from outside. L size, touches every part of it: a row of its own | `20_5_go.js`, `04` to `07` | | Left out (27 Dec), from the code and the start's timings, not a trial build. On a PC the living room's lights are in every view's set (N299, `lightIn`), so lights that come later rebuild the house's shaders. Its furniture is one block of about 0.27 s here and `setState` another 0.1 s, a freeze just as the house shows and she starts to drag. It would need the furniture's build and `setState` cut into small steps first, for about 0.6 s here (less on her devices). Look again only if her devices still open slowly |
+
 ## 80. Mirror textures (18 Dec 2026)
 Emma, 18 Dec: "improve mirror textures"
 
@@ -512,3 +526,19 @@ to what, with the settings to use); and the room Designs cards' weakest entries 
 | N570 | **The kitchen plinth at the front of the unit.** Emma (27 Dec 2026): "fix the plinth in the kitchen to be at the front of the unit". The kickboard under each unit (and the tall oven housing's) was set back 5 behind the doors; now its face is flush with the doors' face, on all three runs. Appliances' own kicks unchanged | `model.py` (`kitchen` unit(), `kitchen_cooking` housing) | | Done (this PR) |
 | N571 | **Larder design: bins and a store.** Slot 104 "Under the stairs" gains a design: two pull-out bin units (rubbish, recycling) by the door where the soffit is lowest, with a shallow made-to-fit cupboard behind, birch fronts flush with the stair wall (E, standard 2 x 35 L bins) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
 | N572 | **Larder design: made-to-fit cupboards.** Slot 104 gains a second design: base cupboards 40 deep with a worktop landing for shopping, open oak shelves over, a slim tall cupboard for the vacuum, mop and ironing board at the back; the way in kept 60 wide and the washer dryer's corner clear (E) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
+
+## 83. Render quality: what looked weakest, room by room (27 Dec 2026)
+Emma, 27 Dec: "increase the quality of the render, make better textures" and "the bedroom 1 bed needs fixing with the covers again".
+Every room pictured on V6.46 with its light baked. No furniture moved, no new shader, nothing added to the first visit. Not here: wall
+joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's radiator (their own threads).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N580 | **Bedroom 1's covers as one cloth.** N461 stopped the duvet showing through the throw's top but left the covers as five separate boxes and the throw as three: the mattress's piping and gaps show where the top meets the sides, the foot's edge is ragged, the throw's sides hang off it with a dark line. One duvet cloth instead, over the top and down the sides and foot, turned down at the pillows; the throw a second cloth on the same surface. Every bed drawn that way takes it (bedroom 2's bed option, the shops' beds) | `20_4_house_build.js` | | Done |
+| N581 | **The picture over bedroom 1's bed is blank.** Its print is drawn 0.2 thick and the model drops anything under 0.2: rounding loses it. Keep an exact 0.2: 17 thin pieces come back (the picture, the porch's trim, the landing options' mirror, the cube unit's handles, the kitchen's fine lines) | `house/model.py` | | Done |
+| N582 | **Burnt white wedges at the windows.** The sides and sill of the bedrooms' and office's windows go pure white in hard triangles. Each window's light was tipped 22° at the floor, its foot out in the recess; now flat on the wall's inner face, which also ends the dark slant across the walls and ceiling beside a window | `09_house_views.js` | | Done |
+| N583 | **The office chairs and the walking-figure lamp.** The chairs' backs are flat grey facets with no cloth: a woven cloth and smooth shading, their outline and size as they were. The lamp's arms and legs are stepped blocks: smooth limbs; the bar stools' backs too. Same size and place | `20_1`, `08_house_catalogue.js`, `house/model.py` (materials) | | Done |
+| N584 | **White ceilings read grey by day.** Bring them up to a soft white in every room alike, the walls as they are. N582 did it: the windows' light now reaches the ceiling, and no other change was needed | `09_house_views.js` | N582 | Done |
+| N585 | **The wardrobe's clothes as cloth.** They read as flat card: a weave you can see, drawn in the page (nothing to download), each garment its own colour as now. Everything in the house's cloth wears it. Materials only | `20_1_house_materials.js`, `MATS` | | Done |
+| N586 | **The cooker.** A flat black block: glossy enamel, dark oven glass that reflects, matt hotplates in steel rims. Materials only, its parts and size as they are | `20_1`, `MATS` | | Done |
+| N587 | **Window frames and sills white, not grey.** By day the frames read mid grey beside white walls; the same soft white in every room, the light as it is. Materials only | `09_house_views.js` (`frameLift`) | N582 | Done |

@@ -93,7 +93,8 @@ TAPAT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTime
   R3D.set({ view: 'house' }); await settle(); document.querySelector('[data-hfloor=first]').click(); await sl(500); document.querySelector('[data-hfview=top]').click(); await settle();
   const r = D.H3.rooms.master, v = new D.THREE.Vector3(-(r[0] + r[1]) / 2 / 100, r[4] / 100, (r[2] + r[3]) / 2 / 100).project(D.camera), c = cv.getBoundingClientRect();
   return [c.left + (v.x + 1) / 2 * cv.clientWidth, c.top + (1 - v.y) / 2 * cv.clientHeight + 15]; }"""
-STOOD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)); await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(300);
+STOOD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 100 && D.S.view === 'house'; i++) await sl(200);   // the taps wait behind a slow frame: on CI it was read as the flight began (27 Dec)
+  await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(300);
   return { view: D.S.view, mode: D.RMODE, card: D.actId, eye: Math.round(D.camera.position.y * 100) }; }"""
 # through every door between two rooms you stand in, both ways: you end in the far room's view at its floor (bedroom 3's chair
 # and three doorways' hairline floor gaps stopped a walk dead); the cupboards' doors aren't walked

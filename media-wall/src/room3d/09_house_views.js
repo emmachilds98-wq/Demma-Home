@@ -1,4 +1,4 @@
-const BAKE = { p: !HI || /[?&]nobake\b/.test(location.search) ? null : fetch("data/bake.json").then(r => r.ok ? r.json() : null).then(j => j && j.uv && fetch("data/" + j.uv).then(r => r.arrayBuffer()).then(b => (j.buf = new Uint16Array(b), BAKE.j = j))).catch(() => null) };   // N195 (20_go bakeApply): the bounced light baked, HD devices only (?nobake leaves it off)
+const BAKE = { p: !HI || /[?&]nobake\b/.test(location.search) || !window.bakeGet ? null : window.bakeGet().then(j => (BAKE.j = j)) };   // N195 (20_go bakeApply): the bounced light baked, HD devices only (?nobake leaves it off)
 const studioRoom = () => { const r = new RoomEnvironment(); r.traverse(o => { if (o.isPointLight) o.intensity = 5; if (o.material && o.material.isMeshLambertMaterial) o.material = new THREE.MeshBasicMaterial({ color: o.material.emissive.clone().multiplyScalar(o.material.emissiveIntensity) }); }); return r; };   // N192: three 0.160's room (its light 5, not 900; its lamps plain, no extra shader)
 const HOUSEV = n => n === "house" || (!!R.HOUSE3 && !!(VIEWS[n] || {}).box);   // the views that show the built house (a room's own, from inside it)
 const ROOMV = () => R.HOUSE3 && (VIEWS[S.view] || {}).box;                       // in one of the house's rooms: its walls keep the eye in
@@ -194,6 +194,12 @@ function sunAt(house) {   // house: the house's rooms' one sun; else the living 
    over both, as bright in all as the two (k: their area over the light's); a light without shadows lit the room next door through the
    wall anyway. Upstairs the back's two bedrooms' and bathroom's */
 let WPANELS = null;
+/* N582: a window's light flat on the wall's inner face, square to the room. It was tipped 22° at the floor, so its foot sat out in the
+   window's recess: the recess's sides burnt white in wedges, and its plane cut a dark slant across the walls and ceiling beside it */
+function winLightAt(l, o) {
+  const r = R.HOUSE3.rooms[o.rooms[0]], cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
+  l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy, o.line + d * 100));
+}
 function winPanels() {
   if (WPANELS) return WPANELS;
   const ws = Object.values(R.HOUSE3.items || {}).filter(it => it.k === "window" && it.op && it.op.axis === "x" && R.HOUSE3.rooms[it.r])
@@ -218,9 +224,7 @@ function placeRoomLights() {
   if (WHOLE && hd && R.HOUSE3) {   // N299: a real card in HD: every light and window at its own room's level, always, whatever you're in
     if (POOL.key !== "whole") { POOL.key = "whole"; POOL.pts = Object.values(R.HOUSE3.floors).flatMap(F => [...(F.lights || []), ...(F.lamps || [])]); POOL.wins = winPanels().slice(); }
     ROOMLIGHTS.forEach((l, k) => { const L = POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
-    WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; const r = R.HOUSE3.rooms[o.rooms[0]];
-      const cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
-      l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy - 40, o.line + d * 100));
+    WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
       l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });
     if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); reshadow(); return; }
   const n = hd ? ROOMLIGHTS.length : Math.min(4, ROOMLIGHTS.length);   // Fast: four (20_go.js: the last two are HD's)
@@ -255,9 +259,7 @@ function placeRoomLights() {
   WINLIGHTS.forEach((l, k) => { const sp = k >= k0 && strips[k - k0];
     if (sp) { l.visible = true; l.width = sp.width; l.height = sp.height; sp.updateMatrixWorld(); sp.matrixWorld.decompose(l.position, l.quaternion, new THREE.Vector3());
       l.intensity = (sp.userData.k || 520) * Math.pow(lvl("strip") / 100, 1.6); l.color.copy(warmColour()); return; }
-    const o = POOL.wins[k]; l.visible = !!o; if (!o) return; const r = R.HOUSE3.rooms[o.rooms[0]];
-    const cx = (o.a + o.b) / 2, cy = (o.y0 + o.y1) / 2, d = Math.sign((r[2] + r[3]) / 2 - o.line) || 1;
-    l.width = (o.b - o.a) * M; l.height = (o.y1 - o.y0) * M; l.position.copy(v3(cx, cy, o.line + d * 3)); l.lookAt(v3(cx, cy - 40, o.line + d * 100));
+    const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
     l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
@@ -337,6 +339,13 @@ function glassTod(m) {
 const STREET_LIT = [];
 const streetTod = () => { const eve = S.tod !== "day"; for (const m of STREET_LIT) { m.emissive.set(m.userData.glowCol); m.emissiveIntensity = eve ? m.userData.glow : 0; } };
 const glassAll = () => { if (HMATS) for (const k of ["glass", "glass_frost"]) if (HMATS[k]) glassTod(HMATS[k]); streetTod(); };
+/* N587: a window's own frame stands behind its daylight, so white plastic read mid grey beside white walls: from inside a room the
+   frames and sills send back nearly twice as much, the same in every room (from outside, in the sun, as they were) */
+function frameLift(inside) {
+  for (const k of ["upvc", "sill_board"]) { const m = HMATS && HMATS[k]; if (!m) continue;
+    if (!m.userData.c0) m.userData.c0 = m.color.clone();
+    m.color.copy(m.userData.c0).multiplyScalar(inside ? 1.9 : 1); }
+}
 function houseEnvK(k) {   // the house's reflections scaled (an evening in a room: its own light leads)
   if (!HMATS || k === HENVK) return; HENVK = k;
   for (const m of Object.values(HMATS)) if (m && m.envMap && "envMapIntensity" in m) m.envMapIntensity = m.userData.real ? 1 : finishEnv(m) * k;   // a mirror shows its room as it is

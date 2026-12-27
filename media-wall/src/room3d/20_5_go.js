@@ -56,7 +56,7 @@ function start() {
         if (postLive()) { if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }); gl.setRenderTarget(PRE.rtAO); }
         texWarm(); Promise.race([Promise.all([compileClipped(camera, true), postWarm()]), new Promise(r => setTimeout(r, 8000))]).then(first, first);   // N13: the shade's and glow's too; the textures meanwhile   // by cutting planes (01_renderer)
       } catch (e) { first(); } finally { gl.setRenderTarget(was); } };
-    go();
+    go(); loadPhotos();                                                    // N561: the photos come while the shaders build (a first picture that's quicker still asks for them itself)
   } else first();
   lookFromHash();                                                                       // a shared #look- link (after the first compile, so its note shows)
   // for the headless stills (shot3d.py): set the options and a view, then take a picture
