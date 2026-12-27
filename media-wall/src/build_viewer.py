@@ -1250,6 +1250,7 @@ def _page(site=False):
     # waits for it: the landing's and the rest's start about 0.26 s later here); the landing covers the page meanwhile
     page = f"""<title>Home Plan</title>
 {room3d_page.IMPORTMAP}
+<script>{EARLY_JS}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wght@500;600&display=swap" media="print" onload="this.media='all'">
@@ -1416,6 +1417,20 @@ FIT_JS = r"""(() => {
 })();"""
 
 
+# N560: what the 3D's start waits for, asked for as the page opens (each was found only once the one before had arrived: the 3D, three.js,
+# the area lights' tables, the baked light's list, its data). The tables and the bake only where HD is likely: the kind this device's speed
+# check kept (01_renderer.js Q), else a computer or an iPhone or iPad; any other phone still fetches them when it turns out to need them
+EARLY_JS = r"""window.bakeGet = () => window.bakeGot || (window.bakeGot = fetch("data/bake.json").then(r => r.ok ? r.json() : null)
+  .then(j => j && j.uv ? fetch("data/" + j.uv).then(r => r.arrayBuffer()).then(b => (j.buf = new Uint16Array(b), j)) : null).catch(() => null));
+(() => { const im = JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports;
+  const pre = u => { const l = document.createElement("link"); l.rel = "modulepreload"; l.href = u; if (u[0] !== ".") l.crossOrigin = "anonymous"; document.head.append(l); };
+  pre(im.three);
+  let t = null; try { t = (JSON.parse(localStorage.getItem("r3d-tier")) || {}).tier; } catch (e) { /* private mode: the guess */ }
+  if (t ? t !== "pc" && t !== "phone" : matchMedia("(pointer: coarse), (max-width: 700px)").matches && !/iPhone|iPad|Macintosh/.test(navigator.userAgent)) return;
+  pre(im["three/addons/lights/RectAreaLightUniformsLib.js"] || im["three/addons/"] + "lights/RectAreaLightUniformsLib.js");
+  if (!/[?&]nobake\b/.test(location.search)) bakeGet(); })();"""
+
+
 def site():
     """The same page for GitHub Pages at the repo root: a full document, paths into media-wall/, plain download links."""
     body = page(site=True).replace("body { background", "body { margin: 0; background", 1)
@@ -1460,14 +1475,20 @@ def pwa_files():
         "background_color": "#fbf6ec", "theme_color": "#2f4a3c",
         "icons": [{"src": f"media-wall/src/art/icon-{n}.png", "sizes": f"{n}x{n}", "type": "image/png", "purpose": "any maskable"} for n in (192, 512)]}, indent=1))
     (root / "version.txt").write_text(LABEL)   # the version button compares the page with this
+    # N562: the files the 3D's start needs, kept as the worker installs: it starts after the first page has fetched them, so they weren't in
+    # its keep and a second visit asked the network for each again (here they come from the browser's own cache, fetched minutes ago)
+    html_ = (root / "index.html").read_text()
+    core = sorted({n for n in re.findall(r"[\w@.]+\.[0-9a-f]{10}\.(?:js|css|json)\b", html_) if n.startswith(("three.", "room3d.", "scene.", "page.", "addon.")) and (root / n).exists()})
     (root / "sw.js").write_text(f"""// v40: the page opens from the device after the first visit (network first for the page, so a new round shows, but N43: no more than
 // WAIT ms on a weak signal, then the kept copy, the new one saved for next time; 16 Dec: the site's own unhashed files network first too; cache first for the rest: three.js from its CDN, the fonts
 // and the pictures). V2.46: a file named by its contents (tex/<photo>.<hash>.jpg, three.<hash>.js, a
 // CDN file at its version) is kept across versions (K), so a new round doesn't fetch the photos again; its older copy goes. {LABEL}.
 const C = "demma-{LABEL}", K = "demma-keep", HASHED = /\\.[0-9a-f]{{10}}\\.[a-z0-9]+$|@\\d+\\.\\d+\\.\\d+\\//;
 const stem = u => new URL(u).pathname.replace(/\\.[0-9a-f]{{10}}(\\.[a-z0-9]+)$/, "$1");   // N196: the KTX2 and the JPEG kept apart
-const WAIT = 2000;
-self.addEventListener("install", e => {{ self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "manifest.webmanifest"]).catch(() => {{}}))); }});
+const WAIT = 1000, CORE = {json.dumps(core)};
+const keepIt = async (r, res) => {{ const c = await caches.open(K); for (const k of await c.keys()) if (k.url !== r.url && stem(k.url) === stem(r.url)) await c.delete(k); return c.put(r, res); }};   // its older copy goes
+self.addEventListener("install", e => {{ self.skipWaiting(); e.waitUntil(Promise.all([caches.open(C).then(c => c.addAll(["./", "manifest.webmanifest"])).catch(() => {{}}),
+  ...CORE.map(async n => {{ const r = new Request(n); if (await caches.match(r)) return; const res = await fetch(r); if (res.ok) await keepIt(r, res); }}).map(p => p.catch(() => {{}}))])); }});
 self.addEventListener("activate", e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== K).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
 self.addEventListener("fetch", e => {{
   const r = e.request; if (r.method !== "GET") return;
@@ -1488,7 +1509,7 @@ self.addEventListener("fetch", e => {{
     return;
   }}
   e.respondWith(caches.match(r).then(m => m || fetch(r).then(res => {{ if (res.ok || res.type === "opaque") {{ const cp = res.clone();
-    caches.open(into).then(async c => {{ if (keep) for (const k of await c.keys()) if (k.url !== r.url && stem(k.url) === stem(r.url)) await c.delete(k); return c.put(r, cp); }}); }} return res; }})));
+    if (keep) keepIt(r, cp); else caches.open(into).then(c => c.put(r, cp)); }} return res; }})));
 }});
 """)
 
