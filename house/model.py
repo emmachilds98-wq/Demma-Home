@@ -3132,12 +3132,12 @@ def bathroom(o):
     o.box(T, bx0 - 0.6, y, zi - 0.4, xa_ := B["strip_x"] - 1.4, y + til["sill"] - 0.4, zi + 0.4)
     if op["x"][0] - 0.4 > bx0:                                     # N402: the window runs to the side wall, no tiles beside it
         o.box(T, bx0 - 0.6, y + til["sill"] - 0.4, zi - 0.4, op["x"][0] - 0.4, y + til["bath"], zi + 0.4)
-    o.box(T, bx0 - 0.8, y, bz0, bx0 - 0.2, y + til["bath"], bz1)    # behind the bath
+    o.box(T, bx0 - 0.8, y, bz0, bx0 - 0.2, y + til["bath"], -41.4)    # behind the bath and on past its end to the door wall (27 Dec, N604: it stopped at the bath, 63 short of the door)
     o.box(T, xa_ - 0.4, y, zi, xa_ + 0.4, y + til["cheek"], B["box_z"])   # the box's side (v81: level with its top, as the photo)
     o.box(T, B["strip_x"], y, B["box_z"] - 0.4, xw, y + B["box_h"] - 0.5, B["box_z"] + 0.4)   # the box's front (v68: flat-topped)
     vz0, vz1 = vent_z(); bzt = B["box_z"] + 0.4                    # 18 Dec, the client: the empty wall by the sink tiled too: up the roof's slope, under the vent, to the ceiling
     ys_ = B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
-    o.prism(T, "x", xw - 0.4, xw + 0.4, [(bzt, y), (bzt, y + B["slope_y0"]), (vz0, y + ys_), (vz0, y + B["beam_y"]), (vz1, y + B["beam_y"]), (vz1, y + CEIL - 1), (-84.5, y + CEIL - 1), (-84.5, y)])   # behind the vanity
+    o.prism(T, "x", xw - 0.4, xw + 0.4, [(bzt, y), (bzt, y + B["slope_y0"]), (vz0, y + ys_), (vz0, y + B["beam_y"]), (vz1, y + B["beam_y"]), (vz1, y + CEIL - 1), (-41.4, y + CEIL - 1), (-41.4, y)])   # behind the vanity, on to the door wall's corner (27 Dec, N604: it stopped 43 short, a bare strip of wall)
     o.item("bath.mirror", "Mirror", "bathroom", src="client's photo (27 Oct) + E", data=("BATH", "mirror"), axis="z")
     m = B["mirror"]; (m0, m1), (my0, my1) = m["z"], m["y"]              # the mirror over the basin, a thin wood frame, its light bar
     o.box("oak", xw - 2.6, y + my0, m0, xw - 0.4, y + my1, m1)
