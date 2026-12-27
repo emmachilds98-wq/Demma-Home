@@ -166,6 +166,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
   Try options, Save my plan, Watch it open (the dining cabinet, the sofa bed).
 - Its lights are layered (`geometry.LIGHT_AIMS`); each spot bar turns and each head aims, dims and colours from its card.
 - Plan · Build · Buy: the plan, the build guide and the buy list for the media wall, PDFs on the site.
+- Picture and upscaling (N590, N591, 27 Dec): the plan's TV and AV section has a "Picture and upscaling" table (who scales each source, what to set): the RetroTINK-6X CE scales the PS2 and PS1 to 1080p60 (an exact 2 times to the 4K TV), the TV scales the rest; Game Optimizer, ALLM, VRR, HGiG. The 6X CE takes SCART only, so the PS2's component lead has a YPbPr-to-SCART adapter in the buy list.
 
 **Tracking and Measure:**
 - Measure lists the sizes still guessed, room by room, and the colours' m² and litres. Send makes a link of every change, the

@@ -495,6 +495,17 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 
 | N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
+
+## 81. Media wall plan: picture and upscaling; designs (27 Dec 2026)
+Emma, 27 Dec: "improve the media wall plan including technical info about upscaling ... improve designs as well". Read as: the media
+wall's printed plan (`build_doc.py`, step 13 and the AV buy rows) gets a one-page "Picture and upscaling" chapter (which box scales what,
+to what, with the settings to use); and the room Designs cards' weakest entries get better wording and sizes. No furniture moved.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N590 | **Picture and upscaling page.** Per source (PC, Series X, Xbox One/360, PS3, PS2, PS1): what it sends, who scales it (console, RetroTINK-6X CE, the TV), what the TV is sent, and the TV and RetroTINK settings. Cited facts (RetroTINK-6X CE: SCART-only input, 1080p60 default out, 1440p max; LG C6 Game Optimizer, ALLM, VRR, HGiG) go in Sources | `build_doc.py` (`picture_html`, step 13, `OTHER_SOURCES`) | | Done |
+| N591 | **The RetroTINK's SCART-only input is in the buy list.** The PS2 component lead needs a YPbPr-to-SCART adapter (or an RGsB SCART lead); the row and its price say so | `build_doc.py` (TRACK) | | Done |
+| N592 | **Designs wording.** The boiler cover choices (oak, gloss, chalkboard) had no size; each now says the boiler it goes round (40 × 70 × 30) and the 15 clear below and 2 at the front. The other kitchen, bedroom, office, hall and bathroom choices already give size, price and source; the larder's is with its own thread | `22_kitopts.js` | | Done |
 | N570 | **The kitchen plinth at the front of the unit.** Emma (27 Dec 2026): "fix the plinth in the kitchen to be at the front of the unit". The kickboard under each unit (and the tall oven housing's) was set back 5 behind the doors; now its face is flush with the doors' face, on all three runs. Appliances' own kicks unchanged | `model.py` (`kitchen` unit(), `kitchen_cooking` housing) | | Done (this PR) |
 | N571 | **Larder design: bins and a store.** Slot 104 "Under the stairs" gains a design: two pull-out bin units (rubbish, recycling) by the door where the soffit is lowest, with a shallow made-to-fit cupboard behind, birch fronts flush with the stair wall (E, standard 2 x 35 L bins) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
 | N572 | **Larder design: made-to-fit cupboards.** Slot 104 gains a second design: base cupboards 40 deep with a worktop landing for shopping, open oak shelves over, a slim tall cupboard for the vacuum, mop and ironing board at the back; the way in kept 60 wide and the washer dryer's corner clear (E) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
