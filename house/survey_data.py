@@ -237,6 +237,17 @@ LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 
 # made to fit, as under-stairs pull-out joinery is (runners 750 to 800 long, 70 to 100 kg)
 LARDER["under"] = dict(z=((81.5, 114.5), (115.0, 151.0), (151.5, 187.5), (188.0, 224.0), (224.5, 260.5)), d=80.0, clear=3.0, shown=2, shown_out=40.0,
                        src="client (18 Dec 2026: the under-stairs space, a separate design) + E (made-to-fit pull-outs, full-extension runners)")
+# N571/N572 (the client, 27 Dec 2026: "improve larder designs to be more functional for the space, maybe bin storage or more custom sized
+# cupboards and storage"): two more choices for the stair wall (slot 104). Bins: by the door, two pull-out bin units (two 35 L bins each
+# side by side is 2 x 35 wide; one 35 L bin each here: rubbish, recycling, 30 x 38 x 50 EN 840-type kitchen bins, E) fronts 56 high where
+# the soffit is low, three made-to-fit cupboards behind to the soffit. Custom: base cupboards 28 deep (the way in stays 60 wide) with a
+# 30 deep birch worktop at 86 for the shopping, three oak shelves 22 deep over it, a slim tall cupboard 28 deep at the back for the vacuum,
+# mop and ironing board. Sizes E: made to fit, standard carcass 18 mm ply
+LARDER["bins"] = dict(z=((81.5, 114.5), (115.0, 151.0)), h=56.0, bin=(30.0, 38.0, 50.0), shown_out=36.0, cup=((151.5, 187.5), (188.0, 224.0), (224.5, 260.5)),
+                      src="client (27 Dec 2026: bin storage in the larder) + E (35 L kitchen bins, made-to-fit pull-outs and cupboards)")
+LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, shelf_d=22.0, shelf_z=(115.0, 228.0), shelves=(122.0, 152.0, 182.0),
+                        tall_z=(229.0, 261.0), tall_h=205.0,
+                        src="client (27 Dec 2026: more custom sized cupboards and storage) + E (made-to-fit joinery)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
