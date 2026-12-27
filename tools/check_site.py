@@ -572,7 +572,9 @@ def mouse_look(pg, w):
     pg.evaluate("() => R3D.set({ view: 'hall' })"); wait_for(pg, "() => R3D._dbg.S.view === 'hall' && !R3D._dbg.flying", 3000)
     pg.evaluate("() => document.querySelector('[data-rmode=in]').click()"); wait_for(pg, "() => R3D._dbg.RMODE === 'in' && !R3D._dbg.flying", 4000)
     x, y = pg.evaluate("() => { const r = document.querySelector('.r3d canvas').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }")
-    a = pg.evaluate(dirn); pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 120, y - 60, steps=4); pg.wait_for_timeout(1500); pg.mouse.up(); pg.wait_for_timeout(800); z = pg.evaluate(dirn)
+    a = pg.evaluate(dirn); pg.mouse.move(x, y); pg.mouse.down(); pg.mouse.move(x + 120, y - 60, steps=4)
+    wait_for(pg, "() => { const D = R3D._dbg, d = D.controls.target.clone().sub(D.camera.position).normalize(); return Math.abs(d.y - (%r)) > 0.02; }" % a[1], 1500)   # the look eases in frame by frame, seconds each on CI
+    pg.mouse.up(); pg.wait_for_timeout(800); z = pg.evaluate(dirn)
     turn = a[2] * z[0] - a[0] * z[2]                                  # the turn round the upright: below 0 is to the right
     pg.evaluate("() => R3D.set({ view: 'house' })"); wait_for(pg, "() => R3D._dbg.S.view === 'house' && !R3D._dbg.flying")
     return [] if turn < -0.01 and z[1] > a[1] + 0.01 else [f"{w}: a mouse drag right and up in the hall's In it turned {turn:+.3f} and tilted {z[1] - a[1]:+.3f} (want right, below 0, and up)"]
