@@ -169,9 +169,14 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
 - **Bytes (N2–N4, N25, N32, N43):** photos a hashed JPEG each in `_site/tex`, kept across versions (`demma-keep`); half-size set for
   `LOWD` phones; esbuild minifies the page; icon font subset; sheets in their own file; fonts don't block; no texel finer than a 4K
   screen shows (`build_textures.PX`, `--slim`). Tried and dropped: lower JPEG quality (3–8 dB lost for 5–10%), progressive JPEGs.
-  `sw.js` waits 2 s for the page (`WAIT`), then serves the kept copy (tested with a local server whose delay is set by a `.txt` file).
+  `sw.js` waits 1 s for the page (`WAIT`, N562; was 2), then serves the kept copy (tested with a local server whose delay is set by a `.txt` file).
   N109 (V3.58): `PX` takes one picture of a key too (`road_nor`); `--slim` re-saves in place, then the gallery pixel-diff proves it (mean
   difference under 0.1 of 255). A view's nearest distance decides: a floor 1.6 m, the outside's relief 2–4 m, the road the drive's width.
+- **Opening (N560 to N562, V6.46):** a file only the module names is found late: page, `room3d`, three, the tables, the bake's list, its data
+  were six steps one after another. A new file the start waits for goes in `EARLY_JS` (and is asked for only where it's used). Software graphics build shaders
+  on the page's thread, so a timer or an import in that wait fires late there; `loadPhotos()` is called straight, not by a timer. What the start costs
+  the processor here (about 1.4 s): the living room 0.6 (hidden from outside, N563), the house 0.6. The service worker isn't registered on
+  http: register it by hand from a probe to test it.
 - **KTX2 (N196, was N22/N31 and #133):** the colour photos also as KTX2 (ETC1S), made at build by npm's `ktx2-encoder` (basisu as
   WebAssembly: no binary to build), cached in `.ktx2cache`; three's `KTX2Loader` (its own file, three from the one bundle) and basis
   transcoder (0.58 MB) copied into `_site`; the compressed data put into the same texture objects so no shader changes; JPEG fallback.

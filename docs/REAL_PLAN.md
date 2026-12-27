@@ -465,6 +465,19 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 81. Open faster (27 Dec 2026)
+Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is
+fetched needlessly; the start waits on files one after another (page, the 3D, three.js, the area lights' tables, the bake's list, the
+bake's data, each found only when the last has arrived), the photos wait for the first picture, and a second visit asks the network again
+for files the first one had. No picture changes: the same files, sooner.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N560 | **The start's files side by side.** three.js, the area lights' tables and the baked light asked for as the page opens, not one after another (the last two only on a device likely to open in HD) | `build_viewer.py`, `room3d_page.py`, `09_house_views.js` | | Done: an iPhone at 12 Mb/s starts building at 1.1 s (was 1.35), a PC at 40 Mb/s at 0.55 s (was 0.67) |
+| N561 | **The photos during the shaders' wait.** Fetched and decoded while the shaders build, not after the first picture | `20_5_go.js` | | Done: on a PC the first photo is asked for at 2.5 s (was after the first picture, at 6.4 or later) |
+| N562 | **A second visit from the device.** The service worker keeps the start's files as it installs (a first visit's were not kept); a weak signal waits 1 s for the page, not 2 | `build_viewer.py` | | Done: a second visit asks the site for the page and the bake only (was all nine files) |
+| N563 | **The living room built when first seen.** About a third of the start's own work builds the living room, hidden from outside. L size, touches every part of it: a row of its own | `20_5_go.js`, `04` to `07` | | Open |
+
 ## 80. Mirror textures (18 Dec 2026)
 Emma, 18 Dec: "improve mirror textures"
 
