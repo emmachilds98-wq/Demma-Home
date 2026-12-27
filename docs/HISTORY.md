@@ -167,3 +167,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.49** (27 Dec 2026): Opens faster: the start's files load together, photos sooner, second visits from the device
 - **V6.50** (27 Dec 2026): The bathroom radiator as your photos: black ladder bars in groups of four with gaps, standing 10 up with its top just under the mirror's; the towel shelf and cabinet options sit above it.
 - **V6.51** (27 Dec 2026): Bedroom 1's covers as one duvet and throw, the picture over the bed back, no burnt white at the windows, whiter ceilings, woven office chairs
+- **V6.52** (27 Dec 2026): Clothes in a weave you can see, a glossy black cooker, white window frames in every room
