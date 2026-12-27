@@ -14,9 +14,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["tall", "Tall larder unit", "Gloss 45 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
-    ["oak", "Oak slats", "Oak box to the ceiling, slatted front that lifts off; the maker's service gaps kept (Alpha E-Tec Plus manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
-    ["gloss", "Gloss white", "A housing in the units' gloss, a lift-off front (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
-    ["chalk", "Chalkboard", "MDF in chalkboard paint like the cubby's doors, a lift-off front", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
+    ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
+    ["gloss", "Gloss white", "Units' gloss round the 40 × 70 × 30 boiler, lift-off front, 15 clear below (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
+    ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
   104: { name: "Under the stairs", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",

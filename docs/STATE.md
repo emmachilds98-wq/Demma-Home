@@ -95,7 +95,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Office chairs (N583, 27 Dec): backs and seats in a dark woven cloth (`chair_cloth`), shaded smooth; the walking-figure lamp's limbs one piece each.
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
-- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 10 up, 120 high, 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, bars in groups of four with gaps, 10 up to 155, its top just under the mirror's top (N490, her 24 Dec photos), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The bathroom door and vent (N475, N476, 17 Dec):** the front wall 2.2 back, the door stops on the bath's end at about 76°; a 40 wide vent box (E) across the bathroom at the dormer's front, on through bedroom 2, full-height ceiling either side.
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.
@@ -169,6 +169,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
   Try options, Save my plan, Watch it open (the dining cabinet, the sofa bed).
 - Its lights are layered (`geometry.LIGHT_AIMS`); each spot bar turns and each head aims, dims and colours from its card.
 - Plan · Build · Buy: the plan, the build guide and the buy list for the media wall, PDFs on the site.
+- Picture and upscaling (N590, N591, 27 Dec): the plan's TV and AV section has a "Picture and upscaling" table (who scales each source, what to set): the RetroTINK-6X CE scales the PS2 and PS1 to 1080p60 (an exact 2 times to the 4K TV), the TV scales the rest; Game Optimizer, ALLM, VRR, HGiG. The 6X CE takes SCART only, so the PS2's component lead has a YPbPr-to-SCART adapter in the buy list.
 
 **Tracking and Measure:**
 - Measure lists the sizes still guessed, room by room, and the colours' m² and litres. Send makes a link of every change, the
@@ -180,7 +181,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - How hard the 3D works is one table: `TIERS` and `STEP` at the top of `01_renderer.js`, the live state in `Q`; `?q=pc|phone|low|other` forces a tier (N320).
 - The tier is a first guess from the chip's name; the speed check's verdict is kept for the next visit (an Intel, AMD, Snapdragon X or Apple M that draws HD quickly gets the pc row, N323).
 - Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`).
-- Offline: `sw.js` serves the kept copy after 2 s on a weak signal. Photos are a file each, kept across versions.
+- The start's files (three.js, the area lights' tables, the bake) are asked for together as the page opens (`EARLY_JS` in `build_viewer.py`, N560); the photos while the shaders build (N561).
+- Offline: `sw.js` keeps the start's files as it installs (N562) and serves the kept page after 1 s on a weak signal. Photos are a file each, kept across versions.
 - Standing in a room, a piece down the stairwell or out of doors is drawn only where an opening lets the eye see it, its shadow
   kept (V4.27, `09_house_views.js` `wellCull`).
 - Phones without a strong chip take the photos at half size; a piece with moving parts draws as one mesh a material while

@@ -402,6 +402,7 @@ by side with no hint of the difference; swatches are plain colour dots; dragging
 | N498 | **Every spot on a phone's Designs card.** A Designs card (slots 100 up) no longer folds its spots after the first under More on a phone: all of them show, the sheet scrolls (N497's heights) | `16_cards.js` | | Done |
 | **C** | **Clearer choices (S–M)** | | | |
 | N499 | **Swatches that show the thing.** Each Designs swatch carries an icon of what it is on its colour (nothing, shelf, cupboard, hooks, drawers and boxes, screen, beer, light, table, bed, kitchen kit), picked from its name (`KOPT_IC`); 11 icons added to the font's subset. The price stays on the picked one's line (say less) | `22_kitopts.js`, `build_viewer.py`, `room3d_page.py` | | Done |
+| N490 | **The bathroom radiator as her photos.** 16 and 24 Dec: "raise the bathroom radiator ... just below height as the mirror"; her photos show black ladder bars in groups of four with gaps between, 10 up, top just under the mirror: 10 to 155. The upstairs door already stops on the bath end, as her photo 24 Dec (75.9°); main's WC door fix (N447, N477) stays | `survey_data.py`, `model.py` | | Done |
 | N500 | **Designs and Ideas, told apart.** A room's card with both says, in one line over its buttons: "Designs: made to fit. Ideas: from the shops." The buttons keep their words. N262's one Ideas stays parked | `25_dock.js` | | Done |
 | N501 | **Plan takes you there.** Found already there: a room's row in Plan (Kitchen · 0/3 …) closes Plan, takes you into that room and opens its Changes card (`upsGo`). Now that card stands by the dock on a computer (N496). The living room isn't a row because its work is the media wall's line under it; kept so | `16_cards.js` | | Done |
 | N502 | **Two fixes from the after-look.** A phone's pick didn't drop the sheet low (the cards' router stops the click first: listen in capture); on a computer the Undo · Redo pill sat under a card or panel by the dock: it moves beside the dock | `16_cards.js`, `room3d_page.py`, `23_finish.js` | | Done |
@@ -465,6 +466,19 @@ Emma, 18 Dec: "living room wall at the back is still making a square that differ
 |---|---|---|---|---|
 | N550 | **One shade up the stairs.** From the stairs (the landing's view, a quarter of the way up on) the living room's spot bar was stood in for by a light 54 cm off the stair wall: a bright square on the room's part of that wall, and the far stairwell wall lit, which the living room's own view never lights, so it changed shade at the hand-over. The stand-ins now sit 120 cm in from either side wall | `09_house_views.js` (`livStand`) | | Done |
 
+## 81. Open faster (27 Dec 2026)
+Emma, 27 Dec: "make better textures and load time". Measured on V6.46 (a phone at 12 Mb/s, a PC at 40 Mb/s, software graphics): nothing big is
+fetched needlessly; the start waits on files one after another (page, the 3D, three.js, the area lights' tables, the bake's list, the
+bake's data, each found only when the last has arrived), the photos wait for the first picture, and a second visit asks the network again
+for files the first one had. No picture changes: the same files, sooner.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N560 | **The start's files side by side.** three.js, the area lights' tables and the baked light asked for as the page opens, not one after another (the last two only on a device likely to open in HD) | `build_viewer.py`, `room3d_page.py`, `09_house_views.js` | | Done: an iPhone at 12 Mb/s starts building at 1.1 s (was 1.35), a PC at 40 Mb/s at 0.55 s (was 0.67) |
+| N561 | **The photos during the shaders' wait.** Fetched and decoded while the shaders build, not after the first picture | `20_5_go.js` | | Done: on a PC the first photo is asked for at 2.5 s (was after the first picture, at 6.4 or later) |
+| N562 | **A second visit from the device.** The service worker keeps the start's files as it installs (a first visit's were not kept); a weak signal waits 1 s for the page, not 2 | `build_viewer.py` | | Done: a second visit asks the site for the page and the bake only (was all nine files) |
+| N563 | **The living room built when first seen.** About a third of the start's own work builds the living room, hidden from outside. L size, touches every part of it: a row of its own | `20_5_go.js`, `04` to `07` | | Left out (27 Dec), from the code and the start's timings, not a trial build. On a PC the living room's lights are in every view's set (N299, `lightIn`), so lights that come later rebuild the house's shaders. Its furniture is one block of about 0.27 s here and `setState` another 0.1 s, a freeze just as the house shows and she starts to drag. It would need the furniture's build and `setState` cut into small steps first, for about 0.6 s here (less on her devices). Look again only if her devices still open slowly |
+
 ## 80. Mirror textures (18 Dec 2026)
 Emma, 18 Dec: "improve mirror textures"
 
@@ -495,6 +509,17 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 
 | N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
+
+## 81. Media wall plan: picture and upscaling; designs (27 Dec 2026)
+Emma, 27 Dec: "improve the media wall plan including technical info about upscaling ... improve designs as well". Read as: the media
+wall's printed plan (`build_doc.py`, step 13 and the AV buy rows) gets a one-page "Picture and upscaling" chapter (which box scales what,
+to what, with the settings to use); and the room Designs cards' weakest entries get better wording and sizes. No furniture moved.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N590 | **Picture and upscaling page.** Per source (PC, Series X, Xbox One/360, PS3, PS2, PS1): what it sends, who scales it (console, RetroTINK-6X CE, the TV), what the TV is sent, and the TV and RetroTINK settings. Cited facts (RetroTINK-6X CE: SCART-only input, 1080p60 default out, 1440p max; LG C6 Game Optimizer, ALLM, VRR, HGiG) go in Sources | `build_doc.py` (`picture_html`, step 13, `OTHER_SOURCES`) | | Done |
+| N591 | **The RetroTINK's SCART-only input is in the buy list.** The PS2 component lead needs a YPbPr-to-SCART adapter (or an RGsB SCART lead); the row and its price say so | `build_doc.py` (TRACK) | | Done |
+| N592 | **Designs wording.** The boiler cover choices (oak, gloss, chalkboard) had no size; each now says the boiler it goes round (40 × 70 × 30) and the 15 clear below and 2 at the front. The other kitchen, bedroom, office, hall and bathroom choices already give size, price and source; the larder's is with its own thread | `22_kitopts.js` | | Done |
 | N570 | **The kitchen plinth at the front of the unit.** Emma (27 Dec 2026): "fix the plinth in the kitchen to be at the front of the unit". The kickboard under each unit (and the tall oven housing's) was set back 5 behind the doors; now its face is flush with the doors' face, on all three runs. Appliances' own kicks unchanged | `model.py` (`kitchen` unit(), `kitchen_cooking` housing) | | Done (this PR) |
 | N571 | **Larder design: bins and a store.** Slot 104 "Under the stairs" gains a design: two pull-out bin units (rubbish, recycling) by the door where the soffit is lowest, with a shallow made-to-fit cupboard behind, birch fronts flush with the stair wall (E, standard 2 x 35 L bins) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
 | N572 | **Larder design: made-to-fit cupboards.** Slot 104 gains a second design: base cupboards 40 deep with a worktop landing for shopping, open oak shelves over, a slim tall cupboard for the vacuum, mop and ironing board at the back; the way in kept 60 wide and the washer dryer's corner clear (E) | `model.py` (`kitchen_stores`), `22_kitopts.js` | | Done (this PR) |
