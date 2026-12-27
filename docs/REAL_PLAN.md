@@ -495,3 +495,16 @@ Walls, Floor (Look) = its surfaces; Lights = its light.** No furniture moved; no
 
 
 | N558 | **Bedroom 2's door: wall aligned, one switch.** The boiler cupboard's bedroom 2 face on the door frame's edge (was 2 off, a gap strip); the switch on the landing-side trim gone, the one inside right of the frame stays | `survey_data.py` (AIRING, SWITCH_ON_TRIM), `model.py` | | Done |
+
+## 83. Render quality: what looked weakest, room by room (27 Dec 2026)
+Emma, 27 Dec: "increase the quality of the render, make better textures" and "the bedroom 1 bed needs fixing with the covers again".
+Every room pictured on V6.46 with its light baked. No furniture moved, no new shader, nothing added to the first visit. Not here: wall
+joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's radiator (their own threads).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N580 | **Bedroom 1's covers as one cloth.** N461 stopped the duvet showing through the throw's top but left the covers as five separate boxes and the throw as three: the mattress's piping and gaps show where the top meets the sides, the foot's edge is ragged, the throw's sides hang off it with a dark line. One duvet cloth instead, over the top and down the sides and foot, turned down at the pillows; the throw a second cloth on the same surface. Every bed drawn that way takes it (bedroom 2's bed option, the shops' beds) | `20_4_house_build.js` | | Claimed |
+| N581 | **The picture over bedroom 1's bed is blank.** Its print is drawn 0.2 thick and the model drops anything under 0.2: rounding loses it. Keep an exact 0.2, and look at what else comes back | `house/model.py` | | Claimed |
+| N582 | **Burnt white wedges at the windows.** The sides and sill of the bedrooms' and office's windows go pure white in hard triangles. Keep the daylight, lose the burn | `room3d/` light | N580 | Claimed |
+| N583 | **The office chairs and the walking-figure lamp.** The chairs' backs are flat grey facets with no cloth: a woven cloth and a smooth curve. The lamp's arms and legs are stepped blocks: smooth round limbs. Same size and place | `20_1`, `08_house_catalogue.js`, `house/model.py` (materials) | | Claimed |
+| N584 | **White ceilings read grey by day.** Bring them up to a soft white in every room alike, the walls as they are | `20_4_house_build.js` | N582 | Claimed |
