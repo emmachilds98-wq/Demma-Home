@@ -262,7 +262,7 @@ document.addEventListener("click", e => {
    doesn't have yet; a device's own rows always win, and putting a piece back afterwards isn't undone (the flag) */
 let seeded = false;
 function seedBase() {
-  const ds = DS(), rows = (R.HOUSE3 || {}).base_edits; if (seeded || !ds || !rows || navigator.webdriver) return; seeded = true;   // not in the automated checks: they start from the plan as it is
+  const ds = DS(), rows = (R.HOUSE3 || {}).base_edits; if (seeded || !ds || !rows || (navigator.webdriver && !/[?&]seedbase\b/.test(location.search))) return; seeded = true;   // not in the automated checks, which start from the plan as it is (?seedbase turns it on for the one that covers her base)
   let done = false; try { done = localStorage.getItem("demma_base_seeded_v1") === "1"; } catch (e) { done = false; }
   if (done) return; try { localStorage.setItem("demma_base_seeded_v1", "1"); } catch (e) { seeded = true; }
   const have = ds.rows("edits") || {};
