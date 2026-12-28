@@ -208,3 +208,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.90** (28 Dec 2026): The stairwell down to the kitchen lit as one wall each side, one colour top to bottom
 - **V6.91** (28 Dec 2026): Page errors: the count is this version's only, and Send says what and where
 - **V6.92** (28 Dec 2026): The main bath's second round and the new made-to-fit furniture and storage designs (both live since V6.88 and V6.91)
+- **V6.93** (28 Dec 2026): The site never goes back to an older version after an update
