@@ -23,7 +23,7 @@ const KIT_HOB = [["ind", "Induction in the gap", "60 induction over the pan draw
 const KIT_FRIDGE = [["now", "Where it is", "In its gap by the cupboard", [0, 0]],
   ["larder", "In the larder", "At the larder's back, facing the door, a new socket; a 50 unit and worktop in its gap", [230, 420]],
   ["housing", "Built in, in the larder",
-    "The same, in a gloss housing: side panels, a cupboard over it (E, made to fit); a 50 unit and worktop in its gap", [560, 950]]];   // N641
+    "The same, in a gloss housing: side panels, a cupboard over it (E, made to fit); a 50 unit and worktop in its gap", [560, 950]]];   // N651
 const KIT_LISTS = { 92: KIT_FRONTS, 93: KIT_HANDLES, 94: KIT_TOPS, 106: KIT_SHAPES, 100: KIT_COOK, 101: KIT_FRIDGE, 108: KIT_HOB };
 const kitOk = (room, k, v) => room === "bathroom" ? bathOk(room, k, v) : room === "kitchen" && !!KIT_LISTS[k] && KIT_LISTS[k].some(([q]) => q === v);
 const kitGet = k => finGet("kitchen", k) || slotPlan(k);   // the plan's: 23_finish.js SLOTS
