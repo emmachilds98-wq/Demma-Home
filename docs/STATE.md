@@ -8,6 +8,8 @@ Earlier versions: `docs/HISTORY.md`. The version shows faintly by "Home Plan" to
 
 **Work from:** `docs/HANDOVER.md`, then `docs/REAL_PLAN.md`'s open rows.
 
+- **28 Dec paint, curtain, switch (N640-N643):** bedroom 2's slope strip fixed (cheek plaster off the slope plane); stair curtain pleats stay clear of the bannister; every light switch 123 up, clear of the hall panelling. Bedroom 1's wedge under its window is baked shade (textures thread).
+
 ## Where it lives
 - **The site:** https://emmachilds98-wq.github.io/Demma-Home/, built and published by `.github/workflows/build.yml` on every push to
   `main` (about 30 minutes). `plan.html` is a step to it for old links. A `v*` tag puts that version's PDFs on a Release.

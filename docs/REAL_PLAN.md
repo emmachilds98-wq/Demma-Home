@@ -618,3 +618,14 @@ saved version once it's the base (N608). No shapes, no new lights, the light as 
 | N651 | **The ceiling over the stairs down** showed round grey smudges. The bake left texels no sample had lit out of its smoothing, and black; now they count as their face's own | `house/bake.py` (`cover`, `smooth`) | | Done |
 | N652 | **Wood grain along each piece's length.** Shelf edges, bench tops, drawers and rails had it running across; each wood photo's grain direction is named once and every part's follows its longer side | `20_2_house_outside.js` (`GRAIN_ALONG`), `20_4_house_build.js` (`put`) | | Done |
 | N653 | **Bedroom 1's odd triangle under the window** (Emma, 28 Dec). The outside wall's piece runs on past the partition into the office, and its two halves took two rooms' baked light; a piece that crosses rooms is now one light, in every room | `20_4_house_build.js` (`bakeFlat`, `bakePaint`) | N650 | Done |
+
+## 93. Paint glitches, stair curtain, front door switch (28 Dec 2026)
+
+Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor. overlapping and glitching paint in bedroom 2 also (picture: the sloped ceiling meeting the window wall, tan strips over the pale wall). stop the curtain in the living room on the staircase clipping through the bannister when opened up. light switch near the front door needs raising higher to not clip with the wall decor." Each fault is found at its cause, then the same fault is looked for in the other rooms (slopes and window reveals, every curtain position, every switch and socket against decor). No furniture moves.
+
+| Row | What | Owns | PR | Status |
+|---|---|---|---|---|
+| N640 | **Bedroom 2's paint overlap.** The strips where the slope meets the window wall (her picture); find the overlapping pieces, then scan every sloped room's window wall and reveals | `model.py` | | Done (V6.64): the cheek plaster no longer shares the slope underside's plane |
+| N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Done in N653. the dark wedge under the window is the baked light and shade (diagonal sun shadow), not a paint box; no paint piece overlaps there |
+| N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Done: open pleats were 8.3 deep against 4 cm of clearance; now 20% deeper at most (3.8), so none at any position |
+| N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Done: every switch now 123 up, above the shaker panelling rail (120) |
