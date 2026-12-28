@@ -618,6 +618,7 @@ saved version once it's the base (N608). No shapes, no new lights, the light as 
 | N651 | **The ceiling over the stairs down** showed round grey smudges. The bake left texels no sample had lit out of its smoothing, and black; now they count as their face's own | `house/bake.py` (`cover`, `smooth`) | | Done |
 | N652 | **Wood grain along each piece's length.** Shelf edges, bench tops, drawers and rails had it running across; each wood photo's grain direction is named once and every part's follows its longer side | `20_2_house_outside.js` (`GRAIN_ALONG`), `20_4_house_build.js` (`put`) | | Done |
 | N653 | **Bedroom 1's odd triangle under the window** (Emma, 28 Dec). The outside wall's piece runs on past the partition into the office, and its two halves took two rooms' baked light; a piece that crosses rooms is now one light, in every room | `20_4_house_build.js` (`bakeFlat`, `bakePaint`) | N650 | Done |
+| N654 | **The smooth-walking check over two machines** (`hitch-speed`: the speed budget; `hitch-walk`: the walk). As one job a slow runner ran past its 40 minutes; both halves still check all they did | `check_site.py`, `checks.py`, `build.yml` | | Done |
 
 ## 93. Paint glitches, stair curtain, front door switch (28 Dec 2026)
 

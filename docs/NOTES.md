@@ -211,7 +211,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   redraw (`gl.shadowMap.render`, wrapped) turns them back on first: three makes the camera's list before the shadows, so they still cast.
   The check: before/after screenshots at fixed eyes must match once settled (a piece first drawn takes a frame or two to match).
   The landing's stop pushed the site job past its 40 minutes, so the HD paths' speed budget (iPhone, RTX) moved to the hitch job
-  (`check_site.py --hitch`, `_shots/perf-hitch.json`); the site job keeps the phone's and the PC's Fast paths.
+  (`check_site.py --hitch`, in CI two jobs: `hitch-speed` and `hitch-walk`, N654; `_shots/perf-hitch.json`); the site job keeps the phone's and the PC's Fast paths.
 
 - **three.js 0.187 (V4.29, N192):** `PCFSoftShadowMap` is gone (PCF with each light's `shadow.radius`); `RoomEnvironment` lights its
   room at 900 where 0.160 used 5 without a renderer (`studioRoom` in `09` sets 5 and its lamps plain); the sky draws its own clouds and
