@@ -132,7 +132,7 @@ function garageFloor(m) {
      the house's photos share, warmed with that view (its own was built mid-walk on a PC) */
   const plain = THREE.Material.prototype.onBeforeCompile.toString();
   outShade(m, { tone: 0, dirt: 0, gR: [r[0], r[1], r[2], r[3]], gY: r[4] }); const ob = m.onBeforeCompile;
-  m.customProgramCacheKey = () => m.clipIntersection ? plain : "weather";
+  m.customProgramCacheKey = () => m.clipIntersection ? plain : "weather"; m.userData.livPlain = true;
   m.onBeforeCompile = (sh, gl) => { if (!m.clipIntersection) ob(sh, gl); };
   return m;
 }

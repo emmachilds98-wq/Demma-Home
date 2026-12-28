@@ -271,9 +271,9 @@ function warmAt(key, go, back) {   // a visit off screen: go there, ask for the 
   if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
   let job = Promise.resolve(); const vis = [];
   try { go(); scene.traverseVisible(o => { if (o.isMesh) vis.push(o); }); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
-    /* the hall sees the living room's garden through its open door (11 liv): its ground asked for in the hall's cuts, shut or open */
-    const gd = garden3d && !garden3d.visible && VIEW_ROOM[S.view] === "hall" ? [compileClipped(camera, false, [garden3d])] : [];
-    job = capWait(Promise.all([compileClipped(camera, true), ...gd])); }
+    /* N755: the garage's slab, hidden in the living room's view till you walk in from the hall, asked for there too (it built mid-walk) */
+    const slab = []; if (S.view === "livstand") houseG.traverse(o => { if (o.isMesh && o.material && o.material.userData && o.material.userData.livPlain) slab.push(o); });
+    job = capWait(Promise.all([compileClipped(camera, true), ...(slab.length ? [compileClipped(camera, false, slab)] : [])])); }
   finally { gl.setRenderTarget(was); back(); gl.shadowMap.needsUpdate = su; }
   WARMP.set(key + S.quality, job); WARMB = job; job.then(() => { if (WARMB === job) WARMB = null; geoWarm(vis); });   // N103: then its shapes   // the build's promise, so a room can wait for it
   dirty(); return true;
