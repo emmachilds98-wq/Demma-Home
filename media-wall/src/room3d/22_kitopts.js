@@ -29,7 +29,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
     ["store", "Bags, bin and tall cupboard", "Two bag bays, a pull-out bin, a tall cupboard at the back, a worktop and shelves; 60 left to walk (E, made to fit)",
       "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
-  190: { name: "The cupboard", plan: "now", c: [   // N653: the second cupboard, beside the larder
+  190: { name: "The cupboard", plan: "now", c: [   // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
     ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
       "#a98a5c", [300, 650], ["kopt.cat.home"]]] },
@@ -201,7 +201,7 @@ function koptMoved(v) {   // an added piece (the lava lamp) standing where bedro
   const x = +v.x, z = +v.z, bb = b && b.b; if (!bb || !(x > bb[0] - 18 && x < bb[3] + 18 && z > bb[2] - 18 && z < bb[5] + 18)) return v;
   return Object.assign({}, v, { x: s[1], z: s[2] });
 }
-function catDoor() {   // N654: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
+function catDoor() {   // N664: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
   if (koptNow(190) !== "cat" || catDoor.on) return; catDoor.on = true;
   setTimeout(() => { catDoor.on = false; const P = typeof HPARTS !== "undefined" && HPARTS["door.cupboard_door"]; if (P && !doorOpen(P)) swingDoor("door.cupboard_door", true); }, 1500);
 }

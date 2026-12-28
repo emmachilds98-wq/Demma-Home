@@ -399,7 +399,7 @@ def walls_for(o, floor, rs, ds, y0, y1):
             # the wall is open there too (landing() glazes it)
             holes += [(d["a"], d["b"], y0 + D.LANDING["fanlight"][0], y0 + D.LANDING["fanlight"][1]) for d in ds
                       if d["id"] in FANLIGHT_DOORS and d["axis"] == axis and l0 - 16 <= d["line"] <= l1 + 16]
-            holes += [(w["a"], w["b"], y0 + w["y"][0], y0 + w["y"][1]) for w in D.WALL_HOLES   # N654: open vents
+            holes += [(w["a"], w["b"], y0 + w["y"][0], y0 + w["y"][1]) for w in D.WALL_HOLES   # N664: open vents
                       if w["floor"] == floor and w["axis"] == axis and l0 - 1 <= w["line"] <= l1 + 1]
             ext = 0 if axis == "z" else t        # close the corners
             # the client: "take the extra piece overlap on the wall of the bathroom out": not on into the room's own other piece
@@ -1514,7 +1514,7 @@ def kitchen(o):
     p_ = K["pipes"]                                                  # the pipes up the back corner, in the cupboards' 5 cm
     for i, dx in enumerate((0.0, 2.2)):
         o.box("pc_white", p_["x"][0] + dx, Y(TOP), p_["z"][0] + i * 1.2, p_["x"][0] + dx + 1.6, Y(CEIL), p_["z"][0] + i * 1.2 + 1.6)
-    # N650 (the client, 28 Dec 2026): the clad box across the ceiling on the window wall, over the window, covering the pipes that go
+    # N660 (the client, 28 Dec 2026): the clad box across the ceiling on the window wall, over the window, covering the pipes that go
     # across to the taps; it meets the pipes up the corner (E: 8 deep, 12 tall, to just past the window's far end at x 220)
     o.item("kitchen.pipebox", "The clad pipe box over the window", "kitchen", kind="finish", src="client (28 Dec 2026) + E (8 × 12)", measure=False)
     o.box("ceiling", 0.0, Y(CEIL - 12.0), BACK, 232.0, Y(CEIL + 2.0), BACK + 8.0)
@@ -1922,7 +1922,7 @@ def kitchen_stores(o):
     fw = O["larder_fridge_w"]
     fridge_freezer(o, x0 + 1.0, x0 + 1.0 + fw, bz1 - 61.4, bz1, "-z", Y)
     o.box("bin_white", x0 + 1.0 + fw / 2 - 7, Y(190), bz1 - 1.2, x0 + 1.0 + fw / 2 + 7, Y(198.6), bz1)   # its socket over it (a new one)
-    # N652 (the client, 28 Dec 2026): recycling bags. A bay: black wire-frame posts, the bag stood open in it (its handles over the rim)
+    # N662 (the client, 28 Dec 2026): recycling bags. A bay: black wire-frame posts, the bag stood open in it (its handles over the rim)
     def bag_bay(za, zb, white, d):
         bw, bdp, bh = L["bags"]["bag"]; zc = (za + zb) / 2
         for zp in (za + 1.0, zb - 2.6):
@@ -1962,7 +1962,7 @@ def kitchen_stores(o):
     o.box("kunit", xe - St["d"] + 1.8, Y(8), tz0, xe, Y(St["tall_h"]), tz1)
     run_over(St["bays"][0][0], St["bin"][1], St["d"], St["bay_h"], 22.0, St["shelves"], 30.0)
     o.box("black", xe - St["d"] + 3, Y(0), St["bin"][0], xe, Y(8), tz1)
-    # N653: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190), laid out as survey_data.CAT_HOME:
+    # N663: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190), laid out as survey_data.CAT_HOME:
     # x from the far wall (X), z from the north wall (Zn). The north wall has the vent (x 258 to 284, a framed arch in this design)
     Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]
     X = lambda x: cxa + (x - 190.5)
@@ -1996,7 +1996,7 @@ def kitchen_stores(o):
         o.lathe("cloth6" if xs_ < 260 else "brass", X(xs_), Y(ym_ - 5), cz1 - 10.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])
     o.tube("cloth2", "y", Y(CEIL - 30), Y(CEIL - 3), X(262.0), Zn(14.0), 0.2, 4)                       # a feather wand's cord hung from the ceiling,
     o.box("cloth1", X(262.0) - 1.5, Y(CEIL - 40), Zn(14.0) - 0.5, X(262.0) + 1.5, Y(CEIL - 30), Zn(14.0) + 0.5)   # its feathers
-    # the way in (N654 hole, x 258 to 284, 3 to 31 up): framed, its top corners rounded to an arch (E), on the kitchen's face and in the wall
+    # the way in (N664 hole, x 258 to 284, 3 to 31 up): framed, its top corners rounded to an arch (E), on the kitchen's face and in the wall
     hx0, hx1, hy0, hy1 = D.WALL_HOLES[0]["a"], D.WALL_HOLES[0]["b"], D.WALL_HOLES[0]["y"][0], D.WALL_HOLES[0]["y"][1]
     r_ = (hx1 - hx0) / 2; ys = hy1 - r_; zw0, zw1 = cu["z0"] - T_IN / 2 - 0.5, cu["z0"] + T_IN / 2 + 0.5
     for sx, a0_ in ((-1, hx0), (1, hx1)):                                                                   # the spandrels fill the hole's top corners
@@ -2004,7 +2004,7 @@ def kitchen_stores(o):
         o.prism("woodwork", "z", zw0, zw1, [(a0_, ys), (a0_, hy1), ((hx0 + hx1) / 2, hy1)] + arc[::-1])
     for xa_, xb_, ya_, yb_ in ((hx0 - 3, hx0, hy0 - 2, hy1 + 3), (hx1, hx1 + 3, hy0 - 2, hy1 + 3), (hx0 - 3, hx1 + 3, hy1, hy1 + 3), (hx0 - 3, hx1 + 3, hy0 - 2, hy0)):
         o.box("woodwork", xa_, Y(ya_), zw0 - 0.8, xb_, Y(yb_), zw0)                                         # its trim, 3 wide, 0.8 proud
-    # N651 (the client, 28 Dec 2026: "better ways to incorporate the fridge freezer"): a gloss housing round the larder's fridge: a side
+    # N661 (the client, 28 Dec 2026: "better ways to incorporate the fridge freezer"): a gloss housing round the larder's fridge: a side
     # panel on its stair-wall side, a filler by the wall, a cupboard over it to 232, the doors in line with the fridge's (E, made to fit)
     o.item("kopt.fridge.housing", "A built-in housing round the larder fridge", "lower_store", src="client (28 Dec 2026) + E (made-to-fit panels, 18 mm)", measure=False)
     hx0, hx1, hz0 = x0 + 1.0, x0 + 1.0 + fw, bz1 - 61.4
