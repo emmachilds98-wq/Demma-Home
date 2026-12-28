@@ -227,7 +227,8 @@ function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its ro
 }
 function koptPlan(r = "kitchen") { return koptOf(r).every(n => koptNow(+n) === KOPT()[n].plan); }
 function koptSay(r = "kitchen") { return koptOf(r).map(n => koptNow(+n) === KOPT()[n].plan ? "" : koptPick(+n)[1].toLowerCase()).filter(Boolean).join(", "); }
-const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], [/^cat |dens/, "pets"], [/bag bays|bags/, "recycling"], [/built in/, "kitchen"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
+const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], 
+  [/^cat |dens/, "pets"], [/bag bays|bags/, "recycling"], [/built in/, "kitchen"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
   [/drawer|pull-out|box|basket/, "inventory_2"], [/shel|ledge/, "shelves"], [/cupboard|cabinet|wardrobe|door/, "door_sliding"], [/light|lamp/, "light"],
   [/table|desk|bar\b/, "table_restaurant"], [/bed|sofa/, "bed"], [/fridge|oven|cooker|hob|hood|sink/, "kitchen"]];
 const koptIcon = (sw, t) => {   // N499: a swatch shows what it is, an icon on its colour
