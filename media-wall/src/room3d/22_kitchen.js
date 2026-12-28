@@ -177,7 +177,8 @@ function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choice
       + `${koptPlan() ? "" : ", " + koptSay()}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
   return ["Kitchen: designs", st, finButtons(!plan && ["The plan's", { kitoplan: "1" }], "the kitchen as planned", [btn("The units", { actopen: "fin:kitchen:92" })]), null,
     `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${p.cook === "raised" ? row("The hob", "kith2", KIT_HOB, p.hob) : ""}`
-    + `${row("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays()}</div>`];
+    + `${row("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays()}`
+    + `<span class="r3d-finlab">Idea: the pedal bin in a 30 L pull-out in a base unit, out of the cats' way (E)</span></div>`];   // N722: a line only
 }
 const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|larder[.]shelves|cupboard[.]shelves|kopt[.](cook|fridge|larder|hood|cat)[.].+)$/.test(id);   // a tap on these: Designs on its card
 cardOn("[data-kitc],[data-kitr],[data-kith2],[data-kitoplan]", id => id === "fin:kitchen:100" || id === "fin:lower_store:199", d => {
