@@ -301,7 +301,8 @@ function mirrorStep() {   // a pause: the room you're in a face at a time, then 
   if (WARMB || !(S.view === "house" || here)) return false;
   const to = mirRooms().find(id => id !== here && (mirNew(id) || BIG_GPU && mirOld(id) && performance.now() - Math.max(LOOP.busyT - 1500, PRE.idleT) > 1500)); if (!to) return false;
   const v = to === "living" ? "livstand" : ROOM_VIEW[to];
-  if (!WARMED.has(v + S.quality)) { if (LOWD || !PARALLEL() && performance.now() - PRE.idleT < 1500) return false; warmTo(v); return true; }   // its shaders built first, beside the page where the browser can
+  if (!WARMED.has(v + S.quality)) { if (LOWD || !PARALLEL() && performance.now() - PRE.idleT < 1500) return false;
+    warmTo(v); return true; }   // its shaders built first, beside the page where the browser can
   roomVisit(to, () => mirDraw(to, BIG_GPU ? 6 : 2)); return true;
 }
 function mirRooms() {   // the rooms with a mirror in them, shown or not (a choice), looked for again after a change
