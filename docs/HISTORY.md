@@ -199,3 +199,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.81** (28 Dec 2026): bedroom 2's door opens to 90 degrees
 - **V6.82** (28 Dec 2026): handover for the next team and the plan rows N710 to N713
 - **V6.83** (28 Dec 2026): Both bathrooms drawn as your photos (basins, bath, toilets, taps, curtain, stone tiles), darker roof tiles, no pale lines where walls meet
+- **V6.84** (28 Dec 2026): Lights and lamps hold still as you move and look the same from the hall as from inside; softer reflections (N680-N685, N691)
