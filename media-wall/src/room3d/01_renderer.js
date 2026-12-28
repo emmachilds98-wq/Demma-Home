@@ -259,6 +259,21 @@ const PHONE_HD = GOOD_PHONE, dragLite = () => PHONE_HD && postLive();
 const MOVE_LITE = !/[?&]fullmove\b/.test(location.search) && (Q.T.moveLite || /[?&]movelite\b/.test(location.search) || BIG_GPU && !WHOLE);
 const postLive = () => S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // drawn through the composer
 const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view)) && !(dragLite() && Q.low) && !Q.moveLite;   // ?ao tries it anywhere; a slow phone leaves the shade out while you drag, not the sharpness (no new buffers)
+/* N633: the shade is worked out at half size, and stretched up it bled over every edge: a pale, blotchy fringe round furniture and frames.
+   Laid on, each pixel now takes it from the nearest of the four half-size points that lie at its own depth. The same one pass */
+function aoSharp(g) {
+  const m = g.blendMaterial, from = g.gtaoMaterial.uniforms;
+  for (const k of ["tDepth", "cameraNear", "cameraFar"]) m.uniforms[k] = from[k];   // shared, so they follow the pass's own
+  m.fragmentShader = `uniform float intensity, cameraNear, cameraFar; uniform sampler2D tDiffuse; uniform highp sampler2D tDepth; varying vec2 vUv;
+    float away(vec2 p) { return cameraNear * cameraFar / (cameraFar - textureLod(tDepth, p, 0.0).r * (cameraFar - cameraNear)); }
+    void main() {
+      vec2 n = vec2(textureSize(tDiffuse, 0)), p = vUv * n - 0.5, i = floor(p), f = p - i; float z = away(vUv), all = 0.0, a = 0.0;
+      for (int k = 0; k < 4; k++) {
+        vec2 o = vec2(float(k & 1), float(k >> 1)), q = (i + o + 0.5) / n, b = mix(1.0 - f, f, o);
+        float w = (b.x * b.y + 0.02) / (0.004 + abs(away(q) - z) / z); all += w; a += w * textureLod(tDiffuse, q, 0.0).r; }
+      gl_FragColor = vec4(vec3(mix(1.0, a / all, intensity)), 1.0); }`;
+  m.needsUpdate = true;
+}
 function aoComposer(w, h, pr) {
   if (!AO.c) {
     const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa, depthTexture: new THREE.DepthTexture(w, h) });   // anti-aliased, as on screen
@@ -266,8 +281,9 @@ function aoComposer(w, h, pr) {
     AO.c.addPass(new RenderPass(scene, camera));
     AO.g = new GTAOPass(scene, camera, w, h); AO.g.blendIntensity = 0.9; AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
     { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
+    aoSharp(AO.g);
     AO.g.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: Q.T.aoN, distanceFallOff: 1 });
-    AO.g.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: Q.T.aoN });
+    AO.g.updatePdMaterial({ lumaPhi: 10, depthPhi: 0.06, normalPhi: 3, radius: 8, rings: 2, samples: Q.T.aoN });   // N633: within 6 cm of depth: 2 m let a cushion lighten the wall
     AO.c.addPass(AO.g);
     AO.b = new UnrealBloomPass(new THREE.Vector2(w, h), 0.2, 0.4, 2.2); AO.c.addPass(AO.b); bloomLevels(S.tod === "day");   // a soft glow round what's brighter than white, in HD on a real card and in every saved picture
     AO.c.addPass(new OutputPass());
