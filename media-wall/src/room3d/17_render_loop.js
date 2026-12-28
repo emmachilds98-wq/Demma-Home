@@ -151,13 +151,14 @@ function tick(now) {
   upStep(now, active || walking());                                // the photos onto the graphics chip a few at a time
   if (probe > 0 && !Q.low) GS.need = Math.max(GS.need, 1);                 // the speed check's three frames come first, at the start
   if (GS.need === 0 && !active && !SH && probe === 0 && now - preT > 120 && now - PRE.idleT > 400) {   // hidden parts' shaders, off screen
-    if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: a mirror's room, a face a still frame
+    if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: the mirrors' rooms, a step a pause
     else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // rooms first, then the hidden parts, built beside the page
     else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) { /* each step its own */ } if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
     preT = now; }   // a room's visit only after a real pause   // as many as fit in 10 ms, sooner
   if (glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween)) return;   // nothing drawn behind the Plan's sheets (the last picture stays)
   if (GS.need > 0 && !(probe > 0) && now - (frame.drawn || 0) < (Q.slow ? Q.T.slowGap : Q.T.gap)) return;   // N296: a slow computer at most about 33 a second (it ran flat out, fans loud)   // N296: at most about 72 pictures a second on a fast screen (144 Hz drew 144, the card flat out)
   if (GS.need > 0) {
+    mirrorWalk(gap);   // N690
     frame.drawn = now;
     const t = probe > 0 && !Q.low ? performance.now() : 0;
     const f0 = performance.now(); syncRig(); declutter(); const shq = shStag(active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size > 0)); try { draw(); } finally { shStagEnd(shq); } if (!START_MS.firstAt) { START_MS.firstAt = Math.round(performance.now()); START_MS.firstMs = Math.round(performance.now() - f0); dispatchEvent(new Event("r3d-first")); } FT.calls = gl.info.render.calls; FT.tris = gl.info.render.triangles; GS.need--; placeStickers(); FT[FT.n++ % 60] = performance.now() - f0;   // N13: r3d-first, the first picture (the landing's first screen goes)
