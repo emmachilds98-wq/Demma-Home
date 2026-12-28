@@ -212,3 +212,6 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.94** (28 Dec 2026): Walking from the hall into the living room no longer stutters
 - **V6.95** (28 Dec 2026): Bathroom tiles meet at the eaves box's corner, sit level on it, and run up to the ceiling by the sink
 - **V6.96** (28 Dec 2026): Plan tidied: finished items ticked
+- **V6.97** (28 Dec 2026): The drive has tyre tracks and weathering, not a flat grey
+- **V6.98** (28 Dec 2026): White doors and skirtings read white, the bath mats have a pile, finer ceilings, the bathroom tiles lose their pink
+- **V6.99** (28 Dec 2026): Each change goes planned, bought, done, with what's spent on Plan; Today shows the house with what's done
