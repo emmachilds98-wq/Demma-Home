@@ -456,9 +456,14 @@ addEventListener("r3d-first", () => { window.__first = R3D._dbg.gl.info.programs
   window.requestAnimationFrame = cb => raf(t => { fr++; window.__fr = fr; cb(t); });   // N54: a shader built on the frame that first draws with it (a freeze on a real device)
   P.linkProgram = function (q) { L.set(q, fr); return lk.call(this, q); };
   P.useProgram = function (q) { if (L.has(q)) { if (L.get(q) === fr) window.__spot++; L.delete(q); } return up.call(this, q); }; })();"""
-# N54: from the whole house into the living room once the house's warm-up has visited it: no shader built on the spot
+# N54: from the whole house into the living room once the house's warm-up has visited it: no shader built on the spot. N665: this browser
+# builds shaders one at a time (no KHR_parallel_shader_compile), so the 120-odd hidden parts come first, a second or more each: past 300 s on
+# a slow runner, and the step was taken before the warm-up had reached the living room (24 to 36 built on the spot). It waits by the page's
+# own word, 15 minutes at most, and says so (null) if the warm-up never gets there
 SPOT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms));
-  for (let i = 0; i < 300 && !(D.WARMED.has("livstand" + D.S.quality) && !D.PRE.queue.length); i++) await sl(1000);
+  const t0 = Date.now(), ready = () => D.WARMED.has("livstand" + D.S.quality) && !D.PRE.queue.length && !D.warming.busy;
+  while (!ready() && Date.now() - t0 < 9e5) await sl(1000);
+  window.__waited = Math.round((Date.now() - t0) / 1000); if (!ready()) return null;
   await sl(2000); const n = window.__spot; R3D.set({ view: "livstand" }); await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(3000);
   return window.__spot - n; }"""
 PERF = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms));
@@ -500,7 +505,7 @@ HITCH_INIT = """(() => { const H = window.__H = { on: false, f: {}, what: [] }, 
 HITCH_WARM = """async () => { const D = R3D._dbg, G = D.gl, sl = ms => new Promise(r => setTimeout(r, ms));
   for (const k of ["compile", "compileAsync"]) { const o = G[k].bind(G); G[k] = (...a) => { window.__pre = true; try { return o(...a); } finally { window.__pre = false; } }; }
   const rbd = G.renderBufferDirect.bind(G); G.renderBufferDirect = (c, s, g, m, o, gr) => { window.__mat = m; return rbd(c, s, g, m, o, gr); };
-  for (let i = 0; i < 600; i++) { const w = D.warming; if (!w.busy && !w.parts && !D.PRE.queue.length && D.WARMED.size) break; await sl(1000); } }"""
+  for (let i = 0; i < 600; i++) { const w = D.warming; if (!w.busy && !w.parts && !D.PRE.queue.length && D.WARMED.size) return true; await sl(1000); } return false; }"""
 HITCH_WALK = WALK.replace("const legs = [],", "window.__H.on = true; const legs = [],").replace("return { seen,", "window.__H.on = false; return { hitches: Object.keys(window.__H.f).length, what: [...new Set(window.__H.what)], seen,")
 
 
@@ -869,7 +874,9 @@ def main():
                 ctx.add_init_script(PERF_INIT % (json.dumps(gpu), "true")); pg = ctx.new_page(); pg.set_default_timeout(600000); localcdn.route(pg); errs = []
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
                 pg.goto(base + "index.html?hd"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast)
-                perf[name] = pg.evaluate(PERF); perf[name]["shaders_spot"] = pg.evaluate(SPOT); fails += over_budget(name, perf[name])
+                perf[name] = pg.evaluate(PERF); perf[name]["shaders_spot"] = pg.evaluate(SPOT); perf[name]["warm_s"] = pg.evaluate("window.__waited")
+                if perf[name]["shaders_spot"] is None: fails.append(f"{name}: the living room's warm-up never finished ({perf[name]['warm_s']} s, {pg.evaluate('R3D._dbg.PRE.queue.length')} parts left)")
+                fails += over_budget(name, perf[name])
                 if perf[name]["quality"] != "hd": fails.append(f"{name}: drawn in {perf[name]['quality']}, not HD")
                 if errs: fails.append(f"{name}: errors: {errs[:4]}")
                 ctx.close()
@@ -878,8 +885,10 @@ def main():
                 ctx.add_init_script(PERF_INIT % (json.dumps(HD_PATHS[1][4]), "true") + HITCH_INIT); pg = ctx.new_page(); pg.set_default_timeout(900000); localcdn.route(pg); errs = []
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
                 pg.goto(base + "index.html?hd&pool"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast); N302: ?pool, every light on (WHOLE) walked in software graphics outran the job's 40 minutes
-                pg.evaluate(HITCH_WARM); hw = pg.evaluate(HITCH_WALK)
-                perf.setdefault("rtx", {})["hitches"] = hw["hitches"]; fails += over_budget("rtx", perf["rtx"])
+                warm = pg.evaluate(HITCH_WARM); hw = pg.evaluate(HITCH_WALK)
+                perf.setdefault("rtx", {})["hitches"] = hw["hitches"]
+                if not warm: fails.append("rtx hitch walk: the warm-up never finished before it")
+                fails += over_budget("rtx", perf["rtx"])
                 if hw["seen"][-1:] != ["hall"] or "kitchen" not in hw["seen"] or "landing" not in hw["seen"]: fails.append(f"rtx: the hitch walk went {hw['seen']} (legs {hw['legs']})")
                 if hw["hitches"]: print("hitches: " + "; ".join(hw["what"][:6]))
                 if errs: fails.append(f"rtx hitch walk: errors: {errs[:4]}")
@@ -888,7 +897,7 @@ def main():
     if not FEATURES: (SHOTS / ("perf-hitch.json" if HITCH else "perf.json")).write_text(json.dumps(perf, indent=1))
     httpd.shutdown()
     for f in fails: print("FAIL ", f)
-    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") for k, v in perf.items() if "first_visit_mb" in v)
+    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it (warm after {v['warm_s']} s)" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") for k, v in perf.items() if "first_visit_mb" in v)
     if HITCH: print(speed); print(f"hitch check: a walk on the PC path (hall, kitchen, living room, landing and back), {perf['rtx'].get('hitches', 'not walked,')} hitches, the speed budget on the iPhone's and the RTX's paths, {len(fails)} failed"); return 1 if fails else 0
     if FEATURES: print(f"features check: the customisation on the phone (a size from a tap, swaps, adds, wall and woodwork colours, looks and their links, shops, storage, Ideas, a window, a door, the kitchen, the WC, schemes), {len(fails)} failed"); return 1 if fails else 0
     print(speed)
