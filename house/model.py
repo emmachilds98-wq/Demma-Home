@@ -1064,9 +1064,19 @@ def front_garden(o):
     The young tree and the shrubs along the pavement are PLANTS."""
     dr, zs, x0, x1 = D.LEVELS["drive"], RO["s"], RO["e"], RO["w"]
     o.box("brick", x1 - 22, dr - 1, zs, x1 - 4, dr + 52, zs + 548)
-    o.box("paving", x1 - 24, dr + 52, zs, x1 - 2, dr + 56, zs + 548)                  # the coping
-    o.box("fence", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                     # the neighbour's timber fence, on the strip's side
-    o.box("fence", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                        # the short timber post at the drive's corner
+    o.box("pine_dark", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                # the neighbour's timber fence, on the strip's side
+    o.box("pine_dark", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                    # the short timber post at the drive's corner
+    # (only materials the floors already use: a new one in a floor builds its own shaders, N634)
+
+
+def back_garden(o):
+    """N634: the rotary dryer on the lawn (a pole, a cross of arms) and the timber gate in the east fence by the house (HOUSE.md), as boxes of
+    materials the floors already use, so they cost no new draw and no new shader."""
+    y, cx, cz = D.LEVELS["lawn"], 170.0, -1250.0
+    o.box("bin", cx - 1.5, y, cz - 1.5, cx + 1.5, y + 170, cz + 1.5)
+    o.box("bin", cx - 45, y + 168, cz - 0.6, cx + 45, y + 170, cz + 0.6)
+    o.box("bin", cx - 0.6, y + 168, cz - 45, cx + 0.6, y + 170, cz + 45)
+    o.box("pine_dark", -17.0, y, -430.0, -11.0, y + 150, -345.0)         # the gate
 
 
 def porch(o):
@@ -4449,7 +4459,7 @@ def build():
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
-            steps += [lambda: secret(o)]
+            steps += [lambda: secret(o), lambda: back_garden(o)]
         if floor == "first":
             steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: landing_boxes(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]

@@ -96,9 +96,7 @@ GARDEN_IDEAS = [
 GARDEN_THINGS = [dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
                  dict(id="recliner_1", kind="chair", own="ours", x=318.0, z=-500.0, turn=200.0, colour="#e6e1d6", recline=True),
                  dict(id="recliner_2", kind="chair", own="ours", x=300.0, z=-585.0, turn=270.0, colour="#e6e1d6", recline=True),
-                 dict(id="dryer", kind="dryer", own="ours", x=170.0, z=-1250.0),
-                 dict(id="gate_east", kind="gate", own="ours", x=-12.0, z=(-345.0, -430.0), h=150.0),
-                 dict(id="chair", kind="chair", own="ours", x=425.0, z=-520.0, turn=130.0, colour="#27324a"),
+                                  dict(id="chair", kind="chair", own="ours", x=425.0, z=-520.0, turn=130.0, colour="#27324a"),
                  dict(id="trampoline", kind="trampoline", own="next", x=-370.0, z=-1650.0, d=305.0),
                  dict(id="shed_east", kind="shed", own="next", x=(-560.0, -230.0), z=(-2560.0, -2830.0), eave=-30.0, ridge=30.0, wall="#7a5a3e", roof="#5d5f62"),
                  dict(id="shed_west", kind="shed", own="next", x=(770.0, 960.0), z=(-2580.0, -2830.0), eave=-50.0, ridge=-10.0, wall="#a0603a", roof="#3a3b3d")]
