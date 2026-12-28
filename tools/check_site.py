@@ -713,7 +713,7 @@ def features(pg, b, w, h, base):
       R3D.setFinishes({ bed2: { 0: '#899081', 5: 'oak', 8: 'dome' } }); await sl(200); q('#r3d-finschname').value = 'A'; q('#r3d-finschsave').click();
       R3D.setFinishes({ landing: { 4: '#e8c0c8' } }); await sl(200); q('[data-finsch="0"]').click(); await sl(300);
       const got = JSON.stringify(R3D.finishes()); try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {} R3D.setFinishes(was); return got; }""")
-    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"}}':
+    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"},"living":{"0":"#899081","1":"#899081","2":"#899081","3":"#899081"}}':   # 27 Dec: her living room's colours are the base now (client_finishes.json)
         fails.append(f"{w}: the house's colours saved as a scheme, others set, the scheme back: {sc} (want bedroom 2's back wall, oak floor and flush dome)")
     return fails
 
