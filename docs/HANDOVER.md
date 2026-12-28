@@ -28,10 +28,11 @@ two more kitchen designs and the cat home; the hitch check split in two (`hitch-
   theirs.** It touches `01_renderer`, `09`, `11`, `12`, `16` to `19`, `20_3`, `20_5_go`.
 - **PR 620** (N690 to N694): both bathrooms from her photos, roof tiles dark brown, the sloped ceiling hole closed, wall seams. Conflicts;
   one red check (taps-1280, the same screenshot timeout). Not yet looked at in a browser by its author.
-- **PR 623** (N700 to N702): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
+- **PR 623** (N700 to N702, and the next storage designs as rows N730 to N736): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
   in a sandbox without node deps. Its N703 (look at it rendered) is not done.
 - **PR 625** (the larder thread): replaces the larder bags layout and more larder designs; do not fold her larder-bags edit in until it lands.
 - **PR 626** (N690, N692): mirrors reflect their room at rest, not only on a click, and the mirror's edge speckle; built on PR 617, so ship it after 617. **Its N690/N692 clash with PR 620's N690/N692: renumber one side.**
+- **PR 628** (draft): the main bathroom's second round (after PR 620). **PR 629** (draft): the stairwell.
 - **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)
   overlaps PR 617's N685. Decide after 617 whether it is still needed.
 
