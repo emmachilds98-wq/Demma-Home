@@ -3392,22 +3392,22 @@ def door_leaves(o, floor):
             for s_ in (-1, 1):
                 p.box("chalk", L + s_ * 1.75, y + 60, a + 7, L + s_ * 2.15, y + D.DOOR_H - 9, b - 7)
                 o.box("black", L + s_ * 1.75, y + 13, (a + b) / 2 - 6.5, L + s_ * 2.15, y + 26, (a + b) / 2 + 6.5)   # the fixed board's vent, a dark hole
-        if d["id"] == "bath_door":                                   # N655 (her photo, 28 Dec: "just black outline metal, no middle"): the toilet signs, a woman over a man, on the landing face
+        if d["id"] == "bath_door":                                   # N655 (her photo, 28 Dec: "just black outline metal, no middle"): the toilet signs, a woman over a man, on the landing face, each one thin black line round its shape, open in the middle
+            import math as _m
             xc, s_ = (a + b) / 2, -door_room_side(floor, d)
             zf = L + s_ * 1.75
             z0_, z1_ = min(zf, zf + s_ * 0.6), max(zf, zf + s_ * 0.6)
-            def r(c0, v0, c1, v1, t=0.4):                                  # an outline, open in the middle
-                for ca, va, cb, vb in ((c0, v0, c1, v0 + t), (c0, v1 - t, c1, v1), (c0, v0, c0 + t, v1), (c1 - t, v0, c1, v1)):
-                    p.box("black", ca, y + va, z0_, cb, y + vb, z1_)
-            def fig(v0, woman):                                            # 20 high from v0: head, body, legs
-                r(xc - 1.6, v0 + 16.6, xc + 1.6, v0 + 20)
-                if woman:
-                    r(xc - 2.2, v0 + 9, xc + 2.2, v0 + 16); r(xc - 3.8, v0 + 4.5, xc + 3.8, v0 + 9)
-                    r(xc - 1.8, v0, xc - 0.2, v0 + 4.5); r(xc + 0.2, v0, xc + 1.8, v0 + 4.5)
-                else:
-                    r(xc - 3.2, v0 + 7, xc + 3.2, v0 + 16)
-                    r(xc - 2.4, v0, xc - 0.2, v0 + 7); r(xc + 0.2, v0, xc + 2.4, v0 + 7)
-            fig(148, True); fig(126, False)
+            def stroke(pts, v0, w=0.4):                                    # a closed line of thin bars (each a flat prism through the leaf's thickness)
+                for k in range(len(pts)):
+                    (ax_, ay_), (bx_, by_) = pts[k], pts[(k + 1) % len(pts)]
+                    dx, dy = bx_ - ax_, by_ - ay_; ln = _m.hypot(dx, dy) or 1.0; ux, uy = dx / ln, dy / ln; nx, ny = -uy * w / 2, ux * w / 2
+                    ax_, ay_, bx_, by_ = ax_ - ux * w / 2, ay_ - uy * w / 2, bx_ + ux * w / 2, by_ + uy * w / 2
+                    p.prism("black", "z", z0_, z1_, [(xc + ax_ + nx, y + v0 + ay_ + ny), (xc + bx_ + nx, y + v0 + by_ + ny), (xc + bx_ - nx, y + v0 + by_ - ny), (xc + ax_ - nx, y + v0 + ay_ - ny)])
+            head = [(1.8 * _m.cos(t * _m.pi / 8), 18.2 + 1.8 * _m.sin(t * _m.pi / 8)) for t in range(16)]
+            woman = [(-2.6, 15.0), (2.6, 15.0), (3.8, 6.2), (1.9, 6.2), (1.9, 0), (0.35, 0), (0.35, 4.5), (-0.35, 4.5), (-0.35, 0), (-1.9, 0), (-1.9, 6.2), (-3.8, 6.2)]
+            man = [(-3.4, 15.4), (3.4, 15.4), (3.4, 8.5), (2.2, 8.5), (2.2, 0), (0.35, 0), (0.35, 7), (-0.35, 7), (-0.35, 0), (-2.2, 0), (-2.2, 8.5), (-3.4, 8.5)]
+            for v0, body in ((148, woman), (126, man)):
+                stroke(head, v0); stroke(body, v0)
         if d["id"] == "cupboard_door":                               # its two vents, both faces (the photo)
             for ya, yb in ((22, 58), (160, 180)):
                 for s_ in (-1, 1):
