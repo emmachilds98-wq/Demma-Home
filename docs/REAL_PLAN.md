@@ -615,7 +615,7 @@ saved version once it's the base (N608). No shapes, no new lights, the light as 
 | N632 | **Display cases.** The living room's glass case had a milky veil over its shelves: the same clear glass, so the things on them show in their own colours. The bar's drinking glasses too (they read white) | `07_suggestions_ideas.js`, `05_dining_cabinet.js` | N631 | Done |
 | N633 | **The next weakest surfaces**, picked in every room of the client's own version (V6.62): no shapes, same light. (a) the soft shade (GTAO) leaves a pale blotchy fringe round every edge: gone; (b) the green sofa washed out to pale lime: its own green, the weave seen (the purple on its near cushions is the lamp's own light); (c) the bed covers and pillows read as smooth plastic: a cotton weave you can see | `01_renderer.js`, `12_furniture_options.js`, `20_1_house_materials.js` | N630-N632 | Done |
 
-## 93. Every door opens; the WC's radiator out (28 Dec 2026)
+## 95. Every door opens; the WC's radiator out (28 Dec 2026)
 Emma, 28 Dec (rows N650 to N655; numbers N640 to N643 are the wall-joins thread's): "backdoor needs a handle and ability to open. same goes for any other unopening doors" and "take rad out of downstairs bathroom" (read as the downstairs WC; the bathroom upstairs keeps its radiator, PR 500). Asked by her, so the furniture freeze doesn't stop it. A door opens the way the others do (tap it, its card, a walk up to it; kept on the device; SHUT list for ones that start shut). Draws stay inside `tools/perf_budget.json`; no new lights.
 
 | Row | What | Files | Needs | State |
