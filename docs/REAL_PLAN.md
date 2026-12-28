@@ -626,3 +626,14 @@ Emma, 28 Dec (rows N650 to N655; numbers N640 to N643 are the wall-joins thread'
 | N653 | **The WC's radiator out.** Gone from the downstairs WC (item, Measure row, any saved edit); the shelf and basin stay | `model.py` (`radiators`), `survey_data.py` (`RADIATORS`), `measure.py` | | Done |
 | N654 | **The rest, found by going through every door.** Each door and cupboard door in the house listed with whether it opens (the kitchen's empty frame is her photo's: left). Built-in cupboard doors (the master's wardrobes, the kitchen's units): only if they open within the draws budget; else listed here for her to choose | `REAL_PLAN.md`, then the pieces | N650 to N652 | Open |
 | N655 | **Toilet signs on the bathroom door (round heads, a flared dress, one thin line round each shape).** Emma, 28 Dec: the markers on her bathroom door, a woman over a man, "just black outline metal, no middle": black outlines, open middles, centred in the upper door on the landing face, swinging with the door | `model.py` (`door_leaves`) | | Done |
+
+## 93. Paint glitches, stair curtain, front door switch (28 Dec 2026)
+
+Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor. overlapping and glitching paint in bedroom 2 also (picture: the sloped ceiling meeting the window wall, tan strips over the pale wall). stop the curtain in the living room on the staircase clipping through the bannister when opened up. light switch near the front door needs raising higher to not clip with the wall decor." Each fault is found at its cause, then the same fault is looked for in the other rooms (slopes and window reveals, every curtain position, every switch and socket against decor). No furniture moves.
+
+| Row | What | Owns | PR | Status |
+|---|---|---|---|---|
+| N640 | **Bedroom 2's paint overlap.** The strips where the slope meets the window wall (her picture); find the overlapping pieces, then scan every sloped room's window wall and reveals | `model.py` | | Done (V6.64): the cheek plaster no longer shares the slope underside's plane |
+| N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Handed to the textures thread: the dark wedge under the window is the baked light and shade (diagonal sun shadow), not a paint box; no paint piece overlaps there |
+| N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Done: open pleats were 8.3 deep against 4 cm of clearance; now 20% deeper at most (3.8), so none at any position |
+| N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Done: every switch now 123 up, above the shaker panelling rail (120) |
