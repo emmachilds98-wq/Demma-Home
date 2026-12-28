@@ -408,7 +408,8 @@ function buildStorage37(own) {
     if (SC.side) { const [s0, s1] = SC.side;                                              // and along the open side, to the door's wall
       ibox(g, x0, C - 0.7, s0, SC.track_w, 0.7, s1 - s0, tm);
       panel(s1 - s0, v3(x0 + SC.track_w / 2, y, s1), v3(x0 + SC.track_w / 2, y, s0)); }
-    WORK.scurt = anim(v => pivs.forEach(p => p.scale.set(1 - 0.8 * v, 1, 1 + 1.6 * v)), S.scopen ? 1 : 0); }); }   // drawn back: a fifth of its length, its pleats deeper
+    // drawn back: a fifth of its length; N642: its pleats 20% deeper at most (1.6 deeper went through the bannister, 4 off the track)
+    WORK.scurt = anim(v => pivs.forEach(p => p.scale.set(1 - 0.8 * v, 1, 1 + 0.2 * v)), S.scopen ? 1 : 0); }); }
   { const g = SUGG_G.lpledges = new THREE.Group(); shell.add(g); lazyVis(g, () => { const wood = own("#c48c57"), y = 108; wood.map = OAK_TEX; SVAR_MATS.lpledges = [wood];
     const covers = ["#d94f2b", "#2f4e6e", "#e9c46a", "#1b1c1f"].map(c => own(c));
     [-171, -251].forEach((zc, j) => { const z0 = zc - 27.5;                                                   // under the PC shelf, under the wall cabinets
