@@ -96,7 +96,8 @@ function buildTrees(grp, list) {
     if (P.kind === "conifer") {                                // the trunk to near the top, the fronds in a column narrowing upwards
       seg(stems.dark, base, base.clone().add(new THREE.Vector3(0, H * 0.95, 0)), P.r * M, P.r * 0.15 * M);
       for (let i = 0; i < 5000; i++) { const t = Math.pow(rnd(), 0.85), a = rnd() * Math.PI * 2, rr = S * Math.pow(1 - t, 0.8) * (0.45 + 0.55 * Math.sqrt(rnd()));
-        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (1.1 + rnd() * 0.6), leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t * 0.6)]); }
+        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (1.1 + rnd() * 0.6),
+          leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t * 0.6)]); }
       continue;
     }
     if (P.kind === "shrub") {                                  // N634: a low leafy mound (no trunk), cards over a dome
@@ -286,7 +287,9 @@ function buildThings(grp, own) {
         add(cyl(1.8, 1.8, h + 180, 6), steel, px, y0 + (h + 180) / 2, pz); }
     } else if (t.kind === "dryer") {                           // a rotary dryer: a pole and four arms, one merged mesh (N634: no new draw each)
       const gs = [cyl(1.6, 1.6, 170, 8).translate(t.x * -M, (y0 + 85) * M, t.z * M)];
-      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a); g.translate((-t.x + Math.cos(a) * -45) * M * (1), (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); gs.push(g); }
+      for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a);
+        g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); gs.push(g); }
       const m = new THREE.Mesh(mergeGeometries(gs), steel); m.castShadow = true; m.raycast = () => {}; grp.add(m);
     } else if (t.kind === "gate") {                            // a timber gate in the east fence by the house, to the side passage
       const [za, zb] = t.z, zm = (za + zb) / 2, d = Math.abs(za - zb);
