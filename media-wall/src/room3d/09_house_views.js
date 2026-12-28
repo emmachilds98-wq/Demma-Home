@@ -424,6 +424,8 @@ function applyFloors() {
   livClip(!!(houseG && houseG.visible && R.HOUSE3 && S.view === "livstand"));
   { const on = !!(houseG && houseG.visible && R.HOUSE3); for (const m of pastBack()) m.visible = !on; }   // N303
   if (houseG) houseG.traverse(m => { if (!m.isMesh) return; m.onBeforeShadow = livSunCut; (Array.isArray(m.material) ? m.material : [m.material]).forEach(ownLights); });   // N303 (01 ownLights)
+  if (houseG && !WHOLE) { const st = paintMats.get("w:stairs"); for (const c of scene.children) if (c !== houseG && !c.isLight)
+    c.traverse(m => { if (m.isMesh) [].concat(m.material).forEach(q => { if (q !== st && !(q && q.userData.hk)) ownLights(q, true); }); }); }
   roomCull(false);
   drawRooms(); brandPlace(); outdoor();
   requestAnimationFrame(() => { measureShift(!!(window.DemmaTools && window.DemmaTools.isOpen())); fadeRows(true); });   // the rows above may have changed

@@ -78,7 +78,9 @@ function lightIn(l) {                 // in the renderer's set for this quality
    house material's shader stops its point and area loops after the house's own and leaves the spots (all the living room's) out */
 const OWNL = { chunk: null };
 const ownCount = () => { let p = 0, r = 0; for (const l of ROOMLIGHTS) if (l.visible) p++; for (const l of WINLIGHTS) if (l.visible) r++; return p + "," + r; };
-function ownLights(m) {
+/* N685: on a phone the house's six lights are the nearest rooms', and lit the living room through its floor and ceiling, others from the hall
+   than from inside: there its pieces take only its own lights (liv), but the stair wall, one plane with the landing's */
+function ownLights(m, liv) {
   if (!m || m.userData.ownL || !m.isMeshStandardMaterial) return;
   /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
      lights it was a shade darker from the line where the room's wall stops */
@@ -86,9 +88,12 @@ function ownLights(m) {
   m.userData.ownL = true; m.userData.mine = Object.hasOwn(m, "onBeforeCompile") || Object.hasOwn(m, "customProgramCacheKey"); const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   if (!OWNL.chunk) OWNL.chunk = THREE.ShaderChunk.lights_fragment_begin;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); const [p, a] = ownCount().split(",").map(Number);
+    const from = (s, w, n) => s.replace(`int i = 0; i < ${w};`, `int i = ${n}; i < ${w};`);
+    if (liv === true) { sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>",
+      from(from(OWNL.chunk, "NUM_POINT_LIGHTS", Math.min(p, sh.numPointLights)), "NUM_RECT_AREA_LIGHTS", Math.min(a, sh.numRectAreaLights))); return; }
     sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>", OWNL.chunk.replace("i < NUM_POINT_LIGHTS;", `i < ${Math.min(p, sh.numPointLights)};`)
       .replace("i < NUM_SPOT_LIGHTS;", "i < 0;").replace("i < NUM_RECT_AREA_LIGHTS;", `i < ${Math.min(a, sh.numRectAreaLights)};`)); };
-  m.customProgramCacheKey = () => key.call(m) + "|own" + ownCount();
+  m.customProgramCacheKey = () => key.call(m) + (liv === true ? "|liv" : "|own") + ownCount();
   m.needsUpdate = true;
 }
 function adoptLight(l, scn) {
