@@ -60,7 +60,8 @@ def speed(raw):
     cap = json.loads((ROOT / "tools/perf_budget.json").read_text())["paths"].get(kind, {}).get(key) if key else None
     line = (f"{w('v') or '?'} · {gpu or '?'} ({kind}) · {w('q').upper() or '?'} at {g('ratio')}× · moving {ms('move')}, still {ms('still')}"
             f" · {g('draws')} draws ({view or '?'}{f', budget {cap}' if cap else ''}{', OVER' if cap and draws and draws > cap else ''}) · {g('shaders')} shaders")
-    return line + (f" · {g('err')} errors" if num(p.get("err")) else "")
+    errs = [re.sub(r"[^\w .:,()'@-]", "", str(e))[:100] for e in (p.get("errs") or [])[:4]] if isinstance(p.get("errs"), list) else []
+    return line + (f" · {g('err')} errors" if num(p.get("err")) else "") + "".join(f"\n    error: {e}" for e in errs)   # N711: what and where (data)
 
 
 def finishes(raw):
