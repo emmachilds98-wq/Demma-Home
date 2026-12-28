@@ -12,13 +12,11 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
       "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
     ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
-    // N792: the bar off its wall (the radiator on show, more room at the door): the back wall's bare stretch by the boiler
-    ["back", "Counter on the back wall", "Oak 128 × 40 at 92 on the bare wall by the boiler, your two stools at it (E, made to fit)", "#a87a48",
-      [140, 260], ["kopt.bar.back", "kopt.bar.back.stool", "kopt.bar.back.stool2"]],
-    ["bench", "Bench nook", "Lift-lid bench 120 × 43 under the boiler, its 15 below kept; a 110 × 65 table, two chairs (E, made to fit)", "#7f8d72",
-      [500, 950], ["kopt.bar.bench", "kopt.bar.bench.chair", "kopt.bar.bench.chair2"]],
-    ["fold", "Drop-leaf table", "90 × 50 oak on the back wall, folds down to 12; two chairs (E)", "#c9a06a",
-      [90, 200], ["kopt.bar.fold", "kopt.bar.fold.chair", "kopt.bar.fold.chair2"]]] },
+    // N792: in the bar's own space, the back door and its swing clear
+    ["fold", "Fold-down counter", "Oak 120 × 35 at 92 on folding brackets, down flat over the radiator when not used; your two stools (E)", "#a87a48",
+      [120, 230], ["kopt.bar.fold", "kopt.bar.fold.stool", "kopt.bar.fold.stool2"]],
+    ["short", "Shorter bar, tall unit", "The bar ends over the radiator, your stools at it; a gloss 35 × 60 × 212 larder unit by the door (E)", "#7f8d72",
+      [300, 500], ["kopt.bar.short", "kopt.bar.short.stool", "kopt.bar.short.stool2", "kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
     ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],

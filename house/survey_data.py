@@ -209,20 +209,18 @@ KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -
                               shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
                     cover=dict(side=0.5, below=15.0, front=2.0, t=1.8, slat=(3.6, 1.4)),
                     # the client (28 Dec 2026: "you can remove the breakfast bar to try new designs ... the two chairs should remain if
-                    # possible"): three more, all off the doorway's side (z under -170). back: an oak counter 40 deep at 92 on the back
-                    # wall's bare 128 (the washer ends at 225, the boiler's pipes come down at 359), her two stools at it; bench: a
-                    # lift-lid bench 43 deep under the boiler (its 15 below kept: the bench's back stops at 85), a 110 × 65 table, two
-                    # chairs; fold: a 90 × 50 drop-leaf table on the back wall, two chairs (E, made to fit)
-                    back=dict(x=(228.0, 355.0), d=40.0, h=92.0, t=3.8, brackets=(240.0, 298.0, 345.0), stools=((262.0, -248.0), (322.0, -248.0))),
-                    bench=dict(x=(232.0, 352.0), d=43.0, h=45.0, table=dict(x=(240.0, 350.0), z=(-258.0, -193.0), h=74.0),
-                               chairs=((268.0, -170.0), (324.0, -170.0))),
-                    fold=dict(x=(250.0, 340.0), d=50.0, h=74.0, chairs=((276.0, -232.0), (316.0, -232.0))),
+                    # possible"): two more, both in the bar's own space (the back door, x 228 to 304, and its swing stay clear; nothing past
+                    # z -138, her door's side). fold: an oak counter 120 × 35 at 92 on folding brackets, down flat over the radiator when
+                    # not used, her two stools; short: the bar cut to end at -184 (over the radiator) and the 35 wide tall unit by the door
+                    fold=dict(z=(-300.0, -180.0), d=35.0, h=92.0, t=3.0, brackets=(-290.0, -190.0), stools=((302.0, -268.0), (302.0, -212.0))),
+                    short=dict(z1=-184.0, stools=((276.0, -280.0), (276.0, -222.0))),
                     # N791: two more covers, the same service gaps: gloss doors to match the wall cupboards; an oak frame, a cane front
-                    # gas (N790): a gas pipe for a gas cooker or hob, teed off the boiler's own supply under it (its middle pipe, x 358.8),
-                    # 15 mm copper clipped low (6 up) along the back wall behind the units' plinths, round the corner and along the east
+                    # gas (N790): a gas pipe for a gas cooker or hob, teed off the boiler's own supply under it (its middle pipe, x 358.8,
+                    # at 125), 15 mm copper clipped to the back wall: up to 214 over the back door (its head 205), across, down beside
+                    # the window behind the washer's end (x 222), low (6 up) behind the units' plinths, round the corner and along the east
                     # wall to the cooker's gap, up to a bayonet tap at 30 (a cooker) or an isolation valve under the worktop (a hob).
-                    # Not in the ceiling's pipe box: a gas pipe in a closed box needs it vented (GSIUR reg. 19(6)); about 6.6 m (E)
-                    gas=dict(tee=(358.8, -277.0), y=6.0, wall=2.5, back=-306.5, riser=-179.0, tap=30.0, valve=78.0, r=0.8),
+                    # Not in the ceiling's pipe box: a gas pipe in a closed box needs it vented (GSIUR reg. 19(6)); about 8.5 m (E)
+                    gas=dict(tee=(358.8, -277.0), tee_y=125.0, high=214.0, drop=222.0, y=6.0, wall=2.5, back=-306.5, riser=-179.0, tap=30.0, valve=78.0, r=0.8),
                     src="client (16 Dec 2026: replacements and covers wanted; 28 Dec: more, a gas hob) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + "
                         "GSIUR 1998 reg. 19(6) (a gas pipe in a void, vented) + BS 6172 (a hob: rigid pipe, a valve under it) + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
