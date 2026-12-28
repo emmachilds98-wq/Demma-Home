@@ -353,6 +353,23 @@ Object.assign(HCAT, {
       for (let i = 0; i < n; i++) { const v = 8 + i * g; B(ST, T, v, 0.6, W - T, v + T, D); B(ST, T, v + T, D - 1.2, W - T, v + T + 3, D);   // each shelf with a low front rail
         if (i % 3 === 1) for (let u = T + 2; u + 15 < W - T - 2; u += 17) B("rattan", u, v + T, 3, u + 15, v + g - 6, D - 4);
         else for (let u = T + 2, k = 0; u + 8 < W - T - 2; u += 10, k++) B(["jar", "pot", "storebox", "paper"][(k + i) % 4], u, v + T, 5, u + 8, v + T + 11 + (k % 3) * 2, D - 8); } } },
+  mf_radbench: { n: "Window bench over the radiator", k: "idea", w: 150, d: 40, h: 78, ref: "madefit", src: "Made to fit, 18 mm oak, a cushion",   // N740
+    b: (W, H, D, B) => { const T = 1.8, top = H - 6; for (const u of [0, W - T]) B(ST, u, 0, 0, u + T, top, D - 1); B(ST, 0, top - 2.5, 0, W, top, D);
+      for (let u = T + 2; u + 2.5 < W - T - 1; u += 6) B(ST, u, 6, D - 3, u + 2.5, top - 2.5, D - 1);   // slats: the radiator's heat through them
+      B(ST, T, 6, D - 3.5, W - T, 9, D - 1); B("cloth3", 1, top, 1, W - 1, H, D - 1); } },
+  mf_bedhead: { n: "Bed-head bridge with lit shelves", k: "idea", w: 247, d: 30, h: 92, ref: "madefit", src: "Made to fit, 18 mm oak, a warm LED strip",   // N741
+    b: (W, H, D, B) => { const T = 1.8, tw = 41, cb = 30, br = 72;   // over each bedside: a lit open shelf, a cupboard over it; a shelf over the print
+      for (const a of [0, W - tw]) { for (const u of [a, a + tw - T]) B(ST, u, 0, 0, u + T, H, D); B(ST, a + T, 0, 0, a + tw - T, T, D); B("birch", a + T, T, 0, a + tw - T, H, 0.6);
+        B("led", a + 4, cb - 0.6, 3, a + tw - 4, cb, 5); B(ST, a + T, cb, 0, a + tw - T, cb + T, D);
+        B(ST, a + 0.3, cb + T + 0.3, D - 2, a + tw - 0.3, H - 0.3, D - 0.4); B("knob", a + (a ? 3 : tw - 4.6), cb + 6, D - 0.4, a + (a ? 4.6 : tw - 3), cb + 9, D);
+        B(a ? "pot" : "jar", a + 8, T, 8, a + 18, T + 12, 18); stBooks(B, a + 21, a + tw - T - 1, T, 20 / 0.95, 1, D - 4, a + 3); }
+      B(ST, tw, br, 0, W - tw, br + T, D - 4); B(ST, tw, H - T, 0, W - tw, H, D - 4); B("led", tw + 4, H - T - 0.6, 3, W - tw - 4, H - T, 5);
+      stBooks(B, tw + 6, W - tw - 6, br + T, Math.min(17, H - br - 4) / 0.95, 1, D - 6, 7); } },
+  mf_tower: { n: "Lit display tower", k: "idea", w: 36, d: 30, h: 108, ref: "madefit", src: "Made to fit, 18 mm oak, a warm LED strip",   // N744
+    b: (W, H, D, B) => { const T = 1.8, n = 4, g = (H - 6 - T) / n; B(ST, 1, 0, 3, W - 1, 6, D - 4); for (const u of [0, W - T]) B(ST, u, 6, 0, u + T, H, D);
+      B("birch", T, 6, 0, W - T, H, 0.6); for (let i = 0; i <= n; i++) B(ST, T, 6 + i * g, 0.6, W - T, 6 + i * g + T, D);
+      for (let i = 0; i < n; i++) { const v = 6 + i * g + T; B("led", 4, v + g - T - 0.6, 3, W - 4, v + g - T, 5);
+        B(["pot", "brass", "jar", "book2"][i], 5, v, 8, 15, v + Math.min(14, g - 6), 18); B(["jar", "pot", "brass", "pot"][i], W - 14, v, 10, W - 6, v + 8, 18); } } },
   mf_workwall: { n: "Workshop wall: pegboard, shelves, bins", k: "idea", w: 220, d: 45, h: 200, ref: "madefit", src: "Made to fit, 12 mm ply, oak pegs and ledges",
     b: (W, H, D, B) => { const T = 1.8, bw = Math.min(100, W * 0.45); B("birch", 0, 95, 0, bw, H, 1.5);   // a pegboard over the bench top
       for (let u = 6, k = 0; u + 3 < bw - 3; u += 10, k++) for (const v of [110, 135, 160, 185]) B(k % 2 ? "steel" : "black", u, v, 1.5, u + 1.2, v + 9, 4 + (k % 3));
