@@ -84,10 +84,11 @@ function buildSofaBed() {
   /* the Amelia as its photos: the run (the arm with two stools under it, two seats over the pull-out bed), the corner section (its
      back 165 down the side), the loose chaise; rounded upholstery, the backs piped, square black feet */
   const B = R.SOFABED, so = R.SOFA; if (!B || !so) return;
-  // the chenille's own weave and heather (02 CHENILLE), a soft sheen at the edges as the pile catches the light
-  const chen = (c, k) => reg(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.92, sheen: k, sheenRoughness: 0.45, sheenColor: new THREE.Color("#d4e0b0"), map: CHENILLE, bumpMap: CHENILLE_B, bumpScale: 0.7, vertexColors: true }));   // N137: the cushions' own shade
-  const fab = chen(B.col, 0.9), seam = chen(new THREE.Color(B.col).multiplyScalar(0.62), 0.5);   // the chenille; its seams, a shade down
-  const dimp = chen(new THREE.Color(B.col).multiplyScalar(0.8), 0.4);   // the tufts are dimples in the cloth, as the photos (dark buttons read as dots)
+  // the chenille's own weave and heather (02 CHENILLE), a soft sheen at the edges as the pile catches the light. N633: a third of the
+  // sheen, in its own green: a pale one washed the whole sofa to lime, purple in the folds
+  const chen = (c, k) => reg(new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.92, sheen: k, sheenRoughness: 0.45, sheenColor: new THREE.Color("#7c8f4a"), map: CHENILLE, bumpMap: CHENILLE_B, bumpScale: 1.6, vertexColors: true }));   // N137: the cushions' own shade
+  const fab = chen(B.col, 0.3), seam = chen(new THREE.Color(B.col).multiplyScalar(0.62), 0.17);   // the chenille; its seams, a shade down
+  const dimp = chen(new THREE.Color(B.col).multiplyScalar(0.8), 0.13);   // the tufts are dimples in the cloth, as the photos (dark buttons read as dots)
   const steel = reg(new THREE.MeshStandardMaterial({ color: "#1e1e20", roughness: 0.4, metalness: 0.6 }));   // the feet and the bed's frame
   const lining = reg(new THREE.MeshStandardMaterial({ color: "#16181c", roughness: 0.95 }));
   const W = B.w, D = B.run_d, hw = W / 2, hd = D / 2, F = B.foot, t = B.back_t, sh = B.seat_h, cu = 14, base = sh - cu, L = -hd + B.sec_d;

@@ -24,9 +24,8 @@ TINT = {"carpet_grey": ("Carpet012", 0.5, "#6f6f73"), "carpet": ("Carpet012", 0.
         # the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": no plaster photo (the walls flat
         # emulsion, every ceiling the artex below)
         "worktop": ("granite_tile_03", 0.6, "#26282a", 1, 1.4),   # the kitchen's black speckled worktop (one tile of it)
-        # the soft things' real weave in their colours (they were flat): the bedding cotton poplin (the pillows and mattresses
-        # share it: room3d.js), the curtains linen, bedroom 2's bed leather, the sofa-bed and the blanket wool
-        "duvet": ("stretch_poplin", 0.25, "#e9e6df", 1, 0.6), "curtain": ("rough_linen", 0.4, "#f4f3ef", 1, 0.6),
+        # the soft things' real weave in their colours (they were flat): the curtains linen (the bedding is ours: bedding()), bedroom 2's bed leather, the sofa-bed and the blanket wool
+        "curtain": ("rough_linen", 0.4, "#f4f3ef", 1, 0.6),
         "leather": ("brown_leather", 0.5, "#1f1d1d", 1, 1.0), "lycksele": ("caban", 0.3, "#5b6b78", 1, 1.0), "check": ("jersey_melange", 0.3, "#7d7e86", 1, 1.0)}
 CROP = {"granite_tile_03": (0.02, 0.02, 0.31, 0.31)}   # a part of the photo, as fractions (one tile, clear of the grout lines)
 # made here, not photographed: artex (stipple), the kitchen's and the lower landing's ceilings in the client's photos of 30 Oct:
@@ -789,6 +788,29 @@ def textiles():
     tiles({"quarry"})
 
 
+def bedding():
+    """python3 house/textures/build_textures.py --bedding   N633: the bed covers' and pillows' washed cotton (ours). The poplin photo was so
+    even that a bed read as smooth plastic: here the threads run both ways, thick and thin, over the soft creases washing leaves.
+    50 cm a tile, its mean the bedding's own off-white, so each room's colour stays"""
+    import numpy as np
+    px, size = 512, 0.5
+    warp, weft = fbm(px, 633, 16, 4, 14), fbm(px, 634, 16, 4, 14).T               # threads across and along, each a streak of its own
+    fold = lambda n: np.clip(1 - np.abs(2 * n - 1) * 2.6, 0, 1) ** 1.5           # a crease where the slow noise crosses its middle
+    crease = 0.6 * fold(fbm(px, 635, 3, 3)) + 0.4 * fold(fbm(px, 636, 5, 3)) + 0.25 * fold(fbm(px, 637, 9, 2))
+    thread = (warp - 0.5) + (weft - 0.5)
+    h = 0.045 * thread + 0.16 * crease + 0.25 * fbm(px, 638, 4, 3)               # cm
+    tone = 1 + 0.12 * thread + 0.05 * (crease - crease.mean())
+    col = np.array([233, 230, 223], np.float32) * np.clip(tone / tone.mean(), 0, 1.09)[..., None]
+    gy, gx = np.gradient(np.pad(h, 1, mode="wrap"), size * 100 / px); gy, gx = gy[1:-1, 1:-1], gx[1:-1, 1:-1]   # tiles both ways
+    nrm = np.dstack([-gx, gy, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    Image.fromarray(col.clip(0, 255).astype("uint8")).save(HERE / "duvet_map.jpg", quality=80, optimize=True)
+    Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / "duvet_nor.jpg", quality=82, optimize=True)
+    meta = json.loads((HERE / "textures.json").read_text())
+    meta["duvet"] = {"asset": "made by build_textures.bedding", "size": size, "url": "", "licence": "ours"}
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+    print("bedding", (HERE / "duvet_map.jpg").stat().st_size, (HERE / "duvet_nor.jpg").stat().st_size)
+
+
 def share(meta):
     """V2.81 (N32): a picture an earlier key has already (the two carpets' pile, the pines' relief) goes once: the later key drops its copy
     and says like=<key> (export3d reads that key's file for any it lacks; only when it lacks nothing else that key has); then textures.json"""
@@ -817,4 +839,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--loop": carpet_loop, "--slim": slim, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--loop": carpet_loop, "--slim": slim, "--bedding": bedding, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
