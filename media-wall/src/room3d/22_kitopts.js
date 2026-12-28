@@ -26,7 +26,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["custom", "Made-to-fit cupboards", "Base cupboards 28 deep and a birch worktop for the shopping, oak shelves over, a tall slim cupboard at the back; 60 left to walk (E, made to fit)",
       "#b8844f", [800, 1500], ["kopt.larder.custom"]],
     ["bags", "Recycling bag bays", "The white and blue 50 L bags in two bays beside the fridge-freezer, a cupboard in front, a worktop and oak shelves over (sizes made to fit, E)",
-      "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
+      "#4a6a8a", [450, 900], ["kopt.larder.bagpair"]],
     ["store", "Bags and a tall cupboard", "Two bag bays beside the fridge-freezer, a tall cupboard in front, a worktop and shelves; 60 left to walk (E, made to fit)",
       "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
   190: { name: "The cupboard: cleaning or cat home", plan: "now", c: [   // N663: the second cupboard, beside the larder
