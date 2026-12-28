@@ -504,10 +504,11 @@ HITCH_INIT = """(() => { const H = window.__H = { on: false, f: {}, what: [] }, 
       if (s && (s.naturalWidth || s.width) * (s.naturalHeight || s.height) >= 65536) hit("photo", "a photo sent mid-walk (" + String(s.currentSrc || s.src || s.constructor.name).split("/").pop() + ")");
       return o.apply(this, a); }; }
 })();"""
+# N756: the walk waits for the photos too (they take turns with the warm-up now, so it can finish first)
 HITCH_WARM = """async () => { const D = R3D._dbg, G = D.gl, sl = ms => new Promise(r => setTimeout(r, ms));
   for (const k of ["compile", "compileAsync"]) { const o = G[k].bind(G); G[k] = (...a) => { window.__pre = true; try { return o(...a); } finally { window.__pre = false; } }; }
   const rbd = G.renderBufferDirect.bind(G); G.renderBufferDirect = (c, s, g, m, o, gr) => { window.__mat = m; return rbd(c, s, g, m, o, gr); };
-  for (let i = 0; i < 600; i++) { const w = D.warming; if (!w.busy && !w.parts && !D.PRE.queue.length && D.WARMED.size && !D.loop.photos) return true;   // N756: the photos in too (they take turns with the warm-up now, so it can finish first) await sl(1000); } return false; }"""
+  for (let i = 0; i < 600; i++) { const w = D.warming; if (!w.busy && !w.parts && !D.PRE.queue.length && D.WARMED.size && !D.loop.photos) return true; await sl(1000); } return false; }"""
 HITCH_WALK = WALK.replace("const legs = [],", "window.__H.on = true; const legs = [],").replace("return { seen,", "window.__H.on = false; return { hitches: Object.keys(window.__H.f).length, what: [...new Set(window.__H.what)], seen,")
 
 
