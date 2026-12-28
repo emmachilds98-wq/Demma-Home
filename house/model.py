@@ -4006,7 +4006,7 @@ def stair_wall(o):
     yl = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1) - 25
     y1, yc, yf = FLOOR_Y["first"] + CEIL, FLOOR_Y["ground"] + Gm.CEIL, FLOOR_Y["first"]
     o.item("landing.stair_wall", "The stair wall (the living room's paint)", "landing", kind="finish", src="client (5 Nov: one colour up the stairs)", axis="z")
-    rz -= 4                                                              # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam
+    rz -= 4; yc -= 4                                                           # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam (N611: and down)
     o.prism("stairpaint", "x", WIDTH - 0.3, WIDTH, [(fs["z0"], yc), (rz, yc), (rz, yl(rz)), (fs["z1"], yl(fs["z1"])), (fs["z1"], yf),
                                                      (top["z1"], yf), (top["z1"], y1), (fs["z0"], y1)])
 
