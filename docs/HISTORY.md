@@ -194,3 +194,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.76** (28 Dec 2026): gardens round 2: back gate, front as in her picture; windows show the outside by evening, clear bathroom and WC glass
 - **V6.77** (28 Dec 2026): bedroom 2's door opens clear of its radiator
 - **V6.78** (28 Dec 2026): The larder's and the cupboard's designs on their own rooms' Designs cards (the larder with the fridge, the cupboard with the three cat layouts)
+- **V6.79** (28 Dec 2026): Cat cupboard: every layout gets a pet-safe wall heater, a pendant light, two beds, a rope, tunnel or sisal cube and more scratching
