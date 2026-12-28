@@ -201,7 +201,12 @@ function koptMoved(v) {   // an added piece (the lava lamp) standing where bedro
   const x = +v.x, z = +v.z, bb = b && b.b; if (!bb || !(x > bb[0] - 18 && x < bb[3] + 18 && z > bb[2] - 18 && z < bb[5] + 18)) return v;
   return Object.assign({}, v, { x: s[1], z: s[2] });
 }
+function catDoor() {   // N654: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
+  if (koptNow(190) !== "cat" || catDoor.on) return; catDoor.on = true;
+  setTimeout(() => { catDoor.on = false; const P = typeof HPARTS !== "undefined" && HPARTS["door.cupboard_door"]; if (P && !doorOpen(P)) swingDoor("door.cupboard_door", true); }, 1500);
+}
 function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
+  catDoor();
   if (!houseG || !HBUILD || !R.HOUSE3 || koptApply.at === koptKey()) return;
   if (typeof storeEdits === "function") storeEdits();   // N450: the lava lamp out from under her bed first (its spot, koptMoved)
   const was = (koptApply.at || "").split(","), ns = Object.keys(KOPT()), fks = new Set();
