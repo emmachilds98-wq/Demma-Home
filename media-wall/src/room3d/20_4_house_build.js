@@ -130,7 +130,8 @@ function buildHouse() {
       for (let t = 0; t < I.length; t += 6) { const q = [I[t], I[t + 1], I[t + 4], I[t + 5]], K = q.map(c3);   // BoxGeometry's face: a, b, d · b, c, d
         const f = [0, 1, 2].find(k => K.every(p => p[k] === K[0][k])), [m, n] = [0, 1, 2].filter(k => k !== f), up = K[0][f] === hi[f] ? 1 : 0;
         let R = [[lo[m], lo[n], hi[m], hi[n]]];
-        if (plain) for (const c of SEAMS.C.get(planeKey(mk, f, K[0][f], 1 - up)) || []) { const k = R.length, was = R; R = lessRect(R, c); if (R.length !== k || R.some((r, i) => r.some((v, j) => v !== was[i][j]))) any = true; }
+        if (plain) for (const c of SEAMS.C.get(planeKey(mk, f, K[0][f], 1 - up)) || []) R = lessRect(R, c);
+        if (R.length !== 1 || R[0].join() !== [lo[m], lo[n], hi[m], hi[n]].join()) any = true;
         const uvAt = (p, S) => { const i = 0, d = [1, 3].map(j => { const a = K[j][m] !== K[i][m] ? m : n; return (p[a] - K[i][a]) / (K[j][a] - K[i][a]); });
           return S(q[0]) + (S(q[1]) - S(q[0])) * d[0] + (S(q[3]) - S(q[0])) * d[1]; };
         for (const r of R) { const o = pos.length / 3, ring = [], cor = K.map(p => { const c = p.slice(); c[m] = p[m] === lo[m] ? r[0] : r[2]; c[n] = p[n] === lo[n] ? r[1] : r[3]; return c; });
@@ -282,7 +283,8 @@ function buildHouse() {
       /* N37: one draw a material for each group: a floor's boxes, profiles and turned shapes of one material were two or three */
       const acc = new Map(), add = (g, mk, q) => { let o = acc.get(g); if (!o) acc.set(g, o = {}); (o[mk] = o[mk] || []).push(q); };
       for (const [mk, list] of Object.entries(F.boxes)) { const bt = (F.bt || {})[mk] || [];
-        list.forEach((q, i) => { if (covers.skip.has(q)) return; const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1, !(bt[i] >= 0))); }); }
+        list.forEach((q, i) => { if (covers.skip.has(q)) return;
+          const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1, !(bt[i] >= 0))); }); }
       for (const [mk, q] of covers.geos) add(cur, mk, q);
       SHARED = new Set(); SEAMS = null;
       const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 0.7 }, SMOOTH = { tapestry: 1 };
