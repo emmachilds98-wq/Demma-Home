@@ -180,3 +180,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.62** (28 Dec 2026): Your saved edits and colours are the base, and bedroom 2's door has no bar over it
 - **V6.63** (28 Dec 2026): Softer shade that keeps to its own edges, the green sofa's own colour, and washed cotton bed covers
 - **V6.64** (28 Dec 2026): N640-N643: bedroom 2 slope strip, stair curtain clear of bannister, switches above the panelling
+- **V6.65** (28 Dec 2026): the kitchen cupboards' doors open
+- **V6.66** (28 Dec 2026): The landing's carpet from your own photo, clean ceiling over the stairs, wood grain along each piece, and one even colour on bedroom 1's window wall

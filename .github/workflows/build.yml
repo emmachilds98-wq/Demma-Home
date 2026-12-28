@@ -146,7 +146,7 @@ jobs:
           if [ -n "$range" ] && ! git diff --name-only $range | grep -qvE '^docs/|\.md$'; then echo "heavy=false"; else echo "heavy=true"; fi >> "$GITHUB_OUTPUT"
           # N258: the PC's walk (hitch, the longest) only when the 3D, the house, the speed budget, the packages or CI changed
           if [ -n "$range" ] && ! git diff --name-only $range | grep -qE '^media-wall/src/[^/]*\.(py|js|css)$|^media-wall/src/room3d/|^house/|^tools/(check_site\.py|perf_budget\.json)$|^package|^\.github/'; then
-            echo 'checks=["site","features","page","taps-1280","taps-390"]'; else echo 'checks=["site","features","hitch","page","taps-1280","taps-390"]'; fi >> "$GITHUB_OUTPUT"
+            echo 'checks=["site","features","page","taps-1280","taps-390"]'; else echo 'checks=["site","features","hitch-speed","hitch-walk","page","taps-1280","taps-390"]'; fi >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - name: Hand the site to the browser checks
         uses: actions/upload-artifact@v7

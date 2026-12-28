@@ -205,8 +205,8 @@ def site():
     return code == 0, " | ".join(last[-4:]) or out[-300:]
 
 
-def hitch():
-    code, out = sh([ROOT / "tools/check_site.py", SITE, "--hitch"], timeout=2400)
+def hitch(part=""):
+    code, out = sh([ROOT / "tools/check_site.py", SITE, "--hitch" + part], timeout=2400)
     last = [l for l in out.splitlines() if l.startswith(("hitch check", "hitches", "speed", "FAIL"))]
     return code == 0, " | ".join(last[-4:]) or out[-300:]
 
@@ -253,7 +253,7 @@ def main(argv):
     checks = [("model", model), ("flicker", zfight), ("clashes", clash), ("privacy", privacy), ("markers", markers), ("repo", repo), ("sizes", sizes), ("lean", lean), ("words", words), ("names", names), ("dbgnames", dbgnames)] + ([] if quick else [("site", site), ("features", features), ("hitch", hitch), ("page", qa), ("taps", taps)])
     if "--only" in argv:                                         # one or more by name (the workflow runs the browser checks side by side)
         want = argv[argv.index("--only") + 1].split(",")
-        checks = [c for c in [("model", model), ("flicker", zfight), ("clashes", clash), ("privacy", privacy), ("markers", markers), ("repo", repo), ("sizes", sizes), ("lean", lean), ("words", words), ("names", names), ("dbgnames", dbgnames), ("site", site), ("features", features), ("hitch", hitch), ("page", qa), ("taps", taps)] if c[0] in want]
+        checks = [c for c in [("model", model), ("flicker", zfight), ("clashes", clash), ("privacy", privacy), ("markers", markers), ("repo", repo), ("sizes", sizes), ("lean", lean), ("words", words), ("names", names), ("dbgnames", dbgnames), ("site", site), ("features", features), ("hitch", hitch), ("hitch-speed", lambda: hitch("=speed")), ("hitch-walk", lambda: hitch("=walk")), ("page", qa), ("taps", taps)] if c[0] in want]
     fails = 0
     for name, fn in checks:
         t = time.time()
