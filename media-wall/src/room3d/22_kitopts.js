@@ -32,7 +32,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   190: { name: "The cupboard", plan: "now", c: [   // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
     ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
-      "#a98a5c", [300, 650], ["kopt.cat.home"]]] },
+      "#a98a5c", [300, 650], ["kopt.cat.home"]],
+    ["tree", "Cat tree and ledges", "A sisal tree to the ceiling with four platforms, ledges up the wall to a lookout, a hammock bed, two scratchers (E)", "#8c7a5a", [350, 750], ["kopt.cat.tree"]],
+    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
@@ -202,7 +204,7 @@ function koptMoved(v) {   // an added piece (the lava lamp) standing where bedro
   return Object.assign({}, v, { x: s[1], z: s[2] });
 }
 function catDoor() {   // N664: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
-  if (koptNow(190) !== "cat" || catDoor.on) return; catDoor.on = true;
+  if (!String(koptNow(190)).match(/^(cat|tree|dens)$/) || catDoor.on) return; catDoor.on = true;
   setTimeout(() => { catDoor.on = false; const P = typeof HPARTS !== "undefined" && HPARTS["door.cupboard_door"]; if (P && !doorOpen(P)) swingDoor("door.cupboard_door", true); }, 1500);
 }
 function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
