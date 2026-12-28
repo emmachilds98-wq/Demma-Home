@@ -142,11 +142,9 @@ def _all():
     for p in P.places():
         gap = p["id"] in G and not G[p["id"]].startswith("only a small plant")
         t = _type_for(p, gap)
-        for t2 in ex.get(p["id"], []):
-            out.append(_piece(p, t2, gap, f"mf_{p['id']}_{t2}"))
-        if not t:
-            continue
-        out.append(_piece(p, t, gap, f"mf_{p['id']}"))
+        if t:                                   # the place's own piece first: the room's Made to fit set-up takes a place's first (24_ideas.js)
+            out.append(_piece(p, t, gap, f"mf_{p['id']}"))
+        out += [_piece(p, t2, gap, f"mf_{p['id']}_{t2}") for t2 in ex.get(p["id"], [])]
     return out
 
 
