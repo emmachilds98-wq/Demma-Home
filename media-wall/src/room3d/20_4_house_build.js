@@ -37,7 +37,11 @@ function buildHouse() {
       const rk = (H3.depth_rank || {}).stairpaint ?? 2; m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -2 * rk;
       m.clippingPlanes = []; m.userData.hk = "stairpaint"; m.onBeforeCompile = paintGrain; m.customProgramCacheKey = () => "paintwall"; return m; };   // N172: its emulsion as the walls   // the client: "first floor landing west wall should match the living room west wall and act as one wall": never the landing's palette
     /* the pieces that give light: their glow (V3.76 a bulb, N345 a shade and a glass dome round theirs, V2.48 the office's lamp, v60 the LEDs, v61 the PC, screens) */
-    const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
+    /* N696: white china and a thin white cloth pass the room's light on to their own shaded sides, which no light here reaches (they
+       drew dark grey): a little of their own colour given back. Nothing else shares it, so no light or shader more */
+    const CHINA = "#fff3e6";
+    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16],
+      led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
@@ -46,6 +50,7 @@ function buildHouse() {
       const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
       if (m.normalMap && T && T.normal && HTEX_AS[k] === "joinery") m.normalScale.set(0.45, 0.45);   // N588: painted smooth, its grain a hint
+      if ((k === "bpanel" || k === "curtain") && m.normalMap) m.normalScale.set(0.15, 0.15);   // N696: a smooth panel, a fine cloth
       if (/^(cloth\d|rug|sisal)$/.test(k) && m.normalMap) m.normalScale.set(1.8, 1.8);   // N585: a weave you can see from the bed
       if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
@@ -388,7 +393,7 @@ function buildHouse() {
   box(gw, gw + 12, dr - 1, dr + 40, zf, zf + 550, "#9a5a43");        // its low brick wall (on our side of the line)
   const ge = H3 ? -125 : gx0 - 160, ge1 = H3 ? hx1 : hx1 + 12;       // from next door's end wall past the alley to the party line
   box(ge, gx0, B0, dr - 1, zf, zf + 550, "#5d6a44");                 // the strip by the alley
-  box(ge, ge1, B0, dr + 1, zf + 550, zf + 750, "#c9c5bd");           // the pavement
+  box(ge, ge1, B0, dr + 1, zf + 550, zf + 750, "#5b5b5e");           // N730: the pavement dark grey tarmac, as her picture (it was the pale slabs)
   box(ge, ge1, B0, dr - 2, zf + 750, zf + 1250, "#5b5b5e");          // the road
   if (H3) { box(ge, ge1, -275, B0, zf, zf + 1250, "#6e5b45"); box(-120, -28, -275, B0, 100, zf, "#6e5b45"); }   // the ground the street stands on
   label(["The front garden", "the drive, the lawn · sizes to come"], (gx0 + hx1) / 2, 120, zf + 280);

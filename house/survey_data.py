@@ -188,7 +188,8 @@ KITCHEN = dict(
     # the boiler on that wall over the bar's door end (E: a combi 40 wide, 70 high, 30 deep, its underside at 150)
     # "it should be a table along that whole wall, boiler goes on the corner of the room on the right end of the table if you're
     # looking from the oven": from the back wall to the kitchen door's frame; the boiler in the back corner over its far end
-    bar=dict(x=(304.8, 364.8), z=(-309.0, -123.0), h=92.0), chairs=[(276, -250), (276, -170)],
+    # N710 (28 Dec): ends 15 shorter at the wider door's frame (was -123.0)
+    bar=dict(x=(304.8, 364.8), z=(-309.0, -138.0), h=92.0), chairs=[(276, -250), (276, -170)],
     # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): its underside at about 140; a white panel
     # radiator under the bar (E: 900 × 600, 15 up). 16 Dec 2026, the client: "kitchen boiler can move closer to the wall too and look
     # more like the real boiler": the photo's boiler is an Alpha E-Tec Plus (its badge), 712 × 440 × 268 (boilerguide.co.uk), hung
@@ -257,10 +258,13 @@ LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, 
 # size is not (E: stood open, 36 wide, 25 deep, 55 tall, about 50 L). Everything 28 deep so the way in stays 60 wide. bags: three bays
 # under a worktop (white bag, blue bag, a bin), oak shelves over; store: two bag bays, a pull-out bin cupboard, a tall cupboard at the
 # back, a worktop and shelves over. Sizes E: made to fit
-LARDER["bags"] = dict(z=(115.0, 246.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
+LARDER["bags"] = dict(z=(175.0, 261.0), front=(115.0, 174.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
                       src="client (28 Dec 2026: recycling bags, more storage) + the council's 50 L white and 50 L blue reusable bags (waste requirements 2.5) + E (folded size)")
-LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0), tall=(233.0, 261.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
-                       src=LARDER["bags"]["src"] + " + a pull-out bin cupboard (E)")
+# N720 (the client, 28 Dec 2026: "the recycling bag store only needs the white and blue canvas bag and normal bin will be in the kitchen somewhere.
+# make it fit beside the fridge freezer"): the two bags only, in two bays (43 wide each, the bag 36) at the back of the stair wall, beside the
+# fridge (its door swings in the way in, clear of them: they are 28 deep, x 351 to 380, the fridge ends at 347); the front 60 is cupboard. No bin.
+LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
+                       src=LARDER["bags"]["src"] + " + a tall cupboard (E)")
 # N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
@@ -575,7 +579,8 @@ FIT = {"first": {"bathroom": dict(x1=382.0, z1=-41.0), "bed2": dict(z1=79.5), "a
        "lower": {"lower_store": dict(z1=263.0),   # its back wall in line with the one past the flight's top step (V4.55: the door down's wall)
                  "kitchen": dict(z1=-23.8), "kitchen_1": dict(z0=-23.8), "kitchen_2": dict(z0=-23.8), "kitchen_cupboard": dict(z0=-23.8),
                  "secret": dict(z1=327.0)}}   # the client: "secret room seems to be square not rectangle" (its 277.7 width deep, was 450)
-FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
+FIT_DOORS = {"kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
+             # was (-115.5, -52.1), 63.4 wide:   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
              # the client: "shift the door": to the landing's stairs end, clear of the bar and the boiler
              # v78b, the client: "adjusting the boiler room door to be wider towards the bedroom 1, you can move the bedroom 1 door
              # slightly closer to the lightswitch to the right if needed": the cupboard 10 wider that way (70), its door 58 (E, a 584
