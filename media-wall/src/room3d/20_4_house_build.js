@@ -106,7 +106,7 @@ function buildHouse() {
           lo.add(fkey("z", z0, x0, x1, y0, y1)); hi.add(fkey("z", z1, x0, x1, y0, y1)); } }
       return new Set([...lo].filter(k => hi.has(k))); };
     let SHARED = new Set();
-    /* N672: two pieces of one wall that meet left a pale dashed line. One piece's lit end touches the seam and shows through it by a
+    /* N692: two pieces of one wall that meet left a pale dashed line. One piece's lit end touches the seam and shows through it by a
        hair, so an end that lies against its neighbour (one material, no piece of furniture: wall on wall, ceiling on ceiling) is cut
        away there; and an edge takes in every corner that lies on it, so both sides are drawn through the same points.
        seamsOf(floor): the corners by the line they're on (L), the faces by their plane (C); splitBox: a box drawn so */
@@ -307,7 +307,7 @@ function buildHouse() {
           return s; }
         return g; };
       for (const P of F.prisms) { const r = lid(P.t); add(r ? lgOf(r) : cur, P.m, prismGeo(P)); }   // N349: a light's profiles in its group too (the Annuschka's bar hid with it)
-      /* N674: a moulded shape (model.py `loft`): its rings skinned one to the next, smooth; q: quarter turns since it was moved in Measure */
+      /* N694: a moulded shape (model.py `loft`): its rings skinned one to the next, smooth; q: quarter turns since it was moved in Measure */
       const loftGeo = L => { const n = L.g[0].length / 3, q = L.q || 0, w = [0, 1].map(k => Math.max(...L.g.flatMap(r => r.filter((_, i) => i % 3 === k * 2).map(Math.abs)))), pos = [], idx = [];
         const [w0, w1] = q % 2 ? [w[1], w[0]] : w, skip = LOWD && n > 60 ? 2 : 1;
         for (const r of L.g) for (let i = 0; i < n; i += skip) { let x = r[i * 3], z = r[i * 3 + 2]; for (let k = 0; k < q; k++) [x, z] = [-z, x];

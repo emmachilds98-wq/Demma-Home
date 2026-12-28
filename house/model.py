@@ -262,7 +262,7 @@ class Out:
         self.lathes.append(dict(m=m, c=[round(cx, 1), round(y0, 1), round(cz, 1)], p=[[round(r, 2), round(h, 2)] for r, h in prof], s=[round(sx, 3), round(sz, 3)], t=self._t()))
 
     def loft(self, m, rings, square=False):
-        """N674: a moulded shape (a bath, a basin, a pan): rings of as many points each [(x, y, z)], skinned one to the next and shaded
+        """N694: a moulded shape (a bath, a basin, a pan): rings of as many points each [(x, y, z)], skinned one to the next and shaded
         smooth. The rings run as a turned shape's profile does (up the outside, over the rim, down the inside), each ring anticlockwise
         in x, z. Kept among the turned shapes: its box as their radius 1 and stretch, its rings from its middle (g).
         square: it stands on the floor as a box does (sq: its shade there)."""
@@ -1042,7 +1042,7 @@ def roof(o):
                                                (ZC_BACK, under_back(ZC_BACK) - 1.5), (bz, under_back(bz) - 1.5), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            vz0 = vent_z()[0]; yb_ = yf + B["beam_y"]                 # N670: and on under the box to the slope's top (the roof's timbers showed there)
+            vz0 = vent_z()[0]; yb_ = yf + B["beam_y"]                 # N690: and on under the box to the slope's top (the roof's timbers showed there)
             o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, yb_), (DORMER_BACK, yb_), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
@@ -3311,7 +3311,7 @@ def bathroom(o):
     o.box("gloss", xc + 1.8, y + 10, za, xw, y + top - 16, zb)     # the carcass, the fronts over it; its sides and fascia up to the basin
     for z_ in (za, zb - 1.8):
         o.box("gloss", xc + 1.8, y + top - 16, z_, xw, y + top - 3, z_ + 1.8)
-    # N674: the basin moulded as the photo: its front in a wave, shallow at the ends and full in the middle, a belly under it over the
+    # N694: the basin moulded as the photo: its front in a wave, shallow at the ends and full in the middle, a belly under it over the
     # fascia, a wide oval bowl, a ledge at the wall for the tap
     end = v["d"] + 2.0; wave = lambda z: (0.5 + 0.5 * math.cos(math.pi * max(-1, min(1, (z - zm) / hz)))) ** 0.8
     reach = lambda z: end + (v["basin_d"] - end) * wave(z)
@@ -3380,7 +3380,7 @@ def bathroom(o):
     o.box("bathmat", bm, y + 0.1, -212.0, bm + 50, y + 1.3, -132.0)                                                 # by the bath, in front of the toilet
     o.item("bath.toilet", "The toilet", "bathroom", src="client's photo + E", data=("BATH", "toilet"), axis="x")
     t = B["toilet"]; tx0, tx1 = t["x"]                              # the close-coupled toilet under the window
-    tc, th = (tx0 + tx1) / 2, (tx1 - tx0) / 2                       # N674: china moulded as the photo: the pan full over its foot, the seat's lid shut, the cistern's lid and button
+    tc, th = (tx0 + tx1) / 2, (tx1 - tx0) / 2                       # N694: china moulded as the photo: the pan full over its foot, the seat's lid shut, the cistern's lid and button
     tank(o, "sanitary", tx0, tx1, zi + 0.5, zi + 18.5, y + 40.4, y + t["cistern_h"], 1.2, 4)
     pan(o, "sanitary", tc, zi, y, [(0, 11, 12, 45), (2, 10.8, 12, 45), (8, 9.8, 12, 43.5), (15, 9.8, 11, 44), (21, 11.4, 8, 48), (26, 14, 5, 53), (31, 16.4, 3, 58), (35, 17.4, 2, 61), (39.4, 17.6, 2, 62)],
         (th, 19.5, t["d"]), 40.3)
@@ -3388,7 +3388,7 @@ def bathroom(o):
     o.lathe("paper", tx0 + 9.5, y + t["cistern_h"], zi + 8.5, [(2, 0), (5.3, 0), (5.5, 0.4), (5.5, 9.6), (5.3, 10), (2, 10)])   # the roll on the cistern (V2.17: a roll)
     o.item("bath.bath", "The bath, rail and curtain", "bathroom", src="client's photo + E (170?)", data=("BATH", "bath"), axis="z")
     b = B["bath"]; bx0, bx1 = b["x"]; bz0, bz1 = zi + 0.3, zi + b["l"]   # the bath, its panel and rim
-    h_ = b["h"]                                                     # N674: one moulded shell as the photo: a flat rim, a long hollow round at its ends, its back sloping at the window's end
+    h_ = b["h"]                                                     # N694: one moulded shell as the photo: a flat rim, a long hollow round at its ends, its back sloping at the window's end
     def br(yy, e=0.0, r=1.0):
         return rring(bx0, bx1 + e, y + yy, bz0, bz1 + e, [r, 0.3, 0.3, r], 7)
     def hollow(yy, i, a, b_, r):                                    # i in from its sides, a from the window's end, b_ from the door's
@@ -4245,7 +4245,7 @@ def rring(x0, x1, y, z0, z1, r, k=5, m=0):
 
 
 def pan(o, m, cx, zb, y, prof, seat, h):
-    """N674: a toilet's pan, seat and shut lid as moulded china: prof [(height, half width, back, front)] from the floor up, back and
+    """N694: a toilet's pan, seat and shut lid as moulded china: prof [(height, half width, back, front)] from the floor up, back and
     front from the wall zb; the seat's (half width, back, front), h its height."""
     def ring(yy, hw, a, b, back=4.0):                              # square-ish at the back, a long round at the front
         fr = (hw, min(hw * 1.25, (b - a) * 0.6)); return rring(cx - hw, cx + hw, y + yy, zb + a, zb + b, [fr, fr, min(back, hw * 0.6), min(back, hw * 0.6)], 8)
@@ -4257,7 +4257,7 @@ def pan(o, m, cx, zb, y, prof, seat, h):
 
 
 def tank(o, m, x0, x1, z0, z1, y0, y1, taper, lid, r=3.5):
-    """N674: a cistern: its sides leaning in to its foot by taper, the lid (its thickness) a little over it, its edges rounded."""
+    """N694: a cistern: its sides leaning in to its foot by taper, the lid (its thickness) a little over it, its edges rounded."""
     f = lambda y, i, k=0: rring(x0 + i + k, x1 - i - k, y, z0, z1 - i - k * 0.6, [r, r, 0.6, 0.6], 4)
     o.loft(m, [f(y0, 4, taper), f(y0 + 0.5, 1.6, taper), f(y0 + 2, 0.8, taper), f(y1 - lid, 0.8)])
     o.loft(m, [f(y1 - lid, 0.6), f(y1 - lid + 0.3, 0), f(y1 - 1, 0), f(y1 - 0.3, 0.4), f(y1, 1.4), f(y1, 6)])
@@ -4275,14 +4275,14 @@ def wc(o):
     o.item("wc.toilet", "The WC toilet", "wc", src="client's photo + E", data=("WC", "toilet"), axis="x")
     ring = lambda cx_, cy_, r_, n=20: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
     c = W["cistern"]; cx0, cx1, cy0, cy1, cz = c["x"][0], c["x"][1], y + c["y"][0], y + c["y"][1], zb + c["d"]
-    tank(o, "primrose", cx0, cx1, zb, cz, cy0, cy1, 1.6, 3.4)                                  # N674: moulded, as the photo
+    tank(o, "primrose", cx0, cx1, zb, cz, cy0, cy1, 1.6, 3.4)                                  # N694: moulded, as the photo
     o.prism("chrome", "z", cz - 1.5, cz + 1.0, ring(cx1 - 5, cy1 - 7, 1.5, 12), sm=True)      # the lever's boss and its arm, out past the side
     o.rbar("chrome", "z", cz + 1.0, cz + 1.9, cx1 - 5.8, cy1 - 7.9, cx1 + 3, cy1 - 6.4, 0.7)
     o.prism("chrome", "z", cz - 1.5, cz - 0.4, ring(cx0 + 6, cy1 - 7, 1.5, 14), sm=True)      # the maker's badge on the other side
     t = W["toilet"]; tx = (t["x"][0] + t["x"][1]) / 2
     o.lathe("primrose", tx, y + 40, zb + 8, [(0, 0), (2, 0), (2, c["y"][0] - 40), (0, c["y"][0] - 40)])   # the flush pipe, round (N198)
     o.tube("primrose", "z", zb + 6, zb + 15, tx, y + 40, 2.6)                                  # and its rubber cone into the pan
-    hw, d_ = (t["x"][1] - t["x"][0]) / 2, t["d"]                                               # 16 Dec: a real low-level pan (N674: moulded): a narrow pedestal, the bowl flaring over it
+    hw, d_ = (t["x"][1] - t["x"][0]) / 2, t["d"]                                               # 16 Dec: a real low-level pan (N694: moulded): a narrow pedestal, the bowl flaring over it
     pan(o, "primrose", tx, zb, y, [(0, 9.5, 15, 46), (1.5, 9.4, 15, 46), (4, 7.4, 17, 43.5), (12, 6.6, 18, 42), (18, 7, 17, 43), (23, 9, 14, 47), (28, 12.6, 12, 52.5),
                                    (33, 15.6, 11, 56.5), (37, 17, 10.5, 58.5), (39, 17.3, 10.5, 59)], (hw, 17, d_), 40)
     o.tube("primrose", "z", zb + 0.3, zb + 16, tx, y + 19, 5.2, 14)                           # the outlet into the wall
@@ -4291,7 +4291,7 @@ def wc(o):
     xe = 374.6 + 0.3                                                                          # the east wall's face
     o.item("wc.basin", "The small basin", "wc", src="client's photo + E", data=("WC", "basin"), axis="z")
     bs = W["basin"]; z0, z1 = bs["z"]; d, rim = bs["d"], y + bs["rim"]
-    # 16 Dec 2026, the client: "the more rectangular sink" (N674: moulded as the photo): square-cut, its front a little bowed, the
+    # 16 Dec 2026, the client: "the more rectangular sink" (N694: moulded as the photo): square-cut, its front a little bowed, the
     # underside sloping back to the wall, a tap ledge along the wall, the bowl's floor falling to the waste
     bc = (z0 + z1) / 2
     def br(yy, e, dep, back=0.0, r=2.5):                                                     # a ring: e in from each end, dep out from the wall, bowed 1.5 at the middle

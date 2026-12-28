@@ -7,7 +7,7 @@ from PIL import Image, ImageEnhance
 HERE = pathlib.Path(__file__).resolve().parent
 # key in the viewer: (Poly Haven asset, its real size in m, saturation, brightness, warmth)
 SET = {"brick": ("red_brick_03", 1.05, 1.3, 1.22, 1.12),           # the front photo: orange-red stretchers, light mortar (V2.75: 14 courses a tile, 7.5 each as real ones)
-       "tile": ("roof_09", 2.4, 0.75, 0.48, 1.06),                   # the brown interlocking concrete tiles (2.4: each about 30 across as real ones; N671: the dark matt brown of the client's street picture)
+       "tile": ("roof_09", 2.4, 0.75, 0.48, 1.06),                   # the brown interlocking concrete tiles (2.4: each about 30 across as real ones; N691: the dark matt brown of the client's street picture)
        "concrete": ("brushed_concrete", 2.5, 0.6, 1.25, 1.0),       # the drive
        "road": ("asphalt_02", 3.0, 0.8, 1.0, 1.0),
        "paving": ("rectangular_paving", 2.0, 0.6, 1.15, 1.0),       # the pavement
@@ -257,7 +257,7 @@ def tiles(only=None):
             k = 0.86 + 0.32 * cloud + ((ti % 5) - 2) * 0.02                    # charcoal clouds, a shade apart tile to tile
             col_ = c0[None, None] * k[..., None] + np.clip(vein + halo, 0, 1)[..., None] * (np.array([226, 226, 230]) - c0)
         elif look == "stone":                                                  # a travertine look: bands of thin grey
-            # N674, the photo close up: soft bands along the tile, ragged dark hairlines that waver and break off, a fine pitted grain
+            # N694, the photo close up: soft bands along the tile, ragged dark hairlines that waver and break off, a fine pitted grain
             wv = (fbm(px, 24, 3, 4) - 0.5) * 1.6 / cm + (fbm(px, 25, 10, 3) - 0.5) * 0.7 / cm   # how far the bedding wavers up and down
             sh = lambda f, w=1.0: f[(yi + (ti * 97).astype(int) + (wv * w).astype(int)) % px, (xi + (ti * 41).astype(int)) % px]
             m, st, gr = fbm(px, 21, 6, 5), sh(fbm(px, 22, 3, 5, 14)), sh(fbm(px, 26, 24, 3, 8), 0.6)
