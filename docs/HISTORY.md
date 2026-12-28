@@ -178,3 +178,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.60** (28 Dec 2026): Every mirror shows its own room, sharp and the right way round
 - **V6.61** (28 Dec 2026): Clear glass: the windows, the display case and the drinking glasses show what's behind them
 - **V6.62** (28 Dec 2026): Your saved edits and colours are the base, and bedroom 2's door has no bar over it
+- **V6.63** (28 Dec 2026): Softer shade that keeps to its own edges, the green sofa's own colour, and washed cotton bed covers
