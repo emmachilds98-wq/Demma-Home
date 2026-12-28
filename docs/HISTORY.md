@@ -203,3 +203,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.85** (28 Dec 2026): Your wider kitchen door and its switch, the guitars, the WC toilet and mat are now in the version the site opens with
 - **V6.86** (28 Dec 2026): The pavement is dark grey tarmac, as in your street
 - **V6.87** (28 Dec 2026): Walking from the hall no longer stutters where it sees the garden through the living room
+- **V6.88** (28 Dec 2026): The main bath: a deep rolled rim, a jointed panel over a plinth, the curtain in soft folds, and the whites white, not grey (N696)
