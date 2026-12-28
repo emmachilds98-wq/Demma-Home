@@ -1297,7 +1297,7 @@ def bar_stool(o, cx, cz, y, face, seat=65.0):
     _back(o, "black", face, cx, cz, [(-21, sy + 1), (-17, sy + 1), (-15, sy + 18), (-16, sy + 34), (-19, sy + 37), (-22, sy + 36), (-23, sy + 20)], 40, sm=True)   # its back
 
 
-def fridge_freezer(o, x0, x1, z0, z1, face, Y):
+def fridge_freezer(o, x0, x1, z0, z1, face, Y, mk=None):
     """The fridge-freezer, from the photos of 30 Oct: the freezer door below (to about 80), the cream grip strip between the doors (their
     handle), the fridge door above with the cream water dispenser left of its middle at about 98 to 126; the doors proud of the cabinet,
     a dark kick at the floor. In the kitchen's gap, or (N395) in the larder. at(): along the front (from x0 / z0), d out of the front (- in)"""
@@ -1309,15 +1309,36 @@ def fridge_freezer(o, x0, x1, z0, z1, face, Y):
         else:
             o.box(m, x1 + d0, ya, z0 + a0, x1 + d1, yb, z0 + a1)
     W_ = (x1 - x0) if face != "+x" else (z1 - z0); dc = 0.42 * W_     # the dispenser's middle
-    at("gloss", 1, W_ - 1, Y(2), Y(180), -59, -2.4)                   # the cabinet
+    def dpart(ya, yb, name):    # N666: a door a part on its hinge (mk(face, name) gives it, the pivot at its low end), else fixed boxes
+        t = mk(name, x0 + 1.2 if face != "+x" else z0 + 1.2, (ya + yb) / 2) if mk else None
+        def put(m, a0, a1, y0_, y1_, d0, d1):
+            if t is None:
+                return at(m, a0, a1, y0_, y1_, d0, d1)
+            if face == "-z":
+                t.box(m, x0 + a0, y0_, z0 - d1, x0 + a1, y1_, z0 - d0)
+            elif face == "+z":
+                t.box(m, x0 + a0, y0_, z1 + d0, x0 + a1, y1_, z1 + d1)
+            else:
+                t.box(m, x1 + d0, y0_, z0 + a0, x1 + d1, y1_, z0 + a1)
+        return put
+    lin = 3.4 if mk else 2.4                                          # the cabinet stops short of the doors so their lining shows
+    at("gloss", 1, W_ - 1, Y(2), Y(180), -59, -lin)                   # the cabinet
     at("black", 3, W_ - 3, Y(0), Y(2), -55, -4)                       # the kick and feet
-    at("gloss", 1.2, W_ - 1.2, Y(2), Y(80), -2.4, 0)                  # the freezer door
+    if mk:                                                            # the inside: a white lining and glass shelves, behind the doors' depth
+        at("door_white", 1, W_ - 1, Y(2), Y(180), -lin, -2.4)
+        for h in (22, 50, 105, 130, 155):
+            at("glass", 3, W_ - 3, Y(h), Y(h + 0.8), -lin, -1.2)
+    fz, fr = dpart(Y(2), Y(80), "The freezer door"), dpart(Y(85), Y(179.6), "The fridge door")
+    fz("gloss", 1.2, W_ - 1.2, Y(2), Y(80), -2.4, 0)                  # the freezer door
     at("door_cream", 1.2, W_ - 1.2, Y(80.4), Y(84.6), -2.4, -1.2)     # the grip strip, set in
-    at("gloss", 1.2, W_ - 1.2, Y(85), Y(179.6), -2.4, 0)              # the fridge door
-    at("door_cream", dc - 7, dc + 7, Y(98), Y(126), 0, 0.4)           # the dispenser: its panel, the dark recess,
-    at("black", dc - 5, dc + 5, Y(102), Y(118), 0.4, 0.55)            # the paddle and the drip tray
-    at("door_cream", dc - 2, dc + 2, Y(108), Y(116), 0.55, 2.0)
-    at("door_cream", dc - 5, dc + 5, Y(98.6), Y(100), 0.4, 2.6)
+    fr("gloss", 1.2, W_ - 1.2, Y(85), Y(179.6), -2.4, 0)              # the fridge door
+    fr("door_cream", dc - 7, dc + 7, Y(98), Y(126), 0, 0.4)           # the dispenser: its panel, the dark recess,
+    fr("black", dc - 5, dc + 5, Y(102), Y(118), 0.4, 0.55)            # the paddle and the drip tray
+    fr("door_cream", dc - 2, dc + 2, Y(108), Y(116), 0.55, 2.0)
+    fr("door_cream", dc - 5, dc + 5, Y(98.6), Y(100), 0.4, 2.6)
+
+
+DWASH_DEG = 90.0     # N666: the dishwasher door's drop (its sign checked on the page)
 
 
 def kitchen(o):
@@ -1425,15 +1446,33 @@ def kitchen(o):
             else:
                 o.item("kitchen.units", "The kitchen units and appliances", "kitchen")
             if kind == "fridge":
-                fridge_freezer(o, x0, x1, z0, z1, face, Y)
+                def mkfr(name, along, ym, z0=z0):            # N666: a fridge door on its hinge at its low-x edge (the face looks north)
+                    cab[0] += 1
+                    return o.part(f"door.cab_{cab[0]}", (along, Y(0), z0 + 1.2), "y", 95.0, label=name)
+                fridge_freezer(o, x0, x1, z0, z1, face, Y, mk=mkfr)
                 continue
             if kind in ("washer", "dishwasher", "cooker"):
                 col = {"washer": "black_app", "dishwasher": "gloss", "cooker": "black_app"}[kind]
+                circ = lambda cx_, cy_, r_, n=28: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
+                if kind == "dishwasher":    # N666: a drop-down door hinged at the foot, a white tub with two racks behind it
+                    o.box("black", x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(6), z1 - 1)
+                    o.box(col, x0 + 0.5, Y(6), z0 + 1, x1 - 0.5, Y(85), z1 - 3.6)
+                    o.box("door_white", x0 + 3, Y(8), z1 - 3.6, x1 - 3, Y(83), z1 - 3.0)
+                    for h in (28, 52):
+                        o.box("chrome", x0 + 5, Y(h), z1 - 3.6, x1 - 5, Y(h + 0.6), z1 - 1.2)
+                    cab[0] += 1
+                    pd = o.part(f"door.cab_{cab[0]}", ((x0 + x1) / 2, Y(6), z1 - 2.3), "x", DWASH_DEG, label="The dishwasher door")
+                    pd.box(col, x0 + 0.5, Y(6), z1 - 3.6, x1 - 0.5, Y(85), z1 - 1)
+                    front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3, t=pd)
+                    continue
                 o.box(col, x0 + 0.5, Y(0), z0 + 1, x1 - 0.5, Y(85 if kind != "cooker" else 90.5), z1 - 1)   # the hob just proud of the worktop
-                if kind == "washer":                                   # its round door (a chrome rim, the glass), the dial, the drawer
-                    circ = lambda cx_, cy_, r_, n=28: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
-                    o.prism("chrome", "z", z1 - 1, z1 + 1.0, circ(x0 + 30, Y(42), 19.5))
-                    o.prism("glass_dark", "z", z1 + 1.0, z1 + 1.6, circ(x0 + 30, Y(42), 15.5))
+                if kind == "washer":                                   # N666: its round door (a chrome rim, the glass) on a hinge at its left, the drum behind
+                    o.prism("chrome", "z", z1 - 1, z1 - 0.4, circ(x0 + 30, Y(42), 18.5))
+                    o.prism("black", "z", z1 - 1, z1 - 0.2, circ(x0 + 30, Y(42), 15.5))
+                    cab[0] += 1
+                    pw = o.part(f"door.cab_{cab[0]}", (x0 + 10.5, Y(0), z1), "y", -95.0, label="The washing machine door")
+                    pw.prism("chrome", "z", z1 - 1, z1 + 1.0, circ(x0 + 30, Y(42), 19.5))
+                    pw.prism("glass_dark", "z", z1 + 1.0, z1 + 1.6, circ(x0 + 30, Y(42), 15.5))
                     o.prism("chrome", "z", z1 - 1, z1 + 2.2, circ(x0 + 47, Y(77), 3.2, 20))
                     o.box("gloss", x0 + 4, Y(73), z1 - 1, x0 + 24, Y(81), z1 + 0.6)
                 if kind == "cooker":
@@ -1450,8 +1489,6 @@ def kitchen(o):
                         o.box("chrome", x1 + 4, Y(63), z0 + 6, x1 + 5.4, Y(64.6), z1 - 6)
                         for hz in (z0 + 7, z1 - 8):
                             o.box("chrome", x1 + 1.8, Y(63.2), hz, x1 + 4, Y(64.4), hz + 1)
-                if kind == "dishwasher":
-                    front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3)
                 continue
             sk = K["sink"]
             unit(x0, x1, z0, z1, face, corner=kind == "corner", opens=kind == "unit_dd",
