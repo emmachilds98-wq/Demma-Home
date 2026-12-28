@@ -1951,7 +1951,7 @@ def kitchen_stores(o):
         o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(Bn["h"]), zb - 0.2)
         o.box("black", fx0 - 1.2, Y(Bn["h"] - 8), (za + zb) / 2 - 7, fx0, Y(Bn["h"] - 5), (za + zb) / 2 + 7)
         if dx:
-            bw, bd, bh = L["bags"]["bag"]; zc = (za + zb) / 2; bw = min(bw, zb - za - 6)   # N711: the blue canvas bag, no bin
+            bw, bd, bh = L["bags"]["bag"]; zc = (za + zb) / 2; bw = min(bw, zb - za - 6)   # N721: the blue canvas bag, no bin
             for zs in (za + 0.6, zb - 2.4):
                 o.box("birch", fx1, Y(1.0), zs, xe + 40 + dx, Y(Bn["h"] - 2), zs + 1.8)
             o.box("birch", fx1, Y(6), za + 2.4, xe + 40 + dx, Y(7.8), zb - 2.4)               # the carriage floor
@@ -2011,7 +2011,7 @@ def kitchen_stores(o):
     Bg = L["bags"]; bz0, bz1_ = Bg["z"]; fz0, fz1 = Bg["front"]
     o.item("kopt.larder.bagpair", "Two recycling bags beside the fridge", "lower_store", src=Bg["src"], measure=False)
     wbay = (bz1_ - bz0) / 2
-    for i in range(2):                                                                              # N710: the white bag, the blue bag, beside the fridge
+    for i in range(2):                                                                              # N720: the white bag, the blue bag, beside the fridge
         bag_bay(bz0 + i * wbay, bz0 + (i + 1) * wbay, i == 0, Bg["d"])
     o.box("kunit", xe - Bg["d"], Y(8), fz0 + 0.3, xe - Bg["d"] + 1.8, Y(Bg["bay_h"] - 0.3), fz1 - 0.3)   # the plain cupboard in front: a door
     o.box("khandle", xe - Bg["d"] - 1.8, Y(Bg["bay_h"] - 12), (fz0 + fz1) / 2 - 7, xe - Bg["d"], Y(Bg["bay_h"] - 10), (fz0 + fz1) / 2 + 7)

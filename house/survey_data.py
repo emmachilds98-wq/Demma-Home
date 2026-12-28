@@ -259,7 +259,7 @@ LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, 
 # back, a worktop and shelves over. Sizes E: made to fit
 LARDER["bags"] = dict(z=(175.0, 261.0), front=(115.0, 174.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
                       src="client (28 Dec 2026: recycling bags, more storage) + the council's 50 L white and 50 L blue reusable bags (waste requirements 2.5) + E (folded size)")
-# N710 (the client, 28 Dec 2026: "the recycling bag store only needs the white and blue canvas bag and normal bin will be in the kitchen somewhere.
+# N720 (the client, 28 Dec 2026: "the recycling bag store only needs the white and blue canvas bag and normal bin will be in the kitchen somewhere.
 # make it fit beside the fridge freezer"): the two bags only, in two bays (43 wide each, the bag 36) at the back of the stair wall, beside the
 # fridge (its door swings in the way in, clear of them: they are 28 deep, x 351 to 380, the fridge ends at 347); the front 60 is cupboard. No bin.
 LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
