@@ -270,7 +270,8 @@ const mirHere = () => S.view === "livstand" ? "living" : !ROOMV() ? null : GS.RM
 const mirNew = id => (MIR.sites[id] || {}).must !== mirMust(), mirOld = id => (MIR.sites[id] || {}).key !== mirKey();   // never drawn in this light; or changed since
 function mirSlots(n) {   // room for n rooms and the one being drawn
   if (MIR.rt) MIR.rt.dispose();
-  const z = BIG_GPU ? 1024 : 512; MIR.rt = new THREE.WebGLArrayRenderTarget(z, z, (n + 1) * 6, { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, depthBuffer: true });
+  const z = BIG_GPU ? 1024 : 512; MIR.rt = new THREE.WebGLArrayRenderTarget(z, z, (n + 1) * 6, { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat,
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, depthBuffer: true });
   MIR.free = Array.from({ length: n + 1 }, (_, i) => i); MIR.n = n; MIR.sites = {}; MIR.job = null; MIRU.mirLay.value.fill(-1); MIRU.mirMap.value = MIR.rt.texture;
 }
 function mirDraw(id, faces) {   // the room you're in (or visiting) drawn round its mirror, so many faces now

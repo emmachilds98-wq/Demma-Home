@@ -60,7 +60,8 @@ vec3 mirAt(vec3 d, float lay) {   // a cube's faces, as the chip picks them
   vec3 a = abs(d); vec3 f = a.x >= a.y && a.x >= a.z ? vec3(d.x > 0.0 ? -d.z : d.z, -d.y, a.x) : a.y >= a.z ? vec3(d.x, d.y > 0.0 ? d.z : -d.z, a.y) : vec3(d.z > 0.0 ? d.x : -d.x, -d.y, a.z);
   float k = a.x >= a.y && a.x >= a.z ? (d.x > 0.0 ? 0.0 : 1.0) : a.y >= a.z ? (d.y > 0.0 ? 2.0 : 3.0) : (d.z > 0.0 ? 4.0 : 5.0), h = 0.5 / float(textureSize(mirMap, 0).x);
   return textureLod(mirMap, vec3(clamp(f.xy / f.z * 0.5 + 0.5, h, 1.0 - h), lay + k), 0.0).rgb; }
-` + sh.fragmentShader.replace("#include <opaque_fragment>", `vec3 mn = normalize(inverseTransformDirection(normal, viewMatrix)), mq = vMirP + mn * 0.2, mr = reflect(normalize(vMirP - cameraPosition), mn);
+` + sh.fragmentShader.replace("#include <opaque_fragment>", `vec3 mn = normalize(inverseTransformDirection(normal, viewMatrix)),
+    mq = vMirP + mn * 0.2, mr = reflect(normalize(vMirP - cameraPosition), mn);
   for (int i = 0; i < ${MIRN}; i++) if (mirLay[i] >= 0.0 && all(greaterThan(mq, mirMin[i])) && all(lessThan(mq, mirMax[i]))) {
     vec3 md = mix(vec3(-1.0), vec3(1.0), step(0.0, mr)) * max(abs(mr), 1e-4), mt = max((mirMax[i] - vMirP) / md, (mirMin[i] - vMirP) / md);
     outgoingLight = mirAt(vMirP + md * max(0.0, min(mt.x, min(mt.y, mt.z))) - mirPos[i], mirLay[i]) * vec3(0.93, 0.955, 0.945); break; }
