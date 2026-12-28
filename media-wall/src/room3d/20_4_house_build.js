@@ -40,7 +40,8 @@ function buildHouse() {
     /* N696: white china and a thin white cloth pass the room's light on to their own shaded sides, which no light here reaches (they
        drew dark grey): a little of their own colour given back. Nothing else shares it, so no light or shader more */
     const CHINA = "#fff3e6";
-    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16], led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
+    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16],
+      led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
