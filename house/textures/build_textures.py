@@ -203,7 +203,7 @@ def rough():
 # sunk, the metro's bevel) and its shine (glazed faces, matt grout). key: (texture's size m, px, tile w × h cm, face, grout, grout mm,
 # bevel mm, the face's look, face and grout roughness, every other row along by (V2.40: the bathroom's photo: its wall tiles stacked)
 TILED = {"marble": (1.2, 1024, (60, 60), "#141416", "#38383c", 2, 1, "veins", (0.1, 0.8), 0),
-         "stone": (1.2, 1024, (60, 30), "#cbc6bd", "#7f7a72", 3, 1, "stone", (0.4, 0.85), 0),
+         "stone": (1.2, 1024, (60, 30), "#c9c7c3", "#7c7a76", 3, 1, "stone", (0.4, 0.85), 0),
          "metro": (0.4, 512, (20, 10), "#131416", "#c9c5bd", 2, 5, "", (0.06, 0.85), 0.5),
          "porcelain": (2.4, 1024, (120, 60), "#d6d0c4", "#b8b1a4", 2, 0.5, "lime", (0.5, 0.85), 0.5),   # an upgrade floor
          "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0),
@@ -261,13 +261,14 @@ def tiles(only=None):
             wv = (fbm(px, 24, 3, 4) - 0.5) * 1.6 / cm + (fbm(px, 25, 10, 3) - 0.5) * 0.7 / cm   # how far the bedding wavers up and down
             sh = lambda f, w=1.0: f[(yi + (ti * 97).astype(int) + (wv * w).astype(int)) % px, (xi + (ti * 41).astype(int)) % px]
             m, st, gr = fbm(px, 21, 6, 5), sh(fbm(px, 22, 3, 5, 14)), sh(fbm(px, 26, 24, 3, 8), 0.6)
-            n1, n2, keep = sh(fbm(px, 27, 2, 5, 9)), sh(fbm(px, 28, 4, 4, 10)), sh(fbm(px, 23, 4, 4, 3))
+            n1, n2, keep = sh(fbm(px, 27, 2, 4, 18)), sh(fbm(px, 28, 3, 4, 20)), sh(fbm(px, 23, 4, 4, 4))
             def line(n, lv, w):                                    # a level line w px wide whatever its slope
-                gy_, gx_ = np.gradient(n); return np.exp(-(np.abs(n - lv) / (np.hypot(gx_, gy_) + 2e-4) / w) ** 2)
-            ln = np.maximum(line(n1, 0.45, 0.9), line(n2, 0.55, 0.7) * 0.7) * np.clip((keep - 0.42) * 5, 0, 1)
+                gy_, gx_ = np.gradient(n); s_ = np.hypot(gx_, gy_) + 2e-4
+                return np.exp(-(np.abs(n - lv) / s_ / w) ** 2) * np.clip(np.abs(gy_) / s_ * 5 - 3.6, 0, 1)   # only where it runs along the tile
+            ln = np.maximum(line(n1, 0.45, 0.8), line(n2, 0.55, 0.7) * 0.6) * np.clip((keep - 0.42) * 5, 0, 1)
             soft = np.clip(1 - np.abs(n1 - 0.45) * 14, 0, 1) * np.clip((keep - 0.35) * 3, 0, 1)   # a grey bloom round them
             pit = np.clip(gr - 0.7, 0, 1) * 1.2
-            k = 1 + (st - 0.5) * 0.17 + (m - 0.5) * 0.05 + (gr - 0.5) * 0.05 + ((ti % 5) - 2) * 0.015 - ln * 0.24 - soft * 0.05 - pit * 0.1
+            k = 1 + (st - 0.5) * 0.17 + (m - 0.5) * 0.05 + (gr - 0.5) * 0.05 + ((ti % 5) - 2) * 0.015 - ln * 0.19 - soft * 0.04 - pit * 0.1
             col_ = c0[None, None] * k[..., None]; h = h + np.where(inG, 0, (m - 0.5) * 0.02 - ln * 0.012)
         elif look == "lime":                                                   # a limestone print: soft clouds, fine specks, each tile its own
             sh = lambda f: f[(yi + (ti * 131).astype(int)) % px, (xi + (ti * 57).astype(int)) % px]

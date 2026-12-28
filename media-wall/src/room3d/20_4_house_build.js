@@ -301,6 +301,9 @@ function buildHouse() {
         for (const r of L.g) for (let i = 0; i < n; i += skip) { let x = r[i * 3], z = r[i * 3 + 2]; for (let k = 0; k < q; k++) [x, z] = [-z, x];
           pos.push(-x / w0 * L.s[0] * M, r[i * 3 + 1] * M, z / w1 * L.s[1] * M); }
         const N = Math.ceil(n / skip); for (let j = 0; j + 1 < L.g.length; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N; idx.push(a, b, a + N, b, b + N, a + N); }
+        for (const [j, up] of [[0, 0], [L.g.length - 1, 1]]) { const o = pos.length / 3, c = [0, 0, 0];   // its two ends closed flat
+          for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) { const v = pos[(j * N + i) * 3 + k]; c[k] += v / N; pos.push(v); }
+          pos.push(...c); for (let i = 0; i < N; i++) { const p = o + i, q2 = o + (i + 1) % N; idx.push(...(up ? [p, q2, o + N] : [q2, p, o + N])); } }
         const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
         g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); return g; };
       for (const L of F.lathes || []) { if (L.g) { const g = loftGeo(L), c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); add(cur, L.m, g); continue; }

@@ -3229,13 +3229,14 @@ def bathroom(o):
     top = v["top"]; zm = (za + zb) / 2; hz = (zb - za) / 2 + 0.6
     o.box("gloss", xc + 0.6, y, za, xw, y + 10, zb)                 # the plinth, near flush (the photo)
     o.box("gloss", xc + 1.8, y + 10, za, xw, y + top - 16, zb)     # the carcass, the fronts over it; its sides and fascia up to the basin
-    o.box("gloss", xc, y + top - 20, za, xc + 1.8, y + top - 3, zb)
     for z_ in (za, zb - 1.8):
         o.box("gloss", xc + 1.8, y + top - 16, z_, xw, y + top - 3, z_ + 1.8)
     # N674: the basin moulded as the photo: its front in a wave, shallow at the ends and full in the middle, a belly under it over the
     # fascia, a wide oval bowl, a ledge at the wall for the tap
     end = v["d"] + 2.0; wave = lambda z: (0.5 + 0.5 * math.cos(math.pi * max(-1, min(1, (z - zm) / hz)))) ** 0.8
     reach = lambda z: end + (v["basin_d"] - end) * wave(z)
+    crest = [(z, y + top - 3.4 - 11 * wave(z)) for z in (za + (zb - za) * k / 20 for k in range(21))]
+    o.prism("gloss", "x", xc, xc + 1.8, [(za, y + top - 20)] + [(zb, y + top - 20)] + crest[::-1])                        # the fascia, up to the belly
     def outer(f):                                                   # f 0 at the belly's foot (the fascia's face) to 1 at the rim
         R = rring(0, 1, 0, zm - hz, zm + hz, [(0.02, 0.5), (0.06, 2.5), (0.06, 2.5), (0.02, 0.5)], 4, 12); out = []
         for q, _, z in R:                                          # q: 0 the front, 1 the wall
@@ -4249,9 +4250,9 @@ def wc(o):
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
     o.lathe("black", bx_ + 4, y + 12.5, bz_ + 23, [(0, 0), (0.7, 0), (0.7, 26), (0, 26)])          # and its handle
     o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan)", measure=False)
-    o.box("bathmat", tx - 25, y + 0.1, zb + 54, tx + 25, y + 1.3, zb + 71)                        # in front of the pan
-    for xa_, xb_ in ((tx - 25, tx - 12.5), (tx + 12.5, tx + 25)):                                 # and its arms either side of its foot
-        o.box("bathmat", xa_, y + 0.1, zb + 22, xb_, y + 1.3, zb + 54)
+    q = lambda cx_, cz_, a0, r_=5: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
+    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 20, zb + 66, 0) + q(tx - 20, zb + 66, 90) + q(tx - 20, zb + 27, 180) + [(tx - 12.5, zb + 22), (tx - 12.5, zb + 46)]
+            + [(tx - 12.5 * math.cos(math.radians(15 * k)), zb + 46 + 8 * math.sin(math.radians(15 * k))) for k in range(1, 12)] + [(tx + 12.5, zb + 46), (tx + 12.5, zb + 22)] + q(tx + 20, zb + 27, 270))   # one piece, cut round the pan's foot
 
 
 def stair_wall(o):
@@ -4686,7 +4687,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "chair_cloth": ("#26262a", 0.95), "black_app": ("#1c1d20", 0.16), "glass_dark": ("#17191c", 0.05),
     "ring": ("#1b1c1d", 0.5), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
-    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
+    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e6da86", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored
