@@ -96,7 +96,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - One exposure a time of day for the whole house. Every room's lights are always on, each set by its own room.
 - Every light shows its bulb lit (N345): the living room's spot heads and lamp a lit bulb face with a soft glow in its own colour; the bedrooms' drum shades and the lower landing's glass dome glow from inside; Ideas' paper lamp shades lit. No light level changed.
 - Every room's ceiling light has a lit fitting (N346): the bathroom, the garage and the stores a flush dome; the WC's bulb under its shade; each house bulb and dome a soft glow round it (stronger by evening, faint by day); Look's globe and dome softly lit. No light level changed.
-- HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
+- HD on a real graphics card and the iPhones: soft shadows, windows' daylight; a PC's GTAO. Fast keeps the rest.
 - Windows' daylight (N582, 27 Dec): each window's light lies flat on the wall's inner face, so it reaches the ceiling and leaves no burnt wedge in the recess or dark slant beside it.
 - Beds' covers (N580, 27 Dec): one duvet cloth over the top, sides and foot, turned down at the pillows, and a throw on the same surface (`bedCovers` in `20_4_house_build.js`, read from the model's duvet and throw boxes; every bed drawn that way).
 - Office chairs (N583, 27 Dec): backs and seats in a dark woven cloth (`chair_cloth`), shaded smooth; the walking-figure lamp's limbs one piece each.
@@ -196,7 +196,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 
 **Speed** (`tools/perf_budget.json`, in the checks; `docs/NOTES.md` section 3):
 - The first picture builds few shaders and fetches what it shows first; rooms are warmed before you reach them.
-- A phone and a PC leave out the shade and the glow while moving and bring them back 0.25 s after you stop.
+- **Light holds still (N680-N684, 28 Dec):** nothing is left out or added as you move. No camera glow (bloom); the drawn edge shade always on, a PC's live shade (GTAO) at half strength over it, a phone's off; a lamp's highlight has the lamp's size and stays in its own room (`softLamps`, `01`).
+- **The living room looks the same from the hall as from inside (N685):** its own lights are on in every view, on phones too; its door, window view and sun patches are the same from both sides. A phone holds the eight nearest house lights; the kitchen's first light is the only one casting shadows, wherever you are.
 - How hard the 3D works is one table: `TIERS` and `STEP` at the top of `01_renderer.js`, the live state in `Q`; `?q=pc|phone|low|other` forces a tier (N320).
 - The tier is a first guess from the chip's name; the speed check's verdict is kept for the next visit (an Intel, AMD, Snapdragon X or Apple M that draws HD quickly gets the pc row, N323).
 - Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`; two frames given one time no longer stop it for good, N610).
@@ -220,7 +221,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 ## Your devices (the client, 27 Oct 2026)
 | Who | Device | How the 3D draws there |
 |---|---|---|
-| Emma | iPhone 15 Pro | HD at 2× with the shade, glow and soft shadows; steps down only if slow |
+| Emma | iPhone 15 Pro | HD at 2× with the drawn shade and soft shadows; steps down only if slow |
 | Dave | iPhone 16 | The same |
 | Emma | PC, RTX 5070 (the main way in) | HD on every visit, never stepped down (a browser hiding the card's name is taken as one) |
 | Dave | PC, RTX 3060 | The same |
@@ -245,3 +246,4 @@ Quality is under View → More (HD or Fast). `?perf` shows the speed in a box ab
 - **Pipe box, larder, cat cupboard (N660-N664, 28 Dec):** a clad pipe box across the kitchen's window wall at the ceiling (base). The fridge slot (101) has "Built in, in the larder" (a gloss housing); Under the stairs (104) has Recycling bag bays and Bags, bin and tall cupboard (the council's 50 L white and blue bags, folded size E); the cleaning cupboard has a Cat home choice (slot 190) and an open vent hole low in its kitchen-side wall (`survey_data.WALL_HOLES`, E 26 x 28), framed as an arch in the cat design.
 - **Cat cupboard round 3 (N670-N672, 28 Dec):** the vent hole is now central on the cupboard's kitchen-side wall and starts at the floor (about 26 x 31, E); the Designs card has three cat layouts (stair, tree and ledges, cosy dens), each with a clear lobby inside the way in. Option only; the kitchen's pedal bin stands near the hole (move it in Edit).
 - **Larder and cupboard designs on their own cards (N680, 28 Dec):** the Store's Designs card now shows the fridge and the larder designs, the Cupboard's shows cleaning or the cat layouts (they were only on the Kitchen's card). Taps: Lower > Store (or Cupboard) > Room > Designs.
+- **Cat cupboard, every layout up a level (N681, 28 Dec):** each of the three layouts has a thermostatic wall heater (a low-watt, pet-safe panel with its cable boxed up into the ceiling; E: a real one needs a suitable supply and ventilation), a warm pendant light (a piece; the room's lighting is unchanged), two beds (rimmed or round), a rope, tunnel or sisal cube to play on, and 4 scratching areas (post, boards, carpet strip, sisal mat). Way in and lobby stay clear.

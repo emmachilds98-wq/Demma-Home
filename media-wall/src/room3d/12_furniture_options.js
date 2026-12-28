@@ -373,10 +373,6 @@ function roomEnv() {
   if (ENV.tex) ENV.tex.dispose();
   ENV.tex = t; scene.environment = t; envLevels(S.tod === "day"); dirty();
 }
-const BLOOM = [16, 0.3, 0.3];   // threshold (linear, before exposure), strength, radius
-function bloomLevels(day) {   // only the light sources glow: by evening, above the brightest lit wall; never by day (the walls are brighter)
-  if (AO.b) { const [th, st, rad] = AO.bt || BLOOM; AO.b.enabled = !day && AO.bloom !== false; AO.b.threshold = th; AO.b.strength = st; AO.b.radius = rad; }
-}
 /* N301 (Emma, 27 Nov: "the shading of the way the lights hit in the living room still changes as i walk in there"): with the whole house
    lit (WHOLE) the evening's reflections are the living room's own capture in every room and while moving, made again only when the
    lights change (they swapped to the studio's outside the living room and on each move, then back a second after you stopped) */
@@ -387,6 +383,9 @@ function envSoon() {
   if (started && aoLive()) ENV.t = setTimeout(roomEnv, 1200);
   else if (ENV.studio && scene.environment !== ENV.studio) { scene.environment = ENV.studio; envLevels(S.tod === "day"); }
 }
+/* N684 (28 Dec): by evening the windows' dusk was a strong blue light, a cold cast on the walls beside the lamplit ones. Less of it,
+   and the evening's fill warm, as lamplight off the walls is; the ceilings stay white (Emma, 17 Dec: 20_1's finPatch) */
+const DUSK = { win: 0.4, col: "#8d90ab", fill: "#ffd9b0", k: 0.42 };
 let lastTod = null;   // the time of day applyLight last saw
 function blindsApply() { if (HMATS && HMATS.blind_cloth) HMATS.blind_cloth.visible = !!S.blinds; }   // the client: "pull blinds up ... give ability to close them": rolled up unless pulled down
 function applyLight() {
@@ -432,28 +431,28 @@ function applyLight() {
   if (G.frames) G.frames.position.y = S.site !== "A" && S.plants === "breast" ? 0.3 : 0;                        // up 30 over the 158 plant stand
   if (ideaLed) ideaLed.color.set(day ? "#8a8578" : "#fff1d6");
   curtShut.visible = !!S.curtains; curtOpen.visible = !S.curtains;
-  win.intensity = day ? 70 : 11; win.color.set(day ? "#eef0f2" : "#7d89b8");   // dusk light, not black (a softer, less blue day)
+  win.intensity = day ? 70 : 11 * DUSK.win; win.color.set(day ? "#eef0f2" : DUSK.col);   // dusk light, not black (a softer, less blue day)
   view.material.color.set(day ? "#dfe6ec" : "#1d2535");   // a plain sky (by day the 3D shows the modelled outside instead)
   // bounce light, standing in for the walls' relight, in proportion to what's on (more, so the room reads evenly lit)
   const on = (L.strip * 1.0 + L.uprights * 0.3 + L.bar1 * 0.5 + L.bar2 * 0.5 + L.lamp * 0.35 + L.accent * 0.06 + (L.bias > 0 ? 8 : 0) + (S.lbox ? 4 : 0)) / 100;
   hemi.intensity = day ? 0.3 + (hd ? 0 : 0.25) : 0.04 + on * 0.26 + (hd ? 0 : (L.strip * 0.0075 + L.uprights * 0.0015 + (L.bias > 0 ? 0.08 : 0)));   // less bounce, more shape
   win.visible = hd || day;
-  envLevels(day); bloomLevels(day);
+  envLevels(day);
   if (sun) sun.intensity = sunLux();                                                      // the sun, by day in HD
   envSoon();
   gl.toneMappingExposure = S.view === "house" && R.HOUSE3 ? 0.32 : day ? 0.4 : 0.58;   // the client: "all lighting the same across the house": every room one exposure (the house's rooms had 0.32 by day), the outside a little lower
   const outside = HOUSEV(S.view);                                                    // the built house in daylight
   /* N294 (Emma, 26 Nov: "light and walls change as I walk in"): the living room stood in with the house drawn round it takes the house
-     rooms' fill, so a room looks the same through a doorway as from inside it (its own 36 lights aren't in a house room's set: 09
-     livStand stands in for them) */
+     rooms' fill, so a room looks the same through a doorway as from inside it */
   const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv;
   skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
   const inK = !!ROOMV();                                                                // in a room of the house, light off its pale floor and walls,
-  const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");   // the rooms' fill the living room's tint (it was the sky's blue); the living room's own lights stay upstairs
-  if (inK && !WHOLE) scene.traverse(l => { if (l.isLight && l !== skyFill && l !== sun && !l.userData.houseLight) l.intensity = 0; });   // every light of the living room's, the spots too
+  const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");
+  if (inAny && !day) { skyFill.color.set(DUSK.fill); skyFill.groundColor.set(DUSK.fill); }
+  // the rooms' fill the living room's tint (it was the sky's blue); the living room's own lights stay upstairs
   if (inAny) { hemi.intensity = day ? (hd && WINLIGHTS.length ? 0.38 : 0.5) : 0.2; }   // by day in HD the window lights (less even fill); the sun, the room's light and its windows' kept (a second change of a light, Warmth, put them out)   // every light of the living room's, the spots too
   /* R1: by evening a house room is lit by its own ceiling light (placeRoomLights): the fill and studio down, a warm pool */
-  if (inAny && !day && hd) { hemi.intensity = 0.08; skyFill.intensity = 0.2; }   // N86: an evening in HD lit by its own light (the 0.5 fill washed every wall alike)
+  if (inAny && !day && hd) { hemi.intensity = 0.08; skyFill.intensity = DUSK.k; }   // N86: an evening in HD lit by its own light (the 0.5 fill washed every wall alike)
   houseEnvK(inAny && !day ? (hd ? 0.25 : 0.35) : 1); frameLift(inAny);
   scene.background.set((outside || inLiv && WHOLE) && R.HOUSE3 ?   /* N301: the living room's night sky as the house's */ (day ? "#c6d6e3" : "#1b2233") : "#0d100e");             // and a sky behind it
   if (gl.shadowMap.enabled !== hd) { gl.shadowMap.enabled = hd; MATS.forEach(m => m.needsUpdate = true); sizeRenderer(); if (LIVE && started) precompile(); }

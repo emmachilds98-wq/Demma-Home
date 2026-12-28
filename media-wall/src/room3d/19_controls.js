@@ -101,13 +101,24 @@ function liftBed(on, k = "bed_lift") {   // N450: bedroom 2's leather bed too (b
   P.tw = { a: P.t, to: on ? 1 : 0, t0: performance.now() }; dirty();
   if (GS.actId === "hbed") renderAct();                             // the card follows (where the lid is going)
 }
+/* N685: open, the living room's door is the room's own leaf from both sides, lit as the room is. From the hall you saw the house's leaf over
+   it, dark, till you were in the room. Shut, the hall keeps the house's. Its lever takes a metal of its own, so the room's view doesn't cut it */
+let livLever = null;
+function livDoorPose(P, r) {
+  livLeaf.rotation.y = P.g.rotation.y; const hex = finGet("hall", 6);
+  livLeaf.traverse(m => { if (!m.isMesh || m.material.metalness) return; const c0 = m.material.userData.c0 || (m.material.userData.c0 = m.material.color.clone());
+    if (/^#/.test(hex || "")) m.material.color.set(hex); else m.material.color.copy(c0); });
+  P.g.traverse(m => { if (!m.isMesh) return;
+    if (m.material.userData.hk === "door_leaf") m.visible = Math.abs(r) < 0.01;
+    else if (m.material.userData.hk === "chrome") m.material = livLever || (livLever = reg(new THREE.MeshStandardMaterial({ color: m.material.color, metalness: 0.8, roughness: m.material.roughness }))); });
+}
 function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a door turns into its room (about y); its own parts with it
   t = t ?? P.t; joinOut(P);   // N193: out of the house's join first
   const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
   if (P.axis === "roll") P.g.scale.y = 1 - t * 0.99;                     // N535: a roller screen rolls up into its case from its top
   else if (P.axis === "keep") P.g.scale.y = 1 / (1 - t * 0.99);           // its bar rides up with it, its own size
   else if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
-  if (livLeaf && P === HPARTS["door.living_door"]) livLeaf.rotation.y = P.g.rotation.y;   // the room's own leaf with it
+  if (livLeaf && P === HPARTS["door.living_door"]) livDoorPose(P, r);
   for (const K of P.kids || []) partPose(K, t);
 }
 function liftTick(now) {   // each frame while a part moves (the frame loop, like the cabinet's doors)
