@@ -106,6 +106,36 @@ function buildHouse() {
           lo.add(fkey("z", z0, x0, x1, y0, y1)); hi.add(fkey("z", z1, x0, x1, y0, y1)); } }
       return new Set([...lo].filter(k => hi.has(k))); };
     let SHARED = new Set();
+    /* N672: where one piece's corner lies along another's longer edge (a lintel beside a full-height wall), the two edges are drawn from
+       different corners and miss each other by a hair: the lit end behind shows as a pale dashed line. So a box's edge takes in every
+       corner that lies on it. cornersOf(floor): the corners by the line they're on; splitBox: a box's faces drawn through them */
+    let CORNERS = null;
+    const lineKey = (ax, p, q) => ax + Math.round(p * 1000) + "|" + Math.round(q * 1000);
+    const cornersOf = F => { const L = new Map(), put1 = (k, v) => { (L.get(k) || L.set(k, new Set()).get(k)).add(v); };
+      const at = (x, y, z) => { put1(lineKey("x", y, z), x); put1(lineKey("y", x, z), y); put1(lineKey("z", x, y), z); };
+      for (const [mk, list] of Object.entries(F.boxes)) { if (ROUND[mk] || mk.startsWith("cloth") || mk === "glass" || mk === "contact") continue;
+        for (const [x0, y0, z0, x1, y1, z1] of list) { if (Math.max(x1 - x0, y1 - y0, z1 - z0) < 10) continue;
+          for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) at(x, y, z); } }
+      return L; };
+    const splitBox = (b, lo, hi) => { const I = b.index.array, P = b.attributes.position, N = b.attributes.normal, U = b.attributes.uv, AX = "xyz";
+      const pos = [], nor = [], uv = [], idx = []; let any = false;
+      const c3 = i => [0, 1, 2].map(a => { const v = a ? P.array[i * 3 + a] : -P.array[i * 3]; return Math.abs(v - lo[a] * M) < Math.abs(v - hi[a] * M) ? lo[a] : hi[a]; });
+      for (let t = 0; t < I.length; t += 6) { const q = [I[t], I[t + 1], I[t + 4], I[t + 5]], ring = [];   // BoxGeometry's face: a, b, d · b, c, d
+        for (let e = 0; e < 4; e++) { const i = q[e], j = q[(e + 1) % 4], p = c3(i), r = c3(j), a = [0, 1, 2].find(k => p[k] !== r[k]), [m, n] = [0, 1, 2].filter(k => k !== a);
+          ring.push([p, U.getX(i), U.getY(i)]);
+          const on = [...(CORNERS.get(lineKey(AX[a], p[m], p[n])) || [])].filter(v => v > Math.min(p[a], r[a]) + 0.01 && v < Math.max(p[a], r[a]) - 0.01);
+          if (on.length) any = true;
+          for (const v of on.sort((x, y) => (r[a] - p[a]) * (x - y))) { const k = (v - p[a]) / (r[a] - p[a]), w = p.slice(); w[a] = v;
+            ring.push([w, U.getX(i) + (U.getX(j) - U.getX(i)) * k, U.getY(i) + (U.getY(j) - U.getY(i)) * k]); } }
+        const o = pos.length / 3, corner = ([p, u, v]) => { pos.push(-p[0] * M, p[1] * M, p[2] * M); nor.push(N.getX(q[0]), N.getY(q[0]), N.getZ(q[0])); uv.push(u, v); };
+        ring.forEach(corner);
+        if (ring.length === 4) { idx.push(o, o + 1, o + 3, o + 1, o + 2, o + 3); continue; }
+        const far = ring.find(([p]) => p.filter((v, a) => v !== ring[0][0][a]).length === 2 && p.every((v, a) => v === lo[a] || v === hi[a]));   // the corner across
+        corner([ring[0][0].map((v, a) => (v + far[0][a]) / 2), (ring[0][1] + far[1]) / 2, (ring[0][2] + far[2]) / 2]);   // the fan's middle
+        for (let e = 0; e < ring.length; e++) idx.push(o + ring.length, o + e, o + (e + 1) % ring.length); }
+      if (!any) return b;
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); b.dispose(); return g; };
     const houseBox = (mk, x0, y0, z0, x1, y1, z1) => {
       const w = x1 - x0, h = y1 - y0, d = z1 - z0, r = SMALL && !GOOD_PHONE ? 0 : ROUND[mk] ?? (mk.startsWith("cloth") ? 1.5 : 0), c = v3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
       if (!r) {   // from its exact corners, so two pieces that meet share their edge to the bit (a centre ± half missed by a hair: hairline cracks on the walls)
@@ -117,7 +147,7 @@ function buildHouse() {
           if (keys.some(k => SHARED.has(k))) { const I = b.index.array, keep = [];
             b.groups.forEach((gp, f) => { if (!SHARED.has(keys[f])) for (let j = gp.start; j < gp.start + gp.count; j++) keep.push(I[j]); });
             b.setIndex(keep); b.clearGroups(); } }
-        return b; }
+        return CORNERS && mk !== "glass" && mk !== "contact" && Math.max(w, h, d) > 10 && Math.min(w, h, d) > 0 ? splitBox(b, [x0, y0, z0], [x1, y1, z1]) : b; }
       if (CLOTH[mk] && !LOWD) return clothBox(mk, x0, y0, z0, x1, y1, z1, r);
       /* N27: the rounding as fine as it shows: under 0.8 cm one bevel an edge (bevelBox, 44 triangles), under 2 cm two steps (108);
          the big curves as they were */
@@ -235,7 +265,7 @@ function buildHouse() {
       if (cur) { for (const c of [...cur.children]) { if (c.userData.hlabel) continue; cur.remove(c); c.traverse(o => o.geometry && o.geometry.dispose()); } }
       else { cur = HFLOOR[fk] = new THREE.Group(); houseG.add(cur); }
       const fresh = !cur.userData.built; cur.userData.built = true;
-      SHARED = sharedFaces(F); const covers = bedCovers(F.boxes);
+      SHARED = sharedFaces(F); CORNERS = cornersOf(F); const covers = bedCovers(F.boxes);
       /* V2.15 (FINISHES F5): each room's ceiling light (its item "light.<room>") its own group, so a fitting chosen in the tray can stand in for it */
       const tg = F.tags || [], lid = t => (t != null && t >= 0 && typeof tg[t] === "string" && tg[t].startsWith("light.")) ? tg[t].slice(6) : null, LG = {};
       const lgOf = r => LG[r] || (LG[r] = (() => { const g = new THREE.Group(); g.userData.finLight = r; cur.add(g); FIN_PEND[r] = g; return g; })());
@@ -244,7 +274,7 @@ function buildHouse() {
       for (const [mk, list] of Object.entries(F.boxes)) { const bt = (F.bt || {})[mk] || [];
         list.forEach((q, i) => { if (covers.skip.has(q)) return; const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1)); }); }
       for (const [mk, q] of covers.geos) add(cur, mk, q);
-      SHARED = new Set();
+      SHARED = new Set(); CORNERS = null;
       const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 0.7 }, SMOOTH = { tapestry: 1 };
       // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
       const prismGeo = P => {                         // a profile extruded: along x the profile is (z, y), along z it is (x, y)
