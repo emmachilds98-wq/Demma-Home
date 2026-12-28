@@ -47,7 +47,6 @@ ROWS = [
     ("master_radiator", "master", "The master's radiator's width", "end to end, or none", lambda: round(D.RADIATORS["master"]["x"][1] - D.RADIATORS["master"]["x"][0], 1), ("length", ("RADIATORS", "master", "x"))),   # N272: E, where too
     ("bed2_radiator", "bed2", "Bedroom 2's radiator's width", "end to end, or none", lambda: round(D.RADIATORS["bed2"]["x"][1] - D.RADIATORS["bed2"]["x"][0], 1), ("length", ("RADIATORS", "bed2", "x"))),   # N272: E, where too
     ("airing_radiator", "airing", "The boiler cupboard radiator's width", "end to end, or none", lambda: round(D.RADIATORS["airing"]["z"][1] - D.RADIATORS["airing"]["z"][0], 1), ("length", ("RADIATORS", "airing", "z"))),   # N272: E, where too
-    ("wc_radiator", "wc", "The WC radiator's width", "end to end, or none", lambda: round(D.RADIATORS["wc"]["z"][1] - D.RADIATORS["wc"]["z"][0], 1), ("length", ("RADIATORS", "wc", "z"))),   # N272: E, where too
     ("bathroom_radiator", "bathroom", "The radiator's width", "end to end, or none", lambda: round(D.RADIATORS["bathroom"]["x"][1] - D.RADIATORS["bathroom"]["x"][0], 1), ("length", ("RADIATORS", "bathroom", "x"))),   # N272: E, where too
     ("master_bedside", "master", "A bedside's width", "across its top", lambda: round(D.MASTER["bedsides"][0][1] - D.MASTER["bedsides"][0][0], 1), None),
     ("master_front", "master", "Wardrobes' front to the front wall", "along the carpet", _master_front, None),
