@@ -157,6 +157,11 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   shaders); only for a material whose two passes blend the same in either order (black shade). A merged copy that a part must leave
   while it moves: empty its span (degenerate triangles, `addUpdateRange`) and show the part's own meshes, as `joinOut`; map a tap's
   `faceIndex * 3` back through the spans (`joinSrc`). Hidden insides (a shut cabinet) are free draws: hang the visibility on the doors' anims.
+- **Plain pieces in one draw (N424, `20_3` `plainMat`):** in `joinBuild`, house materials alike but for colour, roughness, metalness and
+  reflection share one material that reads those from each corner; the span keeps each piece's own material (taps, doors, Look), and
+  `plainSync` copies a change before the next draw. A material with its own shader, glow or see-through stays apart, as must any that a
+  switch hides by `material.visible` (add its key to `PLAIN_NOT`). A new house piece in a plain colour costs no draw. Comparing pictures:
+  wait for the photos first (up to 5 minutes on software graphics), or wood shows flat and looks like a fault.
 - **Pieces that move, at rest (V3.77, N153):** `13_edit_room.js` `restMerge(g, live, skip)` copies a piece's parts (its own meshes and
   its moving groups at rest) into one mesh a material and shows it while every part is at rest; the moving groups show only while one
   moves (the sofa bed's `RS`, the chaise's lid). A part's anim must call the switch (`sync()`), or it moves hidden. Nested groups that
