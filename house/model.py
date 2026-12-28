@@ -4433,7 +4433,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored
     "screen": ("#0d0f12", 0.15), "pc_white": ("#eeeeec", 0.3), "pc_glow": ("#dfe6ff", 0.2),   # a note mid-line had left these three out of the list: grey and matt since
     "pegboard": ("#f4f4f2", 0.6), "ivy": ("#2f5a2b", 0.8), "blind": ("#4a4d52", 0.9), "blind_cloth": ("#4a4d52", 0.9), "books": ("#8a3b2e", 0.8), "jar": ("#d9a441", 0.4), "pot": ("#e8e3d8", 0.5),
-    "carpet_grey": ("#6f6f73", 1.0), "stair_dn": ("#6f6f73", 1.0), "carpet_loop": ("#7a766d", 1.0),   # N620: the landing's looped carpet; N621: the flight down's treads (its look is a choice)
+    "carpet_grey": ("#6f6f73", 1.0), "stair_dn": ("#7a766d", 1.0), "carpet_loop": ("#7a766d", 1.0),   # N620: the landing's looped carpet; N621: the flight down's treads (its look is a choice)
     "red_gloss": ("#c8201e", 0.15), "red_back": ("#9d1714", 0.4), "cat": ("#bdbcb8", 1.0), "sisal": ("#cdb88f", 0.9),
     # N276: the shops' woven and painted pieces in textured finishes (rattan: the hessian photo's weave; pnt_*: painted timber, joinery's grain tinted)
     "btl_brown": ("#4a2a12", 0.12), "btl_green": ("#2e5a30", 0.12), "btl_amber": ("#b8741f", 0.12),   # N481: the beer bottles' glass

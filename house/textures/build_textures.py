@@ -444,7 +444,7 @@ def carpet_loop():
     t = np.random.default_rng(7).random((97, 101))[ri % 97, li % 101]
     big = np.kron(np.random.default_rng(9).random((8, 8)), np.ones((px // 8, px // 8)))
     big = (big + np.roll(big, 17, 0) + np.roll(big, 17, 1)) / 3   # a slow light and dark across it, as the photo's
-    light = np.array([172, 160, 142], np.float32); dark = np.array([84, 78, 68], np.float32)
+    light = np.array([206, 208, 214], np.float32); dark = np.array([116, 117, 125], np.float32)   # the neutral grey of the photo's lit side
     k = np.clip(0.18 + 0.7 * t * (0.7 + 0.3 * big) + 0.25 * (hh - 0.5), 0, 1)
     col = (dark + (light - dark) * k[..., None]) * (0.55 + 0.45 * hh)[..., None]   # the dips between loops dark
     h = hh * 0.6 + t * 0.15

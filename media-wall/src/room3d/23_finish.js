@@ -878,10 +878,10 @@ const finPlanFloor = room => ((((R.HOUSE3 || {}).plan_finishes || {}).rooms || {
 const finLaid = room => ((((R.HOUSE3 || {}).finish_areas || {})[room]) || {}).fk || null;
 const finFloorName = k => (FIN_FLOORS.find(([q]) => q === k) || [0, FIN_AS[k] || k || "As it is"])[1];
 /* N621, N622: each flight's treads, a choice on the landing's card: slot 135 the flight up from the living room (oak as built), 136 the one down to the kitchen
-   (grey carpet as built); the maps are swapped on the flight's own material, each at its own metres a repeat, the geometry untouched */
+   (the looped carpet since N621); the maps are swapped on the flight's own material, each at its own metres a repeat, the geometry untouched */
 const STAIR_OPTS = { 135: [["oak", "Oak (as now)"], ["carpet_loop", "Looped carpet"], ["carpet_grey", "Grey carpet"], ["pine_old", "Original pine, restored"]],
-  136: [["carpet_grey", "Grey carpet (as now)"], ["carpet_loop", "Looped carpet"], ["pine_old", "Original pine, restored"], ["oak", "Oak, as the stairs up"]] };
-const STAIR_ASIS = { 135: "oak", 136: "carpet_grey" };
+  136: [["carpet_loop", "Looped carpet (as now)"], ["carpet_grey", "Grey carpet"], ["pine_old", "Original pine, restored"], ["oak", "Oak, as the stairs up"]] };
+const STAIR_ASIS = { 135: "oak", 136: "carpet_loop" };
 function stairSwap(m, k, size0) {   // m: the flight's material; k: the finish; size0: the metres its geometry's uv counts a repeat
   if (!m) return;
   const o = m.userData.st0 || (m.userData.st0 = { c: m.color.getHex(), map: m.map, nor: m.normalMap, rgh: m.roughnessMap, r: m.roughness, ns: m.normalScale.x });
