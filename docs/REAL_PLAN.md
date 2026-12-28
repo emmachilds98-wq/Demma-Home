@@ -746,3 +746,9 @@ For the next team. Same rules as section 99: options only on each room's Designs
 | N744 | Bedroom 3 (office) | **Corner display tower and a slim printer cupboard**: lit shelves for her knick-knacks; a closed cupboard for paper and cables | office_low place 36 × 30 × 108 for the tower; under-window cupboard only if the radiator (x 323 to 408, y 15 to 65) allows, else none | same | Planned |
 | N745 | Living room | **Window seat with storage** under the living window, only as an option beside the finished media wall: games, throws, toys | window x 73 to 308 (235 wide), sill 88, back wall; seat 150 to 230 wide × 35 deep × 45 high (E: the sofa and the radiator decide the width) | same | Planned |
 | N746 | Every room above | **Seen from standing height** at PC and phone size, before and after pictures in the project files; counts in `STATE.md` | project files | N740 to N745 | Planned |
+
+## 101. A space-saving kitchen door (28 Dec 2026)
+Emma (28 Dec): "Give the kitchen an acceptable door given the small amount of space, use various space saving options to avoid clunky doors everywhere". Her doorway (80.4 wide, V6.85) and her switch stay; the empty frame stays the plan. Options only, on the kitchen's Designs card.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **Kitchen door options**: a bifold folding back against the bar's end, a concertina that stacks in the frame, a pocket door into the stair wall (her switch moved to the bar side of the frame); each opens as you walk up or tap it. A hinged door either way and a slider on either face don't fit (the bar, the switch, the WC door, the stairs' foot): said on the card | `model.py`, `22_kitopts.js`, `19_controls.js` | N710 | Claimed (`claude/project-thread-ttmgtv`) |
