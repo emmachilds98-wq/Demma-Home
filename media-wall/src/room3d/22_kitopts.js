@@ -31,7 +31,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
   190: { name: "The cupboard", plan: "now", c: [   // N643: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
-    ["cat", "Cat home", "For two cats: climbing shelves 28 deep, 40 apart, a sisal tree, scratchers, a hideaway, beds, a tray each, a framed way in (E)",
+    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
       "#a98a5c", [300, 650], ["kopt.cat.home"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],

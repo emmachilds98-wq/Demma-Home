@@ -262,15 +262,23 @@ LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0)
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
 WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=258.0, b=284.0, y=(3.0, 31.0),
                    src="client (28 Dec 2026: an open vent, big enough to climb through; photo of 28 Dec: low in the wall, just above the skirting, a little way along from the door) + E (26 x 28)")]
-# N643 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... climbing shelves, tree,
-# scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235 high, its door on the kitchen
-# side, the open vent hole in its north wall at x 258 to 284, 3 to 31 up, N644). From common cat-shelf guidance (E, to check against
-# a supplier before building): shelves 28 deep (at least 25 to 30), steps 35 to 45 apart (40 here), a perch under the ceiling with a
-# cat's height and more clear (33), a scratching post at least 75 to 80 tall and stable (85 on a 40 base), a litter tray each (2 cats:
-# two, 40 x 30 here, small: a bigger one outside if they want it, apart, away from the bowls), the bowls apart from the trays, the way in clear (x 250 to 290 kept free by the
-# vent), an open vent for air, a warm strip under the top perch, never a new light (the same light in every room)
-CAT_HOME = dict(shelf_d=28.0, steps=(52.0, 92.0, 132.0, 172.0), perch=200.0, post_h=85.0, trays=((248.0, 288.0, 30.0, 60.0), (196.0, 236.0, 30.0, 60.0)),
-                src="client (28 Dec 2026: a cat home for 2 cats) + E (common cat-shelf guidance; sizes made to fit)")
+# N643 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... a good sensory chill out
+# area, climbing shelves, tree, scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235
+# high, its door on the kitchen side with a grille high up, the open vent hole in its north wall, N644). Sources (read 28 Dec 2026):
+#  - CatsPlay, "Cat Wall Shelves: How to Plan, Choose & Install a Full System" (catsplay.com, 13 Apr 2026): 12 to 18 in (30 to 45 cm) between
+#    surfaces; no dead ends, two ways on and off every route in a multi-cat home; 18 in (45 cm) deep lounging perches with 10 in (25 cm)
+#    transit shelves; mixed textures (solid wood, sisal, carpet); brackets into studs; solid wood at least 3/4 in (19 mm); systems rated
+#    50 lb (23 kg) or more because a landing cat's lever load is far more than its weight
+#  - Toronto Humane Society, "Vertical Space for Cats" (3 Jul 2026): heights comfort cats; a lookout to watch from, a retreat to step away to
+#  - Toronto Humane Society, "Sensory Enrichment Tips for Feline Friends" (16 Feb 2024): sight (prey-like toys, rotated), sound (bells,
+#    water), touch (sisal, carpet, soft beds), smell (cat grass, catnip), play (feather wands)
+#  - Catster, "Best Tall Cat Scratching Posts" (2026): the popular posts are 32 to 34 in (about 80 to 85 cm) so a cat can stretch right out,
+#    on a larger base for stability
+# E (ours): 38 between steps; transit 25 deep, lounges 40 deep (the cupboard is 60 across); the post 85 on a 30 base; the room kept for
+# climbing, scratching and rest (the client's cupboard is about 1.0 x 0.6 m, so no litter and no food in it, they are kept elsewhere)
+CAT_HOME = dict(transit_d=25.0, lounge_d=40.0, post_h=85.0,
+                steps=((38.0, 196.0, 232.0, 25.0), (76.0, 232.0, 268.0, 25.0), (114.0, 196.0, 240.0, 40.0), (152.0, 240.0, 276.0, 25.0), (190.0, 232.0, 288.0, 40.0)),
+                src="client (28 Dec 2026: a cat home for 2 cats, sensory) + CatsPlay and Toronto Humane Society cat-shelf and enrichment guidance, Catster scratching-post sizes (read 28 Dec 2026) + E (made to fit)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
