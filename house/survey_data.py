@@ -279,7 +279,7 @@ WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=25
 CAT_HOME = dict(transit_d=25.0, lounge_d=40.0, post_h=85.0,
                 steps=((38.0, 196.0, 232.0, 25.0), (76.0, 232.0, 268.0, 25.0), (114.0, 196.0, 240.0, 40.0), (152.0, 240.0, 276.0, 25.0), (190.0, 232.0, 288.0, 40.0)),
                 src="client (28 Dec 2026: a cat home for 2 cats, sensory) + CatsPlay and Toronto Humane Society cat-shelf and enrichment guidance, Catster scratching-post sizes (read 28 Dec 2026) + E (made to fit)")
-CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
+CHALK_DOORS = []   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF; N651: the boiler cupboard's too
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
 # back); the stores either side are the bin cupboards (white doors into the porch). Bins (E): a 240 L wheelie bin 58 × 74 × 107 (EN 840),
@@ -613,6 +613,7 @@ STORE_TO_STAIRS = True
 # the client (a picture from inside the WC): "door opens into the bathroom towards the outside wall": hinged at its outside-wall end (b)
 DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
              "store_w": dict(hinge="a", side=-1),
+             "airing_door": dict(hinge="a", side=1),   # N651 (28 Dec): the boiler cupboard's door swings out onto the landing, down to the floor
              # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
              # their chalkboard doors on hinges (photo_kitchen_cubby_doors_25oct: the store's lever on its left, so hinged on the right and
              # in; the cupboard's knob by the corner, hinged at its far end and out into the nook, clear of the store's)
@@ -860,7 +861,7 @@ RADIATORS = dict(master=dict(axis="x", x=(62.5, 182.5), y=(10.0, 70.0)),     # 1
                  # 27 Nov 2026, the client: "no top floor radiator at the top of the stairs either. there is one like this in the top floor
                  # boiler towel cupboard at the bottom back of the cupboard": the landing's out, a low panel on the cupboard's back wall
                  airing=dict(axis="z", z=(70.0, 130.0), y=(10.0, 60.0)),
-                 wc=dict(axis="z", z=(-245.0, -205.0), y=(15.0, 55.0)),       # N447: under the shelf past the basin (the door now swings along the outside wall)
+                 # N653 (28 Dec 2026, the client: "take rad out of downstairs bathroom"): the WC's radiator (N447) is out
                  # 16 Dec 2026, the client (N401): "my bathroom radiator is a larger black radiator raised about 10cm off the ground and
                  # is roughly 1.2m tall maybe"; 17 Dec: "mine have horizontal bars": a tall black radiator, horizontal bars, 120 high (width E);
                  # N490 (asked 16 Dec; her photos 24 Dec): "raise the bathroom radiator ... and make it come to just below height as the mirror":
