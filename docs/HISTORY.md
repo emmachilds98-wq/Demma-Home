@@ -202,3 +202,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.84** (28 Dec 2026): Lights and lamps hold still as you move and look the same from the hall as from inside; softer reflections (N680-N685, N691)
 - **V6.85** (28 Dec 2026): Your wider kitchen door and its switch, the guitars, the WC toilet and mat are now in the version the site opens with
 - **V6.86** (28 Dec 2026): The pavement is dark grey tarmac, as in your street
+- **V6.87** (28 Dec 2026): Walking from the hall no longer stutters where it sees the garden through the living room
