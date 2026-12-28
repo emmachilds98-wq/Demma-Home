@@ -659,3 +659,15 @@ Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, tria
 | N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Done in N653. the dark wedge under the window is the baked light and shade (diagonal sun shadow), not a paint box; no paint piece overlaps there |
 | N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Done: open pleats were 8.3 deep against 4 cm of clearance; now 20% deeper at most (3.8), so none at any position |
 | N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Done: every switch now 123 up, above the shaker panelling rail (120) |
+
+## 97. Light that holds still and falls naturally (28 Dec 2026)
+Emma, 28 Dec: "make lighting and reflections of light feel more natural, lighting, lamps and more should not adjust and change in my vision
+as i move around". Measured first: the same spots of each room pictured from one eye turned, tilted and moved. With the whole house lit (N299)
+the lamps themselves hold; what moved is below. No furniture, no light added or taken away, the same warm level.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N680 | **No camera glow.** The bloom pass spread what was brightest on screen over the rest: the kitchen's dark splashback and walls went brown and back as a ceiling light entered or left the view (a third of the picture by more than 6 levels of 255 on a tilt; none without it). Out, live and in saved pictures; every bulb, lamp and LED keeps its own glow (N345, N346, N348) | `01_renderer.js`, `12_furniture_options.js`, `17_render_loop.js`, `18_caption_hd.js` | | Claimed |
+| N681 | **Lamp reflections as a lamp's, not a point's.** Each lamp was a point with no size, so TVs, worktops and the splashback held a hard bright disc that slid as you walked; and with no shadows a lamp shone in the next room's gloss through the wall. A highlight now takes the lamp's size (wider, softer, dimmer) and stays in the lamp's own room | `01_renderer.js` (`softLamps`) | | Claimed |
+| N682 | **The soft shade steady.** A phone dropped it as you moved and put it back a quarter second after you stopped: a phone now keeps the drawn edge shade always. On a PC the live shade shifts at edges as you turn: about half as strong, over the drawn edge shade, which no longer goes | `01_renderer.js`, `20_3_house_shade.js` | N680 | Claimed |
+| N683 | **The kitchen's battens light the ceiling evenly.** Their light sat 12 cm under the ceiling: a burnt white spot in the middle of each. Lower, so the ceiling is lit softly along them; the same light in the room | `09_house_views.js` | | Claimed |
