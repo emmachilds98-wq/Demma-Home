@@ -325,14 +325,14 @@
   "licence": "ours"
  },
  "carpet_loop": {
-  "asset": "made by build_textures.carpet_loop (drawn)",
-  "size": 0.2,
+  "asset": "made by build_textures.carpet_loop (Emma's photo)",
+  "size": 0.32,
   "url": "",
   "licence": "ours"
  },
  "stair_dn": {
-  "asset": "made by build_textures.carpet_loop (drawn)",
-  "size": 0.2,
+  "asset": "made by build_textures.carpet_loop (Emma's photo)",
+  "size": 0.32,
   "url": "",
   "licence": "ours",
   "like": "carpet_loop"

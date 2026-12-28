@@ -12,7 +12,8 @@ sys.path.insert(0, str(ROOT / "media-wall/src")); sys.path.insert(0, str(ROOT / 
 import pw, localcdn, storage_ideas  # noqa: E402
 IDEAS_BED2 = sum(len(i["parts"]) for i in storage_ideas.for_3d() if i["room"] == "bed2")   # N233: bedroom 2's storage ideas' pieces (STORE)
 
-ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]; HITCH = "--hitch" in sys.argv   # N177: --hitch runs only the hitch walk (its own CI job: the site job is near its 40 min)
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]; HITCH = next((a for a in sys.argv if a.startswith("--hitch")), "")   # N654: --hitch=speed only the budget, --hitch=walk only the walk (a machine each)
+# N177: --hitch runs only the hitch walk (its own CI job: the site job is near its 40 min)
 FEATURES = "--features" in sys.argv   # N257: --features runs only the customisation scenarios (features()), on the phone: its own CI job
 SITE = pathlib.Path(ARGS[0] if ARGS else ROOT / "_site").resolve()
 SHOTS = ROOT / "_shots"
@@ -863,7 +864,7 @@ def main():
                 if errs: fails.append(f"{w}: errors: {errs[:4]}")
                 ctx.close()
         else:
-            for name, w, h, phone, gpu in HD_PATHS:                    # the budget on the client's devices' paths, HD from the start; V4.27 (N188): in the hitch job (the site job was at its 40 min)
+            for name, w, h, phone, gpu in HD_PATHS if HITCH != "--hitch=walk" else ():                    # the budget on the client's devices' paths, HD from the start; V4.27 (N188): in the hitch job (the site job was at its 40 min)
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=phone, has_touch=phone, service_workers="block")
                 ctx.add_init_script(PERF_INIT % (json.dumps(gpu), "true")); pg = ctx.new_page(); pg.set_default_timeout(600000); localcdn.route(pg); errs = []
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
@@ -872,22 +873,23 @@ def main():
                 if perf[name]["quality"] != "hd": fails.append(f"{name}: drawn in {perf[name]['quality']}, not HD")
                 if errs: fails.append(f"{name}: errors: {errs[:4]}")
                 ctx.close()
-            ctx = b.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, service_workers="block")   # N177: the hitch walk
-            ctx.add_init_script(PERF_INIT % (json.dumps(HD_PATHS[1][4]), "true") + HITCH_INIT); pg = ctx.new_page(); pg.set_default_timeout(900000); localcdn.route(pg); errs = []
-            pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
-            pg.goto(base + "index.html?hd&pool"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast); N302: ?pool, every light on (WHOLE) walked in software graphics outran the job's 40 minutes
-            pg.evaluate(HITCH_WARM); hw = pg.evaluate(HITCH_WALK)
-            perf.setdefault("rtx", {})["hitches"] = hw["hitches"]; fails += over_budget("rtx", perf["rtx"])
-            if hw["seen"][-1:] != ["hall"] or "kitchen" not in hw["seen"] or "landing" not in hw["seen"]: fails.append(f"rtx: the hitch walk went {hw['seen']} (legs {hw['legs']})")
-            if hw["hitches"]: print("hitches: " + "; ".join(hw["what"][:6]))
-            if errs: fails.append(f"rtx hitch walk: errors: {errs[:4]}")
-            ctx.close()
+            if HITCH != "--hitch=speed":
+                ctx = b.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1, service_workers="block")   # N177: the hitch walk
+                ctx.add_init_script(PERF_INIT % (json.dumps(HD_PATHS[1][4]), "true") + HITCH_INIT); pg = ctx.new_page(); pg.set_default_timeout(900000); localcdn.route(pg); errs = []
+                pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
+                pg.goto(base + "index.html?hd&pool"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast); N302: ?pool, every light on (WHOLE) walked in software graphics outran the job's 40 minutes
+                pg.evaluate(HITCH_WARM); hw = pg.evaluate(HITCH_WALK)
+                perf.setdefault("rtx", {})["hitches"] = hw["hitches"]; fails += over_budget("rtx", perf["rtx"])
+                if hw["seen"][-1:] != ["hall"] or "kitchen" not in hw["seen"] or "landing" not in hw["seen"]: fails.append(f"rtx: the hitch walk went {hw['seen']} (legs {hw['legs']})")
+                if hw["hitches"]: print("hitches: " + "; ".join(hw["what"][:6]))
+                if errs: fails.append(f"rtx hitch walk: errors: {errs[:4]}")
+                ctx.close()
         b.close()
     if not FEATURES: (SHOTS / ("perf-hitch.json" if HITCH else "perf.json")).write_text(json.dumps(perf, indent=1))
     httpd.shutdown()
     for f in fails: print("FAIL ", f)
-    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") for k, v in perf.items())
-    if HITCH: print(speed); print(f"hitch check: a walk on the PC path (hall, kitchen, living room, landing and back), {perf['rtx']['hitches']} hitches, the speed budget on the iPhone's and the RTX's paths, {len(fails)} failed"); return 1 if fails else 0
+    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") for k, v in perf.items() if "first_visit_mb" in v)
+    if HITCH: print(speed); print(f"hitch check: a walk on the PC path (hall, kitchen, living room, landing and back), {perf['rtx'].get('hitches', 'not walked,')} hitches, the speed budget on the iPhone's and the RTX's paths, {len(fails)} failed"); return 1 if fails else 0
     if FEATURES: print(f"features check: the customisation on the phone (a size from a tap, swaps, adds, wall and woodwork colours, looks and their links, shops, storage, Ideas, a window, a door, the kitchen, the WC, schemes), {len(fails)} failed"); return 1 if fails else 0
     print(speed)
     print(f"site check: the front door at 393 and 1920, opens on the house, its {photos} photo sets after, every control named (shut panels, a card, Edit's list too), Esc one layer a press, Tab the top row then the 3D, Measure keeps a number, a wall's colour in three rooms, the figure dropped in, a double-tap there, through every door both ways, a walk into the living room and up its stairs, Back from a room to the house, down to the lower floor and back, the speed budget on the phone's and the PC's Fast paths, {len(fails)} failed; screenshots in _shots/")

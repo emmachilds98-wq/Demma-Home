@@ -211,7 +211,7 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   redraw (`gl.shadowMap.render`, wrapped) turns them back on first: three makes the camera's list before the shadows, so they still cast.
   The check: before/after screenshots at fixed eyes must match once settled (a piece first drawn takes a frame or two to match).
   The landing's stop pushed the site job past its 40 minutes, so the HD paths' speed budget (iPhone, RTX) moved to the hitch job
-  (`check_site.py --hitch`, `_shots/perf-hitch.json`); the site job keeps the phone's and the PC's Fast paths.
+  (`check_site.py --hitch`, in CI two jobs: `hitch-speed` and `hitch-walk`, N654; `_shots/perf-hitch.json`); the site job keeps the phone's and the PC's Fast paths.
 
 - **three.js 0.187 (V4.29, N192):** `PCFSoftShadowMap` is gone (PCF with each light's `shadow.radius`); `RoomEnvironment` lights its
   room at 900 where 0.160 used 5 without a renderer (`studioRoom` in `09` sets 5 and its lamps plain); the sky draws its own clouds and
@@ -648,3 +648,5 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - Two surfaces of one paint in two shades on a computer only: check `ownLights` (`|own` in the material's program key) before the bake. The house's pieces leave out the living room's lights; a piece that carries on that room's wall must take them (N611).
 - To look at a mirror in a slow test browser, call `R3D._dbg.mirrorStep()` until it answers false (six faces), then draw: its own steps wait for idle frames and may not come for a minute (N630).
 - GTAO's denoiser works in metres: `depthPhi: 2` blurred across two metres of depth, so a piece's lit front paled the wall behind it (N633: 0.06). Judge the shade at `device_scale_factor=2`: at 1 the test browser draws it four times coarser than a real screen.
+- A diagonal line across a plain wall is one box face whose two triangles were told apart (N653: by the room under each one's middle). Raycast it in the page and read the two faces' `uv1` before looking for overlapping paint. Judge baked light only with a bake at the workflow's size and samples: a quick 32-sample one shows smudges that aren't on the site.
+- `photos_mb` counts the baked maps too (about 0.5 MB), which only the workflow adds: `python3 house/bake.py _site --put DIR` then `checks.py --only sizes` before pushing a new photo.
