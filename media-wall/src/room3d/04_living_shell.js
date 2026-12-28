@@ -55,7 +55,7 @@ function flushCubes(parent) {
   for (const b of BUCKET.values()) { const me = shadow(new THREE.Mesh(mergeGeometries(b.geos), b.mat), b.cast); me.name = "livFixed"; parent.add(me); }
   BUCKET.clear();
 }
-let rugMesh, curtCloth, coffeeG, floorMat, shelfMat, coffeePlain = null;   // the decor to try (S.decor), made here (N203: a let lives in the part that sets it)
+let stairOak = null, rugMesh, curtCloth, coffeeG, floorMat, shelfMat, coffeePlain = null;   // the decor to try (S.decor), made here (N203: a let lives in the part that sets it)
 let garden3d = null;   // the back garden as ground, in the views from above
 let livLeaf = null;   // the living room door's leaf (turned with the house's door.living_door)
 let winGlass, view, ledMat, ceilGlow, ceilMat, lboxFace, laserDots, runLed, curtOpen, curtShut, plantBG = null;
@@ -293,7 +293,7 @@ function buildStairs() {
   const z0 = FL.z0, zl = FL.zl, zl1 = FL.zl1, top = n * r;
   const noClip = m => { m.clippingPlanes = []; return m; };
   const body = noClip(paintMat(lum("#2d5a46") / BASE_L, true, false, "w:stairs").clone()); paintMats.set("stairbody", reg(body));
-  const oak = noClip(reg(new THREE.MeshStandardMaterial({ color: "#b07a46", map: OAK_TEX, roughness: 0.55 })));
+  const oak = stairOak = noClip(reg(new THREE.MeshStandardMaterial({ color: "#b07a46", map: OAK_TEX, roughness: 0.55 })));   // N622: its finish is a choice (stairFinApply)
   const str = noClip(reg(new THREE.MeshStandardMaterial({ color: (R.BANISTER || {}).col ? R.BANISTER.col[0] : "#ece9e2", roughness: 0.45 })));   // the string painted white, as in your photo
   const g = new THREE.Group(); g.name = "stairs"; shell.add(g);
   const solid = (pts, xa, xb, mat) => {     // a profile in (z, y), run across x from xa to xb
