@@ -335,6 +335,14 @@ def window(o, side, x0, x1, y0, y1, design, face, ours=False, glass="glass", lea
         for i in range(1, n):
             xm = x0 + w * i / n; fb(xm - 3, y0, xm + 3, y1)
         yt = y0 + h * 0.78; fb(x0, yt - 2.5, x1, yt + 2.5)
+        if side == "s":                      # N677: the front windows' white Georgian bars (her street picture): a bar down each section's middle, two across its main light, one down each top light; slim, on the glass plane
+            for i in range(n):
+                xa, xb = x0 + w * i / n, x0 + w * (i + 1) / n; xc = (xa + xb) / 2
+                o.box(W, xc - 1.1, yt + 2.5, zg - 1.0, xc + 1.1, y1 - fr, zg + 1.0)
+                o.box(W, xc - 1.1, y0 + fr, zg - 1.0, xc + 1.1, yt - 2.5, zg + 1.0)
+                for k in (1, 2):
+                    yb = y0 + fr + (yt - 2.5 - y0 - fr) * k / 3
+                    o.box(W, xa + 3, yb - 1.1, zg - 1.0, xb - 3, yb + 1.1, zg + 1.0)
         # a handle on each opening sash, inside, at its latch edge by the mullion, pointing down (shut): the side sashes open,
         # the middle of three is fixed (the photos' windows; E: a standard uPVC espagnolette handle, 3 × 12 plate, 11 lever)
         hy_ = (y0 + fr + yt - 2.5) / 2; zf = zi; out = -s
@@ -1188,7 +1196,7 @@ def _house_shell(o, span, gcol, var=None):
         if op["design"] == "garage":
             o.box(gcol, xa, ya, pz, xb, yb, pz + s * 2)
             for k_ in range(1, 8):
-                yy = ya + (yb - ya) * k_ / 8; o.box("rib", xa, yy - 0.6, pz + s * 2, xb, yy + 0.6, pz + s * 2.6)
+                yy = ya + (yb - ya) * k_ / 8; o.box("rib", xa, yy - 1.0, pz + s * 2, xb, yy + 1.0, pz + s * 3.2)   # N677: ribs you can see
         elif op["design"] == "porch":                     # the open porch as ours: dark inside, the door set back, a step
             dr = D.LEVELS["drive"]
             o.box("porch_in", xa, ya, pz, xb, min(yb, D.PORCH["surround"]["head"]), pz + s * 0.6)   # to the frieze
@@ -2031,6 +2039,23 @@ def kitchen_stores(o):
     Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]
     X = lambda x: cxa + (x - 190.5)
     Zn = lambda z: cz0 + z
+    def bed_round(x, y, z, r, cush, rim):                                                              # N681: a round bed, a plump rim round a soft dip
+        o.lathe(rim, x, Y(y), z, [(0, 0), (r, 0), (r, 7), (r - 4, 9), (r - 8, 6), (r - 8, 2.5), (0, 2.5)])
+        o.lathe(cush, x, Y(y), z, [(0, 2.5), (r - 8, 2.5), (r - 8, 4.0), (0, 4.5)])
+    def bed_box(xa, y, za, xb, zb, cush, rim):                                                          # a square bed: a base, a bolstered rim on four sides
+        o.box(cush, xa, Y(y), za, xb, Y(y + 4.5), zb)
+        for bx0, bz0, bx1, bz1 in ((xa, za, xb, za + 3.0), (xa, zb - 3.0, xb, zb), (xa, za, xa + 3.0, zb), (xb - 3.0, za, xb, zb)):
+            o.box(rim, bx0, Y(y + 4.5), bz0, bx1, Y(y + 10.0), bz1)
+    def cat_heater(za, zb, ya, yb):                                                                     # a pet-safe wall panel (a low-watt thermostatic one, E) on the west wall, its cable boxed up into the ceiling
+        o.box("pc_white", cxa, Y(ya), za, cxa + 3.0, Y(yb), zb)
+        for k_ in range(7): o.box("black", cxa + 3.0, Y(ya + 6 + k_ * (yb - ya - 14) / 6.0), za + 3, cxa + 3.4, Y(ya + 7.5 + k_ * (yb - ya - 14) / 6.0), zb - 3)
+        o.box("steel", cxa + 3.0, Y(ya + 2), zb - 8, cxa + 4.2, Y(ya + 5), zb - 5)                         # the thermostat dial
+        o.box("pc_white", cxa, Y(yb), za + 2.0, cxa + 1.8, Y(CEIL), za + 3.8)                              # the cable's conduit, up out of reach
+    def cat_light(x, z):                                                                                  # a soft warm pendant (a piece to look at; the room's lights stay as they are)
+        o.lathe("pc_white", x, Y(CEIL - 1.5), z, [(0, 0), (5, 0), (5, 1.5), (0, 1.5)])
+        o.tube("black", "y", Y(CEIL - 22), Y(CEIL - 1.5), x, z, 0.3, 4)
+        o.lathe("cloth6", x, Y(CEIL - 34), z, [(0, 0), (4, 0), (10, 12), (9.4, 12), (3.4, 0.6), (0, 0.6)])
+        o.lathe("bulb", x, Y(CEIL - 35), z, [(0, 0), (2.6, 0), (3.2, 3), (2, 6), (0, 6.4)])
     o.item("kopt.cat.home", "A cat home in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
     for i, (h, xa, xb, dp) in enumerate(Ch["steps"]):               # a stair of shelves on the south wall: 38 apart, transit 25 deep, lounges 40
         o.box("birch", X(xa), Y(h), cz1 - dp, X(xb), Y(h + 2.4), cz1)
@@ -2060,6 +2085,10 @@ def kitchen_stores(o):
         o.lathe("cloth6" if xs_ < 260 else "brass", X(xs_), Y(ym_ - 5), cz1 - 10.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])
     o.tube("cloth2", "y", Y(CEIL - 30), Y(CEIL - 3), X(262.0), Zn(14.0), 0.2, 4)                       # a feather wand's cord hung from the ceiling,
     o.box("cloth1", X(262.0) - 1.5, Y(CEIL - 40), Zn(14.0) - 0.5, X(262.0) + 1.5, Y(CEIL - 30), Zn(14.0) + 0.5)   # its feathers
+    cat_heater(cz0 + 31.0, cz0 + 55.0, 48.0, 100.0); cat_light(X(246.0), Zn(18.0))                       # N681: a heater by the first step, a soft pendant over the lobby
+    bed_round(X(250.0), 80.4, cz1 - 14.0, 11.0, "cloth4", "cloth6")                                       # a second bed: a round one on step 2
+    o.tube("rattan", "y", Y(100), Y(CEIL - 3), X(250.0), Zn(3.0), 1.3, 8); o.lathe("rattan", X(250.0), Y(96), Zn(3.0), [(0, 0), (3, 0), (4, 4), (3, 8), (0, 8)])   # a hanging sisal rope with a knot to bat and climb
+    o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                              # a sisal mat just inside the way in (the lobby)
     # N671: two more cat layouts, clearly different from the stair. The way in (centre of the north wall, x 227.6 to 253.6, from the floor)
     # keeps a lobby clear: x 224 to 257, z 0 to 26 from the north wall, floor to 40, in every design.
     o.item("kopt.cat.tree", "A cat tree and ledges in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
@@ -2082,7 +2111,11 @@ def kitchen_stores(o):
     o.box("rattan", X(266.0), Y(15), cz0, X(286.0), Y(100), cz0 + 1.4)                                       # a sisal board east of the way in
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                                  # a sisal mat just inside the way in (the lobby)
     o.lathe("pot", X(272.0), Y(114.4), cz1 - 12.0, [(0, 0), (6, 0), (7, 9), (0, 9)])                          # cat grass on the low ledge
-    o.tube("steel", "y", Y(196), Y(186), X(252.0), cz1 - 28.0, 0.12, 4); o.lathe("cloth6", X(252.0), Y(181), cz1 - 28.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord
+    o.tube("steel", "y", Y(172), Y(189.6), X(275.0), cz1 - 12.0, 0.12, 4); o.lathe("cloth6", X(275.0), Y(166), cz1 - 12.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord under the top ledge
+    cat_heater(cz0 + 4.0, cz0 + 28.0, 40.0, 92.0); cat_light(X(236.0), Zn(12.0))                          # N681: a heater on the west wall, a soft pendant over the lobby
+    bed_round(X(206.0), 124.4, cz0 + 15.0, 10.0, "cloth4", "cloth2")                                      # a second bed: a round one on the west ledge
+    o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
+    o.box("rattan", X(262.0), Y(0), cz0 + 28.0, X(280.0), Y(16.0), cz0 + 44.0)                            # a sisal cube to scratch and sit on
 
     o.item("kopt.cat.dens", "Cosy cat dens in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
     o.box("birch", X(194.0), Y(0), cz1 - 30.0, X(252.0), Y(38.0), cz1)                                       # a bench along the south wall, 38 high, 30 deep: two dens
@@ -2092,7 +2125,7 @@ def kitchen_stores(o):
     o.box("cloth0", X(222.0), Y(0.4), cz1 - 29.0, X(224.0), Y(36.0), cz1 - 1.0)                                # a soft divider between the dens
     for h_, xa_, xb_, mat_ in ((84, 194.0, 252.0, "cloth2"), (126, 194.0, 252.0, "cloth0"), (168, 220.0, 288.0, "cloth6")):   # three shelves, 42 apart, the top one a lookout
         o.box("birch", X(xa_), Y(h_), cz1 - 25.0, X(xb_), Y(h_ + 2.4), cz1)
-        o.box(mat_, X(xa_) + 2, Y(h_ + 2.4), cz1 - 23.0, X(xb_) - 2, Y(h_ + 8.0), cz1 - 2.0)                  # a thick bed on each
+        bed_box(X(xa_) + 2, h_ + 2.4, cz1 - 23.0, X(xb_) - 2, cz1 - 2.0, mat_, "cloth4" if mat_ != "cloth4" else "cloth6")   # a rimmed bed on each
         o.box("pine", X(xa_), Y(h_ - 4), cz1 - 22.0, X(xa_) + 1.8, Y(h_), cz1 - 2); o.box("pine", X(xb_) - 1.8, Y(h_ - 4), cz1 - 22.0, X(xb_), Y(h_), cz1 - 2)
     o.box("led", X(196.0), Y(83.4), cz1 - 21.0, X(250.0), Y(84.0), cz1 - 20.0)                                 # a warm strip under the first shelf
     px2, pz2 = X(272.0), cz1 - 24.0                                                                        # a sisal post east of the bench with two round perches
@@ -2102,6 +2135,9 @@ def kitchen_stores(o):
     o.box("rattan", X(266.0), Y(15), cz0, X(286.0), Y(100), cz0 + 1.4)                                       # a sisal board east of the way in
     o.box("rattan", X(194.0), Y(15), cz0, X(218.0), Y(100), cz0 + 1.4)                                       # and one west of it
     o.tube("steel", "y", Y(166), Y(150), X(236.0), cz1 - 27.0, 0.12, 4); o.lathe("cloth5", X(236.0), Y(145), cz1 - 27.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord
+    cat_heater(cz0 + 4.0, cz0 + 28.0, 30.0, 82.0); cat_light(X(236.0), cz0 + 20.0)                         # N681: a heater on the west wall, a soft pendant over the lobby
+    bed_round(X(238.0), 41.0, cz1 - 14.0, 11.0, "cloth2", "cloth6")                                       # a round bed on the bench's carpet top
+    o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
     # the way in (N664 hole, central on the wall and from the floor up, N670): framed, its top corners rounded to an arch (E), on the kitchen's face and in the wall
     hx0, hx1, hy0, hy1 = D.WALL_HOLES[0]["a"], D.WALL_HOLES[0]["b"], D.WALL_HOLES[0]["y"][0], D.WALL_HOLES[0]["y"][1]
     r_ = (hx1 - hx0) / 2; ys = hy1 - r_; zw0, zw1 = cu["z0"] - T_IN / 2 - 0.5, cu["z0"] + T_IN / 2 + 0.5
@@ -4762,8 +4798,8 @@ def build():
 
 
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
-    "brick": ("#9a4b36", 0.92), "party": ("#9a4b36", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
-    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
+    "brick": ("#8e4838", 0.92), "party": ("#8e4838", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
+    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#fbfbf8", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#c9c9c4", 0.4),
     "tile": ("#42352e", 0.9), "ridge": ("#40342d", 0.9), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
@@ -4785,7 +4821,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "book0": ("#7a2f2f", 0.8), "book1": ("#2f4a6b", 0.8), "book2": ("#d9cfb8", 0.85), "book3": ("#3c5a3a", 0.8), "book4": ("#1f1f22", 0.7), "book5": ("#b8873d", 0.8), "wardrobe": ("#f2f1ec", 0.35), "duvet": ("#efede8", 0.95), "leather": ("#1f1d1d", 0.45), "check": ("#7d7e86", 0.95),
     # N183: the sanitaryware glazed (sanitary, primrose, the porcelain `fitting`: vitreous china and enamel, a sharp highlight)
     # the whites a hair below white (gloss, sanitary, the porcelain `fitting`; the bedding's colour now tints its cotton photo) so a phone shows their folds and edges
-    "lawn": ("#5f7043", 1.0), "paving": ("#bdb8ae", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
+    "lawn": ("#5f7043", 1.0), "paving": ("#77777a", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
 }
 
 
