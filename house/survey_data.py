@@ -46,14 +46,9 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
                src="B: the back photo: a red-tipped shrub in the west border behind the cordyline (E)"),
           dict(id="shrub_e", kind="broadleaf", x=8.0, y=-260.0, z=-420.0, h=190.0, spread=100.0, stems=3, r=2.5, leaf=22.0, cards=220, tone="red",
                src="B: the back photo: a red-tipped shrub in the east bed by the house (E)"),
-          dict(id="front_shrub_0", kind="shrub", x=300.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_1", kind="shrub", x=360.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_2", kind="shrub", x=420.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_3", kind="shrub", x=470.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
+
+
+
           dict(id="next_evergreen", kind="broadleaf", x=640.0, y=-260.0, z=-2380.0, h=750.0, spread=620.0, stems=2, r=12.0, leaf=60.0, cards=1300, dark=True,
                src="B: the view photo, next door's end (E)")]
 
