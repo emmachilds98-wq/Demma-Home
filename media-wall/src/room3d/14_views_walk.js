@@ -319,6 +319,7 @@ function warmNear(x, feet, z) {
 /* the bin cupboards' doors always start shut, aren't remembered, open one at a time; "Open every door" leaves them. N413: the larder's
    and the cupboard's too (Emma: "leave the doors shut until i open"), a tap only, not one at a time */
 const BINS = ["door.store_w", "door.store_e"], SHUT = [...BINS, "door.store_door", "door.cupboard_door"];
+const shutDoor = k => SHUT.includes(k) || k.startsWith("door.cab_");   // N656: the kitchen cupboards' doors: a tap only, not kept
 const scShut = () => { const g = SUGG_G.stairscurtain; return !!g && shown(g) && !S.scopen; };
 function walkDoors(x, feet, z) {            // a shut door opens as you come up to it
   const now = performance.now(); if (now - WALK.doorT < 200) return; WALK.doorT = now;
@@ -327,7 +328,7 @@ function walkDoors(x, feet, z) {            // a shut door opens as you come up 
   const w = new THREE.Vector3();
   for (const [pk, P] of Object.entries(HPARTS)) {
     /* the bin cupboards' doors open on a tap only */
-    if (!pk.startsWith("door.") || SHUT.includes(pk) || doorOpen(P)) continue;
+    if (!pk.startsWith("door.") || shutDoor(pk) || doorOpen(P)) continue;
     P.g.getWorldPosition(w); const dx = -w.x / M - x, dz = w.z / M - z, dy = w.y / M - feet;
     if (Math.hypot(dx, dz) < 95 && dy > -40 && dy < 220) swingDoor(pk, true);
   }

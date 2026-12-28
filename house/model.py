@@ -1314,26 +1314,70 @@ def kitchen(o):
         if run == "east":
             return (0.0, DEEP, a, b, "+x")
         return (a, b, 36.2 - DEEP, 36.2, "-z")
-    def front(face, x0, x1, z0, z1, ya, yb, m, inset=0.0):
-        # a panel on a unit's front: face says which way it looks
+    def front(face, x0, x1, z0, z1, ya, yb, m, inset=0.0, t=None):
+        # a panel on a unit's front: face says which way it looks (t: the part it is on, else the house)
+        t = t or o
         if face == "+z":
-            o.box(m, x0 + inset, ya, z1, x1 - inset, yb, z1 + 1.8)
+            t.box(m, x0 + inset, ya, z1, x1 - inset, yb, z1 + 1.8)
         elif face == "-z":
-            o.box(m, x0 + inset, ya, z0 - 1.8, x1 - inset, yb, z0)
+            t.box(m, x0 + inset, ya, z0 - 1.8, x1 - inset, yb, z0)
         else:
-            o.box(m, x1, ya, z0 + inset, x1 + 1.8, yb, z1 - inset)
-    def handle(face, x0, x1, z0, z1, y, along=None):
+            t.box(m, x1, ya, z0 + inset, x1 + 1.8, yb, z1 - inset)
+    def handle(face, x0, x1, z0, z1, y, along=None, t=None):
+        t = t or o
         c = along if along is not None else ((x0 + x1) / 2 if face != "+x" else (z0 + z1) / 2)
         if face == "+z":                                           # the photos' black bar handles, rounded
-            o.box("khandle", c - 0.8, y - 5, z1 + 1.8, c + 0.8, y + 5, z1 + 4.5)
+            t.box("khandle", c - 0.8, y - 5, z1 + 1.8, c + 0.8, y + 5, z1 + 4.5)
         elif face == "-z":
-            o.box("khandle", c - 0.8, y - 5, z0 - 4.5, c + 0.8, y + 5, z0 - 1.8)
+            t.box("khandle", c - 0.8, y - 5, z0 - 4.5, c + 0.8, y + 5, z0 - 1.8)
         else:
-            o.box("khandle", x1 + 1.8, y - 5, c - 0.8, x1 + 4.5, y + 5, c + 0.8)
-    def unit(x0, x1, z0, z1, face, corner=False, pans=False, top=None):
+            t.box("khandle", x1 + 1.8, y - 5, c - 0.8, x1 + 4.5, y + 5, c + 0.8)
+    cab = [0]
+    def cab_door(face, x0, x1, z0, z1, ya, yb, hy, m, inset, name, deg=95.0):
+        """N656 (28 Dec: "any other unopening doors"): a cupboard door on its hinge at the low end of its front, a part like the room doors (tap it:
+        the card's Open it, tap only, SHUT); the front and its handle on it. Its inside is the unit's hollow carcass (cab_hollow)."""
+        cab[0] += 1
+        if face == "+z":
+            piv, ang = (x0 + inset, Y(0), z1 + 0.9), -deg
+        elif face == "-z":
+            piv, ang = (x0 + inset, Y(0), z0 - 0.9), deg
+        else:
+            piv, ang = (x1 + 0.9, Y(0), z0 + inset), deg
+        pt = o.part(f"door.cab_{cab[0]}", piv, "y", ang, label=name)
+        front(face, x0, x1, z0, z1, ya, yb, m, inset=inset, t=pt)
+        far = (x1 - inset - 4) if face != "+x" else (z1 - inset - 4)
+        handle(face, x0, x1, z0, z1, hy, along=far, t=pt)
+    def cab_hollow(face, bx0, bx1, bz0, bz1, ya, yb, m, shelf=True):
+        """a carcass with its inside: the sides, back, floor and top 1.8, a shelf; open to the front (face), so an open door shows a plain cupboard"""
+        T = 1.8
+        if face == "+x":     # front at x1, back at x0
+            o.box(m, bx0, ya, bz0, bx0 + 1.5, yb, bz1)
+            for za, zb in ((bz0, bz0 + T), (bz1 - T, bz1)):
+                o.box(m, bx0 + 1.5, ya, za, bx1, yb, zb)
+            ix0, ix1, iz0, iz1 = bx0 + 1.5, bx1, bz0 + T, bz1 - T
+        elif face == "+z":   # front at z1, back at z0
+            o.box(m, bx0, ya, bz0, bx1, yb, bz0 + 1.5)
+            for xa, xb in ((bx0, bx0 + T), (bx1 - T, bx1)):
+                o.box(m, xa, ya, bz0 + 1.5, xb, yb, bz1)
+            ix0, ix1, iz0, iz1 = bx0 + T, bx1 - T, bz0 + 1.5, bz1
+        else:                # "-z": front at z0, back at z1
+            o.box(m, bx0, ya, bz1 - 1.5, bx1, yb, bz1)
+            for xa, xb in ((bx0, bx0 + T), (bx1 - T, bx1)):
+                o.box(m, xa, ya, bz0, xb, yb, bz1 - 1.5)
+            ix0, ix1, iz0, iz1 = bx0 + T, bx1 - T, bz0, bz1 - 1.5
+        o.box(m, ix0, ya, iz0, ix1, ya + T, iz1)
+        o.box(m, ix0, yb - T, iz0, ix1, yb, iz1)
+        if shelf:
+            ys = (ya + yb) / 2; o.box(m, ix0, ys, iz0, ix1, ys + T, iz1)
+    def unit(x0, x1, z0, z1, face, corner=False, pans=False, top=None, opens=False):
         # a unit: carcass on legs, a drawer over a door (or two doors), black T-handles; pans: three pan drawers (N395); top: where
         # the carcass stops (the sink unit's under the bowls, 17 Dec 2026: its top read as the bowls' floor 4 down)
-        o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, Y(top if top is not None else TOP - WT), z1 - 1)
+        ctop = Y(top if top is not None else TOP - WT)
+        if opens and not pans:      # N656: hollow under the drawer, solid over it (the drawer's box); its door opens
+            cab_hollow(face, x0 + 0.5, x1 - 0.5, z0 + 1, z1 - 1, Y(LEG), Y(72) - 0.3, "gloss", shelf=top is None)
+            o.box("gloss", x0 + 0.5, Y(72) - 0.3, z0 + 1, x1 - 0.5, ctop, z1 - 1)
+        else:
+            o.box("gloss", x0 + 0.5, Y(LEG), z0 + 1, x1 - 0.5, ctop, z1 - 1)
         for lx, lz in ((x0 + 5, z0 + 5), (x1 - 5, z0 + 5), (x0 + 5, z1 - 5), (x1 - 5, z1 - 5)):
             o.box("black", lx - 1.5, Y(0), lz - 1.5, lx + 1.5, Y(LEG), lz + 1.5)
         # N198/N559: a kickboard over the legs, its face flush with the doors' (the client, 27 Dec 2026: the plinth at the front of the unit)
@@ -1348,6 +1392,9 @@ def kitchen(o):
         # N198: the door and the drawer as their own fronts, 1.8 proud with a 3 mm gap round each (a line drawn on one box before)
         cuts = (LEG, 42.0, 64.0, TOP - WT) if pans else (LEG, 72.0, TOP - WT)
         for ya, yb in zip(cuts, cuts[1:]):
+            if opens and not pans and ya == LEG:
+                cab_door(face, x0, x1, z0, z1, Y(ya + 0.3), Y(yb - 0.3), Y(62), "kunit", 0.8, "The kitchen cupboard door")
+                continue
             front(face, x0, x1, z0, z1, Y(ya + 0.3), Y(yb - 0.3), "kunit", inset=0.8)
             handle(face, x0, x1, z0, z1, Y(yb - 7 if pans else 79 if yb > 80 else 62))
     o.item("kitchen.units", "The kitchen units and appliances", "kitchen", src="client's photos + standard sizes (E)", data=("KITCHEN",), measure=False)
@@ -1388,7 +1435,7 @@ def kitchen(o):
                     front(face, x0, x1, z0, z1, Y(78), Y(84), "gap", inset=3)
                 continue
             sk = K["sink"]
-            unit(x0, x1, z0, z1, face, corner=kind == "corner",
+            unit(x0, x1, z0, z1, face, corner=kind == "corner", opens=kind == "unit_dd",
                  top=TOP - sk["deep"] - 1.5 if run == "north" and x0 < sk["bowls"][-1][1] and sk["bowls"][0][0] < x1 else None)
     # the worktops (black speckled) and the sink
     o.item("kitchen.worktop", "The worktops and sink", "kitchen", src="client's photos + E", data=("KITCHEN", "sink"), axis="x")
@@ -1455,17 +1502,13 @@ def kitchen(o):
     # the wall units, 30 deep, gloss doors with handles near the bottom
     o.item("kitchen.wall_units", "The wall cupboards", "kitchen", src="client (counted) + E", data=("KITCHEN", "wall_units"), measure=False)
     for a, b, n in K["wall_units"]["east"]:                         # each run's doors as the client counts them
-        o.box("kunit", 0, Y(145), a, 28.2, Y(215), b); o.box("kunit", 0, Y(215), a, 32, Y(220), b)
-        for i in range(n):                                          # N198: each door its own, 1.8 thick, a 3 mm gap round it (lines on one box before)
-            o.box("kunit", 28.2, Y(145.3), a + (b - a) * i / n + 0.15, 30, Y(214.7), a + (b - a) * (i + 1) / n - 0.15)
-        for i in range(n):
-            handle("+x", 0, 30, a, b, Y(152), along=a + (b - a) * (i + 0.5) / n + (b - a) / n * 0.3)
+        cab_hollow("+x", 0, 28.2, a, b, Y(145), Y(215), "gloss"); o.box("kunit", 0, Y(215), a, 32, Y(220), b)
+        for i in range(n):                                          # N198: each door its own, 1.8 thick, a 3 mm gap round it; N656: on its hinge (tap it)
+            cab_door("+x", 0, 28.2, a + (b - a) * i / n + 0.15, a + (b - a) * (i + 1) / n - 0.15, Y(145.3), Y(214.7), Y(152), "kunit", 0.0, "The wall cupboard door")
     for a, b, n in K["wall_units"]["south"]:
-        o.box("kunit", a, Y(145), 36.2 - 28.2, b, Y(215), 36.2); o.box("kunit", a, Y(215), 36.2 - 32, b, Y(220), 36.2)
+        cab_hollow("-z", a, b, 36.2 - 28.2, 36.2, Y(145), Y(215), "gloss"); o.box("kunit", a, Y(215), 36.2 - 32, b, Y(220), 36.2)
         for i in range(n):
-            o.box("kunit", a + (b - a) * i / n + 0.15, Y(145.3), 36.2 - 30, a + (b - a) * (i + 1) / n - 0.15, Y(214.7), 36.2 - 28.2)
-        for i in range(n):
-            handle("-z", a, b, 6.2, 36.2, Y(152), along=a + (b - a) * (i + 0.5) / n + (b - a) / n * 0.3)
+            cab_door("-z", a + (b - a) * i / n + 0.15, a + (b - a) * (i + 1) / n - 0.15, 36.2 - 28.2, 36.2, Y(145.3), Y(214.7), Y(152), "kunit", 0.0, "The wall cupboard door")
     p_ = K["pipes"]                                                  # the pipes up the back corner, in the cupboards' 5 cm
     for i, dx in enumerate((0.0, 2.2)):
         o.box("pc_white", p_["x"][0] + dx, Y(TOP), p_["z"][0] + i * 1.2, p_["x"][0] + dx + 1.6, Y(CEIL), p_["z"][0] + i * 1.2 + 1.6)

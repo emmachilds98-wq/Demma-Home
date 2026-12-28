@@ -111,6 +111,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, bars in groups of four with gaps, 10 up to 155, its top just under the mirror's top (N490, her 24 Dec photos), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The bathroom door and vent (N475, N476, 17 Dec):** the front wall 2.2 back, the door stops on the bath's end at about 76°; a 40 wide vent box (E) across the bathroom at the dormer's front, on through bedroom 2, full-height ceiling either side.
+- **Kitchen cupboard doors open (N656, 28 Dec):** the five door-and-drawer base units' doors and the eight wall cupboards' doors are hinged parts (tap one, Open it); each unit is hollow with a shelf. The fridge, washer, dishwasher and drawers are fixed.
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.
 - **The bathroom's pull cord (18 Dec):** just inside on the left as you walk in (the stairs' side).
 - **Bedroom radiators (17 Dec):** the office's centred under its window. The master's from the client's photos (17 Dec): a 1200 × 600 panel centred under the window, 17 short of it each side.
