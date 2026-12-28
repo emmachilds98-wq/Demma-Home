@@ -399,6 +399,8 @@ def walls_for(o, floor, rs, ds, y0, y1):
             # the wall is open there too (landing() glazes it)
             holes += [(d["a"], d["b"], y0 + D.LANDING["fanlight"][0], y0 + D.LANDING["fanlight"][1]) for d in ds
                       if d["id"] in FANLIGHT_DOORS and d["axis"] == axis and l0 - 16 <= d["line"] <= l1 + 16]
+            holes += [(w["a"], w["b"], y0 + w["y"][0], y0 + w["y"][1]) for w in D.WALL_HOLES   # N644: open vents
+                      if w["floor"] == floor and w["axis"] == axis and l0 - 1 <= w["line"] <= l1 + 1]
             ext = 0 if axis == "z" else t        # close the corners
             # the client: "take the extra piece overlap on the wall of the bathroom out": not on into the room's own other piece
             # (the bathroom's wall over the stairs stood 10.6 into the bathroom by the sink)
@@ -1917,6 +1919,38 @@ def kitchen_stores(o):
     o.box("kunit", xe - St["d"] + 1.8, Y(8), tz0, xe, Y(St["tall_h"]), tz1)
     run_over(St["bays"][0][0], St["bin"][1], St["d"], St["bay_h"], 22.0, St["shelves"], 30.0)
     o.box("black", xe - St["d"] + 3, Y(0), St["bin"][0], xe, Y(8), tz1)
+    # N643: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190). Laid out as survey_data.CAT_HOME:
+    # x from the far wall (X), z from the north wall (Zn), the vent in the north wall at x 232 to 257
+    Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; sd = Ch["shelf_d"]
+    X = lambda x: cxa + (x - 190.5)
+    Zn = lambda z: cz0 + z
+    o.item("kopt.cat.home", "A cat home in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
+    zs0 = cz1 - sd
+    steps, ph = Ch["steps"], Ch["perch"]
+    for i, h in enumerate(steps):                                    # the zig-zag climbing shelves on the south wall, each with a soft pad
+        xa, xb = (196.0, 232.0) if i % 2 == 0 else (232.0, 268.0)
+        o.box("birch", X(xa), Y(h), zs0, X(xb), Y(h + 2.4), cz1)
+        o.box("cloth6", X(xa) + 1, Y(h + 2.4), zs0 + 1, X(xb) - 1, Y(h + 4.4), cz1 - 1)
+        if i == 2:                                                   # a hideaway cube with a round way in, on the third
+            o.box("storebox", X(xa) + 2, Y(h + 4.4), zs0 + 2, X(xb) - 2, Y(h + 32), cz1 - 1)
+            o.prism("black", "z", zs0 + 1.2, zs0 + 2.0, [(X(xa) + 18 + 8.5 * math.cos(t * math.pi / 8), Y(h + 18) + 8.5 * math.sin(t * math.pi / 8)) for t in range(16)])
+    o.box("birch", X(196.0), Y(ph), zs0 - 6, X(270.0), Y(ph + 2.4), cz1)                                  # the top perch, a deeper bed shelf
+    o.box("cloth2", X(198.0), Y(ph + 2.4), zs0 - 4, X(268.0), Y(ph + 8), cz1 - 2)                         # its bed, a long cushion
+    o.box("led", X(200.0), Y(steps[-1] - 0.6), zs0 + 3, X(262.0), Y(steps[-1]), zs0 + 4.5)                 # a warm strip under the perch's shelf (a finish, not a light)
+    px, pz = X(232.0), Zn(16.0)                                                                             # the tree: a sisal post, floor to ceiling
+    o.box("pine", px - 15, Y(0), pz - 14, px + 15, Y(2.4), pz + 14)                                        # on a 30 base,
+    o.tube("rattan", "y", Y(2.4), Y(CEIL - 3), px, pz, 4.5, 10)                                           # the post, 232 of sisal
+    o.box("pine", px - 15, Y(110), pz - 14, px + 15, Y(112), pz + 14); o.box("cloth4", px - 14, Y(112), pz - 13, px + 14, Y(115), pz + 13)   # a perch round it at 112
+    o.box("rattan", cxa, Y(20), Zn(14), cxa + 1.6, Y(110), Zn(40))                                         # a scratcher board on the far wall
+    o.box("rattan", X(198.0), Y(30), cz0, X(222.0), Y(100), cz0 + 1.4)                                    # and one on the north wall, west of the vent
+    o.box("cloth4", X(262.0), Y(0), Zn(2.0), X(288.0), Y(10), Zn(22.0))                                   # a floor bed by the door end
+    o.box("rattan", X(262.0), Y(0), Zn(2.0), X(263.5), Y(13), Zn(22.0))
+    for xs_ in (203.0, 213.0):                                                                              # the bowls, far from the trays
+        o.lathe("steel", X(xs_), Y(0), Zn(8.0), [(0, 0), (6, 0), (7.5, 4.5), (0, 4.5)])
+    for xa, xb, za, zb in Ch["trays"]:                                                                      # a litter tray each, apart
+        o.box("storebox", X(xa), Y(0), Zn(za), X(xb), Y(2.0), Zn(zb))
+    o.tube("steel", "y", Y(steps[1] + 2), Y(steps[2]), X(250.0), Zn(26.0), 0.12, 4)                        # a toy on a cord under the second shelf
+    o.lathe("cloth6", X(250.0), Y(steps[1] - 2), Zn(26.0), [(0, 0), (3, 0), (3, 6), (0, 6)])
     # N641 (the client, 28 Dec 2026: "better ways to incorporate the fridge freezer"): a gloss housing round the larder's fridge: a side
     # panel on its stair-wall side, a filler by the wall, a cupboard over it to 232, the doors in line with the fridge's (E, made to fit)
     o.item("kopt.fridge.housing", "A built-in housing round the larder fridge", "lower_store", src="client (28 Dec 2026) + E (made-to-fit panels, 18 mm)", measure=False)

@@ -29,6 +29,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
     ["store", "Bags, bin and tall cupboard", "Two bag bays, a pull-out bin, a tall cupboard at the back, a worktop and shelves; 60 left to walk (E, made to fit)",
       "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
+  190: { name: "The cupboard", plan: "now", c: [   // N643: the second cupboard, beside the larder
+    ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
+    ["cat", "Cat home", "For two cats: zig-zag climbing shelves 28 deep and 40 apart, a sisal tree, scratchers, a hideaway, two beds, a litter tray each, the open vent as their way in (E, made to fit)",
+      "#a98a5c", [300, 650], ["kopt.cat.home"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],

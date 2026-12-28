@@ -166,7 +166,7 @@ function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choice
     `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${p.cook === "raised" ? row("The hob", "kith2", KIT_HOB, p.hob) : ""}`
     + `${row("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays()}</div>`];
 }
-const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|larder[.]shelves|kopt[.](cook|fridge|larder|hood)[.].+)$/.test(id);   // a tap on these: Designs on its card
+const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|larder[.]shelves|cupboard[.]shelves|kopt[.](cook|fridge|larder|hood|cat)[.].+)$/.test(id);   // a tap on these: Designs on its card
 cardOn("[data-kitc],[data-kitr],[data-kith2],[data-kitoplan]", id => id === "fin:kitchen:100", d => {
   if (d.kitoplan) { finWrite("kitchen", { 100: null, 101: null, 102: null, 103: null, 104: null, 105: null, 108: null }); toast("Kitchen: as it is"); return; }
   if (d.kitc) { finWrite("kitchen", { 100: d.kitc }); toast(`Kitchen: ${upNm(KIT_COOK, d.kitc).toLowerCase()}${d.kitc === "raised" ? ", the fridge in the larder" : ""}`); }
