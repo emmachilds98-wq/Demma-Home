@@ -153,6 +153,31 @@
    "item": "bed2.radiator",
    "field": "out",
    "value": 32
+  },
+  "switch.kitchen_door.kitchen~along": {
+   "item": "switch.kitchen_door.kitchen",
+   "field": "along",
+   "value": 155.9
+  },
+  "kopt.bed2.door.guitars~out": {
+   "item": "kopt.bed2.door.guitars",
+   "field": "out",
+   "value": -17
+  },
+  "wc.toilet~along": {
+   "item": "wc.toilet",
+   "field": "along",
+   "value": 17.9
+  },
+  "wc.mat~along": {
+   "item": "wc.mat",
+   "field": "along",
+   "value": 16.9
+  },
+  "wc.mat~out": {
+   "item": "wc.mat",
+   "field": "out",
+   "value": -7
   }
  }
 }
