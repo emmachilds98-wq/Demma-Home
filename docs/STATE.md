@@ -206,7 +206,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 
 ## Numbers (CI's software graphics: relative, not a real card's)
 - `sizes`: page 1.1 MB, photos 7.5 MB in 96 files (budget 8.7), three.js 0.71 MB (0.187; the area lights' 0.25 MB fetched only in HD, N324).
-- Draws while moving, the whole house as it opens (budget in brackets, `tools/perf_budget.json`): phone and PC (Fast) 201 (222) with Gardens on, about 160 off; the PC's first picture builds 30 shaders on CI (31). The HD paths' and the living room's and landing's numbers: CI's hitch and site jobs (`_shots/perf.json` in their artifacts). The shaders-on-the-spot step waits for the warm-up and prints how long it took (N665).
+- Draws while moving, the whole house as it opens (budget in brackets, `tools/perf_budget.json`): phone and PC (Fast) 201 (222) with Gardens on, about 160 off; the PC's first picture builds 30 shaders on CI (31). The HD paths' and the living room's and landing's numbers: CI's hitch and site jobs (`_shots/perf.json` in their artifacts). The shaders-on-the-spot step waits for the warm-up and prints how long it took (N665). The house's pieces that differ only in colour or shine are one draw (N424): rtx landing about 210 of 230, the whole house 156 of 175.
 - The repo: 395 files, 57 MB tracked (31 MB the client's photos); the repo check fails on a build output or a file over 1.5 MB.
 
 ## Each round
