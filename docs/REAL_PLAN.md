@@ -710,4 +710,4 @@ the lamps themselves hold; what moved is below. No furniture, no light added or 
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N750 | **No shader built mid-walk in the hall.** Since N685 the hall shows the living room's garden through its open door (11 liv), but the hall's warm-up only asked for what showed, so the garden's concrete built its shader on the walk (CI hitch-walk red on main from V6.84). The hall's warm-up now asks for the garden's ground in the hall's cuts too | `14_views_walk.js` (warmAt) | | Built, PR open |
+| N750 | **No shader built mid-walk in the hall.** Since N685 the hall shows the living room's garden through its open door (11 liv), but the hall's warm-up only asked for what showed, so the garden's concrete built its shader on the walk (CI hitch-walk red on main from V6.84). The hall's warm-up now asks for the garden's ground in the hall's cuts too | `14_views_walk.js` (warmAt) | | Done (28 Dec) |
