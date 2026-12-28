@@ -1068,13 +1068,13 @@ def surround(o, x0, x1, zf, s, foot):
 
 def front_garden(o):
     """N634 (Emma, 28 Dec 2026: "add more of my gardens details, including the front garden"; the front photo, HOUSE.md): the low red-brick
-    wall along the front lawn's far side (the neighbour's paved front beyond), a timber fence and a short post by the neighbour's strip.
+    wall, with a pier at each end, along the front lawn's far side (the neighbour's paved front beyond).
     The young tree and the shrubs along the pavement are PLANTS."""
     dr, zs, x0, x1 = D.LEVELS["drive"], RO["s"], RO["e"], RO["w"]
     o.box("brick", x1 - 22, dr - 1, zs, x1 - 4, dr + 52, zs + 548)
-    o.box("oak", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                # the neighbour's timber fence, on the strip's side
-    o.box("oak", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                    # the short timber post at the drive's corner
-    # (only materials the floors already use: a new one in a floor builds its own shaders, N634)
+    for z in (zs + 2, zs + 514):                                                       # a brick pier at each end (the street view)
+        o.box("brick", x1 - 28, dr - 1, z, x1 + 2, dr + 72, z + 32)
+    # no fence between the drive and the right-hand neighbour (the client, 28 Dec 2026: there is none)
 
 
 def porch(o):
