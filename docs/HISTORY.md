@@ -184,3 +184,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.66** (28 Dec 2026): The landing's carpet from your own photo, clean ceiling over the stairs, wood grain along each piece, and one even colour on bedroom 1's window wall
 - **V6.67** (28 Dec 2026): every door opens: back door handle, garage, boiler cupboard, bathroom signs, WC radiator out
 - **V6.68** (28 Dec 2026): Larder: fridge housing, recycling bag bays, bags + bin + tall cupboard; kitchen pipe box; cat home option in the other cupboard with a framed vent arch
+- **V6.69** (28 Dec 2026): the wardrobe option's white doors open

@@ -2646,14 +2646,17 @@ def bed1_options(o):
     zd_ = zf_ + 1.6                                                           # N510: the doors in front of the insides' pulls
     frames = [(w["x0"] + k * w["w"] + 0.5, w["x0"] + (k + 1) * w["w"] - 0.5) for k in range(w["n"])]
     # doors: two hinged a frame (49.5 × 201), a long bar each by the middle
-    hq = Q["hinged"]
+    hq = Q["hinged"]; nd = 0
     o.item("kopt.bed1.doors.hinged", "White doors on the wardrobes", "master", src=src, data=("BED1_OPTS", "hinged"), axis="x", measure=False)
     for xa, xb in frames:
         xm = (xa + xb) / 2
         for d0, d1 in ((xa, xm - hq["gap"] / 2), (xm + hq["gap"] / 2, xb)):
-            o.box("wardrobe", d0, y + 0.4, zd_, d1, y + w["h"], zd_ + hq["t"])
-            hx = d1 - 4 if d0 < xm else d0 + 3
-            o.box("chrome", hx, y + 95, zd_ + hq["t"], hx + 1, y + 125, zd_ + hq["t"] + 2.4)
+            # N657: each door on its hinge at the frame's outer edge (a part, tap only: door.cab_*), swinging out into the room
+            left = d0 < xm; nd += 1
+            pd = o.part(f"door.cab_w{nd}", (d0 if left else d1, y, zd_ + hq["t"] / 2), "y", -95.0 if left else 95.0, label="The wardrobe door")
+            pd.box("wardrobe", d0, y + 0.4, zd_, d1, y + w["h"], zd_ + hq["t"])
+            hx = d1 - 4 if left else d0 + 3
+            pd.box("chrome", hx, y + 95, zd_ + hq["t"], hx + 1, y + 125, zd_ + hq["t"] + 2.4)
     # doors: a pair of mirror sliders on a top track across both frames
     sq = Q["slide"]; x0, x1 = frames[0][0], frames[-1][1]; xm = (x0 + x1) / 2
     o.item("kopt.bed1.doors.mirror", "Mirror sliding doors", "master", src=src, data=("BED1_OPTS", "slide"), axis="x", measure=False)
