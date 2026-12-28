@@ -4389,10 +4389,15 @@ def wc(o):
     o.box("black", bx_ - 2, y + 0.5, bz_ + 8.5, bx_ + 2, y + 2, bz_ + 11.5)                     # its pedal
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
     o.lathe("black", bx_ + 4, y + 12.5, bz_ + 23, [(0, 0), (0.7, 0), (0.7, 26), (0, 26)])          # and its handle
-    o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan)", measure=False)
-    q = lambda cx_, cz_, a0, r_=5: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
-    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 20, zb + 66, 0) + q(tx - 20, zb + 66, 90) + q(tx - 20, zb + 27, 180) + [(tx - 12.5, zb + 22), (tx - 12.5, zb + 46)]
-            + [(tx - 12.5 * math.cos(math.radians(15 * k)), zb + 46 + 8 * math.sin(math.radians(15 * k))) for k in range(1, 12)] + [(tx + 12.5, zb + 46), (tx + 12.5, zb + 22)] + q(tx + 20, zb + 27, 270))   # one piece, cut round the pan's foot
+    o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan's foot, N770)", measure=False, on="wc.toilet")
+    # N770 (28 Dec, the client: "make the downstairs bathroom mat fit round the toilet better"): 50 × 50, its cut-out the pan's own foot
+    # (pan(): 9.5 each side, 15 to 46 off the wall, its front a half round 9.5 × 11.9) a finger (1) clear all round, from the back edge
+    q = lambda cx_, cz_, a0, r_=4: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
+    hc, zs, zf = 10.5, zb + 34.1, zb + 47.0                                                    # the cut-out's half width, where its round starts, its front
+    m0, m1 = zb + 15, zb + 65                                                                  # the mat's back (level with the pan's back) and front edges
+    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 21, m1 - 4, 0) + q(tx - 21, m1 - 4, 90) + q(tx - 21, m0 + 4, 180) + q(tx - hc - 1.5, m0 + 1.5, 270, 1.5)
+            + [(tx - hc, zs)] + [(tx - hc * math.cos(math.radians(10 * k)), zs + (zf - zs) * math.sin(math.radians(10 * k))) for k in range(1, 18)] + [(tx + hc, zs)]
+            + q(tx + hc + 1.5, m0 + 1.5, 180, 1.5) + q(tx + 21, m0 + 4, 270))   # one piece, its mouth's corners softened
 
 
 def stair_wall(o):

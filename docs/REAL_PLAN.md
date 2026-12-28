@@ -746,3 +746,11 @@ For the next team. Same rules as section 99: options only on each room's Designs
 | N744 | Bedroom 3 (office) | **Corner display tower and a slim printer cupboard**: lit shelves for her knick-knacks; a closed cupboard for paper and cables | office_low place 36 × 30 × 108 for the tower; under-window cupboard only if the radiator (x 323 to 408, y 15 to 65) allows, else none | same | Planned |
 | N745 | Living room | **Window seat with storage** under the living window, only as an option beside the finished media wall: games, throws, toys | window x 73 to 308 (235 wide), sill 88, back wall; seat 150 to 230 wide × 35 deep × 45 high (E: the sofa and the radiator decide the width) | same | Planned |
 | N746 | Every room above | **Seen from standing height** at PC and phone size, before and after pictures in the project files; counts in `STATE.md` | project files | N740 to N745 | Planned |
+
+## 101. The downstairs WC's mat and designs, and options where rooms have the fewest (28 Dec 2026)
+Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Without changing the bathroom toilet and sink improve options of design in there too. Plus any further options elsewhere." Options only, the plan stays the default.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N770 | **The WC mat fits round the pan.** Its cut-out is the pan's foot a finger clear (it was 3 to 8 clear, its back 7 off); it goes where the toilet goes (a rider), so her moved toilet takes it; her device's old mat rows go once | `house/model.py`, `base_edits.json`, `08_house_edits.js` | | Claimed (`claude/project-thread-udzyl1`) |
+| N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Claimed (`claude/project-thread-udzyl1`) |
+| N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Claimed (`claude/project-thread-udzyl1`) |
