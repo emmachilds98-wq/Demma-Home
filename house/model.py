@@ -2258,6 +2258,12 @@ def boiler(o):
         za = r["z0"] + 3 + i * ((r["z1"] - r["z0"] - 6) / 2)
         o.box("storebox", r["x0"] + 16, y, za, r["x0"] + 58, y + 32, za + (r["z1"] - r["z0"] - 6) / 2 - 2)   # 27 Nov: clear of the radiator
     o.box("storebox", r["x0"] + 18, y + 32, r["z0"] + 8, r["x0"] + 52, y + 56, r["z0"] + 30)
+    # N641 (her photo, 28 Dec): the floor is clear to the door; the boiler water's pipes come up at the back and the pump sits low, an inch up
+    o.item("airing.pump", "The boiler pump and pipes", "airing", src="client (28 Dec 2026)", measure=False)
+    o.box("steel_dark", r["x0"] + 3, y + 2.5, r["z0"] + 3, r["x0"] + 15, y + 15, r["z0"] + 16)             # the pump's body
+    o.box("black", r["x0"] + 5, y + 15, r["z0"] + 5.5, r["x0"] + 13, y + 18, r["z0"] + 13.5)              # its head
+    for xx in (r["x0"] + 5, r["x0"] + 10):
+        o.tube("copper", "y", y + 2.5, y + 30, xx, r["z0"] + 1.6, 1.1, 8)                                    # the two pipes up from the floor, by the side wall
 
 
 def master_dress(o):
@@ -3150,7 +3156,7 @@ def bathroom(o):
 SKIRT_ROOMS = {"hall", "landing", "landing_top", "bed3", "master", "master_b", "master_1", "bed2", "bed2_1", "bathroom", "bathroom_1", "kitchen", "kitchen_1", "kitchen_2", "wc", "lower_landing"}
 SKIRT_H, SKIRT_T = 10.0, 1.5                                       # E: a 94 mm torus skirting
 DOOR_LEAF = {"wc_door": "door_leaf", "bath_door": "door_leaf", "bed2_door": "door_leaf",
-             "master_door": "door_leaf", "bed3_door": "door_leaf", "store_door": "chalk", "cupboard_door": "chalk"}   # the client: the bathroom's is white too (the wood was an old photo)
+             "master_door": "door_leaf", "bed3_door": "door_leaf", "store_door": "chalk", "cupboard_door": "chalk", "airing_door": "door_white"}   # the client: the bathroom's is white too (the wood was an old photo)
 # the kitchen's door frame stands empty (photo_kitchen_from_door_25oct, _wide_ and _bar_boiler_30oct: no leaf either way, a
 # hinge's plate on its frame; one opening in would stand over the bar or across the switch, one opening out across the stairs' foot)
 
@@ -3371,6 +3377,26 @@ def door_leaves(o, floor):
             hinges(p, "z", H["hinge"] + H["u"] * 0.4, L - 1.75, L + 1.75, y)
             for s_ in (-1, 1):
                 lever(p, "z", L + s_ * 1.75, s_, lat, hy + 1, -H["u"])
+        if d["id"] == "airing_door":                                 # N641 (her photo, 28 Dec): a tall chalkboard in a white frame, a short white wooden panel under it with a square dark vent
+            for s_ in (-1, 1):
+                p.box("chalk", L + s_ * 1.75, y + 52, a + 7, L + s_ * 2.15, y + D.DOOR_H - 9, b - 12)
+                p.box("black", L + s_ * 1.75, y + 13, (a + b) / 2 - 6.5, L + s_ * 2.15, y + 26, (a + b) / 2 + 6.5)   # the vent's dark hole
+        if d["id"] == "bath_door":                                   # N642 (her photo, 28 Dec: "just black outline metal, no middle"): the toilet signs, a woman over a man, on the landing face
+            xc, s_ = (a + b) / 2, -door_room_side(floor, d)
+            zf = L + s_ * 1.75
+            z0_, z1_ = min(zf, zf + s_ * 0.6), max(zf, zf + s_ * 0.6)
+            def r(c0, v0, c1, v1, t=0.4):                                  # an outline, open in the middle
+                for ca, va, cb, vb in ((c0, v0, c1, v0 + t), (c0, v1 - t, c1, v1), (c0, v0, c0 + t, v1), (c1 - t, v0, c1, v1)):
+                    p.box("black", ca, y + va, z0_, cb, y + vb, z1_)
+            def fig(v0, woman):                                            # 20 high from v0: head, body, legs
+                r(xc - 1.6, v0 + 16.6, xc + 1.6, v0 + 20)
+                if woman:
+                    r(xc - 2.2, v0 + 9, xc + 2.2, v0 + 16); r(xc - 3.8, v0 + 4.5, xc + 3.8, v0 + 9)
+                    r(xc - 1.8, v0, xc - 0.2, v0 + 4.5); r(xc + 0.2, v0, xc + 1.8, v0 + 4.5)
+                else:
+                    r(xc - 3.2, v0 + 7, xc + 3.2, v0 + 16)
+                    r(xc - 2.4, v0, xc - 0.2, v0 + 7); r(xc + 0.2, v0, xc + 2.4, v0 + 7)
+            fig(148, True); fig(126, False)
         if d["id"] == "cupboard_door":                               # its two vents, both faces (the photo)
             for ya, yb in ((22, 58), (160, 180)):
                 for s_ in (-1, 1):
@@ -3741,7 +3767,7 @@ def radiators(o, floor):
     R, y = D.RADIATORS, FLOOR_Y[floor]
     rs = {r["id"]: r for r in rooms(floor)}
     if floor == "lower":
-        want = (("wc", "The WC radiator", "wc", rs["wc"]["x0"], 1),)   # N447: off the door's swing, on the basin's wall
+        return   # N643 (28 Dec: "take rad out of downstairs bathroom"): the WC's is out
     elif floor == "first":   # 27 Nov: none at the top of the stairs; one low at the back of the boiler cupboard
         want = (("master", "The master's radiator", "master", FRONT - 3, -1), ("bed2", "Bedroom 2's radiator", "bed2", rs["bed2"]["z1"], -1),
                 ("airing", "The boiler cupboard radiator", "airing", rs["airing"]["x0"], 1),

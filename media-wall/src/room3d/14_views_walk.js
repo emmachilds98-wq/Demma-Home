@@ -318,7 +318,7 @@ function warmNear(x, feet, z) {
 }
 /* the bin cupboards' doors always start shut, aren't remembered, open one at a time; "Open every door" leaves them. N413: the larder's
    and the cupboard's too (Emma: "leave the doors shut until i open"), a tap only, not one at a time */
-const BINS = ["door.store_w", "door.store_e"], SHUT = [...BINS, "door.store_door", "door.cupboard_door"];
+const BINS = ["door.store_w", "door.store_e"], SHUT = [...BINS, "door.store_door", "door.cupboard_door", "door.airing_door"];
 const scShut = () => { const g = SUGG_G.stairscurtain; return !!g && shown(g) && !S.scopen; };
 function walkDoors(x, feet, z) {            // a shut door opens as you come up to it
   const now = performance.now(); if (now - WALK.doorT < 200) return; WALK.doorT = now;
