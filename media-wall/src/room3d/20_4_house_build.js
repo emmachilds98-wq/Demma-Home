@@ -76,7 +76,8 @@ function buildHouse() {
       q.setIndex(keep); };
     const put = (g, geos, m, part) => { if (!geos.length) return;
       if (m.userData.hk === "stairpaint") geos.forEach(thinEdges);
-      if (geos.some(q => q.attributes.grain) && geos.some(q => !q.attributes.grain)) geos.forEach(q => q.attributes.grain || q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3), 3)));
+      if (GRAIN_ALONG.has(m.userData.hk)) geos.forEach(q => { q.computeBoundingBox(); const b = q.boundingBox, z = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z];
+        q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).map((_, i) => z[i % 3]), 3)); });   // N236, N642: each part's size, for worldUV
       if (geos.some(q => q.index) && geos.some(q => !q.index)) geos = geos.map(q => { if (!q.index) return q; const u = q.toNonIndexed(); q.dispose(); return u; });   // N37: boxes with profiles or turned shapes in one draw
       let rooms = null;
       if (!part && RVOL.length) { const V = geos.map(roomOf), ord = geos.map((q, i) => i).sort((a, b) => ((V[a] || [])[7] || 0) - ((V[b] || [])[7] || 0) || a - b);
@@ -116,7 +117,6 @@ function buildHouse() {
           if (keys.some(k => SHARED.has(k))) { const I = b.index.array, keep = [];
             b.groups.forEach((gp, f) => { if (!SHARED.has(keys[f])) for (let j = gp.start; j < gp.start + gp.count; j++) keep.push(I[j]); });
             b.setIndex(keep); b.clearGroups(); } }
-        if (GRAIN_ALONG.has(mk)) b.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(P.count * 3).map((q, i) => [w, h, d][i % 3]), 3));   // N236: its size, for worldUV
         return b; }
       if (CLOTH[mk] && !LOWD) return clothBox(mk, x0, y0, z0, x1, y1, z1, r);
       /* N27: the rounding as fine as it shows: under 0.8 cm one bevel an edge (bevelBox, 44 triangles), under 2 cm two steps (108);

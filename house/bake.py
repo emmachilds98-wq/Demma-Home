@@ -230,12 +230,26 @@ def uvs(sh):
     return out
 
 
-def smooth(m, sigma=SIGMA):
-    """The samples' grain out: a blur that stays inside each island (the light and the island's mask blurred alike, then divided)."""
+def cover(uv, n):
+    """The atlas' texels that belong to a face (n × n, rows top first)."""
+    import numpy as np
+    from PIL import Image, ImageDraw
+    im = Image.new("1", (n, n)); d = ImageDraw.Draw(im)
+    for _, _, u in uv:
+        for t in u.reshape(-1, 6) * n:
+            if t.min() < 0.99 * n: d.polygon([tuple(t[:2]), tuple(t[2:4]), tuple(t[4:])], fill=1, outline=1)
+    return np.asarray(im)
+
+
+def smooth(m, cov, sigma=SIGMA):
+    """The samples' grain out: a blur that stays inside each island (the light and the island's mask blurred alike, then divided). A dim
+    face has texels no sample lit: they are its own, dark, not the gap round it (N641: left out and left black, they drew round grey
+    smudges on the ceiling over the stairs down)."""
     import numpy as np
     r = int(3 * sigma); k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
     blur = lambda a: np.apply_along_axis(lambda v: np.convolve(v, k, "same"), 0, np.apply_along_axis(lambda v: np.convolve(v, k, "same"), 1, a))
-    mask = (m.max(2) > 0).astype(np.float32); w = blur(mask)
+    lit = m.max(2) > 0; near = lambda a, q: np.lib.stride_tricks.sliding_window_view(np.pad(a, q), (2 * q + 1, 2 * q + 1)).any((2, 3))
+    mask = (lit | (cov & ~near(~near(lit, 3), 3))).astype(np.float32); w = blur(mask)   # holes up to 6 texels across; wider is a face shut in behind another
     out = np.stack([blur(m[..., c] * mask) for c in range(3)], 2) / np.maximum(w, 1e-6)[..., None]
     return np.where(mask[..., None] > 0, out, m).astype(np.float32)
 
@@ -246,9 +260,9 @@ def write(site, maps, uv):
     from PIL import Image
     lit = np.concatenate([m[m.max(2) > 0] for m in maps.values()])
     scale = float(np.percentile(lit, 99.9)) or 1.0
-    files = {}
+    files, cov = {}, cover(uv, next(iter(maps.values())).shape[0])
     for tod, m in maps.items():                                   # a fourth root: the rooms' dim corners keep their steps beside a sunlit floor
-        m = smooth(m); n = m.shape[0]; e = int(n * 0.006) + 1; mean = m[m.max(2) > 0].mean(0); m[:e, :e] = mean; m[:e, n - e:] = mean   # the atlas' top corners (rows top first; islands sit in v 0.006 to 0.99): the unseen faces' and (0,0), the mean bounce
+        m = smooth(m, cov); n = m.shape[0]; e = int(n * 0.006) + 1; mean = m[m.max(2) > 0].mean(0); m[:e, :e] = mean; m[:e, n - e:] = mean   # the atlas' top corners (rows top first; islands sit in v 0.006 to 0.99): the unseen faces' and (0,0), the mean bounce
         px = (np.clip(m / scale, 0, 1) ** 0.25 * 255 + 0.5).astype(np.uint8)
         b = Image.fromarray(px); h = hashlib.sha1(px.tobytes()).hexdigest()[:10]; name = f"bake_{tod[:3]}.{h}.jpg"
         b.save(site / "tex" / name, quality=90, optimize=True); files[tod] = name

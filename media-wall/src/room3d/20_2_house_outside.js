@@ -323,8 +323,9 @@ function townTex() {    // the hill's face from across the valley: clusters of t
 }
 const gridFrom = g => { g.computeBoundingBox(); const b = g.boundingBox; return { x: -b.min.x, y: -b.min.y, z: -b.min.z }; };   // N183: the WC's splashback's grid from its own corner (it ran from the house's, its grout stepping across the panel)
 /* N236: a made oak piece's grain runs along each part's length, as the media wall's (03_materials boxGeo): each face's picture turned so its
-   grain (up the picture) runs the longer way of that face, from the box's own size (houseBox's "grain" attribute, dropped here) */
-const GRAIN_ALONG = new Set(["artisan"]);
+   grain (up the picture) runs the longer way of that face, from the part's own size (20_4 put's "grain" attribute, dropped here) */
+/* N642: and every other wood piece's: true where the photo's own grain runs up it, false where it runs across */
+const GRAIN_ALONG = new Map([["artisan", true], ["oak", true], ["bin_door", true], ["birch", false], ["pine", false], ["pine_dark", false], ["timber", false]]);
 function worldUV(geo, k, off) {
   const T = houseTex(k), G = geo.attributes.grain; if (!T) { if (G) geo.deleteAttribute("grain"); return geo; }
   const P = geo.attributes.position, N = geo.attributes.normal, uv = new Float32Array(P.count * 2), [sw, sh] = T.size, ox = off ? off.x : 0, oy = off ? off.y : 0, oz = off ? off.z : 0;
@@ -334,7 +335,7 @@ function worldUV(geo, k, off) {
   for (let i = 0; i < P.count; i++) {
     const x = P.getX(i) + ox, y = P.getY(i) + oy, z = P.getZ(i) + oz, nx = Math.abs(N.getX(i)), ny = Math.abs(N.getY(i)), nz = Math.abs(N.getZ(i));
     let u, v;
-    if (G && G.getX(i) + G.getY(i) > 0) { const dm = [G.getX(i), G.getY(i), G.getZ(i)], q = [x, y, z], ax = ny >= 0.7 ? [0, 2] : nx > nz ? [2, 1] : [0, 1], lg = dm[ax[1]] >= dm[ax[0]];
+    if (G && G.getX(i) + G.getY(i) > 0) { const dm = [G.getX(i), G.getY(i), G.getZ(i)], q = [x, y, z], ax = ny >= 0.7 ? [0, 2] : nx > nz ? [2, 1] : [0, 1], lg = (dm[ax[1]] >= dm[ax[0]]) === GRAIN_ALONG.get(k);
       u = q[lg ? ax[0] : ax[1]]; v = q[lg ? ax[1] : ax[0]]; }
     else if (ny > 0.3 && ny < 0.95 && (k === "tile" || k === "hung")) { const s2 = 1 / ny; if (nx > nz) { u = z; v = x * s2; } else { u = x; v = z * s2; } }   // along the slope at its own pitch (the back is 50°)
     else if (ny >= 0.7) { u = x; v = z; }

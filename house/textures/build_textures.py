@@ -485,7 +485,7 @@ def carpet_loop():
         return out
     T = wrap(wrap(P).transpose(1, 0, 2)).transpose(1, 0, 2)
     px, size = 512, round(T.shape[1] / 34 / 100, 2)               # 34 of its pixels a cm (the door bar's width)
-    col = (T / T.mean((0, 1)) * [122, 118, 110]).clip(0, 255).astype("uint8")   # her carpet's warm grey (model.MATS)
+    col = ((T / T.mean((0, 1))) ** 1.2 * [120, 116, 108]).clip(0, 255).astype("uint8")   # her carpet's warm grey (model.MATS)
     im = Image.fromarray(col).resize((px, px), Image.LANCZOS); im.save(HERE / "carpet_loop_map.jpg", quality=84, optimize=True)
     big = np.asarray(im.convert("L"), np.float64) / 255; big = np.tile(big, (3, 3)); big = blur(big, 1)
     h = 0.42 * big + 0.55 * blur(big, 4)                          # each strand, and the loop it's in
