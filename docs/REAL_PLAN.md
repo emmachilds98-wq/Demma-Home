@@ -607,7 +607,7 @@ saved version once it's the base (N608). No shapes, no new lights, the light as 
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N630 | **Mirrors.** The hall's and the bathroom's show the room when you stand by them, the others a drawn sheen that isn't their room. Every mirror shows its own room's reflection, kept still while you walk (no second draw of the house a frame) | `09_house_views.js`, `07_suggestions_ideas.js` | N608 | Open |
+| N630 | **Mirrors.** Only the hall's and the bathroom's drew their room, blurred round one point (a flat grey from most places); the rest showed a painted sheen. Every mirror (the WC's, the landing's, the living room's, a cabinet's mirror back, a piece added in Edit room) shows its own room, sharp and the right way round as you walk past: the room drawn once round the glass a face a still frame, again when the room or the light changes; no second draw of the house a frame | `09_house_views.js` (`mirrorStep`, `mirrorFind`), `07_suggestions_ideas.js` (`mirGlass`) | | Done |
 | N631 | **Through the windows.** The glass by day and evening from inside: a clear view out, a faint reflection at a slant, frosted panes as frosted glass and not flat grey | `09_house_views.js` (`glassTod`), `20_1_house_materials.js` | N608 | Open |
 | N632 | **Display cases.** Their glass and what stands behind it: clear from the front, a soft reflection at a slant, the shelves' things readable by day and evening | `05_dining_cabinet.js`, `03_materials.js` | N608 | Open |
 | N633 | **The next weakest surfaces**, picked in the rooms after the three above: materials only | `20_1_house_materials.js` | N630-N632 | Open |
