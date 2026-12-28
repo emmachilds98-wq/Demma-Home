@@ -433,9 +433,9 @@ def carpet_loop():
     rows of loops on a slant, each loop's tone a step light or dark in warm greys (Emma's photo, 27 Dec); it tiles (whole cycles across)"""
     import numpy as np
     meta = json.loads((HERE / "textures.json").read_text())
-    px, size = 512, 0.4
+    px, size = 128, 0.2
     y, x = (np.mgrid[0:px, 0:px].astype(np.float32) + 0.5) / px
-    A, B, K1, K2 = 3, 2, 22, 30                                   # the rib (A x + B y) and the loop along it (-B x + A y): whole cycles, so it wraps
+    A, B, K1, K2 = 3, 2, 11, 15                                   # the rib (A x + B y) and the loop along it (-B x + A y): whole cycles, so it wraps
     rib = (A * x + B * y) * K1; ri = np.floor(rib).astype(np.int64)
     lp = (-B * x + A * y) * K2 + 0.5 * (ri % 2); li = np.floor(lp).astype(np.int64)
     fr, fl = rib - ri - 0.5, lp - li - 0.5
@@ -443,7 +443,7 @@ def carpet_loop():
     hh = np.clip(1.15 - cell * 2.1, 0, 1) ** 0.8                 # each loop a rounded tuft, a dip between
     t = np.random.default_rng(7).random((97, 101))[ri % 97, li % 101]
     big = np.kron(np.random.default_rng(9).random((8, 8)), np.ones((px // 8, px // 8)))
-    big = (big + np.roll(big, 17, 0) + np.roll(big, 17, 1)) / 3   # a slow light and dark across it, as the photo's
+    big = (big + np.roll(big, 5, 0) + np.roll(big, 5, 1)) / 3   # a slow light and dark across it, as the photo's
     light = np.array([206, 208, 214], np.float32); dark = np.array([116, 117, 125], np.float32)   # the neutral grey of the photo's lit side
     k = np.clip(0.18 + 0.7 * t * (0.7 + 0.3 * big) + 0.25 * (hh - 0.5), 0, 1)
     col = (dark + (light - dark) * k[..., None]) * (0.55 + 0.45 * hh)[..., None]   # the dips between loops dark
@@ -451,9 +451,9 @@ def carpet_loop():
     gy, gx = np.gradient(h, size / px * 100)
     nrm = np.dstack([-gx * 0.9, gy * 0.9, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
     save = lambda a, n, q, f: Image.fromarray(a).resize((px // f,) * 2, Image.LANCZOS if f == 1 else Image.BOX).save(HERE / f"carpet_loop_{n}.jpg", quality=q)
-    save(np.clip(col, 0, 255).astype("uint8"), "map", 84, 2)
-    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 4)
-    save((np.clip(0.95 - 0.1 * hh, 0, 1) * 255).astype("uint8"), "rough", 80, 4)
+    save(np.clip(col, 0, 255).astype("uint8"), "map", 86, 1)
+    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 1)
+    save((np.clip(0.95 - 0.1 * hh, 0, 1) * 255).astype("uint8"), "rough", 80, 2)
     meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (drawn)", size=size, url="", licence="ours")
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
     print("carpet_loop written")

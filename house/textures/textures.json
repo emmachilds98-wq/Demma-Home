@@ -326,13 +326,13 @@
  },
  "carpet_loop": {
   "asset": "made by build_textures.carpet_loop (drawn)",
-  "size": 0.4,
+  "size": 0.2,
   "url": "",
   "licence": "ours"
  },
  "stair_dn": {
   "asset": "made by build_textures.carpet_loop (drawn)",
-  "size": 0.4,
+  "size": 0.2,
   "url": "",
   "licence": "ours",
   "like": "carpet_loop"
