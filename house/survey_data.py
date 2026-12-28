@@ -46,8 +46,6 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
                src="B: the back photo: a red-tipped shrub in the west border behind the cordyline (E)"),
           dict(id="shrub_e", kind="broadleaf", x=8.0, y=-260.0, z=-420.0, h=190.0, spread=100.0, stems=3, r=2.5, leaf=22.0, cards=220, tone="red",
                src="B: the back photo: a red-tipped shrub in the east bed by the house (E)"),
-          dict(id="front_tree", kind="broadleaf", x=8.0, y=-15.0, z=800.0, h=300.0, spread=200.0, stems=2, r=3.0, leaf=26.0, cards=380,
-               src="B: the front photo (photo_house_front_25oct.png): the young tree on the strip by the neighbour's fence (E)"),
           dict(id="front_shrub_0", kind="shrub", x=300.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
                src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
           dict(id="front_shrub_1", kind="shrub", x=360.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
@@ -93,9 +91,7 @@ GARDEN_IDEAS = [
 # the things in the gardens (the view photos, photo_view_full_24oct.jpg; E): ours, by the house on the path's side, the round black
 # table and three folding chairs (two cream recliners, a navy one); east of our fence, past the alley's house, a 3 m trampoline (green
 # pad, black net) about 13 m out and a brown shed with a grey shingle roof at the end; west, next door's orange-brown shed at its end
-GARDEN_THINGS = [dict(id="front_timber", kind="timber", own="ours", colour="#6d5a47",   # N666: the front's neighbour fence and the post at the drive's corner (the front photo): x, y, z spans, house cm
-                      boxes=[[-26.0, -22.0, -16.0, 85.0, 527.4, 1075.4], [24.0, 32.0, -16.0, 40.0, 1047.4, 1055.4]]),
-                 dict(id="dryer", kind="dryer", own="ours", x=170.0, z=-1250.0),
+GARDEN_THINGS = [dict(id="dryer", kind="dryer", own="ours", x=170.0, z=-1250.0),
                  dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
                  dict(id="recliner_1", kind="chair", own="ours", x=318.0, z=-500.0, turn=200.0, colour="#e6e1d6", recline=True),
                  dict(id="recliner_2", kind="chair", own="ours", x=300.0, z=-585.0, turn=270.0, colour="#e6e1d6", recline=True),
