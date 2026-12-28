@@ -327,7 +327,7 @@ def _new_spots():
        ["boxes"])
     # ------------------------------------------------ bedroom 2
     b2, d2 = _room("bed2"), _door("bed2_door")
-    sp("bed2_overdoor", "bed2", "Over its door", "over door", [b2["x1"] - 20, hd("first"), d2["a"] - 3, b2["x1"], top("first"), d2["b"] + 3], "x1",
+    sp("bed2_overdoor", "bed2", "Over its door", "over door", [b2["x1"] - 20, hd("first"), d2["a"] - 1.5, b2["x1"], top("first"), min(d2["b"] + 3, b2["z1"])], "x1",
        ["records", "books", "boxes", "display"])
     # ------------------------------------------------ the master bedroom
     ms, m1 = _room("master"), _room("master_1")

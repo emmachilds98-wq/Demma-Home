@@ -713,8 +713,15 @@ def features(pg, b, w, h, base):
       R3D.setFinishes({ bed2: { 0: '#899081', 5: 'oak', 8: 'dome' } }); await sl(200); q('#r3d-finschname').value = 'A'; q('#r3d-finschsave').click();
       R3D.setFinishes({ landing: { 4: '#e8c0c8' } }); await sl(200); q('[data-finsch="0"]').click(); await sl(300);
       const got = JSON.stringify(R3D.finishes()); try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {} R3D.setFinishes(was); return got; }""")
-    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"}}':
+    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"},"living":{"0":"#899081","1":"#899081","2":"#899081","3":"#899081"}}':   # 27 Dec: her living room's colours are the base now (client_finishes.json)
         fails.append(f"{w}: the house's colours saved as a scheme, others set, the scheme back: {sc} (want bedroom 2's back wall, oak floor and flush dome)")
+    c3 = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, service_workers="block")   # 28 Dec: her base (house/base_edits.json) seeded into a fresh device
+    p3 = c3.new_page(); p3.set_default_timeout(300000); localcdn.route(p3); p3.goto(base + "index.html?seedbase")
+    p3.wait_for_function("window.R3D && R3D.ready", timeout=240000)
+    bs = p3.evaluate("async () => { for (let i = 0; i < 200; i++) { const E = R3D._dbg.HEDITS; if (E['master.chest'] && E['master.chest'].removed && Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length >= 2 && E['bed2.radiator']) break; await new Promise(r => setTimeout(r, 150)); } const E = R3D._dbg.HEDITS; return { rows: Object.keys(window.DemmaStore.rows('edits')).length, chest: !!(E['master.chest'] && E['master.chest'].removed), lamps: Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length, radiator: !!E['bed2.radiator'] }; }")
+    c3.close()
+    if bs != {"rows": 29, "chest": True, "lamps": 2, "radiator": True}:
+        fails.append(f"{w}: her base seeded into a fresh device (?seedbase): {bs} (want 29 rows, the master's chest taken out, her two lava lamps added, bedroom 2's radiator moved)")
     return fails
 
 

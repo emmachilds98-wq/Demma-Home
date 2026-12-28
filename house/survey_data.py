@@ -547,11 +547,11 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
              # leaf), the 15 kept, the master's door 10 nearer the switch (the switch stays: 6 off the frame now)
              # the client: "further adjust the boiler cupboard door to fit between the two bedrooms without moving bedroom doors":
              # its frames meet theirs (the 15 gone), the leaf 73 (E: a 711 leaf in its lining), the cupboard 85 behind it
-             "airing_door": (59.3, 130.3),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
+             "airing_door": (69.3, 129.3),                  # a standard door (686 leaf, 71 in its lining: E), bedroom 2's frame to the master's                  # the cupboard 60 (client), its door 48 (E), centred; v78b 70 and 58; V1.8 48 (the cupboard back to the wardrobes' line)
              # the client: "adjust my bedroom door/master bedroom and boiler cupboard door to fit better within their gaps": the
              # frames as their v69 words, edge to edge: bedroom 2's 3 off the corner, the cupboard's straight after (no sliver between),
              # 15, the master's (76, as bedroom 2's: a 762 door, E), 40 to the corridor's end
-             "cupboard_door": (-19.0, 31.0), "bed2_door": (-28.7, 47.3), "master_door": (149.5, 225.5),
+             "cupboard_door": (-19.0, 31.0), "bed2_door": (-30.5, 49.5), "master_door": (149.5, 229.5),
              # photo_landing_from_office_26oct reads the opening about 61 (a 610 leaf), but the client's "stops on the bath,
              # 15 behind it" ties the leaf to the bath (184): 61 would need a 192 bath. Kept 68 until the tape (Measure: bath_door, bath_bath)
              "bath_door": (290.2, 358.2),
@@ -591,7 +591,7 @@ DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", 
              "bed3_door": dict(deg=75.0)}   # the client: "front door's handle is on the right hand side and opens inwards" (from outside; the hall photo: on the left from inside)
 # the client's photo of the landing doors (27 Oct): bedroom 2's frame has a moulded cap over its head, wider than its legs (E: 35 deep,
 # 25 past each leg), on the landing's side
-HEAD_CAP = {"bed2_door": "landing"}
+HEAD_CAP = {}   # N607 (27 Dec, the client: "remove the random bar above bedroom 2's door frame, should match height of all other doors"): the cap is gone, its head is the others'
 # the client (17 Dec 2026, a picture from above, a red line where her door stops on the bath): "bathroom sticks out causing wall issues,
 # my actual bathroom door doesnt open all the way because of my bath, which might be the issue": the bathroom's front wall 2.2 back, its
 # room side on the stairwell's edge (-41), so the door stops on the bath's end about 74° open, as her line (was 84°, 15 behind it)
@@ -627,7 +627,7 @@ BED2_1 = None                                         # bedroom 2's door fits it
 AIRING = dict(into_bed2=29.2,   # N558 (18 Dec, the client: "the wall ... stick out ... on the left of the room's door frame, it should align"): its face on the frame's edge (z 50.3), was 2 off it
                    into_master=0.0, wall_bed2=4.0, wall_master=6.0)
 MASTER_1 = dict(x=(202.0, 251.0), z=(268.1, 499.4))   # the master past its alcove by the door (the wall 19 in for the office)
-SWITCHES_AT = {("master_door", "landing"): 237.4}   # the client: the master's switch in the middle of the gap to the corridor's end
+SWITCHES_AT = {("master_door", "landing"): 239.4}   # 27 Dec: 2 along, the door 80 wide (her saved edit)    # the client: the master's switch in the middle of the gap to the corridor's end
 # the client: "the light switch for the bathroom is in the bathroom and is a string on the ceiling on the right as you walk in": no
 # switch on the wall by its door, a pull cord from the ceiling just inside on the right (walking in toward the back: the low-x side)
 NO_DOOR_SWITCH = {"bath_door", "wc_door"}
