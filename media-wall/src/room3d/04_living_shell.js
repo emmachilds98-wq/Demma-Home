@@ -160,7 +160,17 @@ function buildShell() {
       flat(xp, xb, zd, zl, y0 + 1, texd("concrete", "#9b958a", BG.path, BG.lawn_end));           // the path down the left (looking out)
       for (const [xa, xc, za] of [[xe, xp, zd], [xb, x1, z0], [x0, xl, z0]]) flat(xa, xc, za, zl, y0 + 0.5, at(PT, xc - xa, za - zl));   // the beds
       const zt = z1; flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, to our far fence
-      box(x0 - 4, x0, y0, y0 + BG.fence_e, z0 - 100, z1, fence(BG.fence_e));                       // the east fence, lower, its gate by the house
+      { /* N666: the east fence with its gate in the 1 m gap by the house: the boards and the gate (a panel, two rails) are one mesh, one draw. The
+           gate's boards take the fence's picture squeezed to its width (u), the rails stand 3 proud on the garden side */
+        const FH = BG.fence_e, FL = z0 - 100 - z1, gp = [],
+          put = (xa, xb, ya, yb, za, zb, uk) => {
+            const g = new THREE.BoxGeometry(Math.abs(xb - xa) * M, Math.abs(yb - ya) * M, Math.abs(zb - za) * M);
+          if (uk) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * uk); }
+          g.translate(-(xa + xb) / 2 * M, (ya + yb) / 2 * M, (za + zb) / 2 * M); gp.push(g); };
+        put(x0 - 4, x0, y0, y0 + FH, z0 - 100, z1, 1);
+        put(x0 - 4, x0, y0, y0 + FH - 6, z0, z0 - 100, 100 / FL);                                   // the gate's boards
+        for (const yy of [y0 + 18, y0 + FH - 30]) put(x0, x0 + 3, yy, yy + 9, z0 - 2, z0 - 98, 90 / FL);   // its rails
+        const gm = new THREE.Mesh(mergeGeometries(gp), fence(FH)); gm.castShadow = gm.receiveShadow = true; garden3d.add(gm); }                       // the east fence, lower, its gate by the house
       box(x1, x1 + 4, y0, y0 + FW.low, z0, z0 - FW.low_to, fence(FW.low, FW.low_to)); box(x1, x1 + 4, y0, y0 + FW.h, z0 - FW.low_to, z1, fence(FW.h, GD.length - FW.low_to));   // the west, low by the house
     } else {
       flat(x0, x1 - GD.path, zp, z1, y0, texd("lawn", "#55613f", x1 - GD.path - x0, zp - z1));     // the lawn

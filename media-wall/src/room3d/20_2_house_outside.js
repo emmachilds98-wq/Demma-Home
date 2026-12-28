@@ -267,7 +267,7 @@ function buildThings(grp, own) {
   const y0 = (R.HOUSE3.lawn ?? -260), add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.copy(v3(x, y, z)); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; o.raycast = () => {}; grp.add(o); return o; };
   const cyl = (r0, r1, h, n = 20) => new THREE.CylinderGeometry(r0 * M, r1 * M, h * M, n);
   const black = thingMat("#1c1d1f", { roughness: 0.35 }), steel = thingMat("#2a2b2d", { roughness: 0.5, metalness: 0.4 });
-  const BK = [];
+  const BK = [], BR = [], brown = L.find(t => t.kind === "timber");
   for (const t of L) {
     if (t.kind === "table") {                                  // a round glass top on a pedestal
       add(cyl(t.d / 2, t.d / 2, 1.2, 32), thingMat("#151618", { roughness: 0.15 }), t.x, y0 + t.h, t.z);
@@ -291,6 +291,8 @@ function buildThings(grp, own) {
       for (let k = 0; k < 4; k++) {
         const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a);
         g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); BK.push(g); }
+    } else if (t.kind === "timber") {                          // N666: weathered timber boxes (house cm), one draw for all
+      for (const [xa, xb, ya, yb, za, zb] of t.boxes) BR.push(new THREE.BoxGeometry((xb - xa) * M, (yb - ya) * M, (zb - za) * M).translate(-(xa + xb) / 2 * M, (ya + yb) / 2 * M, (za + zb) / 2 * M));
     } else if (t.kind === "shed") {                            // walls, a pitched roof across, a door in its front
       const [xa, xb] = t.x, [za, zb] = t.z, w = xb - xa, d = Math.abs(za - zb), zm = (za + zb) / 2, wall = thingMat(t.wall, { roughness: 0.9 }), roof = thingMat(t.roof, { roughness: 0.95 });
       add(new THREE.BoxGeometry(w * M, (t.eave - y0) * M, d * M), wall, (xa + xb) / 2, (y0 + t.eave) / 2, zm);
@@ -300,6 +302,7 @@ function buildThings(grp, own) {
       add(new THREE.BoxGeometry(80 * M, 180 * M, 0.02), thingMat("#5a4030", { roughness: 0.9 }), (xa + xb) / 2, y0 + 90, Math.max(za, zb) + 1);
     }
   }
+  if (BR.length) { const m = new THREE.Mesh(mergeGeometries(BR), thingMat(brown.colour, { roughness: 0.92 })); m.castShadow = m.receiveShadow = true; m.raycast = () => {}; grp.add(m); }
   if (BK.length) { const m = new THREE.Mesh(mergeGeometries(BK), black); m.castShadow = true; m.raycast = () => {}; grp.add(m); }
 }
 function buildNextGardens(grp) {
