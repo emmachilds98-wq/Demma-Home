@@ -11,12 +11,22 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#b8844f", [120, 220], ["kopt.bar.slim", "kopt.bar.slim.stool", "kopt.bar.slim.stool2"]],
     ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
       "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
-    ["tall", "Tall larder unit", "Gloss 45 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]]] },
+    ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
+    // N792: the bar off its wall (the radiator on show, more room at the door): the back wall's bare stretch by the boiler
+    ["back", "Counter on the back wall", "Oak 128 × 40 at 92 on the bare wall by the boiler, your two stools at it (E, made to fit)", "#a87a48",
+      [140, 260], ["kopt.bar.back", "kopt.bar.back.stool", "kopt.bar.back.stool2"]],
+    ["bench", "Bench nook", "Lift-lid bench 120 × 43 under the boiler, its 15 below kept; a 110 × 65 table, two chairs (E, made to fit)", "#7f8d72",
+      [500, 950], ["kopt.bar.bench", "kopt.bar.bench.chair", "kopt.bar.bench.chair2"]],
+    ["fold", "Drop-leaf table", "90 × 50 oak on the back wall, folds down to 12; two chairs (E)", "#c9a06a",
+      [90, 200], ["kopt.bar.fold", "kopt.bar.fold.chair", "kopt.bar.fold.chair2"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
     ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "Units' gloss round the 40 × 70 × 30 boiler, lift-off front, 15 clear below (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
-    ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
+    ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]],
+    // N791: the manual's gaps kept (5 each side, 15 below, 45 clear in front with it open); its gauge and valves reached by opening it
+    ["units", "Wall-unit doors", "Gloss box to the ceiling, two doors and handles as the wall cupboards'; they open for a service (E)", "#d9d9d4", [150, 280], ["kopt.boiler.units"]],
+    ["rattan", "Oak and cane", "Oak frame with a cane front, lift-off; air through it, though its manual needs none (E)", "#c8a874", [150, 260], ["kopt.boiler.rattan"]]] },
   104: { name: "The larder, under the stairs", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",

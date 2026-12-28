@@ -14,11 +14,11 @@ const KIT_HANDLE_P = [4, 10], KIT0 = new WeakMap(), KIT_TEX = {};
 /* N395: the kitchen's designs, options to pick (key, name, one line: what, size, rough cost, source fit.SOURCES n395cook; £ lo, hi) */
 const KIT_COOK = [["now", "As now", "Your electric cooker, 50 wide", [0, 0]],
   ["elec50", "50 cm electric", "Freestanding, twin cavity, ceramic top, black, 50 × 60 × 90; on the cooker's own circuit, no gas (Beko KDVC563AK, Currys)", [330, 430]],
-  ["gas50", "50 cm gas", "Freestanding, twin cavity, black, 50 × 60 × 90 (Hotpoint HDG5GCB, Currys); needs a gas pipe run from the boiler, Gas Safe fitted", [550, 850]],
+  ["gas50", "50 cm gas", "Twin cavity, 50 × 60 × 90 (Hotpoint HDG5GCB). Gas: copper from the boiler's supply, low behind the units, to a tap behind it; a Gas Safe engineer sizes and fits it", [700, 1150]],
   ["raised", "Your oven raised", "Your single oven at eye height in a 60 tall housing where the fridge is; pan drawers in the cooker's gap, the hob as picked", [500, 900]]];
 /* the hob with her raised oven (slot 108): no gas there now, so induction (a 13 A plug-in) is the plan's */
 const KIT_HOB = [["ind", "Induction in the gap", "60 induction over the pan drawers, plugs in, no gas (Beko HIIP64430QT, Currys)", [200, 320]],
-  ["gas", "Gas in the gap", "58 gas hob over the pan drawers (Beko HIAW64225SX); a gas pipe run from the boiler, Gas Safe fitted", [400, 650]],
+  ["gas", "Gas in the gap", "58 gas hob over pan drawers (Beko HIAW64225SX). Gas: copper from the boiler's supply, low behind the units, to a valve under it; Gas Safe fitted", [550, 950]],
   ["u70", "Induction by the gap", "Over the 70 unit beside it (a shallow top drawer), a telescopic hood in the cupboard over (Bosch DFM063W57B); pan drawers in the gap", [420, 640]]];
 const KIT_FRIDGE = [["now", "Where it is", "In its gap by the cupboard", [0, 0]],
   ["larder", "In the larder", "At the larder's back, facing the door, a new socket; a 50 unit and worktop in its gap", [230, 420]],
@@ -139,6 +139,8 @@ function kitPicks() {   // what's shown: the plan's while it's held
 }
 function kitHidden(F) {   // {item id: removed} for what the picks don't show, on this floor
   const p = kitPicks(), cooks = p.cook === "gas50" || p.cook === "elec50" ? ["kopt.cook." + p.cook] : p.cook === "raised" ? ["kopt.cook.housing", "kopt.cook.pans", "kopt.cook.hob." + p.hob] : [];
+  if (p.cook === "gas50") cooks.push("kopt.cook.gas.run", "kopt.cook.gas.cooker");   // N790: the gas pipe from the boiler with a gas pick
+  if (p.cook === "raised" && p.hob === "gas") cooks.push("kopt.cook.gas.run", "kopt.cook.gas.hob");
   const show = new Set([...cooks,
     ...(p.fridge === "larder" ? ["kopt.fridge.larder", ...(p.fk === "housing" ? ["kopt.fridge.housing"] : []), ...(p.cook === "raised" ? [] : ["kopt.fridge.gap"])] : [])]);
   const off = [...(p.cook !== "now" ? ["kitchen.cooker"] : []), ...(p.cook === "raised" ? ["kitchen.over_fridge"] : []), ...(p.fridge === "larder" ? ["kitchen.fridge", "larder.back"] : [])];
