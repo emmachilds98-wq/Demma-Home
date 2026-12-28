@@ -261,15 +261,15 @@ class Out:
         stretched sx along x and sz along z (oval)."""
         self.lathes.append(dict(m=m, c=[round(cx, 1), round(y0, 1), round(cz, 1)], p=[[round(r, 2), round(h, 2)] for r, h in prof], s=[round(sx, 3), round(sz, 3)], t=self._t()))
 
-    def loft(self, m, rings, square=False):
+    def loft(self, m, rings, square=False, fine=1):
         """N694: a moulded shape (a bath, a basin, a pan): rings of as many points each [(x, y, z)], skinned one to the next and shaded
         smooth. The rings run as a turned shape's profile does (up the outside, over the rim, down the inside), each ring anticlockwise
         in x, z. Kept among the turned shapes: its box as their radius 1 and stretch, its rings from its middle (g).
-        square: it stands on the floor as a box does (sq: its shade there)."""
+        square: it stands on the floor as a box does (sq: its shade there). fine: decimals kept (a cloth's folds want 2)."""
         P = [p for r in rings for p in r]; lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
         cx, y0, cz = round((lo[0] + hi[0]) / 2, 1), round(lo[1], 1), round((lo[2] + hi[2]) / 2, 1)
         self.lathes.append(dict(m=m, c=[cx, y0, cz], p=[[1, 0], [1, round(hi[1] - y0, 2)]], s=[round((hi[0] - lo[0]) / 2, 3), round((hi[2] - lo[2]) / 2, 3)],
-                                g=[[round(v, 1) for x, y, z in r for v in (x - cx, y - y0, z - cz)] for r in rings], t=self._t(), **(dict(sq=1) if square else {})))
+                                g=[[round(v, fine) for x, y, z in r for v in (x - cx, y - y0, z - cz)] for r in rings], t=self._t(), **(dict(sq=1) if square else {})))
 
     def part(self, name, pivot, axis, angle, t0=0, label=None):
         """v68: a piece that moves in the viewer (the ottoman's lid): its own boxes, turning `angle` degrees about `axis` through `pivot`.
@@ -3429,22 +3429,45 @@ def bathroom(o):
         return rring(bx0, bx1 + e, y + yy, bz0, bz1 + e, [r, 0.3, 0.3, r], 7)
     def hollow(yy, i, a, b_, r):                                    # i in from its sides, a from the window's end, b_ from the door's
         return rring(bx0 + 7.5 + i, bx1 - 7 - i, y + yy, bz0 + a, bz1 - b_, [(r, r * 1.25)] * 2 + [(r * 0.8, r * 0.8)] * 2, 7)
-    o.loft("sanitary", [br(0), br(h_ - 4), br(h_ - 4, 0.9), br(h_ - 1, 0.9, 1.6), br(h_ - 0.3, 0.6, 1.8), br(h_, 0, 2.4),
-                        hollow(h_, 0, 9, 9, 25), hollow(h_ - 0.4, 0.8, 9.8, 9.8, 25), hollow(h_ - 2, 1.5, 11, 10.6, 25), hollow(h_ - 18, 3.4, 17, 12.6, 24),
-                        hollow(h_ - 32, 5, 24, 14.6, 23), hollow(h_ - 38, 6.6, 28, 17, 22), hollow(h_ - 41, 9.5, 33, 21, 19), hollow(h_ - 42.2, 14, 40, 28, 14), hollow(h_ - 42.6, 22, 54, 44, 5)], square=True)
-    o.box("bpanel", bx1, y + 0.5, bz0 + 0.5, bx1 + 0.6, y + h_ - 4.2, bz1 - 0.5)   # N225: the panel along its open side, its own (hers to change)
+    # N696, the photos close up: the rim a deep rolled lip (5.5) standing over the panels, its hollow turning in on a soft round
+    LIP = 5.5
+    o.loft("sanitary", [br(h_ - LIP - 6, -3), br(h_ - LIP + 0.4, -3), br(h_ - LIP + 0.4, 0.2, 1), br(h_ - LIP, 0.5, 1.2), br(h_ - LIP + 0.5, 0.9, 1.6), br(h_ - 1.8, 0.9, 1.8), br(h_ - 0.7, 0.55, 2), br(h_ - 0.15, -0.2, 2.4), br(h_, -1.2, 3),
+                        hollow(h_, -0.8, 8.2, 8.2, 25.6), hollow(h_ - 0.25, 0.1, 9.1, 9.1, 25), hollow(h_ - 0.9, 0.8, 9.9, 9.8, 25), hollow(h_ - 2.2, 1.3, 10.8, 10.4, 25), hollow(h_ - 10, 2.3, 13.8, 11.5, 24.5), hollow(h_ - 18, 3.4, 17, 12.6, 24),
+                        hollow(h_ - 26, 4.2, 20.6, 13.6, 23.5), hollow(h_ - 32, 5, 24, 14.6, 23), hollow(h_ - 36, 6, 26.6, 16, 22.5), hollow(h_ - 39, 7.6, 29.6, 18.4, 21.5), hollow(h_ - 41, 9.8, 33.4, 21.4, 19), hollow(h_ - 42.1, 13.4, 39, 27, 14.5), hollow(h_ - 42.6, 22, 54, 44, 5)])
+    # its panels under the lip (their own colour, hers to change): a long one and an end one, a corner joint, each over a plinth set back
+    pt, ph, px = y + h_ - LIP + 0.6, y + 9.0, bx1 - 0.9
+    o.box("sanitary", bx0, y, bz0, px - 2.4, ph - 0.4, bz1 - 3.3)     # behind them, down to the floor
+    pq = px - 0.3                                                    # the plinth's face
+    o.box("bpanel", pq - 1.2, y, bz0 + 0.3, pq, ph - 0.6, bz1 - 1.2); o.box("bpanel", bx0 + 0.2, y, bz1 - 2.5, pq - 1.2, ph - 0.6, bz1 - 1.2)
+    o.box("bpanel", px - 1.6, ph, bz0 + 0.3, px, pt, bz1 - 6.7); o.box("bpanel", px - 1.6, ph, bz1 - 6.1, px, pt, bz1 - 0.9)
+    o.box("bpanel", bx0 + 0.2, ph, bz1 - 2.5, px - 1.6, pt, bz1 - 0.9)
+    o.box("gap", bx0 + 0.3, ph - 0.6, bz0 + 0.4, px - 0.9, ph, bz1 - 1.8); o.box("gap", px - 1.4, ph, bz1 - 6.7, px - 0.7, pt, bz1 - 6.1)   # their joints
+    # the white silicone where the rim meets the tiles
+    o.prism("sanitary", "z", bz0, bz1, [(bx0 - 0.3, y + h_ - 0.2), (bx0 + 0.9, y + h_ - 0.2), (bx0 + 0.35, y + h_ + 0.2), (bx0 - 0.1, y + h_ + 0.8), (bx0 - 0.3, y + h_ + 0.8)])
+    o.prism("sanitary", "x", bx0, bx1 - 1, [(bz0 - 0.1, y + h_ - 0.2), (bz0 + 0.9, y + h_ - 0.2), (bz0 + 0.35, y + h_ + 0.2), (bz0, y + h_ + 0.8), (bz0 - 0.1, y + h_ + 0.8)])
+    o.tube("bfit", "z", bz1 - 13.2, bz1 - 11.0, (bx0 + bx1) / 2, y + h_ - 11, 3.3, 24)   # the overflow over the plug (E: the curtain hides it in the photo)
     o.lathe("bfit", (bx0 + bx1) / 2, y + h_ - 42.6, bz1 - 46, [(3.4, 0), (3.4, 1.4), (3, 1.9), (0, 2)])   # the black plug, at the shower's end (the photo)
     ry = y + B["rail_y"]; rx = bx1 - 1                              # the rail: one flat bar from the wall, round the bath's open side and back to the wall (the photo)
     arc = lambda cx, cz, r, a0: [(cx + r * math.cos(math.radians(a0 + 90 * k / 6)), cz + r * math.sin(math.radians(a0 + 90 * k / 6))) for k in range(7)]
     za_, zb_ = bz0 + 5, bz1 - 1.5; side = lambda d: [(bx0 + 0.3, za_ + d)] + arc(rx - 13, za_ + 13, 13 - d, 270) + arc(rx - 13, zb_ - 13, 13 - d, 0) + [(bx0 + 0.3, zb_ - d)]
     o.prism("steel_dark", "y", ry, ry + 3.4, side(0) + side(1.1)[::-1])
-    def fold(yy, dx, amp, z0_, z1_, n=48):                          # the white curtain drawn to the door's end: one cloth in folds, hung in the tub, fuller at its hem
-        w = [(rx - 0.5 - dx + amp * math.sin(k / n * 5.5 * 2 * math.pi) + 0.35 * amp * math.sin(k / n * 2.3 * 2 * math.pi + 1), z0_ + (z1_ - z0_) * k / n) for k in range(n + 1)]
-        return [(x + 0.2, yy, z) for x, z in w] + [(x - 0.2, yy, z) for x, z in w[::-1]]
-    o.loft("curtain", [fold(ry - 2.5, 0, 0.9, bz1 - 32, bz1 - 15), fold(ry - 12, 0.4, 1.5, bz1 - 32.5, bz1 - 14.5), fold(ry - 60, 4, 2.0, bz1 - 33.5, bz1 - 14), fold(y + h_ + 20, 9.5, 2.3, bz1 - 34, bz1 - 13.5),
-                       fold(y + h_ - 6, 13, 2.3, bz1 - 34, bz1 - 13.6), fold(y + 24, 16, 2.2, bz1 - 34, bz1 - 16)][::-1])
-    for k in range(6):                                              # its hooks
-        o.box("steel_dark", rx - 1.2, ry - 3, bz1 - 31.5 + k * 3.2, rx - 0.4, ry + 0.4, bz1 - 31 + k * 3.2)
+    # N696: the white curtain drawn to the door's end: one soft cloth, gathered at its hooks, its folds no two alike, wandering a little
+    # and opening to the hem, laid against the tub's inside
+    CZ, NF, HK = bz1 - 27.5, 7, 8                                   # its middle, its folds, its hooks
+    def inside(z, d):                                               # how far in from the bath's open side the hollow's face is there, d under the rim
+        t_ = min(1, max(0, d) / 32); r_ = 20 - 1.6 * t_; end = bz1 - 9 - 5.6 * t_; k_ = max(0, z - (end - r_)); return 7 + 5 * t_ + r_ - math.sqrt(max(0, r_ * r_ - min(k_, r_) ** 2))
+    def fold(t, n=84):                                              # t: 0 at the hooks, 1 at the hem
+        yy = ry - 2.2 + (y + 22 - ry + 2.2) * t; amp = 0.9 + 1.9 * min(1, t * 5) ** 0.7 + 0.5 * t; hw = 10.5 + 3.6 * t ** 0.8; w = []
+        for k in range(n + 1):
+            u = k / n; q = 2 * math.pi * (NF * u + 0.16 * math.sin(2 * math.pi * u * 1.7 + 0.6) + 0.1 * math.sin(3.1 * t + 9 * u) * t)
+            a_ = amp * (0.78 + 0.3 * math.sin(2.3 + 11 * u) * min(1, t * 3)); z = CZ - hw + 2 * hw * u + 0.7 * min(1, t * 4) * math.sin(2 * q)
+            x = rx - 0.5 - 13 * t + a_ * math.sin(q) + 0.5 * math.sin(4 * t + 5 * u) * t
+            if yy < y + h_ + 6: x = min(x, bx1 - inside(z, y + h_ - yy) - 0.8 - 0.25 * (a_ - a_ * math.sin(q)))   # against the tub, its folds pressed flatter
+            w.append((x, yy - (1.3 * abs(math.sin(math.pi * HK * u)) * (1 - t) ** 24) + (0.5 * math.sin(q + 1) if t == 1 else 0), z))
+        return [(x + 0.12, y_, z) for x, y_, z in w] + [(x - 0.12, y_, z) for x, y_, z in w[::-1]]
+    o.loft("curtain", [fold(t) for t in (0, 0.02, 0.05, 0.1, 0.2, 0.34, 0.5, 0.64, 0.74, 0.8, 0.86, 0.93, 1)][::-1], fine=2)
+    for k in range(HK + 1):                                         # its hooks
+        zk = CZ - 10.5 + 21 * k / HK; o.box("steel_dark", rx - 1.0, ry - 3, zk - 0.2, rx - 0.6, ry + 0.4, zk + 0.2)
     # the black shower at the door's end: a bar mixer over the rim (E: its make isn't in a photo), the riser, a round head on its arm, looking down and out
     zs, ym = bz1 - 21, y + h_ + 16
     o.tube("bfit", "z", zs - 13, zs + 13, bx0 + 5, ym, 2.3, 18)
@@ -4806,7 +4829,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "chair_cloth": ("#26262a", 0.95), "black_app": ("#1c1d20", 0.16), "glass_dark": ("#17191c", 0.05),
     "ring": ("#1b1c1d", 0.5), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
-    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e6da86", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
+    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#f1f2f1", 0.05), "primrose": ("#e6da86", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored
