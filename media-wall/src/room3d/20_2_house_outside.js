@@ -324,7 +324,7 @@ function townTex() {    // the hill's face from across the valley: clusters of t
 const gridFrom = g => { g.computeBoundingBox(); const b = g.boundingBox; return { x: -b.min.x, y: -b.min.y, z: -b.min.z }; };   // N183: the WC's splashback's grid from its own corner (it ran from the house's, its grout stepping across the panel)
 /* N236: a made oak piece's grain runs along each part's length, as the media wall's (03_materials boxGeo): each face's picture turned so its
    grain (up the picture) runs the longer way of that face, from the part's own size (20_4 put's "grain" attribute, dropped here) */
-/* N642: and every other wood piece's: true where the photo's own grain runs up it, false where it runs across */
+/* N652: and every other wood piece's: true where the photo's own grain runs up it, false where it runs across */
 const GRAIN_ALONG = new Map([["artisan", true], ["oak", true], ["bin_door", true], ["birch", false], ["pine", false], ["pine_dark", false], ["timber", false]]);
 function worldUV(geo, k, off) {
   const T = houseTex(k), G = geo.attributes.grain; if (!T) { if (G) geo.deleteAttribute("grain"); return geo; }

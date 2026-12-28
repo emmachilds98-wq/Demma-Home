@@ -77,7 +77,7 @@ function buildHouse() {
     const put = (g, geos, m, part) => { if (!geos.length) return;
       if (m.userData.hk === "stairpaint") geos.forEach(thinEdges);
       if (GRAIN_ALONG.has(m.userData.hk)) geos.forEach(q => { q.computeBoundingBox(); const b = q.boundingBox, z = [b.max.x - b.min.x, b.max.y - b.min.y, b.max.z - b.min.z];
-        q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).map((_, i) => z[i % 3]), 3)); });   // N236, N642: each part's size, for worldUV
+        q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3).map((_, i) => z[i % 3]), 3)); });   // N236, N652: each part's size, for worldUV
       if (geos.some(q => q.index) && geos.some(q => !q.index)) geos = geos.map(q => { if (!q.index) return q; const u = q.toNonIndexed(); q.dispose(); return u; });   // N37: boxes with profiles or turned shapes in one draw
       let rooms = null;
       if (!part && RVOL.length) { const V = geos.map(roomOf), ord = geos.map((q, i) => i).sort((a, b) => ((V[a] || [])[7] || 0) - ((V[b] || [])[7] || 0) || a - b);
@@ -430,7 +430,7 @@ function bakeTex(u) {   // the atlas as a canvas with the strip under it, its te
 function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its surface's block; their baked light kept to average (bakePaint)
   const P = g.attributes.position, N = g.attributes.normal, I = g.index, n = I ? I.count : P.count, d = FIN.map && FIN.map.image.data; if (!d) return null;
   const at = (x, z, fl) => d[(Math.min(FIN.H - 1, Math.max(0, Math.floor((z + 309) / 2))) + fl * FIN.H) * FIN.W + Math.min(FIN.W - 1, Math.max(0, Math.floor(x / 2)))];
-  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3(), on = new Uint8Array(P.count), U = 1 / 65535;
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3(), on = new Uint8Array(P.count), U = 1 / 65535, tri = [];
   for (let t = 0; t + 2 < n; t += 3) {
     const vi = [0, 1, 2].map(q => I ? I.getX(t + q) : t + q); A.fromBufferAttribute(P, vi[0]); B.fromBufferAttribute(P, vi[1]); C.fromBufferAttribute(P, vi[2]);
     B.sub(A); C.sub(A); fn.crossVectors(B, C); const area = fn.length() / 2; if (area < 1e-9) continue;
@@ -441,6 +441,14 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
       if (rm) k = `${tile ? "t" : "w"}${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
     else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
     else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
+    /* N653 (Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor"): a wall piece that runs past a
+       partition has its two triangles' middles in two rooms (or one inside the partition): two lights, met at a diagonal. They are one piece:
+       the one with no room takes the other's surface, and two rooms' surfaces share one light (bakePaint) */
+    const was = tri[tri.length - 1], now = { k, vi, area, p: [A.clone(), B.clone(), C.clone()] }; tri.push(now);
+    if (was && was.k !== k && was.p.filter(a => now.p.some(b => a.distanceToSquared(b) < 1e-9)).length === 2) {
+      if (!k) now.k = was.k; else if (!was.k) was.k = k; else if (!tile && was.k.slice(was.k.indexOf(":")) === k.slice(k.indexOf(":"))) bakeJoin(was.k, k); }
+  }
+  for (const { k, vi, area } of tri) {
     if (!k) continue;
     let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { k, i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
     const su = vi.map(v => uv[v * 2] * U), sv = vi.map(v => uv[v * 2 + 1] * U), mu = (su[0] + su[1] + su[2]) / 3, mv = (sv[0] + sv[1] + sv[2]) / 3;
@@ -450,18 +458,21 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
   }
   bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
 }
+const bakeRoot = k => { while (BAKE.join && BAKE.join.has(k)) k = BAKE.join.get(k); return k; };
+function bakeJoin(a, b) { BAKE.join = BAKE.join || new Map(); a = bakeRoot(a); b = bakeRoot(b); if (a !== b) BAKE.join.set(b, a); }
 /* each new surface's block: the mean of its light (the atlas holds its fourth root). N598: a room's tiles (the bathroom's) take most
    of all its tiled faces' light, where it is more than their own, so a box end in shade reads as the same tile */
 const BK_TILE = 0.7;
 function bakePaint(t) {
-  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false; const fresh = [], R = D.R = D.R || {};
+  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false; const fresh = [], R = D.R = D.R || {}, J = D.J = D.J || {};
   for (const G of BAKE.fg.values()) { if (D.done.has(G.i)) continue; D.done.add(G.i); any = true; if (++G.p > 1) G.done = true;   // both maps painted: no more samples kept
     px = px || D.g.getImageData(0, 0, D.W, D.H).data; const m = [0, 0, 0]; let w = 0;
     for (let q = 0; q < G.s.length; q += 3) { const o = (Math.min(D.H - 1, Math.floor(G.s[q + 1] * D.H)) * D.W + Math.min(D.W - 1, Math.floor(G.s[q] * D.W))) * 4;
       for (let c = 0; c < 3; c++) m[c] += Math.pow(px[o + c] / 255, 4) * G.s[q + 2]; w += G.s[q + 2]; }
     if (w > 0 && G.k[0] === "t") { const q = R[parseInt(G.k.slice(1))] ||= [0, 0, 0, 0]; m.forEach((v, c) => { q[c] += v; }); q[3] += w; }
+    const jk = bakeRoot(G.k); if (jk !== G.k || BAKE.join && [...BAKE.join.values()].includes(jk)) { const q = J[jk] ||= [0, 0, 0, 0]; m.forEach((v, c) => { q[c] += v; }); q[3] += w; }
     fresh.push([G, w > 0 ? m.map(v => v / w) : [0, 1, 2].map(c => Math.pow(px[(D.W + 1) * 4 + c] / 255, 4))]); if (G.done) G.s = []; }   // none seen: the mean bounce (the atlas' corner)
-  for (const [G, m] of fresh) { const q = G.k[0] === "t" && R[parseInt(G.k.slice(1))];
+  for (const [G, m0] of fresh) { const q = G.k[0] === "t" && R[parseInt(G.k.slice(1))], jn = J[bakeRoot(G.k)], m = jn && jn[3] > 0 ? jn.slice(0, 3).map(v => v / jn[3]) : m0;
     const col = m.map((v, c) => Math.round(Math.pow(q ? Math.max(v, v + (q[c] / q[3] - v) * BK_TILE) : v, 0.25) * 255));
     const bw = D.W / 256, bh = (D.g.canvas.height - D.H) / 16;
     D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); }

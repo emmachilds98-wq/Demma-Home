@@ -40,7 +40,7 @@ PX = {}                                                          # sizes other t
 # no finer than a pixel can show at the nearest a view comes, on a 4K screen (80° across 2160 px: 0.65 mm a metre
 # away): a floor is 1.6 m under the eye (1 mm), the soft things a metre off (0.65 mm). These were twice as fine (0.25-0.5 mm a pixel); the
 # rest stay, and the living room's oak keeps its 2048 (the client asked for it, V1.11)
-PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512, leather_map=512)   # leather: 1 mm a pixel, room for the landing carpet (N640)
+PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512, leather_map=512)   # leather: 1 mm a pixel, room for the landing carpet (N650)
 # room in the photo budget: one picture of a key at a size of its own, where no view comes near enough to need
 # more (the road, never closer than the drive: 5.9 mm a pixel; the lawn's and the brick's relief, which a standing eye reads at 2-4 m;
 # the living room's curtain and sofa weave relief, a hair at a metre): key_kind: px
@@ -428,7 +428,7 @@ def floors():
 # rings (flat-sawn arches and straight runs), a few small knots, the nails filled in rows over 40 cm joists. Made here (no photo):
 # key: (texture's size m, px, board w × l cm)
 def carpet_loop():
-    """python3 house/textures/build_textures.py --loop   writes carpet_loop_map, _nor and _rough.jpg: the landing's looped pile (N640), from
+    """python3 house/textures/build_textures.py --loop   writes carpet_loop_map, _nor and _rough.jpg: the landing's looped pile (N650), from
     Emma's own photo of it: squared up (its ribs' spacing, block by block, gives the camera's tilt), the lamp's light divided out, then wrapped
     both ways along the seam that shows least. Its relief is the same loops: the pale yarn stands up, the dark lies deep"""
     import numpy as np

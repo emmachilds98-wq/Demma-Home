@@ -243,7 +243,7 @@ def cover(uv, n):
 
 def smooth(m, cov, sigma=SIGMA):
     """The samples' grain out: a blur that stays inside each island (the light and the island's mask blurred alike, then divided). A dim
-    face has texels no sample lit: they are its own, dark, not the gap round it (N641: left out and left black, they drew round grey
+    face has texels no sample lit: they are its own, dark, not the gap round it (N651: left out and left black, they drew round grey
     smudges on the ceiling over the stairs down)."""
     import numpy as np
     r = int(3 * sigma); k = np.exp(-0.5 * (np.arange(-r, r + 1) / sigma) ** 2); k /= k.sum()
