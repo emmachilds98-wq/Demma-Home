@@ -39,7 +39,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 
 ## The site now
 
-- Walls and tiles (27 Dec, V6.55 on): same-plane wall paint pieces are merged into slabs, so no seam lines; the kitchen's metro tiles run to the window wall; the bathroom's bath-wall and sink-wall tiles run to the door wall. Open: the bathroom wall at bedroom 2's door and the stair wall's bake step (REAL_PLAN N605, N606).
+- Walls and tiles (27 Dec, V6.55 on): same-plane wall paint pieces are merged into slabs, so no seam lines; the kitchen's metro tiles run to the window wall; the bathroom's bath-wall and sink-wall tiles run to the door wall. The bathroom's wall tiles (`stone`) take the baked light as the walls do and its shaded faces follow the room's mean tile light (N598); the stair wall takes the living room's lights and the house's, one shade to the landing (N611). Open: the bathroom wall at bedroom 2's door (REAL_PLAN N605).
 **The frame (the old design):**
 - A cream first screen, then the whole house; a welcome card once a device (Walk in · Look round; the name brings it back).
 - Pills over the 3D: the brand, Plan · Build · Buy; two rows at most under them (views, floors, Whole house, Hide); a floor's rooms.

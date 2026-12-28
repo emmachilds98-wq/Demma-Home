@@ -645,3 +645,4 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - The bake runs here: `pip install bpy` (PyPI), then `house/bake.py _site --size 1024 --samples 32 --keep DIR` (about 3.5 minutes).
 - A test browser has no real graphics card, so it draws WITHOUT the baked light and rooms look greyer and more contrasty than on the client's devices: open `index.html?q=pc` (or `?q=phone`) before judging any light or colour.
 - A window frame gets none of its own window's light (it stands behind the light's plane), and stronger reflections barely lift it: raise its colour instead, only from inside a room (`frameLift`), or the same white plastic burns outside in the sun.
+- Two surfaces of one paint in two shades on a computer only: check `ownLights` (`|own` in the material's program key) before the bake. The house's pieces leave out the living room's lights; a piece that carries on that room's wall must take them (N611).
