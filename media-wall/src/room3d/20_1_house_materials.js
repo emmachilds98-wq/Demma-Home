@@ -19,7 +19,7 @@ const HTEX_TINT = new Set(["upvc", "gloss", "brushed", "joinery", "melamine", "w
 const BED_TINT = new Set(["duvet", "pillow", "artisan"]);   // and artisan oak, a hair warmer than the oak it shares   // N113: the bedding's own colour over its cotton photo, a hair below white (it drew the photo at full white: clipped on a phone)
 /* N87: the soft things in their own colours over the cotton's white, each with a relief of its kind (blinds woven, felt knitted,
    mats' pile); the rugs, fabric boxes and tapestry their made weaves (N392) */
-const SOFT_REL = { blind_cloth: "lycksele", panel: "check", bathmat: "carpet_grey", chair_cloth: "check" };
+const SOFT_REL = { blind_cloth: "lycksele", panel: "check", chair_cloth: "check" };
 /* the house's ceilings white, or the colour picked in View (the living room's keeps Look's) */
 function hceilApply() {
   if (!HMATS) return; const hex = /^#[0-9a-f]{6}$/i.test(S.hceil || "") ? S.hceil : null;
@@ -113,7 +113,9 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
     if (finKind < 1.5) { float up = 0.0; for (int i = 0; i < NUM_HEMI_LIGHTS; i++) up += dot(hemisphereLights[i].skyColor, lw);
       ly += ld * RECIPROCAL_PI * up * 1.6 * (1.0 - smoothstep(0.7, 1.0, abs(normalize(vFinN).y))); }
     #endif
-    outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), finKind > 2.5 ? 0.7 : 1.0); }
+    // N697: a white door or skirting facing into a room, where no lamp reaches, drew blue-grey: a little of its own colour back (N696's china)
+    if (finKind > 2.5) ly += ld * 0.12;
+    outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), finKind > 2.5 ? 0.88 : 1.0); }
   #include <opaque_fragment>`);
     if (wall) paintGrain(sh);   // N172: the emulsion's tone and sheen
   };
@@ -187,6 +189,8 @@ function houseTex(k) {
   if (k === "paint") return (HTEX[k] = null);
   if (k === "rug" || k === "sisal") { const J = houseTex(k === "rug" ? "wool" : "jute");
     return (HTEX[k] = J ? { map: rugMap(k), normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }
+  /* N697: the bath mat the grey carpet's own pile, in its colour (it was the poplin's flat white under black: no pile showed) */
+  if (k === "bathmat") { const J = houseTex("carpet_grey"); return (HTEX[k] = J ? Object.assign({}, J, { tint: true }) : null); }
   const worn = /^cloth\d$/.test(k), rel = worn ? "check" : SOFT_REL[k];
   if (rel) { const J = houseTex(rel), W = worn && J ? { map: HTEX.worn || (HTEX.worn = wornMap()) } : houseTex("duvet");   // N82: the garments in their own colours over the poplin's white, with the knit's relief (they were flat card); a map and a relief, as the throw's: no shader of their own
     return (HTEX[k] = J && J.normal && W && W.map ? { map: W.map, normal: J.normal, size: J.size, bump: 0, rough: null, roughMean: 0, tint: true } : null); }   // N87: the other soft things the same way, each its own relief   // the client: "ensure walls are all smooth": flat emulsion, no plaster relief

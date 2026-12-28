@@ -39,19 +39,21 @@ function buildHouse() {
     /* the pieces that give light: their glow (V3.76 a bulb, N345 a shade and a glass dome round theirs, V2.48 the office's lamp, v60 the LEDs, v61 the PC, screens) */
     /* N696: white china and a thin white cloth pass the room's light on to their own shaded sides, which no light here reaches (they
        drew dark grey): a little of their own colour given back. Nothing else shares it, so no light or shader more */
+    /* N697: the white doors facing into a room drew blue-grey the same way */
     const CHINA = "#fff3e6";
-    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16],
+    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16], door_white: [CHINA, 0.12],
       led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
         emissive: GLOWS[k] ? GLOWS[k][0] : "#000000", emissiveIntensity: GLOWS[k] ? GLOWS[k][1] : 0 }));
       m.envMapIntensity = 0.15;   // the reflections are the living room's (its LEDs tinted the kitchen's white walls pink)
-      const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
+      // N697: the ceilings' stipple finer (it was coarse close up)
+      const NS = { paint: 0.3, ceiling: 0.22, artex: 0.22, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
       if (m.normalMap && T && T.normal && HTEX_AS[k] === "joinery") m.normalScale.set(0.45, 0.45);   // N588: painted smooth, its grain a hint
       if ((k === "bpanel" || k === "curtain") && m.normalMap) m.normalScale.set(0.15, 0.15);   // N696: a smooth panel, a fine cloth
-      if (/^(cloth\d|rug|sisal)$/.test(k) && m.normalMap) m.normalScale.set(1.8, 1.8);   // N585: a weave you can see from the bed
+      if (/^(cloth\d|rug|sisal|bathmat)$/.test(k) && m.normalMap) m.normalScale.set(1.8, 1.8);   // N585: a weave you can see from the bed
       if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
       if ((!m.map || T.tint) && !WHITE_KEEP.has(k)) capWhite(m.color);   // N184: a white under the clip, the palette's too (finPatch); the bedding as N113 left it
@@ -551,7 +553,10 @@ function bakePaint(t) {
     const jk = bakeRoot(G.k); if (jk !== G.k || BAKE.join && [...BAKE.join.values()].includes(jk)) { const q = J[jk] ||= [0, 0, 0, 0]; m.forEach((v, c) => { q[c] += v; }); q[3] += w; }
     fresh.push([G, w > 0 ? m.map(v => v / w) : [0, 1, 2].map(c => Math.pow(px[(D.W + 1) * 4 + c] / 255, 4))]); if (G.done) G.s = []; }   // none seen: the mean bounce (the atlas' corner)
   for (const [G, m0] of fresh) { const q = G.k[0] === "t" && R[parseInt(G.k.slice(1))], jn = J[bakeRoot(G.k)], m = jn && jn[3] > 0 ? jn.slice(0, 3).map(v => v / jn[3]) : m0;
-    const col = m.map((v, c) => Math.round(Math.pow(q ? Math.max(v, v + (q[c] / q[3] - v) * BK_TILE) : v, 0.25) * 255));
+    /* N697: tiles take most of the light's brightness, little of its tint (the bathroom's tiled box read pale pink) */
+    let lt = m.map((v, c) => q ? Math.max(v, v + (q[c] / q[3] - v) * BK_TILE) : v);
+    if (G.k[0] === "t") { const y = 0.2126 * lt[0] + 0.7152 * lt[1] + 0.0722 * lt[2]; lt = lt.map(v => v + (y - v) * 0.65); }
+    const col = lt.map(v => Math.round(Math.pow(v, 0.25) * 255));
     const bw = D.W / 256, bh = (D.g.canvas.height - D.H) / 16;
     D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); }
   if (any) { t.needsUpdate = true; GS.need = true; }
