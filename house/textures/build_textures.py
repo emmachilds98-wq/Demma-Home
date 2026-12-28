@@ -452,7 +452,7 @@ def carpet_loop():
     nrm = np.dstack([-gx * 0.9, gy * 0.9, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
     save = lambda a, n, q, f: Image.fromarray(a).resize((px // f,) * 2, Image.LANCZOS if f == 1 else Image.BOX).save(HERE / f"carpet_loop_{n}.jpg", quality=q)
     save(np.clip(col, 0, 255).astype("uint8"), "map", 84, 2)
-    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 2)
+    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 4)
     save((np.clip(0.95 - 0.1 * hh, 0, 1) * 255).astype("uint8"), "rough", 80, 4)
     meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (drawn)", size=size, url="", licence="ours")
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
