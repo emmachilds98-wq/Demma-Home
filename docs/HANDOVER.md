@@ -14,24 +14,22 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 28 Dec 2026, main V6.81
-**What is live (main, V6.81):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
+## Take over now: 28 Dec 2026, main V6.87
+**What is live (main, V6.87):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
 speed work of PR 611 (house pieces that differ only in colour share a draw on a PC); every door opens (room doors, back, garage, boiler
 cupboard, kitchen cupboards and appliances, the bedroom 1 option doors; N650 to N669, rows done); looped carpet; gardens, front and back;
 two more kitchen designs and the cat home; the hitch check split in two (`hitch-walk`, `hitch-speed`).
 
+**Merged since this section was first written:** PR 620 (V6.83: both bathrooms, roof tiles, seams), PR 617 (V6.84: the lighting round,
+N680 to N685, the screenshot-timeout fix), PR 630 (V6.85: N710/N713, her kitchen door, switch and saved edits as the base), PR 624 (V6.86: the
+pavement), PR 633 (V6.87: N750, the hall's warm-up asks for the living room's garden: hitch-walk was red on main from V6.84).
+
 **Open PRs (all drafts; each needs main merged in, its rows renumbered if they clash, then `tools/ship.py`):**
-- **PR 624** (N678): the pavement dark grey tarmac. Small; CI was still running. Merge first.
-- **PR 617** (N680 to N685, lighting thread): no bloom, highlights the lamp's own size, one shade moving or still, the battens even, less blue,
-  the living room lit the same from the hall. It carries the fix for the CI failure `Page.screenshot: Timeout` (taps-1280, sometimes site),
-  which is also red on main. Conflicts with main. **Its N680 and N681 clash with the cat cupboard's N680/N681 already on main: renumber
-  theirs.** It touches `01_renderer`, `09`, `11`, `12`, `16` to `19`, `20_3`, `20_5_go`.
-- **PR 620** (N690 to N694): both bathrooms from her photos, roof tiles dark brown, the sloped ceiling hole closed, wall seams. Conflicts;
-  one red check (taps-1280, the same screenshot timeout). Not yet looked at in a browser by its author.
-- **PR 623** (N700 to N702, and the next storage designs as rows N740 to N746): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
-  in a sandbox without node deps. Its N703 (look at it rendered) is not done.
+- **PR 626** (N752, was N690; N753 edge speckle, not started): mirrors reflect all the time. Main merged in; the mirrors' visits to other
+  rooms now wait for the warm-up (its hitch-walk said "the warm-up never finished"). Ship when CI is green; watch `hitch-speed`.
+- **PR 623** (N700 to N702, and the next storage designs as rows N740 to N746, renumbered): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
+  in a sandbox without node deps. Its N703: the pieces drawn in the built site; standing in each room is hers. Ready to ship.
 - **PR 625** (the larder thread): replaces the larder bags layout and more larder designs; do not fold her larder-bags edit in until it lands.
-- **PR 626** (N690, N692): mirrors reflect their room at rest, not only on a click, and the mirror's edge speckle; built on PR 617, so ship it after 617. **Its N690/N692 clash with PR 620's N690/N692: renumber one side.**
 - **PR 628** (draft): the main bathroom's second round (after PR 620). **PR 629** (draft): the stairwell.
 - **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)
   overlaps PR 617's N685. Decide after 617 whether it is still needed.
@@ -39,7 +37,7 @@ two more kitchen designs and the cat home; the hitch check split in two (`hitch-
 **Open rows and the cause of each** (`docs/REAL_PLAN.md`; tick or fix the rows' states as you go: several still read "Built, PR open" for work
 already merged, e.g. N620 to N622 and N634/N673):
 - **N710, her kitchen door and switch as the base** (section 97): she widened the kitchen door to 80.4 and moved its switch; both are in her
-  link only. Next step: put them in the base and sweep the swing. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
+  link only. Built in PR 630 (shipping next); after it lands, look at the doorway and its switch once in her own version. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
   base, read the console. **N712, mirrors reflect only when clicked**: already built in PR 626 (N690): finish it, do not start again. **N713**: the rest of her saved edits (guitars,
   WC toilet and mat; not the larder bags, PR 625 replaces that layout) go into the base with N710: she said "do all my changes".
 - **N601 bathroom tile ends, N603 paint splits, N605/N606 wall and stair line:** looked at 27 Dec; N601 and N603 are open (PR 620 may cover
@@ -64,7 +62,7 @@ case by case, e.g. the landing 256, photos 6.8 MB, then). CI runs: build, bake, 
 hitch-speed. A red check with numbers over budget is real; a screenshot timeout is the known one (PR 617). Row numbers: take the next free
 number at the end of the plan and check the open PRs' rows first (the 680 clash above).
 
-**Order:** 1) merge 624; 2) bring 617 up to main (renumber, resolve), ship; 3) 620, then 623 (each: merge main, quick checks, ship); 4) N710
+**Order:** 1) ship 626 (mirrors), then 625 (larder); 2) 623, 628, 629 (helper threads, 28 Dec evening) (each: merge main, quick checks, ship); 4) N710
 (her kitchen door and switch), N711 (page errors), N712 (mirrors); 5) decide 499; 6) N601/N603 and the outside's finishes; 7) the parked
 rows below stay parked. Each team: claim with `python3 tools/claim.py N###`, build on its own `claude/...` branch, push every commit.
 

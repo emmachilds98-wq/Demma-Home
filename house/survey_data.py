@@ -188,7 +188,8 @@ KITCHEN = dict(
     # the boiler on that wall over the bar's door end (E: a combi 40 wide, 70 high, 30 deep, its underside at 150)
     # "it should be a table along that whole wall, boiler goes on the corner of the room on the right end of the table if you're
     # looking from the oven": from the back wall to the kitchen door's frame; the boiler in the back corner over its far end
-    bar=dict(x=(304.8, 364.8), z=(-309.0, -123.0), h=92.0), chairs=[(276, -250), (276, -170)],
+    # N710 (28 Dec): ends 15 shorter at the wider door's frame (was -123.0)
+    bar=dict(x=(304.8, 364.8), z=(-309.0, -138.0), h=92.0), chairs=[(276, -250), (276, -170)],
     # (N44, photo_kitchen_bar_boiler_30oct, scaled by the bar's 92 top and its 186 run): its underside at about 140; a white panel
     # radiator under the bar (E: 900 × 600, 15 up). 16 Dec 2026, the client: "kitchen boiler can move closer to the wall too and look
     # more like the real boiler": the photo's boiler is an Alpha E-Tec Plus (its badge), 712 × 440 × 268 (boilerguide.co.uk), hung
@@ -575,7 +576,8 @@ FIT = {"first": {"bathroom": dict(x1=382.0, z1=-41.0), "bed2": dict(z1=79.5), "a
        "lower": {"lower_store": dict(z1=263.0),   # its back wall in line with the one past the flight's top step (V4.55: the door down's wall)
                  "kitchen": dict(z1=-23.8), "kitchen_1": dict(z0=-23.8), "kitchen_2": dict(z0=-23.8), "kitchen_cupboard": dict(z0=-23.8),
                  "secret": dict(z1=327.0)}}   # the client: "secret room seems to be square not rectangle" (its 277.7 width deep, was 450)
-FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
+FIT_DOORS = {"kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
+             # was (-115.5, -52.1), 63.4 wide:   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
              # the client: "shift the door": to the landing's stairs end, clear of the bar and the boiler
              # v78b, the client: "adjusting the boiler room door to be wider towards the bedroom 1, you can move the bedroom 1 door
              # slightly closer to the lightswitch to the right if needed": the cupboard 10 wider that way (70), its door 58 (E, a 584
