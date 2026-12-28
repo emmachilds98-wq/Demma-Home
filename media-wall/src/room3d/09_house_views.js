@@ -18,7 +18,9 @@ function standIn() {
   if (GS.standSpot) { const [x, z, dx, dz, ms] = GS.standSpot; GS.standSpot = null;   // as quick as asked (it was always 0.9 s: the client, "no slow change of view")
     flyTo([x, fy + STAND_EYE, z], [x + dx * 100, fy + STAND_EYE - 10, z + dz * 100], STAND_FOV, false, false, ms || GO_MS); return; }
   const [x, z] = R.HOUSE3 ? freeSpot(v.eye[0], fy, v.eye[2]) : [v.eye[0], v.eye[2]];   // not inside a worktop or a desk
+  const was = GS.hereRoom;
   GS.hereRoom = ((R.HOUSE3 && standRoomAt(x, fy + 1, z)) || [VIEW_ROOM[S.view]])[0]; brandPlace();
+  if (was !== GS.hereRoom && started) placeRoomLights();   // N685: jumped to, the lights of the rooms seen from here, not from where you were
   flyTo([x, fy + STAND_EYE, z], [v.at[0] + x - v.eye[0], fy + STAND_EYE - 10, v.at[2] + z - v.eye[2]], STAND_FOV, false, false, 600);
 }
 const LIVV = () => !HOUSEV(S.view) && !!VIEWS[S.view];
@@ -204,16 +206,18 @@ function placeRoomLights() {
   /* the rooms seen from it (open doors, a flight's top or foot: the hall's lower flight and landing, the client's "Lit stairs and landing
      below"), as roomCull draws them, before the rest */
   const cost = LV ? roomCost(["landing", doorOpen(HPARTS["door.living_door"]) && "hall"]) : b ? roomCost([rid, GS.hereRoom, ...Object.keys(WALK_VIEW).filter(k => WALK_VIEW[k] === S.view)]) : new Map();
-  const tier = (rm, lamp) => (cost.has(rm) ? cost.get(rm) * 2 + (lamp ? 1 : 0) : 9) * 1e5;   // its own room's, its lamp, the rooms a door away, their lamps, two doors ...
+  const tier = rm => (cost.has(rm) ? cost.get(rm) * 2 : 9) * 1e5;   // its own room's, the rooms a door away, two doors ...; N685: a lamp with its room's (the office's, seen down the landing, waited behind the floor below)
   if (b) { const cx = (b[0] + b[1]) / 2, cy = (b[2] + b[3]) / 2, cz = (b[4] + b[5]) / 2, list = [];
     const near = L => Math.hypot(L.x - cx, L.z - cz) + Math.abs(L.y - cy) * 3;
     for (const F of Object.values(R.HOUSE3.floors)) { for (const L of F.lights || []) list.push([tier(L.room) + near(L), L]);
-      if (!day) for (const L of F.lamps || []) list.push([tier(L.room, true) + near(L) + 400 - L.k * 100, L]); }   // a room's lamp after its ceiling light, the brighter first (upstairs by evening seven for six: the office's purple lamp kept from the landing, the bathroom's small one waits)
+      if (!day) for (const L of F.lamps || []) list.push([tier(L.room) + near(L) + 400 - L.k * 100, L]); }   // a room's lamp after its ceiling light, the brighter first
     const want = list.sort((p, q) => p[0] - q[0]).map(p => p[1]);
     POOL.pts = poolPick(POOL.pts, want, want.filter(L => cost.has(L.room)), n);
-    /* the first light is the one casting shadows (20_5_go.js, HD): the room you're in's own ceiling light swaps into it, the rest stay put */
-    const own = want.find(L => L.room === rid && !L.reach), i = own ? POOL.pts.indexOf(own) : -1;
-    if (i > 0) [POOL.pts[0], POOL.pts[i]] = [POOL.pts[i], POOL.pts[0]]; }
+    /* N685: the first light is the one casting shadows (20_5_go.js, HD): the kitchen's, always, as on a PC. It moved to the room you were in,
+       so shadows came and went at each door; while the kitchen's isn't in the set, whatever holds its place casts none */
+    const own = Object.values(R.HOUSE3.floors)[0].lights[0], i = POOL.pts.indexOf(own);
+    if (i > 0) [POOL.pts[0], POOL.pts[i]] = [POOL.pts[i], POOL.pts[0]];
+    ROOMLIGHTS[0].shadow.intensity = i < 0 ? 0 : 1; }
   else POOL.pts = [];
   ROOMLIGHTS.forEach((l, k) => { const L = k < n && POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
   if (POOL.pts[0] !== POOL.sh) { POOL.sh = POOL.pts[0]; reshadow(); }   // its shadows drawn again where it's moved to (the sun's stay over the house)
