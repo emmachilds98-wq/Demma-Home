@@ -270,7 +270,7 @@ function buildThings(grp, own) {
   for (const t of L) {
     if (t.kind === "table") {                                  // a round glass top on a pedestal
       add(cyl(t.d / 2, t.d / 2, 1.2, 32), thingMat("#151618", { roughness: 0.15 }), t.x, y0 + t.h, t.z);
-      add(cyl(2.5, 2.5, t.h, 10), black, t.x, y0 + t.h / 2, t.z); add(cyl(24, 26, 3, 20), black, t.x, y0 + 1.5, t.z);
+      add(mergeGeometries([cyl(2.5, 2.5, t.h, 10).translate(0, t.h / 2 * M, 0), cyl(24, 26, 3, 20).translate(0, 1.5 * M, 0)]), black, t.x, y0, t.z);   // N634: pedestal and foot, one draw
     } else if (t.kind === "chair") {                           // a folding chair: a seat and a back of cloth on a dark frame (a recliner leans back)
       const g = new THREE.Group(), cloth = thingMat(t.colour || "#e6e1d6", { roughness: 0.9, side: THREE.DoubleSide }), ry = (t.turn || 0) * Math.PI / 180;
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), cloth); seat.position.set(0, 0.42, 0); g.add(seat);
