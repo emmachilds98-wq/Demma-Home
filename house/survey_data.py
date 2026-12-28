@@ -248,6 +248,37 @@ LARDER["bins"] = dict(z=((81.5, 114.5), (115.0, 151.0)), h=56.0, bin=(30.0, 38.0
 LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, shelf_d=22.0, shelf_z=(115.0, 228.0), shelves=(122.0, 152.0, 182.0),
                         tall_z=(229.0, 261.0), tall_h=205.0,
                         src="client (27 Dec 2026: more custom sized cupboards and storage) + E (made-to-fit joinery)")
+# N662 (the client, 28 Dec 2026: "more storage, possibly for my canvas recycling bags white and blue"): two more choices for the stair
+# wall. The council's reusable bags are published as 50 litre white (mixed containers) and 50 litre blue (paper and card); their folded
+# size is not (E: stood open, 36 wide, 25 deep, 55 tall, about 50 L). Everything 28 deep so the way in stays 60 wide. bags: three bays
+# under a worktop (white bag, blue bag, a bin), oak shelves over; store: two bag bays, a pull-out bin cupboard, a tall cupboard at the
+# back, a worktop and shelves over. Sizes E: made to fit
+LARDER["bags"] = dict(z=(115.0, 246.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
+                      src="client (28 Dec 2026: recycling bags, more storage) + the council's 50 L white and 50 L blue reusable bags (waste requirements 2.5) + E (folded size)")
+LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0), tall=(233.0, 261.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
+                       src=LARDER["bags"]["src"] + " + a pull-out bin cupboard (E)")
+# N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
+# longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
+# a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
+WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=258.0, b=284.0, y=(3.0, 31.0),
+                   src="client (28 Dec 2026: an open vent, big enough to climb through; photo of 28 Dec: low in the wall, just above the skirting, a little way along from the door) + E (26 x 28)")]
+# N663 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... a good sensory chill out
+# area, climbing shelves, tree, scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235
+# high, its door on the kitchen side with a grille high up, the open vent hole in its north wall, N664). Sources (read 28 Dec 2026):
+#  - CatsPlay, "Cat Wall Shelves: How to Plan, Choose & Install a Full System" (catsplay.com, 13 Apr 2026): 12 to 18 in (30 to 45 cm) between
+#    surfaces; no dead ends, two ways on and off every route in a multi-cat home; 18 in (45 cm) deep lounging perches with 10 in (25 cm)
+#    transit shelves; mixed textures (solid wood, sisal, carpet); brackets into studs; solid wood at least 3/4 in (19 mm); systems rated
+#    50 lb (23 kg) or more because a landing cat's lever load is far more than its weight
+#  - Toronto Humane Society, "Vertical Space for Cats" (3 Jul 2026): heights comfort cats; a lookout to watch from, a retreat to step away to
+#  - Toronto Humane Society, "Sensory Enrichment Tips for Feline Friends" (16 Feb 2024): sight (prey-like toys, rotated), sound (bells,
+#    water), touch (sisal, carpet, soft beds), smell (cat grass, catnip), play (feather wands)
+#  - Catster, "Best Tall Cat Scratching Posts" (2026): the popular posts are 32 to 34 in (about 80 to 85 cm) so a cat can stretch right out,
+#    on a larger base for stability
+# E (ours): 38 between steps; transit 25 deep, lounges 40 deep (the cupboard is 60 across); the post 85 on a 30 base; the room kept for
+# climbing, scratching and rest (the client's cupboard is about 1.0 x 0.6 m, so no litter and no food in it, they are kept elsewhere)
+CAT_HOME = dict(transit_d=25.0, lounge_d=40.0, post_h=85.0,
+                steps=((38.0, 196.0, 232.0, 25.0), (76.0, 232.0, 268.0, 25.0), (114.0, 196.0, 240.0, 40.0), (152.0, 240.0, 276.0, 25.0), (190.0, 232.0, 288.0, 40.0)),
+                src="client (28 Dec 2026: a cat home for 2 cats, sensory) + CatsPlay and Toronto Humane Society cat-shelf and enrichment guidance, Catster scratching-post sizes (read 28 Dec 2026) + E (made to fit)")
 CHALK_DOORS = []   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF; N651: the boiler cupboard's too
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set
