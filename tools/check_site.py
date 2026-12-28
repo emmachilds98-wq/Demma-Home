@@ -368,13 +368,14 @@ KIT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
 ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas'), q = s => document.querySelector(s), ds = window.DemmaStore;
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
-  let card = null; for (const [x, z] of [[90, -100], [100, -60], [60, -140], [200, -80], [150, 20], [40, -250], [200, -250], [130, -200], [40, -40], [220, -160], [120, -10]]) {   // a bare bit of its floor on the screen (more spots since V5.66 moved bedroom 2's pieces)
+  let card = null; const tried = [D.flying, D.S.view, [D.camera.position.x, D.camera.position.y, D.camera.position.z].map(v => Math.round(v * 100)).join(',')];   // what each spot met, said when it fails
+  for (const [x, z] of [[90, -100], [100, -60], [60, -140], [200, -80], [150, 20], [40, -250], [200, -250], [130, -200], [40, -40], [220, -160], [120, -10]]) {   // a bare bit of its floor on the screen (more spots since V5.66 moved bedroom 2's pieces)
     if (D.actId) q('#r3d-act .x').click(); await sl(200);
     const c = new D.THREE.Vector3(-x / 100, 2.6, z / 100).project(D.camera), r = cv.getBoundingClientRect(); if (Math.abs(c.x) > 0.9 || Math.abs(c.y) > 0.8 || c.z > 1) continue;
     const o = { clientX: r.left + (c.x + 1) / 2 * cv.clientWidth, clientY: r.top + (1 - c.y) / 2 * cv.clientHeight, bubbles: true, pointerId: 1, button: 0, isPrimary: true };
-    cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); await sl(600); card = D.actId; if (card === 'fin:bed2:5') break; }
+    cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); await sl(600); card = D.actId; tried.push([x, z, Math.round(o.clientX), Math.round(o.clientY), card]); if (card === 'fin:bed2:5') break; }
   const g = q('#r3d-act [data-actopen^="fin:bed2:1"]'); if (g) { g.click(); await sl(400); }   // N553: the floor's Designs, then Add a piece (the tap's spot kept)
-  const b = q('#r3d-act [data-hadd]'); if (!b) return { card }; b.click(); await sl(300);
+  const b = q('#r3d-act [data-hadd]'); if (!b) return { card, tried }; b.click(); await sl(300);
   const id = (D.actId || '').split(':')[1]; q('#r3d-act [data-hcatk$=":shelves"]').click();
   const E = D.HEDITS, ok = await wait(() => E[id] && E[id].add === 'bookcase' && D.PICK.first.some(p => p.id === id)); await sl(300);
   const t = ok && E[id].to, wall = ok && [Math.abs(t[0] - 0.5), Math.abs(t[3] - 269.5), Math.abs(t[2] + 308.5), Math.abs(t[5] - 79)].some(d => d < 1);   // bedroom 2's outline, 0.5 in
@@ -466,6 +467,7 @@ SPOT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   window.__waited = Math.round((Date.now() - t0) / 1000); if (!ready()) return null;
   await sl(2000); const n = window.__spot; R3D.set({ view: "livstand" }); await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(3000);
   return window.__spot - n; }"""
+LOOPWHY = "async () => { const a = R3D._dbg.loop; await new Promise(r => setTimeout(r, 3000)); return [a, R3D._dbg.loop]; }"   # why a warm-up waits, 3 s apart
 PERF = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms));
   const settle = async () => { await sl(300); for (let i = 0; i < 150 && D.flying; i++) await sl(200); await sl(1200); };
   await R3D.photos(); let n = -1, k = 0;                       // the first visit: until nothing more is fetched for 3 s
@@ -877,7 +879,7 @@ def main():
                 pg.on("pageerror", lambda e: errs.append("pageerror: " + str(e)[:300]))
                 pg.goto(base + "index.html?hd"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast)
                 perf[name] = pg.evaluate(PERF); perf[name]["shaders_spot"] = pg.evaluate(SPOT); perf[name]["warm_s"] = pg.evaluate("window.__waited")
-                if perf[name]["shaders_spot"] is None: fails.append(f"{name}: the living room's warm-up never finished ({perf[name]['warm_s']} s, {pg.evaluate('R3D._dbg.PRE.queue.length')} parts left)")
+                if perf[name]["shaders_spot"] is None: fails.append(f"{name}: the living room's warm-up never finished ({perf[name]['warm_s']} s, {pg.evaluate('R3D._dbg.PRE.queue.length')} parts left; the loop: {pg.evaluate(LOOPWHY)})")
                 fails += over_budget(name, perf[name])
                 if perf[name]["quality"] != "hd": fails.append(f"{name}: drawn in {perf[name]['quality']}, not HD")
                 if errs: fails.append(f"{name}: errors: {errs[:4]}")
@@ -889,7 +891,7 @@ def main():
                 pg.goto(base + "index.html?hd&pool"); pg.wait_for_function("window.R3D && window.R3D.ready && window.__first", timeout=600000)   # N300: ?hd, software graphics is slow (N297 would drop to Fast); N302: ?pool, every light on (WHOLE) walked in software graphics outran the job's 40 minutes
                 warm = pg.evaluate(HITCH_WARM); hw = pg.evaluate(HITCH_WALK)
                 perf.setdefault("rtx", {})["hitches"] = hw["hitches"]
-                if not warm: fails.append("rtx hitch walk: the warm-up never finished before it")
+                if not warm: fails.append(f"rtx hitch walk: the warm-up never finished before it (the loop: {pg.evaluate(LOOPWHY)})")
                 fails += over_budget("rtx", perf["rtx"])
                 if hw["seen"][-1:] != ["hall"] or "kitchen" not in hw["seen"] or "landing" not in hw["seen"]: fails.append(f"rtx: the hitch walk went {hw['seen']} (legs {hw['legs']})")
                 if hw["hitches"]: print("hitches: " + "; ".join(hw["what"][:6]))
