@@ -40,14 +40,14 @@ PX = {}                                                          # sizes other t
 # no finer than a pixel can show at the nearest a view comes, on a 4K screen (80° across 2160 px: 0.65 mm a metre
 # away): a floor is 1.6 m under the eye (1 mm), the soft things a metre off (0.65 mm). These were twice as fine (0.25-0.5 mm a pixel); the
 # rest stay, and the living room's oak keeps its 2048 (the client asked for it, V1.11)
-PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512, leather_map=512)   # leather: 1 mm a pixel, room for the landing carpet (N650)
+PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512, leather_map=512, leather_nor=512)   # leather: 1 mm a pixel, room for the landing carpet (N650)
 # room in the photo budget: one picture of a key at a size of its own, where no view comes near enough to need
 # more (the road, never closer than the drive: 5.9 mm a pixel; the lawn's and the brick's relief, which a standing eye reads at 2-4 m;
 # the living room's curtain and sofa weave relief, a hair at a metre): key_kind: px
 PX.update(road_map=512, road_nor=512, lawn_nor=512, brick_nor=512, lr_hessian_nor=512, lr_cord_nor=512)
 # the same for the soft things a view comes a metre from (0.65 mm a pixel there): bedroom 2's leather relief (0.5 m a copy) and
 # the curtains' linen (0.4 m), 1024 to 768
-PX.update(leather_nor=768, curtain_map=768, curtain_nor=768)
+PX.update(curtain_map=768, curtain_nor=768)
 # the living room's own surfaces, the photo as it is (room3d.js matches each to its drawn texture's average colour as it loads,
 # so the parts keep their colours and only the grain, weave and relief are real): key: (asset, real size m, map px, normal px, turn,
 # relief). The oak is turned a quarter so its grain runs along the boards, as the drawn oak's does; 0 px leaves that picture out. Veneer
@@ -491,7 +491,7 @@ def carpet_loop():
     h = 0.42 * big + 0.55 * blur(big, 4)                          # each strand, and the loop it's in
     gy, gx = np.gradient(h, size * 100 / px); s = slice(px, 2 * px); gx, gy = gx[s, s], gy[s, s]
     nrm = np.dstack([-gx, gy, np.ones_like(gx)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-    Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / "carpet_loop_nor.jpg", quality=82, optimize=True)
+    Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / "carpet_loop_nor.jpg", quality=74, optimize=True)
     (HERE / "carpet_loop_rough.jpg").unlink(missing_ok=True)      # wool: one roughness all over
     meta = json.loads((HERE / "textures.json").read_text())
     meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (Emma's photo)", size=size, url="", licence="ours")
