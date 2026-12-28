@@ -48,7 +48,8 @@ const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone wi
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
 gl.shadowMap.autoUpdate = false;          // shadows don't move with the camera, so they're redrawn only when the room changes
-const reshadow = () => { gl.shadowMap.needsUpdate = true; };
+const CHG = { n: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
+const reshadow = () => { gl.shadowMap.needsUpdate = true; CHG.n++; };
 /* the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
    switch builds no shaders; a light in a hideable group moves to the always-shown lightRig. still() (LIVE false) draws as it always did */
 const lightRig = new THREE.Group(); lightRig.name = "lightRig";

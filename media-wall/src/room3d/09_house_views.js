@@ -274,31 +274,41 @@ function houseEnv() {
   if (!HENV) { const pm = new THREE.PMREMGenerator(gl), rs = studioRoom(); HENV = pm.fromScene(rs, 0.04).texture; pm.dispose(); rs.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   return HENV;
 }
-/* N107: the hall's and bathroom's mirrors show their room: in HD, once you've paused, the room drawn round the mirror a face a
-   frame (six, never while you move), blurred as the house's reflection; no shader added. Again for the evening */
-const MIR = { done: {}, face: 0, key: null, cc: null, rt: null, white: null };
+/* N107, N630: a mirror shows its room: in HD, once you've paused, the room is drawn round the room's biggest mirror a face a frame
+   (six, never while you move) and its glass looks it up (07 mirGlass). Drawn again after the room or the light changes */
+const MIR = { key: null, face: 0, at: null, cc: null, rt: [], use: 0 };
 const NOMIR = /[?&]nomirror\b/.test(location.search);   // ?nomirror: the painted sheen, as before
-const MIRROR_AT = { hall: "hall.mirror", bathroom: "bath.mirror" };
+function mirrorFind(here) {   // the room's box and a point just in front of its biggest glass, or null
+  const H = R.HOUSE3, r = here === "living" ? H.living.box : H.rooms[here]; if (!r) return null;
+  const y0 = here === "living" ? 0 : r[4], box = new THREE.Box3(new THREE.Vector3(-r[1] * M, y0 * M, r[2] * M), new THREE.Vector3(-r[0] * M, (y0 + (H.ceil || 235)) * M, r[3] * M));
+  const near = box.clone().expandByScalar(0.1), sides = new Map(), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3();
+  scene.traverseVisible(o => { if (!o.isMesh || !MIRS.has(o.material)) return; const P = o.geometry.attributes.position, I = o.geometry.index, N = I ? I.count : P.count, at = i => I ? I.getX(i) : i;
+    for (let i = 0; i < N; i += 3) { a.fromBufferAttribute(P, at(i)).applyMatrix4(o.matrixWorld); b.fromBufferAttribute(P, at(i + 1)).applyMatrix4(o.matrixWorld); c.fromBufferAttribute(P, at(i + 2)).applyMatrix4(o.matrixWorld);
+      if (!near.containsPoint(a) || !near.containsPoint(b) || !near.containsPoint(c)) continue;
+      n.crossVectors(b.clone().sub(a), c.clone().sub(a)); const area = n.length(); if (area < 1e-5) continue; n.divideScalar(area);
+      const mid = a.clone().add(b).add(c).divideScalar(3); if (!box.containsPoint(mid.clone().addScaledVector(n, 0.25))) continue;   // its back, against the wall
+      const k = o.id + n.toArray().map(v => v.toFixed(1)).join(), S_ = sides.get(k) || { area: 0, p: new THREE.Vector3(), n: n.clone() };
+      S_.area += area; S_.p.addScaledVector(mid, area); sides.set(k, S_); } });
+  const best = [...sides.values()].sort((p, q) => q.area - p.area)[0]; if (!best) return null;
+  return { p: best.p.divideScalar(best.area).addScaledVector(best.n, 0.04), box };
+}
 function mirrorStep() {
-  const here = GS.RMODE === "stand" ? GS.hereRoom : VIEW_ROOM[S.view], m = HMATS && HMATS.mirror, it = MIRROR_AT[here], b = it && R.HOUSE3 && R.HOUSE3.items && R.HOUSE3.items[it] && R.HOUSE3.items[it].b;
-  if (!m || !b || !postLive() || NOMIR || !ROOMV() || !(GS.RMODE === "in" || GS.RMODE === "stand") || !m.envMap) return false;
-  const key = here + S.tod;
-  if (MIR.done[here] && MIR.done[here].key === key) { if (m.envMap === MIR.done[here].tex) return false; mirrorUse(m, MIR.done[here].tex); return true; }
-  if (MIR.key !== key) { MIR.key = key; MIR.face = 0; }
-  if (!MIR.rt) { MIR.rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }); MIR.cc = new THREE.CubeCamera(0.03, 40, MIR.rt); }
+  if (NOMIR || !R.HOUSE3 || !postLive()) return false;
+  const here = S.view === "livstand" ? "living" : !ROOMV() ? null : GS.RMODE === "stand" ? GS.hereRoom : GS.RMODE === "in" ? VIEW_ROOM[S.view] : null; if (!here) return false;
+  const key = here + S.tod + CHG.n;
+  if (MIR.key !== key) { MIR.key = key; MIR.face = 0; MIR.at = mirrorFind(here); }
+  if (!MIR.at || MIR.face > 5) return false;
+  const k = 1 - MIR.use; if (!MIR.rt[k]) MIR.rt[k] = new THREE.WebGLCubeRenderTarget(BIG_GPU ? 1024 : 512, { type: THREE.HalfFloatType });   // two: the one shown stays till the next is whole
+  if (!MIR.cc) MIR.cc = new THREE.CubeCamera(0.03, 40, MIR.rt[k]);
   const cc = MIR.cc; if (cc.coordinateSystem !== gl.coordinateSystem) { cc.coordinateSystem = gl.coordinateSystem; cc.updateCoordinateSystem(); }
-  cc.position.copy(v3(b[0] - 4, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2)); cc.updateMatrixWorld(true);   // just in front of the glass (both face into their rooms, -x)
-  const prev = gl.getRenderTarget(), vis = m.visible; m.visible = false;
-  gl.setRenderTarget(MIR.rt, MIR.face); gl.render(scene, cc.children[MIR.face]); gl.setRenderTarget(prev); m.visible = vis;
+  cc.position.copy(MIR.at.p); cc.updateMatrixWorld(true);
+  const prev = gl.getRenderTarget(), vis = [...MIRS].map(m => m.visible); MIRS.forEach(m => { m.visible = false; });   // never a mirror in a mirror
+  gl.setRenderTarget(MIR.rt[k], MIR.face); gl.render(scene, cc.children[MIR.face]); gl.setRenderTarget(prev); [...MIRS].forEach((m, i) => { m.visible = vis[i]; });
   if (++MIR.face < 6) return true;
-  MIR.face = 0; const pm = new THREE.PMREMGenerator(gl), tex = pm.fromCubemap(MIR.rt.texture).texture; pm.dispose();
-  const old = MIR.done[here]; MIR.done[here] = { key, tex }; mirrorUse(m, tex); if (old && old.tex !== tex) old.tex.dispose();
+  MIR.use = k; MIRU.mirCube.value = MIR.rt[k].texture; MIRU.mirPos.value.copy(MIR.at.p); MIRU.mirMin.value.copy(MIR.at.box.min); MIRU.mirMax.value.copy(MIR.at.box.max); MIRU.mirOn.value = 1; dirty();
   return true;
 }
 const mirWhite = () => MIR.white || (MIR.white = canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); }, true));
-function mirrorUse(m, tex) {
-  m.userData.real = true; m.envMap = tex; m.envMapIntensity = 1; m.metalness = 1; m.roughness = 0.03; m.color.set("#f4f6f6"); m.map = mirWhite(); dirty();
-}
 /* N185: until the room lands (and on Fast) the glass shows a plain room at once (the stock neutral one reflects as flat grey): cream walls,
    a pale ceiling and its light, a darker floor, a window and a door, made as the neutral room is (its plain kind of material: no shader
    added). A slight green-grey tint. A phone drawn lighter has no reflection: the painted sheen stays */

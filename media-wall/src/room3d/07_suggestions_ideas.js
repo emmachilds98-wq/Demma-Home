@@ -42,6 +42,24 @@ const MIRROR_SHEEN = canvasTex(256, 1024, (c, w, h) => {   // N551: a room's sof
   c.fillStyle = v; c.fillRect(0, 0, w, h);                                                                                 // the edges a shade darker
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);                             // the bevel's bright edge
 });
+/* N630: every mirror shows its own room. 09 mirrorStep draws the room round the mirror once (a cube, a face a still frame); the glass
+   looks it up where its reflected ray meets the room's walls, so it stays right as you walk past and costs no second draw of the house.
+   Glass outside that room (seen through a door) keeps its sheen or its plain room */
+const MIRU = { mirOn: { value: 0 }, mirCube: { value: null }, mirPos: { value: new THREE.Vector3() }, mirMin: { value: new THREE.Vector3() }, mirMax: { value: new THREE.Vector3() } };
+const MIRS = new Set();
+function mirGlass(m) {
+  if (MIRS.has(m)) return m; MIRS.add(m);
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); Object.assign(sh.uniforms, MIRU);
+    sh.vertexShader = "varying vec3 vMirP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vMirP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = "varying vec3 vMirP;\nuniform float mirOn;\nuniform samplerCube mirCube;\nuniform vec3 mirPos, mirMin, mirMax;\n" +
+      sh.fragmentShader.replace("#include <opaque_fragment>", `if (mirOn > 0.5 && all(greaterThan(vMirP, mirMin - 0.12)) && all(lessThan(vMirP, mirMax + 0.12))) {
+    vec3 mr = reflect(normalize(vMirP - cameraPosition), normalize(inverseTransformDirection(normal, viewMatrix)));
+    vec3 md = mix(vec3(-1.0), vec3(1.0), step(0.0, mr)) * max(abs(mr), 1e-4), mt = max((mirMax - vMirP) / md, (mirMin - vMirP) / md);
+    outgoingLight = textureCube(mirCube, vMirP + md * max(0.0, min(mt.x, min(mt.y, mt.z))) - mirPos).rgb * vec3(0.93, 0.955, 0.945); }
+  #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => key.call(m) + "|mir"; m.needsUpdate = true; return m;
+}
 const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // a film on the TV (the backlight idea): a dusk sky, a sun, hills
   const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2a3c8f"); sky.addColorStop(0.45, "#c44fb0"); sky.addColorStop(0.75, "#ff8a3d"); sky.addColorStop(1, "#ffcf6a");
   g.fillStyle = sky; g.fillRect(0, 0, w, h);
@@ -405,7 +423,7 @@ function drinksCab(B, x0, x1, key, work, seed) {
     ibox(g, x0, y0, -d, t, y1 - y0, d, outer); ibox(g, x1 - t, y0, -d, t, y1 - y0, d, outer);        // the two ends
     ibox(g, x0 + t, y1 - t, -d, w - 2 * t, t, d, outer); ibox(g, x0 + t, y0, -d, w - 2 * t, t, d, outer);   // the top and the floor
     ibox(g, x0 + t, y0 + t, -1.2, w - 2 * t, y1 - y0 - 2 * t, 0.9, inner);                          // the back
-    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 2 * t) * M, (y1 - y0 - 2 * t) * M), reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 })));
+    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 2 * t) * M, (y1 - y0 - 2 * t) * M), mirGlass(reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 }))));
     mir.rotation.y = Math.PI; mir.position.copy(v3((x0 + x1) / 2, (y0 + y1) / 2, -1.2 - (B.mirror ?? 0.3))); g.add(mir);   // the acrylic mirror on the back
     const led = new THREE.Mesh(new THREE.BoxGeometry((w - 2 * t - 4) * M, 0.004, 0.008), new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false }));
     led.position.copy(v3((x0 + x1) / 2, y1 - t - 0.3, -d + 3)); g.add(led);

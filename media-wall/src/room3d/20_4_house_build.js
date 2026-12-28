@@ -54,7 +54,7 @@ function buildHouse() {
       if (gl3) glassTod(m);
       const rk = (H3.depth_rank || {})[k] ?? 3;   // U6: where faces lie in one plane the higher rank is drawn (house/model.py depth_rank); constant, so nothing shows through at a slant
       if (rk) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -2 * rk; }
-      houseClip(m, [], false); m.userData.hk = k; return k === "concrete" ? garageFloor(m) : finPatch(m, k); })());   // 6 planes from the start (09_house_views)
+      houseClip(m, [], false); m.userData.hk = k; return k === "concrete" ? garageFloor(m) : k === "mirror" ? mirGlass(m) : finPatch(m, k); })());   // 6 planes from the start (09_house_views)
     if (S.fin === undefined && R.HOUSE3.client_finishes && Object.keys(R.HOUSE3.client_finishes).length) finRestore(R.HOUSE3.client_finishes);
     { const P = R.HOUSE3.plan_finishes || {}; if (P.rooms && S.planFin !== P.v) { const c = finClean(P.rooms); delete c[LIVR]; S.fin = S.fin || {};   // N199: the plan's scheme under each room's own choices (once a version)
       for (const [r, sl] of Object.entries(c)) { const was = (P.old || {})[r] || {}, mine = Object.entries(S.fin[r] || {}).filter(([k, v]) => was[k] !== v);   // still the old plan's: the new

@@ -368,7 +368,7 @@ Object.assign(CATALOGUE, {
     const th = reg(new THREE.MeshStandardMaterial({ color: "#e9e3d3", roughness: 1 })), roll = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), th);
     roll.scale.set(1, 0.55, 1); roll.position.y = 0.42; g.add(shadow(roll)); } },
   mirror: { label: "Floor mirror (oak)", w: 60, d: 8, col: "#c48c57", build(g, m) {
-    const glass = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 }));   // was black (metal with nothing to reflect)
+    const glass = mirGlass(reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 })));   // was black (metal with nothing to reflect)
     const f = new THREE.Group(); lb(f, 0, 0, 0, 60, 170, 3, m); const gl = new THREE.Mesh(new THREE.PlaneGeometry(0.54, 1.62), glass); gl.position.set(0, 0.85, 0.016); f.add(gl);
     f.rotation.x = -0.12; f.position.z = 0.04; g.add(f); } },
   lantern: { label: "Lantern and candles", w: 25, d: 25, col: "#1f1f21", build(g, m) {
