@@ -79,6 +79,9 @@ const OWNL = { chunk: null };
 const ownCount = () => { let p = 0, r = 0; for (const l of ROOMLIGHTS) if (l.visible) p++; for (const l of WINLIGHTS) if (l.visible) r++; return p + "," + r; };
 function ownLights(m) {
   if (!WHOLE || !m || m.userData.ownL || !m.isMeshStandardMaterial) return;
+  /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
+     lights it was a shade darker from the line where the room's wall stops */
+  if (m.userData.hk === "stairpaint") return;
   m.userData.ownL = true; const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   if (!OWNL.chunk) OWNL.chunk = THREE.ShaderChunk.lights_fragment_begin;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); const [p, a] = ownCount().split(",").map(Number);

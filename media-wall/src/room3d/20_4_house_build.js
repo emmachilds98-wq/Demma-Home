@@ -68,7 +68,12 @@ function buildHouse() {
     const roomOf = q => { if (!q.boundingBox) q.computeBoundingBox(); const b = q.boundingBox, x0 = -b.max.x / M, x1 = -b.min.x / M, y0 = b.min.y / M, y1 = b.max.y / M, z0 = b.min.z / M, z1 = b.max.z / M;
       for (const F of FLIGHT) if (x0 >= F[0] - 1 && x1 <= F[1] + 1 && z0 >= F[2] - 1 && z1 <= F[3] + 1 && y0 >= F[4] - 2 && y0 < F[4] + 260 && y1 <= F[4] + 360) return F.V;   // the lower flight's treads and rail are the lower stairs' (inside the store's outline, they went with it)
       let hit = null; for (const V of RVOL) if (x0 >= V[1] && x1 <= V[2] && y0 >= V[3] && y1 <= V[4] && z0 >= V[5] && z1 <= V[6]) { if (hit) return null; hit = V; } return hit; };
+    /* N611: the stair wall's paint stands 0.3 proud of the living room's wall in the same colour; its rim, lit from the side, drew a
+       dark hairline where the two meet. The rim takes the light as the wall's face does (paint has no edge) */
+    const thinEdges = q => { q.computeBoundingBox(); const b = q.boundingBox, N = q.attributes.normal; if (!N || b.max.x - b.min.x > 0.005) return;
+      for (let i = 0; i < N.count; i++) if (Math.abs(N.getX(i)) < 0.5) N.setXYZ(i, 1, 0, 0); };
     const put = (g, geos, m, part) => { if (!geos.length) return;
+      if (m.userData.hk === "stairpaint") geos.forEach(thinEdges);
       if (geos.some(q => q.attributes.grain) && geos.some(q => !q.attributes.grain)) geos.forEach(q => q.attributes.grain || q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3), 3)));
       if (geos.some(q => q.index) && geos.some(q => !q.index)) geos = geos.map(q => { if (!q.index) return q; const u = q.toNonIndexed(); q.dispose(); return u; });   // N37: boxes with profiles or turned shapes in one draw
       let rooms = null;
