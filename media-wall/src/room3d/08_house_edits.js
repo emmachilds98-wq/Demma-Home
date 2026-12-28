@@ -55,7 +55,7 @@ function editedFloor(fk, F) {
   const lathes = (F.lathes || []).filter(L => !(xf[L.t] && HE[tags[L.t]].removed)).map(L => { const f = xf[L.t]; if (!f) return L; const E = HE[tags[L.t]];
     const sx = (E.to[3] - E.to[0]) / Math.max(0.1, E.from[3] - E.from[0]), sz = (E.to[5] - E.to[2]) / Math.max(0.1, E.from[5] - E.from[2]);
     const c = f([L.c[0], L.c[1], L.c[2], L.c[0], L.c[1], L.c[2]]), s = [L.s[0] * sx, L.s[1] * sz];
-    return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }); });
+    return Object.assign({}, L, { c: [c[0], c[1], c[2]], s: f.turn % 2 ? [s[1], s[0]] : s }, L.g && f.turn ? { q: ((L.q || 0) + f.turn) % 4 } : {}); });
   const prisms = (F.prisms || []).filter(P => !(xf[P.t] && HE[tags[P.t]].removed)).map(P => mapPrism(P, xf[P.t]));
   const mapPart = P => { const pb = {}, pt = {}; for (const [m, list] of Object.entries(P.boxes)) [pb[m], pt[m]] = mapList(list, (P.bt || {})[m]);
     const t = Object.values(P.bt || {}).flat().find(q => xf[q]), f = t != null ? xf[t] : null;   // a resized door swings from its hinge, its handle with it
