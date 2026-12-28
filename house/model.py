@@ -1064,8 +1064,8 @@ def front_garden(o):
     The young tree and the shrubs along the pavement are PLANTS."""
     dr, zs, x0, x1 = D.LEVELS["drive"], RO["s"], RO["e"], RO["w"]
     o.box("brick", x1 - 22, dr - 1, zs, x1 - 4, dr + 52, zs + 548)
-    o.box("pine_dark", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                # the neighbour's timber fence, on the strip's side
-    o.box("pine_dark", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                    # the short timber post at the drive's corner
+    o.box("oak", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                # the neighbour's timber fence, on the strip's side
+    o.box("oak", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                    # the short timber post at the drive's corner
     # (only materials the floors already use: a new one in a floor builds its own shaders, N634)
 
 
