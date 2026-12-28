@@ -1921,7 +1921,7 @@ def kitchen_stores(o):
     o.box("black", xe - St["d"] + 3, Y(0), St["bin"][0], xe, Y(8), tz1)
     # N643: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190). Laid out as survey_data.CAT_HOME:
     # x from the far wall (X), z from the north wall (Zn), the vent in the north wall at x 232 to 257
-    Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; sd = Ch["shelf_d"]
+    Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]; sd = Ch["shelf_d"]      # inside the walls' faces
     X = lambda x: cxa + (x - 190.5)
     Zn = lambda z: cz0 + z
     o.item("kopt.cat.home", "A cat home in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
@@ -1943,10 +1943,18 @@ def kitchen_stores(o):
     o.box("pine", px - 15, Y(110), pz - 14, px + 15, Y(112), pz + 14); o.box("cloth4", px - 14, Y(112), pz - 13, px + 14, Y(115), pz + 13)   # a perch round it at 112
     o.box("rattan", cxa, Y(20), Zn(14), cxa + 1.6, Y(110), Zn(40))                                         # a scratcher board on the far wall
     o.box("rattan", X(198.0), Y(30), cz0, X(222.0), Y(100), cz0 + 1.4)                                    # and one on the north wall, west of the vent
-    o.box("cloth4", X(262.0), Y(0), Zn(2.0), X(288.0), Y(10), Zn(22.0))                                   # a floor bed by the door end
-    o.box("rattan", X(262.0), Y(0), Zn(2.0), X(263.5), Y(13), Zn(22.0))
-    for xs_ in (203.0, 213.0):                                                                              # the bowls, far from the trays
-        o.lathe("steel", X(xs_), Y(0), Zn(8.0), [(0, 0), (6, 0), (7.5, 4.5), (0, 4.5)])
+    o.box("cloth4", X(194.0), Y(0), Zn(2.0), X(216.0), Y(10), Zn(24.0))                                   # a floor bed in the corner
+    o.box("rattan", X(194.0), Y(0), Zn(2.0), X(195.5), Y(13), Zn(24.0))
+    for xs_ in (202.0, 212.0):                                                                              # the bowls on the lowest shelf, far from the trays
+        o.lathe("steel", X(xs_), Y(steps[0] + 4.4), zs0 + 12, [(0, 0), (6, 0), (7.5, 4.5), (0, 4.5)])
+    # the way in (N644 hole, x 258 to 284, 3 to 31 up): framed, its top corners rounded to an arch (E), on the kitchen's face and in the wall
+    hx0, hx1, hy0, hy1 = D.WALL_HOLES[0]["a"], D.WALL_HOLES[0]["b"], D.WALL_HOLES[0]["y"][0], D.WALL_HOLES[0]["y"][1]
+    r_ = (hx1 - hx0) / 2; ys = hy1 - r_; zw0, zw1 = cu["z0"] - T_IN / 2 - 0.5, cu["z0"] + T_IN / 2 + 0.5
+    for sx, a0_ in ((-1, hx0), (1, hx1)):                                                                   # the spandrels fill the hole's top corners
+        arc = [((hx0 + hx1) / 2 + sx * r_ * math.cos(t * math.pi / 12), ys + r_ * math.sin(t * math.pi / 12)) for t in range(1, 6)]
+        o.prism("woodwork", "z", zw0, zw1, [(a0_, ys), (a0_, hy1), ((hx0 + hx1) / 2, hy1)] + arc[::-1])
+    for xa_, xb_, ya_, yb_ in ((hx0 - 3, hx0, hy0 - 2, hy1 + 3), (hx1, hx1 + 3, hy0 - 2, hy1 + 3), (hx0 - 3, hx1 + 3, hy1, hy1 + 3), (hx0 - 3, hx1 + 3, hy0 - 2, hy0)):
+        o.box("woodwork", xa_, Y(ya_), zw0 - 0.8, xb_, Y(yb_), zw0)                                         # its trim, 3 wide, 0.8 proud
     for xa, xb, za, zb in Ch["trays"]:                                                                      # a litter tray each, apart
         o.box("storebox", X(xa), Y(0), Zn(za), X(xb), Y(2.0), Zn(zb))
     o.tube("steel", "y", Y(steps[1] + 2), Y(steps[2]), X(250.0), Zn(26.0), 0.12, 4)                        # a toy on a cord under the second shelf

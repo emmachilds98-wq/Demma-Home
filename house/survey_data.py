@@ -259,15 +259,15 @@ LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0)
                        src=LARDER["bags"]["src"] + " + a pull-out bin cupboard (E)")
 # N644 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
-# a, b along it; y up from the floor. E: 25 x 25 at 18 up, on the cupboard's free stretch beside the far wall's shelves
-WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=232.0, b=257.0, y=(18.0, 43.0),
-                   src="client (28 Dec 2026: an open vent, big enough to climb through) + E (25 x 25)")]
+# a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
+WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=258.0, b=284.0, y=(3.0, 31.0),
+                   src="client (28 Dec 2026: an open vent, big enough to climb through; photo of 28 Dec: low in the wall, just above the skirting, a little way along from the door) + E (26 x 28)")]
 # N643 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... climbing shelves, tree,
 # scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235 high, its door on the kitchen
-# side, the open vent hole in its north wall at x 232 to 257, 18 to 43 up, N644). From common cat-shelf guidance (E, to check against
+# side, the open vent hole in its north wall at x 258 to 284, 3 to 31 up, N644). From common cat-shelf guidance (E, to check against
 # a supplier before building): shelves 28 deep (at least 25 to 30), steps 35 to 45 apart (40 here), a perch under the ceiling with a
 # cat's height and more clear (33), a scratching post at least 75 to 80 tall and stable (85 on a 40 base), a litter tray each (2 cats:
-# two, 40 x 30 here, small: a bigger one outside if they want it, apart, away from the bowls), the bowls apart from the trays, the way in clear (x 224 to 260 kept free by the
+# two, 40 x 30 here, small: a bigger one outside if they want it, apart, away from the bowls), the bowls apart from the trays, the way in clear (x 250 to 290 kept free by the
 # vent), an open vent for air, a warm strip under the top perch, never a new light (the same light in every room)
 CAT_HOME = dict(shelf_d=28.0, steps=(52.0, 92.0, 132.0, 172.0), perch=200.0, post_h=85.0, trays=((248.0, 288.0, 30.0, 60.0), (196.0, 236.0, 30.0, 60.0)),
                 src="client (28 Dec 2026: a cat home for 2 cats) + E (common cat-shelf guidance; sizes made to fit)")

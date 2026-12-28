@@ -22,7 +22,8 @@ const KIT_HOB = [["ind", "Induction in the gap", "60 induction over the pan draw
   ["u70", "Induction by the gap", "Over the 70 unit beside it (a shallow top drawer), a telescopic hood in the cupboard over (Bosch DFM063W57B); pan drawers in the gap", [420, 640]]];
 const KIT_FRIDGE = [["now", "Where it is", "In its gap by the cupboard", [0, 0]],
   ["larder", "In the larder", "At the larder's back, facing the door, a new socket; a 50 unit and worktop in its gap", [230, 420]],
-  ["housing", "Built in, in the larder", "The same, in a gloss housing: side panels, a cupboard over it, flush with the shelves beside (E, made to fit); a 50 unit and worktop in its gap", [560, 950]]];   // N641
+  ["housing", "Built in, in the larder",
+    "The same, in a gloss housing: side panels, a cupboard over it (E, made to fit); a 50 unit and worktop in its gap", [560, 950]]];   // N641
 const KIT_LISTS = { 92: KIT_FRONTS, 93: KIT_HANDLES, 94: KIT_TOPS, 106: KIT_SHAPES, 100: KIT_COOK, 101: KIT_FRIDGE, 108: KIT_HOB };
 const kitOk = (room, k, v) => room === "bathroom" ? bathOk(room, k, v) : room === "kitchen" && !!KIT_LISTS[k] && KIT_LISTS[k].some(([q]) => q === v);
 const kitGet = k => finGet("kitchen", k) || slotPlan(k);   // the plan's: 23_finish.js SLOTS
@@ -152,7 +153,10 @@ function kitOptUps(add) {   // Changes: the cooking, the fridge's move
   const p = kitPicks(), c = KIT_COOK.find(([k]) => k === p.cook);
   if (p.cook !== "now") add(`100=${p.cook}`, `Cooking: ${c[1].toLowerCase()}`, c[3]);
   if (p.cook === "raised") { const h = KIT_HOB.find(([k]) => k === p.hob); add(`108=${p.hob}`, `Hob: ${h[1].toLowerCase()}`, h[3]); }
-  if (p.fridge === "larder") add(`101=${p.fk}`, p.fk === "housing" ? "Fridge: built in, in the larder" : "Fridge: into the larder", p.cook === "raised" ? [100, 180] : KIT_FRIDGE.find(([k]) => k === p.fk)[3]);   // with the oven in its gap: only the socket
+  if (p.fridge === "larder") {
+    const f = KIT_FRIDGE.find(([k]) => k === p.fk);
+    add(`101=${p.fk}`, p.fk === "housing" ? "Fridge: built in, in the larder" : "Fridge: into the larder", p.cook === "raised" ? [100, 180] : f[3]);
+  }   // with the oven in its gap: only the socket
 }
 function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choices a group, the picked one's line under it
   const p = kitPicks(), L = roomUps("kitchen").filter(u => /^10[0-58]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0),
@@ -161,7 +165,8 @@ function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choice
     + list.map(([k, t]) => `<button type="button" data-${at}="${k}" aria-pressed="${on === k}"${locked && k !== on ? " disabled" : ""}>${t}</button>`).join("") + `</div>`
     + `<span class="r3d-finlab">${(list.find(([k]) => k === on) || list[0])[2]}</span>`;
   const st = plan ? "The plan's: the kitchen as it is"
-    : [`${upNm(KIT_COOK, p.cook)}, fridge ${p.fk === "housing" ? "built in, in the larder" : p.fridge === "larder" ? "in the larder" : "where it is"}${koptPlan() ? "" : ", " + koptSay()}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
+    : [`${upNm(KIT_COOK, p.cook)}, fridge ${{ housing: "built in, in the larder", larder: "in the larder" }[p.fk] || "where it is"}`
+      + `${koptPlan() ? "" : ", " + koptSay()}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
   return ["Kitchen: designs", st, finButtons(!plan && ["The plan's", { kitoplan: "1" }], "the kitchen as planned", [btn("The units", { actopen: "fin:kitchen:92" })]), null,
     `<div class="r3d-fin">${row("Cooking", "kitc", KIT_COOK, p.cook)}${p.cook === "raised" ? row("The hob", "kith2", KIT_HOB, p.hob) : ""}`
     + `${row("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays()}</div>`];
