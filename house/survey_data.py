@@ -271,8 +271,8 @@ LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0)
 # N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
-WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=258.0, b=284.0, y=(3.0, 31.0),
-                   src="client (28 Dec 2026: an open vent, big enough to climb through; photo of 28 Dec: low in the wall, just above the skirting, a little way along from the door) + E (26 x 28)")]
+WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=227.6, b=253.6, y=(0.0, 31.0),
+                   src="client (28 Dec 2026: an open vent, big enough to climb through; later that day: more central on the wall, on the floor) + E (26 wide, 31 tall, middle of the wall)")]
 # N663 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... a good sensory chill out
 # area, climbing shelves, tree, scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235
 # high, its door on the kitchen side with a grille high up, the open vent hole in its north wall, N664). Sources (read 28 Dec 2026):
