@@ -4258,7 +4258,7 @@ def pan(o, m, cx, zb, y, prof, seat, h):
 
 def tank(o, m, x0, x1, z0, z1, y0, y1, taper, lid, r=3.5):
     """N694: a cistern: its sides leaning in to its foot by taper, the lid (its thickness) a little over it, its edges rounded."""
-    f = lambda y, i, k=0: rring(x0 + i + k, x1 - i - k, y, z0, z1 - i - k * 0.6, [r, r, 0.6, 0.6], 4)
+    f = lambda y, i, k=0: rring(x0 + i + k, x1 - i - k, y, z0 + max(0, i - 0.6) * 0.4, z1 - i - k * 0.6, [r, r, 0.6, 0.6], 4)
     o.loft(m, [f(y0, 4, taper), f(y0 + 0.5, 1.6, taper), f(y0 + 2, 0.8, taper), f(y1 - lid, 0.8)])
     o.loft(m, [f(y1 - lid, 0.6), f(y1 - lid + 0.3, 0), f(y1 - 1, 0), f(y1 - 0.3, 0.4), f(y1, 1.4), f(y1, 6)])
 
