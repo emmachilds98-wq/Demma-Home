@@ -1927,11 +1927,11 @@ def kitchen_stores(o):
     o.item("kopt.cat.home", "A cat home in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
     for i, (h, xa, xb, dp) in enumerate(Ch["steps"]):               # a stair of shelves on the south wall: 38 apart, transit 25 deep, lounges 40
         o.box("birch", X(xa), Y(h), cz1 - dp, X(xb), Y(h + 2.4), cz1)
-        o.box("cloth6" if i % 2 else "cloth4", X(xa) + 1, Y(h + 2.4), cz1 - dp + 1, X(xb) - 1, Y(h + 4.4), cz1 - 1)   # a carpet pad, a faux-fur one
+        o.box(("cloth4", "cloth0", "cloth6", "cloth4", "cloth6")[i], X(xa) + 1, Y(h + 2.4), cz1 - dp + 1, X(xb) - 1, Y(h + 4.4), cz1 - 1)   # a carpet pad, a faux-fur one
         o.box("pine", X(xa), Y(h - 4), cz1 - dp + 3, X(xa) + 1.8, Y(h), cz1 - 2)                                      # a bracket under each end
         o.box("pine", X(xb) - 1.8, Y(h - 4), cz1 - dp + 3, X(xb), Y(h), cz1 - 2)
     h3, xa3, xb3, dp3 = Ch["steps"][2]                                # the hideaway on the third lounge, a round way in facing the room
-    o.box("cloth3", X(xa3) + 2, Y(h3 + 4.4), cz1 - dp3 + 2, X(xb3) - 2, Y(h3 + 30), cz1 - 1)
+    o.box("cloth0", X(xa3) + 2, Y(h3 + 4.4), cz1 - dp3 + 2, X(xb3) - 2, Y(h3 + 30), cz1 - 1)
     o.prism("black", "z", cz1 - dp3 + 1.2, cz1 - dp3 + 2.0, [(X(xa3) + 20 + 8.5 * math.cos(t * math.pi / 8), Y(h3 + 15) + 8.5 * math.sin(t * math.pi / 8)) for t in range(16)])
     h5, xa5, xb5, dp5 = Ch["steps"][4]                                # the lookout: the top lounge by the door, its high grille to look out of
     o.box("cloth2", X(xa5) + 2, Y(h5 + 4.4), cz1 - dp5 + 2, X(xb5) - 2, Y(h5 + 9), cz1 - 2)                          # a thick bolster bed on it
@@ -1939,12 +1939,12 @@ def kitchen_stores(o):
     px, pz = X(232.0), Zn(16.0)                                                                          # the tree: a sisal post to a landing level with step 2 (clear of the shelves above)
     o.box("pine", px - 15, Y(0), pz - 14, px + 15, Y(2.4), pz + 14)                                    # on a 30 base,
     o.tube("rattan", "y", Y(2.4), Y(76), px, pz, 4.5, 10)                                            # the post, up to a landing
-    o.box("pine", px - 15, Y(76), pz - 14, px + 15, Y(78), pz + 14); o.box("cloth4", px - 14, Y(78), pz - 13, px + 14, Y(81), pz + 13)   # a perch round it, level with step 2
+    o.box("pine", px - 15, Y(76), pz - 14, px + 15, Y(78), pz + 14); o.box("cloth0", px - 14, Y(78), pz - 13, px + 14, Y(81), pz + 13)   # a perch round it, level with step 2
     o.box("rattan", cxa, Y(15), Zn(10), cxa + 1.6, Y(Ch["post_h"] + 15), Zn(40))                       # an 85 scratcher board on the far wall, 15 up
     o.box("rattan", X(198.0), Y(15), cz0, X(222.0), Y(Ch["post_h"] + 15), cz0 + 1.4)                  # and one on the north wall, west of the vent
     o.box("cloth6", X(250.0), Y(0), cz0, X(256.0), Y(60), cz0 + 1.2)                                   # a carpet strip up the wall beside the way in, to climb
-    o.lathe("cloth4", X(206.0), Y(0), Zn(15.0), [(0, 0), (16, 0), (16, 8), (11, 18), (5, 22), (0, 22)])   # a dome bed in the corner, soft and enclosed
-    o.tube("cloth5", "x", X(200.0), X(272.0), Y(11), Zn(45.0), 11.0, 12)                                # a tunnel under the shelves
+    o.lathe("cloth2", X(206.0), Y(0), Zn(15.0), [(0, 0), (16, 0), (16, 8), (11, 18), (5, 22), (0, 22)])   # a dome bed in the corner, soft and enclosed
+    o.tube("cloth1", "x", X(200.0), X(272.0), Y(11), Zn(45.0), 11.0, 12)                                # a tunnel under the shelves
     o.lathe("pot", X(204.0), Y(40.4), cz1 - 13.0, [(0, 0), (6, 0), (7, 9), (0, 9)])                    # cat grass on the first shelf, smell
     for dx_, dz_ in ((-3, -2), (0, 2), (3, -1), (-1, 3), (2, 3)):
         o.box("cloth3", X(204.0) + dx_, Y(49.4), cz1 - 13.0 + dz_, X(204.0) + dx_ + 0.6, Y(64), cz1 - 13.0 + dz_ + 0.6)
