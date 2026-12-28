@@ -125,14 +125,14 @@ OPENINGS = [
     dict(id="kitchen_window", floor="lower", side="n", x=(40.0, 220.0), sill=90.0, head=210.0, kind="window", design="bars", src="B (width), client v73 (centred on the sink, the door moved), E (height)"),
     dict(id="back_door", floor="lower", side="n", x=(228.0, 304.0), sill=0.0, head=205.0, kind="door", design="glazed", src="client v73: \"next to where that side board ends\" (the worktop, 225)"),
     # (N49, photo_wc_25oct on its back wall's corners): the reveal 63 wide, 5 off the party wall (the photo reads 3 ± 4; was 50, 410–460: E)
-    dict(id="wc_window", floor="lower", side="n", x=(377.0, 440.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4); N478: 5 off the pipe box", frosted=True),   # obscure glass (the photo of 30 Oct)
+    dict(id="wc_window", floor="lower", side="n", x=(377.0, 440.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4); N478: 5 off the pipe box"),   # obscure glass (the photo of 30 Oct)
     dict(id="living_window", floor="ground", side="n", x=LIVING["window_x"], sill=LIVING["window_y"][0], head=LIVING["window_y"][1],
          kind="window", design="living", src="M", skip=True),          # the living room draws its own
     dict(id="front_door", floor="ground", side="s", x=(344.0, 426.0), sill=0.0, head=205.0, kind="door", design="porch", src="F + P (the porch's width)"),
     dict(id="garage_door", floor="ground", side="s", x=(44.0, 257.0), sill=-15.0, head=168.0, kind="door", design="garage", src="F: V2.75, a 7' × 6' up-and-over (2134 × 1829): the front photo's door against its window rows"),
     dict(id="bed2_window", floor="first", side="n", x=(112.0, 262.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True),
     # the client, 16 Dec (N402): "bathroom window goes all the way to the right hand wall also": facing it, the bath's side wall (x 282.7)
-    dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True, frosted=True),   # frosted (the photos)
+    dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True),   # frosted (the photos)
     # the client's photos (17 Dec, of the window wall): the window's reveal about 40 from the left wall and 47 from the stick-out
     # wall's side, its sill about 18 over the radiator's top, its head about 20 under the ceiling (was 56-239, sill 75, head 200: F)
     dict(id="master_window", floor="first", side="s", x=(41.0, 204.0), sill=90.0, head=215.0, kind="window", design="casement", src="F + the client's photos, 17 Dec"),
