@@ -291,9 +291,6 @@ function buildThings(grp, own) {
         const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a);
         g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); gs.push(g); }
       const m = new THREE.Mesh(mergeGeometries(gs), steel); m.castShadow = true; m.raycast = () => {}; grp.add(m);
-    } else if (t.kind === "gate") {                            // a timber gate in the east fence by the house, to the side passage
-      const [za, zb] = t.z, zm = (za + zb) / 2, d = Math.abs(za - zb);
-      add(new THREE.BoxGeometry(0.05, t.h * M, d * M), thingMat("#7a5a3e", { roughness: 0.9 }), t.x - 3, y0 + t.h / 2, zm);
     } else if (t.kind === "shed") {                            // walls, a pitched roof across, a door in its front
       const [xa, xb] = t.x, [za, zb] = t.z, w = xb - xa, d = Math.abs(za - zb), zm = (za + zb) / 2, wall = thingMat(t.wall, { roughness: 0.9 }), roof = thingMat(t.roof, { roughness: 0.95 });
       add(new THREE.BoxGeometry(w * M, (t.eave - y0) * M, d * M), wall, (xa + xb) / 2, (y0 + t.eave) / 2, zm);
