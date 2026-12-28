@@ -14,20 +14,22 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 28 Dec 2026, main V6.84
-**What is live (main, V6.84):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
+## Take over now: 28 Dec 2026, main V6.87
+**What is live (main, V6.87):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
 speed work of PR 611 (house pieces that differ only in colour share a draw on a PC); every door opens (room doors, back, garage, boiler
 cupboard, kitchen cupboards and appliances, the bedroom 1 option doors; N650 to N669, rows done); looped carpet; gardens, front and back;
 two more kitchen designs and the cat home; the hitch check split in two (`hitch-walk`, `hitch-speed`).
 
-**Merged since this section was first written:** PR 620 (V6.83: both bathrooms, roof tiles, seams) and PR 617 (V6.84: the lighting round, N680 to N685, and the screenshot-timeout fix). **PR 630** (N710/N713: her kitchen door, switch and other saved edits as the base) ships next. Their rows are done: tick them if still marked built.
+**Merged since this section was first written:** PR 620 (V6.83: both bathrooms, roof tiles, seams), PR 617 (V6.84: the lighting round,
+N680 to N685, the screenshot-timeout fix), PR 630 (V6.85: N710/N713, her kitchen door, switch and saved edits as the base), PR 624 (V6.86: the
+pavement), PR 633 (V6.87: N750, the hall's warm-up asks for the living room's garden: hitch-walk was red on main from V6.84).
 
 **Open PRs (all drafts; each needs main merged in, its rows renumbered if they clash, then `tools/ship.py`):**
-- **PR 624** (N678): the pavement dark grey tarmac. Small; CI was still running. Merge first.
-- **PR 623** (N700 to N702, and the next storage designs as rows N730 to N736): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
+- **PR 626** (N752, was N690; N753 edge speckle, not started): mirrors reflect all the time. Main merged in; the mirrors' visits to other
+  rooms now wait for the warm-up (its hitch-walk said "the warm-up never finished"). Ship when CI is green; watch `hitch-speed`.
+- **PR 623** (N700 to N702, and the next storage designs as rows N730 to N736: renumber those to N740 on, PR 624's N730 to N733 are on main): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
   in a sandbox without node deps. Its N703 (look at it rendered) is not done.
 - **PR 625** (the larder thread): replaces the larder bags layout and more larder designs; do not fold her larder-bags edit in until it lands.
-- **PR 626** (N690, N692): mirrors reflect their room at rest, not only on a click, and the mirror's edge speckle; built on PR 617, now rebase it on main (617 has landed). **Its N690/N692 clash with PR 620's (merged) N690/N692 on main: renumber PR 626's.**
 - **PR 628** (draft): the main bathroom's second round (after PR 620). **PR 629** (draft): the stairwell.
 - **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)
   overlaps PR 617's N685. Decide after 617 whether it is still needed.
@@ -60,7 +62,7 @@ case by case, e.g. the landing 256, photos 6.8 MB, then). CI runs: build, bake, 
 hitch-speed. A red check with numbers over budget is real; a screenshot timeout is the known one (PR 617). Row numbers: take the next free
 number at the end of the plan and check the open PRs' rows first (the 680 clash above).
 
-**Order:** 1) merge 624; 2) 626 (mirrors, now on main's 617), then 623 (each: merge main, quick checks, ship); 4) N710
+**Order:** 1) ship 626 (mirrors), then 625 (larder); 2) 623, 628, 629 (helper threads, 28 Dec evening) (each: merge main, quick checks, ship); 4) N710
 (her kitchen door and switch), N711 (page errors), N712 (mirrors); 5) decide 499; 6) N601/N603 and the outside's finishes; 7) the parked
 rows below stay parked. Each team: claim with `python3 tools/claim.py N###`, build on its own `claude/...` branch, push every commit.
 
