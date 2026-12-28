@@ -46,16 +46,9 @@ PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=
                src="B: the back photo: a red-tipped shrub in the west border behind the cordyline (E)"),
           dict(id="shrub_e", kind="broadleaf", x=8.0, y=-260.0, z=-420.0, h=190.0, spread=100.0, stems=3, r=2.5, leaf=22.0, cards=220, tone="red",
                src="B: the back photo: a red-tipped shrub in the east bed by the house (E)"),
-          dict(id="front_tree", kind="broadleaf", x=8.0, y=-15.0, z=800.0, h=300.0, spread=200.0, stems=2, r=3.0, leaf=26.0, cards=380,
-               src="B: the front photo (photo_house_front_25oct.png): the young tree on the strip by the neighbour's fence (E)"),
-          dict(id="front_shrub_0", kind="shrub", x=300.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_1", kind="shrub", x=360.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_2", kind="shrub", x=420.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
-          dict(id="front_shrub_3", kind="shrub", x=470.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
-               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
+
+
+
           dict(id="next_evergreen", kind="broadleaf", x=640.0, y=-260.0, z=-2380.0, h=750.0, spread=620.0, stems=2, r=12.0, leaf=60.0, cards=1300, dark=True,
                src="B: the view photo, next door's end (E)")]
 
@@ -132,14 +125,14 @@ OPENINGS = [
     dict(id="kitchen_window", floor="lower", side="n", x=(40.0, 220.0), sill=90.0, head=210.0, kind="window", design="bars", src="B (width), client v73 (centred on the sink, the door moved), E (height)"),
     dict(id="back_door", floor="lower", side="n", x=(228.0, 304.0), sill=0.0, head=205.0, kind="door", design="glazed", src="client v73: \"next to where that side board ends\" (the worktop, 225)"),
     # (N49, photo_wc_25oct on its back wall's corners): the reveal 63 wide, 5 off the party wall (the photo reads 3 ± 4; was 50, 410–460: E)
-    dict(id="wc_window", floor="lower", side="n", x=(377.0, 440.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4); N478: 5 off the pipe box", frosted=True),   # obscure glass (the photo of 30 Oct)
+    dict(id="wc_window", floor="lower", side="n", x=(377.0, 440.0), sill=120.0, head=205.0, kind="window", design="bars", src="B; V3.06: the WC photo's back wall (E ±4); N478: 5 off the pipe box"),   # obscure glass (the photo of 30 Oct)
     dict(id="living_window", floor="ground", side="n", x=LIVING["window_x"], sill=LIVING["window_y"][0], head=LIVING["window_y"][1],
          kind="window", design="living", src="M", skip=True),          # the living room draws its own
     dict(id="front_door", floor="ground", side="s", x=(344.0, 426.0), sill=0.0, head=205.0, kind="door", design="porch", src="F + P (the porch's width)"),
     dict(id="garage_door", floor="ground", side="s", x=(44.0, 257.0), sill=-15.0, head=168.0, kind="door", design="garage", src="F: V2.75, a 7' × 6' up-and-over (2134 × 1829): the front photo's door against its window rows"),
     dict(id="bed2_window", floor="first", side="n", x=(112.0, 262.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P", dormer=True),
     # the client, 16 Dec (N402): "bathroom window goes all the way to the right hand wall also": facing it, the bath's side wall (x 282.7)
-    dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True, frosted=True),   # frosted (the photos)
+    dict(id="bath_window", floor="first", side="n", x=(282.7, 394.0), sill=90.0, head=210.0, kind="window", design="casement", src="B + P; client, 16 Dec: to the right-hand wall", dormer=True),   # frosted (the photos)
     # the client's photos (17 Dec, of the window wall): the window's reveal about 40 from the left wall and 47 from the stick-out
     # wall's side, its sill about 18 over the radiator's top, its head about 20 under the ceiling (was 56-239, sill 75, head 200: F)
     dict(id="master_window", floor="first", side="s", x=(41.0, 204.0), sill=90.0, head=215.0, kind="window", design="casement", src="F + the client's photos, 17 Dec"),
@@ -271,8 +264,8 @@ LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0)
 # N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
-WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=258.0, b=284.0, y=(3.0, 31.0),
-                   src="client (28 Dec 2026: an open vent, big enough to climb through; photo of 28 Dec: low in the wall, just above the skirting, a little way along from the door) + E (26 x 28)")]
+WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=227.6, b=253.6, y=(0.0, 31.0),
+                   src="client (28 Dec 2026: an open vent, big enough to climb through; later that day: more central on the wall, on the floor) + E (26 wide, 31 tall, middle of the wall)")]
 # N663 (the client, 28 Dec 2026: "making the other cupboard that isnt the larder into a cat home for my 2 cats ... a good sensory chill out
 # area, climbing shelves, tree, scratchers, beds etc"): an option for the cleaning cupboard (100 along x from its far wall, 60 across, 235
 # high, its door on the kitchen side with a grille high up, the open vent hole in its north wall, N664). Sources (read 28 Dec 2026):
@@ -622,7 +615,7 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
 # in line with the one past the flight's top step), "i am able to fit a washer dryer in this corner and still open the store door"
 STORE_TO_STAIRS = True
 # the client (a picture from inside the WC): "door opens into the bathroom towards the outside wall": hinged at its outside-wall end (b)
-DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
+DOOR_HANG = {"bed2_door": dict(hinge="b", open=1, deg=95.0), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
              "store_w": dict(hinge="a", side=-1),
              "airing_door": dict(hinge="a", side=1),   # N651 (28 Dec): the boiler cupboard's door swings out onto the landing, down to the floor
              # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
