@@ -248,6 +248,15 @@ LARDER["bins"] = dict(z=((81.5, 114.5), (115.0, 151.0)), h=56.0, bin=(30.0, 38.0
 LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, shelf_d=22.0, shelf_z=(115.0, 228.0), shelves=(122.0, 152.0, 182.0),
                         tall_z=(229.0, 261.0), tall_h=205.0,
                         src="client (27 Dec 2026: more custom sized cupboards and storage) + E (made-to-fit joinery)")
+# N642 (the client, 28 Dec 2026: "more storage, possibly for my canvas recycling bags white and blue"): two more choices for the stair
+# wall. The council's reusable bags are published as 50 litre white (mixed containers) and 50 litre blue (paper and card); their folded
+# size is not (E: stood open, 36 wide, 25 deep, 55 tall, about 50 L). Everything 28 deep so the way in stays 60 wide. bags: three bays
+# under a worktop (white bag, blue bag, a bin), oak shelves over; store: two bag bays, a pull-out bin cupboard, a tall cupboard at the
+# back, a worktop and shelves over. Sizes E: made to fit
+LARDER["bags"] = dict(z=(115.0, 246.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
+                      src="client (28 Dec 2026: recycling bags, more storage) + the council's 50 L white and 50 L blue reusable bags (waste requirements 2.5) + E (folded size)")
+LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0), tall=(233.0, 261.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
+                       src=LARDER["bags"]["src"] + " + a pull-out bin cupboard (E)")
 CHALK_DOORS = ["airing_door"]   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set

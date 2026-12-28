@@ -24,7 +24,11 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["bins", "Bins and a store", "Two pull-out bins (rubbish, recycling) by the door, three cupboards behind to the stair's slope; birch fronts flush (E, made to fit)",
       "#8a8f94", [600, 1100], ["kopt.larder.bins"]],
     ["custom", "Made-to-fit cupboards", "Base cupboards 28 deep and a birch worktop for the shopping, oak shelves over, a tall slim cupboard at the back; 60 left to walk (E, made to fit)",
-      "#b8844f", [800, 1500], ["kopt.larder.custom"]]] },
+      "#b8844f", [800, 1500], ["kopt.larder.custom"]],
+    ["bags", "Recycling bag bays", "Bays for the 50 L white and blue bags and a bin under a worktop, oak shelves over (the council's 50 L bags; sizes made to fit, E)",
+      "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
+    ["store", "Bags, bin and tall cupboard", "Two bag bays, a pull-out bin, a tall cupboard at the back, a worktop and shelves; 60 left to walk (E, made to fit)",
+      "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
