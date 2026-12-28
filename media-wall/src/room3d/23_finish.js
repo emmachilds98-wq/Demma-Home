@@ -25,7 +25,7 @@ function livFin(slot, hex, one) {   // one surface of the living room to a colou
 }
 const finAll = (all = true) => Object.assign({}, S.fin || {}, all || livChanged() ? { [LIVR]: livRow() } : {});   // every room's row, the living room's too
 function finRestore(o) { const c = finClean(o), L = c[LIVR]; delete c[LIVR]; S.fin = c; livSet(L); }
-const finPush = () => { if (NOWV) nowMode(false); histPush(); };   // a colour picked works on your plan
+const finPush = () => { if (NOWV) nowMode(false, true); histPush(); };   // a colour picked works on your plan
 const finSlotName = (room, slot) => room === LIVR && slot >= 11 && slot <= 16 ? WALLS[slot - 11][1].toLowerCase() : slot === 17 ? (room === LIVR ? "skirting and door" : "woodwork") : slot === 29 ? "slopes" : slot >= 30 ? finWallName(room, slot) : `${FIN_NAMES[slot]} wall`;
 /* N214: each wall as built (the house file's finish_walls: [side, line from, to, along from, to, m²]) its own colour in slot 30 + its
    number; This wall means it; a side with more than one says which, "the west wall (2 of 3)", counted along it */
@@ -778,7 +778,7 @@ function lookDiff(L) {   // Hold to compare's toast: the look against the device
 }
 function finSchDraw() {
   const box = qs("#r3d-finschl"); if (!box) return; const L = finSchemes(), esc = t => String(t).replace(/[<&"]/g, "");
-  box.innerHTML = `<button type="button" data-lookas="now" aria-pressed="${NOWV}">As it is</button><button type="button" data-lookas="plan" aria-pressed="${!!ASIDE && ASIDE.plan}">The plan</button>`
+  box.innerHTML = `<button type="button" data-lookas="now" aria-pressed="${NOWV}">Today</button><button type="button" data-lookas="plan" aria-pressed="${!!ASIDE && ASIDE.plan}">The plan</button>`
     + L.map((x, i) => { const [lo, hi] = lookCost(x); return `<span class="r3d-mysc"><button type="button" data-finsch="${i}" aria-pressed="${!ASIDE && !NOWV && lookKey(x) === lookKey(x, true)}" title="Hold to compare">${esc(x.name)}${hi ? ` · ${upRange(lo, hi)}` : ""}</button><button type="button" class="r3d-myx" data-finschdel="${i}" aria-label="Delete ${esc(x.name)}">×</button></span>`; }).join("");
 }
 function finSchSave() {
@@ -970,18 +970,27 @@ function finHold(on) {   // Hold to compare: while held, the palette empty (the 
   FIN.pal.needsUpdate = true; finOut(); winPlanHide(); tileApply(); kitApply(); bathApply(); doorApply();   // N227: the plan's blinds back while held; N225: the plan's tiles
 }
 /* N151: As it is: the house without Look's colours, Edit's moves, adds and take-outs (set aside, not changed); tap again for
-   your plan. Nothing saves while on (store.set holds off); Edit or a colour picked switches it off first */
-function nowMode(on) {
+   your plan. Nothing saves while on (store.set holds off); Edit or a colour picked switches it off first (at once: the pick is saved).
+   N342: Today: the changes ticked done (N340) built: their colours, floor, light, rug, curtains, picture, paper, panels, pieces */
+const NOW_LAID = { 5: () => FIN_LAID, 8: () => FIT_LAID, 18: () => RUG_LAID, 19: () => CURT_LAID, 21: () => PIC_LAID, 24: () => PAPER_LAID, 26: () => PANEL_LAID };
+const nowEdits = () => Object.fromEntries(Object.entries(HEDITS).filter(([id]) => { const it = HIT(id), u = it && roomUps(it.r).find(q => q.k.startsWith(id + "~")); return u && u.done; }));
+function nowDone() {
+  for (const r of upRooms()) if (r !== LIVR) for (const u of roomUps(r, true)) if (u.done) for (const k of upSlots(u.k)) { const d = slotOf(k, r), v = finGet(r, k);
+    if (v && d && d.paint && FIN.pal) finish(r, ...d.paint(r, k, v));
+    if (NOW_LAID[k]) NOW_LAID[k]().forEach(m => { if ((m.userData.finRoom || m.userData.finFit) === r) m.visible = true; }); if (k === 8 && FIN_PEND[r]) FIN_PEND[r].visible = false; }
+  if (FIN.pal) FIN.pal.needsUpdate = true;
+}
+function nowMode(on, quick) {
   on = !!on; if (on === NOWV) return;
-  root.classList.add("nowfade");
-  setTimeout(() => {
-    if (on) { NOWV = true; finHold(true); applyHEdits({}); }
+  const go = () => {
+    if (on) { const E = nowEdits(); NOWV = true; finHold(true); nowDone(); applyHEdits(E); }
     else { finHold(false); NOWV = false; storeEdits(); }
     placeAll(); syncButtons(); dirty();
     const b = qs("#r3d-now"); if (b) b.setAttribute("aria-pressed", String(on)); finSchDraw();
-    toast(on ? "As it is now (tap again for your plan)" : "Your plan");
+    if (!quick) toast(on ? "Today: what's done so far (tap again for your plan)" : "Your plan");
     requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("nowfade")));
-  }, 160);
+  };
+  if (quick) return go(); root.classList.add("nowfade"); setTimeout(go, 160);
 }
 { const set0 = store.set.bind(store); store.set = (k, v) => (NOWV || ASIDE) && k === KEY ? true : set0(k, v); }   // its answer kept: lampsOnce reads it
 qs("#r3d-now")?.addEventListener("click", () => nowMode(!NOWV));
