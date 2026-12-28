@@ -24,7 +24,15 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["bins", "Bins and a store", "Two pull-out bins (rubbish, recycling) by the door, three cupboards behind to the stair's slope; birch fronts flush (E, made to fit)",
       "#8a8f94", [600, 1100], ["kopt.larder.bins"]],
     ["custom", "Made-to-fit cupboards", "Base cupboards 28 deep and a birch worktop for the shopping, oak shelves over, a tall slim cupboard at the back; 60 left to walk (E, made to fit)",
-      "#b8844f", [800, 1500], ["kopt.larder.custom"]]] },
+      "#b8844f", [800, 1500], ["kopt.larder.custom"]],
+    ["bags", "Recycling bag bays", "Bays for the 50 L white and blue bags and a bin under a worktop, oak shelves over (the council's 50 L bags; sizes made to fit, E)",
+      "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
+    ["store", "Bags, bin and tall cupboard", "Two bag bays, a pull-out bin, a tall cupboard at the back, a worktop and shelves; 60 left to walk (E, made to fit)",
+      "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
+  190: { name: "The cupboard", plan: "now", c: [   // N663: the second cupboard, beside the larder
+    ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
+    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
+      "#a98a5c", [300, 650], ["kopt.cat.home"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
@@ -193,7 +201,12 @@ function koptMoved(v) {   // an added piece (the lava lamp) standing where bedro
   const x = +v.x, z = +v.z, bb = b && b.b; if (!bb || !(x > bb[0] - 18 && x < bb[3] + 18 && z > bb[2] - 18 && z < bb[5] + 18)) return v;
   return Object.assign({}, v, { x: s[1], z: s[2] });
 }
+function catDoor() {   // N664: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
+  if (koptNow(190) !== "cat" || catDoor.on) return; catDoor.on = true;
+  setTimeout(() => { catDoor.on = false; const P = typeof HPARTS !== "undefined" && HPARTS["door.cupboard_door"]; if (P && !doorOpen(P)) swingDoor("door.cupboard_door", true); }, 1500);
+}
 function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
+  catDoor();
   if (!houseG || !HBUILD || !R.HOUSE3 || koptApply.at === koptKey()) return;
   if (typeof storeEdits === "function") storeEdits();   // N450: the lava lamp out from under her bed first (its spot, koptMoved)
   const was = (koptApply.at || "").split(","), ns = Object.keys(KOPT()), fks = new Set();
