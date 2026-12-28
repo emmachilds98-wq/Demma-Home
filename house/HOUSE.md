@@ -209,6 +209,7 @@ the door to the hall at the west. In mm (the sketch isn't to scale: trust the nu
   pavement edge; on the right of the drive a strip of lawn by the neighbour's fence with a young tree (rose or fruit), bulbs and a short
   timber post at the drive's corner. The pavement and the road in front.
 - The garage door a 7' × 6' up-and-over (213 × 183, V2.75 off the photo); the porch's pilasters 26 wide, its pediment to 2.74 m.
+- Built (N634, from the photo, E): the brick wall (about 50 high) on the lawn's far side, a timber fence and a short post by the neighbour's strip, a young tree and low shrubs along the pavement.
 - Sizes to come: the drive's length, the lawn's width and depth.
 
 ## The garden (left and right as seen from the house)

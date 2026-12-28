@@ -279,6 +279,17 @@ function buildThings(grp, own) {
       net.position.copy(v3(t.x, y0 + h + 90, t.z)); net.raycast = () => {}; grp.add(net);
       for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, px = t.x + Math.cos(a) * r, pz = t.z + Math.sin(a) * r;
         add(cyl(1.8, 1.8, h + 180, 6), steel, px, y0 + (h + 180) / 2, pz); }
+    } else if (t.kind === "dryer") {                           // a rotary dryer: a pole, four arms, lines between their ends
+      const R_ = 90, lineM = thingMat("#d8d8d2", { roughness: 0.6 });
+      add(cyl(1.6, 1.6, 170, 8), steel, t.x, y0 + 85, t.z);
+      for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, R_ * M, 5); g.rotateZ(Math.PI / 2);
+        add(g, steel, t.x + Math.cos(a) * R_ / 2, y0 + 170, t.z + Math.sin(a) * R_ / 2, -a); }
+      for (const rr of [30, 60, 90]) add(new THREE.TorusGeometry(rr * M, 0.004, 4, 28), lineM, t.x, y0 + 170, t.z).rotation.x = Math.PI / 2;
+    } else if (t.kind === "gate") {                            // a timber gate in the east fence by the house, to the side passage
+      const [za, zb] = t.z, zm = (za + zb) / 2, d = Math.abs(za - zb), wood = thingMat("#7a5a3e", { roughness: 0.9 });
+      add(new THREE.BoxGeometry(0.05, t.h * M, d * M), wood, t.x - 3, y0 + t.h / 2, zm);
+      for (const yy of [30, t.h - 30]) add(new THREE.BoxGeometry(0.06, 10 * M, d * M), steel, t.x - 4.5, y0 + yy, zm);
+      add(new THREE.BoxGeometry(0.06, 14 * M, 0.04), steel, t.x - 4.5, y0 + t.h / 2, za + (zb - za) * 0.9);
     } else if (t.kind === "shed") {                            // walls, a pitched roof across, a door in its front
       const [xa, xb] = t.x, [za, zb] = t.z, w = xb - xa, d = Math.abs(za - zb), zm = (za + zb) / 2, wall = thingMat(t.wall, { roughness: 0.9 }), roof = thingMat(t.roof, { roughness: 0.95 });
       add(new THREE.BoxGeometry(w * M, (t.eave - y0) * M, d * M), wall, (xa + xb) / 2, (y0 + t.eave) / 2, zm);
