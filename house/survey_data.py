@@ -257,10 +257,13 @@ LARDER["custom"] = dict(z=(115.0, 261.0), base_d=28.0, base_h=84.0, top_d=30.0, 
 # size is not (E: stood open, 36 wide, 25 deep, 55 tall, about 50 L). Everything 28 deep so the way in stays 60 wide. bags: three bays
 # under a worktop (white bag, blue bag, a bin), oak shelves over; store: two bag bays, a pull-out bin cupboard, a tall cupboard at the
 # back, a worktop and shelves over. Sizes E: made to fit
-LARDER["bags"] = dict(z=(115.0, 246.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
+LARDER["bags"] = dict(z=(175.0, 261.0), front=(115.0, 174.0), d=28.0, bay_h=84.0, bag=(36.0, 25.0, 55.0), top_d=30.0, shelf_d=22.0, shelves=(110.0, 140.0, 170.0),
                       src="client (28 Dec 2026: recycling bags, more storage) + the council's 50 L white and 50 L blue reusable bags (waste requirements 2.5) + E (folded size)")
-LARDER["store"] = dict(bays=((115.0, 158.0), (159.0, 202.0)), bin=(203.0, 232.0), tall=(233.0, 261.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
-                       src=LARDER["bags"]["src"] + " + a pull-out bin cupboard (E)")
+# N690 (the client, 28 Dec 2026: "the recycling bag store only needs the white and blue canvas bag and normal bin will be in the kitchen somewhere.
+# make it fit beside the fridge freezer"): the two bags only, in two bays (43 wide each, the bag 36) at the back of the stair wall, beside the
+# fridge (its door swings in the way in, clear of them: they are 28 deep, x 351 to 380, the fridge ends at 347); the front 60 is cupboard. No bin.
+LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
+                       src=LARDER["bags"]["src"] + " + a tall cupboard (E)")
 # N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)

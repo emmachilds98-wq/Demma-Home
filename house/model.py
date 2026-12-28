@@ -1941,12 +1941,12 @@ def kitchen_stores(o):
         o.box("birch", fx0, Y(1.0), za + 0.2, fx1, Y(Bn["h"]), zb - 0.2)
         o.box("black", fx0 - 1.2, Y(Bn["h"] - 8), (za + zb) / 2 - 7, fx0, Y(Bn["h"] - 5), (za + zb) / 2 + 7)
         if dx:
-            bw, bd, bh = Bn["bin"]; zc = (za + zb) / 2
+            bw, bd, bh = L["bags"]["bag"]; zc = (za + zb) / 2; bw = min(bw, zb - za - 6)   # N691: the blue canvas bag, no bin
             for zs in (za + 0.6, zb - 2.4):
                 o.box("birch", fx1, Y(1.0), zs, xe + 40 + dx, Y(Bn["h"] - 2), zs + 1.8)
             o.box("birch", fx1, Y(6), za + 2.4, xe + 40 + dx, Y(7.8), zb - 2.4)               # the carriage floor
-            o.box("steel", fx1 + 3, Y(7.8), zc - bw / 2, fx1 + 3 + bd, Y(7.8 + bh), zc + bw / 2)  # the bin
-            o.box("black", fx1 + 3 - 0.4, Y(7.8 + bh), zc - bw / 2 - 0.4, fx1 + 3 + bd + 0.4, Y(7.8 + bh + 2), zc + bw / 2 + 0.4)   # its lid, ajar
+            o.box("cloth0", fx1 + 3, Y(7.8), zc - bw / 2, fx1 + 3 + bd, Y(7.8 + bh), zc + bw / 2)
+            o.box("cloth0", fx1 + 3, Y(7.8 + bh), zc - bw / 2 + 4, fx1 + 5, Y(7.8 + bh + 8), zc + bw / 2 - 4)   # its handles
     for za, zb in Bn["cup"]:
         h = soff(za) - U["clear"]
         o.box("kunit", xe - 1.4, Y(1.0), za + 0.2, xe, Y(h), zb - 0.2)
@@ -1998,32 +1998,29 @@ def kitchen_stores(o):
         for h in shelves:
             o.box("oak", xe - shelf_d, Y(h + bh - 84.0 + 0), zc0, xe, Y(h + bh - 84.0 + 2.4), zc1)
             o.box("oak", xe - shelf_d, Y(h + 2.4), zc0, xe - shelf_d + 1.0, Y(h + 4.4), zc1)
-    Bg = L["bags"]; bz0, bz1_ = Bg["z"]
-    o.item("kopt.larder.bags", "A recycling bag store in the larder", "lower_store", src=Bg["src"], measure=False)
-    nb = 3; wbay = (bz1_ - bz0) / nb
-    for i in range(nb):
-        za, zb = bz0 + i * wbay, bz0 + (i + 1) * wbay
-        if i < 2:
-            bag_bay(za, zb, i == 0, Bg["d"])
-        else:                                                                                       # the bin bay: a pedal bin
-            o.box("steel", xe - 24, Y(1.0), (za + zb) / 2 - 14, xe - 4, Y(50), (za + zb) / 2 + 14)
-            o.box("black", xe - 24.4, Y(50), (za + zb) / 2 - 14.4, xe - 3.6, Y(52), (za + zb) / 2 + 14.4)
+    Bg = L["bags"]; bz0, bz1_ = Bg["z"]; fz0, fz1 = Bg["front"]
+    o.item("kopt.larder.bags", "Two recycling bags beside the fridge", "lower_store", src=Bg["src"], measure=False)
+    wbay = (bz1_ - bz0) / 2
+    for i in range(2):                                                                              # N690: the white bag, the blue bag, beside the fridge
+        bag_bay(bz0 + i * wbay, bz0 + (i + 1) * wbay, i == 0, Bg["d"])
+    o.box("kunit", xe - Bg["d"], Y(8), fz0 + 0.3, xe - Bg["d"] + 1.8, Y(Bg["bay_h"] - 0.3), fz1 - 0.3)   # the plain cupboard in front: a door
+    o.box("khandle", xe - Bg["d"] - 1.8, Y(Bg["bay_h"] - 12), (fz0 + fz1) / 2 - 7, xe - Bg["d"], Y(Bg["bay_h"] - 10), (fz0 + fz1) / 2 + 7)
+    o.box("kunit", xe - Bg["d"] + 1.8, Y(8), fz0, xe, Y(Bg["bay_h"]), fz1)
+    o.box("black", xe - Bg["d"] + 3, Y(0), fz0, xe, Y(8), fz1)
     o.box("kunit", xe - 2.0, Y(0), bz0, xe, Y(1.0), bz1_)
-    run_over(bz0, bz1_, Bg["d"], Bg["bay_h"], Bg["shelf_d"], Bg["shelves"], Bg["top_d"])
-    o.box("storebox", xe - 20, Y(86.4), bz0 + 6, xe - 4, Y(100), bz0 + 40)
+    run_over(fz0, bz1_, Bg["d"], Bg["bay_h"], Bg["shelf_d"], Bg["shelves"], Bg["top_d"])
+    o.box("storebox", xe - 20, Y(86.4), fz0 + 6, xe - 4, Y(100), fz0 + 40)
     St = L["store"]
-    o.item("kopt.larder.store", "A fuller larder store with bag bays and a bin", "lower_store", src=St["src"], measure=False)
+    o.item("kopt.larder.store", "Two bag bays and a tall cupboard", "lower_store", src=St["src"], measure=False)
     for (za, zb), white in zip(St["bays"], (True, False)):
         bag_bay(za, zb, white, St["d"])
-    o.box("kunit", xe - St["d"], Y(8), St["bin"][0], xe - St["d"] + 1.8, Y(St["bay_h"] - 0.3), St["bin"][1])     # the bin cupboard's front
-    o.box("khandle", xe - St["d"] - 1.8, Y(St["bay_h"] - 12), (St["bin"][0] + St["bin"][1]) / 2 - 7, xe - St["d"], Y(St["bay_h"] - 10), (St["bin"][0] + St["bin"][1]) / 2 + 7)
-    o.box("kunit", xe - St["d"] + 1.8, Y(8), St["bin"][0], xe, Y(St["bay_h"]), St["bin"][1])
-    tz0, tz1 = St["tall"]
+    tz0, tz1 = St["tall"]                                                                           # the tall cupboard at the front, the bays beside the fridge
     o.box("kunit", xe - St["d"], Y(8), tz0, xe - St["d"] + 1.8, Y(St["tall_h"]), tz1)
-    o.box("khandle", xe - St["d"] - 1.8, Y(100), tz0 + 3, xe - St["d"], Y(130), tz0 + 4.6)
+    o.box("khandle", xe - St["d"] - 1.8, Y(100), tz1 - 4.6, xe - St["d"], Y(130), tz1 - 3)
     o.box("kunit", xe - St["d"] + 1.8, Y(8), tz0, xe, Y(St["tall_h"]), tz1)
-    run_over(St["bays"][0][0], St["bin"][1], St["d"], St["bay_h"], 22.0, St["shelves"], 30.0)
-    o.box("black", xe - St["d"] + 3, Y(0), St["bin"][0], xe, Y(8), tz1)
+    o.box("kunit", xe - 2.0, Y(0), St["bays"][0][0], xe, Y(1.0), St["bays"][-1][1])
+    run_over(St["bays"][0][0], St["bays"][-1][1], St["d"], St["bay_h"], 22.0, St["shelves"], 30.0)
+    o.box("black", xe - St["d"] + 3, Y(0), tz0, xe, Y(8), tz1)
     # N663: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190), laid out as survey_data.CAT_HOME:
     # x from the far wall (X), z from the north wall (Zn). The north wall has the vent (x 258 to 284, a framed arch in this design)
     Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]
