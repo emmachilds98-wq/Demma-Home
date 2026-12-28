@@ -280,7 +280,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true)
+          for i in 1 2 3; do live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true); [ -n "$live" ] && break; sleep 10; done
+          # N754: the live site unread (V6.91's bake went out over V6.92 on 28 Dec): main's newest merge stands in for it
+          if [ -z "$live" ]; then head=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha || true); [ "$head" = "${{ github.sha }}" ] || live=$head; fi
           go=true
           if [ "$live" = "${{ github.sha }}" ]; then go=false
           elif [ -n "$live" ]; then
@@ -312,7 +314,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true)
+          for i in 1 2 3; do live=$(curl -fsS "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/commit.txt?t=$(date +%s%N)" | tr -dc '0-9a-f' || true); [ -n "$live" ] && break; sleep 10; done
+          # N754: the live site unread (V6.91's bake went out over V6.92 on 28 Dec): main's newest merge stands in for it
+          if [ -z "$live" ]; then head=$(gh api "repos/${{ github.repository }}/commits/main" --jq .sha || true); [ "$head" = "${{ github.sha }}" ] || live=$head; fi
           go=true
           if [ -n "$live" ] && [ "$live" != "${{ github.sha }}" ]; then
             st=$(gh api "repos/${{ github.repository }}/compare/${{ github.sha }}...$live" --jq .status || echo unknown)
