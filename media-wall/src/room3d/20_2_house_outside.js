@@ -348,7 +348,8 @@ function worldUV(geo, k, off) {
   for (let i = 0; i < P.count; i++) {
     const x = P.getX(i) + ox, y = P.getY(i) + oy, z = P.getZ(i) + oz, nx = Math.abs(N.getX(i)), ny = Math.abs(N.getY(i)), nz = Math.abs(N.getZ(i));
     let u, v;
-    if (G && G.getX(i) + G.getY(i) > 0) { const dm = [G.getX(i), G.getY(i), G.getZ(i)], q = [x, y, z], ax = ny >= 0.7 ? [0, 2] : nx > nz ? [2, 1] : [0, 1], lg = (dm[ax[1]] >= dm[ax[0]]) === GRAIN_ALONG.get(k);
+    if (k === "curtain") { u = z + x; v = y; }   // N696: a folded cloth: one run along it, no jump where a fold turns
+    else if (G && G.getX(i) + G.getY(i) > 0) { const dm = [G.getX(i), G.getY(i), G.getZ(i)], q = [x, y, z], ax = ny >= 0.7 ? [0, 2] : nx > nz ? [2, 1] : [0, 1], lg = (dm[ax[1]] >= dm[ax[0]]) === GRAIN_ALONG.get(k);
       u = q[lg ? ax[0] : ax[1]]; v = q[lg ? ax[1] : ax[0]]; }
     else if (ny > 0.3 && ny < 0.95 && (k === "tile" || k === "hung")) { const s2 = 1 / ny; if (nx > nz) { u = z; v = x * s2; } else { u = x; v = z * s2; } }   // along the slope at its own pitch (the back is 50°)
     else if (ny >= 0.7) { u = x; v = z; }
