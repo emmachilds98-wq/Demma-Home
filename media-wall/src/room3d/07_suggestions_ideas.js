@@ -42,23 +42,30 @@ const MIRROR_SHEEN = canvasTex(256, 1024, (c, w, h) => {   // N551: a room's sof
   c.fillStyle = v; c.fillRect(0, 0, w, h);                                                                                 // the edges a shade darker
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);                             // the bevel's bright edge
 });
-/* N630: every mirror shows its own room. 09 mirrorStep draws the room round the mirror once (a cube, a face a still frame); the glass
-   looks it up where its reflected ray meets the room's walls, so it stays right as you walk past and costs no second draw of the house.
-   Glass outside that room (seen through a door) keeps its sheen or its plain room */
-const MIRU = { mirOn: { value: 0 }, mirCube: { value: null }, mirPos: { value: new THREE.Vector3() }, mirMin: { value: new THREE.Vector3() }, mirMax: { value: new THREE.Vector3() } };
+/* N630, N690: every mirror shows its own room. 09 mirDraw draws each room round its mirror (six faces, layers of mirMap); the glass finds
+   the room it faces and looks it up where its reflected ray meets that room's walls, so it stays right as you walk past and costs no
+   second draw of the house */
+const MIRN = 8, mirV = () => Array.from({ length: MIRN }, () => new THREE.Vector3());
+const MIRU = { mirMap: { value: null }, mirLay: { value: new Array(MIRN).fill(-1) }, mirPos: { value: mirV() }, mirMin: { value: mirV() }, mirMax: { value: mirV() } };
 const MIRS = new Set();
 function mirGlass(m) {
   if (MIRS.has(m)) return m; MIRS.add(m);
   const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); Object.assign(sh.uniforms, MIRU);
     sh.vertexShader = "varying vec3 vMirP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vMirP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
-    sh.fragmentShader = "varying vec3 vMirP;\nuniform float mirOn;\nuniform samplerCube mirCube;\nuniform vec3 mirPos, mirMin, mirMax;\n" +
-      sh.fragmentShader.replace("#include <opaque_fragment>", `if (mirOn > 0.5 && all(greaterThan(vMirP, mirMin - 0.12)) && all(lessThan(vMirP, mirMax + 0.12))) {
-    vec3 mr = reflect(normalize(vMirP - cameraPosition), normalize(inverseTransformDirection(normal, viewMatrix)));
-    vec3 md = mix(vec3(-1.0), vec3(1.0), step(0.0, mr)) * max(abs(mr), 1e-4), mt = max((mirMax - vMirP) / md, (mirMin - vMirP) / md);
-    outgoingLight = textureCube(mirCube, vMirP + md * max(0.0, min(mt.x, min(mt.y, mt.z))) - mirPos).rgb * vec3(0.93, 0.955, 0.945); }
+    sh.fragmentShader = `varying vec3 vMirP;
+uniform highp sampler2DArray mirMap;
+uniform float mirLay[${MIRN}]; uniform vec3 mirPos[${MIRN}], mirMin[${MIRN}], mirMax[${MIRN}];
+vec3 mirAt(vec3 d, float lay) {   // a cube's faces, as the chip picks them
+  vec3 a = abs(d); vec3 f = a.x >= a.y && a.x >= a.z ? vec3(d.x > 0.0 ? -d.z : d.z, -d.y, a.x) : a.y >= a.z ? vec3(d.x, d.y > 0.0 ? d.z : -d.z, a.y) : vec3(d.z > 0.0 ? d.x : -d.x, -d.y, a.z);
+  float k = a.x >= a.y && a.x >= a.z ? (d.x > 0.0 ? 0.0 : 1.0) : a.y >= a.z ? (d.y > 0.0 ? 2.0 : 3.0) : (d.z > 0.0 ? 4.0 : 5.0), h = 0.5 / float(textureSize(mirMap, 0).x);
+  return textureLod(mirMap, vec3(clamp(f.xy / f.z * 0.5 + 0.5, h, 1.0 - h), lay + k), 0.0).rgb; }
+` + sh.fragmentShader.replace("#include <opaque_fragment>", `vec3 mn = normalize(inverseTransformDirection(normal, viewMatrix)), mq = vMirP + mn * 0.2, mr = reflect(normalize(vMirP - cameraPosition), mn);
+  for (int i = 0; i < ${MIRN}; i++) if (mirLay[i] >= 0.0 && all(greaterThan(mq, mirMin[i])) && all(lessThan(mq, mirMax[i]))) {
+    vec3 md = mix(vec3(-1.0), vec3(1.0), step(0.0, mr)) * max(abs(mr), 1e-4), mt = max((mirMax[i] - vMirP) / md, (mirMin[i] - vMirP) / md);
+    outgoingLight = mirAt(vMirP + md * max(0.0, min(mt.x, min(mt.y, mt.z))) - mirPos[i], mirLay[i]) * vec3(0.93, 0.955, 0.945); break; }
   #include <opaque_fragment>`); };
-  m.customProgramCacheKey = () => key.call(m) + "|mir"; m.needsUpdate = true; return m;
+  m.customProgramCacheKey = () => key.call(m) + "|mira"; m.needsUpdate = true; return m;
 }
 const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // a film on the TV (the backlight idea): a dusk sky, a sun, hills
   const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2a3c8f"); sky.addColorStop(0.45, "#c44fb0"); sky.addColorStop(0.75, "#ff8a3d"); sky.addColorStop(1, "#ffcf6a");

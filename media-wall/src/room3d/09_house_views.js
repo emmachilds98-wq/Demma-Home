@@ -200,7 +200,7 @@ function placeRoomLights() {
     ROOMLIGHTS.forEach((l, k) => { const L = POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
     WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
       l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });
-    if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); reshadow(); return; }
+    if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); viewShadow(); return; }
   const n = hd ? ROOMLIGHTS.length : Math.min(4, ROOMLIGHTS.length);   // Fast: four (20_go.js: the last two are HD's)
   const pk = [day, n, !!b].join(); if (pk !== POOL.key) { POOL.key = pk; POOL.pts = []; POOL.wins = []; }   // evening's lamps, Fast's four: picked afresh
   /* the rooms seen from it (open doors, a flight's top or foot: the hall's lower flight and landing, the client's "Lit stairs and landing
@@ -220,7 +220,7 @@ function placeRoomLights() {
     ROOMLIGHTS[0].shadow.intensity = i < 0 ? 0 : 1; }
   else POOL.pts = [];
   ROOMLIGHTS.forEach((l, k) => { const L = k < n && POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
-  if (POOL.pts[0] !== POOL.sh) { POOL.sh = POOL.pts[0]; reshadow(); }   // its shadows drawn again where it's moved to (the sun's stay over the house)
+  if (POOL.pts[0] !== POOL.sh) { POOL.sh = POOL.pts[0]; viewShadow(); }   // its shadows drawn again where it's moved to (the sun's stay over the house)
   /* R1: a window lights the room as the sky does through it, an area light the opening's size facing in and a little down.
      the room's own, then the nearest rooms'; N239: the rooms seen first, held as the ceiling lights are; two windows side by side
      in one wall one light (winPanels: upstairs four windows, three lights, so every room's lit from the landing) */
@@ -236,7 +236,7 @@ function placeRoomLights() {
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
   sunAt(!!b);
-  reshadow();
+  viewShadow();
 }
 /* one neutral room reflection, made once, on the house's materials from the start (v69's per-room cube camera froze PCs) */
 let HENV = null;   // (HMATS, the house's materials: 20_4_house_build.js)
@@ -246,9 +246,10 @@ function houseEnv() {
   if (!HENV) { const pm = new THREE.PMREMGenerator(gl), rs = studioRoom(); HENV = pm.fromScene(rs, 0.04).texture; pm.dispose(); rs.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   return HENV;
 }
-/* N107, N630: a mirror shows its room: in HD, once you've paused, the room is drawn round the room's biggest mirror a face a frame
-   (six, never while you move) and its glass looks it up (07 mirGlass). Drawn again after the room or the light changes */
-const MIR = { key: null, face: 0, at: null, cc: null, rt: [], use: 0 };
+/* N107, N630, N690: every mirror shows its room, always. The room round its biggest glass is drawn once in HD (six faces, layers of one
+   picture) and kept, so a mirror reflects from wherever it's seen; the glass looks it up (07 mirGlass). The rooms are drawn ahead,
+   a pause each; one you reach first is drawn as you walk in; again after a change. The old one stays until the new is whole */
+const MIR = { sites: {}, job: null, rt: null, free: [], cc: null, tick: 0, era: 0 };
 const NOMIR = /[?&]nomirror\b/.test(location.search);   // ?nomirror: the painted sheen, as before
 function mirrorFind(here) {   // the room's box and a point just in front of its biggest glass, or null
   const H = R.HOUSE3, r = here === "living" ? H.living.box : H.rooms[here]; if (!r) return null;
@@ -264,21 +265,55 @@ function mirrorFind(here) {   // the room's box and a point just in front of its
   const best = [...sides.values()].sort((p, q) => q.area - p.area)[0]; if (!best) return null;
   return { p: best.p.divideScalar(best.area).addScaledVector(best.n, 0.04), box };
 }
-function mirrorStep() {
-  if (NOMIR || !R.HOUSE3 || !postLive()) return false;
-  const here = S.view === "livstand" ? "living" : !ROOMV() ? null : GS.RMODE === "stand" ? GS.hereRoom : GS.RMODE === "in" ? VIEW_ROOM[S.view] : null; if (!here) return false;
-  const key = here + S.tod + CHG.n;
-  if (MIR.key !== key) { MIR.key = key; MIR.face = 0; MIR.at = mirrorFind(here); }
-  if (!MIR.at || MIR.face > 5) return false;
-  const k = 1 - MIR.use; if (!MIR.rt[k]) MIR.rt[k] = new THREE.WebGLCubeRenderTarget(BIG_GPU ? 1024 : 512, { type: THREE.HalfFloatType });   // two: the one shown stays till the next is whole
-  if (!MIR.cc) MIR.cc = new THREE.CubeCamera(0.03, 40, MIR.rt[k]);
-  const cc = MIR.cc; if (cc.coordinateSystem !== gl.coordinateSystem) { cc.coordinateSystem = gl.coordinateSystem; cc.updateCoordinateSystem(); }
-  cc.position.copy(MIR.at.p); cc.updateMatrixWorld(true);
-  const prev = gl.getRenderTarget(), vis = [...MIRS].map(m => m.visible); MIRS.forEach(m => { m.visible = false; });   // never a mirror in a mirror
-  gl.setRenderTarget(MIR.rt[k], MIR.face); gl.render(scene, cc.children[MIR.face]); gl.setRenderTarget(prev); [...MIRS].forEach((m, i) => { m.visible = vis[i]; });
-  if (++MIR.face < 6) return true;
-  MIR.use = k; MIRU.mirCube.value = MIR.rt[k].texture; MIRU.mirPos.value.copy(MIR.at.p); MIRU.mirMin.value.copy(MIR.at.box.min); MIRU.mirMax.value.copy(MIR.at.box.max); MIRU.mirOn.value = 1; dirty();
-  return true;
+const mirMust = () => S.tod + MIR.era, mirKey = () => mirMust() + "|" + CHG.n;
+const mirHere = () => S.view === "livstand" ? "living" : !ROOMV() ? null : GS.RMODE === "stand" ? GS.hereRoom : GS.RMODE === "in" ? VIEW_ROOM[S.view] : null;
+const mirNew = id => (MIR.sites[id] || {}).must !== mirMust(), mirOld = id => (MIR.sites[id] || {}).key !== mirKey();   // never drawn in this light; or changed since
+function mirSlots(n) {   // room for n rooms and the one being drawn
+  if (MIR.rt) MIR.rt.dispose();
+  const z = BIG_GPU ? 1024 : 512; MIR.rt = new THREE.WebGLArrayRenderTarget(z, z, (n + 1) * 6, { type: THREE.UnsignedInt101111Type, format: THREE.RGBFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: false, depthBuffer: true });
+  MIR.free = Array.from({ length: n + 1 }, (_, i) => i); MIR.n = n; MIR.sites = {}; MIR.job = null; MIRU.mirLay.value.fill(-1); MIRU.mirMap.value = MIR.rt.texture;
+}
+function mirDraw(id, faces) {   // the room you're in (or visiting) drawn round its mirror, so many faces now
+  const key = mirKey(), old = MIR.sites[id];
+  if (!MIR.job || MIR.job.id !== id || MIR.job.key !== key) {
+    const at = mirrorFind(id); if (MIR.job) { MIR.free.push(MIR.job.lay); MIR.job = null; }
+    const at0 = old ? old.i : -1; if (!at) { if (at0 >= 0) { MIR.free.push(old.lay); MIRU.mirLay.value[at0] = -1; } MIR.sites[id] = { key, must: mirMust(), i: -1 }; return; }
+    const want = Math.min(MIRN, Math.max(1, mirRooms().length)); if (!MIR.rt || at0 < 0 && MIR.free.length < 2 && want > MIR.n) mirSlots(want);   // a mirror picked for a room more: all drawn again
+    if (!MIR.free.length) return;
+    MIR.job = { id, key, must: mirMust(), at, face: 0, lay: MIR.free.pop() }; }
+  const J = MIR.job, cc = MIR.cc || (MIR.cc = new THREE.CubeCamera(0.03, 40, MIR.rt));
+  if (cc.coordinateSystem !== gl.coordinateSystem) { cc.coordinateSystem = gl.coordinateSystem; cc.updateCoordinateSystem(); }
+  cc.position.copy(J.at.p); cc.updateMatrixWorld(true);
+  const prev = gl.getRenderTarget(), ms = [...MIRS], vis = ms.map(m => m.visible); ms.forEach(m => { m.visible = false; });   // never a mirror in a mirror
+  try { for (; faces > 0 && J.face < 6; faces--, J.face++) { gl.setRenderTarget(MIR.rt, J.lay * 6 + J.face); gl.render(scene, cc.children[J.face]); } }
+  finally { gl.setRenderTarget(prev); ms.forEach((m, i) => { m.visible = vis[i]; }); }
+  if (J.face < 6) return;
+  const was = MIR.sites[id], U = MIRU, i = was && was.i >= 0 ? was.i : U.mirLay.value.indexOf(-1); MIR.job = null; if (i < 0) { MIR.free.push(J.lay); return; }
+  if (was && was.i >= 0) MIR.free.push(was.lay);
+  U.mirLay.value[i] = J.lay * 6; U.mirPos.value[i].copy(J.at.p); U.mirMin.value[i].copy(J.at.box.min); U.mirMax.value[i].copy(J.at.box.max);
+  MIR.sites[id] = { key: J.key, must: J.must, i, lay: J.lay }; dirty();
+}
+const mirOff = () => NOMIR || !R.HOUSE3 || !houseG || !postLive() || glLost;
+function mirrorStep() {   // a pause: the room you're in a face at a time, then the others, each a visit off screen
+  if (mirOff()) return false;
+  const here = mirHere(); if (here && mirOld(here)) { mirDraw(here, 1); return true; }
+  if (WARMB || !(S.view === "house" || here)) return false;
+  const to = mirRooms().find(id => id !== here && (mirNew(id) || BIG_GPU && mirOld(id) && performance.now() - Math.max(LOOP.busyT - 1500, PRE.idleT) > 1500)); if (!to) return false;
+  const v = to === "living" ? "livstand" : ROOM_VIEW[to];
+  if (!WARMED.has(v + S.quality)) { if (LOWD || !PARALLEL() && performance.now() - PRE.idleT < 1500) return false; warmTo(v); return true; }   // its shaders built first, beside the page where the browser can
+  roomVisit(to, () => mirDraw(to, BIG_GPU ? 6 : 2)); return true;
+}
+function mirRooms() {   // the rooms with a mirror in them, shown or not (a choice), looked for again after a change
+  if (MIR.at === CHG.n) return MIR.rooms; MIR.at = CHG.n; const H = R.HOUSE3, out = new Set(), p = new THREE.Vector3();
+  const box = Object.keys(ROOM_VIEW).map(id => [id, id === "living" ? [...H.living.box, 0] : H.rooms[id]]).filter(r => r[1]);
+  scene.traverse(o => { if (!o.isMesh || !MIRS.has(o.material)) return; const P = o.geometry.attributes.position; o.updateWorldMatrix(true, false);
+    for (let i = 0; i < P.count; i += 3) { p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld).divideScalar(M);
+      for (const [id, r] of box) if (!out.has(id) && -p.x > r[0] - 10 && -p.x < r[1] + 10 && p.z > r[2] - 10 && p.z < r[3] + 10 && p.y > r[4] - 5 && p.y < r[4] + 240) out.add(id); } });
+  return MIR.rooms = [...out];
+}
+function mirrorWalk(gap) {   // while you move: a room not drawn yet, a face every few frames, on a machine that keeps up
+  if (gap > 0.03 || WARMB || GS.tween || mirOff() || ++MIR.tick % (BIG_GPU ? 2 : 4)) return;
+  const here = mirHere(); if (here && (mirNew(here) || BIG_GPU && mirOld(here)) && WARMED.has(S.view + S.quality)) mirDraw(here, 1);
 }
 const mirWhite = () => MIR.white || (MIR.white = canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); }, true));
 /* N185: until the room lands (and on Fast) the glass shows a plain room at once (the stock neutral one reflects as flat grey): cream walls,
@@ -540,7 +575,7 @@ function roomCull(again) {   // again: a door swung (only this part of applyFloo
   const liv = S.view === "livstand" && houseG && houseG.visible && R.HOUSE3 && R.HOUSE3.rooms;
   const ov = S.view === OUTSIDE_V;   // N310: outside, the whole house round you
   houseJoin(!liv && (WHOLE || ov || !(INSIDE() && houseG && R.HOUSE3 && R.HOUSE3.rooms)));   // N300: the whole house lit inside too: a material one draw (moving parts leave it, joinOut)
-  if (WHOLE || ov || !liv && !(INSIDE() && houseG && R.HOUSE3 && R.HOUSE3.rooms)) { if (again) dirty(); if (cullKey) { cullKey = ""; reshadow(); } return; }
+  if (WHOLE || ov || !liv && !(INSIDE() && houseG && R.HOUSE3 && R.HOUSE3.rooms)) { if (again) dirty(); if (cullKey) { cullKey = ""; viewShadow(); } return; }
   const seeds = liv ? ["landing", doorOpen(HPARTS["door.living_door"]) && "hall"]   // from the living room: up its stairs, and the hall through its door
     : [VIEW_ROOM[S.view], GS.hereRoom, ...Object.keys(WALK_VIEW).filter(k => WALK_VIEW[k] === S.view)];
   const see = roomSees(seeds), { out } = roomDoors();
@@ -571,7 +606,7 @@ function roomCull(again) {   // again: a door swung (only this part of applyFloo
   wellOff(); if (liv) { WELL.outL = []; WELL.eye = null; } else outCull(see);   // N188
   const key = [...see].sort().join() + CULLG.length;
   if (again) dirty();
-  if (key !== cullKey) { cullKey = key; reshadow(); }
+  if (key !== cullKey) { cullKey = key; viewShadow(); }
 }
 /* N125: a floor on its own is cut at its ceiling, and below that a metre under the eye in 20 cm steps, so you look in over its
    walls. One plane moved: no shader built */
@@ -579,7 +614,7 @@ function floorCut(now) {
   const fy = { first: 260, ground: 0, lower: -260 }[GS.hfloor]; if (!FLCLIP || fy == null || S.view !== "house") return false;
   const top = fy + (R.HOUSE3.ceil || 235) + 3, c = Math.min(top, Math.max(fy + 90, Math.round((camera.position.y / M - 100) / 20) * 20)) * M;
   if (Math.abs(FLCLIP[0].constant - c) < 1e-4) return false;
-  FLCLIP[0].constant = c; if (!now) reshadow(); return true;
+  FLCLIP[0].constant = c; if (!now) viewShadow(); return true;
 }
 let LIVCLIP = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
 /* three builds a shader for each number of cutting planes, so the house's materials always carry 6 (the unused far off) and a cut

@@ -243,12 +243,12 @@ function walkRoom(x, feet, z) {             // walked into another room with its
 }
 function enterRoom(name, warm) {   // warm, the warm-up's visit there and back: no card shut, nothing resized, saved or shown
   if (!warm && GS.actId && typeof closeAct === "function") closeAct();
-  const was = HOUSEV(S.view); S.view = name;
+  const was = HOUSEV(S.view), chg = CHG.n; S.view = name;
   if (VIEWS[name] && VIEWS[name].box) GS.RMODE = "stand";   // walked out of the living room into the house's rooms: still walking
   if (houseG && was !== HOUSEV(name)) {                   // between the living room (drawn on its own) and the house's rooms
     houseG.visible = HOUSEV(name); setAbove(true); if (garden3d) garden3d.visible = HOUSEV(name);
     if (started) { applyLight(); if (!warm) sizeRenderer(); } }
-  applyFloors(); placeRoomLights(); outdoor(); reshadow(); if (warm) return;
+  applyFloors(); placeRoomLights(); outdoor(); viewShadow(); CHG.n = chg; if (warm) return;   // N690: the same room from another: the mirrors stand
   syncRmode(); store.set(KEY, S); updateCaption(); brandPlace();
   qsa("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
 }
@@ -298,6 +298,12 @@ function readyThen(to, go) {   // go now if the room's shaders are built (or can
     clearTimeout(slow); if (goWait !== mine) return; goWait = null;   // another pick since: that one wins
     if (performance.now() - t0 > 250) { const t = qs("#r3d-toast"); if (t) t.hidden = true; }
     go(); });
+}
+function roomVisit(id, fn) {   // N690: a room as it is when you stand in it, off screen, and back (its shadows as they were)
+  const v = S.view, rm = GS.RMODE, hr = GS.hereRoom, f = GS.hfloor, su = gl.shadowMap.needsUpdate, chg = CHG.n;
+  try { if (v === "house") livShow(); GS.hereRoom = id === "living" ? null : id; enterRoom(id === "living" ? "livstand" : ROOM_VIEW[id], true); gl.shadowMap.needsUpdate = false; fn(); }
+  finally { GS.hereRoom = hr; enterRoom(v, true); GS.RMODE = rm; if (v === "house") { setAbove(false); GS.hfloor = f; applyFloors(); livingFromOutside(); } else if (rm !== "stand") applyFloors();
+    gl.shadowMap.needsUpdate = su; CHG.n = chg; }
 }
 function warmRoom(to) { const v = S.view, rm = GS.RMODE; return warmAt(to, () => enterRoom(to, true), () => { enterRoom(v, true); GS.RMODE = rm; }); }
 /* N54: a pause at a time, the house warms the living room and each floor off screen too */
