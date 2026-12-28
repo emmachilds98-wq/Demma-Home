@@ -1936,10 +1936,10 @@ def kitchen_stores(o):
     h5, xa5, xb5, dp5 = Ch["steps"][4]                                # the lookout: the top lounge by the door, its high grille to look out of
     o.box("cloth2", X(xa5) + 2, Y(h5 + 4.4), cz1 - dp5 + 2, X(xb5) - 2, Y(h5 + 9), cz1 - 2)                          # a thick bolster bed on it
     o.box("led", X(xa5) + 2, Y(h5 - 0.6), cz1 - dp5 + 3, X(xb5) - 2, Y(h5), cz1 - dp5 + 4.5)                          # a warm strip under it (a finish, not a light)
-    px, pz = X(232.0), Zn(16.0)                                                                          # the tree: a sisal post, floor to ceiling
+    px, pz = X(232.0), Zn(16.0)                                                                          # the tree: a sisal post to a landing level with step 2 (clear of the shelves above)
     o.box("pine", px - 15, Y(0), pz - 14, px + 15, Y(2.4), pz + 14)                                    # on a 30 base,
-    o.tube("rattan", "y", Y(2.4), Y(CEIL - 3), px, pz, 4.5, 10)                                       # the post
-    o.box("pine", px - 15, Y(110), pz - 14, px + 15, Y(112), pz + 14); o.box("cloth4", px - 14, Y(112), pz - 13, px + 14, Y(115), pz + 13)   # a perch round it at 112
+    o.tube("rattan", "y", Y(2.4), Y(76), px, pz, 4.5, 10)                                            # the post, up to a landing
+    o.box("pine", px - 15, Y(76), pz - 14, px + 15, Y(78), pz + 14); o.box("cloth4", px - 14, Y(78), pz - 13, px + 14, Y(81), pz + 13)   # a perch round it, level with step 2
     o.box("rattan", cxa, Y(15), Zn(10), cxa + 1.6, Y(Ch["post_h"] + 15), Zn(40))                       # an 85 scratcher board on the far wall, 15 up
     o.box("rattan", X(198.0), Y(15), cz0, X(222.0), Y(Ch["post_h"] + 15), cz0 + 1.4)                  # and one on the north wall, west of the vent
     o.box("cloth6", X(250.0), Y(0), cz0, X(256.0), Y(60), cz0 + 1.2)                                   # a carpet strip up the wall beside the way in, to climb
