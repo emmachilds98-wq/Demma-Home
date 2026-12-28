@@ -30,6 +30,8 @@ two more kitchen designs and the cat home; the hitch check split in two (`hitch-
   one red check (taps-1280, the same screenshot timeout). Not yet looked at in a browser by its author.
 - **PR 623** (N700 to N702): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
   in a sandbox without node deps. Its N703 (look at it rendered) is not done.
+- **PR 625** (the larder thread): replaces the larder bags layout and more larder designs; do not fold her larder-bags edit in until it lands.
+- **PR 626** (N690, N692): mirrors reflect their room at rest, not only on a click, and the mirror's edge speckle; built on PR 617, so ship it after 617. **Its N690/N692 clash with PR 620's N690/N692: renumber one side.**
 - **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)
   overlaps PR 617's N685. Decide after 617 whether it is still needed.
 
@@ -37,7 +39,7 @@ two more kitchen designs and the cat home; the hitch check split in two (`hitch-
 already merged, e.g. N620 to N622 and N634/N673):
 - **N710, her kitchen door and switch as the base** (section 97): she widened the kitchen door to 80.4 and moved its switch; both are in her
   link only. Next step: put them in the base and sweep the swing. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
-  base, read the console. **N712, mirrors reflect only when clicked**: next step: find why the live probe doesn't run at rest. **N713**: the rest of her saved edits (guitars,
+  base, read the console. **N712, mirrors reflect only when clicked**: already built in PR 626 (N690): finish it, do not start again. **N713**: the rest of her saved edits (guitars,
   WC toilet and mat; not the larder bags, PR 625 replaces that layout) go into the base with N710: she said "do all my changes".
 - **N601 bathroom tile ends, N603 paint splits, N605/N606 wall and stair line:** looked at 27 Dec; N601 and N603 are open (PR 620 may cover
   the bathroom).
