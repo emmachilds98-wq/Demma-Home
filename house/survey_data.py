@@ -615,7 +615,7 @@ FIT_DOORS = {"kitchen_door": (-115.5, -52.1),   # the client: "kitchen door more
 # in line with the one past the flight's top step), "i am able to fit a washer dryer in this corner and still open the store door"
 STORE_TO_STAIRS = True
 # the client (a picture from inside the WC): "door opens into the bathroom towards the outside wall": hinged at its outside-wall end (b)
-DOOR_HANG = {"bed2_door": dict(hinge="b", open=1, deg=95.0), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
+DOOR_HANG = {"bed2_door": dict(hinge="b", open=1), "bath_door": dict(hinge="a", deg=None), "wc_door": dict(hinge="b"),
              "store_w": dict(hinge="a", side=-1),
              "airing_door": dict(hinge="a", side=1),   # N651 (28 Dec): the boiler cupboard's door swings out onto the landing, down to the floor
              # the client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam":
