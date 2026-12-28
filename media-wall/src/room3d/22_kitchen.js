@@ -31,7 +31,8 @@ function kitCount() {   // [fronts, handles, the worktop's run in m] from the ho
   const H = R.HOUSE3 || {}, r = (H.rooms || {}).kitchen, F = r && (H.floors || {})[HCFK[String(r[4])]], off = F ? Object.assign(kitHidden(F), koptOff()) : {}, B = {},
     dims = b => [b[3] - b[0], b[4] - b[1], b[5] - b[2]].sort((p, q) => p - q);
   if (F) for (const m of ["kunit", "khandle", "worktop"]) { B[m] = (F.boxes[m] || []).filter((b, i) => !off[(F.tags || [])[((F.bt || {})[m] || [])[i]]]);   // N395: not the designs not shown
-    for (const [pk, P] of Object.entries(F.parts || {})) if (pk.startsWith("door.cab_") && !pk.startsWith("door.cab_w")) B[m].push(...(P.boxes[m] || []));   // N656: the cupboard doors are parts now, counted as before
+    for (const [pk, P] of Object.entries(F.parts || {}))   // N656: the cupboard doors are parts now, counted as before
+      if (pk.startsWith("door.cab_") && !pk.startsWith("door.cab_w")) B[m].push(...(P.boxes[m] || []));
   }
   return [(B.kunit || []).filter(b => { const d = dims(b); return d[0] <= 2.2 && d[1] > 20; }).length, (B.khandle || []).length, (B.worktop || []).reduce((t, b) => t + dims(b)[2] / 100, 0)];
 }
