@@ -102,7 +102,7 @@ function lightAt(l, L, day, hd) {   // one light, as its own room has it
   const fb = typeof finBulb === "function" && L.room ? finBulb(L.room) : { k: null, lux: 1 };   // the room's bulbs (23_finish.js)
   if (L.reach) { l.distance = L.reach * M; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = day ? 0 : L.k * fb.lux; l.color.set(L.col); return; }   // a lamp, by evening
   const ks = Math.min(1.3, Math.max(0.75, Math.sqrt(roomArea(L.room) / 10)));   // B2: a big room's light reaches its corners, a small one doesn't glare
-  const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? FLUSH : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;   // N683: a flush batten or bar lit from FLUSH under it: at its own 10 to 12 it burnt a white spot in the ceiling
+  const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? FLUSH : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;
   l.distance = roomReach(L.room);
   l.position.copy(v3(L.x, L.y - drop, L.z)); l.intensity = (day ? 3 : hd ? 8.6 : 5.4) * LK * ks * fb.lux * (L.drop != null ? 0.6 : 1);   // two battens share the room's light; LK: the neighbours on too, each a little less (as bright as one room lit alone)
   const fo = L.opt && typeof finGet === "function" && L.opt[finGet(L.room, 8)];   // N349: the hall's cable spots or light bar, lit from their middle
@@ -226,7 +226,7 @@ function placeRoomLights() {
     if (POOL.key !== "whole") { POOL.key = "whole"; POOL.pts = Object.values(R.HOUSE3.floors).flatMap(F => [...(F.lights || []), ...(F.lamps || [])]); POOL.wins = winPanels().slice(); }
     ROOMLIGHTS.forEach((l, k) => { const L = POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
     WINLIGHTS.forEach((l, k) => { const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
-      l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });
+      l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });
     if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); reshadow(); return; }
   const n = hd ? ROOMLIGHTS.length : Math.min(4, ROOMLIGHTS.length);   // Fast: four (20_go.js: the last two are HD's)
   const pk = [day, n, !!b].join(); if (pk !== POOL.key) { POOL.key = pk; POOL.pts = []; POOL.wins = []; }   // evening's lamps, Fast's four: picked afresh
@@ -261,7 +261,7 @@ function placeRoomLights() {
     if (sp) { l.visible = true; l.width = sp.width; l.height = sp.height; sp.updateMatrixWorld(); sp.matrixWorld.decompose(l.position, l.quaternion, new THREE.Vector3());
       l.intensity = (sp.userData.k || 520) * Math.pow(lvl("strip") / 100, 1.6); l.color.copy(warmColour()); return; }
     const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
-    l.intensity = (day ? WK : 3) * o.k; l.color.set(day ? "#eef0f2" : "#7d89b8"); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
+    l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
   sunAt(!!b);

@@ -17,11 +17,11 @@ const GPU = (() => { try { const c = gl.getContext(), e = c.getExtension("WEBGL_
 const MASKED = !SMALL && !matchMedia("(pointer: coarse)").matches && !/nvidia|geforce|rtx|gtx|quadro|amd|radeon|ati\b|intel|apple|adreno|mali|immortalis|xclipse|powervr|qualcomm|arm\b|swiftshader|llvmpipe|software|basic render|microsoft|vmware|virtualbox|parallels|mesa|google/i.test(GPU);
 /* N320: one quality governor. The chip's name picks a tier once (a first guess; ?q=pc|phone|low|other forces one); each tier's
    settings are a row of TIERS; Q holds what the speed checks have stepped since (17_render_loop.js qMove, qStill). The old names
-   (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD, MOVE_LITE) are read from it */
+   (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD) are read from it */
 const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live shadow size · post: through the composer · ao: the shade from the start
                   // gap/slowGap: ms between pictures at least (fast screen / slow device) · msaa, aoN: samples
   pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 4, aoN: 16 },   // a real graphics card
-  phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: false, gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android (N682: its shade the drawn one, the same moving and still)
+  phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: false, gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android (N682: no live shade)
   low:   { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 0,  msaa: 0, aoN: 8 },    // a phone without a strong chip
   other: { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 30, msaa: 4, aoN: 16 },   // a laptop's own chip, a tablet
 };
@@ -276,7 +276,8 @@ function aoComposer(w, h, pr) {
     const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa, depthTexture: new THREE.DepthTexture(w, h) });   // anti-aliased, as on screen
     AO.c = new EffectComposer(gl, rt); AO.c.renderTarget2.depthTexture = new THREE.DepthTexture(w, h);   // a depth of its own (a clone shares the first's GL texture)
     AO.c.addPass(new RenderPass(scene, camera));
-    AO.g = new GTAOPass(scene, camera, w, h); AO.g.blendIntensity = 0.5; AO.g.setGBuffer(rt.depthTexture);   // N682: about half as strong, over the drawn edge shade (it shifts at edges as you turn)   // N46: shades from the picture's own depth (normals from it), no second pass
+    AO.g = new GTAOPass(scene, camera, w, h); AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
+    AO.g.blendIntensity = 0.5;   // N682: half as strong, over the drawn edge shade (it shifts at edges as you turn)
     { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
     aoSharp(AO.g);
     AO.g.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: Q.T.aoN, distanceFallOff: 1 });
@@ -319,7 +320,8 @@ function softLamps() {
   const C = THREE.ShaderChunk, H = R.HOUSE3, f = v => v.toFixed(3); let pars = "", n = 0;
   if (WHOLE && H && H.rooms) {   // in the order the renderer lists them (09 placeRoomLights' POOL.pts)
     const L = Object.values(H.floors).flatMap(F => [...(F.lights || []), ...(F.lamps || [])]), h = H.ceil || 235; n = L.length;
-    const box = L.map(l => H.rooms[l.room] || [-1e4, 1e4, -1e4, 1e4, -1e4]), arr = (k, g) => `const vec3 ${k}[${n}] = vec3[${n}](${box.map(r => `vec3(${g(r).map(v => f(v * M)).join(",")})`).join(",")});\n`;
+    const box = L.map(l => H.rooms[l.room] || [-1e4, 1e4, -1e4, 1e4, -1e4]);
+    const arr = (k, g) => `const vec3 ${k}[${n}] = vec3[${n}](${box.map(r => `vec3(${g(r).map(v => f(v * M)).join(",")})`).join(",")});\n`;
     if (n) pars = `#if NUM_POINT_LIGHTS >= ${n}\n${arr("LAMP_LO", r => [-r[1], r[4], r[2]])}${arr("LAMP_HI", r => [-r[0], r[4] + h, r[3]])}#endif\n`;
   }
   const loop = (kind, size, own) => { const call = "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
