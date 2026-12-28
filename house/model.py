@@ -1820,6 +1820,65 @@ def kitchen_options(o):
             o.box("gap", xf - T - 0.1, Y(CEIL - 9), (za + z1) / 2 - 6, xf - T, Y(CEIL - 7.5), (za + z1) / 2 + 6)
 
 
+def kitchen_door_options(o):
+    """N780 (the client, 28 Dec 2026: "an acceptable door given the small amount of space ... avoid clunky doors"): her open frame stays
+    the plan; four doors that take no swing room (survey_data.KDOOR_OPTS), each `kopt.kdoor.<choice>`, hidden by the page till picked
+    (22_kitopts.js). Each is a part named door.kdoor_* (not the doorway's own name, so the rooms behind it are still seen through the open
+    frame): a slider and a pocket door move along z ("sz"), the concertina squashes to its stack ("cz"), the bifold folds as the office's."""
+    Q, y, src = D.KDOOR_OPTS, FLOOR_Y["lower"], D.KDOOR_OPTS["src"]
+    d = next(q for q in doors("lower") if q["id"] == "kitchen_door")
+    L, a, b = d["line"], d["a"], d["b"]
+    xk = next(r["x1"] for r in rooms("lower") if r["id"] == "kitchen")   # the kitchen's face of the wall
+    top = y + D.DOOR_H
+    # a slider on the kitchen face: an 84 leaf over the opening, parked over the bare wall toward the store (her switch is on the bar's side)
+    q = Q["slide"]; z0, x1 = a - q["park"], xk - 2.5; x0 = x1 - q["t"]
+    o.item("kopt.kdoor.slide", "A sliding door on the wall", "kitchen", kind="fitting", src=src, data=("KDOOR_OPTS", "slide"), axis="z", measure=False)
+    o.box("steel", xk - 7.0, top + 7.5, z0, xk, top + 12.0, z0 + q["w"] + (b - a) - 1)       # the track, the opening and its parking
+    o.box("steel_dark", x0 - 0.6, y, b + 3, x0, y + 2.5, b + 6)                             # the floor guide past the frame
+    p = o.part("door.kdoor_slide", (x1, y, (a + b) / 2), "sz", (b - a) - 2.0, label="The kitchen's sliding door")
+    p.box("door_white", x0, y + 1.0, z0, x1, top + 7.0, z0 + q["w"])
+    for zz in (z0 + 10, z0 + q["w"] - 10):                                                  # its two hangers
+        p.box("steel_dark", x0 + 0.8, top + 7.0, zz - 2, x1 - 0.8, top + 9.0, zz + 2)
+    p.rbar("chrome", "y", y + 85, y + 125, x0 - 3.2, z0 + 4.5, x0, z0 + 6.0, 0.6)            # a bar pull on the kitchen face
+    p.box("black", x1, y + 95, z0 + 4, x1 + 0.1, y + 115, z0 + 6.5)                         # a flush pull on the landing's
+    # a pocket door: the leaf runs into the stair wall, 6 left out with its pulls
+    q = Q["pocket"]; f0, f1 = L - q["t"] / 2, L + q["t"] / 2
+    o.item("kopt.kdoor.pocket", "A pocket door into the wall", "kitchen", kind="fitting", src=src, data=("KDOOR_OPTS", "pocket"), axis="z", measure=False)
+    p = o.part("door.kdoor_pocket", (L, y, (a + b) / 2), "sz", (b - a) - q["pull"], label="The kitchen's pocket door")
+    p.box("door_white", f0, y + 0.5, a + 0.8, f1, top - 0.8, b + 1.0)
+    for f, s_ in ((f0, -1), (f1, 1)):                                                       # a flush pull each face, by its edge
+        fa, fb = sorted((f, f + s_ * 0.1)); p.box("black", fa, y + 95, a + 3, fb, y + 112, a + 5)
+    p.box("black", f0 + 0.6, y + 98, a + 0.7, f1 - 0.6, y + 108, a + 0.8)                     # the edge pull
+    # a bifold into the kitchen, hinged at the bar's end: two panels fold back against it
+    q = Q["bifold"]; a1, b1 = a + 0.8, b - 0.8; mid = (a1 + b1) / 2; th = q["t"] / 2
+    H = hang("lower", d, th); sg = H["side"]; ang = (H["angle"] / H["deg"]) * q["deg"]
+    o.item("kopt.kdoor.bifold", "A bifold door", "kitchen", kind="fitting", src=src, data=("KDOOR_OPTS", "bifold"), axis="z", measure=False)
+    o.box("steel", L - 2, top - 3, a1 - 0.8, L + 2, top - 0.5, b1 + 0.8)                     # the track
+    p1 = o.part("door.kdoor_bifold", H["pivot"], "y", ang, label="The kitchen's bifold door")
+    p2 = p1.part("fold", (L - sg * th, y, mid), "y", -2 * ang)
+    for pp, pa, pb in ((p1, a1, mid - 0.3), (p2, mid + 0.3, b1)):
+        pp.box("door_leaf", L - th, y + 1.5, pa, L + th, top - 3, pb)
+        for ya, yb in ((y + 12, y + 92), (y + 108, top - 14)):                              # each panel's two recessed fields
+            for s_ in (-1, 1):
+                fa, fb = sorted((L + s_ * th, L + s_ * (th + 0.3)))
+                pp.box("gap", fa, ya, pa + 6, fb, ya + 0.6, pb - 6); pp.box("gap", fa, yb - 0.6, pa + 6, fb, yb, pb - 6)
+                pp.box("gap", fa, ya, pa + 6, fb, yb, pa + 6.6); pp.box("gap", fa, ya, pb - 6.6, fb, yb, pb - 6)
+    for s_ in (-1, 1):                                                                       # a knob each face, clear of the other panel
+        fa, fb = sorted((L + s_ * th, L + s_ * (th + 3)))
+        p1.box("chrome", fa, y + 98, mid - 10, fb, y + 102, mid - 7)
+    # a concertina: white PVC slats on a top track, squashed to its stack at the bar's end
+    q = Q["fold"]; n, w = q["n"], (b1 - a1) / q["n"]
+    o.item("kopt.kdoor.fold", "A concertina door", "kitchen", kind="fitting", src=src, data=("KDOOR_OPTS", "fold"), axis="z", measure=False)
+    o.box("steel", L - 2, top - 2.5, a1 - 0.8, L + 2, top - 0.5, b1 + 0.8)
+    p = o.part("door.kdoor_fold", (L, y, a1), "cz", round((1 - q["keep"]) * 100, 1), label="The kitchen's concertina door")
+    for k in range(n):
+        c = L + (q["zig"] if k % 2 else -q["zig"])
+        p.box("door_white", c - q["t"] / 2, y + 1.5, a1 + k * w - 0.2, c + q["t"] / 2, top - 2.5, a1 + (k + 1) * w + 0.2)
+    for s_ in (-1, 1):                                                                       # its latch handle on the last slat
+        fa, fb = sorted((L + s_ * 1.6, L + s_ * 3.6))
+        p.box("chrome", fa, y + 92, b1 - 4, fb, y + 110, b1 - 2.5)
+
+
 def kitchen_stores(o):
     """The client (16 Dec 2026): "the larder and cupboard that sticks out in the kitchen should be accessible in first person roam and
     need design also": both doors swing (DOOR_LEAF), and inside, survey_data.LARDER: the larder (the store off the kitchen's nook) a
@@ -4791,7 +4850,7 @@ def build():
         steps = [lambda: walls_for(o, floor, rs, ds, y, y + CEIL), lambda: outer_walls(o, floor), lambda: floors_and_fittings(o, floor, rs),
                  lambda: skirting(o, floor, rs), lambda: door_leaves(o, floor)]
         if floor == "lower":
-            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o)]
+            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_door_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o)]
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
