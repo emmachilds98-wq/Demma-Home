@@ -41,7 +41,7 @@ Every row of 29–36 not done, whole. Section is where its background is (in the
 | N275 | **D13–D14 measured sizes, sharper shadows.** The ceilings (235), slabs (25), roof pitch (35°) and both flights are guesses (39 in Measure); a room seen from the next has no ceiling-light shadows; the sun's whole-house box softens its edges. Do: Measure ordered by how much each size moves the picture (ceilings and floor heights first); a second shadow slot for the room seen through a door, or a tight sun box plus a wide one | S–M | 32 | Open |
 | N340 | **S7 Option: progress.** Each change Planned → Bought → Done; done ones shown as built; spend so far on the Plan card | new | 36 | Claimed (`claude/project-thread-zqxcbj`) |
 | N341 | **S7 Option: a budget a room.** Ideas shows set-ups within it first | `24_ideas.js` | 36 | Open |
-| N342 | **S7 Option: now and planned.** One switch for the whole house: as it is today, as planned | new | 36 | Open |
+| N342 | **S7 Option: now and planned.** One switch for the whole house: as it is today, as planned | new | 36 | Claimed (PR 641, with N340) |
 | N343 | **S7 Option: a piece in the room on the iPhone.** AR Quick Look at its real size | new | 36 | Open |
 | N344 | **S7 Option: three hints on a first visit.** Walk in, tap a wall, open Plan; once | `room3d_page.py` | 36 | Open |
 
