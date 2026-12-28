@@ -214,3 +214,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.96** (28 Dec 2026): Plan tidied: finished items ticked
 - **V6.97** (28 Dec 2026): The drive has tyre tracks and weathering, not a flat grey
 - **V6.98** (28 Dec 2026): White doors and skirtings read white, the bath mats have a pile, finer ceilings, the bathroom tiles lose their pink
+- **V6.99** (28 Dec 2026): Each change goes planned, bought, done, with what's spent on Plan; Today shows the house with what's done
