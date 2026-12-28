@@ -95,9 +95,57 @@ function edgeShade(F, mat) {
 /* N37: from outside a material's pieces on every floor one draw (the floors shown always a run); made when first wanted
    (houseJoin), dropped when a floor is built again */
 let HJOIN = null;
+/* N424: pieces that differ only in colour, gloss, metal and reflection (books, clothes, storage, handles, trims) are one draw. Each corner
+   carries its own material's four numbers; the piece keeps its material for taps, doors and colours, and plainSync copies a change across.
+   Left out: anything with a shader, light or glow of its own, see-through, or that a floor's cut or a switch hides by its material */
+const PLAIN_NOT = new Set(["tile", "ridge", "felt", "lead", "ceiling", "artex", "earth", "blind_cloth", "stairpaint", "mirror", "glass", "glass_frost"]);
+const PLAIN_ID = ["map", "normalMap", "roughnessMap", "bumpMap", "envMap"];
+/* the reflection as a share of the shared material's: envLevels and houseEnvK scale both alike, so a new view refills nothing */
+const plainVals = (m, P) => [m.color.r, m.color.g, m.color.b, m.roughness, m.metalness, m.envMapIntensity / (P.envMapIntensity || 1)];
+const plainSame = (v, m, P) => v[0] === m.color.r && v[1] === m.color.g && v[2] === m.color.b && v[3] === m.roughness && v[4] === m.metalness
+  && Math.abs(v[5] * (P.envMapIntensity || 1) - m.envMapIntensity) < 1e-5;
+function plainKey(m) {
+  const u = m.userData, mine = u.ownL ? u.mine : Object.hasOwn(m, "onBeforeCompile") || Object.hasOwn(m, "customProgramCacheKey");
+  if (LOWD || !m.isMeshStandardMaterial || m.isMeshPhysicalMaterial || mine || !u.hk || u.real || PLAIN_NOT.has(u.hk) || !m.visible || m.transparent || m.opacity < 1
+    || m.alphaTest || m.vertexColors || m.lightMap || m.aoMap || m.emissiveMap || m.metalnessMap || !m.envMap || m.emissiveIntensity && m.emissive.getHex()) return null;
+  return ["plain", ...PLAIN_ID.map(k => m[k] ? m[k].uuid : ""), m.normalMap ? m.normalScale.toArray() : "", m.bumpMap ? m.bumpScale : "", m.side, m.polygonOffset, m.polygonOffsetFactor,
+    m.polygonOffsetUnits, m.toneMapped, m.depthWrite].join("|");
+}
+function plainMat(key, src) {   // the shared material, made from the first piece's; in HMATS, so the cuts, the sky and the evening reach it
+  if (HMATS[key]) return HMATS[key];
+  const m = reg(new THREE.MeshStandardMaterial({ color: "#ffffff", vertexColors: true, roughness: 1, metalness: 0 }));
+  for (const k of PLAIN_ID) m[k] = src[k];
+  for (const k of ["side", "polygonOffset", "polygonOffsetFactor", "polygonOffsetUnits", "toneMapped", "depthWrite", "bumpScale"]) m[k] = src[k];
+  m.normalScale.copy(src.normalScale); m.userData.hk = "plain"; m.userData.envK = 1; m.envMapIntensity = 0.16;
+  m.onBeforeCompile = sh => { const C = THREE.ShaderChunk;
+    sh.vertexShader = "attribute vec3 plain;\nvarying vec3 vPlain;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vPlain = plain;");
+    sh.fragmentShader = "varying vec3 vPlain;\n" + sh.fragmentShader
+      .replace("#include <roughnessmap_fragment>", C.roughnessmap_fragment.replace("= roughness;", "= vPlain.x;"))
+      .replace("#include <metalnessmap_fragment>", C.metalnessmap_fragment.replace("= metalness;", "= vPlain.y;"))
+      .replace("#include <envmap_physical_pars_fragment>", C.envmap_physical_pars_fragment.replaceAll("* envMapIntensity", "* envMapIntensity * vPlain.z")); };
+  m.customProgramCacheKey = () => "plain";
+  houseClip(m, CLIPSRC.get(src) || [], !!src.clipIntersection); ownLights(m); return (HMATS[key] = m);
+}
+function plainFill(g, at, n, v) {   // a run of corners given their material's numbers
+  const c = g.attributes.color, p = g.attributes.plain;
+  for (let i = at; i < at + n; i++) { c.setXYZ(i, v[0], v[1], v[2]); p.setXYZ(i, v[3], v[4], v[5]); }
+}
+function plainAttrs(g, m, src) {   // only what the shared shader reads, and the piece's own numbers
+  for (const k of Object.keys(g.attributes)) if (!(k === "position" || k === "normal" || k === "uv" && (m.map || m.normalMap || m.roughnessMap || m.bumpMap))) g.deleteAttribute(k);
+  const n = g.attributes.position.count; for (const k of ["color", "plain"]) g.setAttribute(k, new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  plainFill(g, 0, n, plainVals(src, m));
+}
+function plainSync() {   // before a draw: a piece's colour or gloss changed (a design, a paint), its corners too
+  if (!HJOIN || !HJOIN.G.visible) return;
+  for (const me of HJOIN.list) if (me.userData.plain) for (const sp of me.userData.span) { const src = sp[3].material;
+    if (plainSame(sp[4], src, me.material)) continue;
+    const g = me.geometry, v = plainVals(src, me.material); sp[4] = v; plainFill(g, sp[1], sp[2], v);
+    for (const a of [g.attributes.color, g.attributes.plain]) { a.addUpdateRange(3 * sp[1], 3 * sp[2]); a.needsUpdate = true; } }
+}
 const JOIN_FL = ["lower", "ground", "first", "roof"];
 function joinBuild() {
-  const by = new Map(), G = new THREE.Group(), list = [], add = me => { if (!by.has(me.material)) by.set(me.material, []); by.get(me.material).push(me); };
+  const by = new Map(), G = new THREE.Group(), list = [], add = me => { const m = me.material, pk = plainKey(m), k = pk ? [pk, me.castShadow, me.receiveShadow, me.renderOrder].join("|") : m;
+    if (!by.has(k)) by.set(k, []); by.get(k).push(me); };
   for (const fk of JOIN_FL) for (const me of (HFLOOR[fk] || { children: [] }).children) if (me.userData.fm) add(me);
   /* N193: and the parts at rest (doors, lids) at their pose; one that moves leaves (joinOut) */
   for (const P of Object.values(HPARTS)) { const F = HFLOOR[P.floor]; P.joined = false; if (!F || P.tw || !JOIN_FL.includes(P.floor)) continue; F.updateMatrixWorld(true);
@@ -105,12 +153,17 @@ function joinBuild() {
     P.g.traverseVisible(me => { if (!me.isMesh || me.material.transparent || !me.layers.isEnabled(0)) return;
       me.userData.jp = P; me.userData.jm = new THREE.Matrix4().multiplyMatrices(inv, me.matrixWorld); add(me); P.joined = true; }); }
   const fl = q => JOIN_FL.indexOf(q.userData.jp ? q.userData.jp.floor : q.userData.fm);
-  for (const [m, L] of by) { if (L.length < 2) continue; L.sort((p, q) => fl(p) - fl(q));   // by floor, so the floors shown are one run
+  for (const [k, L] of by) { if (L.length < 2) continue;
+    const plain = typeof k === "string" && L.some(q => q.material !== L[0].material), m = plain ? plainMat(k, L[0].material) : L[0].material;   // N424
+    L.sort((p, q) => fl(p) - fl(q));   // by floor, so the floors shown are one run
     if (L.some(q => q.geometry.attributes.uv1)) for (const q of L) if (!q.geometry.attributes.uv1) q.geometry.setAttribute("uv1", new THREE.BufferAttribute(new Uint16Array(q.geometry.attributes.position.count * 2), 2, true));   // N195: a part the bake didn't see joins at the atlas' mean texel
-    const mixed = L.some(q => q.geometry.index) && L.some(q => !q.geometry.index), geos = L.map(q => { const g = mixed && q.geometry.index ? q.geometry.toNonIndexed() : q.geometry; return q.userData.jm ? (g === q.geometry ? g.clone() : g).applyMatrix4(q.userData.jm) : g; }), span = [];
-    let at = 0; for (let i = 0; i < L.length; i++) { const q = geos[i], n = q.index ? q.index.count : q.attributes.position.count; span.push([JOIN_FL[fl(L[i])], at, n, L[i]]); at += n; }
+    const mixed = plain || L.some(q => q.geometry.index) && L.some(q => !q.geometry.index);
+    const own = q => { let g = mixed && q.geometry.index ? q.geometry.toNonIndexed() : q.geometry;
+      if (plain) { if (g === q.geometry) g = g.clone(); plainAttrs(g, m, q.material); } return g; };
+    const geos = L.map(q => { const g = own(q); return q.userData.jm ? (g === q.geometry ? g.clone() : g).applyMatrix4(q.userData.jm) : g; }), span = [];
+    let at = 0; for (let i = 0; i < L.length; i++) { const q = geos[i], n = q.index ? q.index.count : q.attributes.position.count; span.push([JOIN_FL[fl(L[i])], at, n, L[i], plain ? plainVals(L[i].material, m) : null]); at += n; }
     const geo = mergeGeometries(geos); geos.forEach((q, i) => { if (q !== L[i].geometry) q.dispose(); }); if (!geo) continue;
-    const me = new THREE.Mesh(geo, m); me.castShadow = L[0].castShadow; me.receiveShadow = L[0].receiveShadow; me.renderOrder = L[0].renderOrder; me.raycast = L[0].raycast; me.visible = false; me.userData.span = span; G.add(me); list.push(me); }
+    const me = new THREE.Mesh(geo, m); me.castShadow = L[0].castShadow; me.receiveShadow = L[0].receiveShadow; me.renderOrder = L[0].renderOrder; me.raycast = L[0].raycast; me.visible = false; me.userData.span = span; me.userData.plain = plain; G.add(me); list.push(me); }
   houseG.add(G); return (HJOIN = { G, list });
 }
 function joinDrop() {

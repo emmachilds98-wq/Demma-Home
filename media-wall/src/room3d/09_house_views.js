@@ -334,7 +334,7 @@ function mirrorFirst(m) {
   m.envMap = mirrorRoom(); m.userData.real = true; m.userData.envK = 6.25;   // real: the stock room never swapped back in (11_lights); envLevels: 0.16 × 6.25
   m.metalness = 1; m.roughness = 0.04; m.color.set("#e2eae8"); m.map = mirWhite(); m.envMapIntensity = 1;
 }
-const finishEnv = m => m.userData.hk === "glass" ? (S.tod === "day" ? 0.3 : 0.75) : m.userData.hk === "screen" ? 0.18 : m.roughness <= 0.3 ? 0.9 : m.roughness <= 0.6 ? 0.6 : 0.45;   // B3: gloss, satin, matt; N82: a screen that's off dark glass, as the living room's TV (the bright stock room in it read as a whiteboard)
+const finishEnv = m => m.userData.hk === "plain" ? 1 : m.userData.hk === "glass" ? (S.tod === "day" ? 0.3 : 0.75) : m.userData.hk === "screen" ? 0.18 : m.roughness <= 0.3 ? 0.9 : m.roughness <= 0.6 ? 0.6 : 0.45;   // B3: gloss, satin, matt; N82: a screen that's off dark glass, as the living room's TV (the bright stock room in it read as a whiteboard)
 let HENVK = 1;
 /* N104: the glass by the time of day: frosted glows by day, dark with the room's light by evening; clear catches more of the room
    by evening. Colours and strengths only */
@@ -515,7 +515,7 @@ function wellCull(cam) {
     const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); const b = cmBox(bb.copy(g.boundingBox).applyMatrix4(m.matrixWorld));
     if (!((E[1] <= FY + 1 || seenThrough(E, b, 1, FY, WELL.P.S)) && (seenThrough(E, b, 1, C, WELL.P.C) || E[2] > LZ && WELL.P.W.some(h => seenThrough(E, b, 2, LZ, h))))) off(m); }
 }
-scene.onBeforeRender = (r, sc, cam) => wellCull(cam);
+scene.onBeforeRender = (r, sc, cam) => { wellCull(cam); plainSync(); };
 { const sm = gl.shadowMap, o = sm.render.bind(sm); sm.render = (...a) => { for (const m of WELL.off) m.layers.enable(0); return o(...a); }; }   // after the camera's list is made: the shadows cast as before
 /* N16: standing in a room, of the floors shown only that room is drawn, the rooms seen from it (through open or glazed doors, at a
    flight's ends) and the walls, slabs, stairs and roof; the outside only where one has a window or a door out. A room left out is cut from
