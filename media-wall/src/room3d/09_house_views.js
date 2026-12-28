@@ -298,7 +298,8 @@ const mirOff = () => NOMIR || !R.HOUSE3 || !houseG || !postLive() || glLost;
 function mirrorStep() {   // a pause: the room you're in a face at a time, then the others, each a visit off screen
   if (mirOff()) return false;
   const here = mirHere(); if (here && mirOld(here)) { mirDraw(here, 1); return true; }
-  if (WARMB || !(S.view === "house" || here)) return false;
+  if (WARMB || PRE.busy || PRE.queue.length || !(S.view === "house" || here)) return false;   // the other rooms' after the warm-up: it never finished
+  if (!LOWD && Object.keys(VIEWS).some(k => VIEWS[k].box && !WARMED.has(k + S.quality))) return false;
   const to = mirRooms().find(id => id !== here && (mirNew(id) || BIG_GPU && mirOld(id) && performance.now() - Math.max(LOOP.busyT - 1500, PRE.idleT) > 1500)); if (!to) return false;
   const v = to === "living" ? "livstand" : ROOM_VIEW[to];
   if (!WARMED.has(v + S.quality)) { if (LOWD || !PARALLEL() && performance.now() - PRE.idleT < 1500) return false;
