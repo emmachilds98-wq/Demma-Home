@@ -159,7 +159,7 @@ function buildShell() {
       flat(BG.pad.x0, xb, z0, zd, y0 + 1, texd("concrete", "#9b958a", xb - BG.pad.x0, BG.pad.d));  // the pad by the back door
       flat(xp, xb, zd, zl, y0 + 1, texd("concrete", "#9b958a", BG.path, BG.lawn_end));           // the path down the left (looking out)
       for (const [xa, xc, za] of [[xe, xp, zd], [xb, x1, z0], [x0, xl, z0]]) flat(xa, xc, za, zl, y0 + 0.5, at(PT, xc - xa, za - zl));   // the beds
-      const zt = Math.min(z1, z0 - 2500); flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, on past our fence (they stand just beyond it) to the land behind
+      const zt = z1; flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, to our far fence
       box(x0 - 4, x0, y0, y0 + BG.fence_e, z0 - 100, z1, fence(BG.fence_e));                       // the east fence, lower, its gate by the house
       box(x1, x1 + 4, y0, y0 + FW.low, z0, z0 - FW.low_to, fence(FW.low, FW.low_to)); box(x1, x1 + 4, y0, y0 + FW.h, z0 - FW.low_to, z1, fence(FW.h, GD.length - FW.low_to));   // the west, low by the house
     } else {

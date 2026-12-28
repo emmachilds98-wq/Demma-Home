@@ -38,20 +38,30 @@ LEVELS = dict(lower=-260.0, ground=0.0, first=260.0, ceil=235.0, slab=25.0, gara
 # stems in leaf by summer (photo_garden_summer_24oct.jpg), about 15 m; next door's (west) dark evergreen at its end, about 7.5 m
 PLANTS = [dict(id="cordyline", kind="cordyline", x=435.0, y=-260.0, z=-787.0, h=560.0, fork=200.0, heads=6, spread=380.0, r=13.0, leaf=110.0,
                src="B: the back photo (photo_house_rear_24oct.jpg) sized against the house; in our garden: the client (E)"),
-          dict(id="conifer", kind="conifer", x=190.0, y=-260.0, z=-2240.0, h=1100.0, spread=360.0, r=18.0, leaf=55.0,
+          dict(id="conifer", kind="conifer", x=190.0, y=-260.0, z=-1890.0, h=1100.0, spread=360.0, r=18.0, leaf=55.0,
                src="B: the view photos (photo_view_full_24oct.jpg), on the fitted camera (E)"),
-          dict(id="end_trees", kind="broadleaf", x=300.0, y=-260.0, z=-2420.0, h=1500.0, spread=900.0, stems=4, r=14.0, leaf=70.0, cards=1800,
+          dict(id="end_trees", kind="broadleaf", x=250.0, y=-260.0, z=-1960.0, h=1500.0, spread=640.0, stems=4, r=14.0, leaf=70.0, cards=1800,
                src="B: the view photos, in leaf as the summer photo (photo_garden_summer_24oct.jpg) (E)"),
           dict(id="shrub_w", kind="broadleaf", x=445.0, y=-260.0, z=-950.0, h=200.0, spread=120.0, stems=3, r=2.5, leaf=22.0, cards=260, tone="red",
                src="B: the back photo: a red-tipped shrub in the west border behind the cordyline (E)"),
           dict(id="shrub_e", kind="broadleaf", x=8.0, y=-260.0, z=-420.0, h=190.0, spread=100.0, stems=3, r=2.5, leaf=22.0, cards=220, tone="red",
                src="B: the back photo: a red-tipped shrub in the east bed by the house (E)"),
+          dict(id="front_tree", kind="broadleaf", x=8.0, y=-15.0, z=800.0, h=300.0, spread=200.0, stems=2, r=3.0, leaf=26.0, cards=380,
+               src="B: the front photo (photo_house_front_25oct.png): the young tree on the strip by the neighbour's fence (E)"),
+          dict(id="front_shrub_0", kind="shrub", x=300.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
+               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
+          dict(id="front_shrub_1", kind="shrub", x=360.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
+               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
+          dict(id="front_shrub_2", kind="shrub", x=420.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
+               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
+          dict(id="front_shrub_3", kind="shrub", x=470.0, y=-15.0, z=1060.0, h=55.0, spread=70.0, stems=1, r=1.0, leaf=18.0, cards=60,
+               src="B: the front photo: plants along the pavement edge of the front lawn (E)"),
           dict(id="next_evergreen", kind="broadleaf", x=640.0, y=-260.0, z=-2380.0, h=750.0, spread=620.0, stems=2, r=12.0, leaf=60.0, cards=1300, dark=True,
                src="B: the view photo, next door's end (E)")]
 
 # THE BACK GARDEN'S DEPTH, the one value to change when the client measures: the back wall to the far fence (cm). The client,
 # 16 Dec 2026: "width is great but it seems too long right now the back of the garden is probably infront of where the trees are
-# now by 30cm": the far fence 30 in front of the nearest tree's trunk (the conifer, 1900 out), so the trees stand just past it (was
+# now by 30cm": the far fence 30 in front of the nearest tree's trunk (the conifer, 1900 out), so the trees stood just past it (28 Dec 2026, Emma: "put trees in the garden now where they should be infront of the new fence": the conifer and the end trees now stand 2 m in front of it) (was
 # 25 m, the client's 24 Oct guess). Everything else follows it: the fences, the ground, the walk, Measure's row.
 # 18 Dec 2026, the client: "just shorten the garden a bit for now or give me ability to adjust and eyeball it": 120 shorter (was 1870);
 # Measure's row "The garden's length to the far fence" sets it (E until she measures).
@@ -63,7 +73,7 @@ GARDEN_DEPTH = 1750.0
 # strip of muscari along its lawn side, the lawn to the trees at about 17 m, leaf litter under them to the far fence; a narrow bed along
 # the east fence. A wider concrete pad joins the back door to the path. The west fence is low by the house (the view photos), close-board
 # beyond; the east one lower all along (the client's photos, HOUSE.md)
-BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1700.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
+BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1450.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
                    pad=dict(x0=218.0, d=90.0), fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
                    src="B: the back photo (photo_house_rear_24oct.jpg), the summer photo and the view photos, sized against the house (E)")
 
@@ -83,10 +93,11 @@ GARDEN_IDEAS = [
 # the things in the gardens (the view photos, photo_view_full_24oct.jpg; E): ours, by the house on the path's side, the round black
 # table and three folding chairs (two cream recliners, a navy one); east of our fence, past the alley's house, a 3 m trampoline (green
 # pad, black net) about 13 m out and a brown shed with a grey shingle roof at the end; west, next door's orange-brown shed at its end
-GARDEN_THINGS = [dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
+GARDEN_THINGS = [dict(id="dryer", kind="dryer", own="ours", x=170.0, z=-1250.0),
+                 dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
                  dict(id="recliner_1", kind="chair", own="ours", x=318.0, z=-500.0, turn=200.0, colour="#e6e1d6", recline=True),
                  dict(id="recliner_2", kind="chair", own="ours", x=300.0, z=-585.0, turn=270.0, colour="#e6e1d6", recline=True),
-                 dict(id="chair", kind="chair", own="ours", x=425.0, z=-520.0, turn=130.0, colour="#27324a"),
+                                  dict(id="chair", kind="chair", own="ours", x=425.0, z=-520.0, turn=130.0, colour="#27324a"),
                  dict(id="trampoline", kind="trampoline", own="next", x=-370.0, z=-1650.0, d=305.0),
                  dict(id="shed_east", kind="shed", own="next", x=(-560.0, -230.0), z=(-2560.0, -2830.0), eave=-30.0, ridge=30.0, wall="#7a5a3e", roof="#5d5f62"),
                  dict(id="shed_west", kind="shed", own="next", x=(770.0, 960.0), z=(-2580.0, -2830.0), eave=-50.0, ridge=-10.0, wall="#a0603a", roof="#3a3b3d")]

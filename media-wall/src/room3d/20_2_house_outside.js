@@ -95,8 +95,14 @@ function buildTrees(grp, list) {
     const base = v3(P.x, P.y, P.z), H = P.h * M, S = P.spread * M / 2, card = (P.leaf || 60) * M;
     if (P.kind === "conifer") {                                // the trunk to near the top, the fronds in a column narrowing upwards
       seg(stems.dark, base, base.clone().add(new THREE.Vector3(0, H * 0.95, 0)), P.r * M, P.r * 0.15 * M);
-      for (let i = 0; i < 2200; i++) { const t = Math.pow(rnd(), 0.85), a = rnd() * Math.PI * 2, rr = S * Math.pow(1 - t, 0.8) * (0.45 + 0.55 * Math.sqrt(rnd()));
-        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (0.7 + rnd() * 0.5), leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t)]); }
+      for (let i = 0; i < 5000; i++) { const t = Math.pow(rnd(), 0.85), a = rnd() * Math.PI * 2, rr = S * Math.pow(1 - t, 0.8) * (0.45 + 0.55 * Math.sqrt(rnd()));
+        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (1.1 + rnd() * 0.6),
+          leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t * 0.6)]); }
+      continue;
+    }
+    if (P.kind === "shrub") {                                  // N634: a low leafy mound (no trunk), cards over a dome
+      for (let i = 0; i < (P.cards || 100); i++) { const t = rnd(), a = rnd() * Math.PI * 2, rr = S * Math.sqrt(1 - t * t) * Math.sqrt(rnd()), tn = P.tone || "leaf";
+        cards[tn].push([base.x + Math.cos(a) * rr, base.y + H * (0.1 + 0.9 * t), base.z + Math.sin(a) * rr, card * (0.8 + rnd() * 0.5), leafTint(rr / Math.max(0.05, S), t)]); }
       continue;
     }
     const ends = [];                                           // stems leaning out from one foot, each with branches up its top half
@@ -261,15 +267,16 @@ function buildThings(grp, own) {
   const y0 = (R.HOUSE3.lawn ?? -260), add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.copy(v3(x, y, z)); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; o.raycast = () => {}; grp.add(o); return o; };
   const cyl = (r0, r1, h, n = 20) => new THREE.CylinderGeometry(r0 * M, r1 * M, h * M, n);
   const black = thingMat("#1c1d1f", { roughness: 0.35 }), steel = thingMat("#2a2b2d", { roughness: 0.5, metalness: 0.4 });
+  const BK = [];
   for (const t of L) {
     if (t.kind === "table") {                                  // a round glass top on a pedestal
       add(cyl(t.d / 2, t.d / 2, 1.2, 32), thingMat("#151618", { roughness: 0.15 }), t.x, y0 + t.h, t.z);
-      add(cyl(2.5, 2.5, t.h, 10), black, t.x, y0 + t.h / 2, t.z); add(cyl(24, 26, 3, 20), black, t.x, y0 + 1.5, t.z);
+      BK.push(cyl(2.5, 2.5, t.h, 10).translate(-t.x * M, (y0 + t.h / 2) * M, t.z * M), cyl(24, 26, 3, 20).translate(-t.x * M, (y0 + 1.5) * M, t.z * M));   // N634: the dark metal pieces, one draw
     } else if (t.kind === "chair") {                           // a folding chair: a seat and a back of cloth on a dark frame (a recliner leans back)
       const g = new THREE.Group(), cloth = thingMat(t.colour || "#e6e1d6", { roughness: 0.9, side: THREE.DoubleSide }), ry = (t.turn || 0) * Math.PI / 180;
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), cloth); seat.position.set(0, 0.42, 0); g.add(seat);
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.5, t.recline ? 0.95 : 0.55, 0.03), cloth); back.position.set(0, t.recline ? 0.85 : 0.7, -0.27); back.rotation.x = t.recline ? -0.45 : -0.12; g.add(back);
-      for (const sx of [-0.25, 0.25]) for (const sz of [-0.24, 0.24]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.44, 6), steel); l.position.set(sx, 0.21, sz); g.add(l); }
+      { const legs = []; for (const sx of [-0.25, 0.25]) for (const sz of [-0.24, 0.24]) legs.push(new THREE.CylinderGeometry(0.012, 0.012, 0.44, 6).translate(sx, 0.21, sz)); g.add(new THREE.Mesh(mergeGeometries(legs), steel)); }   // N634: one draw, not four
       g.position.copy(v3(t.x, y0, t.z)); g.rotation.y = ry; g.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.raycast = () => {}; } }); grp.add(g);
     } else if (t.kind === "trampoline") {                      // the green pad round the black mat, its legs, the black net on poles
       const r = t.d / 2, h = 85;
@@ -279,6 +286,11 @@ function buildThings(grp, own) {
       net.position.copy(v3(t.x, y0 + h + 90, t.z)); net.raycast = () => {}; grp.add(net);
       for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, px = t.x + Math.cos(a) * r, pz = t.z + Math.sin(a) * r;
         add(cyl(1.8, 1.8, h + 180, 6), steel, px, y0 + (h + 180) / 2, pz); }
+    } else if (t.kind === "dryer") {                           // a rotary dryer: a pole and four arms, in the dark metal mesh
+      BK.push(cyl(1.6, 1.6, 170, 8).translate(t.x * -M, (y0 + 85) * M, t.z * M));
+      for (let k = 0; k < 4; k++) {
+        const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a);
+        g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); BK.push(g); }
     } else if (t.kind === "shed") {                            // walls, a pitched roof across, a door in its front
       const [xa, xb] = t.x, [za, zb] = t.z, w = xb - xa, d = Math.abs(za - zb), zm = (za + zb) / 2, wall = thingMat(t.wall, { roughness: 0.9 }), roof = thingMat(t.roof, { roughness: 0.95 });
       add(new THREE.BoxGeometry(w * M, (t.eave - y0) * M, d * M), wall, (xa + xb) / 2, (y0 + t.eave) / 2, zm);
@@ -288,6 +300,7 @@ function buildThings(grp, own) {
       add(new THREE.BoxGeometry(80 * M, 180 * M, 0.02), thingMat("#5a4030", { roughness: 0.9 }), (xa + xb) / 2, y0 + 90, Math.max(za, zb) + 1);
     }
   }
+  if (BK.length) { const m = new THREE.Mesh(mergeGeometries(BK), black); m.castShadow = true; m.raycast = () => {}; grp.add(m); }
 }
 function buildNextGardens(grp) {
   const N = R.HOUSE3 && R.HOUSE3.next_gardens; if (!N || !grp) return;
