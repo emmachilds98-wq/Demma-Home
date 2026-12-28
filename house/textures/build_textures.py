@@ -7,7 +7,7 @@ from PIL import Image, ImageEnhance
 HERE = pathlib.Path(__file__).resolve().parent
 # key in the viewer: (Poly Haven asset, its real size in m, saturation, brightness, warmth)
 SET = {"brick": ("red_brick_03", 1.05, 1.3, 1.22, 1.12),           # the front photo: orange-red stretchers, light mortar (V2.75: 14 courses a tile, 7.5 each as real ones)
-       "tile": ("roof_09", 2.4, 0.75, 0.93, 1.08),                   # the brown interlocking concrete tiles (V1.47: 2.4, each about 30 across as real ones; 4.0 made them 50; V2.75: as light as the photos', was 0.58)
+       "tile": ("roof_09", 2.4, 0.75, 0.48, 1.06),                   # the brown interlocking concrete tiles (2.4: each about 30 across as real ones; N691: the dark matt brown of the client's street picture)
        "concrete": ("brushed_concrete", 2.5, 0.6, 1.25, 1.0),       # the drive
        "road": ("asphalt_02", 3.0, 0.8, 1.0, 1.0),
        "paving": ("rectangular_paving", 2.0, 0.6, 1.15, 1.0),       # the pavement
@@ -203,7 +203,7 @@ def rough():
 # sunk, the metro's bevel) and its shine (glazed faces, matt grout). key: (texture's size m, px, tile w × h cm, face, grout, grout mm,
 # bevel mm, the face's look, face and grout roughness, every other row along by (V2.40: the bathroom's photo: its wall tiles stacked)
 TILED = {"marble": (1.2, 1024, (60, 60), "#141416", "#38383c", 2, 1, "veins", (0.1, 0.8), 0),
-         "stone": (1.2, 1024, (60, 30), "#cbc6bd", "#9d978c", 2.5, 1, "stone", (0.4, 0.85), 0),
+         "stone": (1.2, 1024, (60, 30), "#c9c7c3", "#7c7a76", 3, 1, "stone", (0.4, 0.85), 0),
          "metro": (0.4, 512, (20, 10), "#131416", "#c9c5bd", 2, 5, "", (0.06, 0.85), 0.5),
          "porcelain": (2.4, 1024, (120, 60), "#d6d0c4", "#b8b1a4", 2, 0.5, "lime", (0.5, 0.85), 0.5),   # an upgrade floor
          "tile_w": (0.6, 512, (15, 15), "#f2f2ef", "#c9c7c0", 2, 1.5, "", (0.08, 0.85), 0),
@@ -257,11 +257,19 @@ def tiles(only=None):
             k = 0.86 + 0.32 * cloud + ((ti % 5) - 2) * 0.02                    # charcoal clouds, a shade apart tile to tile
             col_ = c0[None, None] * k[..., None] + np.clip(vein + halo, 0, 1)[..., None] * (np.array([226, 226, 230]) - c0)
         elif look == "stone":                                                  # a travertine look: bands of thin grey
-            sh = lambda f: f[(yi + (ti * 97).astype(int)) % px, xi]           # each tile its own run of the stone
-            m, st = fbm(px, 21, 6, 5), sh(fbm(px, 22, 3, 6, 24))               # fine streaks along the tile, a shade apart tile to tile
-            ln = (1 - np.abs(st * 2 - 1)) ** 12 * np.clip((sh(fbm(px, 23, 3, 4, 8)) - 0.35) * 2.5, 0, 1)   # and thin darker veins in them
-            k = 1 + (st - 0.5) * 0.15 + (m - 0.5) * 0.05 + ((ti % 5) - 2) * 0.015 - ln * 0.14
-            col_ = c0[None, None] * k[..., None]; h = h + np.where(inG, 0, (m - 0.5) * 0.02)
+            # N694, the photo close up: soft bands along the tile, ragged dark hairlines that waver and break off, a fine pitted grain
+            wv = (fbm(px, 24, 3, 4) - 0.5) * 1.6 / cm + (fbm(px, 25, 10, 3) - 0.5) * 0.7 / cm   # how far the bedding wavers up and down
+            sh = lambda f, w=1.0: f[(yi + (ti * 97).astype(int) + (wv * w).astype(int)) % px, (xi + (ti * 41).astype(int)) % px]
+            m, st, gr = fbm(px, 21, 6, 5), sh(fbm(px, 22, 3, 5, 14)), sh(fbm(px, 26, 24, 3, 8), 0.6)
+            n1, n2, keep = sh(fbm(px, 27, 2, 4, 18)), sh(fbm(px, 28, 3, 4, 20)), sh(fbm(px, 23, 4, 4, 4))
+            def line(n, lv, w):                                    # a level line w px wide whatever its slope
+                gy_, gx_ = np.gradient(n); s_ = np.hypot(gx_, gy_) + 2e-4
+                return np.exp(-(np.abs(n - lv) / s_ / w) ** 2) * np.clip(np.abs(gy_) / s_ * 5 - 3.6, 0, 1)   # only where it runs along the tile
+            ln = np.maximum(line(n1, 0.45, 0.8), line(n2, 0.55, 0.7) * 0.6) * np.clip((keep - 0.42) * 5, 0, 1)
+            soft = np.clip(1 - np.abs(n1 - 0.45) * 14, 0, 1) * np.clip((keep - 0.35) * 3, 0, 1)   # a grey bloom round them
+            pit = np.clip(gr - 0.7, 0, 1) * 1.2
+            k = 1 + (st - 0.5) * 0.17 + (m - 0.5) * 0.05 + (gr - 0.5) * 0.05 + ((ti % 5) - 2) * 0.015 - ln * 0.19 - soft * 0.04 - pit * 0.1
+            col_ = c0[None, None] * k[..., None]; h = h + np.where(inG, 0, (m - 0.5) * 0.02 - ln * 0.012)
         elif look == "lime":                                                   # a limestone print: soft clouds, fine specks, each tile its own
             sh = lambda f: f[(yi + (ti * 131).astype(int)) % px, (xi + (ti * 57).astype(int)) % px]
             m, f2, sp = sh(fbm(px, 61, 3, 6)), sh(fbm(px, 62, 8, 4)), sh(fbm(px, 63, 64, 2))
