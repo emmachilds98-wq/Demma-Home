@@ -328,6 +328,38 @@ Object.assign(HCAT, {
   mf_lamp: { n: "Slim oak floor lamp", k: "idea", w: 30, d: 30, h: 150, ref: "madefit", src: "Made to fit, oak stem, linen shade",
     b: (W, H, D, B, L) => { const r = W / 2 - 1, c = W / 2; B(ST, c - 11, 0, c - 11, c + 11, 3, c + 11); B(ST, c - 1.5, 3, c - 1.5, c + 1.5, H - 26, c + 1.5);
       L("shade_lit", c, c, H - 28, [[0, 0], [r, 0], [r, 28], [0, 28]]); } },
+  /* N701/N702: full-height joinery, a lit display cabinet, a tall pantry, a workshop wall (house/bespoke.py EXTRA), options in their room's Designs */
+  mf_fullcab: { n: "Full-height cupboard and shelves", k: "idea", w: 80, d: 40, h: 200, ref: "madefit", src: "Made to fit, 18 mm oak",
+    b: (W, H, D, B) => { const T = 1.8, ch = 90, sd = D - 8; B(ST, 1, 0, 3, W - 1, 7, D - 4); B(ST, 0, 7, 0, W, ch, D - 2); B(ST, 0, ch, 0, W, ch + 2.5, D);
+      for (const [a, b] of [[0.3, W / 2 - 0.15], [W / 2 + 0.15, W - 0.3]]) B(ST, a, 7.3, D - 2, b, ch - 0.3, D - 0.4);
+      for (const u of [W / 2 - 4, W / 2 + 2.4]) B("knob", u, ch - 16, D - 0.4, u + 1.6, ch - 13, D);
+      for (const u of [0, W - T]) B(ST, u, ch + 2.5, 0, u + T, H, sd); B("birch", T, ch + 2.5, 0, W - T, H, 0.6); B(ST, 0, H - T, 0, W, H, sd);
+      const n = 4, g = (H - ch - 2.5 - T) / n;
+      for (let i = 1; i < n; i++) B(ST, T, ch + 2.5 + i * g - T, 0.6, W - T, ch + 2.5 + i * g, sd);
+      for (let i = 0; i < n; i++) { const v = ch + 2.5 + i * g; if (i % 2) for (let u = T + 2; u + 14 < W - T - 2; u += 17) B(i === 1 ? "storebox" : "rattan", u, v, 4, u + 14, v + g - T - 6, sd - 3);
+        else stBooks(B, T + 1, W - T - 1, v, Math.min(24, g - 4) / 0.95, 1, sd - 2, W * (i + 3)); } } },
+  mf_display: { n: "Lit glass display cabinet", k: "idea", w: 60, d: 30, h: 200, ref: "madefit", src: "Made to fit, 18 mm oak, glass cut to size, a warm LED strip",
+    b: (W, H, D, B) => { const T = 1.8, ch = 60, n = 4, g = (H - ch - 2 * T) / n; B(ST, 1, 0, 3, W - 1, 6, D - 4); B(ST, 0, 6, 0, W, ch, D - 2); B(ST, 0.3, 6.3, D - 2, W - 0.3, ch - 0.3, D - 0.4);
+      B("knob", W / 2 - 4, ch - 16, D - 0.4, W / 2 - 2.4, ch - 13, D); B(ST, 0, ch, 0, W, ch + T, D);
+      for (const u of [0, W - T]) B(ST, u, ch + T, 0, u + T, H, D); B(ST, 0, H - T, 0, W, H, D); B("mirror", T, ch + T, 0.1, W - T, H - T, 0.7);
+      for (let i = 0; i < n; i++) { const v = ch + T + i * g; if (i) B("glass", T, v, 1, W - T, v + 0.6, D - 2); B("led", 4, v + g - 0.4, 3, W - 4, v + g, 5);
+        const k = (i * 2 + 1) % 4, v0 = v + (i ? 0.6 : 0);
+        B(["pot", "brass", "jar", "book2"][k], T + 5, v0, 6, T + 5 + 8, v + 9, 14); B(["jar", "book4", "pot", "brass"][k], W - T - 16, v0, 8, W - T - 6, v + 6, 17);
+        stBooks(B, W / 2 - 4, W / 2 + 6, v + (i ? 0.6 : 0), 12, 4, D - 6, i + 2); }
+      B("glass", T, ch + T, D - 1.1, W - T, H - T, D - 0.7); } },
+  mf_pantry: { n: "Tall pantry with baskets", k: "idea", w: 70, d: 45, h: 200, ref: "madefit", src: "Made to fit, 18 mm oak, rattan baskets",
+    b: (W, H, D, B) => { const T = 1.8, n = 6, g = (H - 8 - T) / n; B(ST, 1, 0, 3, W - 1, 8, D - 4);
+      for (const u of [0, W - T]) B(ST, u, 8, 0, u + T, H, D); B(ST, 0, H - T, 0, W, H, D); B("birch", T, 8, 0, W - T, H, 0.6);
+      for (let i = 0; i < n; i++) { const v = 8 + i * g; B(ST, T, v, 0.6, W - T, v + T, D); B(ST, T, v + T, D - 1.2, W - T, v + T + 3, D);   // each shelf with a low front rail
+        if (i % 3 === 1) for (let u = T + 2; u + 15 < W - T - 2; u += 17) B("rattan", u, v + T, 3, u + 15, v + g - 6, D - 4);
+        else for (let u = T + 2, k = 0; u + 8 < W - T - 2; u += 10, k++) B(["jar", "pot", "storebox", "paper"][(k + i) % 4], u, v + T, 5, u + 8, v + T + 11 + (k % 3) * 2, D - 8); } } },
+  mf_workwall: { n: "Workshop wall: pegboard, shelves, bins", k: "idea", w: 220, d: 45, h: 200, ref: "madefit", src: "Made to fit, 12 mm ply, oak pegs and ledges",
+    b: (W, H, D, B) => { const T = 1.8, bw = Math.min(100, W * 0.45); B("birch", 0, 95, 0, bw, H, 1.5);   // a pegboard over the bench top
+      for (let u = 6, k = 0; u + 3 < bw - 3; u += 10, k++) for (const v of [110, 135, 160, 185]) B(k % 2 ? "steel" : "black", u, v, 1.5, u + 1.2, v + 9, 4 + (k % 3));
+      B(ST, 0, 88, 0, bw, 92, 40); B(ST, 2, 0, 3, 6, 88, 36); B(ST, bw - 6, 0, 3, bw - 2, 88, 36); B(ST, 0, 40, 3, bw, 41.8, 36);
+      for (let i = 0; i < 3; i++) { const u0 = bw + 5, u1 = W - 2, sw = (u1 - u0) / 3, v = 20 + i * 65;   // deep shelves with bins
+        B(ST, u0, v, 0, u1, v + T, D); for (let u = u0 + 2; u + sw - 6 < u1; u += sw) B(i % 2 ? "storebox" : "steel", u, v + T, 3, u + sw - 6, v + T + 22, D - 6); }
+      for (const u of [bw + 5, W - 2 - T]) B(ST, u, 0, 0, u + T, H, D); } },
 });
 /* N219: real pieces from four shops (R.SHOP, from house/data/N219_catalogue.json by export3d.shop_row; each its own fit.SOURCES row by its key)
    and her own (a size, a look, one of the house's materials, a name), drawn by the same builders at their own size. Built only when one is

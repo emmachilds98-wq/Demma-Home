@@ -122,7 +122,8 @@ function speed() {
   try {
     const p = window.R3D && window.R3D.perf && window.R3D.perf(); if (!p || !p.programs) return null;
     return { v: p.version, gpu: p.gpuClass, phone: !!p.phone, q: p.quality, ratio: p.ratio, move: p.moveMs, still: p.stillMs,
-      draws: p.calls, shaders: p.programs, view: p.view, err: p.errors };
+      draws: p.calls, shaders: p.programs, view: p.view, err: p.errors,
+      errs: p.errors && window.R3D.errors ? window.R3D.errors().filter(x => x && x.v === p.version).slice(-4).map(x => window.R3D.errBrief(x)) : undefined };   // N711: what and where, this version's
   } catch (e) { return null; }
 }
 function readLink() {
