@@ -17,16 +17,16 @@ const GPU = (() => { try { const c = gl.getContext(), e = c.getExtension("WEBGL_
 const MASKED = !SMALL && !matchMedia("(pointer: coarse)").matches && !/nvidia|geforce|rtx|gtx|quadro|amd|radeon|ati\b|intel|apple|adreno|mali|immortalis|xclipse|powervr|qualcomm|arm\b|swiftshader|llvmpipe|software|basic render|microsoft|vmware|virtualbox|parallels|mesa|google/i.test(GPU);
 /* N320: one quality governor. The chip's name picks a tier once (a first guess; ?q=pc|phone|low|other forces one); each tier's
    settings are a row of TIERS; Q holds what the speed checks have stepped since (17_render_loop.js qMove, qStill). The old names
-   (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD, MOVE_LITE) are read from it */
+   (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD) are read from it */
 const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live shadow size · post: through the composer · ao: the shade from the start
-                  // moveLite: shade and glow off while moving · gap/slowGap: ms between pictures at least (fast screen / slow device) · msaa, aoN: samples
-  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  moveLite: false, gap: 12, slowGap: 30, msaa: 4, aoN: 16 },   // a real graphics card
-  phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  moveLite: true,  gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android
-  low:   { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, moveLite: false, gap: 0,  slowGap: 0,  msaa: 0, aoN: 8 },    // a phone without a strong chip
-  other: { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, moveLite: false, gap: 0,  slowGap: 30, msaa: 4, aoN: 16 },   // a laptop's own chip, a tablet
+                  // gap/slowGap: ms between pictures at least (fast screen / slow device) · msaa, aoN: samples
+  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 4, aoN: 16 },   // a real graphics card
+  phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: false, gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android (N682: no live shade)
+  low:   { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 0,  msaa: 0, aoN: 8 },    // a phone without a strong chip
+  other: { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 30, msaa: 4, aoN: 16 },   // a laptop's own chip, a tablet
 };
 /* the steps the speed checks take, in ms (a frame's middle while moving; a whole still picture at the start) */
-const STEP = { tooSlowMove: 50, slowMove: 28, quickMove: 14, capMove: 24, houseMove: 40, tooSlowStill: 100, aoOffStill: 30, aoOnStill: 14,
+const STEP = { tooSlowMove: 50, slowMove: 28, quickMove: 14, capMove: 24, houseMove: 40, tooSlowStill: 100, 
   toHd: { phone: 18, desk: 20 }, toFast: { phone: 45, desk: 70 }, slowFast: 30, cap: 1.5,
   pcStill: 12, phoneFast: 10 };   // N323: an HD still picture under pcStill on a computer: the pc row next visit; a Fast one under phoneFast on a phone: the phone row
 const Q = (() => {
@@ -38,9 +38,9 @@ const Q = (() => {
   const guess = big ? "pc" : strong ? "phone" : SMALL ? "low" : "other", seen = store.get("r3d-tier", null);
   const kept = seen && seen.gpu === GPU.slice(0, 120) && TIERS[seen.tier] && (seen.tier === "pc" || seen.tier === "other") === (guess === "pc" || guess === "other") ? seen.tier : null;
   const tier = asked || kept || guess, T = TIERS[tier];
-  /* the live state the speed checks step: houseLite, the house at 1x; ao: the phone's shade; cap: the phone's sharpness; slow: a slow device
-     (lower resolution while moving, the slow frame cap); low: drawing lower right now; moveLite: shade and glow off right now */
-  return { tier, T, asked, guess, kept, houseLite: /[?&]houselite\b/.test(location.search), ao: T.ao, aoOff: false, cap: 2, capDue: false, slow: !T.hd, low: false, moveLite: false };
+  /* the live state the speed checks step: houseLite, the house at 1x; ao: the live shade (GTAO); cap: the phone's sharpness; slow: a slow device
+     (lower resolution while moving, the slow frame cap); low: drawing lower right now */
+  return { tier, T, asked, guess, kept, houseLite: /[?&]houselite\b/.test(location.search), ao: T.ao, cap: 2, capDue: false, slow: !T.hd, low: false };
 })();
 const BIG_GPU = Q.tier === "pc", GOOD_PHONE = Q.tier === "phone";
 if (Q.T.hd && (BIG_GPU || !S.picked)) S.quality = "hd";   // a real card opens in HD on every visit (a saved Fast too) and never steps itself down; a capable phone starts in HD unless you picked
@@ -60,10 +60,10 @@ function shownChain(o) { for (; o && o.parent; o = o.parent) if (!o.visible) ret
    strips, spots and lamps in every room's set; nothing culled room by room, nothing swapped as you walk. Phones keep the pool (09). ?pool
    for the old way */
 const WHOLE = BIG_GPU && !/[?&]pool\b/.test(location.search);
+/* N685 (Emma, 28 Dec: "it looks like some lights switch on as i walk in, this should not happen"): one set in every view on a phone too: the
+   house's lights and the living room's own. From the hall two stand-ins and two strips lit it (N294, N295) till you were in it */
 function lightIn(l) {                 // in the renderer's set for this quality
-  if (WHOLE && LIVE && R.HOUSE3) { if (l.userData.houseLight) return !(l.userData.win || l.userData.hdOnly) || S.quality === "hd"; if (l.isHemisphereLight || l.userData.sun) return true; }   // N299: the same set in every view
-  /* in the house's views only the sky, the sun and the house's own lights are in the set (the living room's 36 are not) */
-  else if (LIVE && R.HOUSE3 && HOUSEV(S.view)) return !!(l.isHemisphereLight || l.userData.sun || (l.userData.houseLight && (!(l.userData.win || l.userData.hdOnly) || S.quality === "hd")));   // and the last two ceiling lights   // a window's daylight in HD
+  if (LIVE && R.HOUSE3) { if (l.userData.houseLight) return !(l.userData.win || l.userData.hdOnly) || S.quality === "hd"; if (l.isHemisphereLight || l.userData.sun) return true; }
   if (l.userData.win) return false;
   const hd = S.quality === "hd";
   if (l.userData.owner) return hd;     // an idea's or a suggestion's light: always in HD's set (at nothing while it's hidden), never in Fast's
@@ -78,17 +78,22 @@ function lightIn(l) {                 // in the renderer's set for this quality
    house material's shader stops its point and area loops after the house's own and leaves the spots (all the living room's) out */
 const OWNL = { chunk: null };
 const ownCount = () => { let p = 0, r = 0; for (const l of ROOMLIGHTS) if (l.visible) p++; for (const l of WINLIGHTS) if (l.visible) r++; return p + "," + r; };
-function ownLights(m) {
-  if (!WHOLE || !m || m.userData.ownL || !m.isMeshStandardMaterial) return;
+/* N685: on a phone the house's six lights are the nearest rooms', and lit the living room through its floor and ceiling, others from the hall
+   than from inside: there its pieces take only its own lights (liv), but the stair wall, one plane with the landing's */
+function ownLights(m, liv) {
+  if (!m || m.userData.ownL || !m.isMeshStandardMaterial) return;
   /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
      lights it was a shade darker from the line where the room's wall stops */
   if (m.userData.hk === "stairpaint") return;
   m.userData.ownL = true; m.userData.mine = Object.hasOwn(m, "onBeforeCompile") || Object.hasOwn(m, "customProgramCacheKey"); const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   if (!OWNL.chunk) OWNL.chunk = THREE.ShaderChunk.lights_fragment_begin;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); const [p, a] = ownCount().split(",").map(Number);
+    const from = (s, w, n) => s.replace(`int i = 0; i < ${w};`, `int i = ${n}; i < ${w};`);
+    if (liv === true) { sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>",
+      from(from(OWNL.chunk, "NUM_POINT_LIGHTS", Math.min(p, sh.numPointLights)), "NUM_RECT_AREA_LIGHTS", Math.min(a, sh.numRectAreaLights))); return; }
     sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>", OWNL.chunk.replace("i < NUM_POINT_LIGHTS;", `i < ${Math.min(p, sh.numPointLights)};`)
       .replace("i < NUM_SPOT_LIGHTS;", "i < 0;").replace("i < NUM_RECT_AREA_LIGHTS;", `i < ${Math.min(a, sh.numRectAreaLights)};`)); };
-  m.customProgramCacheKey = () => key.call(m) + "|own" + ownCount();
+  m.customProgramCacheKey = () => key.call(m) + (liv === true ? "|liv" : "|own") + ownCount();
   m.needsUpdate = true;
 }
 function adoptLight(l, scn) {
@@ -185,14 +190,15 @@ const LITS = new Map();   // N182: each set of lights a warm-up has seen (by kin
 const DEPTHS = new Map();   // kept, never disposed: one disposed would take its shader with it
 function depthMat(m, pt) {   // as three's getDepthMaterial makes it (PCF shadows)
   const side = m.shadowSide != null ? m.shadowSide : [THREE.BackSide, THREE.FrontSide, THREE.DoubleSide][m.side];
-  const clip = m.clipShadows && m.clippingPlanes && m.clippingPlanes.length ? m.clippingPlanes.length + (m.clipIntersection ? "i" : "u") : "";
+  const cut = m.userData.hk && livSunPlanes(m), planes = cut || m.clippingPlanes, inter = !!cut || m.clipIntersection;   // N685
+  const clip = m.clipShadows && planes && planes.length ? planes.length + (inter ? "i" : "u") : "";
   const k = [pt, side, !!m.map, !!m.alphaMap, m.alphaTest > 0, !!(m.displacementMap && m.displacementScale), !!m.wireframe, clip].join();
   let d = DEPTHS.get(k); if (!d) DEPTHS.set(k, d = pt ? new THREE.MeshDistanceMaterial() : new THREE.MeshDepthMaterial());
-  Object.assign(d, { side, map: m.map, alphaMap: m.alphaMap, alphaTest: m.alphaTest, wireframe: m.wireframe, clipShadows: m.clipShadows, clippingPlanes: m.clippingPlanes, clipIntersection: m.clipIntersection,
+  Object.assign(d, { side, map: m.map, alphaMap: m.alphaMap, alphaTest: m.alphaTest, wireframe: m.wireframe, clipShadows: m.clipShadows, clippingPlanes: planes, clipIntersection: inter,
     displacementMap: m.displacementMap, displacementScale: m.displacementScale, displacementBias: m.displacementBias });
   return d;
 }
-/* N13: the shade's and glow's shaders built in the warm-up, textures sent in slices, shadows drawn a frame before the first
+/* N13: the shade's shaders built in the warm-up, textures sent in slices, shadows drawn a frame before the first
    picture, so no one frame does it all */
 function postWarm() {                 // the composer's own shaders, in parallel (01's aoComposer made early)
   if (!postLive() || !gl.compileAsync) return Promise.resolve();
@@ -254,11 +260,8 @@ const AO = { c: null, g: null };
 /* an iPhone starts at 2× (4× anti-aliasing) and in HD always draws through the composer, the shade on or off, so the speed
    check never rebuilds the shaders in sight */
 const PHONE_HD = GOOD_PHONE, dragLite = () => PHONE_HD && postLive();
-/* N91: while you walk, look or drag, the shade and the glow are left out (same shaders), back a quarter second after you stop
-   (Q.moveLite). N303: a real card keeps them (they went off and came back each step), unless ?pool or ?movelite; ?fullmove keeps them anywhere */
-const MOVE_LITE = !/[?&]fullmove\b/.test(location.search) && (Q.T.moveLite || /[?&]movelite\b/.test(location.search) || BIG_GPU && !WHOLE);
 const postLive = () => S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // drawn through the composer
-const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view)) && !(dragLite() && Q.low) && !Q.moveLite;   // ?ao tries it anywhere; a slow phone leaves the shade out while you drag, not the sharpness (no new buffers)
+const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view));   // ?ao tries it anywhere; N682: never off and on as you move
 /* N633: the shade is worked out at half size, and stretched up it bled over every edge: a pale, blotchy fringe round furniture and frames.
    Laid on, each pixel now takes it from the nearest of the four half-size points that lie at its own depth. The same one pass */
 function aoSharp(g) {
@@ -279,13 +282,13 @@ function aoComposer(w, h, pr) {
     const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa, depthTexture: new THREE.DepthTexture(w, h) });   // anti-aliased, as on screen
     AO.c = new EffectComposer(gl, rt); AO.c.renderTarget2.depthTexture = new THREE.DepthTexture(w, h);   // a depth of its own (a clone shares the first's GL texture)
     AO.c.addPass(new RenderPass(scene, camera));
-    AO.g = new GTAOPass(scene, camera, w, h); AO.g.blendIntensity = 0.9; AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
+    AO.g = new GTAOPass(scene, camera, w, h); AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
+    AO.g.blendIntensity = 0.5;   // N682: half as strong, over the drawn edge shade (it shifts at edges as you turn)
     { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
     aoSharp(AO.g);
     AO.g.updateGtaoMaterial({ radius: 0.3, distanceExponent: 1.4, thickness: 1.2, scale: 1.1, samples: Q.T.aoN, distanceFallOff: 1 });
     AO.g.updatePdMaterial({ lumaPhi: 10, depthPhi: 0.06, normalPhi: 3, radius: 8, rings: 2, samples: Q.T.aoN });   // N633: within 6 cm of depth: 2 m let a cushion lighten the wall
     AO.c.addPass(AO.g);
-    AO.b = new UnrealBloomPass(new THREE.Vector2(w, h), 0.2, 0.4, 2.2); AO.c.addPass(AO.b); bloomLevels(S.tod === "day");   // a soft glow round what's brighter than white, in HD on a real card and in every saved picture
     AO.c.addPass(new OutputPass());
   }
   AO.c.setPixelRatio(pr); AO.c.setSize(w, h);
@@ -294,9 +297,8 @@ function aoComposer(w, h, pr) {
 function draw() {                     // a frame: through the composer with AO, or straight to the screen
   backdrop();   // N115: Above and On its own over the cream, not black (19_view_controls.js)
   if (postLive()) { const sz = gl.getSize(new THREE.Vector2()); if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== gl.getPixelRatio()) { aoComposer(sz.x, sz.y, gl.getPixelRatio()); AO.w = sz.x; AO.h = sz.y; AO.pr = gl.getPixelRatio(); }
-    const glow = AO.b.enabled; if ((dragLite() && Q.low) || Q.moveLite) AO.b.enabled = false;   // N17: no glow on a phone while it moves (its 10 passes); back as it stops; a PC's too (moveLite)
     AO.g.enabled = aoLive(); if (AO.g.depthTexture !== AO.c.readBuffer.depthTexture) AO.g.setGBuffer(AO.c.readBuffer.depthTexture);   // the target the scene draws into this frame
-    gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; AO.b.enabled = glow; }   // the count covers every pass
+    gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; }   // the count covers every pass
   else gl.render(scene, camera);
 }
 function syncRig() {                  // each frame: a rigged light follows its owner, and leaves with it (a rebuilt cabinet)
@@ -313,6 +315,43 @@ const LTC = { ok: false, p: null };
 const ltc = () => LTC.p || (LTC.p = import("three/addons/lights/RectAreaLightUniformsLib.js")
   .then(m => { m.RectAreaLightUniformsLib.init(); LTC.ok = true; GS.need = Math.max(GS.need, 2); }).catch(e => console.warn("area lights:", e)));
 if (S.quality === "hd") await ltc();
+
+/* N681 (Emma, 28 Dec: "make lighting and reflections of light feel more natural, lighting, lamps and more should not adjust and change in
+   my vision as i move around"): a lamp was a point with no size, so gloss held a hard bright disc of it that slid as you walked. Its
+   highlight is now as wide as the lamp is (the GGX lobe widened by the lamp's half size over its distance, as Karis 2013, so what it
+   gains in width it loses in brightness), and with every room lit (WHOLE) it stays in the lamp's own room: the lamps cast no shadow, so
+   one shone in the next room's screens and worktops through the wall. In three's own light loop: no light and no program added */
+const LAMP_R = 0.3, SPOT_R = 0.15;   // a pendant or batten, a spot's head (m)
+function softLamps() {
+  const C = THREE.ShaderChunk, H = R.HOUSE3, f = v => v.toFixed(3); let pars = "", n = 0;
+  if (WHOLE && H && H.rooms) {   // in the order the renderer lists them (09 placeRoomLights' POOL.pts)
+    const L = Object.values(H.floors).flatMap(F => [...(F.lights || []), ...(F.lamps || [])]), h = H.ceil || 235; n = L.length;
+    const box = L.map(l => H.rooms[l.room] || [-1e4, 1e4, -1e4, 1e4, -1e4]);
+    const arr = (k, g) => `const vec3 ${k}[${n}] = vec3[${n}](${box.map(r => `vec3(${g(r).map(v => f(v * M)).join(",")})`).join(",")});\n`;
+    if (n) pars = `#if NUM_POINT_LIGHTS >= ${n}\n${arr("LAMP_LO", r => [-r[1], r[4], r[2]])}${arr("LAMP_HI", r => [-r[0], r[4] + h, r[3]])}#endif\n`;
+  }
+  const loop = (kind, size, own) => { const call = "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
+    const at = C.lights_fragment_begin.indexOf(call, C.lights_fragment_begin.indexOf(`get${kind}LightInfo(`)); if (at < 0) return;
+    const lamp = kind === "Point" ? "pointLight" : "spotLight";
+    const soft = `#ifdef STANDARD
+		{ float lampRough = material.roughness; vec3 lampWas = reflectedLight.directSpecular;
+		material.roughness = sqrt( min( 1.0, lampRough * lampRough + ${f(size / 2)} / max( 0.2, length( ${lamp}.position - geometryPosition ) ) ) );
+		${call}
+		material.roughness = lampRough;
+		${own ? `#if ( NUM_POINT_LIGHTS >= ${n} ) && ( UNROLLED_LOOP_INDEX < ${n} )
+		vec3 lampOut = max( max( LAMP_LO[ i ] - lampAt, lampAt - LAMP_HI[ i ] ), 0.0 );
+		reflectedLight.directSpecular = mix( reflectedLight.directSpecular, lampWas, smoothstep( 0.0, 0.1, length( lampOut ) ) );
+		#endif` : ""}
+		}
+		#else
+		${call}
+		#endif`;
+    C.lights_fragment_begin = C.lights_fragment_begin.slice(0, at) + soft + C.lights_fragment_begin.slice(at + call.length); };
+  loop("Point", LAMP_R, n > 0); loop("Spot", SPOT_R, false);
+  if (n) { C.lights_pars_begin = pars + C.lights_pars_begin;   // where this pixel is in the house, once
+    C.lights_fragment_begin = C.lights_fragment_begin.replace("IncidentLight directLight;", "IncidentLight directLight;\nvec3 lampAt = geometryPosition * mat3( viewMatrix ) + cameraPosition;"); }
+}
+softLamps();
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color("#0d100e");

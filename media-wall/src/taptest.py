@@ -3,7 +3,7 @@ and prints what each card offers and what each button did (v34: the blind, the v
 storage ottoman's lid, the drinks case's flap; v36: the bar by the sofa, the lift-top coffee table).  python3 taptest.py [screenshot folder]"""
 import sys, pathlib
 from playwright.sync_api import sync_playwright
-import localcdn
+import localcdn, pw
 ROOT = pathlib.Path(__import__("os").environ.get("DEMMA_SITE") or pathlib.Path(__file__).resolve().parents[2] / "_site"); OUT = sys.argv[1] if len(sys.argv) > 1 else "."
 srv = localcdn.serve(ROOT); BASE = srv.base
 ARGS = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--enable-webgl"]
@@ -56,10 +56,10 @@ def run(w, h):
             b.click()
         print(f"== {w}x{h}")
         pg.evaluate("() => R3D.set({site: 'C', cab: 'compact', dining: 'folded', chairs: 'cupboard', tdoor: false, view: 'dining'})"); pg.wait_for_timeout(600)
-        tap([444, 45, -150], "the cabinet"); press("Open for six"); print("   dining:", S("dining")); pg.screenshot(path=f"{OUT}/tap_{w}_six.png")
+        tap([444, 45, -150], "the cabinet"); press("Open for six"); print("   dining:", S("dining")); pw.shot(pg, f"{OUT}/tap_{w}_six.png")
         pg.wait_for_timeout(800); tap([444, 150, -200], "the cabinet again"); press("Fold it away"); print("   dining:", S("dining"))
-        tap([444, 45, -205], "the chair door"); press("Open the chair door"); print("   chairs:", S("chairs")); pg.screenshot(path=f"{OUT}/tap_{w}_chairs.png")
-        tap([444, 45, -150], "the cabinet"); press("Show the 80-wide"); print("   cabw:", S("cabw"), "w:", pg.evaluate("() => R3D._dbg.scene.getObjectByName('cab').userData.w")); pg.screenshot(path=f"{OUT}/tap_{w}_80.png")
+        tap([444, 45, -205], "the chair door"); press("Open the chair door"); print("   chairs:", S("chairs")); pw.shot(pg, f"{OUT}/tap_{w}_chairs.png")
+        tap([444, 45, -150], "the cabinet"); press("Show the 80-wide"); print("   cabw:", S("cabw"), "w:", pg.evaluate("() => R3D._dbg.scene.getObjectByName('cab').userData.w")); pw.shot(pg, f"{OUT}/tap_{w}_80.png")
         tap([444, 45, -150], "the cabinet"); press("Show the 90-wide"); print("   cabw:", S("cabw"))
         pg.evaluate("() => R3D.set({cab: 'compact', view: 'wall', drawers: false})"); pg.wait_for_timeout(600)
         tap([60, 30, 12], "the media wall's base"); press("Pull the drawers out"); print("   drawers:", S("drawers"))
@@ -78,13 +78,13 @@ def run(w, h):
             press("⟳ 15°"); press("⟳ 15°"); print("   bar1 turned:", S("fix"), before, "->", pos())
             press("Blue"); press_aria("Aim it up"); pg.wait_for_timeout(900); press_aria("Dim this head"); pg.wait_for_timeout(900); press("Colour"); print("   heads:", S("head"))
             press("The plan's"); print("   reset:", S("fix"), S("head"), pos() == before)
-        pg.screenshot(path=f"{OUT}/tap_{w}_bar.png")
+        pw.shot(pg, f"{OUT}/tap_{w}_bar.png")
         pg.evaluate("() => R3D.set({view: 'door'})"); pg.wait_for_timeout(600)
         cxy = pg.evaluate("() => { const { scene, THREE } = R3D._dbg; let best = null; scene.traverse(o => { if (o.isMesh && o.visible && o.parent && o.parent.visible && o.material && o.material.color && o.material.color.getHexString() === 'b9a47f' && !best) best = o; }); if (!best) return null; const c = new THREE.Box3().setFromObject(best).getCenter(new THREE.Vector3()); return [-c.x * 100, c.y * 100, c.z * 100]; }")
         print("   curtain centre:", cxy)
         if cxy and tap(cxy, "the curtains"): press("Draw them"); print("   curtains:", S("curtains"))
         else: print("   curtains: hidden from this view, skipped"); pg.keyboard.press("Escape")
-        pg.screenshot(path=f"{OUT}/tap_{w}_curtains.png")
+        pw.shot(pg, f"{OUT}/tap_{w}_curtains.png")
         pg.evaluate("() => R3D.set({site: 'B', cab: 'sliding', dining: 'folded', view: 'dining'})"); pg.wait_for_timeout(600)
         print("   v33, the compact cabinet only: site/cab after asking for the flip-top's:", S("site"), S("cab"))
         # Try options: a place's card, › to the next option (the room shows it, the plan bar says the change),
@@ -97,7 +97,7 @@ def run(w, h):
         print("   next:", pg.evaluate("() => document.getElementById('r3d-act-h').textContent"), "|", pg.evaluate("() => document.getElementById('r3d-plansum').textContent"))
         pg.locator("#r3d-back").click(); pg.wait_for_timeout(800)
         print("   back:", pg.evaluate("() => document.getElementById('r3d-plansum').textContent"), S("sugg.recordtable"), S("sugg.liftcoffee"))
-        pg.screenshot(path=f"{OUT}/tap_{w}_try.png")
+        pw.shot(pg, f"{OUT}/tap_{w}_try.png")
         # the blind, the records, the trolley, a suggestion's card
         CEN = "k => { const { THREE } = R3D._dbg; const o = k.split('.').reduce((a, p) => a[p], R3D._dbg); const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()); return [-c.x * 100, c.y * 100, c.z * 100]; }"
         pg.evaluate("() => R3D.set({site: 'C', dining: 'folded', sugg: {blind: true}, blind: 'down', curtains: false, view: 'windowwall'})"); pg.wait_for_timeout(800)
@@ -107,7 +107,7 @@ def run(w, h):
         pg.evaluate("() => R3D.set({beside: 'trolley', trolley: 'park', dining: 'folded', view: 'beside'})"); pg.wait_for_timeout(800)
         tray = lambda: (lambda c: [c[0], 84.4, c[2]])(pg.evaluate(CEN, "BES.trolley"))   # its top tray (the frame is open between the trays)
         tap(tray(), "the trolley"); press("Pull it out"); print("   trolley:", S("trolley")); pg.wait_for_timeout(3500)
-        pg.evaluate("() => R3D.set({dining: 'six', aim: {eye: [175, 170, -60], at: [320, 50, -175], fov: 62}})"); pg.wait_for_timeout(800); pg.screenshot(path=f"{OUT}/tap_{w}_trolley.png")
+        pg.evaluate("() => R3D.set({dining: 'six', aim: {eye: [175, 170, -60], at: [320, 50, -175], fov: 62}})"); pg.wait_for_timeout(800); pw.shot(pg, f"{OUT}/tap_{w}_trolley.png")
         tap(tray(), "the trolley, out"); press("Park it"); print("   trolley:", S("trolley"), "p", pg.evaluate("() => R3D._dbg.WORK.trolley.p"))
         pg.evaluate("() => R3D.set({beside: 'clear', trolley: 'park', dining: 'folded', sugg: {floorplant: true}, view: 'pc'})"); pg.wait_for_timeout(800)
         if tap((lambda c: [c[0], 10, c[2]])(pg.evaluate(CEN, "SUGG_G.floorplant.pivot")), "the floor plant's pot (a suggestion)"): press("Terracotta"); print("   svar:", S("svar"))

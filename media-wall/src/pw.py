@@ -14,3 +14,13 @@ def launch(p, args=None):
             if exe and pathlib.Path(exe).exists():
                 return p.chromium.launch(args=args, executable_path=exe)
         raise
+
+
+def shot(pg, path, ms=60000):
+    """N691: a picture kept with a check for a person to look at; no check reads it. On a CI machine without a graphics card Chromium can
+    wait minutes for one while the 3D redraws (28 Dec 2026: taps-1280 and site stopped there, on main too): said, and the check goes on"""
+    try:
+        pg.screenshot(path=path, timeout=ms)
+    except Exception as e:
+        if "Timeout" not in str(e): raise
+        print(f"   (no picture of {pathlib.Path(path).name}: none came in {ms // 1000} s)")
