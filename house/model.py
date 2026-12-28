@@ -4693,7 +4693,7 @@ def build():
 
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
     "brick": ("#8e4838", 0.92), "party": ("#8e4838", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
-    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f3ecd9", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
+    "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#fbfbf8", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
     "tile": ("#7b5a4b", 0.85), "ridge": ("#6d4c3f", 0.85), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
@@ -4715,7 +4715,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "book0": ("#7a2f2f", 0.8), "book1": ("#2f4a6b", 0.8), "book2": ("#d9cfb8", 0.85), "book3": ("#3c5a3a", 0.8), "book4": ("#1f1f22", 0.7), "book5": ("#b8873d", 0.8), "wardrobe": ("#f2f1ec", 0.35), "duvet": ("#efede8", 0.95), "leather": ("#1f1d1d", 0.45), "check": ("#7d7e86", 0.95),
     # N183: the sanitaryware glazed (sanitary, primrose, the porcelain `fitting`: vitreous china and enamel, a sharp highlight)
     # the whites a hair below white (gloss, sanitary, the porcelain `fitting`; the bedding's colour now tints its cotton photo) so a phone shows their folds and edges
-    "lawn": ("#5f7043", 1.0), "paving": ("#9b6a58", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
+    "lawn": ("#5f7043", 1.0), "paving": ("#8f7f77", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
 }
 
 
