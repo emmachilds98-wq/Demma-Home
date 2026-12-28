@@ -267,10 +267,11 @@ function buildThings(grp, own) {
   const y0 = (R.HOUSE3.lawn ?? -260), add = (g, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(g, m); o.position.copy(v3(x, y, z)); o.rotation.y = ry; o.castShadow = o.receiveShadow = true; o.raycast = () => {}; grp.add(o); return o; };
   const cyl = (r0, r1, h, n = 20) => new THREE.CylinderGeometry(r0 * M, r1 * M, h * M, n);
   const black = thingMat("#1c1d1f", { roughness: 0.35 }), steel = thingMat("#2a2b2d", { roughness: 0.5, metalness: 0.4 });
+  const BK = [];
   for (const t of L) {
     if (t.kind === "table") {                                  // a round glass top on a pedestal
       add(cyl(t.d / 2, t.d / 2, 1.2, 32), thingMat("#151618", { roughness: 0.15 }), t.x, y0 + t.h, t.z);
-      add(mergeGeometries([cyl(2.5, 2.5, t.h, 10).translate(0, t.h / 2 * M, 0), cyl(24, 26, 3, 20).translate(0, 1.5 * M, 0)]), black, t.x, y0, t.z);   // N634: pedestal and foot, one draw
+      BK.push(cyl(2.5, 2.5, t.h, 10).translate(-t.x * M, (y0 + t.h / 2) * M, t.z * M), cyl(24, 26, 3, 20).translate(-t.x * M, (y0 + 1.5) * M, t.z * M));   // N634: the dark metal pieces, one draw
     } else if (t.kind === "chair") {                           // a folding chair: a seat and a back of cloth on a dark frame (a recliner leans back)
       const g = new THREE.Group(), cloth = thingMat(t.colour || "#e6e1d6", { roughness: 0.9, side: THREE.DoubleSide }), ry = (t.turn || 0) * Math.PI / 180;
       const seat = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.03, 0.5), cloth); seat.position.set(0, 0.42, 0); g.add(seat);
@@ -285,12 +286,11 @@ function buildThings(grp, own) {
       net.position.copy(v3(t.x, y0 + h + 90, t.z)); net.raycast = () => {}; grp.add(net);
       for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, px = t.x + Math.cos(a) * r, pz = t.z + Math.sin(a) * r;
         add(cyl(1.8, 1.8, h + 180, 6), steel, px, y0 + (h + 180) / 2, pz); }
-    } else if (t.kind === "dryer") {                           // a rotary dryer: a pole and four arms, one merged mesh (N634: no new draw each)
-      const gs = [cyl(1.6, 1.6, 170, 8).translate(t.x * -M, (y0 + 85) * M, t.z * M)];
+    } else if (t.kind === "dryer") {                           // a rotary dryer: a pole and four arms, in the dark metal mesh
+      BK.push(cyl(1.6, 1.6, 170, 8).translate(t.x * -M, (y0 + 85) * M, t.z * M));
       for (let k = 0; k < 4; k++) {
         const a = k * Math.PI / 2 + 0.4, g = new THREE.CylinderGeometry(0.01, 0.01, 90 * M, 5); g.rotateZ(Math.PI / 2); g.rotateY(-a);
-        g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); gs.push(g); }
-      const m = new THREE.Mesh(mergeGeometries(gs), steel); m.castShadow = true; m.raycast = () => {}; grp.add(m);
+        g.translate(-(t.x + Math.cos(a) * 45) * M, (y0 + 170) * M, (t.z + Math.sin(a) * 45) * M); BK.push(g); }
     } else if (t.kind === "shed") {                            // walls, a pitched roof across, a door in its front
       const [xa, xb] = t.x, [za, zb] = t.z, w = xb - xa, d = Math.abs(za - zb), zm = (za + zb) / 2, wall = thingMat(t.wall, { roughness: 0.9 }), roof = thingMat(t.roof, { roughness: 0.95 });
       add(new THREE.BoxGeometry(w * M, (t.eave - y0) * M, d * M), wall, (xa + xb) / 2, (y0 + t.eave) / 2, zm);
@@ -300,6 +300,7 @@ function buildThings(grp, own) {
       add(new THREE.BoxGeometry(80 * M, 180 * M, 0.02), thingMat("#5a4030", { roughness: 0.9 }), (xa + xb) / 2, y0 + 90, Math.max(za, zb) + 1);
     }
   }
+  if (BK.length) { const m = new THREE.Mesh(mergeGeometries(BK), black); m.castShadow = true; m.raycast = () => {}; grp.add(m); }
 }
 function buildNextGardens(grp) {
   const N = R.HOUSE3 && R.HOUSE3.next_gardens; if (!N || !grp) return;
