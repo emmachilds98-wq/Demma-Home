@@ -495,12 +495,10 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
     else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
     else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
     /* N653 (Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor"): a wall piece that runs past a
-       partition has its two triangles' middles in two rooms (or one inside the partition): two lights, met at a diagonal. They are one piece:
-       the one with no room takes the other's surface, and two rooms' surfaces share one light (bakePaint) */
-    const was = tri[tri.length - 1], now = { k, vi, area, p: [A.clone(), B.clone(), C.clone()] }; tri.push(now);
-    if (was && was.k !== k && was.p.filter(a => now.p.some(b => a.distanceToSquared(b) < 1e-9)).length === 2) {
-      if (!k) now.k = was.k; else if (!was.k) was.k = k; else if (!tile && was.k.slice(was.k.indexOf(":")) === k.slice(k.indexOf(":"))) bakeJoin(was.k, k); }
+       partition has its triangles' middles in two rooms (or one inside the partition): two lights, met at a diagonal (flatPieces) */
+    tri.push({ k, vi, area, p: [A.clone(), B.clone(), C.clone()] });
   }
+  flatPieces(tri, tile);
   for (const { k, vi, area } of tri) {
     if (!k) continue;
     let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { k, i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
@@ -511,6 +509,21 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
   }
   bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
 }
+/* one piece's triangles meet at slanted edges (its own cuts; two pieces meet along a wall's upright or level lines), so the ones that share
+   such an edge are one piece: those with no room take its surface, and its rooms' surfaces share one light (bakePaint). N695: the
+   walls down to the kitchen are one tall profile of many triangles, past three rooms: they showed as slanted patches */
+function flatPieces(tri, tile) {
+  const at = new Map(), up = tri.map((_, i) => i), root = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, id = p => [p.x, p.y, p.z].map(v => Math.round(v * 2000)).join();
+  tri.forEach((t, i) => { for (let e = 0; e < 3; e++) { const a = t.p[e], b = t.p[(e + 1) % 3];
+    if ((Math.abs(a.x - b.x) > 1e-3) + (Math.abs(a.y - b.y) > 1e-3) + (Math.abs(a.z - b.z) > 1e-3) < 2) continue;   // upright or level
+    const k = [id(a), id(b)].sort().join("/"), o = at.get(k); if (o === undefined) at.set(k, i); else if (sameFace(tri[o], t)) up[root(i)] = root(o); } });
+  const P = new Map(); tri.forEach((t, i) => { const r = root(i); (P.get(r) || P.set(r, []).get(r)).push(t); });
+  for (const L of P.values()) { const S = new Map(); for (const t of L) if (t.k) S.set(t.k, (S.get(t.k) || 0) + t.area); if (!S.size) continue;
+    const [k0] = [...S].sort((a, b) => b[1] - a[1])[0]; for (const t of L) if (!t.k) t.k = k0;
+    if (!tile) for (const k of S.keys()) if (k !== k0 && k.slice(k.indexOf(":")) === k0.slice(k0.indexOf(":"))) bakeJoin(k0, k); }
+}
+function sameFace(s, t) {   // two triangles in one plane, facing one way
+  const n = q => q.p[1].clone().sub(q.p[0]).cross(q.p[2].clone().sub(q.p[0])).normalize(); return n(s).dot(n(t)) > 0.999; }
 const bakeRoot = k => { while (BAKE.join && BAKE.join.has(k)) k = BAKE.join.get(k); return k; };
 function bakeJoin(a, b) { BAKE.join = BAKE.join || new Map(); a = bakeRoot(a); b = bakeRoot(b); if (a !== b) BAKE.join.set(b, a); }
 /* each new surface's block: the mean of its light (the atlas holds its fourth root). N598: a room's tiles (the bathroom's) take most
