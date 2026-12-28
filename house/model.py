@@ -4715,7 +4715,7 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "book0": ("#7a2f2f", 0.8), "book1": ("#2f4a6b", 0.8), "book2": ("#d9cfb8", 0.85), "book3": ("#3c5a3a", 0.8), "book4": ("#1f1f22", 0.7), "book5": ("#b8873d", 0.8), "wardrobe": ("#f2f1ec", 0.35), "duvet": ("#efede8", 0.95), "leather": ("#1f1d1d", 0.45), "check": ("#7d7e86", 0.95),
     # N183: the sanitaryware glazed (sanitary, primrose, the porcelain `fitting`: vitreous china and enamel, a sharp highlight)
     # the whites a hair below white (gloss, sanitary, the porcelain `fitting`; the bedding's colour now tints its cotton photo) so a phone shows their folds and edges
-    "lawn": ("#5f7043", 1.0), "paving": ("#8f7f77", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
+    "lawn": ("#5f7043", 1.0), "paving": ("#77777a", 0.95), "road": ("#59595c", 0.95), "fence": ("#6b5644", 0.9),
 }
 
 
