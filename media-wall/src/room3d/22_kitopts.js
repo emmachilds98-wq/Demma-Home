@@ -141,10 +141,27 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall past the pipe box bare, as now", "#d6cdbf", [0, 0], []],
     ["cab", "Slim cabinet", "74 × 15 × 50 white, 150 to 200 up, over a seated head, clear of the open door (E)", "#ebeae6", [60, 110], ["kopt.wc.side.cab"]],
     ["shelves", "Two oak shelves", "74 × 12 at 150 and 180: rolls, a basket, a plant and a print (E)", "#b8844f", [30, 60], ["kopt.wc.side.shelves"]]] },
-  161: { room: "wc", card: 160, name: "Over the radiator", plan: "now", c: [
-    ["now", "Nothing", "The wall over the radiator bare, as now", "#d6cdbf", [0, 0], []],
+  161: { room: "wc", card: 160, name: "By the basin", plan: "now", c: [
+    ["now", "Nothing", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "55 × 12 at 110, rolls and a hand towel (E)", "#b8844f", [20, 40], ["kopt.wc.rad.shelf"]],
     ["basket", "Wall basket", "40 × 20 rattan at 90 to 108, three rolls in it (E)", "#c9a06a", [15, 30], ["kopt.wc.rad.basket"]]] },
+  // N771: more of the WC's designs, the toilet and basin as they are
+  162: { room: "wc", card: 160, name: "The mirror", plan: "now", c: [
+    ["now", "Slim mirror", "The chrome-framed one over the tiles, as now", "#c9d3d6", [0, 0], ["wc.mirror"]],
+    ["round", "Round mirror", "45 across in a thin black ring (E)", "#26282a", [30, 60], ["kopt.wc.mirror.round"]],
+    ["arch", "Arched mirror", "36 × 60 in an oak frame (E)", "#b8844f", [40, 90], ["kopt.wc.mirror.arch"]],
+    ["cab", "Mirror cabinet", "38 × 50 × 12 white, a mirror door: spare rolls, soap (E)", "#ebeae6", [50, 110], ["kopt.wc.mirror.cab"]]] },
+  163: { room: "wc", card: 160, name: "Over the door", plan: "now", c: [
+    ["now", "Nothing", "The wall over the door bare, as now", "#d6cdbf", [0, 0], []],
+    ["shelf", "Oak shelf", "75 × 18 at 213, three baskets: rolls, cleaning things (E)", "#b8844f", [30, 60], ["kopt.wc.door.shelf"]],
+    ["cup", "White cupboard", "75 × 25, two doors, 209 to 233 (E)", "#ebeae6", [80, 150], ["kopt.wc.door.cup"]]] },
+  164: { room: "wc", card: 160, name: "Half panelling", plan: "now", c: [
+    ["now", "None", "The side wall painted, as now", "#d6cdbf", [0, 0], []],
+    ["white", "White panelling", "Tongue and groove to 110 on the side wall, a capping rail (E)", "#f5f5f2", [90, 180], ["kopt.wc.panel.white"]],
+    ["sage", "Sage panelling", "The same in sage green (E)", "#7d8c74", [100, 190], ["kopt.wc.panel.sage"]]] },
+  165: { room: "wc", card: 160, name: "Prints", plan: "now", c: [
+    ["now", "None", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
+    ["two", "Two prints", "30 × 40 black frames over the shelf's height (E)", "#3f5a48", [25, 60], ["kopt.wc.prints.two"]]] },
   // N464: the entrance hall's wall storage, its card fin:hall:140
   140: { room: "hall", card: 140, name: "Over the bench", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
