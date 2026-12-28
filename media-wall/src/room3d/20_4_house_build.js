@@ -54,7 +54,7 @@ function buildHouse() {
       if (gl3) glassTod(m);
       const rk = (H3.depth_rank || {})[k] ?? 3;   // U6: where faces lie in one plane the higher rank is drawn (house/model.py depth_rank); constant, so nothing shows through at a slant
       if (rk) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -2 * rk; }
-      houseClip(m, [], false); m.userData.hk = k; return k === "concrete" ? garageFloor(m) : finPatch(m, k); })());   // 6 planes from the start (09_house_views)
+      houseClip(m, [], false); m.userData.hk = k; return k === "concrete" ? garageFloor(m) : k === "mirror" ? mirGlass(m) : k === "glass" ? clearGlass(m) : finPatch(m, k); })());   // 6 planes from the start (09_house_views)
     if (S.fin === undefined && R.HOUSE3.client_finishes && Object.keys(R.HOUSE3.client_finishes).length) finRestore(R.HOUSE3.client_finishes);
     { const P = R.HOUSE3.plan_finishes || {}; if (P.rooms && S.planFin !== P.v) { const c = finClean(P.rooms); delete c[LIVR]; S.fin = S.fin || {};   // N199: the plan's scheme under each room's own choices (once a version)
       for (const [r, sl] of Object.entries(c)) { const was = (P.old || {})[r] || {}, mine = Object.entries(S.fin[r] || {}).filter(([k, v]) => was[k] !== v);   // still the old plan's: the new
@@ -68,7 +68,14 @@ function buildHouse() {
     const roomOf = q => { if (!q.boundingBox) q.computeBoundingBox(); const b = q.boundingBox, x0 = -b.max.x / M, x1 = -b.min.x / M, y0 = b.min.y / M, y1 = b.max.y / M, z0 = b.min.z / M, z1 = b.max.z / M;
       for (const F of FLIGHT) if (x0 >= F[0] - 1 && x1 <= F[1] + 1 && z0 >= F[2] - 1 && z1 <= F[3] + 1 && y0 >= F[4] - 2 && y0 < F[4] + 260 && y1 <= F[4] + 360) return F.V;   // the lower flight's treads and rail are the lower stairs' (inside the store's outline, they went with it)
       let hit = null; for (const V of RVOL) if (x0 >= V[1] && x1 <= V[2] && y0 >= V[3] && y1 <= V[4] && z0 >= V[5] && z1 <= V[6]) { if (hit) return null; hit = V; } return hit; };
+    /* N611: the stair wall's paint stands 0.3 proud of the living room's wall in the same colour; its rim, lit from the side, drew a
+       dark hairline where the two meet. Its rim isn't drawn: it runs 4 past the room's wall's ends (model.stair_wall), so no gap shows */
+    const thinEdges = q => { q.computeBoundingBox(); const b = q.boundingBox, N = q.attributes.normal; if (!N || b.max.x - b.min.x > 0.005) return;
+      const n = q.index ? q.index.count : N.count, at = i => q.index ? q.index.getX(i) : i, keep = [];
+      for (let i = 0; i < n; i += 3) if (Math.abs(N.getX(at(i))) > 0.5) keep.push(at(i), at(i + 1), at(i + 2));
+      q.setIndex(keep); };
     const put = (g, geos, m, part) => { if (!geos.length) return;
+      if (m.userData.hk === "stairpaint") geos.forEach(thinEdges);
       if (geos.some(q => q.attributes.grain) && geos.some(q => !q.attributes.grain)) geos.forEach(q => q.attributes.grain || q.setAttribute("grain", new THREE.Float32BufferAttribute(new Float32Array(q.attributes.position.count * 3), 3)));
       if (geos.some(q => q.index) && geos.some(q => !q.index)) geos = geos.map(q => { if (!q.index) return q; const u = q.toNonIndexed(); q.dispose(); return u; });   // N37: boxes with profiles or turned shapes in one draw
       let rooms = null;
@@ -401,7 +408,7 @@ function bakeUV(root) {   // each shell under root found by its material, its co
     const e = BAKE.at[k0 + ":" + Math.round(sx)]; if (!e) return;
     const src = j.buf.subarray(e[0], e[0] + e[1] * 2), uv = new Uint16Array(P.count * 2);   // each corner's UVs onto its vertex (the mesh keeps its index)
     for (let c = 0; c < n; c++) { const vi = I ? I.getX(c) : c; uv[vi * 2] = src[c * 2]; uv[vi * 2 + 1] = src[c * 2 + 1]; }
-    const flat = BK_FLAT.has(m.material.userData.hk) ? bakeFlat(g, uv) : null;   // the walls and ceilings: one light a surface
+    const flat = BK_FLAT.has(m.material.userData.hk) ? bakeFlat(g, uv, m.material.userData.hk === "stone") : null;   // the walls and ceilings: one light a surface
     for (let i = 1; i < uv.length; i += 2) if (!flat || !flat[i >> 1]) uv[i] = Math.round(uv[i] * BK_F);   // the atlas' rows above the strip
     g.setAttribute("uv1", new THREE.BufferAttribute(uv, 2, true)); BAKE.mats.add(m.material); });
   // the rest of a baked material's meshes (a part the bake didn't see) at the atlas' (0,0), the mean bounce; a piece laid later reads it too
@@ -411,7 +418,7 @@ function bakeUV(root) {   // each shell under root found by its material, its co
    wall": the bake lights each piece of a wall as its own island (its own grain, blurred only inside it), so two pieces of one wall met
    at a line in two shades. Each wall (its room, side and line) and each ceiling (its room and height) now takes one light: the mean of
    its pieces' baked light, kept in a strip under the atlas (BK_F of the height the atlas', 256 × 16 blocks); the floors keep theirs */
-const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex"]);
+const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex", "stone"]);
 function bakeTex(u) {   // the atlas as a canvas with the strip under it, its texels untouched (no colour conversion)
   const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.channel = 1;
   fetch("tex/" + u).then(r => r.blob()).then(b => createImageBitmap(b, { colorSpaceConversion: "none", premultiplyAlpha: "none" })).then(im => {
@@ -420,7 +427,7 @@ function bakeTex(u) {   // the atlas as a canvas with the strip under it, its te
     t.userData = { g, W: c.width, H, done: new Set() }; t.image = c; bakePaint(t); GS.need = true; }).catch(e => caught(e, "bakeTex"));
   return t;
 }
-function bakeFlat(g, uv) {   // each wall's and ceiling's triangles to its surface's block; their baked light kept to average (bakePaint)
+function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its surface's block; their baked light kept to average (bakePaint)
   const P = g.attributes.position, N = g.attributes.normal, I = g.index, n = I ? I.count : P.count, d = FIN.map && FIN.map.image.data; if (!d) return null;
   const at = (x, z, fl) => d[(Math.min(FIN.H - 1, Math.max(0, Math.floor((z + 309) / 2))) + fl * FIN.H) * FIN.W + Math.min(FIN.W - 1, Math.max(0, Math.floor(x / 2)))];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), fn = new THREE.Vector3(), on = new Uint8Array(P.count), U = 1 / 65535;
@@ -431,11 +438,11 @@ function bakeFlat(g, uv) {   // each wall's and ceiling's triangles to its surfa
     B.add(A); C.add(A); const xc = -(A.x + B.x + C.x) / 3 * 100, yc = (A.y + B.y + C.y) / 3 * 100, zc = (A.z + B.z + C.z) / 3 * 100, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
     let k = null;
     if (Math.abs(fn.y) < 0.2) { const rm = at(xc - fn.x * 3, zc + fn.z * 3, fl), nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
-      if (rm) k = `w${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
+      if (rm) k = `${tile ? "t" : "w"}${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
     else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
     else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
     if (!k) continue;
-    let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
+    let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { k, i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
     const su = vi.map(v => uv[v * 2] * U), sv = vi.map(v => uv[v * 2 + 1] * U), mu = (su[0] + su[1] + su[2]) / 3, mv = (sv[0] + sv[1] + sv[2]) / 3;
     if (!G.done && !(mu > 0.99 && mv < 0.01) && Math.max(...su, ...sv) > 0) for (let q = -1; q < 3; q++) G.s.push(q < 0 ? mu : (su[q] + mu) / 2, q < 0 ? mv : (sv[q] + mv) / 2, area / 4);   // a face the bake saw
     const bu = Math.round((G.i % 256 + 0.5) / 256 * 65535), bv = Math.round((BK_F + (Math.floor(G.i / 256) + 0.5) / 16 * (1 - BK_F)) * 65535);
@@ -443,15 +450,21 @@ function bakeFlat(g, uv) {   // each wall's and ceiling's triangles to its surfa
   }
   bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
 }
-function bakePaint(t) {   // each new surface's block: the mean of its light (the atlas holds its fourth root)
-  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false;
+/* each new surface's block: the mean of its light (the atlas holds its fourth root). N598: a room's tiles (the bathroom's) take most
+   of all its tiled faces' light, where it is more than their own, so a box end in shade reads as the same tile */
+const BK_TILE = 0.7;
+function bakePaint(t) {
+  const D = t && t.userData; if (!D || !D.g || !BAKE.fg) return; let px = null, any = false; const fresh = [], R = D.R = D.R || {};
   for (const G of BAKE.fg.values()) { if (D.done.has(G.i)) continue; D.done.add(G.i); any = true; if (++G.p > 1) G.done = true;   // both maps painted: no more samples kept
     px = px || D.g.getImageData(0, 0, D.W, D.H).data; const m = [0, 0, 0]; let w = 0;
     for (let q = 0; q < G.s.length; q += 3) { const o = (Math.min(D.H - 1, Math.floor(G.s[q + 1] * D.H)) * D.W + Math.min(D.W - 1, Math.floor(G.s[q] * D.W))) * 4;
       for (let c = 0; c < 3; c++) m[c] += Math.pow(px[o + c] / 255, 4) * G.s[q + 2]; w += G.s[q + 2]; }
-    const col = w > 0 ? m.map(v => Math.round(Math.pow(v / w, 0.25) * 255)) : [0, 1, 2].map(c => px[(D.W + 1) * 4 + c]);   // none seen: the mean bounce (the atlas' corner)
+    if (w > 0 && G.k[0] === "t") { const q = R[parseInt(G.k.slice(1))] ||= [0, 0, 0, 0]; m.forEach((v, c) => { q[c] += v; }); q[3] += w; }
+    fresh.push([G, w > 0 ? m.map(v => v / w) : [0, 1, 2].map(c => Math.pow(px[(D.W + 1) * 4 + c] / 255, 4))]); if (G.done) G.s = []; }   // none seen: the mean bounce (the atlas' corner)
+  for (const [G, m] of fresh) { const q = G.k[0] === "t" && R[parseInt(G.k.slice(1))];
+    const col = m.map((v, c) => Math.round(Math.pow(q ? Math.max(v, v + (q[c] / q[3] - v) * BK_TILE) : v, 0.25) * 255));
     const bw = D.W / 256, bh = (D.g.canvas.height - D.H) / 16;
-    D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); if (G.done) G.s = []; }
+    D.g.fillStyle = `rgb(${col})`; D.g.fillRect(Math.floor(G.i % 256 * bw), D.H + Math.floor(Math.floor(G.i / 256) * bh), Math.ceil(bw), Math.ceil(bh)); }
   if (any) { t.needsUpdate = true; GS.need = true; }
 }
 function bakeMat(mt) {   // a baked material's map and its shader's fourth power, once

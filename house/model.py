@@ -344,7 +344,7 @@ def window(o, side, x0, x1, y0, y1, design, face, ours=False, glass="glass", lea
 # ------------------------------------------------------------------------------------------------ the floors
 FLOOR_FINISH = {"bed3": "carpet_grey", "bed2": "carpet_grey", "master": "carpet_grey", "master_b": "carpet_grey", "master_1": "carpet_grey", "kitchen": "laminate", "kitchen_1": "laminate", "kitchen_2": "laminate", "lower_store_1": "board", "wc": "laminate", "bathroom": "marble", "garage": "concrete", "secret": "earth", "porch": "quarry",
                 "lower_store": "board", "kitchen_cupboard": "board", "front_store_w": "board", "front_store_e": "board", "airing": "board",
-                "lower_landing": "laminate", "lower_stairs": "board", "hall": "carpet_grey", "landing": "carpet_grey", "landing_top": "carpet_grey", "bathroom_1": "marble", "lower_store_2": "board"}   # the photos
+                "lower_landing": "laminate", "lower_stairs": "board", "hall": "carpet_grey", "landing": "carpet_loop", "landing_top": "carpet_loop", "bathroom_1": "marble", "lower_store_2": "board"}   # the photos
 
 
 def walls_for(o, floor, rs, ds, y0, y1):
@@ -916,9 +916,9 @@ def stairs(o):
     st = stair(); y0 = FLOOR_Y["lower"]
     for i in range(st["n"]):
         za = st["z0"] + i * st["going"]; top = y0 + (i + 1) * st["rise"]
-        o.box("carpet_grey", st["x0"] + 1, top - st["rise"] - 14, za, st["x1"] - 1, top, min(za + st["going"] + 2, st["z1"]))   # grey carpet (the photo)
+        o.box("stair_dn", st["x0"] + 1, top - st["rise"] - 14, za, st["x1"] - 1, top, min(za + st["going"] + 2, st["z1"]))   # grey carpet (the photo)
         if i:                                                     # N272: each tread's rounded nosing over its riser, a shadow line under it
-            o.box("carpet_grey", st["x0"] + 1, top - 3.2, za - 1.6, st["x1"] - 1, top - 0.6, za)
+            o.box("stair_dn", st["x0"] + 1, top - 3.2, za - 1.6, st["x1"] - 1, top - 0.6, za)
             o.box("gap", st["x0"] + 1.5, top - 4.0, za - 0.4, st["x1"] - 1.5, top - 3.2, za)
             o.box("gap", st["x0"] + 1.5, top - st["rise"], za - 0.4, st["x1"] - 1.5, top - st["rise"] + 0.5, za)   # the riser's foot
     yl = lambda z: y0 + (z - st["z0"]) / st["going"] * st["rise"]                        # the handrail on the left going down
@@ -4006,7 +4006,7 @@ def stair_wall(o):
     yl = lambda z: FLOOR_Y["ground"] + fl["r"] * ((z - fl["z0"]) / fl["g"] + 1) - 25
     y1, yc, yf = FLOOR_Y["first"] + CEIL, FLOOR_Y["ground"] + Gm.CEIL, FLOOR_Y["first"]
     o.item("landing.stair_wall", "The stair wall (the living room's paint)", "landing", kind="finish", src="client (5 Nov: one colour up the stairs)", axis="z")
-    rz -= 4                                                              # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam
+    rz -= 4; yc -= 4                                                           # runs 4 into the room's own wall (same plane, the paint wins): no crack along their seam (N611: and down)
     o.prism("stairpaint", "x", WIDTH - 0.3, WIDTH, [(fs["z0"], yc), (rz, yc), (rz, yl(rz)), (fs["z1"], yl(fs["z1"])), (fs["z1"], yf),
                                                      (top["z1"], yf), (top["z1"], y1), (fs["z0"], y1)])
 
@@ -4433,7 +4433,8 @@ MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textur
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored
     "screen": ("#0d0f12", 0.15), "pc_white": ("#eeeeec", 0.3), "pc_glow": ("#dfe6ff", 0.2),   # a note mid-line had left these three out of the list: grey and matt since
     "pegboard": ("#f4f4f2", 0.6), "ivy": ("#2f5a2b", 0.8), "blind": ("#4a4d52", 0.9), "blind_cloth": ("#4a4d52", 0.9), "books": ("#8a3b2e", 0.8), "jar": ("#d9a441", 0.4), "pot": ("#e8e3d8", 0.5),
-    "carpet_grey": ("#6f6f73", 1.0), "red_gloss": ("#c8201e", 0.15), "red_back": ("#9d1714", 0.4), "cat": ("#bdbcb8", 1.0), "sisal": ("#cdb88f", 0.9),
+    "carpet_grey": ("#6f6f73", 1.0), "stair_dn": ("#7a766d", 1.0), "carpet_loop": ("#7a766d", 1.0),   # N620: the landing's looped carpet; N621: the flight down's treads (its look is a choice)
+    "red_gloss": ("#c8201e", 0.15), "red_back": ("#9d1714", 0.4), "cat": ("#bdbcb8", 1.0), "sisal": ("#cdb88f", 0.9),
     # N276: the shops' woven and painted pieces in textured finishes (rattan: the hessian photo's weave; pnt_*: painted timber, joinery's grain tinted)
     "btl_brown": ("#4a2a12", 0.12), "btl_green": ("#2e5a30", 0.12), "btl_amber": ("#b8741f", 0.12),   # N481: the beer bottles' glass
     "rattan": ("#cdb88f", 0.85), "pnt_green": ("#3c5a3a", 0.45), "pnt_beige": ("#d9cfb8", 0.45), "pnt_grey": ("#6c7072", 0.45), "pnt_red": ("#b25a43", 0.45), "pnt_navy": ("#2c3b63", 0.45), "pnt_tan": ("#b8873d", 0.45),

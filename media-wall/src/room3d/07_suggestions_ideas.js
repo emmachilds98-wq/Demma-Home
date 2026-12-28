@@ -42,6 +42,24 @@ const MIRROR_SHEEN = canvasTex(256, 1024, (c, w, h) => {   // N551: a room's sof
   c.fillStyle = v; c.fillRect(0, 0, w, h);                                                                                 // the edges a shade darker
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 4; c.strokeRect(2, 2, w - 4, h - 4);                             // the bevel's bright edge
 });
+/* N630: every mirror shows its own room. 09 mirrorStep draws the room round the mirror once (a cube, a face a still frame); the glass
+   looks it up where its reflected ray meets the room's walls, so it stays right as you walk past and costs no second draw of the house.
+   Glass outside that room (seen through a door) keeps its sheen or its plain room */
+const MIRU = { mirOn: { value: 0 }, mirCube: { value: null }, mirPos: { value: new THREE.Vector3() }, mirMin: { value: new THREE.Vector3() }, mirMax: { value: new THREE.Vector3() } };
+const MIRS = new Set();
+function mirGlass(m) {
+  if (MIRS.has(m)) return m; MIRS.add(m);
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); Object.assign(sh.uniforms, MIRU);
+    sh.vertexShader = "varying vec3 vMirP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vMirP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = "varying vec3 vMirP;\nuniform float mirOn;\nuniform samplerCube mirCube;\nuniform vec3 mirPos, mirMin, mirMax;\n" +
+      sh.fragmentShader.replace("#include <opaque_fragment>", `if (mirOn > 0.5 && all(greaterThan(vMirP, mirMin - 0.12)) && all(lessThan(vMirP, mirMax + 0.12))) {
+    vec3 mr = reflect(normalize(vMirP - cameraPosition), normalize(inverseTransformDirection(normal, viewMatrix)));
+    vec3 md = mix(vec3(-1.0), vec3(1.0), step(0.0, mr)) * max(abs(mr), 1e-4), mt = max((mirMax - vMirP) / md, (mirMin - vMirP) / md);
+    outgoingLight = textureCube(mirCube, vMirP + md * max(0.0, min(mt.x, min(mt.y, mt.z))) - mirPos).rgb * vec3(0.93, 0.955, 0.945); }
+  #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => key.call(m) + "|mir"; m.needsUpdate = true; return m;
+}
 const FILM_TEX = canvasTex(640, 360, (g, w, h) => {      // a film on the TV (the backlight idea): a dusk sky, a sun, hills
   const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#2a3c8f"); sky.addColorStop(0.45, "#c44fb0"); sky.addColorStop(0.75, "#ff8a3d"); sky.addColorStop(1, "#ffcf6a");
   g.fillStyle = sky; g.fillRect(0, 0, w, h);
@@ -353,7 +371,8 @@ function buildStorage37(own) {
     }, true); }
   // two EKET wall cabinets with glass doors over the sofa's corner, on the side wall
   if (R.WALL_CABS) { const g = SUGG_G.wallcabs = new THREE.Group(); shell.add(g); lazyVis(g, () => { const C = R.WALL_CABS, [ew, ed, eh] = R.EKET, body = own("#6e4a2e"); body.map = OAK_TEX; SVAR_MATS.wallcabs = [body];   // N140: walnut effect's grain
-    const glass = reg(new THREE.MeshPhysicalMaterial({ color: "#dfeef0", roughness: 0.05, transparent: true, opacity: 0.25, depthWrite: false })), r = rnd(67), books = ["#efe7d8", "#2f4e6e", "#a65a38", "#d9a441"].map(own);
+    const glass = clearGlass(reg(new THREE.MeshPhysicalMaterial({ color: "#dfeef0", roughness: 0.05, transparent: true, opacity: 0.25, depthWrite: false })));
+    const r = rnd(67), books = ["#efe7d8", "#2f4e6e", "#a65a38", "#d9a441"].map(own);
     for (let i = 0; i < C.n; i++) { const z0 = C.z[0] - (i + 1) * ew;
       ibox(g, 0, C.y0, z0, ed, 1.5, ew, body); ibox(g, 0, C.y0 + eh - 1.5, z0, ed, 1.5, ew, body);
       ibox(g, 0, C.y0, z0, ed, eh, 1.5, body); ibox(g, 0, C.y0, z0 + ew - 1.5, ed, eh, 1.5, body);
@@ -405,7 +424,7 @@ function drinksCab(B, x0, x1, key, work, seed) {
     ibox(g, x0, y0, -d, t, y1 - y0, d, outer); ibox(g, x1 - t, y0, -d, t, y1 - y0, d, outer);        // the two ends
     ibox(g, x0 + t, y1 - t, -d, w - 2 * t, t, d, outer); ibox(g, x0 + t, y0, -d, w - 2 * t, t, d, outer);   // the top and the floor
     ibox(g, x0 + t, y0 + t, -1.2, w - 2 * t, y1 - y0 - 2 * t, 0.9, inner);                          // the back
-    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 2 * t) * M, (y1 - y0 - 2 * t) * M), reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 })));
+    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 2 * t) * M, (y1 - y0 - 2 * t) * M), mirGlass(reg(new THREE.MeshStandardMaterial({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 }))));
     mir.rotation.y = Math.PI; mir.position.copy(v3((x0 + x1) / 2, (y0 + y1) / 2, -1.2 - (B.mirror ?? 0.3))); g.add(mir);   // the acrylic mirror on the back
     const led = new THREE.Mesh(new THREE.BoxGeometry((w - 2 * t - 4) * M, 0.004, 0.008), new THREE.MeshBasicMaterial({ color: "#ffd59a", toneMapped: false }));
     led.position.copy(v3((x0 + x1) / 2, y1 - t - 0.3, -d + 3)); g.add(led);
@@ -426,7 +445,7 @@ function drinksCab(B, x0, x1, key, work, seed) {
     const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.02, 14), reg(new THREE.MeshStandardMaterial({ color: "#b8913f", roughness: 0.3, metalness: 0.8 })));
     knob.rotation.x = Math.PI / 2; knob.position.set(-(x0 + x1) / 2 * M, (B.inner_h - 4) * M, -0.01); flap.add(knob);
     const onTop = new THREE.Group(); flap.add(onTop);
-    const tumbler = reg(new THREE.MeshPhysicalMaterial({ color: "#eef3f4", roughness: 0.05, transmission: 0.6, transparent: true, opacity: 0.5 }));
+    const tumbler = clearGlass(reg(new THREE.MeshPhysicalMaterial({ color: "#eef3f4", roughness: 0.05, transmission: 0.6, transparent: true, opacity: 0.5 })), 0.14);
     for (const [dx, h_, rr] of [[-14, 9, 4], [-4, 9, 4], [10, 5, 2]]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(rr * M, rr * 0.85 * M, h_ * M, 18), tumbler);
       c.position.set(-((x0 + x1) / 2 + dx) * M, (B.inner_h - 10) * M, (t + h_ / 2) * M); c.rotation.x = Math.PI / 2; onTop.add(c); }   // on its inside face: the top, once it's down
     const stays = new THREE.Group(); g.add(stays);
@@ -578,7 +597,7 @@ function ibox(grp, x, y, z, w, h, d, mat, cast = true) {
 }
 function buildIdeas() {
   const I = R.IDEAS, oak = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
-  const glassM = reg(new THREE.MeshPhysicalMaterial({ color: "#dfeef0", roughness: 0.04, transparent: true, opacity: 0.22, depthWrite: false }));
+  const glassM = clearGlass(reg(new THREE.MeshPhysicalMaterial({ color: "#dfeef0", roughness: 0.04, transparent: true, opacity: 0.22, depthWrite: false })));
   const steel = reg(new THREE.MeshStandardMaterial({ color: "#9a9ea3", metalness: 0.8, roughness: 0.35 }));
   const potM = reg(new THREE.MeshStandardMaterial({ color: "#e4ddcf", roughness: 0.7 })), potT = reg(new THREE.MeshStandardMaterial({ color: "#b5643f", roughness: 0.75 }));
   const r = rnd(41);

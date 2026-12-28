@@ -173,3 +173,7 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.55** (27 Dec 2026): Kitchen tiles run to the window wall; wall pieces of one plane are one, so no thin lines
 - **V6.56** (27 Dec 2026): White doors, skirting and rails, tufted and plaited rugs, a drawing to each chalkboard door, even sloped ceilings
 - **V6.57** (27 Dec 2026): The bathroom's tiles run to the door wall behind the bath and the sink
+- **V6.58** (28 Dec 2026): the landing and stairs carpet, with the restored pine as a choice
+- **V6.59** (28 Dec 2026): The bathroom's tiles read as one tile, and the stair wall is one shade from the living room to the top
+- **V6.60** (28 Dec 2026): Every mirror shows its own room, sharp and the right way round
+- **V6.61** (28 Dec 2026): Clear glass: the windows, the display case and the drinking glasses show what's behind them

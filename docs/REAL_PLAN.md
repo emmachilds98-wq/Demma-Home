@@ -537,7 +537,7 @@ stops at the fridge run's end and by the pipes' corner with a raw edge; the hall
 | N603 | **Paint splits.** Where one wall shows two shades or a line across it (a wall built of pieces, a corner where two rooms' paints meet) the paint is one colour to the corner; walls stay paintable per wall | `20_4_house_build.js`, `model.py` | | Done V6.55: same-plane wall pieces merged (kitchen door-side wall, hall, others) |
 | N604 | **Bathroom tiles to every wall edge.** Emma, 27 Dec: "bathroom tile also still not all the way up to the wall": the short wall left of the vanity (where the sink wall's tiles stop) is tiled to the corner, and no tile run stops short of a corner, the door frame or the ceiling | `survey_data.py` (BATH), `model.py` | Her photos | Done: the bath wall's and the sink wall's tiles run to the door wall (they stopped 63 and 43 short) |
 | N605 | **The bathroom's wall stops at bedroom 2's door frame.** Emma, 18 and 27 Dec: it still sticks out over the doorway; find why PRs 578 to 583 left it, line the wall up with the frame so the whole doorway is clear, the bathroom inside (tiles, vanity, radiator) still fits | `model.py`, `survey_data.py` | | Looked 27 Dec: the pier (x 282.7 to 290.2) and the two door casings meet edge to edge, nothing enters bedroom 2's doorway; waiting on Emma's view or screenshot before moving the pier. Open |
-| N606 | **The stair wall's line.** Emma, 27 Dec: the line on the stairs up from the living room where the paint changes shade; one colour all the way up. Find what draws it (the unbaked stairpaint against a baked wall, or two pieces lit differently), look with and without the bake | `20_4_house_build.js`, `model.py` | | Looked 27 Dec: no split in the geometry or the paint (one `stairpaint` surface, same colour); the shade step is the unbaked stair wall against the baked living-room wall, so it needs the bake change in PR 499 (render thread), not a wall change. Open until that lands |
+| N606 | **The stair wall's line.** Emma, 27 Dec: the line on the stairs up from the living room where the paint changes shade; one colour all the way up. Find what draws it (the unbaked stairpaint against a baked wall, or two pieces lit differently), look with and without the bake | `20_4_house_build.js`, `model.py` | | Looked 27 Dec: no split in the geometry or the paint (one `stairpaint` surface, same colour); the shade step is the unbaked stair wall against the baked living-room wall, so it needs the bake change in PR 499 (render thread), not a wall change. Open until that lands Done as N611 |
 
 N600 scan, 27 Dec: every wall and ceiling painted a strong colour through the real path (`R3D.setFinishes`), each room looked at, the living
 room from inside too. Every house room's walls, ceilings, slopes and the vent's boxing follow their room's paint edge to edge; no wall shows two
@@ -581,9 +581,36 @@ joins and tile ends, the kitchen's plinth and larder, load time, the bathroom's 
 | N588 | **White doors, linings, skirting and rails read grey-brown.** Biggest on the landing, the halls and bedroom 1: the paint takes the warm bounce's tint and its grain shines in streaks. A satin white, the same in every room; a colour picked for a door stays as picked. Materials only | `20_1_house_materials.js`, `09_house_views.js`, `MATS` | N587 | Done |
 | N589 | **The rugs in bedrooms 1 and 2.** Flat colour with a border: bedroom 2's gets rows of tufts, bedroom 1's a plaited jute. Drawn in the page, nothing to download | `20_1_house_materials.js` | | Done |
 | N597 | **Sloped ceilings and boxed-in vents darker than the ceiling beside them** (bedroom 2, the office; from the wall joins thread). Only without the baked light (a laptop's own chip, or a test browser): with it they already match. The room's fill stands in for the missing bounce there, a little shade kept | `20_1_house_materials.js` | | Done |
+| N598 | **The bathroom's tiles as one tile.** The box end by the vanity and the tiles under the window read brown beside the pale bath wall: the tiles' material was left out of the baked light the painted walls get. Bake them, and let the shaded faces follow the room's mean tile light. No light added or changed, no other room touched | `bake.py` (`SHELL`), `20_4_house_build.js` (`bakeFlat`, `bakePaint`) | N597 | Done |
+| N611 | **The stair wall one shade from the living room to the top** (Emma, 27 Dec: "the line on the stairs going up from the living room where paint changes shade"; N606). Not the bake: on a computer's graphics card the wall's upper part took only the house's lights (N303), the room's own wall under it the living room's as well. It now takes both; its thin rim, a dark hairline at the join, isn't drawn. Still painted from the living room. Replaces PR 499's part for this wall | `01_renderer.js` (`ownLights`), `20_4_house_build.js` (`thinEdges`), `model.py` (`stair_wall`) | N550 | Done |
 | N596 | **The chalkboard doors.** The doodles repeat like wallpaper and the paint is flecked with white: one drawing a door, wiped chalk dust instead of flecks (no words) | `20_1_house_materials.js` | | Done |
 
 27 Dec, eye-height pass (V6.52): kitchen splashback fixed (N602). Not faults: the hall's pale rectangle over the stair door is the vent grille
-(`grille`). The slopes and vent boxing: done (N597). Open, for the
-render thread: the tile on the bathroom's shaded faces reads brown beside the lit pale tile (next, its own PR). Open (N603): thin vertical lines on the kitchen's door-side wall at
+(`grille`). The slopes and vent boxing: done (N597). The bathroom's brown
+tiles: done (N598). Open (N603): thin vertical lines on the kitchen's door-side wall at
 the wall pieces' joins (edge shade at a piece's end); cause not yet fixed.
+
+## 92. Landing and stairs carpet, with the restored pine as a choice (27 Dec 2026)
+Emma, 27 Dec, with a photo of the upstairs landing carpet (looped pile, mixed light and dark warm grey, diagonal ribs): "this carpet is on the
+upstairs hallway landing area above the living room and the downward stairs to the kitchen, give both options to have the same restored wood
+as the entrance hallway too"; "an option of the downward stairs matching the upwards stairs"; "same for going upstairs too". Layouts and
+furniture stay; only the floor and tread finish changes, each stays customisable. The new carpet has its own name (`carpet_loop`), drawn in
+code (no photo budget); the bedrooms' `carpet_grey` is untouched.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N620 | **The looped carpet.** `carpet_loop`: a drawn, tiling texture (map, normal, roughness) in her photo's colours; the landing and top landing take it as the plan's floor; it and the restored pine (`pine_old`) are choices on every floor card | `build_textures.py`, `textures.json`, `model.py` (MATS), `plan_finishes.json`, `23_finish.js`, `16_cards.js`, `storage_ideas.py` | Her photo | Built, PR open (not yet seen in the browser) |
+| N621 | **Stairs down to the kitchen.** The flight's treads and risers take a choice: the looped carpet (the default, 28 Dec), grey carpet, restored pine, or the same as the stairs up (oak) | `model.py` (`stairs()`), `23_finish.js` (slot 136 on the landing's card) | | Built, PR open (not yet seen in the browser) |
+| N622 | **Stairs up from the living room.** The same choices for the flight's treads: oak (as now), the looped carpet, grey carpet, restored pine | `04_living_shell.js`, `23_finish.js` (slot 135) | | Built, PR open (not yet seen in the browser) |
+
+## 84. Mirrors, glass and the next materials (28 Dec 2026)
+Emma, 27 Dec: "further work on shaders, textures and view of mirrors and through windows and display cases". One PR a topic, looked at on her
+saved version once it's the base (N608). No shapes, no new lights, the light as it is; draws, first-load size and frame time within
+`tools/perf_budget.json` on phone and PC. The outside keeps no time of day.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N630 | **Mirrors.** Only the hall's and the bathroom's drew their room, blurred round one point (a flat grey from most places); the rest showed a painted sheen. Every mirror (the WC's, the landing's, the living room's, a cabinet's mirror back, a piece added in Edit room) shows its own room, sharp and the right way round as you walk past: the room drawn once round the glass a face a still frame, again when the room or the light changes; no second draw of the house a frame | `09_house_views.js` (`mirrorStep`, `mirrorFind`), `07_suggestions_ideas.js` (`mirGlass`) | | Done |
+| N631 | **Through the windows.** The house's clear panes were a pale see-through paint that greyed the view (brown by evening): now next to nothing square on, faint reflections over the view, more at a slant. The living room's window and the frosted panes as they were | `03_materials.js` (`clearGlass`), `20_4_house_build.js` | | Done |
+| N632 | **Display cases.** The living room's glass case had a milky veil over its shelves: the same clear glass, so the things on them show in their own colours. The bar's drinking glasses too (they read white) | `07_suggestions_ideas.js`, `05_dining_cabinet.js` | N631 | Done |
+| N633 | **The next weakest surfaces**, picked in the rooms after the three above: materials only | `20_1_house_materials.js` | N630-N632 | Open |

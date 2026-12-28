@@ -48,7 +48,8 @@ const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone wi
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
 gl.shadowMap.autoUpdate = false;          // shadows don't move with the camera, so they're redrawn only when the room changes
-const reshadow = () => { gl.shadowMap.needsUpdate = true; };
+const CHG = { n: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
+const reshadow = () => { gl.shadowMap.needsUpdate = true; CHG.n++; };
 /* the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
    switch builds no shaders; a light in a hideable group moves to the always-shown lightRig. still() (LIVE false) draws as it always did */
 const lightRig = new THREE.Group(); lightRig.name = "lightRig";
@@ -79,6 +80,9 @@ const OWNL = { chunk: null };
 const ownCount = () => { let p = 0, r = 0; for (const l of ROOMLIGHTS) if (l.visible) p++; for (const l of WINLIGHTS) if (l.visible) r++; return p + "," + r; };
 function ownLights(m) {
   if (!WHOLE || !m || m.userData.ownL || !m.isMeshStandardMaterial) return;
+  /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
+     lights it was a shade darker from the line where the room's wall stops */
+  if (m.userData.hk === "stairpaint") return;
   m.userData.ownL = true; const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   if (!OWNL.chunk) OWNL.chunk = THREE.ShaderChunk.lights_fragment_begin;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); const [p, a] = ownCount().split(",").map(Number);
