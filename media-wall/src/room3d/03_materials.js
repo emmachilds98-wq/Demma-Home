@@ -7,6 +7,16 @@ const CLIP = [new THREE.Plane(new THREE.Vector3(0, 0, 1), 1e3), new THREE.Plane(
 const clipMat = m => { m.clippingPlanes = CLIP; m.clipIntersection = true; m.clipShadows = true; return m; };
 const glassLive = m => { if (m.transmission > 0) { m.userData.trans = m.transmission; m.transmission = 0; } return m; };   // no live transmission (it draws the room twice a frame); still() puts it back for saved pictures
 const reg = m => (MATS.push(clipMat(glassLive(grassy(m)))), m);
+/* N631, N632: clear glass as glass: next to nothing seen square on, its reflections and glints added over what's behind, more of a
+   mirror at a slant. As a pale see-through paint it laid a milky veil over the shelves behind it */
+function clearGlass(m, base = 0.05) {   // base: how much of it shows square on (a drinking glass more than a pane)
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `{ float gf = pow(1.0 - saturate(abs(dot(normal, normalize(vViewPosition)))), 5.0), ga = ${base.toFixed(2)} + 0.3 * gf;
+    outgoingLight = totalDiffuse * 0.25 + min(totalSpecular, vec3(1.0)) / ga; diffuseColor.a = ga; }
+  #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => key.call(m) + "|clear" + base; m.depthWrite = false; return m;
+}
 /* N259: a dropped piece's materials let go two frames on (its rebuild holds the shaders by then): those nothing in the scene uses leave MATS and the GPU */
 function retire(mats) {
   if (mats.size) requestAnimationFrame(() => requestAnimationFrame(() => {
