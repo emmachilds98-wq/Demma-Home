@@ -261,14 +261,15 @@ class Out:
         stretched sx along x and sz along z (oval)."""
         self.lathes.append(dict(m=m, c=[round(cx, 1), round(y0, 1), round(cz, 1)], p=[[round(r, 2), round(h, 2)] for r, h in prof], s=[round(sx, 3), round(sz, 3)], t=self._t()))
 
-    def loft(self, m, rings):
+    def loft(self, m, rings, square=False):
         """N674: a moulded shape (a bath, a basin, a pan): rings of as many points each [(x, y, z)], skinned one to the next and shaded
         smooth. The rings run as a turned shape's profile does (up the outside, over the rim, down the inside), each ring anticlockwise
-        in x, z. Kept among the turned shapes: its box as their radius 1 and stretch, its rings from its middle (g)."""
+        in x, z. Kept among the turned shapes: its box as their radius 1 and stretch, its rings from its middle (g).
+        square: it stands on the floor as a box does (sq: its shade there)."""
         P = [p for r in rings for p in r]; lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
         cx, y0, cz = round((lo[0] + hi[0]) / 2, 1), round(lo[1], 1), round((lo[2] + hi[2]) / 2, 1)
         self.lathes.append(dict(m=m, c=[cx, y0, cz], p=[[1, 0], [1, round(hi[1] - y0, 2)]], s=[round((hi[0] - lo[0]) / 2, 3), round((hi[2] - lo[2]) / 2, 3)],
-                                g=[[round(v, 1) for x, y, z in r for v in (x - cx, y - y0, z - cz)] for r in rings], t=self._t()))
+                                g=[[round(v, 1) for x, y, z in r for v in (x - cx, y - y0, z - cz)] for r in rings], t=self._t(), **(dict(sq=1) if square else {})))
 
     def part(self, name, pivot, axis, angle, t0=0, label=None):
         """v68: a piece that moves in the viewer (the ottoman's lid): its own boxes, turning `angle` degrees about `axis` through `pivot`.
@@ -3315,7 +3316,7 @@ def bathroom(o):
         return rring(bx0 + 7.5 + i, bx1 - 7 - i, y + yy, bz0 + a, bz1 - b_, [(r, r * 1.25)] * 2 + [(r * 0.8, r * 0.8)] * 2, 7)
     o.loft("sanitary", [br(0), br(h_ - 4), br(h_ - 4, 0.9), br(h_ - 1, 0.9, 1.6), br(h_ - 0.3, 0.6, 1.8), br(h_, 0, 2.4),
                         hollow(h_, 0, 9, 9, 25), hollow(h_ - 0.4, 0.8, 9.8, 9.8, 25), hollow(h_ - 2, 1.5, 11, 10.6, 25), hollow(h_ - 18, 3.4, 17, 12.6, 24),
-                        hollow(h_ - 32, 5, 24, 14.6, 23), hollow(h_ - 38, 6.6, 28, 17, 22), hollow(h_ - 41, 9.5, 33, 21, 19), hollow(h_ - 42.2, 14, 40, 28, 14), hollow(h_ - 42.6, 22, 54, 44, 5)])
+                        hollow(h_ - 32, 5, 24, 14.6, 23), hollow(h_ - 38, 6.6, 28, 17, 22), hollow(h_ - 41, 9.5, 33, 21, 19), hollow(h_ - 42.2, 14, 40, 28, 14), hollow(h_ - 42.6, 22, 54, 44, 5)], square=True)
     o.box("bpanel", bx1, y + 0.5, bz0 + 0.5, bx1 + 0.6, y + h_ - 4.2, bz1 - 0.5)   # N225: the panel along its open side, its own (hers to change)
     o.lathe("bfit", (bx0 + bx1) / 2, y + h_ - 42.6, bz1 - 46, [(3.4, 0), (3.4, 1.4), (3, 1.9), (0, 2)])   # the black plug, at the shower's end (the photo)
     ry = y + B["rail_y"]; rx = bx1 - 1                              # the rail: one flat bar from the wall, round the bath's open side and back to the wall (the photo)
@@ -3789,7 +3790,7 @@ def piece_shade(o, floor):
                 add(t, *b)
     for L in o.lathes:
         (cx, y0, cz), r, h = L["c"], max(q[0] for q in L["p"]), max(q[1] for q in L["p"])
-        add(L["t"], cx - r * L["s"][0], y0, cz - r * L["s"][1], cx + r * L["s"][0], y0 + h, cz + r * L["s"][1], False)
+        add(L["t"], cx - r * L["s"][0], y0, cz - r * L["s"][1], cx + r * L["s"][0], y0 + h, cz + r * L["s"][1], bool(L.get("sq")))
     for P in o.prisms:
         us, vs = [q[0] for q in P["pts"]], [q[1] for q in P["pts"]]
         if P["axis"] == "y":
@@ -4681,7 +4682,7 @@ def build():
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
     "brick": ("#9a4b36", 0.92), "party": ("#9a4b36", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
     "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#f5f5f2", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#e2e2de", 0.5),
-    "tile": ("#58463c", 0.9), "ridge": ("#4f3f36", 0.9), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
+    "tile": ("#42352e", 0.9), "ridge": ("#40342d", 0.9), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),

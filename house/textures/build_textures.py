@@ -7,7 +7,7 @@ from PIL import Image, ImageEnhance
 HERE = pathlib.Path(__file__).resolve().parent
 # key in the viewer: (Poly Haven asset, its real size in m, saturation, brightness, warmth)
 SET = {"brick": ("red_brick_03", 1.05, 1.3, 1.22, 1.12),           # the front photo: orange-red stretchers, light mortar (V2.75: 14 courses a tile, 7.5 each as real ones)
-       "tile": ("roof_09", 2.4, 0.75, 0.63, 1.07),                   # the brown interlocking concrete tiles (2.4: each about 30 across as real ones; N671: the dark matt brown of the client's street picture)
+       "tile": ("roof_09", 2.4, 0.75, 0.48, 1.06),                   # the brown interlocking concrete tiles (2.4: each about 30 across as real ones; N671: the dark matt brown of the client's street picture)
        "concrete": ("brushed_concrete", 2.5, 0.6, 1.25, 1.0),       # the drive
        "road": ("asphalt_02", 3.0, 0.8, 1.0, 1.0),
        "paving": ("rectangular_paving", 2.0, 0.6, 1.15, 1.0),       # the pavement
