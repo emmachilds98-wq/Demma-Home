@@ -191,3 +191,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.73** (28 Dec 2026): the fridge, washer and dishwasher doors open
 - **V6.74** (28 Dec 2026): the boiler cupboard's door at the front, chalkboard edge to edge
 - **V6.75** (28 Dec 2026): Cat cupboard: the way in central and at floor level, three cat designs (stair, tree and ledges, cosy dens)
+- **V6.76** (28 Dec 2026): gardens round 2: back gate, front as in her picture; windows show the outside by evening, clear bathroom and WC glass
