@@ -1502,11 +1502,11 @@ def kitchen(o):
     # the wall units, 30 deep, gloss doors with handles near the bottom
     o.item("kitchen.wall_units", "The wall cupboards", "kitchen", src="client (counted) + E", data=("KITCHEN", "wall_units"), measure=False)
     for a, b, n in K["wall_units"]["east"]:                         # each run's doors as the client counts them
-        cab_hollow("+x", 0, 28.2, a, b, Y(145), Y(215), "kunit"); o.box("kunit", 0, Y(215), a, 32, Y(220), b)
+        cab_hollow("+x", 0, 28.2, a, b, Y(145), Y(215), "gloss"); o.box("kunit", 0, Y(215), a, 32, Y(220), b)
         for i in range(n):                                          # N198: each door its own, 1.8 thick, a 3 mm gap round it; N656: on its hinge (tap it)
             cab_door("+x", 0, 28.2, a + (b - a) * i / n + 0.15, a + (b - a) * (i + 1) / n - 0.15, Y(145.3), Y(214.7), Y(152), "kunit", 0.0, "The wall cupboard door")
     for a, b, n in K["wall_units"]["south"]:
-        cab_hollow("-z", a, b, 36.2 - 28.2, 36.2, Y(145), Y(215), "kunit"); o.box("kunit", a, Y(215), 36.2 - 32, b, Y(220), 36.2)
+        cab_hollow("-z", a, b, 36.2 - 28.2, 36.2, Y(145), Y(215), "gloss"); o.box("kunit", a, Y(215), 36.2 - 32, b, Y(220), 36.2)
         for i in range(n):
             cab_door("-z", a + (b - a) * i / n + 0.15, a + (b - a) * (i + 1) / n - 0.15, 36.2 - 28.2, 36.2, Y(145.3), Y(214.7), Y(152), "kunit", 0.0, "The wall cupboard door")
     p_ = K["pipes"]                                                  # the pipes up the back corner, in the cupboards' 5 cm
