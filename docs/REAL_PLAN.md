@@ -621,7 +621,7 @@ Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, tria
 
 | Row | What | Owns | PR | Status |
 |---|---|---|---|---|
-| N640 | **Bedroom 2's paint overlap.** The strips where the slope meets the window wall (her picture); find the overlapping pieces, then scan every sloped room's window wall and reveals | `model.py` | | Open |
-| N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Open |
-| N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Open |
-| N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Open |
+| N640 | **Bedroom 2's paint overlap.** The strips where the slope meets the window wall (her picture); find the overlapping pieces, then scan every sloped room's window wall and reveals | `model.py` | | Done (V6.64): the cheek plaster no longer shares the slope underside's plane |
+| N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Handed to the textures thread: the dark wedge under the window is the baked light and shade (diagonal sun shadow), not a paint box; no paint piece overlaps there |
+| N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Done: open pleats were 8.3 deep against 4 cm of clearance; now 20% deeper at most (3.8), so none at any position |
+| N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Done: every switch now 123 up, above the shaker panelling rail (120) |
