@@ -295,7 +295,16 @@ function buildHouse() {
           return s; }
         return g; };
       for (const P of F.prisms) { const r = lid(P.t); add(r ? lgOf(r) : cur, P.m, prismGeo(P)); }   // N349: a light's profiles in its group too (the Annuschka's bar hid with it)
-      for (const L of F.lathes || []) { const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
+      /* N674: a moulded shape (model.py `loft`): its rings skinned one to the next, smooth; q: quarter turns since it was moved in Measure */
+      const loftGeo = L => { const n = L.g[0].length / 3, q = L.q || 0, w = [0, 1].map(k => Math.max(...L.g.flatMap(r => r.filter((_, i) => i % 3 === k * 2).map(Math.abs)))), pos = [], idx = [];
+        const [w0, w1] = q % 2 ? [w[1], w[0]] : w, skip = LOWD && n > 60 ? 2 : 1;
+        for (const r of L.g) for (let i = 0; i < n; i += skip) { let x = r[i * 3], z = r[i * 3 + 2]; for (let k = 0; k < q; k++) [x, z] = [-z, x];
+          pos.push(-x / w0 * L.s[0] * M, r[i * 3 + 1] * M, z / w1 * L.s[1] * M); }
+        const N = Math.ceil(n / skip); for (let j = 0; j + 1 < L.g.length; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N; idx.push(a, b, a + N, b, b + N, a + N); }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); return g; };
+      for (const L of F.lathes || []) { if (L.g) { const g = loftGeo(L), c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); add(cur, L.m, g); continue; }
+        const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
         g.scale(L.s[0], 1, L.s[1]); const c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); const r = lid(L.t); add(r ? lgOf(r) : cur, L.m, g); }
       for (const [g, o] of acc) for (const [mk, geos] of Object.entries(o)) { const me = put(g, geos, mat3(mk)); if (me && g === cur) me.userData.fm = fk; }
       { const ps = pieceShade(F, m3.shade_piece || (m3.shade_piece = pieceShadeMat())); if (ps) { ps.userData.fm = fk; cur.add(ps); } }   // R2
