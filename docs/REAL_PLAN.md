@@ -626,6 +626,13 @@ Emma, 28 Dec (rows N650 to N655; numbers N640 to N643 are the wall-joins thread'
 | N653 | **The WC's radiator out.** Gone from the downstairs WC (item, Measure row, any saved edit); the shelf and basin stay | `model.py` (`radiators`), `survey_data.py` (`RADIATORS`), `measure.py` | | Done |
 | N654 | **The rest, found by going through every door.** Each door and cupboard door in the house listed with whether it opens (the kitchen's empty frame is her photo's: left). Built-in cupboard doors (the master's wardrobes, the kitchen's units): only if they open within the draws budget; else listed here for her to choose | `REAL_PLAN.md`, then the pieces | N650 to N652 | Open |
 | N655 | **Toilet signs on the bathroom door (round heads, a flared dress, one thin line round each shape).** Emma, 28 Dec: the markers on her bathroom door, a woman over a man, "just black outline metal, no middle": black outlines, open middles, centred in the upper door on the landing face, swinging with the door | `model.py` (`door_leaves`) | | Done |
+## 96. The kitchen's cupboard doors open (28 Dec 2026)
+Emma, 28 Dec: "any other unopening doors". Split from section 95 (PR 606, the room, back, garage and boiler cupboard doors). Each cupboard door is a hinged part like the room doors (a tap opens it, tap only, not kept), its unit hollow with a plain inside (sides, back, floor, a shelf) so an open door shows a cupboard, not a block. Shut, a door adds no draws beyond the house's own join; measured in the kitchen view: 171 draws shut and 171 with all 14 open.
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N656 | **The kitchen's base and wall cupboard doors.** The five door-and-drawer base units' doors and the eight wall cupboards' doors (14 parts), the inside of each unit built (the sink unit's without a shelf). Fridge, washer, dishwasher and the drawers stay fixed | `model.py` (`kitchen`: `cab_door`, `cab_hollow`), `14_views_walk.js` (`shutDoor`) | | Built, PR open |
+| N657 | **The master's wardrobes.** The plan's wardrobes are frames with no doors (her words), so nothing to open; bedroom 1's Designs option "White doors on the wardrobes" (two hinged doors a frame) is still fixed: make those open too | `model.py` (`bed1_options`) | N656 | Open |
 
 ## 93. Paint glitches, stair curtain, front door switch (28 Dec 2026)
 
