@@ -297,8 +297,8 @@ function buildBeside() {
   if (B.mirror) {
     const m = B.mirror, g = new THREE.Group(); g.name = "mirror"; BES.mirror = g; beside.add(g);
     bx(g, W - m.t, m.y0, zc - m.w / 2, m.t, m.h, m.w, K.dark);
-    // the glass: no live reflection (it would draw the room twice), a soft daylight sheen with two diagonal highlights reads as a mirror
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry((m.w - 4) * M, (m.h - 4) * M), mat({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 }));
+    // the glass: its room's reflection (07 mirGlass), a soft daylight sheen until that's drawn
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry((m.w - 4) * M, (m.h - 4) * M), mirGlass(mat({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.12, metalness: 0.25 })));
     glass.rotation.y = Math.PI / 2; glass.position.copy(v3(W - m.t - 0.05, m.y0 + m.h / 2, zc)); g.add(glass);
   }
   // the low oak shelf: the chair box's width, table height, open to the room: plates face-out, bowls, glasses, a few bottles
@@ -350,7 +350,7 @@ function buildBeside() {
     bx(g, x0 + b.door + 0.4, b.mid, z1 + t, d - b.door - 0.4 - b.back, t, w - 2 * t, K.oakIn);                // the shelf inside
     bx(g, W - b.back, b.plinth, z1 + t, b.back, ct - b.plinth, w - 2 * t, K.oakIn);                            // the back
     bx(g, W - b.front, ct, z1, b.front, b.top_t, w, K.oak);                                                    // the oak counter
-    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 1) * M, (b.shelf2[0] - b.counter) * M), mat({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 }));
+    const mir = new THREE.Mesh(new THREE.PlaneGeometry((w - 1) * M, (b.shelf2[0] - b.counter) * M), mirGlass(mat({ color: "#ffffff", map: MIRROR_SHEEN, roughness: 0.1, metalness: 0.3 })));
     mir.rotation.y = Math.PI / 2; mir.position.copy(v3(W - b.mirror - 0.05, (b.counter + b.shelf2[0]) / 2, (z0 + z1) / 2)); g.add(mir);   // the acrylic mirror back
     // over the counter, an IKEA ENHET wall frame (40 × 15 × 75, steel, two shelves) from 112: glasses and bottles stand on it
     const [ew, ed, eh] = R.ENHET, ey = b.enhet_y0, ez0 = (z0 + z1) / 2 - ew / 2, steelE = mat({ color: "#3a3b3d", roughness: 0.45, metalness: 0.5 });
