@@ -106,7 +106,48 @@ function buildHouse() {
           lo.add(fkey("z", z0, x0, x1, y0, y1)); hi.add(fkey("z", z1, x0, x1, y0, y1)); } }
       return new Set([...lo].filter(k => hi.has(k))); };
     let SHARED = new Set();
-    const houseBox = (mk, x0, y0, z0, x1, y1, z1) => {
+    /* N692: two pieces of one wall that meet left a pale dashed line. One piece's lit end touches the seam and shows through it by a
+       hair, so an end that lies against its neighbour (one material, no piece of furniture: wall on wall, ceiling on ceiling) is cut
+       away there; and an edge takes in every corner that lies on it, so both sides are drawn through the same points.
+       seamsOf(floor): the corners by the line they're on (L), the faces by their plane (C); splitBox: a box drawn so */
+    let SEAMS = null;
+    const lineKey = (ax, p, q) => ax + Math.round(p * 1000) + "|" + Math.round(q * 1000), planeKey = (mk, a, p, up) => mk + a + up + "|" + Math.round(p * 1000);
+    const seamsOf = F => { const L = new Map(), C = new Map(), at = (k, v) => { (L.get(k) || L.set(k, new Set()).get(k)).add(v); };
+      for (const [mk, list] of Object.entries(F.boxes)) { if (ROUND[mk] || mk.startsWith("cloth") || mk === "glass" || mk === "contact") continue; const bt = (F.bt || {})[mk] || [];
+        list.forEach((q, i) => { if (Math.max(q[3] - q[0], q[4] - q[1], q[5] - q[2]) < 10) return;
+          for (const x of [q[0], q[3]]) for (const y of [q[1], q[4]]) for (const z of [q[2], q[5]]) { at(lineKey("x", y, z), x); at(lineKey("y", x, z), y); at(lineKey("z", x, y), z); }
+          if (!(bt[i] >= 0)) for (const a of [0, 1, 2]) for (const up of [0, 1]) { const [m, n] = [0, 1, 2].filter(k => k !== a), k = planeKey(mk, a, q[a + 3 * up], up);
+            (C.get(k) || C.set(k, []).get(k)).push([q[m], q[n], q[m + 3], q[n + 3]]); } }); }
+      return { L, C }; };
+    const lessRect = (R, c) => {   // what's left of the rectangles R once c is cut out
+      const out = []; for (const [a, b, d, e] of R) { const x0 = Math.max(a, c[0]), y0 = Math.max(b, c[1]), x1 = Math.min(d, c[2]), y1 = Math.min(e, c[3]);
+        if (x1 - x0 < 0.02 || y1 - y0 < 0.02) { out.push([a, b, d, e]); continue; }
+        for (const r of [[a, b, x0, e], [x1, b, d, e], [x0, b, x1, y0], [x0, y1, x1, e]]) if (r[2] - r[0] > 0.02 && r[3] - r[1] > 0.02) out.push(r); }
+      return out; };
+    const splitBox = (b, mk, lo, hi, plain) => { const I = b.index.array, P = b.attributes.position, N = b.attributes.normal, U = b.attributes.uv, AX = "xyz";
+      const pos = [], nor = [], uv = [], idx = []; let any = false;
+      const c3 = i => [0, 1, 2].map(a => { const v = a ? P.array[i * 3 + a] : -P.array[i * 3]; return Math.abs(v - lo[a] * M) < Math.abs(v - hi[a] * M) ? lo[a] : hi[a]; });
+      for (let t = 0; t < I.length; t += 6) { const q = [I[t], I[t + 1], I[t + 4], I[t + 5]], K = q.map(c3);   // BoxGeometry's face: a, b, d · b, c, d
+        const f = [0, 1, 2].find(k => K.every(p => p[k] === K[0][k])), [m, n] = [0, 1, 2].filter(k => k !== f), up = K[0][f] === hi[f] ? 1 : 0;
+        let R = [[lo[m], lo[n], hi[m], hi[n]]];
+        if (plain) for (const c of SEAMS.C.get(planeKey(mk, f, K[0][f], 1 - up)) || []) R = lessRect(R, c);
+        if (R.length !== 1 || R[0].join() !== [lo[m], lo[n], hi[m], hi[n]].join()) any = true;
+        const uvAt = (p, S) => { const i = 0, d = [1, 3].map(j => { const a = K[j][m] !== K[i][m] ? m : n; return (p[a] - K[i][a]) / (K[j][a] - K[i][a]); });
+          return S(q[0]) + (S(q[1]) - S(q[0])) * d[0] + (S(q[3]) - S(q[0])) * d[1]; };
+        for (const r of R) { const o = pos.length / 3, ring = [], cor = K.map(p => { const c = p.slice(); c[m] = p[m] === lo[m] ? r[0] : r[2]; c[n] = p[n] === lo[n] ? r[1] : r[3]; return c; });
+          const put1 = p => { pos.push(-p[0] * M, p[1] * M, p[2] * M); nor.push(N.getX(q[0]), N.getY(q[0]), N.getZ(q[0])); uv.push(uvAt(p, i => U.getX(i)), uvAt(p, i => U.getY(i))); };
+          for (let e = 0; e < 4; e++) { const p = cor[e], w = cor[(e + 1) % 4], a = p[m] !== w[m] ? m : n, [g, h] = [0, 1, 2].filter(k => k !== a); ring.push(p);
+            const on = [...(SEAMS.L.get(lineKey(AX[a], p[g], p[h])) || [])].filter(v => v > Math.min(p[a], w[a]) + 0.01 && v < Math.max(p[a], w[a]) - 0.01);
+            if (on.length) any = true;
+            for (const v of on.sort((x, y) => (w[a] - p[a]) * (x - y))) { const c = p.slice(); c[a] = v; ring.push(c); } }
+          ring.forEach(put1);
+          if (ring.length === 4) { idx.push(o, o + 1, o + 3, o + 1, o + 2, o + 3); continue; }
+          put1(cor[0].map((v, k) => (v + cor[2][k]) / 2));   // more points along its edges: a fan from its middle
+          for (let e = 0; e < ring.length; e++) idx.push(o + ring.length, o + e, o + (e + 1) % ring.length); } }
+      if (!any) return b;
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); b.dispose(); return g; };
+    const houseBox = (mk, x0, y0, z0, x1, y1, z1, plain) => {
       const w = x1 - x0, h = y1 - y0, d = z1 - z0, r = SMALL && !GOOD_PHONE ? 0 : ROUND[mk] ?? (mk.startsWith("cloth") ? 1.5 : 0), c = v3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
       if (!r) {   // from its exact corners, so two pieces that meet share their edge to the bit (a centre ± half missed by a hair: hairline cracks on the walls)
         const b = new THREE.BoxGeometry(1, 1, 1), P = b.attributes.position;
@@ -117,7 +158,7 @@ function buildHouse() {
           if (keys.some(k => SHARED.has(k))) { const I = b.index.array, keep = [];
             b.groups.forEach((gp, f) => { if (!SHARED.has(keys[f])) for (let j = gp.start; j < gp.start + gp.count; j++) keep.push(I[j]); });
             b.setIndex(keep); b.clearGroups(); } }
-        return b; }
+        return SEAMS && mk !== "glass" && mk !== "contact" && Math.max(w, h, d) > 10 && Math.min(w, h, d) > 0 ? splitBox(b, mk, [x0, y0, z0], [x1, y1, z1], plain) : b; }
       if (CLOTH[mk] && !LOWD) return clothBox(mk, x0, y0, z0, x1, y1, z1, r);
       /* N27: the rounding as fine as it shows: under 0.8 cm one bevel an edge (bevelBox, 44 triangles), under 2 cm two steps (108);
          the big curves as they were */
@@ -235,16 +276,17 @@ function buildHouse() {
       if (cur) { for (const c of [...cur.children]) { if (c.userData.hlabel) continue; cur.remove(c); c.traverse(o => o.geometry && o.geometry.dispose()); } }
       else { cur = HFLOOR[fk] = new THREE.Group(); houseG.add(cur); }
       const fresh = !cur.userData.built; cur.userData.built = true;
-      SHARED = sharedFaces(F); const covers = bedCovers(F.boxes);
+      SHARED = sharedFaces(F); SEAMS = seamsOf(F); const covers = bedCovers(F.boxes);
       /* V2.15 (FINISHES F5): each room's ceiling light (its item "light.<room>") its own group, so a fitting chosen in the tray can stand in for it */
       const tg = F.tags || [], lid = t => (t != null && t >= 0 && typeof tg[t] === "string" && tg[t].startsWith("light.")) ? tg[t].slice(6) : null, LG = {};
       const lgOf = r => LG[r] || (LG[r] = (() => { const g = new THREE.Group(); g.userData.finLight = r; cur.add(g); FIN_PEND[r] = g; return g; })());
       /* N37: one draw a material for each group: a floor's boxes, profiles and turned shapes of one material were two or three */
       const acc = new Map(), add = (g, mk, q) => { let o = acc.get(g); if (!o) acc.set(g, o = {}); (o[mk] = o[mk] || []).push(q); };
       for (const [mk, list] of Object.entries(F.boxes)) { const bt = (F.bt || {})[mk] || [];
-        list.forEach((q, i) => { if (covers.skip.has(q)) return; const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1)); }); }
+        list.forEach((q, i) => { if (covers.skip.has(q)) return;
+          const [x0, y0, z0, x1, y1, z1] = q, r = lid(bt[i]); add(r ? lgOf(r) : cur, mk, houseBox(mk, x0, y0, z0, x1, y1, z1, !(bt[i] >= 0))); }); }
       for (const [mk, q] of covers.geos) add(cur, mk, q);
-      SHARED = new Set();
+      SHARED = new Set(); SEAMS = null;
       const PSOFT = { lycksele: 2.2, pillow: 3, cloth: 0.7, chair_cloth: 0.7 }, SMOOTH = { tapestry: 1 };
       // N6: the cloth profiles (the chair-bed, the garments) with soft edges, kept to their outline
       const prismGeo = P => {                         // a profile extruded: along x the profile is (z, y), along z it is (x, y)
@@ -265,7 +307,19 @@ function buildHouse() {
           return s; }
         return g; };
       for (const P of F.prisms) { const r = lid(P.t); add(r ? lgOf(r) : cur, P.m, prismGeo(P)); }   // N349: a light's profiles in its group too (the Annuschka's bar hid with it)
-      for (const L of F.lathes || []) { const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
+      /* N694: a moulded shape (model.py `loft`): its rings skinned one to the next, smooth; q: quarter turns since it was moved in Measure */
+      const loftGeo = L => { const n = L.g[0].length / 3, q = L.q || 0, w = [0, 1].map(k => Math.max(...L.g.flatMap(r => r.filter((_, i) => i % 3 === k * 2).map(Math.abs)))), pos = [], idx = [];
+        const [w0, w1] = q % 2 ? [w[1], w[0]] : w, skip = LOWD && n > 60 ? 2 : 1;
+        for (const r of L.g) for (let i = 0; i < n; i += skip) { let x = r[i * 3], z = r[i * 3 + 2]; for (let k = 0; k < q; k++) [x, z] = [-z, x];
+          pos.push(-x / w0 * L.s[0] * M, r[i * 3 + 1] * M, z / w1 * L.s[1] * M); }
+        const N = Math.ceil(n / skip); for (let j = 0; j + 1 < L.g.length; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N; idx.push(a, b, a + N, b, b + N, a + N); }
+        for (const [j, up] of [[0, 0], [L.g.length - 1, 1]]) { const o = pos.length / 3, c = [0, 0, 0];   // its two ends closed flat
+          for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) { const v = pos[(j * N + i) * 3 + k]; c[k] += v / N; pos.push(v); }
+          pos.push(...c); for (let i = 0; i < N; i++) { const p = o + i, q2 = o + (i + 1) % N; idx.push(...(up ? [p, q2, o + N] : [q2, p, o + N])); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); return g; };
+      for (const L of F.lathes || []) { if (L.g) { const g = loftGeo(L), c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); add(cur, L.m, g); continue; }
+        const g = new THREE.LatheGeometry(L.p.map(([r, h]) => new THREE.Vector2(r * M, h * M)), LOWD ? 12 : 28);   // the suite's turned shapes (pans, seats, bowls); a room's light's in its group
         g.scale(L.s[0], 1, L.s[1]); const c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); const r = lid(L.t); add(r ? lgOf(r) : cur, L.m, g); }
       for (const [g, o] of acc) for (const [mk, geos] of Object.entries(o)) { const me = put(g, geos, mat3(mk)); if (me && g === cur) me.userData.fm = fk; }
       { const ps = pieceShade(F, m3.shade_piece || (m3.shade_piece = pieceShadeMat())); if (ps) { ps.userData.fm = fk; cur.add(ps); } }   // R2

@@ -66,11 +66,12 @@ function outdoor() {
   }
   glassAll();   // N104: frosted glass glows from inside, not from outside
   if (HMATS && OUT.skyEnv) { const e = house ? OUT.skyEnv : houseEnv(); for (const m of Object.values(HMATS)) if (m.envMap && m.envMap !== e && !m.userData.real) m.envMap = e; }   // a mirror keeps its room
-  const liv = room && !HOUSEV(S.view);   // the living room is drawn on its own: its outside brings the gardens; a house room has the house's
+  const liv = room && (!HOUSEV(S.view) || VIEW_ROOM[S.view] === "hall" && !S.hgarden && doorOpen(HPARTS["door.living_door"]));
+  // the living room is drawn on its own: its outside brings the gardens; a house room has the house's, and the hall sees out of the living room's window too (N685)
   if (liv && !OUT.plants) { OUT.plants = new THREE.Group(); buildPlants(OUT.plants); buildBeyond(OUT.plants, null);   // and the gardens round ours
     buildThings(OUT.plants, "ours"); OUT.next = new THREE.Group(); buildThings(OUT.next, "next"); buildNextGardens(OUT.next); OUT.plants.add(OUT.next); scene.add(OUT.plants); }   // the house's own are in its outside, built with it
   if (OUT.plants) { OUT.plants.visible = liv; OUT.next.visible = !!S.hstreet; }   // N310: next door's gardens with Next door
-  if (garden3d && !HOUSEV(S.view)) garden3d.visible = room;                     // the house's views set it by Gardens
+  if (garden3d && (liv || !HOUSEV(S.view))) garden3d.visible = liv;                     // the house's views set it by Gardens
   if (view) view.visible = !room && !(VIEWS[S.view] || {}).above;
   if (OUT.sky) { OUT.sky.visible = on; OUT.ground.visible = on; const low = INSIDE() && ((R.HOUSE3.rooms || {})[VIEW_ROOM[S.view]] || [])[4] < 0;   // the slope runs through the lower floor's rooms
     OUT.ground.children.forEach(m => { m.visible = !(house && !ov && !S.hstreet && (m.name === "hill" || m.isInstancedMesh)); });   // N310: the hill and the valley's trees with Next door (from a room or outside always)   // N157: the house on its own: the hill and the trees come with Gardens

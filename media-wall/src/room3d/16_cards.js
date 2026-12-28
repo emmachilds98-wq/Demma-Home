@@ -626,7 +626,8 @@ async function ownPut(k, patch) {
 function setAbove(show) {   // the floor above (the stairwell's upper walls) hides in the views from above
   const hs = houseG && (houseG.visible || !!R.HOUSE3 && S.view === "livstand");   // N301: in the living room the house is drawn round it (applyFloors), so its own stairwell, not the green box at the top of the flight                                         // in the house the house's own stairwell stands there (the
   scene.traverse(o => { if (o.name === "above") o.visible = show && !hs; });   // living room's green upper wall showed through the landing)
-  if (view) view.visible = show;                                               // the plain sky only from inside (from above it read as a pale slab)
+  if (view) view.visible = show && !roomOut();   // N685: and not over the real outside (jumping to a room put it back)
+  // the plain sky only from inside (from above it read as a pale slab)
 }
 /* the garden picture in every view, from above too */
 

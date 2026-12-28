@@ -629,7 +629,7 @@ def features(pg, b, w, h, base):
     sz = pg.evaluate(SIZE)
     if sz.get("card") != "hitem:office.desk" or not sz.get("row") or not sz.get("ed") or not sz.get("listed") or sz.get("after") or not sz.get("gone"):
         fails.append(f"{w}: tapping the office desk and widening it: {sz} (want its card, a row of 223.9, the 3D changed, Measure listing it, then back as planned)")
-    pg.screenshot(path=str(SHOTS / f"site-{w}-size.png"))
+    pw.shot(pg, str(SHOTS / f"site-{w}-size.png"))
     sw = pg.evaluate(SWAP)                          # swap the master's chest for another, add a plant from the catalogue, both back
     want = "Bedroom 2 · Grey carpet|carpet_grey|Bedroom 2 · Oak boards|oak|carpet_grey"   # N209: oak from the floor's card, then the plan's
     if sw != {"swapped": True, "added": True, "gone": True, "planted": True, "unplanted": True, "floor": want}:
@@ -804,7 +804,7 @@ def main():
                 perf[name] = pg.evaluate(PERF); fails += over_budget(name, perf[name])
                 off = pg.evaluate(OFF)
                 if off: fails.append(f"{w}: off the right edge: {off}")
-                pg.screenshot(path=str(SHOTS / f"site-{w}-house.png"))
+                pw.shot(pg, str(SHOTS / f"site-{w}-house.png"))
                 acc = pg.evaluate(ACCESS)
                 if acc["noname"]: fails.append(f"{w}: controls with no name: {acc['noname']}")
                 if acc["label"]: fails.append(f"{w}: the 3D's label doesn't say where you are: {acc['label']!r}")
@@ -820,7 +820,7 @@ def main():
                     if fh > 48: fails.append(f"{w}: the floors pill wraps ({fh:.0f} px tall)")
                 place = pg.evaluate("() => document.getElementById('brand-place').textContent")
                 if place != "The first floor": fails.append(f"{w}: on the first floor the brand says {place!r}")
-                pg.screenshot(path=str(SHOTS / f"site-{w}-first.png"))
+                pw.shot(pg, str(SHOTS / f"site-{w}-first.png"))
                 pg.click("#r3d-dt-measure"); wait_for(pg, "() => document.querySelectorAll('#r3d-dp-measure [data-measure]').length > 0", 800)
                 n = pg.evaluate("() => document.querySelectorAll('#r3d-dp-measure [data-measure]').length")
                 if n != rows: fails.append(f"{w}: Measure lists {n} sizes, the house file {rows}")
@@ -832,7 +832,7 @@ def main():
                 if (kept.get(first) or {}).get("cm") != 123: fails.append(f"{w}: Measure didn't keep the number typed ({kept})")
                 cnt = pg.evaluate("() => document.getElementById('ms-count').textContent")
                 if not cnt.startswith("1 of"): fails.append(f"{w}: Measure counts {cnt!r}")
-                pg.screenshot(path=str(SHOTS / f"site-{w}-measure.png"))
+                pw.shot(pg, str(SHOTS / f"site-{w}-measure.png"))
                 if phone:                                           # Measure shut again (the customisation scenarios: features(), --features)
                     pg.click("#r3d-dt-measure"); pg.wait_for_timeout(500)
                 if not phone:                                       # tap a wall in three rooms, a colour, Undo
@@ -844,7 +844,7 @@ def main():
                     dr = pg.evaluate(DROP)
                     if dr.get("off") or dr.get("said") != "Bedroom 3" or dr.get("view") != "office" or dr.get("mode") != "stand" or abs(dr.get("eye", 0) - 420) > 15:
                         fails.append(f"{w}: the first floor from overhead and the figure dropped on bedroom 3: {dr} (want every room on screen, 'Bedroom 3', standing in the office at 420)")
-                    pg.screenshot(path=str(SHOTS / f"site-{w}-drop.png"))
+                    pw.shot(pg, str(SHOTS / f"site-{w}-drop.png"))
                 if phone:                                           # a real double-tap stands you there, the bed's card notwithstanding
                     x, y = pg.evaluate(TAPAT); cdp = ctx.new_cdp_session(pg)
                     for _ in range(2):
@@ -862,7 +862,7 @@ def main():
                     if wk.get("low", 0) > -250: fails.append(f"{w}: down the lower stairs from the hall the feet got to {wk.get('low')} (want -260); legs {wk['legs']}")
                     if wk.get("stay", 0) < 255: fails.append(f"{w}: heading for bedroom 2 from the top of the living room's stairs took the walk down them (feet {wk.get('stay')}); legs {wk['legs']}")
                     if got != want or wk["top"] < 255: fails.append(f"{w}: the walk into the living room went {got}, its feet up to {wk['top']} (want {want}, 260); legs {wk['legs']}")
-                    pg.screenshot(path=str(SHOTS / f"site-{w}-walk.png"))
+                    pw.shot(pg, str(SHOTS / f"site-{w}-walk.png"))
                 if phone:                                           # every door, both ways (after the walk: it moves the walker by hand)
                     dr = pg.evaluate(DOORS)
                     if dr.get("bad") or dr.get("n", 0) < 10: fails.append(f"{w}: walking through the doors ({dr.get('n')} walks): {dr.get('bad')}")
