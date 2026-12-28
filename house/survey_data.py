@@ -93,7 +93,9 @@ GARDEN_IDEAS = [
 # the things in the gardens (the view photos, photo_view_full_24oct.jpg; E): ours, by the house on the path's side, the round black
 # table and three folding chairs (two cream recliners, a navy one); east of our fence, past the alley's house, a 3 m trampoline (green
 # pad, black net) about 13 m out and a brown shed with a grey shingle roof at the end; west, next door's orange-brown shed at its end
-GARDEN_THINGS = [dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
+GARDEN_THINGS = [dict(id="dryer", kind="dryer", own="ours", x=170.0, z=-1250.0),
+                 dict(id="gate_east", kind="gate", own="ours", x=-12.0, z=(-345.0, -430.0), h=150.0),
+                 dict(id="table", kind="table", own="ours", x=360.0, z=-575.0, d=90.0, h=72.0),
                  dict(id="recliner_1", kind="chair", own="ours", x=318.0, z=-500.0, turn=200.0, colour="#e6e1d6", recline=True),
                  dict(id="recliner_2", kind="chair", own="ours", x=300.0, z=-585.0, turn=270.0, colour="#e6e1d6", recline=True),
                                   dict(id="chair", kind="chair", own="ours", x=425.0, z=-520.0, turn=130.0, colour="#27324a"),
