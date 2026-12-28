@@ -59,7 +59,7 @@ def main(argv):
     if not line:
         print(f"{row}: not a row in docs/REAL_PLAN.md on main"); return 1
     state = line.rstrip(" |").rsplit("|", 1)[-1].strip()
-    if state != "Open":
+    if not state.startswith("Open"):  # a row may say "Open: a note"
         print(f"{row}: its state on main is \"{state}\", not Open"); return 1
     found = taken(row)
     if found:

@@ -46,7 +46,10 @@ function grassy(m) {
    were three: the computer's and the iPhone's first pictures over budget). What each draws is a uniform: wTone the drifting tone, wDirt the
    brick's foot, gR and gY the garage's outline and floor (none: nothing) */
 const OUT_RW = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); OUT_RW.needsUpdate = true;
-function weathered(m, kind) { return outShade(m, { tone: 1, dirt: kind === "brick" ? 1 : 0 }); }
+function weathered(m, kind) {   // N733: the ground's (the drive's) tyre tracks run out from the garage's door; the house read as it compiles
+  const g = () => kind === "ground" && ((R.HOUSE3 || {}).rooms || {}).garage;
+  return outShade(m, { tone: 1, dirt: kind === "brick" ? 1 : 0, get gR() { return g() ? g().slice(0, 4) : null; }, get gY() { return g() ? g()[4] : 0; } });
+}
 function outShade(m, u) {
   if (!m.roughnessMap) m.roughnessMap = OUT_RW;
   m.customProgramCacheKey = () => "weather";   // one program for all of them (the speed budget's shaders_first): its text the same for each
@@ -75,7 +78,14 @@ function outShade(m, u) {
       k *= 1.0 - 0.1 * tr; gfR *= 1.0 - 0.25 * tr;
       float od = length(vec2(u - W * 0.5, (v - L * 0.27) * 0.8)) + (n2 - 0.5) * 24.0 + (n - 0.5) * 6.0, oil = 1.0 - smoothstep(14.0, 30.0, od);
       k *= 1.0 - 0.3 * oil; gfR *= 1.0 - 0.45 * oil;
-      diffuseColor.rgb *= k; } }`).replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor *= gfR;"); };
+      diffuseColor.rgb *= k; }
+    /* N733: the drive, out from the garage's door to the pavement: the same two tracks a shade darker and smoother, an oil spot by the door */
+    else if (gR.y > gR.x && c.x > gR.x && c.x < gR.y && c.y > gR.w && c.y < gR.w + 575.0 && abs(vPgP.y * 100.0 - gY) < 45.0) {
+      float W = gR.y - gR.x, u = c.x - gR.x, v = c.y - gR.w, n = pgN(vPgP * 9.0), n2 = pgN(vPgP * 1.6 + 5.0), tr = 0.0;
+      for (int s = -1; s <= 1; s += 2) tr = max(tr, 1.0 - smoothstep(8.0, 20.0, abs(u - W * 0.5 - float(s) * 76.0) + (n - 0.5) * 8.0));
+      float oil = 1.0 - smoothstep(12.0, 30.0, length(vec2(u - W * 0.5 + 20.0, v - 70.0)) + (n2 - 0.5) * 20.0);
+      diffuseColor.rgb *= (1.0 - 0.16 * tr * (0.6 + 0.4 * n2)) * (1.0 - 0.25 * oil) * (1.0 + 0.1 * (pgN(vPgP * 0.7 + 3.0) - 0.5));
+      gfR *= 1.0 - 0.25 * tr - 0.3 * oil; } }`).replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n  roughnessFactor *= gfR;"); };
   return m;
 }
 const OAKS = new Set(["#c48c57", "#d9a46c", "#9c6a3f", "#a87443", "#cfa575", "#ddb78a", "#b08756", "#c79a6b", "#d8ad80", "#a37a50",
@@ -115,8 +125,9 @@ function paintGrain(sh) {
 function paintMat(ratio, eggshell, both, ch = "wall") {
   const k = ratio.toFixed(2) + (eggshell ? "e" : "") + (both ? "d" : "") + ch;
   // the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": the walls flat emulsion, the ceilings artex
+  // N697: the ceiling's stipple at 0.35 (0.8 was coarse close up and its 0.5 m copies showed)
   // N142: the eggshell boxes (the media wall's painted boards, the trim) the satin's fine strokes; the walls stay smooth
-  const relief = eggshell ? (PHOTOS ? { normalMap: SATIN_NRM, normalScale: new THREE.Vector2(0.6, 0.6) } : {}) : ch !== "ceil" ? {} : PHOTOS ? { normalMap: ARTEX_NRM, normalScale: new THREE.Vector2(0.8, 0.8) } : { bumpMap: WALL_BUMP, bumpScale: 0.6 };
+  const relief = eggshell ? (PHOTOS ? { normalMap: SATIN_NRM, normalScale: new THREE.Vector2(0.6, 0.6) } : {}) : ch !== "ceil" ? {} : PHOTOS ? { normalMap: ARTEX_NRM, normalScale: new THREE.Vector2(0.35, 0.35) } : { bumpMap: WALL_BUMP, bumpScale: 0.6 };
   if (!paintMats.has(k)) paintMats.set(k, reg(new THREE.MeshStandardMaterial({ color: paintColour(ratio, ch), roughness: eggshell ? 0.45 : 0.92,
     ...relief, side: both ? THREE.DoubleSide : THREE.FrontSide, userData: { ratio, ch } })));   // (buildGroup's panels: twoFaced, not both)
   const m = paintMats.get(k);
