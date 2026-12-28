@@ -60,10 +60,10 @@ function shownChain(o) { for (; o && o.parent; o = o.parent) if (!o.visible) ret
    strips, spots and lamps in every room's set; nothing culled room by room, nothing swapped as you walk. Phones keep the pool (09). ?pool
    for the old way */
 const WHOLE = BIG_GPU && !/[?&]pool\b/.test(location.search);
+/* N685 (Emma, 28 Dec: "it looks like some lights switch on as i walk in, this should not happen"): one set in every view on a phone too: the
+   house's lights and the living room's own. From the hall two stand-ins and two strips lit it (N294, N295) till you were in it */
 function lightIn(l) {                 // in the renderer's set for this quality
-  if (WHOLE && LIVE && R.HOUSE3) { if (l.userData.houseLight) return !(l.userData.win || l.userData.hdOnly) || S.quality === "hd"; if (l.isHemisphereLight || l.userData.sun) return true; }   // N299: the same set in every view
-  /* in the house's views only the sky, the sun and the house's own lights are in the set (the living room's 36 are not) */
-  else if (LIVE && R.HOUSE3 && HOUSEV(S.view)) return !!(l.isHemisphereLight || l.userData.sun || (l.userData.houseLight && (!(l.userData.win || l.userData.hdOnly) || S.quality === "hd")));   // and the last two ceiling lights   // a window's daylight in HD
+  if (LIVE && R.HOUSE3) { if (l.userData.houseLight) return !(l.userData.win || l.userData.hdOnly) || S.quality === "hd"; if (l.isHemisphereLight || l.userData.sun) return true; }
   if (l.userData.win) return false;
   const hd = S.quality === "hd";
   if (l.userData.owner) return hd;     // an idea's or a suggestion's light: always in HD's set (at nothing while it's hidden), never in Fast's
@@ -79,7 +79,7 @@ function lightIn(l) {                 // in the renderer's set for this quality
 const OWNL = { chunk: null };
 const ownCount = () => { let p = 0, r = 0; for (const l of ROOMLIGHTS) if (l.visible) p++; for (const l of WINLIGHTS) if (l.visible) r++; return p + "," + r; };
 function ownLights(m) {
-  if (!WHOLE || !m || m.userData.ownL || !m.isMeshStandardMaterial) return;
+  if (!m || m.userData.ownL || !m.isMeshStandardMaterial) return;
   /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
      lights it was a shade darker from the line where the room's wall stops */
   if (m.userData.hk === "stairpaint") return;
@@ -185,10 +185,11 @@ const LITS = new Map();   // N182: each set of lights a warm-up has seen (by kin
 const DEPTHS = new Map();   // kept, never disposed: one disposed would take its shader with it
 function depthMat(m, pt) {   // as three's getDepthMaterial makes it (PCF shadows)
   const side = m.shadowSide != null ? m.shadowSide : [THREE.BackSide, THREE.FrontSide, THREE.DoubleSide][m.side];
-  const clip = m.clipShadows && m.clippingPlanes && m.clippingPlanes.length ? m.clippingPlanes.length + (m.clipIntersection ? "i" : "u") : "";
+  const cut = m.userData.hk && livSunPlanes(m), planes = cut || m.clippingPlanes, inter = !!cut || m.clipIntersection;   // N685
+  const clip = m.clipShadows && planes && planes.length ? planes.length + (inter ? "i" : "u") : "";
   const k = [pt, side, !!m.map, !!m.alphaMap, m.alphaTest > 0, !!(m.displacementMap && m.displacementScale), !!m.wireframe, clip].join();
   let d = DEPTHS.get(k); if (!d) DEPTHS.set(k, d = pt ? new THREE.MeshDistanceMaterial() : new THREE.MeshDepthMaterial());
-  Object.assign(d, { side, map: m.map, alphaMap: m.alphaMap, alphaTest: m.alphaTest, wireframe: m.wireframe, clipShadows: m.clipShadows, clippingPlanes: m.clippingPlanes, clipIntersection: m.clipIntersection,
+  Object.assign(d, { side, map: m.map, alphaMap: m.alphaMap, alphaTest: m.alphaTest, wireframe: m.wireframe, clipShadows: m.clipShadows, clippingPlanes: planes, clipIntersection: inter,
     displacementMap: m.displacementMap, displacementScale: m.displacementScale, displacementBias: m.displacementBias });
   return d;
 }

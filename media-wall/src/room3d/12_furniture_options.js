@@ -443,15 +443,13 @@ function applyLight() {
   gl.toneMappingExposure = S.view === "house" && R.HOUSE3 ? 0.32 : day ? 0.4 : 0.58;   // the client: "all lighting the same across the house": every room one exposure (the house's rooms had 0.32 by day), the outside a little lower
   const outside = HOUSEV(S.view);                                                    // the built house in daylight
   /* N294 (Emma, 26 Nov: "light and walls change as I walk in"): the living room stood in with the house drawn round it takes the house
-     rooms' fill, so a room looks the same through a doorway as from inside it (its own 36 lights aren't in a house room's set: 09
-     livStand stands in for them) */
+     rooms' fill, so a room looks the same through a doorway as from inside it */
   const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv;
   skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
   const inK = !!ROOMV();                                                                // in a room of the house, light off its pale floor and walls,
   const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");
   if (inAny && !day) { skyFill.color.set(DUSK.fill); skyFill.groundColor.set(DUSK.fill); }
   // the rooms' fill the living room's tint (it was the sky's blue); the living room's own lights stay upstairs
-  if (inK && !WHOLE) scene.traverse(l => { if (l.isLight && l !== skyFill && l !== sun && !l.userData.houseLight) l.intensity = 0; });   // every light of the living room's, the spots too
   if (inAny) { hemi.intensity = day ? (hd && WINLIGHTS.length ? 0.38 : 0.5) : 0.2; }   // by day in HD the window lights (less even fill); the sun, the room's light and its windows' kept (a second change of a light, Warmth, put them out)   // every light of the living room's, the spots too
   /* R1: by evening a house room is lit by its own ceiling light (placeRoomLights): the fill and studio down, a warm pool */
   if (inAny && !day && hd) { hemi.intensity = 0.08; skyFill.intensity = DUSK.k; }   // N86: an evening in HD lit by its own light (the 0.5 fill washed every wall alike)

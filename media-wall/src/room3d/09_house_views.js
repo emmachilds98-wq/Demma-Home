@@ -68,37 +68,8 @@ const ROOMLIGHTS = [], WINLIGHTS = [];   // B3: warm ceiling lights round the ro
 const LK = 0.65, WK = 40;   // the ceiling lights and the windows with the neighbours on: about as bright as before, one room lit alone
 function roomArea(id) { const r = R.HOUSE3.rooms && R.HOUSE3.rooms[id]; return r ? (r[1] - r[0]) * (r[3] - r[2]) / 1e4 : 10; }
 function roomReach(id) { const r = R.HOUSE3.rooms && R.HOUSE3.rooms[id]; return r ? Math.min(7, Math.max(3.6, Math.hypot(r[1] - r[0], r[3] - r[2]) * M * 1.1 + 1.2)) : 7; }
-/* N294: the living room seen from a house room (through its door, down the stairwell) has none of its own 36 lights (01 lightIn: not in
-   a house room's set, which would build every shader again). N295 (Emma, 26 Nov: "I want the light strips and spotlights on all the
-   time and to see them through the doorways from other rooms"): two of the pool's lights stand in for the two bars' spots, under each
-   bar, in its colour and at its level (LIVK matched by eye from the hall's doorway by day and by evening); in HD two of the windows'
-   area lights become the ceiling strip's two longest runs, exactly as the living room has them (livStrips). No light added */
-const LIVK = { day: 6, eve: 2.6 }, LIVBASE = 30 + 32;   // the Evening scene's bars (scenes.py): the stand-ins' calibrated level
-let LIVSTAND = null;
-const cmAt = o => { const p = new THREE.Vector3(); o.getWorldPosition(p); return [-p.x / M, p.y / M, p.z / M]; };
-function livStand() {
-  if (LIVSTAND) return LIVSTAND; const B = R.HOUSE3.living.box, y = (R.HOUSE3.ceil || 235) - 90, d = (B[3] - B[2]) / 4;
-  LIVSTAND = ["bar1", "bar2"].map((k, i) => { const hs = lights[k] || [];
-    if (!hs.length) return { room: "living", liv: k, x: (B[0] + B[1]) / 2, y, z: i ? B[3] - d : B[2] + d };
-    const c = hs.map(cmAt).reduce((s, p) => s.map((v, j) => v + p[j] / hs.length), [0, 0, 0]);
-    /* Emma (18 Dec: "living room wall at the back is still making a square that differs in shade ... the stairwell wall on the left
-       ... glitches to the right colour when at the top"): the stairs' bar sat 54 cm off the stair wall, so from the stairwell its
-       stand-in lit a bright patch on the room's part of that wall and lit the stairwell's far wall, which the living room's own view
-       never does; 120 cm in from either side wall, as the room's spots spread it */
-    return { room: "living", liv: k, x: Math.min(Math.max(c[0], B[0] + 120), B[1] - 120), y: Math.min(y, c[1] - 50), z: c[2] }; });
-  return LIVSTAND;
-}
-function livLevel(k) {   // a bar's level as the room has it: its slider, each head's own switch and level
-  return (lights[k] || []).reduce((s, l) => { const h = typeof headOf === "function" && l.userData.hk ? headOf(l.userData.hk) : {};
-    return s + (h.on === false ? 0 : Math.pow(lvl(k) / 100, 1.6) * (h.lv !== undefined ? Math.pow(Math.max(0, Math.min(100, h.lv)) / 100, 1.6) : 1)); }, 0) / Math.max(1, (lights[k] || []).length);
-}
-let LIVSTRIPS = null;
-function livStrips() { return LIVSTRIPS || (LIVSTRIPS = (lights.strip || []).slice().sort((p, q) => q.width - p.width).slice(0, 2)); }
 const FLUSH = 40;   // cm
 function lightAt(l, L, day, hd) {   // one light, as its own room has it
-  if (L.liv) { const c = S.col && S.col[L.liv], f = livLevel(L.liv) / Math.pow(LIVBASE / 200, 1.6);   // N294, N295: a bar's stand-in, at its level (1 at the Evening scene's)
-    l.distance = 7; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = (day ? 3 * LIVK.day : (hd ? 8.6 : 5.4) * LIVK.eve) * LK * f;
-    if (c && c !== WARM) l.color.set(c); else l.color.copy(warmColour()); return; }
   const fb = typeof finBulb === "function" && L.room ? finBulb(L.room) : { k: null, lux: 1 };   // the room's bulbs (23_finish.js)
   if (L.reach) { l.distance = L.reach * M; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = day ? 0 : L.k * fb.lux; l.color.set(L.col); return; }   // a lamp, by evening
   const ks = Math.min(1.3, Math.max(0.75, Math.sqrt(roomArea(L.room) / 10)));   // B2: a big room's light reaches its corners, a small one doesn't glare
@@ -153,7 +124,7 @@ function bulbHalos() {
 }
 function haloShow() {
   const h = bulbHalos(); if (!h) return;
-  const on = (!!ROOMV() && (GS.RMODE === "in" || GS.RMODE === "stand") || WHOLE && S.view === "livstand") && !(HMATS && HMATS.ceiling && !HMATS.ceiling.visible), day = S.tod === "day";
+  const on = (!!ROOMV() && (GS.RMODE === "in" || GS.RMODE === "stand") || S.view === "livstand") && !(HMATS && HMATS.ceiling && !HMATS.ceiling.visible), day = S.tod === "day";
   for (const me of [...h.ms, ...h.gs, ...h.ls]) me.visible = on; if (!on) return;
   h.mat.color.copy(warmColour()); h.mat.opacity = day ? 0.1 : 0.26; h.glow.color.copy(h.mat.color); h.glow.opacity = day ? 0.12 : 0.42;   // N346: soft, never a glare
   for (const me of h.ls) if (me.userData.lamp) { me.visible = !day; me.material.color.set(me.material.userData.col); me.material.opacity = 0.5; }   // N348: by evening
@@ -236,7 +207,6 @@ function placeRoomLights() {
   const tier = (rm, lamp) => (cost.has(rm) ? cost.get(rm) * 2 + (lamp ? 1 : 0) : 9) * 1e5;   // its own room's, its lamp, the rooms a door away, their lamps, two doors ...
   if (b) { const cx = (b[0] + b[1]) / 2, cy = (b[2] + b[3]) / 2, cz = (b[4] + b[5]) / 2, list = [];
     const near = L => Math.hypot(L.x - cx, L.z - cz) + Math.abs(L.y - cy) * 3;
-    if (GS.livSeen && !LV) { cost.set("living", 1); for (const L of livStand()) list.push([tier("living") + near(L), L]); }   // N294
     for (const F of Object.values(R.HOUSE3.floors)) { for (const L of F.lights || []) list.push([tier(L.room) + near(L), L]);
       if (!day) for (const L of F.lamps || []) list.push([tier(L.room, true) + near(L) + 400 - L.k * 100, L]); }   // a room's lamp after its ceiling light, the brighter first (upstairs by evening seven for six: the office's purple lamp kept from the landing, the bathroom's small one waits)
     const want = list.sort((p, q) => p[0] - q[0]).map(p => p[1]);
@@ -253,13 +223,10 @@ function placeRoomLights() {
   if (rr) { const cx = (b[0] + b[1]) / 2, cz = (b[4] + b[5]) / 2, rc = r => [(r[0] + r[1]) / 2, (r[2] + r[3]) / 2];
     const dist = w => Math.min(...w.rooms.map(id => { const r = R.HOUSE3.rooms[id], [x, z] = rc(r); return tier(id) + Math.hypot(x - cx, z - cz) + Math.abs(r[4] - rr[4]) * 3; })) - w.sz / 1e3;
     const want = winPanels().slice().sort((p, q) => dist(p) - dist(q));
-    POOL.wins = poolPick(POOL.wins, want, want.filter(w => w.rooms.some(id => cost.has(id))), WINLIGHTS.length - (GS.livSeen && !LV && hd ? livStrips().length : 0)); }
+    POOL.wins = poolPick(POOL.wins, want, want.filter(w => w.rooms.some(id => cost.has(id))), WINLIGHTS.length); }
   else POOL.wins = [];
-  const strips = GS.livSeen && !LV && hd ? livStrips() : [], k0 = WINLIGHTS.length - strips.length;   // N295: the last window lights the living room's strip
   /* (living room quality): by day 60, the living room's window's 70 for its size (10 left the rooms flat, lit by the even fill) */
-  WINLIGHTS.forEach((l, k) => { const sp = k >= k0 && strips[k - k0];
-    if (sp) { l.visible = true; l.width = sp.width; l.height = sp.height; sp.updateMatrixWorld(); sp.matrixWorld.decompose(l.position, l.quaternion, new THREE.Vector3());
-      l.intensity = (sp.userData.k || 520) * Math.pow(lvl("strip") / 100, 1.6); l.color.copy(warmColour()); return; }
+  WINLIGHTS.forEach((l, k) => {
     const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
     l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
@@ -456,10 +423,8 @@ function applyFloors() {
   }
   livClip(!!(houseG && houseG.visible && R.HOUSE3 && S.view === "livstand"));
   { const on = !!(houseG && houseG.visible && R.HOUSE3); for (const m of pastBack()) m.visible = !on; }   // N303
-  if (WHOLE && houseG) houseG.traverse(m => { if (m.isMesh) (Array.isArray(m.material) ? m.material : [m.material]).forEach(ownLights); });   // N303 (01 ownLights)
+  if (houseG) houseG.traverse(m => { if (!m.isMesh) return; m.onBeforeShadow = livSunCut; (Array.isArray(m.material) ? m.material : [m.material]).forEach(ownLights); });   // N303 (01 ownLights)
   roomCull(false);
-  { let p = shell; while (p && p.visible) p = p.parent; const seen = !!(INSIDE() && R.HOUSE3 && !p);   // N294: the living room drawn from a house room: its own lights on
-    if (seen !== !!GS.livSeen) { GS.livSeen = seen; if (started) placeRoomLights(); } }
   drawRooms(); brandPlace(); outdoor();
   requestAnimationFrame(() => { measureShift(!!(window.DemmaTools && window.DemmaTools.isOpen())); fadeRows(true); });   // the rows above may have changed
   dirty();
@@ -628,6 +593,15 @@ function livClip(on) {
   for (const m of Object.values(HMATS)) { const P = on && m.userData.hk !== "stairpaint" ? LIVCLIP : RPLANES;   // the stair wall goes down to the room's ceiling (not over it)
     if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P === LIVCLIP)) houseClip(m, P, P === LIVCLIP); }
 }
+/* N685: the living room is its own room built inside the house's, whose back wall shaded its window from every view but the room's own: the
+   sun's patches came as you walked in. From inside, no house piece in the living room's own space casts a shadow, whichever room you're in */
+let LIVSUN = null;
+function livSunPlanes(m) {   // the planes a house piece's shadow is cut with, or null: its own (01 depthMat warms the same)
+  if (!R.HOUSE3 || !(INSIDE() || S.view === "livstand") || !m.clippingPlanes || !m.clippingPlanes.length) return null;
+  const at = (y, n) => new THREE.Plane(new THREE.Vector3(0, n, 0), -n * y * M);
+  return LIVSUN || (LIVSUN = [at(R.HOUSE3.rooms.landing[4] - 1, 1), at(0, -1), new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M)]);
+}
+function livSunCut(r, o, cam, scam, g, dm) { const P = livSunPlanes(dm); if (P) { dm.clippingPlanes = P; dm.clipIntersection = true; } }
 /* U3: a row with more to slide to fades at its right edge */
 function fadeRows(show) {   // N144: a fade at either end with more; show: the chosen floor or room slid into view (never on a scroll: you're sliding)
   qsa(".r3d-floors:not(.r3d-rmode)").forEach(el => {
