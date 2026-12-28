@@ -35,7 +35,7 @@ function noteError(kind, m, stack) {
   if (ERRS.busy) return; ERRS.busy = true;
   try {
     const c = gl && gl.getContext && gl.getContext(), dbg = c && c.getExtension("WEBGL_debug_renderer_info");
-    const e = { at: new Date().toISOString(), kind, msg: String(m || "").slice(0, 400), stack: String(stack || "").slice(0, 1200),
+    const e = { at: new Date().toISOString(), v: R.VERSION || "", kind, msg: String(m || "").slice(0, 400), stack: String(stack || "").slice(0, 1200),
       ua: navigator.userAgent, dpr: devicePixelRatio, size: [innerWidth, innerHeight], frame: window.top !== window ? "embedded" : "page",
       gpu: dbg ? String(c.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : "", state: (() => { try { return JSON.stringify(S).slice(0, 3000); } catch (x) { return ""; } })() };
     const log = store.get("r3d-errors", []); log.push(e); store.set("r3d-errors", log.slice(-20));
@@ -43,6 +43,11 @@ function noteError(kind, m, stack) {
     if (performance.now() - ERRS.t > 10000) { ERRS.t = performance.now(); toast("Something went wrong in the 3D room: it's been noted. " + e.msg.slice(0, 90)); }
   } catch (x) { /* the trap itself must never throw */ } finally { ERRS.busy = false; }
 }
+/* N711: the kept errors this version made (the log holds the last 20 across visits and versions: her PC's "8" may be older ones), each as a
+   short what and where for Send (the message's first words and its file:line, never the state) */
+const errsNow = () => store.get("r3d-errors", []).filter(x => x && x.v === (R.VERSION || ""));
+const errBrief = x => { const f = (String(x.stack || "").match(/([\w.-]+\.js):(\d+)/) || []).slice(1).join(":");
+  return (String(x.msg || "").replace(/https?:\/\/\S+/g, "").replace(/[^\w .:,()'-]/g, "").trim().slice(0, 80) + (f ? " @" + f : "")); };
 addEventListener("error", e => { if (e.error || e.message) noteError("error", e.message, e.error && e.error.stack); });
 addEventListener("unhandledrejection", e => { const r = e.reason || {}; noteError("promise", r.message || r, r.stack); });
 { const ce = console.error.bind(console); console.error = (...a) => { ce(...a); noteError("console", a.map(x => (x && x.message) || String(x)).join(" "), a.find(x => x && x.stack) && a.find(x => x && x.stack).stack); }; }

@@ -722,8 +722,10 @@ def features(pg, b, w, h, base):
     if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"},"living":{"0":"#899081","1":"#899081","2":"#899081","3":"#899081"}}':   # 27 Dec: her living room's colours are the base now (client_finishes.json)
         fails.append(f"{w}: the house's colours saved as a scheme, others set, the scheme back: {sc} (want bedroom 2's back wall, oak floor and flush dome)")
     c3 = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, service_workers="block")   # 28 Dec: her base (house/base_edits.json) seeded into a fresh device
-    p3 = c3.new_page(); p3.set_default_timeout(300000); localcdn.route(p3); p3.goto(base + "index.html?seedbase")
+    p3 = c3.new_page(); p3.set_default_timeout(300000); localcdn.route(p3); e3 = []; p3.on("pageerror", lambda e: e3.append("pageerror: " + str(e)[:300])); p3.goto(base + "index.html?seedbase")
     p3.wait_for_function("window.R3D && R3D.ready", timeout=240000)
+    e3 += p3.evaluate("async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); for (let i = 0; i < 200 && !(R3D._dbg.HEDITS['master.chest'] || {}).removed; i++) await sl(150); R3D.set({ view: 'kitchen' }); await sl(300); for (let i = 0; i < 150 && R3D._dbg.flying; i++) await sl(200); await sl(2000); return R3D.errors().map(e => e.kind + ': ' + R3D.errBrief(e)); }")   # N711: her base in the kitchen (her PC's view), no page error
+    if e3: fails.append(f"{w}: page errors in her base (?seedbase, the kitchen): {e3[:4]}")
     bs = p3.evaluate("async () => { for (let i = 0; i < 200; i++) { const E = R3D._dbg.HEDITS; if (E['master.chest'] && E['master.chest'].removed && Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length >= 2 && E['bed2.radiator']) break; await new Promise(r => setTimeout(r, 150)); } const E = R3D._dbg.HEDITS; return { rows: Object.keys(window.DemmaStore.rows('edits')).length, chest: !!(E['master.chest'] && E['master.chest'].removed), lamps: Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length, radiator: !!E['bed2.radiator'] }; }")
     c3.close()
     if bs != {"rows": 29, "chest": True, "lamps": 2, "radiator": True}:
