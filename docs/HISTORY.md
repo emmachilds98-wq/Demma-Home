@@ -206,3 +206,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.88** (28 Dec 2026): Larder: two canvas recycling bags beside the fridge-freezer, no bins in any larder design
 - **V6.89** (28 Dec 2026): Mirrors show their room all the time, not only after a click
 - **V6.90** (28 Dec 2026): The stairwell down to the kitchen lit as one wall each side, one colour top to bottom
+- **V6.91** (28 Dec 2026): More made-to-fit designs to look at: full-height oak cupboards, a lit display cabinet, a tall pantry, a garage workshop wall, a second hall bench (N700-N703)
