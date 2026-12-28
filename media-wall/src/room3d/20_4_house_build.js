@@ -471,6 +471,10 @@ function bakeUV(root) {   // each shell under root found by its material, its co
    wall": the bake lights each piece of a wall as its own island (its own grain, blurred only inside it), so two pieces of one wall met
    at a line in two shades. Each wall (its room, side and line) and each ceiling (its room and height) now takes one light: the mean of
    its pieces' baked light, kept in a strip under the atlas (BK_F of the height the atlas', 256 × 16 blocks); the floors keep theirs */
+/* N695 (Emma, 28 Dec: "downward stairwell to the kitchen still has some shade differences on the paint where they should appear as one wall
+   and one colour"): the well's side walls run from the kitchen's floor up past the hall's (no room there: they kept the bake's own light)
+   and over three rooms' plans; up the well they are the well's, and its rooms' walls on one line take one light */
+const BK_WELL = new Set(["lower_stairs", "lower_store", "lower_landing"]);
 const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex", "stone"]);
 function bakeTex(u) {   // the atlas as a canvas with the strip under it, its texels untouched (no colour conversion)
   const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.channel = 1;
@@ -490,7 +494,8 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
     if (N) fn.fromBufferAttribute(N, vi[0]).normalize(); else fn.normalize();
     B.add(A); C.add(A); const xc = -(A.x + B.x + C.x) / 3 * 100, yc = (A.y + B.y + C.y) / 3 * 100, zc = (A.z + B.z + C.z) / 3 * 100, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
     let k = null;
-    if (Math.abs(fn.y) < 0.2) { const rm = at(xc - fn.x * 3, zc + fn.z * 3, fl), nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+    if (Math.abs(fn.y) < 0.2) { let rm = at(xc - fn.x * 3, zc + fn.z * 3, fl); const nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+      if (!rm && fl) { const r0 = at(xc - fn.x * 3, zc + fn.z * 3, fl - 1); if (BK_WELL.has(FIN.rooms[r0 - 1])) rm = r0; }   // N695: up the stairwell, the well's
       if (rm) k = `${tile ? "t" : "w"}${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
     else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
     else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
@@ -499,6 +504,8 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
     tri.push({ k, vi, area, p: [A.clone(), B.clone(), C.clone()] });
   }
   flatPieces(tri, tile);
+  if (!tile) for (const { k } of tri) if (k && k[0] === "w" && BK_WELL.has(FIN.rooms[parseInt(k.slice(1)) - 1])) {   // the well's walls, one light a side top to bottom
+    const W = BAKE.well = BAKE.well || new Map(), sx = k.slice(k.indexOf(":")); if (!W.has(sx)) W.set(sx, k); else bakeJoin(W.get(sx), k); }
   for (const { k, vi, area } of tri) {
     if (!k) continue;
     let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { k, i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
