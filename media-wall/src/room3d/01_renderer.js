@@ -83,7 +83,7 @@ function ownLights(m) {
   /* N611: not the stair wall. It carries the living room's own wall up the stairs in one plane and one paint, so without that room's
      lights it was a shade darker from the line where the room's wall stops */
   if (m.userData.hk === "stairpaint") return;
-  m.userData.ownL = true; const before = m.onBeforeCompile, key = m.customProgramCacheKey;
+  m.userData.ownL = true; m.userData.mine = Object.hasOwn(m, "onBeforeCompile") || Object.hasOwn(m, "customProgramCacheKey"); const before = m.onBeforeCompile, key = m.customProgramCacheKey;
   if (!OWNL.chunk) OWNL.chunk = THREE.ShaderChunk.lights_fragment_begin;
   m.onBeforeCompile = (sh, r) => { if (before) before.call(m, sh, r); const [p, a] = ownCount().split(",").map(Number);
     sh.fragmentShader = sh.fragmentShader.replace("#include <lights_fragment_begin>", OWNL.chunk.replace("i < NUM_POINT_LIGHTS;", `i < ${Math.min(p, sh.numPointLights)};`)

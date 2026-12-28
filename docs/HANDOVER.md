@@ -31,7 +31,7 @@ and add yours. PR 510 (N418 hall light bar) if still open.
 
 **2. Open rows in `docs/REAL_PLAN.md`:** the UI batches N491 to N501 (dock tells the truth, one Undo and menu, loading message, keys and
 reach, panels by their button, camera framing, phone sheet heights, every spot on the phone card, swatches that show the thing, Designs
-vs Ideas, Plan takes you there); N424 merge same-material meshes on the landing to cut draws (rtx limit now 256); N416/N417 main's checks.
+vs Ideas, Plan takes you there); N416/N417 main's checks.
 
 **3. Parked by Emma (don't start):** N228, N229, N234, N235, N245, N256, N258, N260, N262, N265, N267, N270 (until its PR), N275, N340 to N344.
 
