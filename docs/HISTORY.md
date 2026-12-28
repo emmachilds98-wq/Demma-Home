@@ -185,3 +185,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.67** (28 Dec 2026): every door opens: back door handle, garage, boiler cupboard, bathroom signs, WC radiator out
 - **V6.68** (28 Dec 2026): Larder: fridge housing, recycling bag bays, bags + bin + tall cupboard; kitchen pipe box; cat home option in the other cupboard with a framed vent arch
 - **V6.69** (28 Dec 2026): the wardrobe option's white doors open
+- **V6.70** (28 Dec 2026): Trees inside the back fence, and more of the back and front gardens
