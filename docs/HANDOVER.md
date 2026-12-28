@@ -15,7 +15,7 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
 ## Take over now: 28 Dec 2026, main V6.84
-**What is live (main, V6.81):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
+**What is live (main, V6.84):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
 speed work of PR 611 (house pieces that differ only in colour share a draw on a PC); every door opens (room doors, back, garage, boiler
 cupboard, kitchen cupboards and appliances, the bedroom 1 option doors; N650 to N669, rows done); looped carpet; gardens, front and back;
 two more kitchen designs and the cat home; the hitch check split in two (`hitch-walk`, `hitch-speed`).
@@ -35,7 +35,7 @@ two more kitchen designs and the cat home; the hitch check split in two (`hitch-
 **Open rows and the cause of each** (`docs/REAL_PLAN.md`; tick or fix the rows' states as you go: several still read "Built, PR open" for work
 already merged, e.g. N620 to N622 and N634/N673):
 - **N710, her kitchen door and switch as the base** (section 97): she widened the kitchen door to 80.4 and moved its switch; both are in her
-  link only. Next step: put them in the base and sweep the swing. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
+  link only. Built in PR 630 (shipping next); after it lands, look at the doorway and its switch once in her own version. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
   base, read the console. **N712, mirrors reflect only when clicked**: already built in PR 626 (N690): finish it, do not start again. **N713**: the rest of her saved edits (guitars,
   WC toilet and mat; not the larder bags, PR 625 replaces that layout) go into the base with N710: she said "do all my changes".
 - **N601 bathroom tile ends, N603 paint splits, N605/N606 wall and stair line:** looked at 27 Dec; N601 and N603 are open (PR 620 may cover
