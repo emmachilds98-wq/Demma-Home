@@ -1021,7 +1021,7 @@ def roof(o):
             # corner's face showed the tiles' underside as a dark line by the desk's end)
             bz = D.BED2["block_z"]
             o.prism("paint", "x", D.BED2["block_x"], xi + 1, [(zi, yf), (zi, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 0.5), (DORMER_BACK, DM["top"] - 3),
-                                               (bz, under_back(bz) - 3), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
+                                               (ZC_BACK, under_back(ZC_BACK) - 1.5), (bz, under_back(bz) - 1.5), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
             vz0 = vent_z()[0]; ys = yf + B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
@@ -3432,8 +3432,8 @@ def door_leaves(o, floor):
 
 
 def switches(o, floor):
-    """v69 (B5): a white light switch beside each room door on both sides (120 up, the latch side: E), not on cupboards or the porch."""
-    y = FLOOR_Y[floor] + 117
+    """v69 (B5): a white light switch beside each room door on both sides (123 up, above the shaker panelling's rail, the latch side: E), not on cupboards or the porch."""
+    y = FLOOR_Y[floor] + 123
     rs = [r for r in rooms(floor) if r["id"] not in NO_WALLS and r["room"] not in VOID]
     for d in doors(floor):
         if any(k in d["id"] for k in ("store", "cupboard", "airing", "porch", "front")) or d["id"] in D.NO_DOOR_SWITCH:   # the bathroom's a pull cord
@@ -3936,7 +3936,7 @@ def hall(o):
     radiator(o, "z", D.WALL_HALL, 1, r["z"][0], r["z"][1], y + r["y"][0], y + r["y"][1])   # on the moved wall
     o.item("hall.switch", "The hall light switch", "hall", kind="switch", src="client v81", data=("HALL", "switch_z"), axis="z")
     sz = Hh["switch_z"]                                                        # its switch, between it and the tall rack
-    o.box("fitting", D.WALL_HALL + 0.1, y + 117, sz, D.WALL_HALL + 0.9, y + 125.5, sz + 8.5)
+    o.box("fitting", D.WALL_HALL + 0.1, y + 123, sz, D.WALL_HALL + 0.9, y + 131.5, sz + 8.5)   # N643 (28 Dec, the client: "needs raising higher to not clip with the wall decor"): above the shaker panelling's top rail (it ends at 120), it sat across it at 117
     # the living room's door, its hall face (the viewer leaves the living room out of the hall's view: it's behind this door);
     # just proud of the living room's own leaf (z 40-44), so the two never share a face
     o.item("living_door", "The living room door", "hall", kind="door", src="M", axis="x", measure=False)
