@@ -1066,6 +1066,17 @@ def surround(o, x0, x1, zf, s, foot):
     o.prism("upvc", "z", zc, zd, [(x0 - w - 12, tp), (x1 + w + 12, tp), ((x0 + x1) / 2, ap)])
 
 
+def front_garden(o):
+    """N634 (Emma, 28 Dec 2026: "add more of my gardens details, including the front garden"; the front photo, HOUSE.md): the low red-brick
+    wall along the front lawn's far side (the neighbour's paved front beyond), a timber fence and a short post by the neighbour's strip.
+    The young tree and the shrubs along the pavement are PLANTS."""
+    dr, zs, x0, x1 = D.LEVELS["drive"], RO["s"], RO["e"], RO["w"]
+    o.box("brick", x1 - 22, dr - 1, zs, x1 - 4, dr + 52, zs + 548)
+    o.box("oak", x0 + 2, dr - 1, zs, x0 + 6, dr + 100, zs + 548)                # the neighbour's timber fence, on the strip's side
+    o.box("oak", 24, dr - 1, zs + 520, 32, dr + 55, zs + 528)                    # the short timber post at the drive's corner
+    # (only materials the floors already use: a new one in a floor builds its own shaders, N634)
+
+
 def porch(o):
     """The front door's surround (the front photo): two pilasters, a white pediment, the red step. v65, the client: "there's a step
     before the front door and 2 cupboards, one left and right, then front door ahead": the open porch, a bin cupboard each side with a
@@ -4582,7 +4593,7 @@ def build():
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
         if floor == "ground":
-            steps.append(lambda: porch(o))
+            steps += [lambda: porch(o), lambda: front_garden(o)]
         for step in steps:                                   # no piece's tag runs on into the next builder
             o.end(); step(); o.end()
         merge_wall_planes(o); piece_shade(o, floor); edge_shade(o, floor)
