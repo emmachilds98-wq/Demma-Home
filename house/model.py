@@ -781,7 +781,7 @@ def _outer_top(floor, axis, side):
 
 def _door_leaf(o, op, side, face, yb, yt):
     s = 1 if side == "s" else -1
-    z = face - s * 9
+    z = face - s * (4 if op["design"] == "garage" else 9)   # N667: the garage door nearer the front
     x0, x1 = op["x"]
     if op["design"] == "garage":                                    # the up-and-over door, its ribs
         # N652 (28 Dec: "any other unopening doors"): the panel is a part hinged at its head: a tap swings it up under the garage's ceiling (SHUT: a tap only)
@@ -3562,27 +3562,30 @@ def door_leaves(o, floor):
                 p1.box("chrome", mid - 10, hy - 2, L + s_ * 1.5, mid - 7, hy + 2, L + s_ * 4.5)   # clear of the other panel as it folds
             continue
         H = hang(floor, d, 1.75)
-        p = o.part("door." + d["id"], H["pivot"], "y", H["angle"], t0=H["t0"], label=DOOR_NAMES.get(d["id"], (d["id"],))[0])
+        sh = -door_room_side(floor, d) * 7.0 if d["id"] == "airing_door" else 0.0       # N667 (28 Dec): the boiler cupboard's door at the landing face, not set back in its frame
+        piv = (H["pivot"][0] + sh, H["pivot"][1], H["pivot"][2]) if d["axis"] == "z" else H["pivot"]
+        p = o.part("door." + d["id"], piv, "y", H["angle"], t0=H["t0"], label=DOOR_NAMES.get(d["id"], (d["id"],))[0])
         lat = b - 7 if H["end"] == "a" else a + 7                         # the lever by its free edge, pointing back to the hinge
         if d["axis"] == "x":
             p.box(m, a, y + 0.5, L - 1.75, b, y + D.DOOR_H - 0.8, L + 1.75)
             hinges(p, "x", H["hinge"] + H["u"] * 0.4, L - 1.75, L + 1.75, y)   # three hinges on its hinge edge
             for s_ in (-1, 1):
                 lever(p, "x", L + s_ * 1.75, s_, lat, hy + 1, -H["u"])    # a lever on a rose, each face (was a chrome bar)
-        elif d["id"] == "airing_door":                               # N651 (her photo): the door is the chalkboard and its white frame from 52 up; the white board under it is fixed (the opening's own), with the vent; no handle seen, a hinge low on the bathroom side
-            p.box(m, L - 1.75, y + 52, a, L + 1.75, y + D.DOOR_H - 0.8, b)
-            o.box(m, L - 1.75, y + 0.5, a, L + 1.75, y + 51.5, b)
+        elif d["id"] == "airing_door":                               # N651 (her photo): the door is the chalkboard from 52 up, edge to edge (N667); the white board under it is fixed (the opening's own), with the vent; no handle seen, hinges low on the bathroom side
+            Lc = L + sh
+            p.box(m, Lc - 1.75, y + 52, a, Lc + 1.75, y + D.DOOR_H - 0.8, b)
+            o.box(m, Lc - 1.75, y + 0.5, a, Lc + 1.75, y + 51.5, b)
             for hz in (60, 110, 160):
-                p.box("steel_dark", L - 2.1, y + hz, H["hinge"] + H["u"] * 0.4 - 1, L + 2.1, y + hz + 7, H["hinge"] + H["u"] * 0.4 + 1)
+                p.box("steel_dark", Lc - 2.1, y + hz, H["hinge"] + H["u"] * 0.4 - 1, Lc + 2.1, y + hz + 7, H["hinge"] + H["u"] * 0.4 + 1)
         else:
             p.box(m, L - 1.75, y + 0.5, a, L + 1.75, y + D.DOOR_H - 0.8, b)
             hinges(p, "z", H["hinge"] + H["u"] * 0.4, L - 1.75, L + 1.75, y)
             for s_ in (-1, 1):
                 lever(p, "z", L + s_ * 1.75, s_, lat, hy + 1, -H["u"])
-        if d["id"] == "airing_door":                                 # N651 (her photo, 28 Dec): a tall chalkboard in a white frame, a short white wooden panel under it with a square dark vent
+        if d["id"] == "airing_door":                                 # N651/N667 (her photo, 28 Dec): the whole upper door chalkboard, a short white wooden panel under it with a square dark vent
             for s_ in (-1, 1):
-                p.box("chalk", L + s_ * 1.75, y + 60, a + 7, L + s_ * 2.15, y + D.DOOR_H - 9, b - 7)
-                o.box("black", L + s_ * 1.75, y + 13, (a + b) / 2 - 6.5, L + s_ * 2.15, y + 26, (a + b) / 2 + 6.5)   # the fixed board's vent, a dark hole
+                p.box("chalk", Lc + s_ * 1.75, y + 52, a, Lc + s_ * 2.15, y + D.DOOR_H - 0.8, b)
+                o.box("black", Lc + s_ * 1.75, y + 13, (a + b) / 2 - 6.5, Lc + s_ * 2.15, y + 26, (a + b) / 2 + 6.5)   # the fixed board's vent, a dark hole
         if d["id"] == "bath_door":                                   # N655 (her photo, 28 Dec: "just black outline metal, no middle"): the toilet signs, a woman over a man, on the landing face, each one thin black line round its shape, open in the middle
             import math as _m
             xc, s_ = (a + b) / 2, -door_room_side(floor, d)
