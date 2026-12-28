@@ -27,8 +27,8 @@ pavement), PR 633 (V6.87: N750, the hall's warm-up asks for the living room's ga
 **Open PRs (all drafts; each needs main merged in, its rows renumbered if they clash, then `tools/ship.py`):**
 - **PR 626** (N752, was N690; N753 edge speckle, not started): mirrors reflect all the time. Main merged in; the mirrors' visits to other
   rooms now wait for the warm-up (its hitch-walk said "the warm-up never finished"). Ship when CI is green; watch `hitch-speed`.
-- **PR 623** (N700 to N702, and the next storage designs as rows N730 to N736: renumber those to N740 on, PR 624's N730 to N733 are on main): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
-  in a sandbox without node deps. Its N703 (look at it rendered) is not done.
+- **PR 623** (N700 to N702, and the next storage designs as rows N740 to N746, renumbered): more made-to-fit furniture and storage as new Designs choices (off by default). Conflicts. `names` fails only
+  in a sandbox without node deps. Its N703: the pieces drawn in the built site; standing in each room is hers. Ready to ship.
 - **PR 625** (the larder thread): replaces the larder bags layout and more larder designs; do not fold her larder-bags edit in until it lands.
 - **PR 628** (draft): the main bathroom's second round (after PR 620). **PR 629** (draft): the stairwell.
 - **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)

@@ -61,6 +61,18 @@ TYPES = {
     "pegboard": dict(n="Oak pegboard", look="st_oakpeg", what="an oak board drilled for oak pegs, a lipped shelf",
                      size=lambda w, d, h: (w, min(d, 10), h), oak=lambda W, D, H: _oak((W, H), (W, D)),
                      fit=lambda W, D, H: [("oak pegs", 8, PEG)], days=0.5),
+    "fullcab": dict(n="Full-height cupboard and shelves", look="mf_fullcab", what="floor to ceiling: two doors below, four open shelves over, books and boxes",
+                    size=lambda w, d, h: (w, min(d, 40), min(h, 200)), oak=lambda W, D, H: _oak((W, 90), (W, D), (H, D), (H, D), (W, D), (W, D), (W, D), (W, D)),
+                    ply=lambda W, D, H: _oak((W, H)), fit=lambda W, D, H: [("hinges", 4, HINGE), ("knobs", 2, 4)], days=3),
+    "display": dict(n="Lit glass display cabinet", look="mf_display", what="a cupboard below, four glass shelves with a warm LED strip behind glass doors",
+                    size=lambda w, d, h: (min(w, 60), min(d, 30), min(h, 200)), oak=lambda W, D, H: _oak((W, 60), (H, D), (H, D), (W, D), (W, D), (W, 10)),
+                    ply=lambda W, D, H: _oak((W, H)), fit=lambda W, D, H: [("glass shelves and door, cut to size", 1, 140), ("LED strip and driver", 1, 18), ("hinges", 2, HINGE)], days=3),
+    "pantry": dict(n="Tall pantry with baskets", look="mf_pantry", what="six oak shelves with a low front rail, rattan baskets on every third",
+                   size=lambda w, d, h: (w, min(d, 45), min(h, 200)), oak=lambda W, D, H: _oak((H, D), (H, D), (W, D), (W, D), (W, D), (W, D), (W, D), (W, D)),
+                   ply=lambda W, D, H: _oak((W, H)), fit=lambda W, D, H: [("rattan baskets", 4, 9)], days=2),
+    "workwall": dict(n="Workshop wall: pegboard, shelves, bins", look="mf_workwall", what="a bench and pegboard, then three deep shelves with bins",
+                     size=lambda w, d, h: (w, min(d, 45), min(h, 200)), oak=lambda W, D, H: _oak((100, D), (H, D), (H, D), (100, 40), (W, D), (W, D)),
+                     ply=lambda W, D, H: _oak((100, 105)), fit=lambda W, D, H: [("steel bins", 6, 6), ("pegs and hooks", 1, 20)], days=2),
     "airer": dict(n="Ceiling pulley airer, made to length", look="st_airer", what="cast-iron rack ends, four pine laths cut to the place, a pulley",
                   size=lambda w, d, h: (w, min(d, 38), min(h, 17)), oak=lambda W, D, H: 0,
                   fit=lambda W, D, H: [("Clothesmaid kit with laths cut to length", 1, 74.99 + 15 * max(0, (W - 90) / 30))], days=0.25),
@@ -68,6 +80,9 @@ TYPES = {
 # The plan's named pieces, where a place takes them (a nook's id, or the place's own); the gaps' pieces by what their place takes.
 NAMED = {"records": "records", "faceout": "faceout", "bath_slope": "slope", "store": "pullout", "hall_floor3": "bench",
          "landing_floor4": "alcove", "landing_floor5": "alcove"}
+# N700: more than one piece a place (a place's first piece is _type_for's): (place, type), id mf_<place>_<type>
+EXTRA = [("landing_floor3", "display"), ("landing_floor3", "fullcab"), ("landing_floor6", "fullcab"), ("landing_floor2", "fullcab"),
+         ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall")]
 GAP_TYPE = {"wall": "wallcab", "lamp": "lamp", "table": "sidetable"}
 
 
@@ -97,32 +112,39 @@ def _slope(p):
     return tuple(round(min(M.headroom(x, x + 1, z) for z in (b[2], b[5])) - f0 - 1, 1) for x in (b[0] + 1, b[3] - 2))
 
 
+def _piece(p, t, gap, mid):
+    T = TYPES[t]
+    W, D, H = (round(v, 1) for v in T["size"](p["w"], p["d"], p["h"]))
+    ends = None
+    if t == "slope":
+        ends = _slope(p)
+        H = min(max(ends), 180)
+    oak, ply = T["oak"](W, D, H) * WASTE, T.get("ply", lambda *a: 0)(W, D, H) * WASTE
+    fit = T["fit"](W, D, H)
+    mats = oak * OAK_M2 + ply * PLY_M2 + sum(n * c for _w, n, c in fit)
+    lo, hi = round(mats + T["days"] * DAY[0], -1), round(mats + T["days"] * DAY[1], -1)
+    boards = ", ".join(x for x in (f"{oak:.2f} m² of 18 mm oak" if oak else "", f"{ply:.2f} m² of 12 mm ply" if ply else "") if x)
+    fits = ", ".join(f"{n} {w}" if n > 1 else w for w, n, _c in fit)
+    size = f"{W:g} × {D:g} × {H:g}" + (f" (the roof {min(ends):g} to {max(ends):g})" if ends else "")
+    return dict(id=mid, place=p["id"], room=p["room"], type=t, n=T["n"], look=T["look"], w=W, d=D, h=H, ends=ends,
+                    boards=boards, fittings=fits, days=T["days"], cost=(lo, hi), gap=gap,
+                    line=f"{T['n']}: {T['what']}; {P.NAMES[p['room']]}, {p['n'][0].lower() + p['n'][1:]}; {size} cm; "
+                         f"about £{lo:,.0f}–{hi:,.0f} ({boards}{', ' if boards and fits else ''}{fits}; "
+                         f"a joiner {T['days']:g} day{'s' if T['days'] > 1 else ''}; fit.SOURCES madefit)")
+
+
 @functools.lru_cache(None)
 def _all():
     G, out = P.gaps(), []
+    ex = {}
+    for pid, t in EXTRA:
+        ex.setdefault(pid, []).append(t)
     for p in P.places():
         gap = p["id"] in G and not G[p["id"]].startswith("only a small plant")
         t = _type_for(p, gap)
-        if not t:
-            continue
-        T = TYPES[t]
-        W, D, H = (round(v, 1) for v in T["size"](p["w"], p["d"], p["h"]))
-        ends = None
-        if t == "slope":
-            ends = _slope(p)
-            H = min(max(ends), 180)
-        oak, ply = T["oak"](W, D, H) * WASTE, T.get("ply", lambda *a: 0)(W, D, H) * WASTE
-        fit = T["fit"](W, D, H)
-        mats = oak * OAK_M2 + ply * PLY_M2 + sum(n * c for _w, n, c in fit)
-        lo, hi = round(mats + T["days"] * DAY[0], -1), round(mats + T["days"] * DAY[1], -1)
-        boards = ", ".join(x for x in (f"{oak:.2f} m² of 18 mm oak" if oak else "", f"{ply:.2f} m² of 12 mm ply" if ply else "") if x)
-        fits = ", ".join(f"{n} {w}" if n > 1 else w for w, n, _c in fit)
-        size = f"{W:g} × {D:g} × {H:g}" + (f" (the roof {min(ends):g} to {max(ends):g})" if ends else "")
-        out.append(dict(id=f"mf_{p['id']}", place=p["id"], room=p["room"], type=t, n=T["n"], look=T["look"], w=W, d=D, h=H, ends=ends,
-                        boards=boards, fittings=fits, days=T["days"], cost=(lo, hi), gap=gap,
-                        line=f"{T['n']}: {T['what']}; {P.NAMES[p['room']]}, {p['n'][0].lower() + p['n'][1:]}; {size} cm; "
-                             f"about £{lo:,.0f}–{hi:,.0f} ({boards}{', ' if boards and fits else ''}{fits}; "
-                             f"a joiner {T['days']:g} day{'s' if T['days'] > 1 else ''}; fit.SOURCES madefit)"))
+        if t:                                   # the place's own piece first: the room's Made to fit set-up takes a place's first (24_ideas.js)
+            out.append(_piece(p, t, gap, f"mf_{p['id']}"))
+        out += [_piece(p, t2, gap, f"mf_{p['id']}_{t2}") for t2 in ex.get(p["id"], [])]
     return out
 
 
