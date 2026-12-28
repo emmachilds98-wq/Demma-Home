@@ -39,7 +39,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
     ["glass", "Angled glass", "60 black glass, angled, quieter to work under (Bosch DWK67EM60B, B&Q)", "#26282a", [300, 480], ["kopt.hood.glass"]]] },
-  106: { name: "Kitchen door", plan: "now", c: [   // N780 (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
+  180: { name: "Kitchen door", plan: "now", c: [   // N780 (slot 180: 106 is the units' handles) (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
     ["now", "As it is", "Her 80 opening, no door", "#d6cdbf", [0, 0], []],
     ["slide", "Sliding door", "84 × 205 white leaf on a soft-close track, parks on the bare wall toward the store; no swing (E)", "#f2f2f0", [180, 380], ["kopt.kdoor.slide"]],
     ["pocket", "Pocket door", "A 762 leaf slides into the stair wall (Eclisse kit, 100 wall): building work, a stud wall only", "#ebeae6", [700, 1400], ["kopt.kdoor.pocket"]],

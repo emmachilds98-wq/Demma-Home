@@ -257,6 +257,7 @@ newest: the laminate floor and the breakfast bar). And `photo_kitchen_cubby_door
 - **Wall units** over both runs; **black bevelled metro tiles** between (light grout), to the ceiling behind the cooker.
 - **On the side (the photo of 30 Oct; V2.41):** a white dome kettle on the side run by the corner, a black basket air fryer round the
   corner by the kitchen roll (bottles, a cereal box and a colander there too: not drawn).
+- **N780 (28 Dec 2026), the door:** "Give the kitchen an acceptable door given the small amount of space". The frame stays empty in the plan; the wall past its stairs end (the store side) is bare for 86 (her switch is on the bar's side), so a slider or a pocket door fits there; a hinged leaf doesn't (in: the bar's end or the way to the store; out: the WC door or the stairs' foot, the landing 92 square). Options only (`survey_data.KDOOR_OPTS`).
 - **Worktop:** black speckled laminate. **Floor:** grey wood-effect laminate (it was cream vinyl tiles). **Ceiling:** textured white,
   LED battens. **Breakfast bar:** black top on chrome legs by the door, two black chairs.
 - **v73, the client:** "the kitchen bar on the left as you come in is in line across the wall. then the boiler is in the corner next to
