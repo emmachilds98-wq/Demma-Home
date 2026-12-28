@@ -9,7 +9,6 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { Sky } from "three/addons/objects/Sky.js";   // the sky over the whole house   // the lights' glow
 
 const GS = { need: 2, moving: false, tween: null, baseFov: 50, livOut: false, hfloor: "all", hfview: "angle", roomKey: "", RMODE: "in", hereRoom: null, standSpot: null, cabSnap: false, bar1: null, actId: null };   // N203: the state more than one part sets (an ES module can't set another's binding)

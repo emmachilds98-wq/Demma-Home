@@ -427,6 +427,9 @@ the door. Also room for improvement." The gap: "Left wall behind airing cupboard
   marble-effect floor tiles (60 × 60). V2.40 (the photo again): the wall tiles stacked in straight columns, greige with fine grey
   streaks along them (a travertine look); the window frosted; on the slim cabinet a grey toothbrush cup and a white hand wash; a black
   mat on the floor by the bath, in front of the toilet.
+- **Drawn from the photos (N694, 28 Dec):** the basin's front in a wave with a belly under it; a drawer over a door at each end of the
+  vanity, one tall door between; three round slotted vents on the slim cabinet; a black waterfall tap; the bath's plug black, at the
+  shower's end; one flat grey rail from wall to wall round the bath; the toilet's lid shut. The shower's bar mixer is E: no photo shows it.
 - **The door (the client, 31 Oct):** hinged on the bath's side (the photo from the door); it "doesnt open all the way, most of the way but
   hits the bath just before it gets to fully open leaving roughly 15cm gap behind the door".
 

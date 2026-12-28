@@ -72,7 +72,7 @@ function pieceShade(F, mat) {
   const me = new THREE.Mesh(geo, mat); me.raycast = () => {}; me.renderOrder = 1; me.name = "pieceShade"; return me;
 }
 /* N112: the shade where a room's walls meet floor, ceiling and each other (model.edge_shade): one mesh a floor, pieceShadeMat's
-   shader, its own key so the cuts cut it; not drawn where GTAO draws this frame */
+   shader, its own key so the cuts cut it; always drawn (N682), so it never comes and goes */
 function edgeShadeMat() {
   const tex = canvasTex(4, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h);   // deeper than a piece's: a corner's shade reads across a room
     for (const [t, a] of [[0, 0.42], [0.2, 0.25], [0.45, 0.11], [0.75, 0.035], [1, 0]]) gr.addColorStop(t, `rgba(0,0,0,${a})`);
@@ -88,8 +88,7 @@ function edgeShade(F, mat) {
   }
   if (!pos.length) return null;
   const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); geo.computeVertexNormals();
-  const me = new THREE.Mesh(geo, mat); me.raycast = () => {}; me.renderOrder = 1; me.name = "edgeShade"; let on = true;
-  Object.defineProperty(me, "visible", { get: () => on && !(postLive() && aoLive()), set: v => { on = v; } });   // not drawn at all while GTAO draws
+  const me = new THREE.Mesh(geo, mat); me.raycast = () => {}; me.renderOrder = 1; me.name = "edgeShade";
   return me;
 }
 /* N37: from outside a material's pieces on every floor one draw (the floors shown always a run); made when first wanted

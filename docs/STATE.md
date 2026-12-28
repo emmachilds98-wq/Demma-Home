@@ -96,7 +96,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - One exposure a time of day for the whole house. Every room's lights are always on, each set by its own room.
 - Every light shows its bulb lit (N345): the living room's spot heads and lamp a lit bulb face with a soft glow in its own colour; the bedrooms' drum shades and the lower landing's glass dome glow from inside; Ideas' paper lamp shades lit. No light level changed.
 - Every room's ceiling light has a lit fitting (N346): the bathroom, the garage and the stores a flush dome; the WC's bulb under its shade; each house bulb and dome a soft glow round it (stronger by evening, faint by day); Look's globe and dome softly lit. No light level changed.
-- HD on a real graphics card and the iPhones: soft shadows, GTAO, glow and windows' daylight. Fast keeps the rest.
+- HD on a real graphics card and the iPhones: soft shadows, windows' daylight; a PC's GTAO. Fast keeps the rest.
 - Windows' daylight (N582, 27 Dec): each window's light lies flat on the wall's inner face, so it reaches the ceiling and leaves no burnt wedge in the recess or dark slant beside it.
 - Beds' covers (N580, 27 Dec): one duvet cloth over the top, sides and foot, turned down at the pillows, and a throw on the same surface (`bedCovers` in `20_4_house_build.js`, read from the model's duvet and throw boxes; every bed drawn that way).
 - Office chairs (N583, 27 Dec): backs and seats in a dark woven cloth (`chair_cloth`), shaded smooth; the walking-figure lamp's limbs one piece each.
@@ -109,6 +109,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Shade bands where walls meet floors, ceilings and corners on every path, and shade round each piece's foot.
 - The ceiling bulbs lit and warm, with a faint glow on the ceiling round each pendant, seen from in a room (V3.76).
 - **The bathroom radiator (N401, 16 Dec):** a tall black radiator with horizontal bars, 120 high, bars in groups of four with gaps, 10 up to 155, its top just under the mirror's top (N490, her 24 Dec photos), 42 wide (E) on the stairs' wall past the vanity; the client's photos will fix its width and place.
+- **Both bathrooms moulded as the photos (N694, 28 Dec):** the basins, bath, toilets, cisterns and curtain are lofts (`model.py` `loft`: rings skinned smooth), not boxes; the stone tile has ragged lines and dark grout; the roof tiles are dark brown (N691).
 - **The bathroom window (N402, 16 Dec):** runs to the right-hand wall over the bath.
 - **The bathroom door and vent (N475, N476, 17 Dec):** the front wall 2.2 back, the door stops on the bath's end at about 76°; a 40 wide vent box (E) across the bathroom at the dormer's front, on through bedroom 2, full-height ceiling either side.
 - **Doors that open (N650 to N655, 28 Dec):** the back door has a lever each face and opens on a tap; the garage door lifts up under its ceiling on a tap; the boiler cupboard's door swings out onto the landing (white frame, chalkboard, short white panel with a square vent; shut until tapped; inside, floor clear, two copper pipes and the pump 2.5 up); the bathroom door carries the toilet signs (black outlines) on its landing face.
@@ -195,7 +196,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 
 **Speed** (`tools/perf_budget.json`, in the checks; `docs/NOTES.md` section 3):
 - The first picture builds few shaders and fetches what it shows first; rooms are warmed before you reach them.
-- A phone and a PC leave out the shade and the glow while moving and bring them back 0.25 s after you stop.
+- **Light holds still (N680-N684, 28 Dec):** nothing is left out or added as you move. No camera glow (bloom); the drawn edge shade always on, a PC's live shade (GTAO) at half strength over it, a phone's off; a lamp's highlight has the lamp's size and stays in its own room (`softLamps`, `01`).
+- **The living room looks the same from the hall as from inside (N685):** its own lights are on in every view, on phones too; its door, window view and sun patches are the same from both sides. A phone holds the eight nearest house lights; the kitchen's first light is the only one casting shadows, wherever you are.
 - How hard the 3D works is one table: `TIERS` and `STEP` at the top of `01_renderer.js`, the live state in `Q`; `?q=pc|phone|low|other` forces a tier (N320).
 - The tier is a first guess from the chip's name; the speed check's verdict is kept for the next visit (an Intel, AMD, Snapdragon X or Apple M that draws HD quickly gets the pc row, N323).
 - Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`; two frames given one time no longer stop it for good, N610).
@@ -219,7 +221,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 ## Your devices (the client, 27 Oct 2026)
 | Who | Device | How the 3D draws there |
 |---|---|---|
-| Emma | iPhone 15 Pro | HD at 2× with the shade, glow and soft shadows; steps down only if slow |
+| Emma | iPhone 15 Pro | HD at 2× with the drawn shade and soft shadows; steps down only if slow |
 | Dave | iPhone 16 | The same |
 | Emma | PC, RTX 5070 (the main way in) | HD on every visit, never stepped down (a browser hiding the card's name is taken as one) |
 | Dave | PC, RTX 3060 | The same |

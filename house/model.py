@@ -261,6 +261,16 @@ class Out:
         stretched sx along x and sz along z (oval)."""
         self.lathes.append(dict(m=m, c=[round(cx, 1), round(y0, 1), round(cz, 1)], p=[[round(r, 2), round(h, 2)] for r, h in prof], s=[round(sx, 3), round(sz, 3)], t=self._t()))
 
+    def loft(self, m, rings, square=False):
+        """N694: a moulded shape (a bath, a basin, a pan): rings of as many points each [(x, y, z)], skinned one to the next and shaded
+        smooth. The rings run as a turned shape's profile does (up the outside, over the rim, down the inside), each ring anticlockwise
+        in x, z. Kept among the turned shapes: its box as their radius 1 and stretch, its rings from its middle (g).
+        square: it stands on the floor as a box does (sq: its shade there)."""
+        P = [p for r in rings for p in r]; lo, hi = [min(p[k] for p in P) for k in range(3)], [max(p[k] for p in P) for k in range(3)]
+        cx, y0, cz = round((lo[0] + hi[0]) / 2, 1), round(lo[1], 1), round((lo[2] + hi[2]) / 2, 1)
+        self.lathes.append(dict(m=m, c=[cx, y0, cz], p=[[1, 0], [1, round(hi[1] - y0, 2)]], s=[round((hi[0] - lo[0]) / 2, 3), round((hi[2] - lo[2]) / 2, 3)],
+                                g=[[round(v, 1) for x, y, z in r for v in (x - cx, y - y0, z - cz)] for r in rings], t=self._t(), **(dict(sq=1) if square else {})))
+
     def part(self, name, pivot, axis, angle, t0=0, label=None):
         """v68: a piece that moves in the viewer (the ottoman's lid): its own boxes, turning `angle` degrees about `axis` through `pivot`.
         V1.26: the doors too (axis "y", upright through the hinge): t0 how far it starts (0 shut, 1 open), label its name on its card."""
@@ -1040,8 +1050,8 @@ def roof(o):
                                                (ZC_BACK, under_back(ZC_BACK) - 1.5), (bz, under_back(bz) - 1.5), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            vz0 = vent_z()[0]; ys = yf + B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
-            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, ys), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
+            vz0 = vent_z()[0]; yb_ = yf + B["beam_y"]                 # N690: and on under the box to the slope's top (the roof's timbers showed there)
+            o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, yb_), (DORMER_BACK, yb_), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
     # flat roof meets the slope
@@ -3329,35 +3339,66 @@ def bathroom(o):
     xw = WIDTH - 0.5                                               # the side wall (the party wall's plaster)
     o.item("bath.vanity", "The vanity unit", "bathroom", src="client's photo + E (85?)", data=("BATH", "vanity"), axis="z")
     v = B["vanity"]; za, zb = v["z"]; xc = xw - v["d"]
-    o.box("gloss", xc + 3, y, za + 1, xw, y + 10, zb - 1)          # plinth, set back
-    o.box("gloss", xc + 1.8, y + 10, za, xw, y + v["top"] - 4, zb)  # carcass, the fronts over it
-    # the basin's top round an opening, the basin itself sunk in it (its sides, its floor, the plughole), not a plate
-    bx0_, bx1_, bz0_, bz1_ = xw - v["basin_d"] + 6, xw - 10, za + 8, zb - 8
-    yt, yb = y + v["top"], y + v["top"] - 13
-    for (x0_, x1_, z0_, z1_) in ((xw - v["basin_d"], bx0_, za - 1, zb + 1), (bx1_, xw, za - 1, zb + 1), (bx0_, bx1_, za - 1, bz0_), (bx0_, bx1_, bz1_, zb + 1)):
-        o.box("fitting", x0_, yt - 4, z0_, x1_, yt, z1_)
-    for (x0_, x1_, z0_, z1_) in ((bx0_, bx0_ + 1.2, bz0_, bz1_), (bx1_ - 1.2, bx1_, bz0_, bz1_), (bx0_ + 1.2, bx1_ - 1.2, bz0_, bz0_ + 1.2), (bx0_ + 1.2, bx1_ - 1.2, bz1_ - 1.2, bz1_)):
-        o.box("sanitary", x0_, yb, z0_, x1_, yt - 0.05, z1_)
-    o.box("sanitary", bx0_ + 1.2, yb, bz0_ + 1.2, bx1_ - 1.2, yb + 1.2, bz1_ - 1.2)
-    o.lathe("chrome", (bx0_ + bx1_) / 2, yb + 1.2, (bz0_ + bz1_) / 2, [(0, 0), (2, 0), (2, 0.2), (0, 0.2)])
-    sec = [za, za + 28, za + 56.5, zb]                              # a drawer over a door at the far end, two doors nearer the door
-    for i in range(3):                                              # N198: each door and the drawer its own front, 1.8, a 3 mm gap round each
-        s_a, s_b = sec[i] + 0.15, sec[i + 1] - 0.15
-        o.box("gloss", xc, y + 10.3, s_a, xc + 1.8, y + (63.7 if i == 0 else v["top"] - 4.3), s_b)
-        if i == 0:
-            o.box("gloss", xc, y + 64.3, s_a, xc + 1.8, y + v["top"] - 4.3, s_b)
-    for zz in (sec[1] - 4, sec[2] + 4, (sec[2] + sec[3]) / 2 + 4):  # chrome bar handles, upright on the doors
-        o.box("chrome", xc - 2.5, y + 40, zz - 0.6, xc, y + 56, zz + 0.6)
-    o.box("chrome", xc - 2.5, y + 72, (sec[0] + sec[1]) / 2 - 7, xc, y + 73.2, (sec[0] + sec[1]) / 2 + 7)
-    zt = (za + zb) / 2                                              # the black waterfall tap
-    o.box("bfit", xw - 8, y + v["top"], zt - 1.5, xw - 4, y + v["top"] + 22, zt + 1.5)      # rounded
-    o.box("bfit", xw - 16, y + v["top"] + 18, zt - 2.5, xw - 4, y + v["top"] + 22, zt + 2.5)
+    top = v["top"]; zm = (za + zb) / 2; hz = (zb - za) / 2 + 0.6
+    o.box("gloss", xc + 0.6, y, za, xw, y + 10, zb)                 # the plinth, near flush (the photo)
+    o.box("gloss", xc + 1.8, y + 10, za, xw, y + top - 16, zb)     # the carcass, the fronts over it; its sides and fascia up to the basin
+    for z_ in (za, zb - 1.8):
+        o.box("gloss", xc + 1.8, y + top - 16, z_, xw, y + top - 3, z_ + 1.8)
+    # N694: the basin moulded as the photo: its front in a wave, shallow at the ends and full in the middle, a belly under it over the
+    # fascia, a wide oval bowl, a ledge at the wall for the tap
+    end = v["d"] + 2.0; wave = lambda z: (0.5 + 0.5 * math.cos(math.pi * max(-1, min(1, (z - zm) / hz)))) ** 0.8
+    reach = lambda z: end + (v["basin_d"] - end) * wave(z)
+    crest = [(z, y + top - 3.4 - 11 * wave(z)) for z in (za + (zb - za) * k / 20 for k in range(21))]
+    o.prism("gloss", "x", xc, xc + 1.8, [(za, y + top - 20)] + [(zb, y + top - 20)] + crest[::-1])                        # the fascia, up to the belly
+    def outer(f):                                                   # f 0 at the belly's foot (the fascia's face) to 1 at the rim
+        R = rring(0, 1, 0, zm - hz, zm + hz, [(0.02, 0.5), (0.06, 2.5), (0.06, 2.5), (0.02, 0.5)], 4, 12); out = []
+        for q, _, z in R:                                          # q: 0 the front, 1 the wall
+            w, fr = wave(z), min(1, (1 - q) * 1.25) ** 3; dep = (v["d"] - 0.6) + (reach(z) - v["d"] + 0.6) * math.sin(f * math.pi / 2)
+            out.append((xw - (1 - q) * dep, y + top - 2.2 - (1.6 + 11 * w) * (1 - math.sin(f * math.pi / 2) ** 1.6 if f < 1 else 0) * fr - 1.4 * (1 - fr) * (1 - f), z))
+        return out
+    def rim_(dy, i):                                                # the rim's outer edge, rolled over
+        R = rring(0, 1, 0, zm - hz + i, zm + hz - i, [(0.02, 0.5), (0.06, 2.5), (0.06, 2.5), (0.02, 0.5)], 4, 12)
+        return [(xw - (1 - q) * (reach(z) - i), y + top + dy, z) for q, _, z in R]
+    def bowl(dy, iz, ib, ff, r):                                    # the bowl: iz in from each end, ib from the wall, ff from the front's wave
+        R = rring(0, 1, 0, zm - hz + iz, zm + hz - iz, [(0.3 * r, 12 * r), (0.5 * r, 22 * r), (0.5 * r, 22 * r), (0.3 * r, 12 * r)], 4, 12)
+        return [(xw - ib - (1 - q) * (reach(z) - ff - ib), y + top + dy, z) for q, _, z in R]
+    o.loft("sanitary", [outer(f) for f in (0, 0.12, 0.25, 0.4, 0.55, 0.7, 0.85)] + [rim_(-1.4, 0), rim_(-0.6, 0.1), rim_(-0.1, 0.6), rim_(0, 1.4),
+                       bowl(0, 4, 10.5, 2.6, 0.8), bowl(-0.4, 4.8, 11.2, 3.3, 0.85), bowl(-2, 6.5, 12, 4.4, 0.9), bowl(-6, 11, 13.2, 6.5, 1),
+                       bowl(-9.5, 17, 14.6, 10, 1), bowl(-11.6, 25, 17, 14, 1), bowl(-12.4, 32, 20, 18, 1), bowl(-12.8, 39, 23.5, 20, 1)])
+    zt = zm
+    o.lathe("chrome", xw - 24, y + top - 12.7, zt, [(2.4, 0), (2.3, 0.4), (1.6, 0.5), (1.3, 0.2), (0, 0.2)])                       # the waste
+    o.tube("chrome", "x", xw - 13.2, xw - 11.6, zt - 7, y + top - 3.6, 1.3, 14); o.tube("black", "x", xw - 13.4, xw - 13.1, zt - 7, y + top - 3.6, 0.8, 12)   # the overflow
+    s3 = (zb - za) / 3                                              # a drawer over a door at each end, one tall door between (the photo)
+    for i in range(3):                                              # each its own front, 1.8, a 3 mm gap round it
+        s_a, s_b = za + s3 * i + 0.15, za + s3 * (i + 1) - 0.15
+        o.box("gloss", xc, y + 10.3, s_a, xc + 1.8, y + (top - 20.3 if i == 1 else 49.8), s_b)
+        if i != 1:
+            o.box("gloss", xc, y + 50.1, s_a, xc + 1.8, y + top - 20.3, s_b)
+    def pull(yy0, yy1, z0_, z1_):                                   # a bow handle: two chrome feet, a dark bar between them
+        up = yy1 - yy0 > z1_ - z0_
+        for f0, f1 in (((yy0, yy0 + 1.5), (z0_, z1_)), ((yy1 - 1.5, yy1), (z0_, z1_))) if up else (((yy0, yy1), (z0_, z0_ + 1.5)), ((yy0, yy1), (z1_ - 1.5, z1_))):
+            o.box("chrome", xc - 2.6, y + f0[0], f1[0], xc, y + f0[1], f1[1])
+        o.box("steel_dark", xc - 2.7, y + yy0 + (1.5 if up else 0), z0_ + (0 if up else 1.5), xc - 1.7, y + yy1 - (1.5 if up else 0), z1_ - (0 if up else 1.5))
+    for i in (0, 2):
+        zc_ = za + s3 * (i + 0.5); pull(57.2, 58.6, zc_ - 7, zc_ + 7)
+    for zc_ in (za + s3 - 4, za + s3 * 2 - 4, za + s3 * 2 + 4):
+        pull(32, 46, zc_ - 0.7, zc_ + 0.7)
+    yk = y + top                                                    # the black waterfall tap: a short square body, a lip curving out, a flat lever
+    o.lathe("bfit", xw - 6, yk - 0.1, zt, [(3.2, 0), (3.2, 0.5), (2.5, 0.9), (2.4, 9.6), (0, 9.8)])
+    o.prism("bfit", "z", zt - 2.4, zt + 2.4, [(xw - 4, yk + 9.6), (xw - 8, yk + 10.2), (xw - 12, yk + 9.8), (xw - 15.4, yk + 8.4), (xw - 17.4, yk + 6.4), (xw - 16.8, yk + 6.1),
+                                              (xw - 14.6, yk + 7.6), (xw - 11.6, yk + 8.6), (xw - 8.2, yk + 7.6), (xw - 4, yk + 6.4)], sm=True)
+    o.lathe("bfit", xw - 6, yk + 9.7, zt, [(2.2, 0), (2.2, 1.6), (1.8, 2), (0, 2)])
+    o.prism("bfit", "z", zt - 1.5, zt + 1.5, [(xw - 3.6, yk + 11.4), (xw - 3.6, yk + 12.2), (xw - 12.6, yk + 14.6), (xw - 12.8, yk + 14)], sm=True)
     o.item("bath.slim", "The slim cabinet", "bathroom", src="client's photo + E", data=("BATH", "slim"), axis="z")
     sl = B["slim"]; s0, s1 = sl["z"]                                # the slim cabinet, its round vents
     o.box("gloss", xw - sl["d"] + 1.8, y + 0.3, s0, xw, y + sl["h"], s1)   # N198: the carcass, its door over it with a 3 mm gap
     o.box("gloss", xw - sl["d"], y + 0.6, s0 + 0.15, xw - sl["d"] + 1.8, y + sl["h"] - 0.3, s1 - 0.15)
-    for yy in (22, 44, 66):
-        o.box("gap", xw - sl["d"] - 0.3, y + yy - 4, (s0 + s1) / 2 - 4, xw - sl["d"], y + yy + 4, (s0 + s1) / 2 + 4)
+    zc = (s0 + s1) / 2
+    for yy in (16, 40, 66):                                         # three round vents cut in slanting slots (the photo)
+        o.tube("gap", "x", xw - sl["d"] - 0.1, xw - sl["d"] + 0.2, zc, y + yy, 5.2, 28)
+        for k in range(-3, 4):                                      # the strips left between the slots
+            u = k * 1.5; h_ = math.sqrt(max(0, 5.25 ** 2 - u * u)); q = math.sqrt(0.5); w_ = 0.36
+            o.prism("gloss", "x", xw - sl["d"] - 0.25, xw - sl["d"], [(y + yy + (a * h_ - b * w_ - u) * q, zc + (a * h_ + b * w_ + u) * q)[::-1] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
     # on the slim cabinet the grey toothbrush cup and the white hand wash; the black mat by the bath
     o.item("bath.things", "Toothbrush cup and hand wash", "bathroom", kind="decor", src="client's photo (25 Oct) + E (a 7.5 cm tumbler, a 30 cl pump bottle)", measure=False)
     yt0, cz = y + sl["h"], (s0 + s1) / 2
@@ -3372,38 +3413,49 @@ def bathroom(o):
     o.box("bathmat", bm, y + 0.1, -212.0, bm + 50, y + 1.3, -132.0)                                                 # by the bath, in front of the toilet
     o.item("bath.toilet", "The toilet", "bathroom", src="client's photo + E", data=("BATH", "toilet"), axis="x")
     t = B["toilet"]; tx0, tx1 = t["x"]                              # the close-coupled toilet under the window
-    o.box("fitting", tx0, y + 40, zi + 0.5, tx1, y + t["cistern_h"], zi + 18)
-    toilet(o, "fitting", tx0 + 2, tx1 - 2, zi + 18, zi + t["d"], y, y + 40)   # the pan and the seat, turned
-    o.lathe("paper", tx0 + 11.5, y + t["cistern_h"], zi + 8.5, [(2, 0), (5.3, 0), (5.5, 0.4), (5.5, 9.6), (5.3, 10), (2, 10)])   # the roll on the cistern (V2.17: a roll)
+    tc, th = (tx0 + tx1) / 2, (tx1 - tx0) / 2                       # N694: china moulded as the photo: the pan full over its foot, the seat's lid shut, the cistern's lid and button
+    tank(o, "sanitary", tx0, tx1, zi + 0.5, zi + 18.5, y + 40.4, y + t["cistern_h"], 1.2, 4)
+    pan(o, "sanitary", tc, zi, y, [(0, 11, 12, 45), (2, 10.8, 12, 45), (8, 9.8, 12, 43.5), (15, 9.8, 11, 44), (21, 11.4, 8, 48), (26, 14, 5, 53), (31, 16.4, 3, 58), (35, 17.4, 2, 61), (39.4, 17.6, 2, 62)],
+        (th, 19.5, t["d"]), 40.3)
+    o.lathe("chrome", tc + 3, y + t["cistern_h"] - 0.1, zi + 9, [(2.6, 0), (2.6, 0.5), (2.2, 0.8), (0, 0.8)])   # the flush button
+    o.lathe("paper", tx0 + 9.5, y + t["cistern_h"], zi + 8.5, [(2, 0), (5.3, 0), (5.5, 0.4), (5.5, 9.6), (5.3, 10), (2, 10)])   # the roll on the cistern (V2.17: a roll)
     o.item("bath.bath", "The bath, rail and curtain", "bathroom", src="client's photo + E (170?)", data=("BATH", "bath"), axis="z")
     b = B["bath"]; bx0, bx1 = b["x"]; bz0, bz1 = zi + 0.3, zi + b["l"]   # the bath, its panel and rim
-    hb_ = b["h"] - 3                                                # the bath hollow: its panel, its sides, the tub's floor
-    o.box("sanitary", bx0, y, bz0, bx1, y + 12, bz1)               # N183: its panel and sides glazed white (were the woodwork's painted gloss)
-    for (x0, x1, z0, z1) in ((bx0, bx0 + 6, bz0, bz1), (bx1 - 6, bx1, bz0, bz1), (bx0 + 6, bx1 - 6, bz0, bz0 + 6), (bx0 + 6, bx1 - 6, bz1 - 6, bz1)):
-        o.box("sanitary", x0, y + 12, z0, x1, y + hb_, z1)
-    o.box("fitting", bx0 + 6, y + 12, bz0 + 6, bx1 - 6, y + 13, bz1 - 6)
-    o.box("bpanel", bx1, y + 0.5, bz0 + 0.5, bx1 + 0.6, y + hb_ - 0.5, bz1 - 0.5)   # N225: the panel along its open side, its own (hers to change)
-    for (x0, x1, z0, z1) in ((bx0, bx1, bz0, bz0 + 6), (bx0, bx1, bz1 - 6, bz1), (bx0, bx0 + 6, bz0, bz1), (bx1 - 6, bx1, bz0, bz1)):
-        o.box("fitting", x0, y + b["h"] - 3, z0, x1, y + b["h"], z1)
-    o.lathe("chrome", (bx0 + bx1) / 2, y + 13, bz0 + 25, [(0, 0), (2.6, 0), (2.6, 0.3), (0, 0.3)])   # the plug, in the tub (V2.17: round)
-    ry = y + B["rail_y"]; rx = bx1 - 1                              # the rail: along the bath's open side and across its end
-    o.box("chrome", rx - 1, ry, bz0 + 4, rx + 1, ry + 2, bz1)
-    o.box("chrome", bx0 + 0.5, ry, bz1 - 2, rx + 1, ry + 2, bz1)
-    for (cx, cz) in ((rx, bz0 + 6), (rx, bz1 - 1), (bx0 + 3, bz1 - 1)):        # up to the dormer's ceiling (the beam's, by the door end)
-        o.box("chrome", cx - 0.5, ry + 2, cz - 0.5, cx + 0.5, y + (B["beam_y"] if vent_z()[0] <= cz <= vent_z()[1] else CEIL), cz + 0.5)
-    for k in range(12):                                            # the curtain, drawn back to the door end (v69: in folds; V2.17: finer)
-        za_ = bz1 - 17 + k * 1.3; dx = 1.4 * math.sin(k * 1.3)
-        o.box("curtain", rx - 2 + dx, y + 50 + (k % 3), za_, rx - 0.8 + dx, ry, za_ + 1.5)
-    o.lathe("bfit", bx0 + 1.6, y + 120, bz1 - 21, [(0, 0), (1.2, 0), (1.2, 2), (0.9, 2.4), (0.9, 70), (1.2, 70.4), (1.2, 72), (0, 72)])   # the riser (V2.17: turned)
-    # the bath filler, black to match the shower, on the wall at the plug end (it had no taps): a plate, the spout, two levers
-    yt_ = y + b["h"] + 14
-    o.box("bfit", bx0 + 0.2, yt_ - 4, bz0 + 17, bx0 + 1.4, yt_ + 4, bz0 + 33)
-    o.box("bfit", bx0 + 1.4, yt_ - 1.2, bz0 + 23.5, bx0 + 15, yt_ + 1.2, bz0 + 26.5)
-    o.box("bfit", bx0 + 13, yt_ - 4, bz0 + 23.5, bx0 + 15, yt_ - 1.2, bz0 + 26.5)
-    for zc in (bz0 + 19, bz0 + 31):
-        o.box("bfit", bx0 + 1.4, yt_ - 1, zc - 1, bx0 + 7, yt_ + 1, zc + 1)
-    o.box("bfit", bx0 + 1.4, y + 191.5, bz1 - 22, bx0 + 8, y + 193, bz1 - 20)            # the arm, and the round shower head
-    o.lathe("bfit", bx0 + 11, y + 189.5, bz1 - 21, [(0, 0), (6.5, 0), (7, 0.8), (7, 2.4), (5.5, 3.4), (1, 3.6), (0, 3.6)])
+    h_ = b["h"]                                                     # N694: one moulded shell as the photo: a flat rim, a long hollow round at its ends, its back sloping at the window's end
+    def br(yy, e=0.0, r=1.0):
+        return rring(bx0, bx1 + e, y + yy, bz0, bz1 + e, [r, 0.3, 0.3, r], 7)
+    def hollow(yy, i, a, b_, r):                                    # i in from its sides, a from the window's end, b_ from the door's
+        return rring(bx0 + 7.5 + i, bx1 - 7 - i, y + yy, bz0 + a, bz1 - b_, [(r, r * 1.25)] * 2 + [(r * 0.8, r * 0.8)] * 2, 7)
+    o.loft("sanitary", [br(0), br(h_ - 4), br(h_ - 4, 0.9), br(h_ - 1, 0.9, 1.6), br(h_ - 0.3, 0.6, 1.8), br(h_, 0, 2.4),
+                        hollow(h_, 0, 9, 9, 25), hollow(h_ - 0.4, 0.8, 9.8, 9.8, 25), hollow(h_ - 2, 1.5, 11, 10.6, 25), hollow(h_ - 18, 3.4, 17, 12.6, 24),
+                        hollow(h_ - 32, 5, 24, 14.6, 23), hollow(h_ - 38, 6.6, 28, 17, 22), hollow(h_ - 41, 9.5, 33, 21, 19), hollow(h_ - 42.2, 14, 40, 28, 14), hollow(h_ - 42.6, 22, 54, 44, 5)], square=True)
+    o.box("bpanel", bx1, y + 0.5, bz0 + 0.5, bx1 + 0.6, y + h_ - 4.2, bz1 - 0.5)   # N225: the panel along its open side, its own (hers to change)
+    o.lathe("bfit", (bx0 + bx1) / 2, y + h_ - 42.6, bz1 - 46, [(3.4, 0), (3.4, 1.4), (3, 1.9), (0, 2)])   # the black plug, at the shower's end (the photo)
+    ry = y + B["rail_y"]; rx = bx1 - 1                              # the rail: one flat bar from the wall, round the bath's open side and back to the wall (the photo)
+    arc = lambda cx, cz, r, a0: [(cx + r * math.cos(math.radians(a0 + 90 * k / 6)), cz + r * math.sin(math.radians(a0 + 90 * k / 6))) for k in range(7)]
+    za_, zb_ = bz0 + 5, bz1 - 1.5; side = lambda d: [(bx0 + 0.3, za_ + d)] + arc(rx - 13, za_ + 13, 13 - d, 270) + arc(rx - 13, zb_ - 13, 13 - d, 0) + [(bx0 + 0.3, zb_ - d)]
+    o.prism("steel_dark", "y", ry, ry + 3.4, side(0) + side(1.1)[::-1])
+    def fold(yy, dx, amp, z0_, z1_, n=48):                          # the white curtain drawn to the door's end: one cloth in folds, hung in the tub, fuller at its hem
+        w = [(rx - 0.5 - dx + amp * math.sin(k / n * 5.5 * 2 * math.pi) + 0.35 * amp * math.sin(k / n * 2.3 * 2 * math.pi + 1), z0_ + (z1_ - z0_) * k / n) for k in range(n + 1)]
+        return [(x + 0.2, yy, z) for x, z in w] + [(x - 0.2, yy, z) for x, z in w[::-1]]
+    o.loft("curtain", [fold(ry - 2.5, 0, 0.9, bz1 - 32, bz1 - 15), fold(ry - 12, 0.4, 1.5, bz1 - 32.5, bz1 - 14.5), fold(ry - 60, 4, 2.0, bz1 - 33.5, bz1 - 14), fold(y + h_ + 20, 9.5, 2.3, bz1 - 34, bz1 - 13.5),
+                       fold(y + h_ - 6, 13, 2.3, bz1 - 34, bz1 - 13.6), fold(y + 24, 16, 2.2, bz1 - 34, bz1 - 16)][::-1])
+    for k in range(6):                                              # its hooks
+        o.box("steel_dark", rx - 1.2, ry - 3, bz1 - 31.5 + k * 3.2, rx - 0.4, ry + 0.4, bz1 - 31 + k * 3.2)
+    # the black shower at the door's end: a bar mixer over the rim (E: its make isn't in a photo), the riser, a round head on its arm, looking down and out
+    zs, ym = bz1 - 21, y + h_ + 16
+    o.tube("bfit", "z", zs - 13, zs + 13, bx0 + 5, ym, 2.3, 18)
+    for dz in (-13, 13):
+        o.tube("bfit", "z", min(zs + dz, zs + dz * 1.32), max(zs + dz, zs + dz * 1.32), bx0 + 5, ym, 2.7, 18)
+        o.tube("bfit", "x", bx0 + 0.2, bx0 + 5, zs + dz * 0.6, ym, 1.6, 12)
+    o.tube("bfit", "x", bx0 + 0.2, bx0 + 0.9, zs - 7.8, ym, 3.2, 18); o.tube("bfit", "x", bx0 + 0.2, bx0 + 0.9, zs + 7.8, ym, 3.2, 18)
+    o.lathe("bfit", bx0 + 5, ym + 2, zs, [(0.8, 0), (0.8, 46), (1.0, 46.4), (1.0, y + 193 - ym - 3), (0, y + 193 - ym - 2.6)])   # the riser off the mixer
+    o.tube("bfit", "x", bx0 + 0.2, bx0 + 5, zs, y + 186, 1.0, 12)     # held to the wall near its top
+    def disc(h, r, n=24):                                           # the head's rings about its own leaning axis
+        ax, ay = 0.42, -0.9075; cx, cy = bx0 + 13 + ax * h, y + 190 + ay * h
+        return [(cx + r * -ay * math.cos(2 * math.pi * k / n), cy + r * ax * math.cos(2 * math.pi * k / n), zs + r * math.sin(2 * math.pi * k / n)) for k in range(n)]
+    o.loft("bfit", [disc(h, r) for h, r in ((4.2, 0.2), (4.2, 5.6), (3.9, 6.2), (3.2, 6.5), (2.4, 6.2), (1, 3.4), (0, 1.7), (-2.4, 1.3), (-2.6, 0.2))])
+    o.prism("bfit", "z", zs - 1, zs + 1, [(bx0 + 4, y + 190), (bx0 + 12, y + 191), (bx0 + 13, y + 192.6), (bx0 + 12, y + 193.2), (bx0 + 4, y + 192.4)], sm=True)   # its arm
     o.item("bath.tiles", "The wall tiles and the tiled box", "bathroom", kind="finish", src="client's photo + E", data=("BATH", "tiles"), measure=False)
     T, til = "stone", B["tiles"]                                   # the wall tiles, just proud of each wall
     op = next(p for p in D.OPENINGS if p["id"] == "bath_window")
@@ -3853,7 +3905,7 @@ def piece_shade(o, floor):
                 add(t, *b)
     for L in o.lathes:
         (cx, y0, cz), r, h = L["c"], max(q[0] for q in L["p"]), max(q[1] for q in L["p"])
-        add(L["t"], cx - r * L["s"][0], y0, cz - r * L["s"][1], cx + r * L["s"][0], y0 + h, cz + r * L["s"][1], False)
+        add(L["t"], cx - r * L["s"][0], y0, cz - r * L["s"][1], cx + r * L["s"][0], y0 + h, cz + r * L["s"][1], bool(L.get("sq")))
     for P in o.prisms:
         us, vs = [q[0] for q in P["pts"]], [q[1] for q in P["pts"]]
         if P["axis"] == "y":
@@ -4208,32 +4260,40 @@ def hall(o):
     p.box("chrome", ld["b"] - 12, y + 100, hz - 0.1, ld["b"] - 3, y + 102, hz + 3.7)
 
 
-# the suite's turned shapes, radius 16 at the rim (stretched to each piece's size)
-PAN = [(0, 0), (8, 0), (9, 3), (8.5, 14), (10.5, 24), (14, 33), (16, 39), (16, 41), (14.5, 41.5), (12.5, 39), (6, 27), (0, 25)]
-SEAT = [(11.5, 0), (16, 0), (16.8, 1.2), (16, 2.6), (11.5, 2.6), (11, 1.3), (11.5, 0)]
-BOWL = [(0, 0), (4, 0), (5, 1.5), (13, 12), (16, 15), (16, 16), (14.5, 16), (12, 13), (4, 3.5), (0, 3.5)]
+def rring(x0, x1, y, z0, z1, r, k=5, m=0):
+    """A loft's ring: a rectangle with round corners at height y. r: one radius, or the four corners' (x1z1, x0z1, x0z0, x1z0), each a
+    radius or (along x, along z); k steps a corner, m more points along each side."""
+    C = [c if isinstance(c, tuple) else (c, c) for c in (r if isinstance(r, list) else [r] * 4)]
+    w, d = (x1 - x0) / 2 - 0.01, (z1 - z0) / 2 - 0.01; out = []
+    for i, (cx, cz) in enumerate(((x1, z1), (x0, z1), (x0, z0), (x1, z0))):
+        rx, rz = min(C[i][0], w), min(C[i][1], d); mx, mz = cx - rx * (1 if cx == x1 else -1), cz - rz * (1 if cz == z1 else -1)
+        out += [(mx + rx * math.cos(math.pi / 2 * (i + j / k)), y, mz + rz * math.sin(math.pi / 2 * (i + j / k))) for j in range(k + 1)]
+    if m:
+        n, full = k + 1, []
+        for i in range(4):
+            a, b = out[i * n + k], out[(i + 1) * n % (4 * n)]; full += out[i * n:i * n + n]
+            full += [tuple(a[q] + (b[q] - a[q]) * j / (m + 1) for q in range(3)) for j in range(1, m + 1)]
+        out = full
+    return out
 
 
-def toilet(o, m, x0, x1, z0, z1, y, seat_y):
-    """A pan from the floor to the seat (its hollow bowl), the seat ring on it, oval to fit x0–x1 by z0–z1."""
-    cx, cz, hx, hz = (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2
-    o.lathe(m, cx, y, cz, [(r, h * (seat_y - y) / 41.5) for r, h in PAN], hx / 16, hz / 16)
-    o.lathe(m, cx, seat_y, cz, SEAT, (hx + 0.5) / 16, (hz + 0.5) / 16)
+def pan(o, m, cx, zb, y, prof, seat, h):
+    """N694: a toilet's pan, seat and shut lid as moulded china: prof [(height, half width, back, front)] from the floor up, back and
+    front from the wall zb; the seat's (half width, back, front), h its height."""
+    def ring(yy, hw, a, b, back=4.0):                              # square-ish at the back, a long round at the front
+        fr = (hw, min(hw * 1.25, (b - a) * 0.6)); return rring(cx - hw, cx + hw, y + yy, zb + a, zb + b, [fr, fr, min(back, hw * 0.6), min(back, hw * 0.6)], 8)
+    t, w, a, b = prof[-1]
+    o.loft(m, [ring(*q) for q in prof] + [ring(t + 0.6, w - 0.5, a + 0.5, b - 0.5), ring(t + 0.7, w - 2, a + 2, b - 2), ring(t + 0.7, w * 0.3, a + 14, b - 14)])
+    w, a, b = seat; lid = lambda dy, i: ring(h + dy, w - i, a + i, b - i, 7.0)
+    o.loft(m, [lid(0, 1.2), lid(0.2, 0.3), lid(0.9, 0), lid(1.6, 0.3), lid(1.8, 1.2)])                               # the seat
+    o.loft(m, [lid(2.1, 1.0), lid(2.2, 0.2), lid(2.8, -0.2), lid(3.6, 0.2), lid(4.2, 1.2), lid(4.5, 3), lid(4.8, 7), lid(4.9, 13)])   # the lid, shut, a little crowned
 
 
-def wc_pan(o, m, cx, zb, hx, d, y):
-    """16 Dec 2026, the client: "a real toilet": a low-level pan as the photo: a narrow pedestal flaring to its foot, an oval bowl with
-    a hollow, a deck behind it for the seat's hinges, its outlet into the wall, the seat ring and the lid shut on it (as photo_wc_25oct).
-    cx its middle, zb the wall behind it, hx its half width, d wall to its front, y the floor."""
-    hz = (d - 16) / 2; cz = zb + d - 2 - hz                                                    # the bowl's oval, its front 2 off d
-    o.lathe(m, cx, y, cz - 3, [(0, 0), (11, 0), (11, 1.2), (9.6, 3), (7.6, 9), (7.4, 17), (9, 22), (11, 25), (0, 25)], 1.0, 1.3)   # the pedestal
-    o.lathe(m, cx, y + 22, cz, [(0, 0), (9, 0), (12.5, 4), (15.2, 10), (16, 14.5), (16, 16.6), (14.6, 17), (13.6, 15.2), (8, 7), (0, 6)], hx / 16, hz / 16)   # the bowl
-    o.rbar(m, "z", zb + 10, cz - hz * 0.6, cx - hx * 0.62, y + 26, cx + hx * 0.62, y + 38.6, 3)   # the deck to the back
-    o.tube(m, "z", zb + 0.3, zb + 12, cx, y + 19, 5.2, 14)                                     # the outlet into the wall
-    o.lathe(m, cx, y + 39, cz, [(11.5, 0), (16, 0), (16.8, 1.2), (16, 2.6), (11.5, 2.6), (11, 1.3), (11.5, 0)], (hx + 0.6) / 16, (hz + 0.6) / 16)   # the seat ring
-    o.lathe(m, cx, y + 41.6, cz, [(0, 0), (16.6, 0), (16.6, 0.8), (15.6, 2.0), (12, 2.6), (0, 2.8)], (hx + 0.8) / 16, (hz + 0.8) / 16)   # the lid, shut
-    for sx in (-1, 1):                                                                         # the lid's hinges on the deck
-        o.box("chrome", cx + sx * 7 - 1.6, y + 38.6, cz - hz - 3, cx + sx * 7 + 1.6, y + 42.4, cz - hz + 1)
+def tank(o, m, x0, x1, z0, z1, y0, y1, taper, lid, r=3.5):
+    """N694: a cistern: its sides leaning in to its foot by taper, the lid (its thickness) a little over it, its edges rounded."""
+    f = lambda y, i, k=0: rring(x0 + i + k, x1 - i - k, y, z0 + max(0, i - 0.6) * 0.4, z1 - i - k * 0.6, [r, r, 0.6, 0.6], 4)
+    o.loft(m, [f(y0, 4, taper), f(y0 + 0.5, 1.6, taper), f(y0 + 2, 0.8, taper), f(y1 - lid, 0.8)])
+    o.loft(m, [f(y1 - lid, 0.6), f(y1 - lid + 0.3, 0), f(y1 - 1, 0), f(y1 - 0.3, 0.4), f(y1, 1.4), f(y1, 6)])
 
 
 def wc(o):
@@ -4248,30 +4308,40 @@ def wc(o):
     o.item("wc.toilet", "The WC toilet", "wc", src="client's photo + E", data=("WC", "toilet"), axis="x")
     ring = lambda cx_, cy_, r_, n=20: [(cx_ + r_ * math.cos(i * 2 * math.pi / n), cy_ + r_ * math.sin(i * 2 * math.pi / n)) for i in range(n)]
     c = W["cistern"]; cx0, cx1, cy0, cy1, cz = c["x"][0], c["x"][1], y + c["y"][0], y + c["y"][1], zb + c["d"]
-    o.box("primrose", cx0 + 0.5, cy0, zb, cx1 - 0.5, cy1 - 3, cz - 0.5)                      # N198: the tank, its lid over it (one block before)
-    o.box("primrose", cx0, cy1 - 3, zb, cx1, cy1, cz)
-    o.prism("chrome", "z", cz - 0.5, cz + 1.5, ring(cx1 - 4, cy1 - 7, 1.6, 12))              # the lever's boss and its arm
-    o.box("chrome", cx1 - 5, cy1 - 7.8, cz + 1.5, cx1 + 2, cy1 - 6.2, cz + 3)
+    tank(o, "primrose", cx0, cx1, zb, cz, cy0, cy1, 1.6, 3.4)                                  # N694: moulded, as the photo
+    o.prism("chrome", "z", cz - 1.5, cz + 1.0, ring(cx1 - 5, cy1 - 7, 1.5, 12), sm=True)      # the lever's boss and its arm, out past the side
+    o.rbar("chrome", "z", cz + 1.0, cz + 1.9, cx1 - 5.8, cy1 - 7.9, cx1 + 3, cy1 - 6.4, 0.7)
+    o.prism("chrome", "z", cz - 1.5, cz - 0.4, ring(cx0 + 6, cy1 - 7, 1.5, 14), sm=True)      # the maker's badge on the other side
     t = W["toilet"]; tx = (t["x"][0] + t["x"][1]) / 2
     o.lathe("primrose", tx, y + 40, zb + 8, [(0, 0), (2, 0), (2, c["y"][0] - 40), (0, c["y"][0] - 40)])   # the flush pipe, round (N198)
     o.tube("primrose", "z", zb + 6, zb + 15, tx, y + 40, 2.6)                                  # and its rubber cone into the pan
-    wc_pan(o, "primrose", tx, zb, (t["x"][1] - t["x"][0]) / 2, t["d"], y)                        # 16 Dec: a real pan (pedestal, bowl, seat, lid)
+    hw, d_ = (t["x"][1] - t["x"][0]) / 2, t["d"]                                               # 16 Dec: a real low-level pan (N694: moulded): a narrow pedestal, the bowl flaring over it
+    pan(o, "primrose", tx, zb, y, [(0, 9.5, 15, 46), (1.5, 9.4, 15, 46), (4, 7.4, 17, 43.5), (12, 6.6, 18, 42), (18, 7, 17, 43), (23, 9, 14, 47), (28, 12.6, 12, 52.5),
+                                   (33, 15.6, 11, 56.5), (37, 17, 10.5, 58.5), (39, 17.3, 10.5, 59)], (hw, 17, d_), 40)
+    o.tube("primrose", "z", zb + 0.3, zb + 16, tx, y + 19, 5.2, 14)                           # the outlet into the wall
+    for sx in (-1, 1):                                                                        # the lid's hinges on the deck
+        o.rbar("primrose", "x", tx + sx * 7 - 2, tx + sx * 7 + 2, zb + 14.5, y + 39.4, zb + 18, y + 43.6, 1.2)
     xe = 374.6 + 0.3                                                                          # the east wall's face
     o.item("wc.basin", "The small basin", "wc", src="client's photo + E", data=("WC", "basin"), axis="z")
     bs = W["basin"]; z0, z1 = bs["z"]; d, rim = bs["d"], y + bs["rim"]
-    # 16 Dec 2026, the client: "the more rectangular sink": a square-cut wall basin as the photo, a flat front, its underside sloping
-    # back to the wall, a tap ledge along the wall, a shallow rectangular bowl
-    side = [(xe, rim - 19), (xe + d - 1.5, rim - 9), (xe + d, rim - 7.5), (xe + d, rim), (xe, rim)]
-    o.prism("primrose", "z", z0, z0 + 2.5, side, sm=True)                                      # its two square ends
-    o.prism("primrose", "z", z1 - 2.5, z1, side, sm=True)
-    o.prism("primrose", "z", z0 + 2.5, z1 - 2.5, [(xe, rim - 19), (xe + d - 1.5, rim - 9), (xe + d - 2.5, rim - 8.2), (xe + 9, rim - 9.5), (xe, rim - 9.5)])   # the underside and the bowl's floor
-    o.rbar("primrose", "z", z0 + 2.5, z1 - 2.5, xe + d - 2.5, rim - 9, xe + d, rim, 0.9)        # the front lip
-    o.box("primrose", xe, rim - 9.5, z0 + 2.5, xe + 9, rim + 0.4, z1 - 2.5)                      # the tap ledge along the wall
+    # 16 Dec 2026, the client: "the more rectangular sink" (N694: moulded as the photo): square-cut, its front a little bowed, the
+    # underside sloping back to the wall, a tap ledge along the wall, the bowl's floor falling to the waste
     bc = (z0 + z1) / 2
-    o.lathe("chrome", xe + 17, rim - 9.4, bc, [(0, 0), (1.8, 0), (1.8, 0.2), (0, 0.2)])        # the plughole
-    o.lathe("chrome", xe + 5, rim + 0.4, z1 - 8, [(0, 0), (1.5, 0), (1.2, 0.6), (1, 5), (1.4, 5.4), (1.4, 7), (0, 7)])   # a pillar tap at the door end
-    o.box("chrome", xe + 5, rim + 4.2, z1 - 8.5, xe + 9, rim + 5.2, z1 - 7.5)
-    o.prism("chrome", "x", xe + 4, xe + 6, [(z1 - 8 + 1.6 * math.cos(k * math.pi / 2), rim + 7.4 + 1.6 * math.sin(k * math.pi / 2)) for k in range(4)])   # its cross head
+    def br(yy, e, dep, back=0.0, r=2.5):                                                     # a ring: e in from each end, dep out from the wall, bowed 1.5 at the middle
+        R = rring(0, 1, yy, z0 + e, z1 - e, [(r / d, r), (0.05, 0.4) if not back else (r / d, r), (0.05, 0.4) if not back else (r / d, r), (r / d, r)], 5, 5)
+        return [(xe + back + q * (dep - back - 1.5 * ((zz - bc) / (bc - z0)) ** 2 * q), yy, zz) for q, _, zz in R]
+    o.loft("primrose", [br(rim - 17, 3, 7), br(rim - 16.6, 2, 8.5), br(rim - 11, 0.8, d - 2.2), br(rim - 9.6, 0.4, d - 0.8), br(rim - 7, 0, d), br(rim - 1, 0, d), br(rim - 0.3, 0.3, d - 0.3),
+                        br(rim, 1, d - 1), br(rim, 2.2, d - 2, 6.4, 4), br(rim - 0.4, 2.8, d - 2.6, 6.9, 4), br(rim - 5, 4, d - 3.6, 7.6, 4), br(rim - 7.4, 5.5, d - 4.6, 8.4, 4),
+                        br(rim - 8.4, 8.5, d - 6, 9.6, 3), br(rim - 8.8, 17, d - 8, 11, 1)])
+    o.lathe("chrome", xe + 12.3, rim - 8.8, bc, [(0, 0.3), (1.2, 0.3), (1.5, 0.6), (2.1, 0.5), (2.2, 0)][::-1])   # the waste
+    o.tube("chrome", "x", xe + 6.6, xe + 7.5, bc, rim - 3, 1.3, 12); o.tube("black", "x", xe + 7.3, xe + 7.6, bc, rim - 3, 0.8, 10)   # the overflow
+    o.lathe("primrose", xe + 3.2, rim - 0.1, z0 + 8, [(2.1, 0), (2.1, 0.4), (1.6, 0.8), (0, 0.9)])   # the spare tap hole's cover
+    o.lathe("chrome", xe + 3.2, rim, z1 - 8, [(1.8, 0), (1.8, 0.5), (1.2, 1), (1.1, 5), (1.5, 5.4), (1.5, 6.4), (0.7, 6.9), (0.6, 8), (0, 8)])   # a pillar tap at the door end
+    o.rbar("chrome", "x", xe + 3.2, xe + 9.6, z1 - 8.8, rim + 3, z1 - 7.2, rim + 4.6, 0.7)      # its spout, turned down at the end
+    o.lathe("chrome", xe + 9, rim + 1.6, z1 - 8, [(0, 0), (0.8, 0), (0.8, 2.4), (0, 2.4)])
+    for ax in ("x", "z"):                                                                     # its cross head
+        c_ = (xe + 3.2) if ax == "x" else (z1 - 8)
+        o.tube("chrome", ax, c_ - 2.3, c_ + 2.3, *((z1 - 8, rim + 8) if ax == "x" else (xe + 3.2, rim + 8)), 0.45, 8)
     o.item("wc.tiles", "The tiles over the basin", "wc", kind="finish", src="client's photo", measure=False)
     tl = W["tiles"]                                                                           # N183: one panel, its 15 × 15 grid drawn from its corner (20_go.js worldUV)
     o.box("tile_w", xe - 0.2, y + tl["y"][0], tl["z"][0], xe + 0.6, y + tl["y"][1], tl["z"][1])
@@ -4286,8 +4356,8 @@ def wc(o):
     o.prism("upvc", "x", 374.6 + 1, WIDTH - 1, [(zb + 1.5 + 1.6 * math.cos(i * math.pi / 6), y + 61.5 + 1.6 * math.sin(i * math.pi / 6)) for i in range(12)])   # the white pipes (V2.22: round)
     o.lathe("upvc", W["riser_x"], y + 60, zb + 1.5, [(0, 0), (1.6, 0), (1.6, CEIL - 60), (0, CEIL - 60)])   # up inside the pipe box (N478)
     o.item("wc.basin", "The small basin", "wc")                                               # N225: its trap goes with it (a swap took the basin and left it)
-    o.lathe("chrome", xe + bs["d"] / 2, rim - 34, bc, [(0, 0), (2.6, 0), (2.8, 9), (1.2, 10), (1.2, 18), (0, 18)])   # N198: the basin's bottle trap to the wall
-    o.prism("chrome", "x", xe, xe + bs["d"] / 2, ring(bc, rim - 29, 1.2, 12))
+    o.lathe("upvc", xe + 9, rim - 34, bc, [(0, 0), (2.6, 0), (2.8, 0.4), (2.8, 9), (2, 9.6), (1.6, 10), (1.6, 18), (0, 18)])   # N198: the basin's bottle trap to the wall (white plastic, the photo)
+    o.tube("upvc", "x", xe, xe + 9, bc, rim - 27, 1.6, 12)
     # the black pedal bin and the toilet brush in the corner by the basin's wall, a black mat round the pan
     o.item("wc.bin", "The pedal bin and brush", "wc", kind="decor", src="client's photo (30 Oct) + E (a 3 L pedal bin)", measure=False)
     bx_, bz_ = W["pipe_box"]["x"][0] + 10, W["pipe_box"]["z"][1] + 12                         # N478: by the pipe box's face
@@ -4296,9 +4366,9 @@ def wc(o):
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
     o.lathe("black", bx_ + 4, y + 12.5, bz_ + 23, [(0, 0), (0.7, 0), (0.7, 26), (0, 26)])          # and its handle
     o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan)", measure=False)
-    o.box("bathmat", tx - 25, y + 0.1, zb + 54, tx + 25, y + 1.3, zb + 71)                        # in front of the pan
-    for xa_, xb_ in ((tx - 25, tx - 12.5), (tx + 12.5, tx + 25)):                                 # and its arms either side of its foot
-        o.box("bathmat", xa_, y + 0.1, zb + 22, xb_, y + 1.3, zb + 54)
+    q = lambda cx_, cz_, a0, r_=5: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
+    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 20, zb + 66, 0) + q(tx - 20, zb + 66, 90) + q(tx - 20, zb + 27, 180) + [(tx - 12.5, zb + 22), (tx - 12.5, zb + 46)]
+            + [(tx - 12.5 * math.cos(math.radians(15 * k)), zb + 46 + 8 * math.sin(math.radians(15 * k))) for k in range(1, 12)] + [(tx + 12.5, zb + 46), (tx + 12.5, zb + 22)] + q(tx + 20, zb + 27, 270))   # one piece, cut round the pan's foot
 
 
 def stair_wall(o):
@@ -4727,13 +4797,13 @@ def build():
 MATS = {   # colour, roughness (the 3D room's materials; phase 3 swaps in textures)
     "brick": ("#8e4838", 0.92), "party": ("#8e4838", 0.92), "soldier": ("#83402e", 0.9), "paint": ("#f1ede5", 0.85), "stairpaint": ("#2d5a46", 0.92),
     "upvc": ("#f5f5f2", 0.35), "woodwork": ("#f5f5f2", 0.45), "frame_out": ("#f5f5f2", 0.35), "door_out": ("#fbfbf8", 0.35), "bin_door": ("#c9a272", 0.6), "glass": ("#dfe9ee", 0.03), "glass_frost": ("#e8edef", 0.5), "dome_lit": ("#f8f1e6", 0.4), "shade_lit": ("#ece3d3", 0.95), "artex": ("#f3f2ee", 0.97), "door_cream": ("#e8ddc2", 0.4), "mirror": ("#eef2f3", 0.04), "brass": ("#c9b58a", 0.3), "rib": ("#c9c9c4", 0.4),
-    "tile": ("#7b5a4b", 0.85), "ridge": ("#6d4c3f", 0.85), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
+    "tile": ("#42352e", 0.9), "ridge": ("#40342d", 0.9), "hung": ("#6f4636", 0.85), "felt": ("#3d3b3a", 0.9),
     "slab": ("#cfc8bb", 0.95), "carpet": ("#cdbfa6", 1.0), "tile_f": ("#d9d4cb", 0.6), "vinyl": ("#cdd8da", 0.6), "concrete": ("#b1afaa", 0.85),
     "earth": ("#8a8173", 1.0), "brick_buff": ("#d6c7a3", 0.92), "chipboard": ("#c8ad80", 0.85), "porch_in": ("#a7a49c", 0.9), "bin": ("#2f3236", 0.6), "recycle": ("#2b5d9a", 0.6), "quarry": ("#b25a43", 0.7), "board": ("#c4b79f", 0.9), "fitting": ("#ecedea", 0.07),
     "eaves": ("#e7e1d6", 0.9), "garage_blue": ("#2c3b63", 0.45), "garage_white": ("#ecebe7", 0.4), "garage_black": ("#26282a", 0.45), "timber": ("#8a5a35", 0.8), "pane": ("#3a4550", 0.08),
     "gloss": ("#ebeae6", 0.16), "kunit": ("#ebeae6", 0.16), "khandle": ("#151517", 0.4), "bfit": ("#151517", 0.4), "bpanel": ("#e7e8e6", 0.05), "gap": ("#9b9a95", 0.6), "black": ("#1d1d1f", 0.5), "chair_cloth": ("#26262a", 0.95), "black_app": ("#1c1d20", 0.16), "glass_dark": ("#17191c", 0.05),
     "ring": ("#1b1c1d", 0.5), "steel": ("#c8cacc", 0.25), "copper": ("#b87333", 0.35), "steel_dark": ("#8e9195", 0.35), "sink": ("#d3d6d9", 0.28), "sink_bowl": ("#a7acb1", 0.32), "sink_floor": ("#6f747a", 0.38), "worktop": ("#26282a", 0.22), "metro": ("#111214", 0.1),
-    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e3cf5c", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
+    "chrome": ("#e4e6e9", 0.06), "sanitary": ("#e7e8e6", 0.05), "primrose": ("#e6da86", 0.06), "tile_w": ("#f2f2ef", 0.12), "tapestry": ("#d9892a", 0.95), "ink": ("#22180f", 0.9), "skirting": ("#f3f1eb", 0.4), "sill_board": ("#f5f4f0", 0.35), "door_white": ("#efece5", 0.35), "door_leaf": ("#efece5", 0.5), "door_wood": ("#b0713f", 0.5), "door_navy": ("#2c3a52", 0.35), "door_red": ("#7a2427", 0.35), "door_sage": ("#7d8c74", 0.4), "rug": ("#8e4a32", 1.0), "guitar_red": ("#9b1c1c", 0.25), "amp_grille": ("#2a2a2c", 0.95), "panel": ("#2e4a48", 1.0), "wardrobe_back": ("#e8e6df", 0.6),
     "cloth0": ("#3d4a5c", 0.95), "cloth1": ("#b9b2a6", 0.95), "cloth2": ("#7a2f2f", 0.95), "cloth3": ("#2f3b2f", 0.95), "cloth4": ("#d8d2c4", 0.95), "cloth5": ("#555555", 0.95), "cloth6": ("#9b8b6e", 0.95), "curtain": ("#f4f3ef", 0.9), "stone": ("#cbc6bd", 0.35), "marble": ("#141416", 0.1), "led": ("#ffffff", 0.3), "bulb": ("#fff3e2", 0.25), "lamp_purple": ("#c9a6ff", 0.3), "chalk": ("#222423", 0.85), "storebox": ("#c9c1b2", 0.95), "contact": ("#000000", 1.0), "mattress": ("#f0eee8", 0.9), "pillow": ("#f1efea", 0.95), "trim": ("#5a5d60", 0.5), "gutter": ("#f2f2ef", 0.4), "lead": ("#6c7072", 0.55), "birch": ("#dcc8a2", 0.7), "lycksele": ("#5b6b78", 0.95), "grille": ("#e8dcc4", 0.6), "ceiling": ("#f3f2ee", 0.95),
     "laminate": ("#a9a39a", 0.5), "oak": ("#b8844f", 0.55), "artisan": ("#fff1df", 0.55),   # artisan oak (bedroom 3's cube shelves): the oak's grain, a hair warmer
     "herring": ("#b48a5c", 0.6), "lvt_grey": ("#8e8b87", 0.5), "porcelain": ("#d6d0c4", 0.5), "pine_old": ("#d8b88a", 0.5),   # the upgrade floors; N372 the house's own boards restored
