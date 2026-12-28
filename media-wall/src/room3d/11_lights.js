@@ -10,13 +10,13 @@ const OUT = { sky: null, ground: null, sunOut: false };
 const sunLux = () => S.view === "house" || (S.quality === "hd" && S.tod === "day") ? SUNCFG.lux * (OUT.sunOut ? SUNCFG.out : 1) : 0;   // the whole house in sun in Fast too (it was a third as bright as in HD; the sun is in every shader already)
 /* the same sky and land out of the rooms' windows by day; by evening the dusk plane */
 const INSIDE = () => !!ROOMV() && (GS.RMODE === "in" || GS.RMODE === "stand");   // standing in one of the house's rooms (In it, Be there)
-const roomOut = () => !!(R.HOUSE3 && ((S.tod === "day" && !HOUSEV(S.view) && !(VIEWS[S.view] || {}).above) || INSIDE()));   // and every room's windows, the client: "see in and out of the windows at all times": the house's rooms by evening too, through a dusk veil (the living room keeps its dusk picture)
+const roomOut = () => !!(R.HOUSE3 && ((!HOUSEV(S.view) && !(VIEWS[S.view] || {}).above) || INSIDE()));   // and every room's windows, the client: "see in and out of the windows at all times": the house's rooms by evening too, through a dusk veil (the living room keeps its dusk picture)
 /* by evening the outside through a room's windows is dusk: a see-through dark blue shell just outside the walls, drawn last */
 let VEIL = null;
 function duskVeil(on) {
   if (!on && !VEIL) return;
   if (!VEIL) { const x0 = -90, x1 = 545, z0 = -400, z1 = 590, y0 = -330, y1 = 720, g = new THREE.BoxGeometry((x1 - x0) * M, (y1 - y0) * M, (z1 - z0) * M);
-    VEIL = new THREE.Mesh(g, reg(new THREE.MeshBasicMaterial({ color: "#0b1226", transparent: true, opacity: 0.68, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false })));
+    VEIL = new THREE.Mesh(g, reg(new THREE.MeshBasicMaterial({ color: "#152046", transparent: true, opacity: 0.4, side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false })));
     VEIL.material.clippingPlanes = []; VEIL.position.copy(v3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2)); VEIL.raycast = () => {}; VEIL.renderOrder = 5; VEIL.name = "duskVeil"; scene.add(VEIL); }
   VEIL.visible = on;
 }
@@ -81,7 +81,7 @@ function outdoor() {
     const d = house || !sun ? dayLight.position.clone().sub(dayLight.target.position) : sun.position.clone().sub(sun.target.position);   // the sun the sky shows: the one lighting it (N239: a house room's too, the living room's sun)
     OUT.sky.material.uniforms.sunPosition.value.copy(d.normalize());
     if (S.tod !== "day" && !house) OUT.sky.material.uniforms.sunPosition.value.set(-0.6, -0.04, -0.8).normalize(); }   // by evening from inside, the sun just down: a dusk sky
-  duskVeil(INSIDE() && !ov && S.tod !== "day");
+  duskVeil((INSIDE() || LIVV() && !(VIEWS[S.view] || {}).above) && !ov && S.tod !== "day");
   scene.fog.near = on ? 40 : 1e4; scene.fog.far = on ? 700 : 2e4;   // the hill at 330 m about half hazed, as the view photos (was 30–110: nothing past 110 m)
   if (camera.far !== (on ? 3000 : 120)) { camera.far = on ? 3000 : 120; camera.updateProjectionMatrix(); }   // and seen out to the sky
   if (sun && house !== OUT.sunOut) {   // outside, the sun where the sky shows it (the living room's sits low by its window), its shadows over house and garden
