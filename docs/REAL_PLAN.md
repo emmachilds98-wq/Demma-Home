@@ -614,3 +614,14 @@ saved version once it's the base (N608). No shapes, no new lights, the light as 
 | N631 | **Through the windows.** The house's clear panes were a pale see-through paint that greyed the view (brown by evening): now next to nothing square on, faint reflections over the view, more at a slant. The living room's window and the frosted panes as they were | `03_materials.js` (`clearGlass`), `20_4_house_build.js` | | Done |
 | N632 | **Display cases.** The living room's glass case had a milky veil over its shelves: the same clear glass, so the things on them show in their own colours. The bar's drinking glasses too (they read white) | `07_suggestions_ideas.js`, `05_dining_cabinet.js` | N631 | Done |
 | N633 | **The next weakest surfaces**, picked in every room of the client's own version (V6.62): no shapes, same light. (a) the soft shade (GTAO) leaves a pale blotchy fringe round every edge: gone; (b) the green sofa washed out to pale lime: its own green, the weave seen (the purple on its near cushions is the lamp's own light); (c) the bed covers and pillows read as smooth plastic: a cotton weave you can see | `01_renderer.js`, `12_furniture_options.js`, `20_1_house_materials.js` | N630-N632 | Done |
+
+## 93. Paint glitches, stair curtain, front door switch (28 Dec 2026)
+
+Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor. overlapping and glitching paint in bedroom 2 also (picture: the sloped ceiling meeting the window wall, tan strips over the pale wall). stop the curtain in the living room on the staircase clipping through the bannister when opened up. light switch near the front door needs raising higher to not clip with the wall decor." Each fault is found at its cause, then the same fault is looked for in the other rooms (slopes and window reveals, every curtain position, every switch and socket against decor). No furniture moves.
+
+| Row | What | Owns | PR | Status |
+|---|---|---|---|---|
+| N640 | **Bedroom 2's paint overlap.** The strips where the slope meets the window wall (her picture); find the overlapping pieces, then scan every sloped room's window wall and reveals | `model.py` | | Done (V6.64): the cheek plaster no longer shares the slope underside's plane |
+| N641 | **Bedroom 1's paint triangle** low under its window, different from the wall | `model.py` | | Handed to the textures thread: the dark wedge under the window is the baked light and shade (diagonal sun shadow), not a paint box; no paint piece overlaps there |
+| N642 | **Stair curtain through the bannister** at every open position | the curtain code, `model.py` | | Done: open pleats were 8.3 deep against 4 cm of clearance; now 20% deeper at most (3.8), so none at any position |
+| N643 | **Front door switch** raised clear of the wall decor; then every switch and socket against decor | `survey_data.py`, `model.py` | | Done: every switch now 123 up, above the shaker panelling rail (120) |
