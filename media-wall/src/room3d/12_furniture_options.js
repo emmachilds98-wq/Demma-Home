@@ -373,10 +373,6 @@ function roomEnv() {
   if (ENV.tex) ENV.tex.dispose();
   ENV.tex = t; scene.environment = t; envLevels(S.tod === "day"); dirty();
 }
-const BLOOM = [16, 0.3, 0.3];   // threshold (linear, before exposure), strength, radius
-function bloomLevels(day) {   // only the light sources glow: by evening, above the brightest lit wall; never by day (the walls are brighter)
-  if (AO.b) { const [th, st, rad] = AO.bt || BLOOM; AO.b.enabled = !day && AO.bloom !== false; AO.b.threshold = th; AO.b.strength = st; AO.b.radius = rad; }
-}
 /* N301 (Emma, 27 Nov: "the shading of the way the lights hit in the living room still changes as i walk in there"): with the whole house
    lit (WHOLE) the evening's reflections are the living room's own capture in every room and while moving, made again only when the
    lights change (they swapped to the studio's outside the living room and on each move, then back a second after you stopped) */
@@ -438,7 +434,7 @@ function applyLight() {
   const on = (L.strip * 1.0 + L.uprights * 0.3 + L.bar1 * 0.5 + L.bar2 * 0.5 + L.lamp * 0.35 + L.accent * 0.06 + (L.bias > 0 ? 8 : 0) + (S.lbox ? 4 : 0)) / 100;
   hemi.intensity = day ? 0.3 + (hd ? 0 : 0.25) : 0.04 + on * 0.26 + (hd ? 0 : (L.strip * 0.0075 + L.uprights * 0.0015 + (L.bias > 0 ? 0.08 : 0)));   // less bounce, more shape
   win.visible = hd || day;
-  envLevels(day); bloomLevels(day);
+  envLevels(day);
   if (sun) sun.intensity = sunLux();                                                      // the sun, by day in HD
   envSoon();
   gl.toneMappingExposure = S.view === "house" && R.HOUSE3 ? 0.32 : day ? 0.4 : 0.58;   // the client: "all lighting the same across the house": every room one exposure (the house's rooms had 0.32 by day), the outside a little lower

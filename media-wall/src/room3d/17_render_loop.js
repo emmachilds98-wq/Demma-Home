@@ -100,7 +100,7 @@ function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asle
 addEventListener("visibilitychange", wake); addEventListener("focus", wake);
 function busy(now) {   // something still due: keep asking for frames
   const shut = glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween);
-  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || Q.moveLite || shStag.left) return true;
+  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left) return true;
   if (walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) return true;
   if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade) return true;
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
@@ -147,8 +147,6 @@ function tick(now) {
   const go = GS.moving || (walked && (dragLite() || BIG_GPU));   // N240: a PC's walk and mouse look too, when slow   // N17: a phone's walk draws without the shade and glow as a drag does; past 24 ms a frame it drops to 1.5× once, while still
   if (go && Q.slow) { if (!dragT) dragT = now; still_t = now; if (!Q.low && now - dragT > 150) { Q.low = true; dragLite() ? dirty() : sizeRenderer(true); } }
   else { dragT = 0; if (active) still_t = now; else if (Q.low && now - still_t > 250) { Q.low = false; if (Q.capDue) { Q.capDue = false; Q.cap = STEP.cap; sizeRenderer(); } else dragLite() ? dirty() : sizeRenderer(true); } }
-  /* N106: an iPhone in HD leaves out the shade and glow while it moves too (the same shaders), back a quarter second after */
-  if (MOVE_LITE) { if (active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) { if (!Q.moveLite) Q.moveLite = true; } else if (Q.moveLite && now - still_t > 250) { Q.moveLite = false; GS.need = Math.max(GS.need, 1); } }   // N91
   if (updateCut()) GS.need = 2;
   upStep(now, active || walking());                                // the photos onto the graphics chip a few at a time
   if (probe > 0 && !Q.low) GS.need = Math.max(GS.need, 1);                 // the speed check's three frames come first, at the start
@@ -239,12 +237,8 @@ function autoQuality() {
   const ms = probeT.sort((a, b) => a - b)[1];
   if (DESK) { if (S.quality === "hd" && ms < STEP.pcStill && hdOk()) qSave("pc"); else if (Q.tier === "pc" && ms > STEP.tooSlowStill) qSave("other"); }
   else if (Q.tier === "low" && S.quality === "fast" && ms < STEP.phoneFast) qSave("phone");
-  else if (Q.tier === "phone" && S.quality === "hd" && ms > STEP.toFast.phone && !Q.ao) qSave("low");
+  else if (Q.tier === "phone" && S.quality === "hd" && ms > STEP.toFast.phone) qSave("low");
   if (S.quality === "fast") Q.slow = ms > STEP.slowFast;
-  if (S.quality === "hd" && GOOD_PHONE) {   // the shade and glow on a quick phone (also when you picked HD), measured again with them on
-    if (Q.ao && ms > STEP.aoOffStill) { Q.ao = false; Q.aoOff = true; dirty(); return; }
-    if (!Q.ao && !Q.aoOff && ms < STEP.aoOnStill) { Q.ao = true; dirty(); probe = 3; probeT.length = 0; return; }
-  }
   /* N296 (Emma, 27 Nov: the PC "still 218.7 ms", the fans loud): a whole still picture over 100 ms is Fast on any device, HD picked or not
      (a real card at that speed is the browser drawing without it); ?hd keeps HD */
   if (ms > STEP.tooSlowStill && tooSlow()) return;

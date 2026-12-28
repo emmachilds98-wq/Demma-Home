@@ -94,6 +94,7 @@ function livLevel(k) {   // a bar's level as the room has it: its slider, each h
 }
 let LIVSTRIPS = null;
 function livStrips() { return LIVSTRIPS || (LIVSTRIPS = (lights.strip || []).slice().sort((p, q) => q.width - p.width).slice(0, 2)); }
+const FLUSH = 40;   // cm
 function lightAt(l, L, day, hd) {   // one light, as its own room has it
   if (L.liv) { const c = S.col && S.col[L.liv], f = livLevel(L.liv) / Math.pow(LIVBASE / 200, 1.6);   // N294, N295: a bar's stand-in, at its level (1 at the Evening scene's)
     l.distance = 7; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = (day ? 3 * LIVK.day : (hd ? 8.6 : 5.4) * LIVK.eve) * LK * f;
@@ -101,7 +102,7 @@ function lightAt(l, L, day, hd) {   // one light, as its own room has it
   const fb = typeof finBulb === "function" && L.room ? finBulb(L.room) : { k: null, lux: 1 };   // the room's bulbs (23_finish.js)
   if (L.reach) { l.distance = L.reach * M; l.position.copy(v3(L.x, L.y, L.z)); l.intensity = day ? 0 : L.k * fb.lux; l.color.set(L.col); return; }   // a lamp, by evening
   const ks = Math.min(1.3, Math.max(0.75, Math.sqrt(roomArea(L.room) / 10)));   // B2: a big room's light reaches its corners, a small one doesn't glare
-  const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? L.drop : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;   // the kitchen's battens are flush
+  const drop = L.drop != null && !(typeof finGet === "function" && finGet(L.room, 8)) ? FLUSH : typeof finFitDrop === "function" ? finFitDrop(L.room) : 40;   // N683: a flush batten or bar lit from FLUSH under it: at its own 10 to 12 it burnt a white spot in the ceiling
   l.distance = roomReach(L.room);
   l.position.copy(v3(L.x, L.y - drop, L.z)); l.intensity = (day ? 3 : hd ? 8.6 : 5.4) * LK * ks * fb.lux * (L.drop != null ? 0.6 : 1);   // two battens share the room's light; LK: the neighbours on too, each a little less (as bright as one room lit alone)
   const fo = L.opt && typeof finGet === "function" && L.opt[finGet(L.room, 8)];   // N349: the hall's cable spots or light bar, lit from their middle
