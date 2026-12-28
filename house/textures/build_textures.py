@@ -40,7 +40,7 @@ PX = {}                                                          # sizes other t
 # no finer than a pixel can show at the nearest a view comes, on a 4K screen (80° across 2160 px: 0.65 mm a metre
 # away): a floor is 1.6 m under the eye (1 mm), the soft things a metre off (0.65 mm). These were twice as fine (0.25-0.5 mm a pixel); the
 # rest stay, and the living room's oak keeps its 2048 (the client asked for it, V1.11)
-PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512)
+PX.update(carpet=512, carpet_grey=512, check=512, lycksele=512, duvet=512, leather_map=512)   # leather: 1 mm a pixel, room for the landing carpet (N640)
 # room in the photo budget: one picture of a key at a size of its own, where no view comes near enough to need
 # more (the road, never closer than the drive: 5.9 mm a pixel; the lawn's and the brick's relief, which a standing eye reads at 2-4 m;
 # the living room's curtain and sofa weave relief, a hair at a metre): key_kind: px
@@ -428,34 +428,76 @@ def floors():
 # rings (flat-sawn arches and straight runs), a few small knots, the nails filled in rows over 40 cm joists. Made here (no photo):
 # key: (texture's size m, px, board w × l cm)
 def carpet_loop():
-    """python3 house/textures/build_textures.py --loop   writes carpet_loop_map, _nor and _rough.jpg: the landing's looped pile (N620), drawn:
-    rows of loops on a slant, each loop's tone a step light or dark in warm greys (Emma's photo, 27 Dec); it tiles (whole cycles across)"""
+    """python3 house/textures/build_textures.py --loop   writes carpet_loop_map, _nor and _rough.jpg: the landing's looped pile (N640), from
+    Emma's own photo of it: squared up (its ribs' spacing, block by block, gives the camera's tilt), the lamp's light divided out, then wrapped
+    both ways along the seam that shows least. Its relief is the same loops: the pale yarn stands up, the dark lies deep"""
     import numpy as np
+    A = np.asarray(Image.open(HERE.parents[1] / "media-wall/inputs/photo_landing_carpet_27dec.jpg").convert("RGB"), np.float64)
+    H, W = A.shape[:2]; FOC = 1935.0                              # the phone's main lens (26 mm) in this picture's pixels
+
+    def box(a, r):
+        p = np.pad(a, ((r + 1, r), (0, 0)), mode="reflect").cumsum(0); return (p[2 * r + 1:] - p[:-2 * r - 1]) / (2 * r + 1)
+    blur = lambda a, r: box(box(a, r).T, r).T
+    each = lambda f, a: np.dstack([f(a[..., i]) for i in range(3)])
+
+    # the ribs' frequency in blocks across the picture, then the tilted plane whose even ribs would look so
+    g = A @ [0.3, 0.59, 0.11]; g = g - blur(g, 45); g /= blur(np.abs(g), 45) + 1
+    B, seen = 420, []; win = np.outer(np.hanning(B), np.hanning(B))
+    for cy in range(420, 2350, 180):
+        for cx in range(230, 1700, 180):
+            if (cy < 800 and cx > 1400) or cx + cy > 3300: continue     # the skirting, the door's bar
+            p = g[cy - B // 2:cy + B // 2, cx - B // 2:cx + B // 2]
+            if p.shape != (B, B): continue
+            F = np.abs(np.fft.fft2(p * win, (2048, 2048))); per = 34 + (cy - 500) / 1600 * 24   # near this many pixels a rib
+            y0, x0 = int(2048 / per * 0.514), int(2048 / per * 0.857); q = F[y0 - 14:y0 + 15, x0 - 14:x0 + 15]
+            v, u = np.unravel_index(q.argmax(), q.shape); seen.append((cx - W / 2, cy - H / 2, (x0 - 14 + u) / 2048, (y0 - 14 + v) / 2048))
+    x, y, fx, fy = np.array(seen).T
+
+    def miss(q):
+        a, b, c, d = q * [1e-2, 1e-2, 1e-4, 1e-4]; w = 1 + c * x + d * y; n = a * x + b * y
+        return 1e3 * np.r_[a / w - n * c / w ** 2 - fx, b / w - n * d / w ** 2 - fy]
+    q = np.array([2.0, 1.0, 0.0, -1.0])
+    for _ in range(60):
+        r = miss(q); J = np.stack([(miss(q + e) - r) / 1e-4 for e in np.eye(4) * 1e-4], 1); w = 1 / (1 + np.abs(r))
+        q = q - np.linalg.lstsq(J * w[:, None], r * w, rcond=None)[0]
+    n = np.array([FOC * q[2] * 1e-4, FOC * q[3] * 1e-4, 1]); n /= np.linalg.norm(n)
+    e1 = np.cross([0, 1, 0], n); e1 /= np.linalg.norm(e1); e2 = np.cross(n, e1)
+    U, V = np.meshgrid(np.arange(-1127, 433), np.arange(-1245, 380)); X = (U[..., None] * e1 + V[..., None] * e2) / FOC + n   # all carpet
+    px, py = FOC * X[..., 0] / X[..., 2] + W / 2, FOC * X[..., 1] / X[..., 2] + H / 2
+    x0, y0 = np.clip(px.astype(int), 0, W - 2), np.clip(py.astype(int), 0, H - 2); a, b = (px - x0).clip(0, 1)[..., None], (py - y0).clip(0, 1)[..., None]
+    P = (A[y0, x0] * (1 - a) + A[y0, x0 + 1] * a) * (1 - b) + (A[y0 + 1, x0] * (1 - a) + A[y0 + 1, x0 + 1] * a) * b
+    P = each(lambda c: c / blur(blur(c, 60), 60), P)              # the lamp's light and the photo's corner shade out
+
+    def wrap(T, o=120, lo=980, hi=1080):                          # T made to repeat across: the width that meets itself best, cut along the least seam
+        G = each(lambda c: blur(c, 2), T); best = None
+        for u in range(0, T.shape[1] - lo - o, 23):
+            for t in range(lo, min(hi, T.shape[1] - u - o)):
+                e = ((G[::3, u:u + o] - G[::3, u + t:u + t + o]) ** 2).sum(2).mean()
+                if best is None or e < best[0]: best = (e, u, t)
+        _, u, t = best; D = ((G[:, u:u + o] - G[:, u + t:u + t + o]) ** 2).sum(2)
+        for i in range(1, len(D)):
+            p = np.pad(D[i - 1], 1, constant_values=1e9); D[i] += np.minimum(np.minimum(p[:-2], p[1:-1]), p[2:])
+        k = int(D[-1].argmin()); cut = [k]
+        for i in range(len(D) - 2, -1, -1):
+            f = max(0, k - 1); k = f + int(D[i, f:k + 2].argmin()); cut.append(k)
+        a = np.clip((np.arange(o)[None] - np.array(cut[::-1])[:, None]) / 6 + 0.5, 0, 1)[..., None]
+        out = T[:, u:u + t].copy(); out[:, :o] = T[:, u + t:u + t + o] * (1 - a) + T[:, u:u + o] * a
+        return out
+    T = wrap(wrap(P).transpose(1, 0, 2)).transpose(1, 0, 2)
+    px, size = 512, round(T.shape[1] / 34 / 100, 2)               # 34 of its pixels a cm (the door bar's width)
+    col = (T / T.mean((0, 1)) * [122, 118, 110]).clip(0, 255).astype("uint8")   # her carpet's warm grey (model.MATS)
+    im = Image.fromarray(col).resize((px, px), Image.LANCZOS); im.save(HERE / "carpet_loop_map.jpg", quality=84, optimize=True)
+    big = np.asarray(im.convert("L"), np.float64) / 255; big = np.tile(big, (3, 3)); big = blur(big, 1)
+    h = 0.42 * big + 0.55 * blur(big, 4)                          # each strand, and the loop it's in
+    gy, gx = np.gradient(h, size * 100 / px); s = slice(px, 2 * px); gx, gy = gx[s, s], gy[s, s]
+    nrm = np.dstack([-gx, gy, np.ones_like(gx)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
+    Image.fromarray(((nrm + 1) * 127.5).clip(0, 255).astype("uint8")).save(HERE / "carpet_loop_nor.jpg", quality=82, optimize=True)
+    (HERE / "carpet_loop_rough.jpg").unlink(missing_ok=True)      # wool: one roughness all over
     meta = json.loads((HERE / "textures.json").read_text())
-    px, size = 128, 0.2
-    y, x = (np.mgrid[0:px, 0:px].astype(np.float32) + 0.5) / px
-    A, B, K1, K2 = 3, 2, 11, 15                                   # the rib (A x + B y) and the loop along it (-B x + A y): whole cycles, so it wraps
-    rib = (A * x + B * y) * K1; ri = np.floor(rib).astype(np.int64)
-    lp = (-B * x + A * y) * K2 + 0.5 * (ri % 2); li = np.floor(lp).astype(np.int64)
-    fr, fl = rib - ri - 0.5, lp - li - 0.5
-    cell = np.sqrt((fr * 1.1) ** 2 + (fl * 0.9) ** 2)
-    hh = np.clip(1.15 - cell * 2.1, 0, 1) ** 0.8                 # each loop a rounded tuft, a dip between
-    t = np.random.default_rng(7).random((97, 101))[ri % 97, li % 101]
-    big = np.kron(np.random.default_rng(9).random((8, 8)), np.ones((px // 8, px // 8)))
-    big = (big + np.roll(big, 5, 0) + np.roll(big, 5, 1)) / 3   # a slow light and dark across it, as the photo's
-    light = np.array([206, 208, 214], np.float32); dark = np.array([116, 117, 125], np.float32)   # the neutral grey of the photo's lit side
-    k = np.clip(0.18 + 0.7 * t * (0.7 + 0.3 * big) + 0.25 * (hh - 0.5), 0, 1)
-    col = (dark + (light - dark) * k[..., None]) * (0.55 + 0.45 * hh)[..., None]   # the dips between loops dark
-    h = hh * 0.6 + t * 0.15
-    gy, gx = np.gradient(h, size / px * 100)
-    nrm = np.dstack([-gx * 0.9, gy * 0.9, np.ones_like(h)]); nrm /= np.linalg.norm(nrm, axis=-1, keepdims=True)
-    save = lambda a, n, q, f: Image.fromarray(a).resize((px // f,) * 2, Image.LANCZOS if f == 1 else Image.BOX).save(HERE / f"carpet_loop_{n}.jpg", quality=q)
-    save(np.clip(col, 0, 255).astype("uint8"), "map", 86, 1)
-    save(((nrm + 1) * 127.5).clip(0, 255).astype("uint8"), "nor", 84, 1)
-    save((np.clip(0.95 - 0.1 * hh, 0, 1) * 255).astype("uint8"), "rough", 80, 2)
-    meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (drawn)", size=size, url="", licence="ours")
+    meta["carpet_loop"] = dict(asset="made by build_textures.carpet_loop (Emma's photo)", size=size, url="", licence="ours")
+    meta["stair_dn"] = dict(meta["carpet_loop"], like="carpet_loop")   # the flight down wears it too (N621)
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
-    print("carpet_loop written")
+    print("carpet_loop", size, "m a copy")
 
 
 PINE_OLD = {"pine_old": (2.4, 1024, (10, 240))}
