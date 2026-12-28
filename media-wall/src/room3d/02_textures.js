@@ -210,7 +210,7 @@ const UPQ = []; let upShade = false, upT = 0, upMv = 0, upGo = 0;
 function texSet(tex, img, shade) { UPQ.push({ tex, img, shade }); wake(); }   // N321: the loop may be resting
 function upStep(now, busy) {   // from the frame loop, every frame
   if (busy) { upGo = upGo || now; upMv = now; } else upGo = 0;
-  if (!UPQ.length) { if (upShade && !busy) { upShade = false; reshadow(); dirty(); } return; }
+  if (!UPQ.length) { if (upShade && !busy) { upShade = false; MIR.era++; reshadow(); dirty(); } return; }
   if (busy ? now - upGo < 3000 || now - upT < 1000 : now - upMv < 200) return;
   let i = 0;
   if (busy) { const seen = onScreen(); i = UPQ.findIndex(j => texSeen(j.tex, seen)); if (i < 0) { upT = now; return; } }

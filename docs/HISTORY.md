@@ -200,3 +200,9 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V6.82** (28 Dec 2026): handover for the next team and the plan rows N710 to N713
 - **V6.83** (28 Dec 2026): Both bathrooms drawn as your photos (basins, bath, toilets, taps, curtain, stone tiles), darker roof tiles, no pale lines where walls meet
 - **V6.84** (28 Dec 2026): Lights and lamps hold still as you move and look the same from the hall as from inside; softer reflections (N680-N685, N691)
+- **V6.85** (28 Dec 2026): Your wider kitchen door and its switch, the guitars, the WC toilet and mat are now in the version the site opens with
+- **V6.86** (28 Dec 2026): The pavement is dark grey tarmac, as in your street
+- **V6.87** (28 Dec 2026): Walking from the hall no longer stutters where it sees the garden through the living room
+- **V6.88** (28 Dec 2026): Larder: two canvas recycling bags beside the fridge-freezer, no bins in any larder design
+- **V6.89** (28 Dec 2026): Mirrors show their room all the time, not only after a click
+- **V6.90** (28 Dec 2026): The stairwell down to the kitchen lit as one wall each side, one colour top to bottom

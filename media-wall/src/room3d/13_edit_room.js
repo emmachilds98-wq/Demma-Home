@@ -783,7 +783,7 @@ canvas.addEventListener("webglcontextlost", e => {
   noteError("context", "WebGL context lost");
 });
 canvas.addEventListener("webglcontextrestored", () => {
-  glLost = false; msg.hidden = true; root.classList.add("ready");
+  glLost = false; MIR.era++; msg.hidden = true; root.classList.add("ready");
   applyLight(); syncButtons(); if (gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true; precompile(); dirty();
   toast("The 3D room is back, in Fast");
 });

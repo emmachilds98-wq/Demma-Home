@@ -37,7 +37,11 @@ function buildHouse() {
       const rk = (H3.depth_rank || {}).stairpaint ?? 2; m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -2 * rk;
       m.clippingPlanes = []; m.userData.hk = "stairpaint"; m.onBeforeCompile = paintGrain; m.customProgramCacheKey = () => "paintwall"; return m; };   // N172: its emulsion as the walls   // the client: "first floor landing west wall should match the living room west wall and act as one wall": never the landing's palette
     /* the pieces that give light: their glow (V3.76 a bulb, N345 a shade and a glass dome round theirs, V2.48 the office's lamp, v60 the LEDs, v61 the PC, screens) */
-    const GLOWS = { led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
+    /* N696: white china and a thin white cloth pass the room's light on to their own shaded sides, which no light here reaches (they
+       drew dark grey): a little of their own colour given back. Nothing else shares it, so no light or shader more */
+    const CHINA = "#fff3e6";
+    const GLOWS = { sanitary: [CHINA, 0.14], bpanel: [CHINA, 0.2], curtain: [CHINA, 0.16],
+      led: ["#ffffff", 1.5], pc_glow: ["#cfe0ff", 0.9], screen: ["#1b2433", 0.12], lamp_purple: ["#8a45ff", 2.2], bulb: ["#ffc98a", 4],
       dome_lit: ["#ffdcb0", 1.1], shade_lit: ["#ffc98a", 0.45], bar_lit: ["#ffe6c8", 1.3] };   // N348: the hall's Annuschka
     const m3 = {}, mat3 = k => m3[k] || (m3[k] = k === "contact" ? contactMat() : k === "stairpaint" ? stairMat() : (() => { const [c, r] = H3.mats[k] || ["#cccccc", 0.9], gl3 = k === "glass" || k === "glass_frost", T = houseTex(k);
       const m = reg(new THREE.MeshStandardMaterial({ color: T && !T.tint && !BED_TINT.has(k) ? "#ffffff" : c, map: T ? T.map : null, bumpMap: T && T.bump ? T.map : null, bumpScale: T ? T.bump : 1, normalMap: T && T.normal || null, roughness: T && T.rough ? Math.min(1, r / T.roughMean) : r, roughnessMap: T && T.rough || null, metalness: k === "brass" || k === "chrome" || k === "steel" ? 0.8 : { sink: 0.7, sink_bowl: 0.5, sink_floor: 0.3, mirror: 0.25 }[k] || 0,   /* 17 Dec 2026: the sink's satin steel, darker to the bowls' floors */ transparent: gl3, opacity: gl3 ? (k === "glass" ? 0.14 : 0.86) : 1,   /* clear (0.3 tinted the outside blue-green); frosted, the light through */ depthWrite: !gl3, side: HOUSE_SIDE,
@@ -46,6 +50,7 @@ function buildHouse() {
       const NS = { paint: 0.3, ceiling: 0.3, brick: 0.7, party: 0.7, soldier: 0.7 }[k];   // the client: "walls ... have a rugged non flat effect ... should be smooth or have less of that look": the relief turned down
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
       if (m.normalMap && T && T.normal && HTEX_AS[k] === "joinery") m.normalScale.set(0.45, 0.45);   // N588: painted smooth, its grain a hint
+      if ((k === "bpanel" || k === "curtain") && m.normalMap) m.normalScale.set(0.15, 0.15);   // N696: a smooth panel, a fine cloth
       if (/^(cloth\d|rug|sisal)$/.test(k) && m.normalMap) m.normalScale.set(1.8, 1.8);   // N585: a weave you can see from the bed
       if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
       if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
@@ -388,7 +393,7 @@ function buildHouse() {
   box(gw, gw + 12, dr - 1, dr + 40, zf, zf + 550, "#9a5a43");        // its low brick wall (on our side of the line)
   const ge = H3 ? -125 : gx0 - 160, ge1 = H3 ? hx1 : hx1 + 12;       // from next door's end wall past the alley to the party line
   box(ge, gx0, B0, dr - 1, zf, zf + 550, "#5d6a44");                 // the strip by the alley
-  box(ge, ge1, B0, dr + 1, zf + 550, zf + 750, "#c9c5bd");           // the pavement
+  box(ge, ge1, B0, dr + 1, zf + 550, zf + 750, "#5b5b5e");           // N730: the pavement dark grey tarmac, as her picture (it was the pale slabs)
   box(ge, ge1, B0, dr - 2, zf + 750, zf + 1250, "#5b5b5e");          // the road
   if (H3) { box(ge, ge1, -275, B0, zf, zf + 1250, "#6e5b45"); box(-120, -28, -275, B0, 100, zf, "#6e5b45"); }   // the ground the street stands on
   label(["The front garden", "the drive, the lawn · sizes to come"], (gx0 + hx1) / 2, 120, zf + 280);
@@ -471,6 +476,10 @@ function bakeUV(root) {   // each shell under root found by its material, its co
    wall": the bake lights each piece of a wall as its own island (its own grain, blurred only inside it), so two pieces of one wall met
    at a line in two shades. Each wall (its room, side and line) and each ceiling (its room and height) now takes one light: the mean of
    its pieces' baked light, kept in a strip under the atlas (BK_F of the height the atlas', 256 × 16 blocks); the floors keep theirs */
+/* N695 (Emma, 28 Dec: "downward stairwell to the kitchen still has some shade differences on the paint where they should appear as one wall
+   and one colour"): the well's side walls run from the kitchen's floor up past the hall's (no room there: they kept the bake's own light)
+   and over three rooms' plans; up the well they are the well's, and its rooms' walls on one line take one light */
+const BK_WELL = new Set(["lower_stairs", "lower_store", "lower_landing"]);
 const BK_F = 16 / 17, BK_FLAT = new Set(["paint", "ceiling", "artex", "stone"]);
 function bakeTex(u) {   // the atlas as a canvas with the strip under it, its texels untouched (no colour conversion)
   const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.channel = 1;
@@ -490,17 +499,18 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
     if (N) fn.fromBufferAttribute(N, vi[0]).normalize(); else fn.normalize();
     B.add(A); C.add(A); const xc = -(A.x + B.x + C.x) / 3 * 100, yc = (A.y + B.y + C.y) / 3 * 100, zc = (A.z + B.z + C.z) / 3 * 100, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
     let k = null;
-    if (Math.abs(fn.y) < 0.2) { const rm = at(xc - fn.x * 3, zc + fn.z * 3, fl), nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+    if (Math.abs(fn.y) < 0.2) { let rm = at(xc - fn.x * 3, zc + fn.z * 3, fl); const nx = -fn.x, nz = fn.z, sl = Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? 2 : 3) : (nz > 0 ? 0 : 1);
+      if (!rm && fl) { const r0 = at(xc - fn.x * 3, zc + fn.z * 3, fl - 1); if (BK_WELL.has(FIN.rooms[r0 - 1])) rm = r0; }   // N695: up the stairwell, the well's
       if (rm) k = `${tile ? "t" : "w"}${rm}:${sl}:${Math.round((sl < 2 ? zc : xc) / 4)}`; }
     else if (fn.y < -0.95) { const rm = at(xc, zc, fl); if (rm) k = `c${rm}:${Math.round(yc / 4)}`; }
     else if (fn.y < 0.95) { const rm = at(xc, zc, fl); if (rm) k = `s${rm}:${[fn.x, fn.y, fn.z].map(q => Math.round(q * 10))}:${Math.round((-xc * fn.x + yc * fn.y + zc * fn.z) / 4)}`; }   // a slope
     /* N653 (Emma, 28 Dec: "bedroom 1 paint right below window is different to the wall, triangle near floor"): a wall piece that runs past a
-       partition has its two triangles' middles in two rooms (or one inside the partition): two lights, met at a diagonal. They are one piece:
-       the one with no room takes the other's surface, and two rooms' surfaces share one light (bakePaint) */
-    const was = tri[tri.length - 1], now = { k, vi, area, p: [A.clone(), B.clone(), C.clone()] }; tri.push(now);
-    if (was && was.k !== k && was.p.filter(a => now.p.some(b => a.distanceToSquared(b) < 1e-9)).length === 2) {
-      if (!k) now.k = was.k; else if (!was.k) was.k = k; else if (!tile && was.k.slice(was.k.indexOf(":")) === k.slice(k.indexOf(":"))) bakeJoin(was.k, k); }
+       partition has its triangles' middles in two rooms (or one inside the partition): two lights, met at a diagonal (flatPieces) */
+    tri.push({ k, vi, area, p: [A.clone(), B.clone(), C.clone()] });
   }
+  flatPieces(tri, tile);
+  if (!tile) for (const { k } of tri) if (k && k[0] === "w" && BK_WELL.has(FIN.rooms[parseInt(k.slice(1)) - 1])) {   // the well's walls, one light a side top to bottom
+    const W = BAKE.well = BAKE.well || new Map(), sx = k.slice(k.indexOf(":")); if (!W.has(sx)) W.set(sx, k); else bakeJoin(W.get(sx), k); }
   for (const { k, vi, area } of tri) {
     if (!k) continue;
     let G = BAKE.fg.get(k); if (!G) { if (BAKE.fg.size >= 4096) continue; G = { k, i: BAKE.fg.size, s: [], p: 0 }; BAKE.fg.set(k, G); }
@@ -511,6 +521,21 @@ function bakeFlat(g, uv, tile) {   // each wall's and ceiling's triangles to its
   }
   bakePaint(BAKE.day); bakePaint(BAKE.eve); return on;
 }
+/* one piece's triangles meet at slanted edges (its own cuts; two pieces meet along a wall's upright or level lines), so the ones that share
+   such an edge are one piece: those with no room take its surface, and its rooms' surfaces share one light (bakePaint). N695: the
+   walls down to the kitchen are one tall profile of many triangles, past three rooms: they showed as slanted patches */
+function flatPieces(tri, tile) {
+  const at = new Map(), up = tri.map((_, i) => i), root = i => { while (up[i] !== i) i = up[i] = up[up[i]]; return i; }, id = p => [p.x, p.y, p.z].map(v => Math.round(v * 2000)).join();
+  tri.forEach((t, i) => { for (let e = 0; e < 3; e++) { const a = t.p[e], b = t.p[(e + 1) % 3];
+    if ((Math.abs(a.x - b.x) > 1e-3) + (Math.abs(a.y - b.y) > 1e-3) + (Math.abs(a.z - b.z) > 1e-3) < 2) continue;   // upright or level
+    const k = [id(a), id(b)].sort().join("/"), o = at.get(k); if (o === undefined) at.set(k, i); else if (sameFace(tri[o], t)) up[root(i)] = root(o); } });
+  const P = new Map(); tri.forEach((t, i) => { const r = root(i); (P.get(r) || P.set(r, []).get(r)).push(t); });
+  for (const L of P.values()) { const S = new Map(); for (const t of L) if (t.k) S.set(t.k, (S.get(t.k) || 0) + t.area); if (!S.size) continue;
+    const [k0] = [...S].sort((a, b) => b[1] - a[1])[0]; for (const t of L) if (!t.k) t.k = k0;
+    if (!tile) for (const k of S.keys()) if (k !== k0 && k.slice(k.indexOf(":")) === k0.slice(k0.indexOf(":"))) bakeJoin(k0, k); }
+}
+function sameFace(s, t) {   // two triangles in one plane, facing one way
+  const n = q => q.p[1].clone().sub(q.p[0]).cross(q.p[2].clone().sub(q.p[0])).normalize(); return n(s).dot(n(t)) > 0.999; }
 const bakeRoot = k => { while (BAKE.join && BAKE.join.has(k)) k = BAKE.join.get(k); return k; };
 function bakeJoin(a, b) { BAKE.join = BAKE.join || new Map(); a = bakeRoot(a); b = bakeRoot(b); if (a !== b) BAKE.join.set(b, a); }
 /* each new surface's block: the mean of its light (the atlas holds its fourth root). N598: a room's tiles (the bathroom's) take most
