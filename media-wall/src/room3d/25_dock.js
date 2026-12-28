@@ -47,7 +47,7 @@ function hereCard(room) {   // [title, how it is now, buttons]: a room's card fr
 }
 function designsOf(room) { return HERE_DESIGNS[room] || `fin:${room}:199`; }   // N551: a room without made-to-fit designs still has a Designs card
 function designsAll(room) {   // N551: the rest of a room's things under its designs: its rug, a plant, its storage ideas, then the shops
-  return finRugTray(room) + plantTray(room) + ideaTray(room) + (DS() ? designShops(room) : ""); }
+  return (typeof roomDesigns === "function" ? roomDesigns(room) : "") + finRugTray(room) + plantTray(room) + ideaTray(room) + (DS() ? designShops(room) : ""); }
 function designShops(room) {   // N506 (Emma: "ideas and designs are kind of the same"): the shops' set-ups and pieces under a room's made-to-fit designs
   const ix = typeof ixRoom === "function" && ixRoom() === room;
   const b = [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "Add a piece"], ["data-hownadd", "Your own piece"]].filter(Boolean);

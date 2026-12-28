@@ -17,7 +17,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "Units' gloss round the 40 × 70 × 30 boiler, lift-off front, 15 clear below (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
     ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
-  104: { name: "Under the stairs", plan: "now", c: [   // N480: the larder's stair wall
+  104: { name: "The larder, under the stairs", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
       "#c9a06a", [700, 1300], ["kopt.larder.pull"]],
@@ -29,7 +29,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#4a6a8a", [450, 900], ["kopt.larder.bags"]],
     ["store", "Bags, bin and tall cupboard", "Two bag bays, a pull-out bin, a tall cupboard at the back, a worktop and shelves; 60 left to walk (E, made to fit)",
       "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
-  190: { name: "The cupboard", plan: "now", c: [   // N663: the second cupboard, beside the larder
+  190: { name: "The cupboard: cleaning or cat home", plan: "now", c: [   // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
     ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
       "#a98a5c", [300, 650], ["kopt.cat.home"]],
@@ -227,20 +227,27 @@ function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its ro
 }
 function koptPlan(r = "kitchen") { return koptOf(r).every(n => koptNow(+n) === KOPT()[n].plan); }
 function koptSay(r = "kitchen") { return koptOf(r).map(n => koptNow(+n) === KOPT()[n].plan ? "" : koptPick(+n)[1].toLowerCase()).filter(Boolean).join(", "); }
-const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
+const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], 
+  [/^cat |dens/, "pets"], [/bag bays|bags/, "recycling"], [/built in/, "kitchen"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
   [/drawer|pull-out|box|basket/, "inventory_2"], [/shel|ledge/, "shelves"], [/cupboard|cabinet|wardrobe|door/, "door_sliding"], [/light|lamp/, "light"],
   [/table|desk|bar\b/, "table_restaurant"], [/bed|sofa/, "bed"], [/fridge|oven|cooker|hob|hood|sink/, "kitchen"]];
 const koptIcon = (sw, t) => {   // N499: a swatch shows what it is, an icon on its colour
   const m = KOPT_IC.find(([re]) => re.test(t.toLowerCase())); return m ? sw.replace("<i></i>", `<i><span class="ms" aria-hidden="true">${m[1]}</span></i>`) : sw; };
-function koptTrays(r = "kitchen") {   // a tray a group on the Designs card, the picked one's line under it
-  return koptOf(r).map(n => { const G = KOPT()[n], p = koptPick(+n);
+function koptTrays(r = "kitchen", only) {   // a tray a group on the Designs card, the picked one's line under it (only: those groups)
+  return koptOf(r).filter(n => !only || only.includes(+n)).map(n => { const G = KOPT()[n], p = koptPick(+n);
     return finTray(G.name, G.c.map(([k, t, , c]) => koptIcon(finSwatch("kopt", `${n}.${k}`, t, c, p[0] === k), t)).join(""))
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
-const KOPT_CARDS = ["fin:kitchen:100", "fin:master:110", "fin:bed3:107", "fin:bed2:120", "fin:landing:130", "fin:hall:140", "fin:bathroom:150", "fin:wc:160"];   // N464, N510
+const KOPT_CARDS = ["fin:kitchen:100", "fin:lower_store:199", "fin:kitchen_cupboard:199", "fin:master:110", "fin:bed3:107",
+  "fin:bed2:120", "fin:landing:130", "fin:hall:140", "fin:bathroom:150", "fin:wc:160"];   // N464, N510
 cardOn("[data-kopt]", id => KOPT_CARDS.includes(id), d => {   // through the cards' router
   const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
+function roomDesigns(room) {   // N680 (Emma: "i cant find them in the room menu"): the larder's and the cupboard's designs on their own rooms' Designs cards
+  if (room === "lower_store") { const p = kitPicks();
+    return `<span class="r3d-finlab">The larder</span>${kitRow("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays("kitchen", [104])}`; }
+  return room === "kitchen_cupboard" ? koptTrays("kitchen", [190]) : "";
+}
 function bedOptCard(r = "master") {   // N410: bedroom 1's Designs card (N450: bedroom 2's too), [title, now, buttons, -, the tray]
   const ns = koptOf(r), L = roomUps(r).filter(u => ns.some(n => u.k.startsWith(n + "="))), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0), plan = koptPlan(r);
   const st = plan ? "The plan's: as it is" : [finCap(koptSay(r)), hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");

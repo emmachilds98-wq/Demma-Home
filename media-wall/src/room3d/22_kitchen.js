@@ -161,12 +161,13 @@ function kitOptUps(add) {   // Changes: the cooking, the fridge's move
     add(`101=${p.fk}`, p.fk === "housing" ? "Fridge: built in, in the larder" : "Fridge: into the larder", p.cook === "raised" ? [100, 180] : f[3]);
   }   // with the oven in its gap: only the socket
 }
+function kitRow(lab, at, list, on, locked) { return `<span class="r3d-finlab">${lab}</span><div class="r3d-finsc" role="group" aria-label="${lab}">`
+    + list.map(([k, t]) => `<button type="button" data-${at}="${k}" aria-pressed="${on === k}"${locked && k !== on ? " disabled" : ""}>${t}</button>`).join("") + `</div>`
+    + `<span class="r3d-finlab">${(list.find(([k]) => k === on) || list[0])[2]}</span>`; }
 function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choices a group, the picked one's line under it
   const p = kitPicks(), L = roomUps("kitchen").filter(u => /^10[0-58]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0),
     plan = p.cook === "now" && p.fridge === "now" && koptPlan();
-  const row = (lab, at, list, on, locked) => `<span class="r3d-finlab">${lab}</span><div class="r3d-finsc" role="group" aria-label="${lab}">`
-    + list.map(([k, t]) => `<button type="button" data-${at}="${k}" aria-pressed="${on === k}"${locked && k !== on ? " disabled" : ""}>${t}</button>`).join("") + `</div>`
-    + `<span class="r3d-finlab">${(list.find(([k]) => k === on) || list[0])[2]}</span>`;
+  const row = kitRow;
   const st = plan ? "The plan's: the kitchen as it is"
     : [`${upNm(KIT_COOK, p.cook)}, fridge ${{ housing: "built in, in the larder", larder: "in the larder" }[p.fk] || "where it is"}`
       + `${koptPlan() ? "" : ", " + koptSay()}`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
@@ -175,7 +176,7 @@ function kitOptCard() {   // [title, now, buttons, -, the tray]: a row of choice
     + `${row("The fridge", "kitr", KIT_FRIDGE, p.fk, p.cook === "raised")}${koptTrays()}</div>`];
 }
 const kitDesignOf = id => /^(kitchen[.](cooker|fridge|over_fridge)|larder[.]shelves|cupboard[.]shelves|kopt[.](cook|fridge|larder|hood|cat)[.].+)$/.test(id);   // a tap on these: Designs on its card
-cardOn("[data-kitc],[data-kitr],[data-kith2],[data-kitoplan]", id => id === "fin:kitchen:100", d => {
+cardOn("[data-kitc],[data-kitr],[data-kith2],[data-kitoplan]", id => id === "fin:kitchen:100" || id === "fin:lower_store:199", d => {
   if (d.kitoplan) { finWrite("kitchen", { 100: null, 101: null, 102: null, 103: null, 104: null, 105: null, 108: null }); toast("Kitchen: as it is"); return; }
   if (d.kitc) { finWrite("kitchen", { 100: d.kitc }); toast(`Kitchen: ${upNm(KIT_COOK, d.kitc).toLowerCase()}${d.kitc === "raised" ? ", the fridge in the larder" : ""}`); }
   else if (d.kith2) { finWrite("kitchen", { 108: d.kith2 }); toast(`Kitchen: ${upNm(KIT_HOB, d.kith2).toLowerCase()}`); }
