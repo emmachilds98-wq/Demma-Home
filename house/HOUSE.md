@@ -209,7 +209,7 @@ the door to the hall at the west. In mm (the sketch isn't to scale: trust the nu
   pavement edge; on the right of the drive a strip of lawn by the neighbour's fence with a young tree (rose or fruit), bulbs and a short
   timber post at the drive's corner. The pavement and the road in front.
 - The garage door a 7' × 6' up-and-over (213 × 183, V2.75 off the photo); the porch's pilasters 26 wide, its pediment to 2.74 m.
-- Built (N634/N666, from the photos, E): the brick wall (about 50 high, a pier at each end) on the lawn's far side (no shrubs along the pavement: her street picture shows none). **No fence between the drive and the right-hand neighbour** (the client, 28 Dec 2026).
+- Built (N634/N673, from the photos, E): the brick wall (about 50 high, a pier at each end) on the lawn's far side (no shrubs along the pavement: her street picture shows none). **No fence between the drive and the right-hand neighbour** (the client, 28 Dec 2026).
 - Sizes to come: the drive's length, the lawn's width and depth.
 
 ## The garden (left and right as seen from the house)
