@@ -95,8 +95,13 @@ function buildTrees(grp, list) {
     const base = v3(P.x, P.y, P.z), H = P.h * M, S = P.spread * M / 2, card = (P.leaf || 60) * M;
     if (P.kind === "conifer") {                                // the trunk to near the top, the fronds in a column narrowing upwards
       seg(stems.dark, base, base.clone().add(new THREE.Vector3(0, H * 0.95, 0)), P.r * M, P.r * 0.15 * M);
-      for (let i = 0; i < 2200; i++) { const t = Math.pow(rnd(), 0.85), a = rnd() * Math.PI * 2, rr = S * Math.pow(1 - t, 0.8) * (0.45 + 0.55 * Math.sqrt(rnd()));
-        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (0.7 + rnd() * 0.5), leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t)]); }
+      for (let i = 0; i < 5000; i++) { const t = Math.pow(rnd(), 0.85), a = rnd() * Math.PI * 2, rr = S * Math.pow(1 - t, 0.8) * (0.45 + 0.55 * Math.sqrt(rnd()));
+        cards.needle.push([base.x + Math.cos(a) * rr, base.y + H * (0.05 + 0.95 * t), base.z + Math.sin(a) * rr, card * (1.1 + rnd() * 0.6), leafTint(rr / Math.max(0.05, S * Math.pow(1 - t, 0.8)), t * 0.6)]); }
+      continue;
+    }
+    if (P.kind === "shrub") {                                  // N634: a low leafy mound (no trunk), cards over a dome
+      for (let i = 0; i < (P.cards || 100); i++) { const t = rnd(), a = rnd() * Math.PI * 2, rr = S * Math.sqrt(1 - t * t) * Math.sqrt(rnd()), tn = P.tone || "leaf";
+        cards[tn].push([base.x + Math.cos(a) * rr, base.y + H * (0.1 + 0.9 * t), base.z + Math.sin(a) * rr, card * (0.8 + rnd() * 0.5), leafTint(rr / Math.max(0.05, S), t)]); }
       continue;
     }
     const ends = [];                                           // stems leaning out from one foot, each with branches up its top half
