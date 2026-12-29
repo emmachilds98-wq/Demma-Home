@@ -664,7 +664,7 @@ function floorCut(now) {
   if (Math.abs(FLCLIP[0].constant - c) < 1e-4) return false;
   FLCLIP[0].constant = c; if (!now) viewShadow(); return true;
 }
-let LIVCLIP = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
+let LIVCLIP = null, LIVCLIP_X = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
 /* three builds a shader for each number of cutting planes, so the house's materials always carry 6 (the unused far off) and a cut
    changes numbers, not shaders; the living room's own view (2 planes, cutting where both do) is its own set, built by the warm-up.
    CLIPSRC: the planes as asked for */
@@ -678,9 +678,12 @@ function houseClip(m, P, inter) {
 }
 function livClip(on) {
   if (!HMATS || (!on && !livClipOn)) return; livClipOn = on;   // (setRmode may have put its own planes back meanwhile)
-  if (on && !LIVCLIP) LIVCLIP = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -R.HOUSE3.rooms.landing[4] * M + 0.01), new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M)];
-  for (const m of Object.values(HMATS)) { const P = on && m.userData.hk !== "stairpaint" ? LIVCLIP : RPLANES;   // the stair wall goes down to the room's ceiling (not over it)
-    if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P === LIVCLIP)) houseClip(m, P, P === LIVCLIP); }
+  if (on && !LIVCLIP) { const flr = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R.HOUSE3.rooms.landing[4] * M + 0.01), rec = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M);
+    LIVCLIP = [flr, rec];
+    LIVCLIP_X = [flr, rec, new THREE.Plane(new THREE.Vector3(-1, 0, 0), -(R.W - 15) * M)]; }   // _X: the stair wall's last 15 cm is not cut: its ledges show whole
+  for (const m of Object.values(HMATS)) {   // the stair wall goes down to the room's ceiling (not over it); the wall paint stays cut as it was
+    const k = m.userData.hk, P = !on || k === "stairpaint" ? RPLANES : k === "paint" ? LIVCLIP : LIVCLIP_X;
+    if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P !== RPLANES)) houseClip(m, P, P !== RPLANES); }
 }
 /* N685: the living room is its own room built inside the house's, whose back wall shaded its window from every view but the room's own: the
    sun's patches came as you walked in. From inside, no house piece in the living room's own space casts a shadow, whichever room you're in */
