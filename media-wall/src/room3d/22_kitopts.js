@@ -90,7 +90,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   109: { name: "Over the door", part: "door", room: "bed3", card: 107, plan: "now", c: [
     ["now", "Nothing", "The wall over the bifold bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "76 × 20 at 211, three boxes on it, over the door's frame (E)", "#b8844f", [30, 60], ["kopt.office.door.shelf"]],
-    ["cup", "White cupboard", "76 × 22, two doors, 208 to 232 up (E)", "#ebeae6", [80, 150], ["kopt.office.door.cup"]]] },
+    ["cup", "White cupboard", "76 × 22, two doors, 208 to 232 up (E)", "#ebeae6", [80, 150], ["kopt.office.door.cup"]],
+    // N947
+    ["lit", "Lit display box", "76 × 24 oak, three bays with a warm strip each: small things on show over the door (E, made to fit)", "#b8844f", [90, 160], ["kopt.office.door.lit"]]] },
   // N410: bedroom 1 (the master), its card fin:master:110; the bed and the two frames stay where they are
   110: { room: "master", name: "Wardrobe doors", part: "storage", plan: "now", c: [
     ["now", "Open frames", "As now, no doors", "#f2f2f0", [0, 0], []],
@@ -114,7 +116,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   114: { room: "master", name: "Over the bed", part: "wall", plan: "now", c: [
     ["now", "As now", "The print", "#9b8b6e", [0, 0], ["master.print"]],
     ["shelf", "Oak shelf", "129 × 20 at 136 on black brackets, books and a box (E)", "#b8844f", [30, 70], ["kopt.bed1.over.shelf"]],
-    ["cab", "Wall cupboards", "Three white cupboards, 155 × 33, 165 to 205 up (E)", "#ebeae6", [150, 280], ["kopt.bed1.over.cab"]]] },
+    ["cab", "Wall cupboards", "Three white cupboards, 155 × 33, 165 to 205 up (E)", "#ebeae6", [150, 280], ["kopt.bed1.over.cab"]],
+    // N947, N946: a feature wall and lit cupboards over the bed
+    ["slats", "Oak slat wall, lit shelf", "Oak slats on black felt over the headboard, 153 wide to 200 up, a cap shelf with a warm strip washing down (E, made to fit)", "#8a6a48", [220, 380], ["kopt.bed1.over.slats"]],
+    ["niche", "Cupboards round a lit niche", "Two white cupboards 165 to 205 up, an open oak niche lit from its top between them: books, a plant (E, made to fit)", "#d8d2c4", [220, 380], ["kopt.bed1.over.niche"]]] },
   // N464: wall storage, nothing the plan (survey_data.WALL_OPTS)
   115: { room: "master", name: "Facing the bed", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
@@ -159,7 +164,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["shelf", "High oak shelf", "214 × 22 at 198, records, books and boxes; clear of the slope (E)", "#b8844f", [60, 110], ["kopt.bed2.side.shelf"]],
     ["cup", "Wall cupboards", "Two white 60 × 37 × 60, 170 to 230 up, past the guitars (ikea.com METOD)", "#ebeae6", [150, 250], ["kopt.bed2.side.cup"]],
     // N942
-    ["records", "Face-out record ledges", "Two lipped oak ledges 100 × 9 at 118 and 156, six records face-out to swap as you play them (E, made to fit)", "#a87a48", [40, 80], ["kopt.bed2.side.records"]]] },
+    ["records", "Face-out record ledges", "Two lipped oak ledges 100 × 9 at 118 and 156, six records face-out to swap as you play them (E, made to fit)", "#a87a48", [40, 80], ["kopt.bed2.side.records"]],
+    // N946
+    ["oak", "Oak cupboards, lit ledge", "Two oak-fronted cupboards 118 × 32, 170 to 230 up, a warm strip under them lighting a record ledge at 140 (E, made to fit)", "#8a6a48", [220, 380], ["kopt.bed2.side.oak"]]] },
   124: { room: "bed2", card: 120, name: "Over the radiator", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["peg", "Pegboard", "64 × 56 white over your radiator, hooks, a shelf, a box: cables, picks, pedals (ikea.com SKÅDIS)", "#f2f2f0", [30, 50], ["kopt.bed2.rad.peg"]],

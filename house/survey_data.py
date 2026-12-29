@@ -934,6 +934,14 @@ BESPOKE_OPTS = dict(hall=dict(z=(135.0, 245.0), y=100.0, d=12.0, drawer=11.0),  
                     office=dict(n=3),                                                     # the low cupboards' spot (OFFICE_OPTS low), drawers
                     bath=dict(cubby=14.0),                                                # the mirror cabinet's spot (BATH_OPTS mcab), an open cubby under
                     src="client (29 Dec 2026: more bespoke furniture and storage in every room) + E (made to fit, 18 mm oak)")
+# N946, N947 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom 1's head wall over
+# the headboard (118 high) between the bedsides, bedroom 2's side wall where its wall cupboards go, the office over its bifold. Each a new
+# choice in the group that holds that spot, so it swaps with what is there. Options only, sizes E (made to fit). y: off the floor, d: out.
+BEDWALL_OPTS = dict(slats=dict(z=(250.0, 403.0), y=(121.0, 200.0), slat=2.7, gap=1.3, cap=14.0),          # bedroom 1: oak slats over the bed, a lit cap shelf
+                    niche=dict(z=(249.0, 403.0), y=(165.0, 205.0), d=32.0, w=54.0),                     # bedroom 1: cupboards each side of a lit open niche
+                    bed2=dict(z=(-78.0, 40.0), y=(170.0, 230.0), d=32.0, ledge=dict(y=140.0, d=10.0)),   # bedroom 2: oak cupboards, a lit record ledge under
+                    office=dict(x=(289.0, 365.0), y=(212.0, 236.0), d=24.0),                             # the office over the bifold: a lit oak display box
+                    src="client (29 Dec 2026: better bedroom wall cupboards and wall features) + E (made to fit, 18 mm oak, a warm LED strip)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
