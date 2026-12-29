@@ -15,6 +15,8 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
 ## Take over now: 29 Dec 2026 night, main V7.25 (read this part first)
+**Planned next (29 Dec, her words: "plan that for next team"):** the blinds and window dressings look buggy, the office (bedroom 3) roller blind most. Plan only, nothing built: `REAL_PLAN.md` section 117, rows N966 (see the fault first, phone and PC, open and closed, inside and from the doorway) to N969.
+
 **State at 19:55, the client at 98% usage.** Main is V7.25 (V7.23 item textures, V7.24 the larder under the stairs with the ninth design "oak crates", boiler covers, cat cupboard bowls and the WC designs, V7.25 the living room window bench). V7.25's publishing run was still going at 19:55: a merge to `main` cancels the running publish, so merge nothing until it finishes (about 35 min once started).
 **Open PRs and what each needs (merge main in first, take the next version at merge with `tools/ship.py` from the PR's own branch name, merge in one group):**
 - **679** (N950-N958, bedroom wall cupboards and features): conflicts with main, and its `browser (site)` check fails on every run: a tap on Bedroom 2's walls opens no card at all (reproduced locally; master and kitchen work, main passes). Cause not found; look at its new bed2 items being visible or pickable by default and at the `slotOf` room filter in `23_finish.js`. Another thread was fixing it.
@@ -92,6 +94,9 @@ on the tape; the rest of Measure's guesses (`docs/STATE.md` "Open with the clien
 - Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
 - Per change: `python3 tools/checks.py --quick` and `python3 house/privacy_check.py`, at most one quick look; push every commit at once.
   CI runs the browser checks (about 10 to 15 minutes a PR). No long local Playwright runs, no polling CI.
+- Checks cost (29 Dec, client: "make this how all future teams run"): look at CI once when it should be done; re-run a failed job at most
+  once, only for a shown flake; group finished PRs into few releases. Docs-only PRs and main merges that equal a green PR's tree skip the
+  browser checks (N909, `build.yml`). The full rule is in `CLAUDE.md` ("How checks run").
 - In the PR: tick the row in `REAL_PLAN.md`, update `STATE.md`'s lines for what changed. Not `VERSION` or `HISTORY.md`.
 - Ship: `python3 tools/ship.py "words"`: merges main, takes the next free version, writes `VERSION` and one `HISTORY.md` line (only it
   writes those), quick checks, pushes, merges. Main's CI red? Fix it first, from one read of the failing job's log.
