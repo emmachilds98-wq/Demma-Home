@@ -3993,10 +3993,19 @@ def bathroom(o):
             u = k / n; q = 2 * math.pi * (NF * u + 0.16 * math.sin(2 * math.pi * u * 1.7 + 0.6) + 0.1 * math.sin(3.1 * t + 9 * u) * t)
             a_ = amp * (0.78 + 0.3 * math.sin(2.3 + 11 * u) * min(1, t * 3)); z = CZ - hw + 2 * hw * u + 0.7 * min(1, t * 4) * math.sin(2 * q)
             x = rx - 0.5 - 8 * t + a_ * math.sin(q) + 0.5 * math.sin(4 * t + 5 * u) * t
-            if yy < y + h_ + 6: x = min(x, bx1 - inside(z, y + h_ - yy) - 0.8 - 0.25 * (a_ - a_ * math.sin(q)))   # against the tub, its folds pressed flatter
+            if yy < y + h_ + 24:                                    # against the tub, its folds pressed flatter; N889: where it hangs drawn back (its stack) as well as
+                d_ = y + h_ - yy; zs_ = z1c + (z - z1c) * keep          # drawn across, and leaning in over the 24 cm above the rim (it bent in at once, a crease at the rim)
+                xin = bx1 - max(inside(z, d_), inside(zs_, d_)) - 0.8 - 0.25 * (a_ - a_ * math.sin(q)); e_ = min(1, (d_ + 24) / 24); e_ = e_ * e_ * (3 - 2 * e_)
+                if xin < x: x += (xin - x) * e_
             w.append((x, yy - (1.3 * abs(math.sin(math.pi * HK * u)) * (1 - t) ** 24) + (0.5 * math.sin(q + 1) if t == 1 else 0), z))
-        return [(x + 0.12, y_, z) for x, y_, z in w] + [(x - 0.12, y_, z) for x, y_, z in w[::-1]]
-    cur.loft("curtain", [fold(t) for t in (0, 0.02, 0.05, 0.1, 0.2, 0.34, 0.5, 0.64, 0.74, 0.8, 0.86, 0.93, 1)][::-1], fine=2)
+        # N889: the cloth's two faces apart square to it as it hangs in its stack (z squashed to keep), not only across x: squashed, faces
+        # 2.4 mm apart in x lay a hair apart and the back one showed through the front in streaks
+        out = []
+        for i, (x, y_, z) in enumerate(w):
+            (xa, _, za), (xb, _, zb) = w[max(0, i - 1)], w[min(n, i + 1)]
+            nx, nz = (zb - za) * keep, xa - xb; l_ = math.hypot(nx, nz) or 1; out.append((x, y_, z, 0.12 * nx / l_, 0.12 * nz / l_ / keep))
+        return [(x + dx, y_, z + dz) for x, y_, z, dx, dz in out] + [(x - dx, y_, z - dz) for x, y_, z, dx, dz in out[::-1]]
+    cur.loft("curtain", [fold(t) for t in (0, 0.02, 0.05, 0.1, 0.2, 0.34, 0.5, 0.64, 0.72, 0.77, 0.81, 0.845, 0.875, 0.905, 0.935, 0.965, 1)][::-1], fine=2)
     for k in range(HK + 1):                                         # its hooks
         zk = CZ - (z1c - z0c) / 2 + (z1c - z0c) * k / HK; cur.box("steel", rx - 1.0, ry - 3, zk - 0.2, rx - 0.6, ry + 0.4, zk + 0.2)
     # the shower and the taps on the long wall's middle (centre back): a bar mixer over the rim with a spout under it, the riser, a round head on its arm
