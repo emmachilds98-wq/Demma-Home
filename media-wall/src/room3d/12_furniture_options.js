@@ -314,13 +314,13 @@ function buildWinBench() {
   const wood = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
   const fab = reg(new THREE.MeshPhysicalMaterial({ color: "#9a9f98", roughness: 0.94, sheen: 0.35, sheenRoughness: 0.5,
     sheenColor: new THREE.Color("#949190"), map: SLUB, bumpMap: SLUB, bumpScale: 1.5, vertexColors: true }));
-  const g = new THREE.Group(), x0 = -W / 2, z0 = -D / 2;   // z0 the room side, the window wall at z0 + D
-  for (const u of [x0, x0 + W - T]) ibox(g, u, 0, z0, T, top, D - 1, wood);                 // the two ends
+  const g = new THREE.Group(), x0 = -W / 2, z0 = -D / 2;   // z0 the window wall's side (z runs negative towards it), the room side at z0 + D
+  for (const u of [x0, x0 + W - T]) ibox(g, u, 0, z0 + 1, T, top, D - 1, wood);                 // the two ends
   ibox(g, x0, top - 2.5, z0, W, 2.5, D, wood);                                              // the top under the cushion
-  for (let u = x0 + T + 2; u + 2.5 < x0 + W - T - 1; u += 6) ibox(g, u, 6, z0, 2.5, top - 8.5, 2, wood);   // the slats the radiator's heat comes through
-  ibox(g, x0 + T, 6, z0, W - 2 * T, 3, 2, wood);                                            // the rail under them
+  for (let u = x0 + T + 2; u + 2.5 < x0 + W - T - 1; u += 6) ibox(g, u, 6, z0 + D - 2, 2.5, top - 8.5, 2, wood);   // the slats the radiator's heat comes through
+  ibox(g, x0 + T, 6, z0 + D - 2, W - 2 * T, 3, 2, wood);                                            // the rail under them
   cush(g, 0, top, 0, W - 2, 6, D - 2, fab, 1.2, 0.8, 3);
-  movable("winbench", "Window bench over the radiator", g, () => ({ x: 202, z: 288, rot: 0 }), W, D, [fab], false, { when: () => S.sofa === "bench" });
+  movable("winbench", "Window bench over the radiator", g, () => ({ x: 202, z: -288, rot: 0 }), W, D, [fab], false, { when: () => S.sofa === "bench" });
 }
 let bar2;
 
