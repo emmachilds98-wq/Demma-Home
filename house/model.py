@@ -2985,6 +2985,150 @@ def lowland_options(o):
     o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
 
 
+def bespoke_more(o, floor):
+    """N950-N955 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit oak
+    piece a room, each a new choice in a group whose spot the room's Designs already keep clear, so it swaps with what is there. Pieces
+    `kopt.<room>.<group>.<choice>`, hidden till picked (22_kitopts.js). survey_data.BESPOKE_OPTS."""
+    Q, y, src = D.BESPOKE_OPTS, FLOOR_Y[floor], D.BESPOKE_OPTS["src"]
+    rs = {r["id"]: r for r in rooms(floor)}
+    if floor == "ground":
+        # the hall's corridor wall (x0): a drop-zone ledge, a shallow drawer, key hooks under, a post rack and a phone tray on it
+        h = Q["hall"]; xw, (za, zb), yl, d = rs["hall"]["x0"], h["z"], y + h["y"], h["d"]
+        o.item("kopt.hall.wall.drop", "An oak drop-zone ledge in the corridor", "hall", src=src, axis="z", measure=False)
+        o.box("oak", xw, yl - h["drawer"], za, xw + d - 1.6, yl, zb)                            # the carcass
+        o.box("oak", xw + d - 1.6, yl - h["drawer"] + 0.6, za + 1, xw + d, yl - 0.6, zb - 1)   # the drawer's front, push to open
+        o.box("oak", xw, yl, za - 1, xw + d + 0.5, yl + 2, zb + 1)                              # the top
+        o.box("oak", xw + d - 1, yl + 2, za - 1, xw + d + 0.5, yl + 3.5, zb + 1)               # its lip
+        for k in range(4):                                                                       # key hooks under, two sets of keys
+            hz = za + 12 + k * 9
+            o.box("black", xw + d - 3, yl - h["drawer"] - 3, hz, xw + d - 2, yl - h["drawer"], hz + 1)
+            if k in (0, 2):
+                o.box("chrome", xw + d - 3.5, yl - h["drawer"] - 9, hz - 1, xw + d - 1.5, yl - h["drawer"] - 3, hz + 2)
+        o.box("oak", xw, yl + 2, zb - 34, xw + 7, yl + 20, zb - 33)                             # the post rack's two slips
+        o.box("oak", xw, yl + 2, zb - 12, xw + 7, yl + 20, zb - 11)
+        o.box("paper", xw + 2, yl + 2, zb - 31, xw + 2.4, yl + 17, zb - 14)                     # a letter in it
+        o.box("leather", xw + 2, yl + 2, za + 50, xw + 10, yl + 3.2, za + 72)                   # the phone tray
+    if floor == "first":
+        # the landing's wall ahead (z1): a lit oak niche cabinet, a glass door, two glass shelves, a warm strip under its top
+        L = Q["landing"]; ze, (xa, xb), (ya, yb), d = rs["landing_top"]["z1"], L["x"], L["y"], L["d"]
+        o.item("kopt.landing.ahead.niche", "A lit oak niche cabinet ahead", "landing", kind="decor", src=src, axis="x", measure=False)
+        for a, b, c, e in ((xa, xb, ya, ya + 1.8), (xa, xb, yb - 1.8, yb), (xa, xa + 1.8, ya, yb), (xb - 1.8, xb, ya, yb)):
+            o.box("oak", a, y + c, ze - d, b, y + e, ze)
+        o.box("led", xa + 3, y + yb - 2.4, ze - d + 2, xb - 3, y + yb - 1.8, ze - 3)            # the warm strip
+        for k, yy in enumerate(L["shelves"]):
+            o.box("glass", xa + 1.8, y + yy - 0.6, ze - d + 1.5, xb - 1.8, y + yy, ze)
+        o.box("glass", xa + 1.8, y + ya + 1.8, ze - d, xb - 1.8, y + yb - 1.8, ze - d + 0.4)    # the glass door
+        o.box("brass", xb - 5, y + ya + 40, ze - d - 1.2, xb - 4, y + ya + 50, ze - d)          # its knob
+        o.box("pnt_green", xa + 8, y + ya + 1.8, ze - 9, xa + 18, y + ya + 14, ze - 3)          # a plant, a candle, photos, a jug
+        o.box("pc_white", xb - 16, y + ya + 1.8, ze - 8, xb - 10, y + ya + 10, ze - 3)
+        o.box("black", xa + 10, y + L["shelves"][0], ze - 2.5, xa + 26, y + L["shelves"][0] + 20, ze - 1.5)
+        o.box("pnt_tan", xb - 22, y + L["shelves"][0], ze - 8, xb - 12, y + L["shelves"][0] + 16, ze - 3)
+        o.box("pnt_navy", xa + 22, y + L["shelves"][1], ze - 8, xa + 32, y + L["shelves"][1] + 12, ze - 3)
+        # bedroom 2's side wall (x 0): two lipped oak ledges, three records face-out on each
+        B = Q["bed2"]; (za, zb), d, sl = B["z"], B["d"], B["sleeve"]
+        o.item("kopt.bed2.side.records", "Face-out record ledges on the side wall", "bed2", src=src, axis="z", measure=False)
+        arts = (("pnt_navy", "pnt_red", "pnt_tan"), ("black", "pnt_green", "pnt_beige"))
+        for k, yy in enumerate(B["ys"]):
+            o.box("oak", 0, y + yy - 2.5, za, d, y + yy, zb)
+            o.box("oak", d - 1.5, y + yy, za, d, y + yy + 2.5, zb)                               # its lip
+            gap = (zb - za - 3 * sl) / 4
+            for i, m in enumerate(arts[k]):
+                z0 = za + gap + i * (sl + gap)
+                o.box(m, 2.5, y + yy, z0, 3.2, y + yy + sl, z0 + sl)                             # a sleeve leaning on the wall
+        # bedroom 1's head wall (x 0), the gap by the wardrobes: a shallow oak jewellery cabinet, a mirror door
+        J = Q["master"]; (za, zb), (ya, yb), d = J["z"], J["y"], J["d"]
+        o.item("kopt.bed1.small.jewel", "A jewellery cabinet with a mirror door", "master", src=src, axis="x", measure=False)
+        o.box("oak", 0, y + ya, za, d - 1.8, y + yb, zb)
+        o.box("oak", d - 1.8, y + ya + 0.2, za + 0.2, d, y + yb - 0.2, zb - 0.2)                 # the door's frame
+        o.box("mirror", d, y + ya + 3, za + 3, d + 0.2, y + yb - 3, zb - 3)
+        o.box("brass", d, y + (ya + yb) / 2 - 3, zb - 4, d + 1.2, y + (ya + yb) / 2 + 3, zb - 3)
+        # the office's low spot under the cubes: two oak chests of three push-to-open drawers
+        P = D.OFFICE_OPTS["low"]; xw, d, h, n = P["x"], P["d"], P["h"], Q["office"]["n"]
+        o.item("kopt.office.low.drawers", "Low oak drawers under the cubes", "bed3", src=src, axis="z", measure=False)
+        for za, zb in P["z"]:
+            o.box("black", xw, y, za + 1, xw + d - 4, y + 6, zb - 1)                              # the plinth
+            o.box("oak", xw, y + 6, za, xw + d - 1.8, y + h, zb)
+            o.box("oak", xw, y + h, za - 0.5, xw + d + 0.5, y + h + 2, zb + 0.5)                 # the top
+            dh = (h - 6) / n
+            for i in range(n):
+                o.box("oak", xw + d - 1.8, y + 6 + i * dh + 0.3, za + 0.3, xw + d, y + 6 + (i + 1) * dh - 0.3, zb - 0.3)
+        # the bathroom's mirror spot (over the basin, x 467): an oak cabinet, a mirror door, an open cubby under it
+        M_ = D.BATH_OPTS["mcab"]; (za, zb), d, xw = M_["z"], M_["d"], WIDTH
+        ya, yb, yc = y + M_["y"][0], y + M_["y"][1], y + M_["y"][0] + Q["bath"]["cubby"]
+        o.item("kopt.bath.mirror.oakcab", "An oak mirror cabinet with a cubby", "bathroom", src=src, axis="z", measure=False)
+        for a, b in ((ya, ya + 1.8), (yc - 0.9, yc + 0.9)):
+            o.box("oak", xw - d, a, za, xw, b, zb)                                                # the cubby's floor, the cabinet's bottom
+        for a, b in ((za, za + 1.8), (zb - 1.8, zb)):
+            o.box("oak", xw - d, ya, a, xw, yb, b)                                                # the sides
+        o.box("oak", xw - d, yb - 1.8, za, xw, yb, zb)                                            # the top
+        o.box("oak", xw - d, yc + 0.9, za + 1.8, xw - d + 1.8, yb - 1.8, zb - 1.8)                # the door
+        o.box("mirror", xw - d - 0.2, yc + 3, za + 4, xw - d, yb - 4, zb - 4)
+        o.box("pc_white", xw - 10, ya + 1.8, za + 8, xw - 4, ya + 11, za + 14)                    # a toothbrush cup, a plant
+        o.box("pnt_green", xw - 11, ya + 1.8, zb - 16, xw - 4, ya + 10, zb - 8)
+
+
+def bedroom_walls(o):
+    """N956, N957 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom wall cupboards
+    and wall features, each a new choice in the group that keeps that spot (22_kitopts.js 114, 123, 109), so they swap with what is there
+    and stay clear of the other groups' choices (check_model N510). survey_data.BEDWALL_OPTS; pieces hidden till picked."""
+    Q, y, src = D.BEDWALL_OPTS, FLOOR_Y["first"], D.BEDWALL_OPTS["src"]
+    # bedroom 1, over the bed (head wall x 0): oak slats on black felt from the headboard up, a cap shelf with a warm strip under it
+    S = Q["slats"]; (za, zb), (ya, yb) = S["z"], S["y"]
+    o.item("kopt.bed1.over.slats", "An oak slat wall over the bed, a lit shelf", "master", src=src, axis="z", measure=False)
+    o.box("felt", 0, y + ya, za, 0.9, y + yb, zb)
+    u = za + 0.6
+    while u + S["slat"] <= zb - 0.6:
+        o.box("artisan", 0.9, y + ya, u, 2.1, y + yb, u + S["slat"]); u += S["slat"] + S["gap"]
+    o.box("oak", 0, y + yb, za - 2, S["cap"], y + yb + 2.5, zb + 2)                       # the cap shelf
+    o.box("led", 2.5, y + yb - 0.5, za + 3, 4.0, y + yb, zb - 3)                           # its warm strip, washing down the slats
+    for m, zz, h in (("pnt_green", za + 14, 14), ("book2", za + 32, 20), ("pc_white", zb - 30, 10)):   # clear of the projector shelf (z 299-354)
+        o.box(m, 3, y + yb + 2.5, zz, 11, y + yb + 2.5 + h, zz + (9 if m != "book2" else 3))
+    # bedroom 1, over the bed: white cupboards each side of an open oak niche lit from its top, books and a plant in it
+    N = Q["niche"]; (za, zb), (ya, yb), d, nw = N["z"], N["y"], N["d"], N["w"]
+    zm0, zm1 = (za + zb - nw) / 2, (za + zb + nw) / 2
+    o.item("kopt.bed1.over.niche", "Wall cupboards round a lit niche over the bed", "master", src=src, axis="z", measure=False)
+    for a, b in ((za, zm0), (zm1, zb)):
+        o.box("wardrobe", 0, y + ya, a, d - 1.8, y + yb, b)
+        o.box("wardrobe", d - 1.8, y + ya, a + 0.15, d, y + yb, b - 0.15)
+        cz = (a + b) / 2
+        o.box("chrome", d, y + ya + 2.5, cz - 8, d + 2.4, y + ya + 3.5, cz + 8)
+    o.box("oak", 0, y + ya, zm0, d, y + ya + 1.8, zm1); o.box("oak", 0, y + yb - 1.8, zm0, d, y + yb, zm1)
+    o.box("oak", 0, y + ya + 1.8, zm0, 0.9, y + yb - 1.8, zm1)                               # its oak back
+    o.box("led", 4, y + yb - 2.4, zm0 + 3, d - 4, y + yb - 1.8, zm1 - 3)
+    zz = zm0 + 4
+    for m, t, h in (("book0", 3, 22), ("book5", 3.5, 24), ("book2", 2.5, 20), ("book0", 3, 21)):
+        o.box(m, 3, y + ya + 1.8, zz, 22, y + ya + 1.8 + h, zz + t); zz += t + 0.2
+    o.box("pnt_green", 8, y + ya + 1.8, zm1 - 18, 20, y + ya + 16, zm1 - 6)
+    # bedroom 2, the side wall (x 0): two oak-fronted wall cupboards, a warm strip under them lighting a lipped record ledge
+    B = Q["bed2"]; (za, zb), (ya, yb), d, L = B["z"], B["y"], B["d"], B["ledge"]
+    o.item("kopt.bed2.side.oak", "Oak wall cupboards, a lit record ledge under", "bed2", src=src, axis="z", measure=False)
+    o.box("wardrobe", 0, y + ya, za, d - 1.8, y + yb, zb)
+    zm = (za + zb) / 2
+    for a, b in ((za, zm), (zm, zb)):
+        o.box("artisan", d - 1.8, y + ya + 0.2, a + 0.15, d, y + yb - 0.2, b - 0.15)
+        cz = b - 4 if a == za else a + 3
+        o.box("black", d, y + ya + 3, cz, d + 2, y + ya + 18, cz + 1)
+    o.box("led", d - 6, y + ya - 0.6, za + 3, d - 4.5, y + ya, zb - 3)
+    ly = y + L["y"]
+    o.box("oak", 0, ly - 2.5, za, L["d"], ly, zb); o.box("oak", L["d"] - 1.5, ly, za, L["d"], ly + 2.5, zb)
+    for i, m in enumerate(("pnt_red", "black", "pnt_navy")):
+        z0 = za + 8 + i * 38
+        o.box(m, 2.5, ly, z0, 3.2, ly + 31.4, z0 + 31.4)
+    # the office, over the bifold (z 274.4, its wall): a long oak display box, three bays, a warm strip in each, small things on show
+    F = Q["office"]; (xa, xb), (ya, yb), d = F["x"], F["y"], F["d"]
+    zw = next(r["z0"] for r in rooms("first") if r["id"] == "bed3")
+    o.item("kopt.office.door.lit", "A lit oak display box over the door", "bed3", src=src, axis="x", measure=False)
+    o.box("oak", xa, y + ya, zw, xb, y + ya + 1.8, zw + d); o.box("oak", xa, y + yb - 1.8, zw, xb, y + yb, zw + d)
+    bw = (xb - xa) / 3
+    for k in range(4):
+        u = xa + k * bw - (1.8 if k == 3 else 0)
+        o.box("oak", u, y + ya + 1.8, zw, u + 1.8, y + yb - 1.8, zw + d)
+    for k, m in enumerate(("pnt_green", "pc_white", "pnt_tan")):
+        u = xa + k * bw
+        o.box("led", u + 3, y + yb - 2.4, zw + 3, u + bw - 3, y + yb - 1.8, zw + 4.5)
+        o.box(m, u + bw / 2 - 5, y + ya + 1.8, zw + 6, u + bw / 2 + 5, y + ya + 13, zw + 16)
+
+
 def lowland_shoes(o):
     """N927 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas"): the lower landing's side wall (x1), a slim oak shoe
     cabinet with two tilt-out flaps and a top for keys, `kopt.lowland.wall.shoes`, hidden till picked (22_kitopts.js slot 170)."""
@@ -5533,6 +5677,9 @@ def build():
             steps += [lambda: secret(o)]
         if floor == "first":
             steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: bed2_made(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: landing_boxes(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
+        steps += [lambda: bespoke_more(o, floor)]
+        if floor == "first":
+            steps += [lambda: bedroom_walls(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
