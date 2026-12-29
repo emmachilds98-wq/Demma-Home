@@ -144,7 +144,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   121: { room: "bed2", card: 120, name: "The Kallax", part: "storage", plan: "now", c: [
     ["now", "As now", "Four drawer inserts, boxes and records on top", "#f2f2f0", [0, 0], ["music.kallax"]],
     ["drawers", "All drawers", "Eight 2-drawer inserts, 33 × 33 (ikea.com KALLAX)", "#ebeae6", [100, 140], ["kopt.bed2.kallax.drawers"]],
-    ["doors", "Doors on top", "Four door inserts on the top rows, the drawers kept (ikea.com KALLAX)", "#d8d2c4", [50, 80], ["kopt.bed2.kallax.doors"]]] },
+    ["doors", "Doors on top", "Four door inserts on the top rows, the drawers kept (ikea.com KALLAX)", "#d8d2c4", [50, 80], ["kopt.bed2.kallax.doors"]],
+    ["eaves", "Eaves cupboard doors", "Two painted doors 98 wide into the closed-off eaves (848 litres); the Kallax goes (made to fit, N743)", "#ebeae6", [280, 380], ["kopt.bed2.eaves"]]] },
   122: { room: "bed2", card: 120, name: "Over the door", part: "door", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "88 × 25 at 211, three boxes on it (E)", "#b8844f", [40, 80], ["kopt.bed2.over.shelf"]],
@@ -157,6 +158,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["peg", "Pegboard", "56 × 56 white, hooks, a shelf, a box: cables, picks, pedals; past the acoustic panels (ikea.com SKÅDIS)", "#f2f2f0", [30, 50], ["kopt.bed2.rad.peg"]],
     ["ledge", "Two oak shelves", "56 × 20 at 140 and 175, past the acoustic panels (E)", "#b8844f", [30, 60], ["kopt.bed2.rad.ledge"]]] },
+  125: { room: "bed2", card: 120, name: "Under the window", part: "window", plan: "now", c: [
+    ["now", "The music desk", "As now: the L desk, its chair, keyboard and monitors", "#5a4a3c", [0, 0], ["music.desk", "music.chair", "music.keyboard", "music.monitors", "music.interface"]],
+    ["seat", "Window seat with record bays", "150 × 38 × 45 oak, four bays of about 50 LPs, a cushion; the desk goes (made to fit, N742)", "#b8844f", [680, 880], ["kopt.bed2.seat"]]] },
   // N510: the bathroom's storage and display, its card fin:bathroom:150; the mirror as it is the plan
   150: { room: "bathroom", card: 150, name: "Over the radiator", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall over the radiator bare, as now", "#d6cdbf", [0, 0], []],

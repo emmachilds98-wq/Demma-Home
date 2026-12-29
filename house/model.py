@@ -3542,6 +3542,31 @@ def bed2_options(o):
 
 
 
+def bed2_made(o):
+    """N742, N743 (made to fit, house/places.py bed2_winseat, bed2_eaves): a window seat with record bays in place of the music desk, and
+    two doors into the closed-off eaves; each its own piece `kopt.bed2.<name>`, hidden by the page till picked (22_kitopts.js)."""
+    y = FLOOR_Y["first"]; src = "made to fit (fit.SOURCES madefit), E"
+    x0, x1, z0, z1, T, top = 112.0, 262.0, -307.5, -269.5, 1.8, 45.0 - 6
+    o.item("kopt.bed2.seat", "Window seat with record bays", "bed2", src=src, measure=False, axis="x")
+    o.box("oak", x0, y + top - 2.5, z0, x1, y + top, z1); o.box("oak", x0, y, z0, x1, y + 3, z1)
+    bw = (x1 - x0 - T * 5) / 4
+    for i in range(5):
+        u = x0 + i * (bw + T); o.box("oak", u, y + 3, z0, u + T, y + top - 2.5, z1)
+    for i in range(4):
+        u = x0 + T + i * (bw + T); o.box("birch", u, y + 3, z0, u + bw, y + top - 2.5, z0 + 0.8)
+        for k in range(8):
+            o.box(("cloth%d" % ((i + k) % 7)) if (i + k) % 7 < 6 else "cloth0", u + 0.5 + k * (bw - 1) / 8, y + 3, z0 + 3, u + 0.5 + (k + 0.8) * (bw - 1) / 8, y + 33, z1 - 3)
+    o.box("cloth3", x0 + 1, y + top, z0 + 1, x1 - 1, y + 45, z1 - 1)
+    ex0, ex1, ey0, ey1, ez0, ez1, f = 0.0, 98.0, 303.0, 410.0, -166.0, -158.0, 4.0
+    o.item("kopt.bed2.eaves", "Eaves cupboard doors", "bed2", src=src, measure=False, axis="x")
+    o.box("oak", ex0, ey0, ez0, ex1, ey0 + f, ez1); o.box("oak", ex0, ey1 - f, ez0, ex1, ey1, ez1)
+    o.box("oak", ex0, ey0, ez0, ex0 + f, ey1, ez1); o.box("oak", ex1 - f, ey0, ez0, ex1, ey1, ez1)
+    o.box("oak", ex0 + 48.2, ey0, ez0, ex0 + 49.8, ey1, ez1)
+    for a, b in ((f + 0.3, 47.9), (50.1, 98 - f - 0.3)):
+        o.box("door_white", ex0 + a, ey0 + f + 0.3, ez1 - 3, ex0 + b, ey1 - f - 0.3, ez1 - 0.4)
+    for u in (44.0, 52.4):
+        o.box("brass", ex0 + u, ey0 + 51, ez1 - 0.4, ex0 + u + 1.6, ey0 + 54, ez1)
+
 def _shelf_x(o, xw, sgn, y, za, zb, d, t, brackets=True):
     """An oak shelf on a wall along z at x = xw, out into the room by `sgn` (1: towards +x), black brackets under it."""
     o.box("oak", xw, y - t, za, xw + sgn * d, y, zb)
@@ -5326,7 +5351,7 @@ def build():
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
-            steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: landing_boxes(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
+            steps += [lambda: office(o), lambda: office_options(o), lambda: bed2(o), lambda: master(o), lambda: master_dress(o), lambda: bed1_options(o), lambda: boiler(o), lambda: bathroom(o), lambda: bath_options(o), lambda: music(o), lambda: bed2_options(o), lambda: bed2_made(o), lambda: wall_store_first(o), lambda: landing(o), lambda: landing_options(o), lambda: landing_beer(o), lambda: landing_boxes(o), lambda: bed1_screen(o), lambda: bed1_small(o)]
         steps += [lambda: thresholds(o, floor), lambda: radiators(o, floor), lambda: chalk_doors(o, floor), lambda: pendants(o, floor), lambda: switches(o, floor), lambda: sockets(o, floor), lambda: contacts(o, floor)]
         if floor == "first":
             steps += [lambda: first_floor_slopes(o), lambda: stair_wall(o), lambda: ground_ceilings(o)]
