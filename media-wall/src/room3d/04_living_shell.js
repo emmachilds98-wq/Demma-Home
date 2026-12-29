@@ -14,7 +14,7 @@ function livShade() {
     gr.addColorStop(0, "rgba(0,0,0,0.34)"); gr.addColorStop(0.35, "rgba(0,0,0,0.12)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.clearRect(0, 0, w, h); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, false);
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   const mat = () => reg(new THREE.MeshBasicMaterial({ color: "#000000", map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, forceSinglePass: true,
-    polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -10 }));
+    polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -24 }));
   const E = R.HOUSE3.living.edges.map(([ax, az, bx, bz, nx, nz]) => [[ax, az], [bx, bz], [nx, nz]]);   // each wall's foot from the house file
   const band = (pos, uv, [a, b, n], y, w) => {
     const P = [a, b, [b[0] + n[0] * w, b[1] + n[1] * w], [a[0] + n[0] * w, a[1] + n[1] * w]].map(([x, z]) => v3(x, y, z)), U = [[0, 1], [1, 1], [1, 0], [0, 0]];

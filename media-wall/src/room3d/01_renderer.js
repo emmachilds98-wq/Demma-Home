@@ -305,7 +305,7 @@ function draw() {                     // a frame: through the composer with AO, 
 /* N753 (edge speckle): a moulding's step is a fraction of a pixel wide across a room, so it drew as dashes. Once the picture has been
    still a quarter second it is drawn SS_N times more, each a part of a pixel along, and the average shown: smooth edges, nothing extra
    while you move (PCs' fans, N296). Not in the checks (software drawing takes seconds a picture); ?ss to try it there, ?noss for none */
-const SS_N = 8, SS = { n: 0, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
+const SS_N = 8, SS = { n: 0, s: 0.6, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
 const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c && now - (LOOP.drawnT || 0) > 250;
 const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - 0.5; };
 function ssStep() {
@@ -314,7 +314,7 @@ function ssStep() {
     vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }", fragmentShader: "uniform sampler2D t; uniform float a; varying vec2 u; void main() { gl_FragColor = vec4(texture2D(t, u).rgb, a); }" }));
   if (!SS.rt) SS.rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, depthBuffer: false }); else if (SS.rt.width !== pw || SS.rt.height !== ph) SS.rt.setSize(pw, ph);
   const u = SS.q.material.uniforms, auto = gl.autoClear, put = (to, tex, a) => { u.t.value = tex; u.a.value = a; gl.setRenderTarget(to); SS.q.render(gl); };
-  camera.setViewOffset(w, h, shift.x + halton(k + 1, 2) / AO.pr, shift.y + halton(k + 1, 3) / AO.pr, w, h);
+  camera.setViewOffset(w, h, shift.x + halton(k + 1, 2) * SS.s / AO.pr, shift.y + halton(k + 1, 3) * SS.s / AO.pr, w, h);
   c.renderToScreen = false; gl.info.autoReset = false;
   try { c.render(); gl.autoClear = false; put(SS.rt, c.readBuffer.texture, 1 / (k + 1)); if (k > 1) put(null, SS.rt.texture, 1); }
   finally { c.renderToScreen = true; gl.autoClear = auto; gl.info.autoReset = true; gl.setRenderTarget(null); applyShift(); }
