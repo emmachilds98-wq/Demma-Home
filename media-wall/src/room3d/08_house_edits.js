@@ -264,7 +264,9 @@ let seeded = false;
 function seedBase() {
   const ds = DS(), rows = (R.HOUSE3 || {}).base_edits, auto = navigator.webdriver && !/[?&]seedbase\b/.test(location.search);
   if (seeded || !ds || !rows || auto) return; seeded = true;   // not in the automated checks, which start from the plan (?seedbase: the one covering her base)
-  let done = false; try { done = localStorage.getItem("demma_base_seeded_v1") === "1"; } catch (e) { done = false; }
+  let done = false, gone = false; try { done = localStorage.getItem("demma_base_seeded_v1") === "1"; gone = localStorage.getItem("demma_base_dropped_v1") === "1"; } catch (e) { done = gone = false; }
+  if (!gone) { try { localStorage.setItem("demma_base_dropped_v1", "1"); } catch (e) { gone = true; }   // N770: a row the base dropped goes, if she hasn't changed it since
+    const have = ds.rows("edits") || {}; for (const [rid, v] of Object.entries(R.HOUSE3.base_dropped || {})) if (have[rid] && have[rid].value === v) ds.del("edits", rid); }
   if (done) return; try { localStorage.setItem("demma_base_seeded_v1", "1"); } catch (e) { seeded = true; }
   const have = ds.rows("edits") || {};
   for (const [rid, row] of Object.entries(rows)) if (!have[rid]) ds.put("edits", rid, Object.assign({}, row));
