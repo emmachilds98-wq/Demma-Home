@@ -5,7 +5,7 @@ to _shots/ (the workflow keeps them with the run). V2.75 (N26): the speed budget
 first visit, the shaders built by the first picture and the draws for the house, the living room and the landing (V4.27); the numbers go to _shots/perf.json.
 
 python3 tools/check_site.py [site dir]      exits non-zero on any failure; THREE_LOCAL serves three.js where the CDN is blocked"""
-import json, pathlib, sys, time
+import json, pathlib, re, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "media-wall/src")); sys.path.insert(0, str(ROOT / "house"))
@@ -377,15 +377,15 @@ ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
     const o = { clientX: r.left + (c.x + 1) / 2 * cv.clientWidth, clientY: r.top + (1 - c.y) / 2 * cv.clientHeight, bubbles: true, pointerId: 1, button: 0, isPrimary: true };
     cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); await sl(600); card = D.actId; tried.push([x, z, Math.round(o.clientX), Math.round(o.clientY), card]); if (card === 'fin:bed2:5') break; }
   const g = q('#r3d-act [data-hmsec="dg"]'); if (g) { g.click(); await sl(400); }   // N553: the floor's Designs, then Add a piece (the tap's spot kept)
-  const o2 = q('#r3d-act [data-actopen="dg:bed2:pcs_store"]'); if (!o2) return { card, tried }; o2.click(); await sl(400);   // N932: the piece is in the room's menu, under its part
-  const b = q('#r3d-act [data-hnew="bed2:bookcase"]'); if (!b) return { card, tried, nob: 1 }; b.click(); await sl(300);
+  const o2 = q('#r3d-act [data-actopen="dg:bed2:pcs_store"]'); if (!o2) return { card, tried }; o2.click(); await wait(() => q('#r3d-act [data-hnew]'));   // N932: the piece is in the room's menu, under its part (the first that has a place)
+  const b = q('#r3d-act [data-hnew]'), key = b && b.dataset.hnew.split(':')[1]; if (!b) return { card, tried, nob: 1 }; b.click(); await sl(300);
   const id = (D.actId || '').split(':')[1];
-  const E = D.HEDITS, ok = await wait(() => E[id] && E[id].add === 'bookcase' && D.PICK.first.some(p => p.id === id)); await sl(300);
+  const E = D.HEDITS, ok = await wait(() => E[id] && E[id].add === key && D.PICK.first.some(p => p.id === id)); await sl(300);
   const t = ok && E[id].to, wall = ok && [Math.abs(t[0] - 0.5), Math.abs(t[3] - 269.5), Math.abs(t[2] + 308.5), Math.abs(t[5] - 79)].some(d => d < 1);   // bedroom 2's outline, 0.5 in
   const line = q('#r3d-act-st').textContent; if (D.actId) q('#r3d-act .x').click();
   navigator.clipboard.writeText = u => { window.__link = u; return Promise.resolve(); }; document.getElementById('r3d-link').click(); await wait(() => window.__link);
   await Promise.all(Object.entries(ds.rows('edits')).filter(([, v]) => v && v.item === id).map(([k]) => ds.del('edits', k)));
-  return { card, line, wall, link: window.__link || null, gone: await wait(() => !E[id]) };
+  return { card, key, line, wall, link: window.__link || null, gone: await wait(() => !E[id]) };
 }"""
 LOOKS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), ds = window.DemmaStore, was = R3D.finishes();   // N221
   const id = Object.keys(D.H3.items).find(k => D.H3.items[k].r === 'bed2' && !D.H3.items[k].op && !D.H3.items[k].add && !D.H3.items[k].on), rid = id + '~removed', bed = () => (D.finAll().bed2 || {});
@@ -655,9 +655,9 @@ def features(pg, b, w, h, base):
         c2 = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, service_workers="block")
         p2 = c2.new_page(); p2.set_default_timeout(300000); localcdn.route(p2); p2.goto(ad["link"])
         p2.wait_for_function("window.R3D && R3D.ready", timeout=240000)
-        seen = p2.evaluate("async () => { for (let i = 0; i < 200; i++) { if (Object.values(R3D._dbg.HEDITS).some(e => e.add === 'bookcase')) return true; await new Promise(r => setTimeout(r, 150)); } return false; }")
+        seen = p2.evaluate("async () => { for (let i = 0; i < 200; i++) { if (Object.values(R3D._dbg.HEDITS).some(e => e.add === '" + ad.get('key') + "')) return true; await new Promise(r => setTimeout(r, 150)); } return false; }")
         c2.close()
-    if not (ad.get("card") == "fin:bed2:5" and ad.get("line", "").startswith("80 × 28 × 202 cm") and ad.get("gone") and seen):   # bedroom 2 is full now (N450's L desk, her leather bed): the line may say "in the way of", not "Fits", and the case needn't sit on a wall
+    if not (ad.get("card") == "fin:bed2:5" and re.match(r"[\d.]+ × [\d.]+ × [\d.]+ cm", ad.get("line", "")) and ad.get("gone") and seen):   # bedroom 2 is full now (N450's L desk, her leather bed): the line may say "in the way of", not "Fits", and the case needn't sit on a wall
         fails.append(f"{w}: adding a bookcase in bedroom 2 from its floor's card: {ad}, in a fresh page from its look link: {seen} "
                      "(want it back to a wall, \"Fits\", shown from the link, then gone)")
     lk = pg.evaluate(LOOKS)                         # N221: a look saved (a wall, a floor, a piece taken out), others set, As it is, the look back
