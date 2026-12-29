@@ -964,14 +964,14 @@ at a time (each merge cancels the running publish).
 |---|---|---|---|---|
 | N920 | **Every larder design uses the space under the stairs' slope**, as her picture: units carry on into the void under the flight (x 382 on), stepped to the soffit (`_UnderSlope`, 36 back: her own move); her card (17:20): the made-to-fit cupboards are the plan (`plan_finishes` kitchen 104, v 10), her old moves of them dropped (`base_edits` dropped) | `model.py` `kitchen_stores`, `survey_data.LARDER` | first; litter drawer (196) and cat designs kept clear | Built |
 | N921 | **The beige patch on the larder's tall door** (her picture): it is her fridge-freezer's cream water dispenser (from her photos), not a fault | | with N920 | Done (nothing to change) |
-| N922 | **More larder designs** (her "could be expanded") | `model.py`, `22_kitopts.js` 104 | after N920 | Open |
+| N922 | **More larder designs** (her "could be expanded") | `model.py`, `22_kitopts.js` 104 | after N920 | Open: not started (29 Dec, usage) |
 | N923 | **Every cat cupboard design has the bowls** (2 wet metal, 1 china dry, 1 metal water, N822), a way each: the cat home on a raised oak feeder (water under the shelves), the dens on an oak tray by the door (a water fountain on the bench), cats and cleaning on a mat (water under the ledge), the cat tree's mat as before (`cat_feed`) | `model.py`, `22_kitopts.js` 190 | | Built |
-| N924 | **Better boiler covers**: the covers improved and more of them, the manual's gaps kept | `model.py`, `22_kitopts.js` 103 | | Open |
-| N925 | **The kitchen's designs** looked over with the boiler covers | `22_kitopts.js` 102, 105 | after N924 | Open |
-| N926 | **More downstairs bathroom (WC) designs**, the toilet and basin kept | `model.py` `wc_options`, `22_kitopts.js` 160-165 | | Open |
+| N924 | **Better boiler covers**: two more on the same shell, the manual's gaps kept: sage Shaker doors (a frame round a sunk panel, brass knobs) and an oak front with three spice rails | `model.py`, `22_kitopts.js` 103 | | Built |
+| N925 | **The kitchen's designs** looked over with the boiler covers | `22_kitopts.js` 102, 105 | after N924 | Open: not started (29 Dec, usage) |
+| N926 | **More downstairs bathroom (WC) designs**, the toilet and basin kept: an oak roll cubby beside the toilet (160), an oak-framed mirror with a ledge (162), oak slat half panelling (164) | `model.py` `wc_options`, `22_kitopts.js` 160-165 | | Built |
 | N927 | **A slim tilt-out oak shoe cabinet** on the lower landing by the back door's way (56 × 17 × 104, 75 left to walk) | `model.py` `lowland_shoes`, `22_kitopts.js` 170 | | Built |
-| N928 | **The garage's designs** looked over and added to where a spot is free | `model.py`, `22_kitopts.js` | | Open |
-| N929 | **Each row seen in 3D**, pictures to her | project files `bespoke/` | each row | Open |
+| N928 | **The garage's designs** looked over and added to where a spot is free | `model.py`, `22_kitopts.js` | | Open: not started (29 Dec, usage) |
+| N929 | **Each row seen in 3D**, pictures to her | project files `larder-cats/` | each row | Larder pictured; cats, boiler, WC pictures left (camera: `goStandAt` then drag to turn; `R3D.set({aim})` clamps to the room) |
 
 **Group 2: bedrooms, office, living room, hall and landing** (thread "Design bedroom wall storage and features"): its own rows, N950 to N958 (PR 679).
 

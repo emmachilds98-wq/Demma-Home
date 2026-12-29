@@ -1859,6 +1859,31 @@ def kitchen_options(o):
         o.box("oak", xf - T, yb0 - T, a_, xf, Y(CEIL - 0.3), b_)
     for y_a, y_b in ((yb0 - T, yb0 + 5), (Y(CEIL - 6), Y(CEIL - 0.3))):
         o.box("oak", xf - T, y_a, za + 0.3, xf, y_b, z1 - 0.3)
+    # N924 (the client, 29 Dec 2026: "improve designs for covering the boiler"): two more on the same shell. Shaker: two sage doors, each
+    # a frame round a sunk panel, brass knobs; a spice front: the slatted oak cover with three oak rails of spice jars across it
+    yt = Y(CEIL - 0.3); yh = (yb0 - T + yt) / 2
+    o.item("kopt.boiler.shaker", "A sage Shaker boiler cupboard", "kitchen", kind="fitting", src=src, data=("KITCHEN_OPTS", "cover"), axis="z", measure=False)
+    shell("door_sage")
+    for d0, d1 in ((za + 0.3, zh - 0.15), (zh + 0.15, z1 - 0.3)):
+        o.box("door_sage", xf - T + 0.6, yb0 - T, d0 + 5, xf, yt, d1 - 5)                            # the sunk panel
+        for a_, b_ in ((d0, d0 + 5), (d1 - 5, d1)):
+            o.box("door_sage", xf - T, yb0 - T, a_, xf, yt, b_)                                       # the stiles
+        for y_a, y_b in ((yb0 - T, yb0 + 5), (yt - 6, yt)):
+            o.box("door_sage", xf - T, y_a, d0, xf, y_b, d1)                                          # the rails
+    for hz in (zh - 3.5, zh + 3.5):
+        o.box("brass", xf - T - 2.2, yb0 + 7, hz - 1.1, xf - T, yb0 + 9.2, hz + 1.1)
+    o.item("kopt.boiler.spice", "An oak boiler cover with spice rails", "kitchen", kind="fitting", src=src, data=("KITCHEN_OPTS", "cover"), axis="z", measure=False)
+    shell("oak")
+    o.box("oak", xf - T, yb0 - T, za + 0.3, xf, yt, z1 - 0.3)                                        # a plain oak front, lift-off
+    for k in range(3):                                                                                # three rails, jars on each
+        yr = yb0 + 10 + k * 16
+        o.box("oak", xf - T - 6, yr - 1.5, za + 3, xf - T, yr, z1 - 3)                                 # the little shelf
+        o.box("oak", xf - T - 6, yr + 4, za + 3, xf - T - 5, yr + 5, z1 - 3)                           # its rail
+        zj = za + 6
+        while zj + 4 < z1 - 4:
+            o.lathe("jar", xf - T - 3, yr, zj + 2, [(0, 0), (2.2, 0), (2.2, 8), (0, 8)])
+            o.lathe(("pine", "black", "oak")[k], xf - T - 3, yr + 8, zj + 2, [(0, 0), (2.2, 0), (2.2, 1.6), (0, 1.6)])
+            zj += 5.5
     # N792: the bar's wall left clear (the radiator on show): a counter on the back wall with her stools, a bench nook, a drop-leaf table
     bi = Q["bistro"]; (bcx, bcz), br, bh_ = bi["c"], bi["r"], bi["h"]
     o.item("kopt.bar.bistro", "A high bistro table", "kitchen", src=src, data=("KITCHEN_OPTS", "bistro"), axis="z", measure=False)
@@ -2885,6 +2910,35 @@ def wc_options(o):
             zz = za + i * (zb - za) / (n + 1)
             o.box("gap", xp - 0.25, y + 12, zz - 0.4, xp, y + pn["h"] - 1, zz + 0.4)
         o.box(m, r["x1"] - pn["cap"], y + pn["h"], za, r["x1"], y + pn["h"] + 2.5, zb)          # the capping rail
+    # N926 (the client, 29 Dec 2026: "the larder designs could be expanded too as well as downstairs bathroom"): three more, the toilet and
+    # basin kept. Oak slats as the half panelling; an oak cubby of rolls beside the toilet; an oak-framed mirror with a ledge under it
+    xp = r["x1"] - pn["t"]
+    o.item("kopt.wc.panel.oak", "Oak slat half panelling on the side wall", "wc", src=src, axis="z", measure=False)
+    o.box("wardrobe_back", xp, y, za, r["x1"], y + pn["h"], zb)                                   # a dark backer the slats stand on
+    zz = za + 1.0
+    while zz + 4 <= zb:
+        o.box("oak", xp - 1.8, y, zz, xp, y + pn["h"], zz + 4.0); zz += 6.0                       # 4 cm slats, 2 apart
+    o.box("oak", r["x1"] - pn["cap"] - 1.8, y + pn["h"], za, r["x1"], y + pn["h"] + 2.5, zb)      # an oak ledge on top
+    s_ = W["side"]; za_, zb_ = s_["z"]; ya, yb = y + s_["y"][0], y + s_["y"][1]; d_ = s_["d"]
+    o.item("kopt.wc.side.cubby", "An oak cubby of rolls beside the toilet", "wc", src=src, axis="z", measure=False)
+    for a_, b_ in ((ya, ya + 1.8), (yb - 1.8, yb)):
+        o.box("oak", r["x1"] - d_, a_, za_, r["x1"], b_, zb_)                                      # its top and bottom
+    zd = za_ + 26.0
+    for a_ in (za_, zd, zb_ - 1.8):
+        o.box("oak", r["x1"] - d_, ya, a_, r["x1"], yb, a_ + 1.8)                                  # its sides and a divider
+    for i in range(2):                                                                             # four rolls, two stacked, two side by side
+        for j in range(2):
+            o.box("pc_white", r["x1"] - d_ + 2, ya + 1.8 + i * 11, za_ + 2.5 + j * 11.5, r["x1"] - 2, ya + 12.3 + i * 11, za_ + 13.5 + j * 11.5)
+    o.box("oak", r["x1"] - d_, (ya + yb) / 2 - 0.9, zd + 1.8, r["x1"], (ya + yb) / 2 + 0.9, zb_ - 1.8)   # a shelf in the wide bay
+    o.box("pnt_green", r["x1"] - 11, ya + 1.8, zd + 8, r["x1"] - 3, ya + 13, zd + 18)             # a plant under, a candle over
+    o.lathe("pc_white", r["x1"] - 7, (ya + yb) / 2 + 0.9, zb_ - 14, [(0, 0), (3, 0), (3, 7), (0, 7)])
+    c_ = mr["cab"]; za_, zb_ = c_["z"]; ya, yb = y + c_["y"][0], y + c_["y"][1]
+    o.item("kopt.wc.mirror.ledge", "An oak-framed mirror with a ledge", "wc", src=src, axis="z", measure=False)
+    o.box("oak", xe, ya + 8, za_, xe + 2.2, yb, zb_)                                                # the frame
+    o.box("mirror", xe + 2.2, ya + 11, za_ + 3, xe + 2.5, yb - 3, zb_ - 3)
+    o.box("oak", xe, ya, za_ - 1, xe + 9, ya + 2.2, zb_ + 1)                                        # the ledge under it: soap, a little plant
+    o.lathe("pc_white", xe + 4.5, ya + 2.2, za_ + 8, [(0, 0), (2.6, 0), (2.6, 9), (1, 10), (1, 12), (0, 12)])
+    o.box("pnt_green", xe + 1.5, ya + 2.2, zb_ - 10, xe + 7.5, ya + 9, zb_ - 4)
     # two prints by the basin, over the shelf
     pr = W["prints"]
     o.item("kopt.wc.prints.two", "Two prints by the basin", "wc", src=src, axis="z", measure=False)

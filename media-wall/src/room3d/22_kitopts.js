@@ -28,7 +28,10 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]],
     // N791: the manual's gaps kept (5 each side, 15 below, 45 clear in front with it open); its gauge and valves reached by opening it
     ["units", "Wall-unit doors", "Gloss box to the ceiling, two doors and handles as the wall cupboards'; they open for a service (E)", "#d9d9d4", [150, 280], ["kopt.boiler.units"]],
-    ["rattan", "Oak and cane", "Oak frame with a cane front, lift-off; air through it, though its manual needs none (E)", "#c8a874", [150, 260], ["kopt.boiler.rattan"]]] },
+    ["rattan", "Oak and cane", "Oak frame with a cane front, lift-off; air through it, though its manual needs none (E)", "#c8a874", [150, 260], ["kopt.boiler.rattan"]],
+    // N924: two more on the same shell, the manual's gaps kept
+    ["shaker", "Sage Shaker doors", "Two sage doors, each a frame round a sunk panel, brass knobs; they open for a service (E)", "#7d8c74", [180, 320], ["kopt.boiler.shaker"]],
+    ["spice", "Oak with spice rails", "A plain oak front, three oak rails of spice jars across it; it lifts off with them (E)", "#b8844f", [160, 280], ["kopt.boiler.spice"]]] },
   104: { name: "The larder, under the stairs", part: "storage", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
@@ -179,7 +182,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   160: { room: "wc", card: 160, name: "Beside the toilet", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall past the pipe box bare, as now", "#d6cdbf", [0, 0], []],
     ["cab", "Slim cabinet", "74 × 15 × 50 white, 150 to 200 up, over a seated head, clear of the open door (E)", "#ebeae6", [60, 110], ["kopt.wc.side.cab"]],
-    ["shelves", "Two oak shelves", "74 × 12 at 150 and 180: rolls, a basket, a plant and a print (E)", "#b8844f", [30, 60], ["kopt.wc.side.shelves"]]] },
+    ["shelves", "Two oak shelves", "74 × 12 at 150 and 180: rolls, a basket, a plant and a print (E)", "#b8844f", [30, 60], ["kopt.wc.side.shelves"]],
+    // N926
+    ["cubby", "Oak roll cubby", "74 × 15 × 50 oak at 150, open: four spare rolls in one bay, a shelf, a plant and a candle in the other (E, made to fit)", "#a87a48", [60, 110], ["kopt.wc.side.cubby"]]] },
   161: { room: "wc", card: 160, name: "By the basin", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "55 × 12 at 110, rolls and a hand towel (E)", "#b8844f", [20, 40], ["kopt.wc.rad.shelf"]],
@@ -189,7 +194,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Slim mirror", "The chrome-framed one over the tiles, as now", "#c9d3d6", [0, 0], ["wc.mirror"]],
     ["round", "Round mirror", "45 across in a thin black ring (E)", "#26282a", [30, 60], ["kopt.wc.mirror.round"]],
     ["arch", "Arched mirror", "36 × 60 in an oak frame (E)", "#b8844f", [40, 90], ["kopt.wc.mirror.arch"]],
-    ["cab", "Mirror cabinet", "38 × 50 × 12 white, a mirror door: spare rolls, soap (E)", "#ebeae6", [50, 110], ["kopt.wc.mirror.cab"]]] },
+    ["cab", "Mirror cabinet", "38 × 50 × 12 white, a mirror door: spare rolls, soap (E)", "#ebeae6", [50, 110], ["kopt.wc.mirror.cab"]],
+    // N926
+    ["ledge", "Oak mirror and ledge", "38 × 42 oak-framed mirror over a 9 deep oak ledge: soap, a little plant (E)", "#b8844f", [45, 90], ["kopt.wc.mirror.ledge"]]] },
   163: { room: "wc", card: 160, name: "Over the door", part: "door", plan: "now", c: [
     ["now", "Nothing", "The wall over the door bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "75 × 18 at 213, three baskets: rolls, cleaning things (E)", "#b8844f", [30, 60], ["kopt.wc.door.shelf"]],
@@ -197,7 +204,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   164: { room: "wc", card: 160, name: "Half panelling", part: "wall", plan: "now", c: [
     ["now", "None", "The side wall painted, as now", "#d6cdbf", [0, 0], []],
     ["white", "White panelling", "Tongue and groove to 110 on the side wall, a capping rail (E)", "#f5f5f2", [90, 180], ["kopt.wc.panel.white"]],
-    ["sage", "Sage panelling", "The same in sage green (E)", "#7d8c74", [100, 190], ["kopt.wc.panel.sage"]]] },
+    ["sage", "Sage panelling", "The same in sage green (E)", "#7d8c74", [100, 190], ["kopt.wc.panel.sage"]],
+    // N926
+    ["oak", "Oak slats", "Oak slats 4 wide, 2 apart, on a dark backer to 110, an oak ledge on top (E)", "#b8844f", [140, 260], ["kopt.wc.panel.oak"]]] },
   165: { room: "wc", card: 160, name: "Prints", part: "wall", plan: "now", c: [
     ["now", "None", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
     ["two", "Two prints", "30 × 40 black frames over the shelf's height (E)", "#3f5a48", [25, 60], ["kopt.wc.prints.two"]]] },
