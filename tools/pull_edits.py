@@ -102,7 +102,7 @@ def looks(raw):
 def tick_val(name, v):
     """A tick as its store keeps it (measure.js tickVal), or None: only booleans and a paid amount are read"""
     if name == "rooms":
-        return 1 if v else None
+        return "b" if v == "b" else 1 if v else None   # N340: bought, done
     if name == "tasks":
         return v if isinstance(v, bool) else None
     if name == "day":

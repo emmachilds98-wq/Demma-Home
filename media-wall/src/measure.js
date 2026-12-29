@@ -35,7 +35,7 @@ try {   // every writer (page.js, Build's tasks, the rooms' cards) saves through
   };
 } catch (e) {}
 function tickVal(n, v) {   // a tick as its store keeps it, or undefined
-  if (n === "rooms") return v ? 1 : undefined;
+  if (n === "rooms") return v === "b" ? "b" : v ? 1 : undefined;   // N340: "b" bought, 1 done
   if (n === "tasks") return typeof v === "boolean" ? v : undefined;
   if (n === "day") return Array.isArray(v) && v.length <= 60 ? v.map(x => x === true) : undefined;
   if (!v || typeof v !== "object" || Array.isArray(v)) return undefined;

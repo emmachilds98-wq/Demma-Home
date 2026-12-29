@@ -296,6 +296,27 @@ def _nooks():
     return out
 
 
+# N740-N744 (REAL_PLAN section 100): places drawn for one made piece each, read off the model (the window, the radiator, the bed, the print).
+# over: the pieces it is made to go over (a bench over the radiator); the rest of the house it must clear (checks()).
+MADE = [dict(id="master_winseat", room="master", n="Under the window, over the radiator", at="floor", back="z1",
+             box=[56.0, 260.0, 457.4, 208.0, 338.0, 497.4], kinds=["seat", "chest"], over=["master.radiator", "skirting"],
+             why="a bench top under the sill (86); the radiator (71 high) under it, the chest to its left"),
+        dict(id="master_bedhead", room="master", n="Over the bed's head", at="wall", back="x0",
+             box=[3.0, 400.0, 203.0, 33.0, 492.0, 450.0], kinds=["wall"], over=[],
+             why="over the bedsides from 140, a shelf over the print (to 210) joining them"),
+]
+
+
+def _made():
+    out = []
+    for m in MADE:
+        b = m["box"]
+        w, d = (b[5] - b[2], b[3] - b[0]) if m["back"][0] == "x" else (b[3] - b[0], b[5] - b[2])
+        out.append(dict(room=m["room"], n=m["n"], at=m["at"], back=m["back"], box=b, w=round(w, 1), d=round(d, 1), h=round(b[4] - b[1], 1),
+                        clr=0, kinds=m["kinds"], never=[], why=m["why"], nook=m["id"], made=m["over"]))
+    return out
+
+
 @functools.lru_cache(None)
 def _all():
     out = []
@@ -306,7 +327,7 @@ def _all():
         o = _open_place(rid)
         if o:
             out.append(o)
-    out += _nooks()
+    out += _nooks() + _made()
     seen = {}
     for p in out:                                                   # ids and names unique in their room
         base = p.get("nook") or f"{p['room']}_{p['at']}"
@@ -472,6 +493,8 @@ def checks():
         if p["at"] == "open":
             b = p["box"][:4] + [p["box"][1] + 75] + p["box"][5:]
             w = _why(b, p["room"], None, soft="rug" in p["kinds"] and len(p["kinds"]) == 1)
+        elif "made" in p:
+            w = [x for x in _why(p["box"], p["room"], p["back"]) if not any(x.endswith(" of " + o) or x.startswith(o + " of") for o in p["made"])]
         elif p.get("nook"):
             w = [] if inside(p["box"], p["room"]) or p["room"] == "living" else ["outside its room"]   # the rest: storage_ideas.checks
         else:

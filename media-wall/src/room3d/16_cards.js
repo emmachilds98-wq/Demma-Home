@@ -145,25 +145,33 @@ function roomUps(room, noEd) {   // [{k, t, lo, hi}]: what's changed in a room (
     else { const [, dW, dH] = pieceDelta(id), op = it.op && (dW || dH);
       add(`${id}~m=${[c.w, c.h, c.up, c.along, c.out, c.turn].map(cmR).join()}`, (op ? "Resized: " : "Moved: ") + it.n, op ? UPC[it.k] || UPC.door : [0, 0]); }
   }
-  const D = upDone(); L.forEach(u => { u.done = !!D[room + "|" + u.k]; }); return L;
+  const D = upDone(); L.forEach(u => { const v = D[room + "|" + u.k]; u.bought = v === "b"; u.done = !!v && !u.bought; }); return L;   // N340: "b" bought, 1 done
 }
+const upSlots = k => /^w=/.test(k) ? [0, 1, 2, 3] : (m => m ? [+m[1], ...({ 6: [7], 24: [25], 26: [27] }[m[1]] || [])] : [])(/^(\d+)=/.exec(k));   // N342: a line's Look slots
 const upRange = (lo, hi) => hi ? `£${lo.toLocaleString("en-GB")}${hi > lo ? "–" + hi.toLocaleString("en-GB") : ""}` : "";
-function upSum(L) { return { n: L.length, d: L.filter(u => u.done).length, lo: L.reduce((a, u) => a + u.lo, 0), hi: L.reduce((a, u) => a + u.hi, 0) }; }
+function upSum(L) { const P = L.filter(u => u.done || u.bought);   // N340: spent, the bought and the done
+  return { n: L.length, d: L.filter(u => u.done).length, b: L.filter(u => u.bought).length, lo: L.reduce((a, u) => a + u.lo, 0), hi: L.reduce((a, u) => a + u.hi, 0),
+    slo: P.reduce((a, u) => a + u.lo, 0), shi: P.reduce((a, u) => a + u.hi, 0) }; }
+const upSay = s => `${s.d} done${s.b ? `, ${s.b} bought` : ""} of ${s.n}`;
 const upRooms = () => R.HOUSE3 ? [...new Set(["outside", LIVR, ...Object.keys(R.HOUSE3.rooms || {})])].filter(r => r === "outside" || roomName(r)) : [];
 function upsCard(room) {
   const L = roomUps(room), s = upSum(L);
-  return [`${room === "outside" ? "Outside" : roomName(room)}: changes`, L.length ? `${s.d} of ${s.n} done${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "Nothing changed yet",
+  return [`${room === "outside" ? "Outside" : roomName(room)}: changes`, L.length ? upSay(s) + (s.hi ? " · " + upRange(s.lo, s.hi) : "") + (s.shi ? ", spent " + upRange(s.slo, s.shi) : "") : "Nothing changed yet",
     [btn("All rooms", { upsall: "1" })], null,
-    `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Tap one when it's done">${L.map(u => `<button type="button" data-updone="${encodeURIComponent(u.k)}" aria-pressed="${u.done}">${u.done ? "✓ " : ""}${u.t}${u.hi ? ` · ${upRange(u.lo, u.hi)}` : ""}</button>`).join("")}</div></div>`];
+    `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Tap once when bought, again when done">${L.map(u =>
+      `<button type="button" data-updone="${encodeURIComponent(u.k)}" aria-pressed="${u.done || (u.bought && "mixed")}">${u.done ? "✓ " : u.bought ? "£ " : ""}${u.t}${u.hi ? ` · ${upRange(u.lo, u.hi)}` : ""}</button>`).join("")}</div></div>`];
 }
 const upsBtn = room => { const n = room && roomUps(room).length; return n ? [btn(`Changes (${n})`, { actopen: "ups:" + room })] : []; };
 function upsAll() {   // [rows a room, the house's total]: Plan's and Measure's (N40) the same
   const rows = upRooms().map(r => [r, upSum(roomUps(r))]).filter(([, s]) => s.n);
-  return [rows, rows.reduce((a, [, s]) => ({ n: a.n + s.n, d: a.d + s.d, lo: a.lo + s.lo, hi: a.hi + s.hi }), { n: 0, d: 0, lo: 0, hi: 0 })]; }
+  return [rows, rows.reduce((a, [, s]) => { for (const k in a) a[k] += s[k]; return a; }, { n: 0, d: 0, b: 0, lo: 0, hi: 0, slo: 0, shi: 0 })]; }
 function upsPlan() {   // Plan: the house's total, a row a room (tap: stand in it, its card open)
   const box = document.getElementById("ups-l"), tot = document.getElementById("ups-tot"); if (!box || !tot || !R.HOUSE3) return;   // the Plan sheet: outside the 3D's root
   const [rows, T] = upsAll();
-  tot.textContent = T.n ? `${upRange(T.lo, T.hi) || "£0"} · ${T.d} of ${T.n} done` : "none yet";
+  tot.textContent = T.n ? `${upRange(T.lo, T.hi) || "£0"} · ${upSay(T)} · spent ${upRange(T.slo, T.shi) || "£0"}` : "none yet";
+  let sw = document.getElementById("ups-now");   // N342: one switch, today or planned
+  if (!sw) { sw = Object.assign(document.createElement("p"), { id: "ups-now", className: "row" }); sw.setAttribute("role", "group"); box.after(sw); }
+  sw.innerHTML = `<button type="button" class="btn" data-upsnow="1" aria-pressed="${NOWV}">Today</button><button type="button" class="btn" data-upsnow="" aria-pressed="${!NOWV}">Planned</button>`;
   box.innerHTML = rows.length ? rows.map(([r, s]) => `<li data-upsroom="${r}" role="button" tabindex="0"><span class="mn">${r === "outside" ? "Outside" : roomName(r)} · ${s.d}/${s.n}</span><span class="mb"><i style="width:${(s.d / s.n * 100).toFixed(0)}%"></i></span><span class="mv">${upRange(s.lo, s.hi) || "£0"}</span></li>`).join("")
     : '<li><span class="mn">Tap a wall, a floor or a piece in a room to change it</span></li>';
   window.dispatchEvent(new CustomEvent("demma-ups"));   // N119: Plan's hello, rings and next three follow
@@ -173,7 +181,9 @@ window.DemmaUps = () => { if (!R.HOUSE3) return null;   // N119: the house's cha
   return { T, range: upRange(T.lo, T.hi), next: nx && { room: nx[0], name: nx[0] === "outside" ? "Outside" : roomName(nx[0]), d: nx[1].d, n: nx[1].n, range: upRange(nx[1].lo, nx[1].hi) } }; };
 { const sh = document.getElementById("sh-plan"); if (sh) new MutationObserver(() => { if (sh.classList.contains("open")) upsPlan(); }).observe(sh, { attributes: true, attributeFilter: ["class"] }); }
 { const mp = document.getElementById("r3d-dp-measure"); if (mp) new MutationObserver(() => { if (!mp.hidden) finTakes(); }).observe(mp, { attributes: true, attributeFilter: ["hidden"] }); }   // N40: Measure's total, fresh
-document.addEventListener("click", e => { const li = e.target.closest("[data-upsroom]"); if (li) upsGo(li.dataset.upsroom); });
+document.addEventListener("click", e => { const li = e.target.closest("[data-upsroom]"); if (li) upsGo(li.dataset.upsroom);
+  const n = e.target.closest("[data-upsnow]"); if (!n) return;   // N342: Today shows what's done
+  nowMode(!!n.dataset.upsnow); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "room" } })); });
 document.addEventListener("keydown", e => { const li = e.key === "Enter" && e.target.closest && e.target.closest("[data-upsroom]"); if (li) upsGo(li.dataset.upsroom); });
 function upsGo(room) {
   window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "room" } }));
@@ -545,7 +555,8 @@ if (act) {
     if (d.optcyc) { const [pl, ix] = d.optcyc.split(":"), L = placeOpts(pl), i = ((+ix % L.length) + L.length) % L.length, [g, it] = L[i];
       if (!optOn(it)) optPick(g.k, it.v); GS.actId = `opt:${pl}:${i}`; renderAct(); return; }
     if (d.optkeep) { closeAct(); return; }
-    if (d.updone && GS.actId && GS.actId.startsWith("ups:")) { const D = upDone(), k = GS.actId.slice(4) + "|" + decodeURIComponent(d.updone); if (D[k]) delete D[k]; else D[k] = 1;   // N23: a change done, or not yet
+    if (d.updone && GS.actId && GS.actId.startsWith("ups:")) { const D = upDone(), k = GS.actId.slice(4) + "|" + decodeURIComponent(d.updone);
+      if (D[k] === "b") D[k] = 1; else if (D[k]) delete D[k]; else D[k] = "b";   // N340: planned, bought, done, planned
       store.set(UPK, D); renderAct(); return; }
     if (d.upsall) { closeAct(); window.dispatchEvent(new CustomEvent("demma-open", { detail: { sheet: "plan" } })); const u = document.getElementById("ups"); if (u) { u.open = true; setTimeout(() => u.scrollIntoView({ block: "start" }), 80); } return; }
     if (d.actopen) { GS.actId = d.actopen; renderAct(); if (d.actopen.startsWith("hsize:")) { const f = qs(".r3d-actfields input"); if (f) f.focus({ preventScroll: true }); } return; }
