@@ -133,6 +133,7 @@ function tick(now) {
   const changed = controls.update(spin ? dt : null);   // the turn by the time passed (three's own is a step a frame)
   if (changed) { GS.need = 2; lostCheck(); }
   if (cabTween(now)) GS.need = 2;                                    // the cabinet's doors swinging or sliding
+  if (fadeTick(dt)) GS.need = 2;                                     // N780: a house light on its way to another room's place
   if (liftTick(now)) GS.need = 2;                                    // Lift the bed
   if (showTick(now)) GS.need = 2;                                    // "Watch it open"
   const walked = walkSteps(Math.min(0.25, gap)) | lookTick(dt); if (walked) { GS.need = 2; syncEye(); }   // and a mouse's look round, let out frame by frame   // U7   // dt to 100 ms (it held each step to 50: a slow frame slowed the walk)

@@ -135,13 +135,52 @@ function haloShow() {
    holds the lights of the rooms seen first (the room's own, then those seen from it), then their neighbours'; walking into a room whose
    lights are already on changes nothing, and a room seen and not yet lit swaps a light in while the rest keep theirs, slot by slot */
 const POOL = { pts: [], wins: [], key: "", sh: null };
+/* N780 (Emma, 28 Dec: "lamps and shadows shouldn't just ping to different shades"): a phone (and a PC in Fast) holds a few house lights,
+   the nearest rooms'. A slot handed to another light went dark and lit elsewhere on the same frame. Now it fades out where it was, moves,
+   and fades in (FADE.s each way); the shadow light moves while dark. placeRoomLights sets the targets, fadeTick draws the way there */
+const FADE = { s: 0.45, ks: ["intensity", "distance", "width", "height"], hold: false };
+const fadeGrab = l => { const o = { L: l.userData.fl, pos: l.position.clone(), q: l.quaternion.clone(), col: l.color.clone() };
+  o.si = l.shadow ? l.shadow.intensity : 1; for (const k of FADE.ks) if (k in l) o[k] = l[k]; return o; };
+function fadePut(l, o, w) {   // o as drawn, its brightness at w (eased)
+  l.position.copy(o.pos); l.quaternion.copy(o.q); l.color.copy(o.col); if (l.shadow) l.shadow.intensity = o.si;
+  for (const k of FADE.ks) if (k in o) l[k] = k === "intensity" ? o[k] * w * w * (3 - 2 * w) : o[k];
+  l.visible = !!o.L;
+}
+function fadeSet(list, picks) {   // after lightAt / winLightAt set each slot to its pick: hold what's shown, aim at the pick
+  if (FADE.hold) return;   // a warm-up's visit off screen (14 enterRoom): the room's own lights at once, and the fades left as they were
+  list.forEach((l, k) => {
+    const L = picks[k] || null; l.userData.fl = L; const tgt = fadeGrab(l), f = l.userData.fd;
+    if (!f || f.cur.L === L || !f.cur.L && !L) {   // the same light (or none): its new level at once, a fade in carried on
+      const w = f && f.cur.L === L ? f.w : 1; l.userData.fd = { cur: tgt, tgt, w }; if (w < 1) fadePut(l, tgt, w); return; }
+    if (!f.cur.L) { f.cur = tgt; f.w = 0; }   // an empty slot: fades in where it lands
+    f.tgt = tgt; fadePut(l, f.cur, f.w); });
+}
+function fadeTick(dt) {   // from the frame loop: true while a slot is on its way
+  let busy = false, sh = false;
+  for (const list of [ROOMLIGHTS, WINLIGHTS]) list.forEach((l, k) => { const f = l.userData.fd; if (!f) return;
+    if (f.cur.L !== f.tgt.L) { f.w = Math.max(0, f.w - dt / FADE.s); if (!f.w) { f.cur = f.tgt; if (list === ROOMLIGHTS && !k) sh = true; } }
+    else if (f.w < 1) f.w = Math.min(1, f.w + dt / FADE.s); else return;
+    busy = true; fadePut(l, f.cur, f.w); });
+  if (sh) viewShadow();   // the shadow light moved while dark: its shadows drawn again there
+  return busy;
+}
+/* a warm-up's visit off screen picks the next room's lights into POOL: put back after, and the slots drawn as they were (they jumped) */
+const poolKeep = () => ({ pts: POOL.pts.slice(), wins: POOL.wins.slice(), key: POOL.key, sh: POOL.sh });
+function poolBack(k) {
+  Object.assign(POOL, k);
+  for (const list of [ROOMLIGHTS, WINLIGHTS]) list.forEach(l => { const f = l.userData.fd; if (f) { l.userData.fl = f.tgt.L; fadePut(l, f.cur, f.w); } });
+}
+function fadeNow() {   // a saved picture: the lights where they're going
+  for (const list of [ROOMLIGHTS, WINLIGHTS]) list.forEach(l => { const f = l.userData.fd; if (f) { f.cur = f.tgt; f.w = 1; fadePut(l, f.cur, 1); } });
+}
 function poolPick(cur, want, need, n) {   // cur: the lights held, a slot each; want: every light, best first; need: the rooms' seen
   const top = need.slice(0, n);
   const at = new Map(want.map((L, i) => [L, i]));
   if (cur.length === n && top.every(L => cur.includes(L)) && cur.every(L => !L || at.get(L) < n + 3)) return cur;   // (a jump across the house picks afresh)
   const rank = new Map(want.map((L, i) => [L, i - (cur.includes(L) ? 3 : 0)])), pick = new Set(top);   // one held stays ahead of one a little nearer
   for (const L of want.filter(L => !pick.has(L)).sort((p, q) => rank.get(p) - rank.get(q))) { if (pick.size >= n) break; pick.add(L); }
-  const out = cur.length === n ? cur.map(L => (L && pick.has(L) ? L : null)) : new Array(n).fill(null), left = [...pick].filter(L => !out.includes(L));
+  // N780: a light kept stays in its slot (a move between slots is a fade)
+  const out = Array.from({ length: n }, (_, k) => (cur[k] && pick.has(cur[k]) ? cur[k] : null)), left = [...pick].filter(L => !out.includes(L));
   return out.map(L => L || left.shift() || null);
 }
 /* N239: one sun over every room of the house, the living room's (low, from the back garden), its shadow box round the whole house, so it
@@ -202,7 +241,7 @@ function placeRoomLights() {
       l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });
     if (GS.roomKey === "house" || OUT.sunOut) return; GS.roomKey = "house"; sunAt(true); viewShadow(); return; }
   const n = hd ? ROOMLIGHTS.length : Math.min(4, ROOMLIGHTS.length);   // Fast: four (20_go.js: the last two are HD's)
-  const pk = [day, n, !!b].join(); if (pk !== POOL.key) { POOL.key = pk; POOL.pts = []; POOL.wins = []; }   // evening's lamps, Fast's four: picked afresh
+  const pk = [day, n, !!b].join(); if (pk !== POOL.key) POOL.key = pk;   // evening's lamps, Fast's four: picked again (N780: what's kept keeps its slot)
   /* the rooms seen from it (open doors, a flight's top or foot: the hall's lower flight and landing, the client's "Lit stairs and landing
      below"), as roomCull draws them, before the rest */
   const cost = LV ? roomCost(["landing", doorOpen(HPARTS["door.living_door"]) && "hall"]) : b ? roomCost([rid, GS.hereRoom, ...Object.keys(WALK_VIEW).filter(k => WALK_VIEW[k] === S.view)]) : new Map();
@@ -220,6 +259,7 @@ function placeRoomLights() {
     ROOMLIGHTS[0].shadow.intensity = i < 0 ? 0 : 1; }
   else POOL.pts = [];
   ROOMLIGHTS.forEach((l, k) => { const L = k < n && POOL.pts[k]; l.visible = !!L; if (L) lightAt(l, L, day, hd); });
+  fadeSet(ROOMLIGHTS, ROOMLIGHTS.map((l, k) => (k < n && POOL.pts[k]) || null));   // N780: there by a fade, not a switch
   if (POOL.pts[0] !== POOL.sh) { POOL.sh = POOL.pts[0]; viewShadow(); }   // its shadows drawn again where it's moved to (the sun's stay over the house)
   /* R1: a window lights the room as the sky does through it, an area light the opening's size facing in and a little down.
      the room's own, then the nearest rooms'; N239: the rooms seen first, held as the ceiling lights are; two windows side by side
@@ -233,6 +273,7 @@ function placeRoomLights() {
   WINLIGHTS.forEach((l, k) => {
     const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
     l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
+  fadeSet(WINLIGHTS, POOL.wins.slice(0, WINLIGHTS.length));
   const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
   sunAt(!!b);
