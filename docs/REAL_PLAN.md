@@ -754,7 +754,7 @@ Emma (28 Dec): "keep improving so my view doesn't change as I walk in rooms. It 
 
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
-| N780 | **No light pings as you walk.** A phone (and a PC in Fast) holds eight house lights (Fast four), the nearest rooms'; at a doorway a slot was handed to another room's light and went dark here and lit there on the same frame (a phone walk hall, living room, landing, kitchen: 41 lit lights jumped, 39 in view). Now a slot fades out where it was, moves while dark (the shadow light's shadows drawn again there) and fades in, 0.45 s each way; a light kept keeps its slot; a warm-up's visit off screen leaves the fades alone | `09_house_views.js` (`fadeSet`, `fadeTick`, `poolPick`), `14_views_walk.js`, `17_render_loop.js`, `18_caption_hd.js` | | Claimed (`claude/project-thread-layw95`) |
+| N780 | **No light pings as you walk.** A phone (and a PC in Fast) holds eight house lights (Fast four), the nearest rooms'; at a doorway a slot was handed to another room's light and went dark here and lit there on the same frame (a phone walk hall, living room, landing, kitchen: 41 lit lights jumped, 39 in view). Now a slot fades out where it was, moves while dark (the shadow light's shadows drawn again there) and fades in, 0.45 s each way; a light kept keeps its slot; a warm-up's visit off screen leaves the fades alone | `09_house_views.js` (`fadeSet`, `fadeTick`, `poolPick`), `14_views_walk.js`, `17_render_loop.js`, `18_caption_hd.js` | | Done |
 | N781 | **The weakest surfaces and shading, better** within the speed budget | | N780 | Open |
 
 
