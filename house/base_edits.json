@@ -1,5 +1,5 @@
 {
- "from": "the client, in the app (Share links of 27 Dec 2026, V6.79 on 28 Dec and V6.100 and V7.01 on 29 Dec): her Measure rows, seeded on a device where it has none of its own (08_house_edits.js seedBase); the doors are in survey_data.FIT_DOORS",
+ "from": "the client, in the app, 27 Dec 2026 (two Share links): her Measure rows, seeded once on a device (08_house_edits.js seedBase); the doors are in survey_data.FIT_DOORS",
  "rows": {
   "add.rpglamp~add": {
    "item": "add.rpglamp",
@@ -169,15 +169,30 @@
    "field": "along",
    "value": 17.9
   },
-  "wc.mat~along": {
-   "item": "wc.mat",
-   "field": "along",
-   "value": 16.9
+  "office.dual~w": {
+   "item": "office.dual",
+   "field": "w",
+   "value": 124
   },
-  "wc.mat~out": {
-   "item": "wc.mat",
+  "office.monitors~up": {
+   "item": "office.monitors",
+   "field": "up",
+   "value": 73
+  },
+  "light.master~along": {
+   "item": "light.master",
+   "field": "along",
+   "value": 100.5
+  },
+  "light.master~out": {
+   "item": "light.master",
    "field": "out",
-   "value": -7
+   "value": 122
+  },
+  "light.master~up": {
+   "item": "light.master",
+   "field": "up",
+   "value": 188
   },
   "kopt.larder.bagpair~along": {
    "item": "kopt.larder.bagpair",
@@ -208,31 +223,11 @@
    "item": "kopt.larder.custom",
    "field": "out",
    "value": 36
-  },
-  "office.dual~w": {
-   "item": "office.dual",
-   "field": "w",
-   "value": 124
-  },
-  "office.monitors~up": {
-   "item": "office.monitors",
-   "field": "up",
-   "value": 73
-  },
-  "light.master~along": {
-   "item": "light.master",
-   "field": "along",
-   "value": 100.5
-  },
-  "light.master~out": {
-   "item": "light.master",
-   "field": "out",
-   "value": 122
-  },
-  "light.master~up": {
-   "item": "light.master",
-   "field": "up",
-   "value": 188
   }
- }
+ },
+ "dropped": {
+  "wc.mat~along": 16.9,
+  "wc.mat~out": -7
+ },
+ "dropped_why": "N770: the WC mat now goes where the toilet goes (a rider); a device's old mat rows go once, if still as seeded"
 }

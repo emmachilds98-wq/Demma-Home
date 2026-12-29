@@ -734,8 +734,9 @@ def features(pg, b, w, h, base):
     if e3: fails.append(f"{w}: page errors in her base (?seedbase, the kitchen): {e3[:4]}")
     bs = p3.evaluate("async () => { for (let i = 0; i < 200; i++) { const E = R3D._dbg.HEDITS; if (E['master.chest'] && E['master.chest'].removed && Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length >= 2 && E['bed2.radiator']) break; await new Promise(r => setTimeout(r, 150)); } const E = R3D._dbg.HEDITS; return { rows: Object.keys(window.DemmaStore.rows('edits')).length, chest: !!(E['master.chest'] && E['master.chest'].removed), lamps: Object.keys(E).filter(k => k.startsWith('add.') && k.includes('lamp')).length, radiator: !!E['bed2.radiator'] }; }")
     c3.close()
-    if bs != {"rows": 45, "chest": True, "lamps": 2, "radiator": True}:
-        fails.append(f"{w}: her base seeded into a fresh device (?seedbase): {bs} (want 45 rows (her V7.01 link), the master's chest taken out, her two lava lamps added, bedroom 2's radiator moved)")
+    nb = len(json.loads((ROOT / "house/base_edits.json").read_text())["rows"])   # N770: as many rows as her base has
+    if bs != {"rows": nb, "chest": True, "lamps": 2, "radiator": True}:
+        fails.append(f"{w}: her base seeded into a fresh device (?seedbase): {bs} (want {nb} rows, the master's chest taken out, her two lava lamps added, bedroom 2's radiator moved)")
     return fails
 
 

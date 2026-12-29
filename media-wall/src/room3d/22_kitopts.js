@@ -39,6 +39,12 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
     ["glass", "Angled glass", "60 black glass, angled, quieter to work under (Bosch DWK67EM60B, B&Q)", "#26282a", [300, 480], ["kopt.hood.glass"]]] },
+  180: { name: "Kitchen door", plan: "now", c: [   // N780 (slot 180: 106 is the units' handles) (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
+    ["now", "As it is", "Her 80 opening, no door", "#d6cdbf", [0, 0], []],
+    ["slide", "Sliding door", "84 × 205 white leaf on a soft-close track, parks on the bare wall toward the store; no swing (E)", "#f2f2f0", [180, 380], ["kopt.kdoor.slide"]],
+    ["pocket", "Pocket door", "A 762 leaf slides into the stair wall (Eclisse kit, 100 wall): building work, a stud wall only", "#ebeae6", [700, 1400], ["kopt.kdoor.pocket"]],
+    ["bifold", "Bifold door", "Two 39 panels fold back against the bar's end, 40 out (Homebase 762 bi-fold)", "#b8b2a6", [150, 350], ["kopt.kdoor.bifold"]],
+    ["fold", "Concertina door", "White PVC, stacks to 13 at the bar's end, the cheapest (B&Q Eurostar)", "#e4e2dc", [40, 120], ["kopt.kdoor.fold"]]] },
   107: { name: "Mini fridge", room: "bed3", card: 107, plan: "none", c: [   // N405: between the two seats (survey_data.OFFICE fridges)
     ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
     ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],
@@ -141,10 +147,33 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall past the pipe box bare, as now", "#d6cdbf", [0, 0], []],
     ["cab", "Slim cabinet", "74 × 15 × 50 white, 150 to 200 up, over a seated head, clear of the open door (E)", "#ebeae6", [60, 110], ["kopt.wc.side.cab"]],
     ["shelves", "Two oak shelves", "74 × 12 at 150 and 180: rolls, a basket, a plant and a print (E)", "#b8844f", [30, 60], ["kopt.wc.side.shelves"]]] },
-  161: { room: "wc", card: 160, name: "Over the radiator", plan: "now", c: [
-    ["now", "Nothing", "The wall over the radiator bare, as now", "#d6cdbf", [0, 0], []],
+  161: { room: "wc", card: 160, name: "By the basin", plan: "now", c: [
+    ["now", "Nothing", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "55 × 12 at 110, rolls and a hand towel (E)", "#b8844f", [20, 40], ["kopt.wc.rad.shelf"]],
     ["basket", "Wall basket", "40 × 20 rattan at 90 to 108, three rolls in it (E)", "#c9a06a", [15, 30], ["kopt.wc.rad.basket"]]] },
+  // N771: more of the WC's designs, the toilet and basin as they are
+  162: { room: "wc", card: 160, name: "The mirror", plan: "now", c: [
+    ["now", "Slim mirror", "The chrome-framed one over the tiles, as now", "#c9d3d6", [0, 0], ["wc.mirror"]],
+    ["round", "Round mirror", "45 across in a thin black ring (E)", "#26282a", [30, 60], ["kopt.wc.mirror.round"]],
+    ["arch", "Arched mirror", "36 × 60 in an oak frame (E)", "#b8844f", [40, 90], ["kopt.wc.mirror.arch"]],
+    ["cab", "Mirror cabinet", "38 × 50 × 12 white, a mirror door: spare rolls, soap (E)", "#ebeae6", [50, 110], ["kopt.wc.mirror.cab"]]] },
+  163: { room: "wc", card: 160, name: "Over the door", plan: "now", c: [
+    ["now", "Nothing", "The wall over the door bare, as now", "#d6cdbf", [0, 0], []],
+    ["shelf", "Oak shelf", "75 × 18 at 213, three baskets: rolls, cleaning things (E)", "#b8844f", [30, 60], ["kopt.wc.door.shelf"]],
+    ["cup", "White cupboard", "75 × 25, two doors, 209 to 233 (E)", "#ebeae6", [80, 150], ["kopt.wc.door.cup"]]] },
+  164: { room: "wc", card: 160, name: "Half panelling", plan: "now", c: [
+    ["now", "None", "The side wall painted, as now", "#d6cdbf", [0, 0], []],
+    ["white", "White panelling", "Tongue and groove to 110 on the side wall, a capping rail (E)", "#f5f5f2", [90, 180], ["kopt.wc.panel.white"]],
+    ["sage", "Sage panelling", "The same in sage green (E)", "#7d8c74", [100, 190], ["kopt.wc.panel.sage"]]] },
+  165: { room: "wc", card: 160, name: "Prints", plan: "now", c: [
+    ["now", "None", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
+    ["two", "Two prints", "30 × 40 black frames over the shelf's height (E)", "#3f5a48", [25, 60], ["kopt.wc.prints.two"]]] },
+  // N772: the lower landing's side wall, its card fin:lower_landing:170
+  170: { room: "lower_landing", card: 170, name: "The side wall", plan: "now", c: [
+    ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
+    ["mirror", "Tall mirror", "40 × 120 in a thin black frame, a last look on the way out (E)", "#26282a", [40, 80], ["kopt.lowland.wall.mirror"]],
+    ["ledges", "Picture ledges", "Two 62 × 10 oak ledges at 120 and 160, frames on them (E)", "#b8844f", [35, 70], ["kopt.lowland.wall.ledges"]],
+    ["pegs", "Peg rail and shelf", "Oak Shaker rail at 160, five pegs, a 15 deep shelf over it: bags, a basket (E)", "#c9a06a", [35, 70], ["kopt.lowland.wall.pegs"]]] },
   // N464: the entrance hall's wall storage, its card fin:hall:140
   140: { room: "hall", card: 140, name: "Over the bench", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
@@ -239,7 +268,7 @@ function koptTrays(r = "kitchen", only) {   // a tray a group on the Designs car
       + `<span class="r3d-finlab">${p[2]}${p[4][1] ? ` · ${upRange(...p[4])}` : ""}</span>`; }).join("");
 }
 const KOPT_CARDS = ["fin:kitchen:100", "fin:lower_store:199", "fin:kitchen_cupboard:199", "fin:master:110", "fin:bed3:107",
-  "fin:bed2:120", "fin:landing:130", "fin:hall:140", "fin:bathroom:150", "fin:wc:160"];   // N464, N510
+  "fin:bed2:120", "fin:landing:130", "fin:hall:140", "fin:bathroom:150", "fin:wc:160", "fin:lower_landing:170"];   // N464, N510, N772
 cardOn("[data-kopt]", id => KOPT_CARDS.includes(id), d => {   // through the cards' router
   const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
@@ -259,7 +288,7 @@ const hallDesignOf = id => /^kopt[.]hall[.].+$/.test(id);   // N464: the hall's
 const bathDesignOf = id => /^(bath[.](mirror|vanity)|bathroom[.]radiator|kopt[.]bath[.].+)$/.test(id) ? "fin:bathroom:150"
   : /^(wc[.](toilet|radiator|pipebox)|kopt[.]wc[.].+)$/.test(id) ? "fin:wc:160" : "";   // N510
 cardOn("[data-bedoplan]", id => KOPT_CARDS.includes(id) && id !== "fin:kitchen:100", d => {   // N470, N485: the landing's and the office's too
-  const r = ["bed2", "landing", "hall", "bed3", "bathroom", "wc"].includes(d.bedoplan) ? d.bedoplan : "master";
+  const r = ["bed2", "landing", "hall", "bed3", "bathroom", "wc", "lower_landing"].includes(d.bedoplan) ? d.bedoplan : "master";
   finWrite(r, Object.fromEntries(koptOf(r).map(n => [n, null]))); toast(`${roomName(r)}: as it is`); });
 function officeCard() {   // N405: [title, now, buttons, -, the tray]: the office's mini fridge (N485: and its storage)
   const plan = koptPlan("bed3");

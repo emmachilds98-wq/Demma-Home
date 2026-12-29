@@ -751,6 +751,15 @@ For the next team. Same rules as section 99: options only on each room's Designs
 | N745 | Living room | **Window seat with storage** under the living window, only as an option beside the finished media wall: games, throws, toys | window x 73 to 308 (235 wide), sill 88, back wall; seat 150 to 230 wide × 35 deep × 45 high (E: the sofa and the radiator decide the width) | same | Not built (28 Dec): the sofa and the radiator stand under the window. A later option: the seat as a swap for the sofa |
 | N746 | Every room above | **Seen from standing height** at PC and phone size, before and after pictures in the project files; counts in `STATE.md` | project files | N740 to N745 | Open: hers to look at standing in each room (CI draws them; no screenshot round, CLAUDE.md) |
 
+## 100. The view steady as you walk in (28 Dec 2026)
+Emma (28 Dec): "keep improving so my view doesn't change as I walk in rooms. It should be realistic therefore lamps and shadows shouldn't just ping to different shades".
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **No light pings as you walk.** A phone (and a PC in Fast) holds eight house lights (Fast four), the nearest rooms'; at a doorway a slot was handed to another room's light and went dark here and lit there on the same frame (a phone walk hall, living room, landing, kitchen: 41 lit lights jumped, 39 in view). Now a slot fades out where it was, moves while dark (the shadow light's shadows drawn again there) and fades in, 0.45 s each way; a light kept keeps its slot; a warm-up's visit off screen leaves the fades alone | `09_house_views.js` (`fadeSet`, `fadeTick`, `poolPick`), `14_views_walk.js`, `17_render_loop.js`, `18_caption_hd.js` | | Done |
+| N781 | **The weakest surfaces and shading, better** within the speed budget | | N780 | Open |
+
+
 ## 101. The Designs menu, then every menu: one structure, one look (29 Dec 2026)
 Emma (29 Dec): "It's a bit hard to look through it without knowing where it is. It seems a bit mixed up with no overall structure"; "ensure it's easier to use and there's uniform design and there's nothing missing that I have to find in other menus"; "do that for other menus in our review and anything else you can think of". Designs first, then the other menus one PR each.
 | Row | What | Files | Needs | State |
@@ -759,6 +768,20 @@ Emma (29 Dec): "It's a bit hard to look through it without knowing where it is. 
 | N801 | **Designs card by part of the room.** A room's Designs: its parts in order, each a row a group (its picked swatch, name, what's picked, "Plan" or "Changed"); a tap opens the group: the camera goes to it, its pieces outlined, its choices as swatches with "In the plan" on the plan's, one tap to try and one to go back; then rug, plant, storage ideas, shops | `25_dock.js`, `22_kitopts.js`, `16_cards.js` | N800 | Open |
 | N802 | **Nothing left in other menus.** The designs that live elsewhere (the kitchen's units and splashback, the bathroom's taps and tiles, bedding, curtains, the lights' fittings, the hall's light options) linked from the room's Designs under "Also in this room", one setting in one place | `25_dock.js` | N801 | Open |
 | N803 | **The other menus, the same way** (Walls, Floor, Lights, Changes, Taken out, the living room's panels): the same rows, the same "Plan"/"Changed" mark, one tap back; a row each menu as found | `16_cards.js`, `23_finish.js` | N801 | Open: rows to add per menu |
+
+## 102. The downstairs WC's mat and designs, and options where rooms have the fewest (28 Dec 2026)
+Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Without changing the bathroom toilet and sink improve options of design in there too. Plus any further options elsewhere." Options only, the plan stays the default.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N770 | **The WC mat fits round the pan.** Its cut-out is the pan's foot a finger clear (it was 3 to 8 clear, its back 7 off); it goes where the toilet goes (a rider), so her moved toilet takes it; her device's old mat rows go once | `house/model.py`, `base_edits.json`, `08_house_edits.js` | | Claimed (`claude/project-thread-udzyl1`) |
+| N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Built, PR 645 (mirror three ways, over the door, half panelling, prints; slots 162-165) |
+| N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Built in part, PR 645: the lower landing (slot 170); not looked at in 3D yet |
+
+## 103. A space-saving kitchen door (28 Dec 2026)
+Emma (28 Dec): "Give the kitchen an acceptable door given the small amount of space, use various space saving options to avoid clunky doors everywhere". Her doorway (80.4 wide, V6.85) and her switch stay; the empty frame stays the plan. Options only, on the kitchen's Designs card.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **Kitchen door options** on the kitchen's Designs card (slot 180): a sliding door on the wall parking toward the store (her switch is on the bar's side), a pocket door into the stair wall, a bifold folding against the bar's end, a concertina stacking at the bar's end; each opens as you walk up or tap it. A hinged door either way and a slider on the landing face don't fit (the bar, the way to the store, the WC door, the stairs' foot) | `model.py`, `22_kitopts.js`, `19_controls.js`, `23_finish.js` | N710 | Built, PR 644 (pictures: project files kitchen-door/) |
 
 ## 104. The next team's rows: her asks of 28 and 29 Dec 2026, planned, not built
 Emma, 28 Dec 23:31: "more designs for larder, improvements on the cat cupboard, gas hob top and add how we'd get that there from the current
