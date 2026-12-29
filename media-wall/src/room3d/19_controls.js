@@ -117,6 +117,8 @@ function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a
   const r = t * P.angle * Math.PI / 180;   // N450: a lid hinged along x too (three's x flipped: that one not turned back)
   if (P.axis === "roll") P.g.scale.y = 1 - t * 0.99;                     // N535: a roller screen rolls up into its case from its top
   else if (P.axis === "keep") P.g.scale.y = 1 / (1 - t * 0.99);           // its bar rides up with it, its own size
+  else if (P.axis === "sz") P.g.position.z = (P.z0 ?? (P.z0 = P.g.position.z)) + t * P.angle * M;   // N780: a slider or a pocket door runs along z
+  else if (P.axis === "cz") P.g.scale.z = 1 - t * P.angle / 100;          // a concertina squashes to its stack
   else if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livDoorPose(P, r);
   for (const K of P.kids || []) partPose(K, t);

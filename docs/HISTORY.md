@@ -221,3 +221,5 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.02** (29 Dec 2026): Handover: the open work's shipping order
 - **V7.03** (29 Dec 2026): Lamps and lights no longer ping on or off as you walk between rooms on a phone: they fade
 - **V7.04** (29 Dec 2026): The WC mat fits round the toilet; more WC designs (mirror, over the door, half panelling, prints); the lower landing's side wall designs
+- **V7.05** (29 Dec 2026): The kitchen door: a sliding door, a pocket door, a bifold or a concertina on the kitchen's Designs card; her open frame stays the plan
+- **V7.06** (29 Dec 2026): Kitchen: a gas hob shows its gas pipe from the boiler, two more boiler covers, a shorter bar with a tall unit, the boiler's pipes stop at the bar

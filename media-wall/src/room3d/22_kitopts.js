@@ -11,12 +11,18 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#b8844f", [120, 220], ["kopt.bar.slim", "kopt.bar.slim.stool", "kopt.bar.slim.stool2"]],
     ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
       "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
-    ["tall", "Tall larder unit", "Gloss 45 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]]] },
+    ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
+    // N792: in the bar's own space, the back door and its swing clear, the radiator kept clear
+    ["short", "Shorter bar, tall unit", "The bar ends over the radiator, your stools at it; a gloss 35 × 60 × 212 larder unit by the door (E)", "#7f8d72",
+      [300, 500], ["kopt.bar.short", "kopt.bar.short.stool", "kopt.bar.short.stool2", "kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
     ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],
     ["gloss", "Gloss white", "Units' gloss round the 40 × 70 × 30 boiler, lift-off front, 15 clear below (its manual: no vents needed)", "#ebeae6", [90, 160], ["kopt.boiler.gloss"]],
-    ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]]] },
+    ["chalk", "Chalkboard", "Chalkboard-paint MDF like the cubby's doors, round the 40 × 70 × 30 boiler, lift-off front (E, made to fit)", "#2f3133", [70, 130], ["kopt.boiler.chalk"]],
+    // N791: the manual's gaps kept (5 each side, 15 below, 45 clear in front with it open); its gauge and valves reached by opening it
+    ["units", "Wall-unit doors", "Gloss box to the ceiling, two doors and handles as the wall cupboards'; they open for a service (E)", "#d9d9d4", [150, 280], ["kopt.boiler.units"]],
+    ["rattan", "Oak and cane", "Oak frame with a cane front, lift-off; air through it, though its manual needs none (E)", "#c8a874", [150, 260], ["kopt.boiler.rattan"]]] },
   104: { name: "The larder, under the stairs", plan: "now", c: [   // N480: the larder's stair wall
     ["now", "Shelves", "Birch shelves on the stair wall, as now", "#d9c3a0", [0, 0], ["larder.shelves"]],
     ["pull", "Pull-outs under the stairs", "The void under the flight opened: five pull-outs 80 deep, flush birch fronts, stepped to the slope (E, made to fit)",
@@ -39,6 +45,12 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
     ["glass", "Angled glass", "60 black glass, angled, quieter to work under (Bosch DWK67EM60B, B&Q)", "#26282a", [300, 480], ["kopt.hood.glass"]]] },
+  180: { name: "Kitchen door", plan: "now", c: [   // N780 (slot 180: 106 is the units' handles) (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
+    ["now", "As it is", "Her 80 opening, no door", "#d6cdbf", [0, 0], []],
+    ["slide", "Sliding door", "84 × 205 white leaf on a soft-close track, parks on the bare wall toward the store; no swing (E)", "#f2f2f0", [180, 380], ["kopt.kdoor.slide"]],
+    ["pocket", "Pocket door", "A 762 leaf slides into the stair wall (Eclisse kit, 100 wall): building work, a stud wall only", "#ebeae6", [700, 1400], ["kopt.kdoor.pocket"]],
+    ["bifold", "Bifold door", "Two 39 panels fold back against the bar's end, 40 out (Homebase 762 bi-fold)", "#b8b2a6", [150, 350], ["kopt.kdoor.bifold"]],
+    ["fold", "Concertina door", "White PVC, stacks to 13 at the bar's end, the cheapest (B&Q Eurostar)", "#e4e2dc", [40, 120], ["kopt.kdoor.fold"]]] },
   107: { name: "Mini fridge", room: "bed3", card: 107, plan: "none", c: [   // N405: between the two seats (survey_data.OFFICE fridges)
     ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
     ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],

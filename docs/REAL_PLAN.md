@@ -775,6 +775,23 @@ Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Wi
 | N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Built, PR 645 (mirror three ways, over the door, half panelling, prints; slots 162-165) |
 | N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Built in part, PR 645: the lower landing (slot 170); not looked at in 3D yet |
 
+## 103. A space-saving kitchen door (28 Dec 2026)
+Emma (28 Dec): "Give the kitchen an acceptable door given the small amount of space, use various space saving options to avoid clunky doors everywhere". Her doorway (80.4 wide, V6.85) and her switch stay; the empty frame stays the plan. Options only, on the kitchen's Designs card.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **Kitchen door options** on the kitchen's Designs card (slot 180): a sliding door on the wall parking toward the store (her switch is on the bar's side), a pocket door into the stair wall, a bifold folding against the bar's end, a concertina stacking at the bar's end; each opens as you walk up or tap it. A hinged door either way and a slider on the landing face don't fit (the bar, the way to the store, the WC door, the stairs' foot) | `model.py`, `22_kitopts.js`, `19_controls.js`, `23_finish.js` | N710 | Built, PR 644 (pictures: project files kitchen-door/) |
+
+## 105. The kitchen: a gas hob from the boiler, more boiler covers, layouts without the bar (28 Dec 2026)
+Emma (28 Dec): "gas hob top and add how we'd get that there from the current boiler position. Ways to adapt designs and make options to cover the boiler and improve the kitchen. Overall design kept but you can remove the breakfast bar ... the two chairs should remain if possible but able to switch it up too". Options only, the plan stays the default; the kitchen door and its swing are N780's (keep x 320 to 365, z -136 to -44 clear).
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N790 | **The gas pipe from the boiler's gas.** Her photo (29 Dec): the gas comes down from the ceiling beside the boiler to its yellow valve. With the gas cooker or the gas hob picked, a new pipe (drawn yellow, 15 mm copper) tees off it at 140, drops under any boiler cover's base, runs out past the cover's front, up over the back door's head, across, down beside the window behind the washer's end, low behind the units, round the corner to the cooker's gap: a bayonet tap at 30 (cooker) or a valve under the worktop (hob); about 9 m. Never inside a closed cover or the ceiling's pipe box (a gas pipe in a closed box needs vents, GSIUR reg. 19(6)); a Gas Safe engineer sizes and fits it | `survey_data.py` `KITCHEN_OPTS["gas"]`, `model.py` `kopt.cook.gas.*`, `22_kitchen.js` | | Built, PR open (`claude/project-thread-gjhbo3`) |
+| N791 | **Two more boiler covers:** gloss doors as the wall cupboards' (they open for a service), and an oak frame with a cane front; both keep the manual's gaps (5 each side, 15 below, 45 in front with it open) | `model.py` `kopt.boiler.units/rattan`, `22_kitopts.js` slot 103 | | Built, PR open |
+| N792 | **One more layout in the bar's own space** (the back door, x 228 to 304, and its swing clear; the radiator clear): the bar shorter (ends over the radiator, her stools) with the tall unit by the door. A fold-down counter was tried and dropped: folded down it covered the radiator | `model.py` `kopt.bar.short`, `22_kitopts.js` slot 102 | | Built, PR open |
+| N794 | **The boiler's pipes stop at the bar** (Emma, 29 Dec: "the boiler pipes only go to the breakfast bar ... for now don't include any going further down and I'll find a photo"): drawn from the boiler down to the bar's top only, in every option; the new gas pipe is yellow so it reads apart | `model.py` kitchen boiler | | Built, PR open |
+| N793 | **The tall larder unit clear of her wider door:** it reached z -123, over the frame since V6.85; now 35 wide, -173.5 to -138.5 | `survey_data.py` `KITCHEN_OPTS["tall"]` | | Built, PR open |
+
 ## 104. The next team's rows: her asks of 28 and 29 Dec 2026, planned, not built
 Emma, 28 Dec 23:31: "more designs for larder, improvements on the cat cupboard, gas hob top and add how we'd get that there from the current
 boiler position ... options to cover the boiler and improve the kitchen. Overall design kept but you can remove the breakfast bar to try new
