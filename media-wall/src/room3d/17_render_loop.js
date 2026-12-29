@@ -192,7 +192,7 @@ let preT = 0;
 function loopWhy() {   // N756: why a warm-up waits (the hitch checks print it when one never finishes)
   const t = performance.now(), r = n => Math.round(t - n);
   return { need: GS.need, tween: !!GS.tween, moving: !!GS.moving, sh: !!SH, probe, live: LIVE, low: !!Q.low, view: S.view, idle: r(PRE.idleT), pre: r(preT),
-    shadowDue: gl.shadowMap.needsUpdate, parts: PRE.queue.length, done: PRE.done, photos: UPQ.length, busy: !!PRE.busy, warmb: !!WARMB, frame: r(LOOP.t) }; }
+    shadowDue: gl.shadowMap.needsUpdate, parts: PRE.queue.length, done: PRE.done, photos: UPQ.length + upShade, busy: !!PRE.busy, warmb: !!WARMB, frame: r(LOOP.t) }; }
 function warmDue() {   // N756: the warm-up still has parts or rooms to build (the photos then take turns with it)
   if (PRE.queue.length || PRE.busy || WARMB) return true;
   const rooms = !LOWD && (S.view === "house" || S.view === "livstand" || GS.RMODE === "stand");   // where warmSwitch visits the rooms
