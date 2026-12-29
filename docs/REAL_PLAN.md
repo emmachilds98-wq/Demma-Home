@@ -876,4 +876,4 @@ Her words, 28 Dec: "keep improving so my view doesn't change as I walk in rooms.
 
 | Row | What, and done when | Files | Clashes, order | State |
 |---|---|---|---|---|
-| N887 | **One sun box indoors, always.** The living room uses the house's sun box as every other room does (as a real card already did in HD), so nothing about the sun changes as you walk through its door. Done: the sun's box the same from the living room and the hall, by day, phone path | `09_house_views.js` (`placeRoomLights`, `sunAt`) | | Open |
+| N887 | **One sun box indoors, always.** The living room uses the house's sun box as every other room does (as a real card already did in HD), so nothing about the sun changes as you walk through its door. Done: the sun's box the same from the living room and the hall, by day, phone path | `09_house_views.js` (`placeRoomLights`, `sunAt`) | | Claimed (`claude/project-thread-oyngm3`) |
