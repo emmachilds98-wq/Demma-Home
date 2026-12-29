@@ -312,6 +312,9 @@ LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0
 LARDER["slim"] = dict(z=(115.0, 261.0), d=15.0, levels=(22.0, 44.0, 66.0, 88.0, 110.0, 132.0, 154.0, 176.0, 198.0), hook_y=112.0,
                       peg=dict(z=(55.0, 135.0), y=(60.0, 190.0)), bag=(36.0, 45.0, 12.0),
                       src="client (28 Dec 2026: more larder designs) + E (one-deep pantry shelves, pegboard, bag hooks: made to fit)")
+# N922 (her "could be expanded", 29 Dec 2026): oak crates on a frame on the stair wall, 30 deep, 3 tiers 57 apart, floor to 170 (E, made to fit)
+LARDER["crates"] = dict(z=(115.0, 261.0), d=30.0, levels=(0.0, 57.0, 114.0, 171.0),
+                        src="client (29 Dec 2026: the larder designs could be expanded) + E (oak crates on a frame: made to fit)")
 # N791 (same message): a pantry with a coffee station. On the stair wall: base cupboards 28 deep with a drawer row, a birch worktop at 90
 # with a compact capsule machine side-on (Nespresso Essenza Mini, 8.4 x 33 x 20.4, nespresso.com) and a kettle on it, a new socket, a mug
 # rail under glass-fronted wall cupboards 28 deep (140 to 205, a warm strip under), and a bottle rack 32 wide at the back. 60 to walk.
