@@ -1592,9 +1592,9 @@ def kitchen(o):
     for i, dx in enumerate((0.0, 2.2)):
         o.box("pc_white", p_["x"][0] + dx, Y(TOP), p_["z"][0] + i * 1.2, p_["x"][0] + dx + 1.6, Y(CEIL), p_["z"][0] + i * 1.2 + 1.6)
     # N660 (the client, 28 Dec 2026): the clad box across the ceiling on the window wall, over the window, covering the pipes that go
-    # across to the taps; it meets the pipes up the corner (E: 8 deep, 12 tall, to just past the window's far end at x 220)
+    # across to the taps; it meets the pipes up the corner (E: 8 deep, 12 tall; N795: on over the back door to x 334, short of the boiler covers and the flue)
     o.item("kitchen.pipebox", "The clad pipe box over the window", "kitchen", kind="finish", src="client (28 Dec 2026) + E (8 × 12)", measure=False)
-    o.box("ceiling", 0.0, Y(CEIL - 12.0), BACK, 232.0, Y(CEIL + 2.0), BACK + 8.0)
+    o.box("ceiling", 0.0, Y(CEIL - 12.0), BACK, 334.0, Y(CEIL + 2.0), BACK + 8.0)   # N795 (her photo, 29 Dec): over the back door too, to the boiler covers' front
     o.item("kitchen.over_fridge", "The cupboard over the fridge", "kitchen", src="client (counted) + E", data=("KITCHEN", "wall_units"), measure=False)
     a, b = K["wall_units"]["over_fridge"]
     o.box("kunit", a, Y(185), 36.2 - 32, b, Y(220), 36.2)
@@ -1860,6 +1860,36 @@ def kitchen_options(o):
     for y_a, y_b in ((yb0 - T, yb0 + 5), (Y(CEIL - 6), Y(CEIL - 0.3))):
         o.box("oak", xf - T, y_a, za + 0.3, xf, y_b, z1 - 0.3)
     # N792: the bar's wall left clear (the radiator on show): a counter on the back wall with her stools, a bench nook, a drop-leaf table
+    bi = Q["bistro"]; (bcx, bcz), br, bh_ = bi["c"], bi["r"], bi["h"]
+    o.item("kopt.bar.bistro", "A high bistro table", "kitchen", src=src, data=("KITCHEN_OPTS", "bistro"), axis="z", measure=False)
+    o.lathe("oak", bcx, Y(bh_ - 2.5), bcz, [(0, 0), (br - 0.5, 0), (br, 0.6), (br, 2.0), (br - 0.5, 2.5), (0, 2.5)])
+    o.lathe("black", bcx, Y(0), bcz, [(0, 0), (22, 0), (22, 1.2), (18, 3), (3.5, 4), (3.5, bh_ - 5), (8, bh_ - 3.5), (8, bh_ - 2.5), (0, bh_ - 2.5)])
+    o.lathe("black", bcx, Y(26), bcz, [(13.5, 0), (15, 0), (15, 1.5), (13.5, 1.5), (13.5, 0)])          # its foot ring
+    for n_, (cx_, cz_, f_) in enumerate(bi["stools"]):
+        o.item("kopt.bar.bistro.stool" + ("" if not n_ else str(n_ + 1)), "Stool %d at the table" % (n_ + 1), "kitchen", src=src, measure=False, axis="z")
+        bar_stool(o, cx_, cz_, Y(0), f_)
+    il = Q["island"]; (ix0, ix1), (iz0, iz1), ih = il["x"], il["z"], il["h"]
+    o.item("kopt.bar.island", "An oak-topped kitchen trolley", "kitchen", src=src, data=("KITCHEN_OPTS", "island"), axis="x", measure=False)
+    o.box("oak", ix0, Y(ih - 3.5), iz0, ix1, Y(ih), iz1)                                          # the top, overhanging the frame
+    for lx in (ix0 + 3, ix1 - 6):
+        for lz in (iz0 + 3, iz1 - 6):
+            o.box("kunit", lx, Y(9), lz, lx + 3, Y(ih - 3.5), lz + 3)                            # its legs on castors
+            o.lathe("black", lx + 1.5, Y(0), lz + 1.5, [(0, 0), (3.5, 0), (3.5, 9), (0, 9)])
+    o.box("kunit", ix0 + 3, Y(ih - 20), iz0 + 3, ix1 - 3, Y(ih - 3.5), iz1 - 3)                  # a drawer box under the top,
+    o.box("khandle", ix1 - 3, Y(ih - 13), (iz0 + iz1) / 2 - 6, ix1 - 1, Y(ih - 11), (iz0 + iz1) / 2 + 6)
+    o.box("oak", ix0 + 3, Y(22), iz0 + 3, ix1 - 3, Y(24), iz1 - 3)                               # and a slatted shelf low down
+    for n_, (cx_, cz_) in enumerate(il["stools"]):
+        o.item("kopt.bar.island.stool" + ("" if not n_ else str(n_ + 1)), "Stool %d at the trolley" % (n_ + 1), "kitchen", src=src, measure=False, axis="x")
+        bar_stool(o, cx_, cz_, Y(0), "-x")
+    wl = Q["wall"]; (wx0, wx1), wz, wd, wh = wl["x"], wl["z"], wl["d"], wl["h"]
+    o.item("kopt.bar.wall", "A fold-down counter on the cupboard's wall", "kitchen", src=src, data=("KITCHEN_OPTS", "wall"), axis="x", measure=False)
+    o.box("oak", wx0, Y(wh - 7), wz - 3, wx1, Y(wh - 3), wz)                                     # the batten it hinges on
+    o.box("oak", wx0, Y(wh - 3), wz - wd, wx1, Y(wh), wz)                                        # the leaf, up
+    for bx in (wx0 + 10, wx1 - 10):                                                              # its folding brackets
+        o.prism("black", "x", bx - 1, bx + 1, [(wz, Y(wh - 30)), (wz, Y(wh - 3)), (wz - wd + 5, Y(wh - 3)), (wz - 1.5, Y(wh - 30))])
+    for n_, (cx_, cz_) in enumerate(wl["stools"]):
+        o.item("kopt.bar.wall.stool" + ("" if not n_ else str(n_ + 1)), "Stool %d at the counter" % (n_ + 1), "kitchen", src=src, measure=False, axis="x")
+        bar_stool(o, cx_, cz_, Y(0), "+z")
     sh_ = Q["short"]
     o.item("kopt.bar.short", "The bar, shorter", "kitchen", src=src, data=("KITCHEN_OPTS", "short"), axis="z", measure=False)
     o.box("worktop", B["x"][0], Y(B["h"] - 3.8), za, xw, Y(B["h"]), sh_["z1"])
