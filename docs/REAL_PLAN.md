@@ -812,3 +812,14 @@ guessed, with a Measure row); `tools/perf_budget.json` is never raised.
 | N825 | **HD surfaces, the weakest first**: list the five worst-looking surfaces from standing height (her rooms: kitchen, WC, hall, landing, bedrooms), give each a better photo texture or normal detail within the photo budget (9.2 MB). Done: before and after pictures in project files, `sizes` check green | `house/textures/`, `03_materials.js`, `20_1_house_materials.js` | after N824 | Open |
 | N826 | **Every row above looked at once** from standing height, PC and phone, before shipping each (one look, not a round) | project files | each row | Open |
 
+
+## 106. The garage: designs with the tools it needs, in the best place for each (29 Dec 2026)
+Emma (29 Dec): "increase design in the garage with inclusion of tools that will be needed in there. incorporate the best type of storage ie wall, floor, ceiling etc to do it. we will also have house storage and large boxes". New choices on the garage's Designs card (made-to-fit, off by default); her base garage (the L desk, four shelving units, pegboard, two ceiling racks, the chipboard box, the access cover, the door's track) stays as it is. Each piece is a made-to-fit option in `bespoke.py` at a place that clears those pieces. Sizes in cm; room x 0 to 291, z 45 (back) to 499 (door); desk x 0 to 100 z 45 to 268; units x 246 to 291 z 86 to 446; cover x 112 to 178 z 247 to 298; racks x 80 to 202 z 120 to 253; the up-and-over door sweeps the ceiling z 330 to 499.
+| Row | What it holds, where | Size | Files | State |
+|---|---|---|---|---|
+| N830 | **Tool wall (wall)**: French-cleat panel on the alley wall past the desk, tools shown in outline: hammers, saws, spanners, screwdrivers, pliers, drill and cases, level, clamps, a tape; fixings in small tins | 150 wide × 12 deep, y 70 to 210, z 285 to 435 | `places.py` (`MADE`), `bespoke.py`, `08_house_catalogue.js` | Planned |
+| N831 | **Workbench with vice and drawers (floor)** under it: a ply top 5 cm, two drawers and a cupboard, a vice, a bench lamp; power tools below | 150 × 60 × 90, same wall | same | Planned |
+| N832 | **Hoist for a bike and a ladder (ceiling)**: two pulleys and rope, a bike hung by its wheels, a ladder on rails; clear of the door's track and the racks | 42 × 180, drops 85, x 202 to 244, z 110 to 290 | same | Planned |
+| N833 | **Box bay for large boxes (floor)**: deep ply shelves, six large boxes (60 × 40 × 40), two tall flat ones at the side | 80 × 60 × 210, back wall x 100 to 180 | same | Planned |
+| N834 | **House storage cupboard (floor)**: tall slim cupboard for paint, cleaning, bin bags, a vacuum, seasonal things | 40 × 60 × 210 by the door end of the units, z 455 to 495 | same | Planned |
+| N835 | **Looked at** from standing height, doors and the access cover clear; plan, STATE and counts | project files | N830 to N834 | Open |
