@@ -677,8 +677,10 @@ function houseClip(m, P, inter) {
 function livClip(on) {
   if (!HMATS || (!on && !livClipOn)) return; livClipOn = on;   // (setRmode may have put its own planes back meanwhile)
   if (on && !LIVCLIP) { const flr = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R.HOUSE3.rooms.landing[4] * M + 0.01), rec = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M);
-    LIVCLIP = [flr, rec]; LIVCLIP_X = [flr, rec, new THREE.Plane(new THREE.Vector3(-1, 0, 0), -(R.W - 15) * M)]; }   // _X: the stair wall's last 15 cm (x 452 to 467) is not cut, so its ledges and frames show whole
-  for (const m of Object.values(HMATS)) { const k = m.userData.hk, P = !on || k === "stairpaint" ? RPLANES : k === "paint" ? LIVCLIP : LIVCLIP_X;   // the stair wall goes down to the room's ceiling (not over it); the wall paint stays cut as it was
+    LIVCLIP = [flr, rec];
+    LIVCLIP_X = [flr, rec, new THREE.Plane(new THREE.Vector3(-1, 0, 0), -(R.W - 15) * M)]; }   // _X: the stair wall's last 15 cm is not cut: its ledges show whole
+  for (const m of Object.values(HMATS)) {   // the stair wall goes down to the room's ceiling (not over it); the wall paint stays cut as it was
+    const k = m.userData.hk, P = !on || k === "stairpaint" ? RPLANES : k === "paint" ? LIVCLIP : LIVCLIP_X;
     if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P !== RPLANES)) houseClip(m, P, P !== RPLANES); }
 }
 /* N685: the living room is its own room built inside the house's, whose back wall shaded its window from every view but the room's own: the
