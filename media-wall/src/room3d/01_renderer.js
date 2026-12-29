@@ -20,7 +20,7 @@ const MASKED = !SMALL && !matchMedia("(pointer: coarse)").matches && !/nvidia|ge
    (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD) are read from it */
 const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live shadow size · post: through the composer · ao: the shade from the start
                   // gap/slowGap: ms between pictures at least (fast screen / slow device) · msaa, aoN: samples
-  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 4, aoN: 16 },   // a real graphics card
+  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 8, aoN: 16 },   // a real graphics card (N888: 8 samples)
   phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: false, gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android (N682: no live shade)
   low:   { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 0,  msaa: 0, aoN: 8 },    // a phone without a strong chip
   other: { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 30, msaa: 4, aoN: 16 },   // a laptop's own chip, a tablet

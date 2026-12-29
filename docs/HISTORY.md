@@ -228,3 +228,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.09** (29 Dec 2026): one menu for the whole house, a tab a room, with the larder, litter trays and cat homes
 - **V7.10** (29 Dec 2026): kitchen layouts without the bar: bistro table, trolley island, counter on the cupboard wall
 - **V7.11** (29 Dec 2026): the outside: lawn with depth, garage door ribs, front door checked white
+- **V7.12** (29 Dec 2026): the sun's shadows hold still through the living room door; thin lines smoother while moving on a PC
