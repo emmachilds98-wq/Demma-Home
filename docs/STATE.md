@@ -1,5 +1,7 @@
 # State: what's true now
 
+**29 Dec 2026 (end of the day):** main is V7.07 and live. Release 1 (PR 666: garage, office, blinds, bin cupboards, surfaces, photo queue, upstairs bathroom) and release 2 (PR 663: one menu with a tab a room, with the larder, litter trays and cat homes) are open; see `docs/HANDOVER.md` for the next step of each.
+
 Kept current by each row's PR (its feature's lines changed, not appended), under 150 lines, a line a feature. What happened when is in `docs/HISTORY.md`;
 where each feature's code lives and what the threads learned is in `docs/NOTES.md`. The client's rules: `CLAUDE.md`.
 
