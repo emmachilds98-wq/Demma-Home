@@ -923,6 +923,7 @@ Emma, 29 Dec 13:57: "i want my version of the house plan to be what appears for 
 | Row | What, and done when | Files | Clashes, order | State |
 |---|---|---|---|---|
 | N890 | **Her V7.14 link is the default.** The living room opens with the grey sofa bed, Card Room Green walls and her Film lighting (bias off, bar 1 at 60); a device still on the old defaults (pale mint, green sofa, Evening) moves once, a visitor's own picks stay. Her new rows (larder bag bays, WC arch mirror) join the base; the WC arch mirror, bedroom 2's cup, bedroom 3's Wolston fitting join the plan's scheme (v9). | `00_setup.js`, `house/base_edits.json`, `plan_finishes.json`, `client_finishes.json` | Before the menus and design names thread | Claimed (`claude/project-thread-k8347l`) |
+| N891b | **The plan's words follow her look (N890).** The PDF and the pages say Card Room Green (Farrow & Ball No. 79, £61 a 2.5 L tin at B&Q) where they said pale mint: its paint chapter, buy rows, renders (`render.MAIN_PAINT`), the old room page's default; the grey corner sofa bed is named the room's sofa in the options list. | `build_doc.py`, `render.py`, `fit.py`, `page.js` and the captions | After N890 | Built, PR open |
 
 ## 112. Designs that match her plan, and the menu's names (29 Dec 2026)
 

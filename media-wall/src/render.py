@@ -729,7 +729,7 @@ PAINTS = {   # approximate screen colours (pontata.com)
     "sage": ("#77815c", "Little Greene Sage Green No. 80"),
 }
 
-MAIN_PAINT = "mint"   # client: their phone plan, "Switch to the pale mint" (v9 to v50: card_room)
+MAIN_PAINT = "card_room"   # N890, the client 29 Dec: her link (v9 to v50 card_room, v51 to V7.14 her pale mint)
 
 SOFT_RGB = None
 

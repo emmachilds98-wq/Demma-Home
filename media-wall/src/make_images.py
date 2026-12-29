@@ -39,7 +39,7 @@ def main(diagrams=True):
         ("v13_dining_four.svg", "render_v13_dining_four.png", W, H, 1.1),
         ("v13_dining_six.svg", "render_v13_dining_six.png", W, H, 1.1),
         # HD, labelled, for the client
-        ("v13_join_clean.svg", OUT / f"Media wall {LABEL} - artisan oak - pale mint, table by the stairs (HD).png", W, H, 2.0),
+        ("v13_join_clean.svg", OUT / f"Media wall {LABEL} - artisan oak - card room green, table by the stairs (HD).png", W, H, 2.0),
         ("v13_join_key.svg", OUT / f"Media wall {LABEL} - artisan oak - numbered key (HD).png", KW, H, 2.0),
         ("v13_join_dims.svg", OUT / f"Media wall {LABEL} - artisan oak - heights and widths (HD).png", W, H, 2.0),
         # the flip-top is set aside, so its two HD pictures are no longer made (its drawn views stay for the page's art)
@@ -68,7 +68,7 @@ def main(diagrams=True):
     shot.shots([(HERE / j[0] if isinstance(j[0], str) else j[0], HERE / j[1] if isinstance(j[1], str) else j[1]) + tuple(j[2:]) for j in jobs])
 
     # paint grid: the oak version in four greens
-    tiles = [("mint", "Your pale mint, #dbffc8 (chosen)"), ("card_room", "Farrow & Ball Card Room Green No. 79 (until v50)"),
+    tiles = [("card_room", "Farrow & Ball Card Room Green No. 79 (chosen)"), ("mint", "Your pale mint, #dbffc8 (until V7.14)"),
              ("sage", "Little Greene Sage Green No. 80"), ("treron", "Farrow & Ball Treron No. 292")]
     tw, th, gap = 1100, 700, 24
     grid = Image.new("RGB", (2 * tw + 3 * gap, 2 * (th + 44) + 3 * gap), "#f4efe4")
@@ -83,7 +83,7 @@ def main(diagrams=True):
 
     # skirting options: the same corner of the room in three skirting colours
     crop = (880, 1010, 1700, 1250)   # the breast and recess skirting, under the folded table (v12/v13 camera)
-    labs = {"wall": "Pale mint, eggshell (recommended)", "green_smoke": "Green Smoke (darker edge)", "off_white": "Soft off-white"}
+    labs = {"wall": "Card Room Green, eggshell (recommended)", "green_smoke": "Green Smoke (darker edge)", "off_white": "Soft off-white"}
     cw, ch = crop[2] - crop[0], crop[3] - crop[1]
     strip = Image.new("RGB", (3 * cw + 4 * gap, ch + 60 + 2 * gap), "#f4efe4")
     for i, k in enumerate(R.SKIRT_OPTIONS):
@@ -92,7 +92,7 @@ def main(diagrams=True):
         strip.paste(im, (x, gap + 52))
         ImageDraw.Draw(strip).text((x, gap + 8), labs[k], font=f, fill="#14261d")
     strip.save(HERE / "skirting_options.png")
-    strip.save(OUT / "Skirting options with the pale mint.png")
+    strip.save(OUT / "Skirting options with Card Room Green.png")
 
     # viewer images, HD: WebP at 1.5 x the render's 2200 width keeps each one near 100 KB
     ART.mkdir(exist_ok=True)

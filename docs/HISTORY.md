@@ -234,3 +234,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.15** (29 Dec 2026): your version is what everyone sees: the grey sofa bed, Card Room Green, your Film lights, your last moved pieces
 - **V7.16** (29 Dec 2026): the designs match her plan: Plan on her picks, designs round her moved radiator, toilet and monitors, the Office tab
 - **V7.17** (29 Dec 2026): the menus: tips never over a card, each row opens on what's picked
+- **V7.18** (29 Dec 2026): the plan says Card Room Green and the grey sofa bed, as your look
