@@ -85,6 +85,39 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-act.above::before { top: auto; bottom: -7px; } .r3d-act.docked::before { display: none; }
 .r3d-act.beside::before { top: var(--ay, 50%); left: auto; right: -7px; transform: translateY(-50%) rotate(45deg); }   /* V3.88 (N146): beside the piece, its arrow at it */
 .r3d-act.beside.onright::before { right: auto; left: -7px; }
+/* N801: the house menu (27_house_menu.js): the cards' box with a tab a room, then the room's five things; it scrolls under its head */
+.r3d-act.hm { width: 376px; box-sizing: border-box; padding: 0 16px 14px; overflow-y: auto; scrollbar-width: thin; } .r3d-act.hm > .x, .r3d-act.hm::before { display: none; }
+.r3d-act.hm > .grab { margin-top: 0; }
+.hm-head { position: sticky; top: 0; z-index: 3; margin: 0 -16px 10px; padding: 12px 16px 10px; background: var(--cream); box-shadow: 0 1px 0 #0000000f; }
+.hm-tabs { display: flex; align-items: flex-start; gap: 6px; padding-right: 44px; } .hm-head .x { top: 12px; right: 12px; }
+.hm-row { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #0000 0, #000 12px calc(100% - 20px), #0000); padding: 0 12px 0 6px; }
+.hm-row::-webkit-scrollbar { display: none; } .hm-fl { display: none; }
+.hm-row button, .hm-all { flex: none; min-height: 36px; padding: 0 13px; border: 0; border-radius: var(--r-pill); background: none; color: var(--ink); font: 600 14px Fredoka, system-ui, sans-serif; white-space: nowrap; cursor: pointer; }
+.hm-all { width: 36px; padding: 0; background: var(--soft); display: grid; place-items: center; } .hm-all .ms { font-size: 20px; }
+.hm-row button:hover { background: var(--soft); } .hm-row button[aria-pressed=true], .hm-all[aria-expanded=true] { background: var(--ink); color: var(--cream); }
+.hm-head.all .hm-row { flex-wrap: wrap; overflow: visible; mask-image: none; padding: 0; gap: 6px; }
+.hm-head.all .hm-row button:not([aria-pressed=true]) { background: var(--soft); }
+.hm-head.all .hm-fl { display: block; flex: 1 0 100%; margin: 6px 0 -1px 2px; font: 600 12px Figtree, system-ui, sans-serif; color: var(--mut); } .hm-head.all .hm-fl:first-child { margin-top: 2px; }
+.hm-secs { display: flex; margin-top: 10px; padding: 3px; border-radius: var(--r-pill); background: var(--soft); }
+.hm-secs button { flex: 1 1 auto; min-height: 34px; padding: 0 6px; border: 0; border-radius: var(--r-pill); background: none; color: var(--mut); font: 600 13.5px Figtree, system-ui, sans-serif; cursor: pointer; }
+.hm-secs button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #0002; }
+.hm-secs b { display: inline-block; min-width: 18px; margin-left: 5px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: oklch(0.8 0.11 50); color: var(--ink); font-size: 11.5px; line-height: 18px; }
+.hm-back { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; margin: 0 0 2px -8px; padding: 0 10px 0 4px; border: 0; border-radius: var(--r-pill); background: none; color: var(--mut); font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; } .hm-back .ms { font-size: 20px; }
+.r3d-act.hm:not(.sub) > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.r3d-act.hm > .st { margin-right: 0; } .r3d-act.hm > .st:empty { display: none; }
+.dg-l { gap: 16px; } .dg-p { display: grid; gap: 6px; } .dg-p h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 15px Fredoka, system-ui, sans-serif; } .dg-p h4 .ms { font-size: 19px; color: var(--mut); }
+.dg-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.dg-row:hover { background: var(--soft); } .dg-row i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000022; } .dg-row i .ms { font-size: 19px; color: #1e1a16aa; }
+.dg-row .t { font: 600 14.5px Figtree, system-ui, sans-serif; } .dg-row small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-row .go { font-size: 20px; color: var(--mut); }
+.dg-ch { padding: 2px 8px; border-radius: 9px; background: oklch(0.9 0.07 50); font: 600 11.5px Figtree, system-ui, sans-serif; }
+.r3d-fintray.dg-c { flex-wrap: wrap; gap: 12px 8px; } .r3d-fintray.dg-c .sw { width: 78px; align-content: start; font-size: 12.5px; } .r3d-fintray.dg-c .sw span { max-width: 78px; } .r3d-fintray.dg-c .sw i { width: 48px; height: 48px; margin: 4px 0 2px; }
+.dg-c .sw small { padding: 0 7px; border-radius: 8px; background: var(--soft); color: var(--mut); font: 600 11px Figtree, system-ui, sans-serif; line-height: 16px; } .dg-c .sw:disabled { opacity: .45; }
+@media (max-width: 899px) {
+  .r3d-act.hm { width: auto; padding: 0 16px 14px; } .r3d-act.hm > .grab { margin-top: 8px; } .hm-head { flex: 0 0 calc(100% + 32px) !important; margin: 0 -16px 2px; padding-top: 4px; }
+  .hm-head .x { top: 4px; width: 44px; height: 44px; } .hm-tabs { padding-right: 48px; } .hm-row button, .hm-all { min-height: 44px; font-size: 15px; } .hm-all { width: 44px; } .hm-secs { margin-top: 8px; } .hm-secs button { min-height: 44px; }
+  .r3d-act.hm > .hm-back { flex: 0 0 auto; min-height: 44px; margin-bottom: -8px; } .r3d-act.hm.sub #r3d-act-h { margin: 0; } .r3d-act.hm > .st { margin: 0 !important; white-space: normal !important; }
+  .r3d-act.hm.low.sub > .hm-head, .r3d-act.hm.low.sub > .hm-back { display: none; } .r3d-act.hm.low .r3d-fintray.dg-c { flex-wrap: nowrap; }
+}
 .r3d-act .grab { display: none; }
 .r3d canvas { transition: opacity .22s ease; } .r3d.nowfade canvas { opacity: .25; transition: opacity .15s ease; }   /* V3.90 (N151): As it is fades between */
 .r3d.editing .r3d-act { display: none; }
@@ -448,7 +481,7 @@ body.bare .r3d-peg, .r3d.editing .r3d-peg, .r3d.standing .r3d-peg { display: non
 .r3d-stick { opacity: .4; transition: background .15s, opacity .3s; } .r3d-stick.held { opacity: 1; } @media (hover: hover) { .r3d-stick:hover { opacity: 1; } }
 .r3d.keyed .r3d-stick:not(.held):not(:hover) { opacity: 0; } .r3d:has(.r3d-pop:not([hidden])) .r3d-stick, body.sheet-open .r3d-stick { display: none; }
 /* V1.30 (U3): only the tools that work where you are (room3d.js brandPlace) */
-body.hv .r3d-lviews, body.hv .r3d-findgrp, body.dock-none #r3d-dt-room, body.hv:not(.dock-room) #r3d-editbtn, body.hv #r3d-dp-look > :not(h2):not(#r3d-finsch):not(#r3d-lookhere) { display: none !important; }
+body.hv .r3d-lviews, body.hv .r3d-findgrp, body.hv:not(.dock-room) #r3d-editbtn, body.hv #r3d-dp-look > :not(h2):not(#r3d-finsch):not(#r3d-lookhere) { display: none !important; }
 @media (max-width: 899px) { body.dock-room #r3d-editbtn { display: none !important; } }   /* N367: a phone's dock has room for five: Move a piece is on the room card there */
 /* N304 (Emma, 27 Nov 2026: the bottom buttons "for every room and not just for the living room"): the dock follows where you are. In a
    house room Room opens that room's card (ideas, add, taken out, changes, colours, lights), View its lights, Look its walls, Measure its
@@ -607,7 +640,7 @@ LIGHTS = [("strip", "Ceiling LED strip", None), ("uprights", "Upright grooves an
           ("lamp", "Red lamp: top, middle, bottom", "lamp"), ("accent", "Accents: the glass case, the bar, the PC", None)]
 # the five Tools tabs (were v22's drawers): (key, name, icon, hue)
 # client: "Relocate the lights controls so they sit under 'View' in the main buttons menu": four tabs, the lights in Views
-DRAWERS = [("views", "View", "photo_camera", 235), ("room", "Room", "chair", 50), ("look", "Look", "palette", 165),
+DRAWERS = [("views", "View", "photo_camera", 235), ("room", "Rooms", "chair", 50), ("look", "Look", "palette", 165),
            ("measure", "Measure", "straighten", 95)]   # what's still a guess, to measure (measure.js saves it)
 ROOM_NAMES = {"bed3": "Office", "airing": "Boiler cupboard", "porch": "Front door", "lower_landing": "Lower landing", "lower_stairs": "Lower stairs",
               "lower_store": "Store", "kitchen_cupboard": "Kitchen cupboard", "secret": "The secret room", "living": "Living room"}
