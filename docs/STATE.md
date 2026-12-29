@@ -16,6 +16,9 @@ Earlier versions: `docs/HISTORY.md`. The version shows faintly by "Home Plan" to
 - **No claude.ai copy** (4 Nov): Measure keeps rows on the device and Send makes a link (`tools/pull_edits.py --link`). The old repo
   `DIY` (rounds 1–82) is read-only.
 
+## Handover: kitchen, larder, cat homes (PR 661, 29 Dec 2026)
+Built: PRs 652 and 649 merged in; larder litter drawer (slot 196) and hall litter benches (slot 148) on their Designs cards (a choice's 7th item lists what it hides); home and dens cat layouts carry the heated pad. Left: before/after pictures (none taken; `R3D.set({aim:{eye,at,fov}})` with `THREE_LOCAL` works for shooting), the pull-out basket pantry and split larder (N821), CI not yet run. Estimates unconfirmed: cat hole 26 x 28, pipe box 8 x 12, bags 36 x 25 x 55, socket 175 up.
+
 ## Build, check, round
 ```bash
 npm ci && python3 -m pip install -r media-wall/requirements.txt   # three.js and esbuild; Playwright 1.63.0 for the browser checks
