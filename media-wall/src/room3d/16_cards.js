@@ -336,8 +336,10 @@ function bed2Lift(k) {   // N450: her leather bed's lid, from its card
   return [btn(up ? "Lower the bed" : "Lift the bed", { hlift: `${q}:${up ? "down" : "up"}` })];
 }
 const sofaRow = () => `<div class="r3d-fin"><span class="r3d-finlab">The sofa</span><div class="r3d-finsc" role="group" aria-label="The sofa">${
-  [["mine", "Yours"], ["bed", "Green sofa bed"], ["grey", "Grey corner"]]
+  [["mine", "Yours"], ["bed", "Green sofa bed"], ["grey", "Grey corner"], ["bench", "Window bench, no sofa"]]
     .map(([v, t]) => `<button type="button" data-sofa="${v}" aria-pressed="${(S.sofa || "mine") === v}">${t}</button>`).join("")}</div></div>`;
+  if (id === "mov:winbench") return ["Window bench", "100 × 40, 78 high · oak, over the radiator · in place of the sofa", [
+      btn("Move", { actedit: "winbench" }), btn("From above", { view: "plan" })], null, sofaRow()];   // N745
   if (id === "mov:sofa") return ["Your sofa", "Blue corduroy, as now", [   // the swap is on its card
       btn("Move", { actedit: "sofa" }), btn("Take it out", { takeout: "mov:sofa" }), btn("From above", { view: "plan" })], null, sofaRow()];
   if (id === "mov:sofa3" || id === "mov:ott3") { const B = R.SOFABED2;   // N440: the BTM grey corner sofa bed, to try

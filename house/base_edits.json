@@ -194,36 +194,6 @@
    "field": "up",
    "value": 188
   },
-  "kopt.larder.bagpair~along": {
-   "item": "kopt.larder.bagpair",
-   "field": "along",
-   "value": 112.8
-  },
-  "kopt.larder.bagpair~out": {
-   "item": "kopt.larder.bagpair",
-   "field": "out",
-   "value": 60
-  },
-  "kopt.larder.bagpair~turn": {
-   "item": "kopt.larder.bagpair",
-   "field": "turn",
-   "value": 1
-  },
-  "kopt.larder.custom~turn": {
-   "item": "kopt.larder.custom",
-   "field": "turn",
-   "value": 1
-  },
-  "kopt.larder.custom~along": {
-   "item": "kopt.larder.custom",
-   "field": "along",
-   "value": 112.8
-  },
-  "kopt.larder.custom~out": {
-   "item": "kopt.larder.custom",
-   "field": "out",
-   "value": 36
-  },
   "store_e~along": {
    "item": "store_e",
    "field": "along",
@@ -277,7 +247,13 @@
  },
  "dropped": {
   "wc.mat~along": 16.9,
-  "wc.mat~out": -7
+  "wc.mat~out": -7,
+  "kopt.larder.bagpair~along": 112.8,
+  "kopt.larder.bagpair~out": 60,
+  "kopt.larder.bagpair~turn": 1,
+  "kopt.larder.custom~turn": 1,
+  "kopt.larder.custom~along": 112.8,
+  "kopt.larder.custom~out": 36
  },
- "dropped_why": "N770: the WC mat now goes where the toilet goes (a rider); a device's old mat rows go once, if still as seeded"
+ "dropped_why": "N770: the WC mat now goes where the toilet goes (a rider); a device's old mat rows go once, if still as seeded; N920 (29 Dec): the larder's made-to-fit cupboards and bag bays stand under the slope by default now (her picture), so her moves of them go too"
 }

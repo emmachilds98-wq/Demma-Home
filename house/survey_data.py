@@ -269,7 +269,10 @@ KITCHEN["options"] = dict(
 # on the back wall over the washer dryer's corner (60 × 60, 85 high under, HOUSE.md) three shelves 30 deep; one high shelf 25 deep at
 # 200 over the way in (over your head). The way to the back 61 wide. The cupboard (100 deep from its door, 60 wide): shelves 30 deep on
 # its far wall at 120, 150 and 180, the cleaning things in front. E: standard pantry sizes (shelves 25 to 30 deep, 36 apart)
-LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
+# N920 (the client, 29 Dec 2026, her picture: "make the larder designs by default make more use of the under the stair space like this way"):
+# the stair-wall designs stand 36 back into the open space under the flight (her own move of the made-to-fit cupboards: out 36), each
+# piece stepped under the soffit, 1 clear; the way in to the back wider by as much
+LARDER = dict(under_slope=dict(dx=36.0, clear=1.0), shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
               back=dict(d=30.0, levels=(100.0, 136.0, 172.0)), high=dict(z=(115.0, 228.0), d=25.0, h=200.0),
               cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 and 17 Dec 2026: designed, clear of the doorway) + E (standard pantry shelving)")
 # N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): the
@@ -309,6 +312,9 @@ LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0
 LARDER["slim"] = dict(z=(115.0, 261.0), d=15.0, levels=(22.0, 44.0, 66.0, 88.0, 110.0, 132.0, 154.0, 176.0, 198.0), hook_y=112.0,
                       peg=dict(z=(55.0, 135.0), y=(60.0, 190.0)), bag=(36.0, 45.0, 12.0),
                       src="client (28 Dec 2026: more larder designs) + E (one-deep pantry shelves, pegboard, bag hooks: made to fit)")
+# N922 (her "could be expanded", 29 Dec 2026): oak crates on a frame on the stair wall, 30 deep, 3 tiers 57 apart, floor to 170 (E, made to fit)
+LARDER["crates"] = dict(z=(115.0, 261.0), d=30.0, levels=(0.0, 57.0, 114.0, 171.0),
+                        src="client (29 Dec 2026: the larder designs could be expanded) + E (oak crates on a frame: made to fit)")
 # N791 (same message): a pantry with a coffee station. On the stair wall: base cupboards 28 deep with a drawer row, a birch worktop at 90
 # with a compact capsule machine side-on (Nespresso Essenza Mini, 8.4 x 33 x 20.4, nespresso.com) and a kettle on it, a new socket, a mug
 # rail under glass-fronted wall cupboards 28 deep (140 to 205, a warm strip under), and a bottle rack 32 wide at the back. 60 to walk.
@@ -945,6 +951,9 @@ BEDWALL_OPTS = dict(slats=dict(z=(250.0, 403.0), y=(121.0, 200.0), slat=2.7, gap
                     bed2=dict(z=(-78.0, 40.0), y=(170.0, 230.0), d=32.0, ledge=dict(y=140.0, d=10.0)),   # bedroom 2: oak cupboards, a lit record ledge under
                     office=dict(x=(289.0, 365.0), y=(212.0, 236.0), d=24.0),                             # the office over the bifold: a lit oak display box
                     src="client (29 Dec 2026: better bedroom wall cupboards and wall features) + E (made to fit, 18 mm oak, a warm LED strip)")
+# N927 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): the lower landing's side wall,
+# by the back door's way out: a slim made-to-fit oak shoe cabinet, two tilt-out flaps (75 left to walk past). Options only, sizes E.
+BESPOKE_LOW = dict(z=(-120.0, -64.0), h=104.0, d=17.0, src="client (29 Dec 2026: more bespoke furniture and storage) + E (made to fit, 18 mm oak)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
