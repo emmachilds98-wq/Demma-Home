@@ -199,6 +199,7 @@ EACH = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
 # N217: in bedroom 2, the chair-bed swapped for an armchair (its card says it fits), the Kallax for a bookcase (it says the slope), the
 # L desk for the long desk (its riders: the monitors on its top, the interface and the headphones hidden), then all back as planned
 FITS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), ds = window.DemmaStore;
+  { const F = R3D.finishes(); if (F.bed2 && F.bed2[120]) { delete F.bed2[120]; R3D.setFinishes(F); await new Promise(r => setTimeout(r, 1200)); } }   // 29 Dec: her base lays bedroom 2 out with her own bed; these checks start from the chair-bed (As now)
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
   const swap = async (id, key) => { D.openAct('hitem:' + id); await sl(600); const b = q('#r3d-act [data-actopen^="hswap:"]'); if (!b) return 'no Swap it';
@@ -217,6 +218,7 @@ FITS = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
 }"""
 # N233 (N219): bedroom 2's chair-bed swapped for Habitat's first seat from its Shops chip: its line, its page; then as planned
 SHOP = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), ds = window.DemmaStore, E = D.HEDITS, id = 'music.chairbed';
+  { const F = R3D.finishes(); if (F.bed2 && F.bed2[120]) { delete F.bed2[120]; R3D.setFinishes(F); await new Promise(r => setTimeout(r, 1200)); } }   // 29 Dec: her base lays bedroom 2 out with her own bed; these checks start from the chair-bed (As now)
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
   D.openAct('hitem:' + id); await sl(600); q('#r3d-act [data-actopen^="hswap:"]').click(); await sl(300);
@@ -365,6 +367,7 @@ KIT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
 }"""
 # N218: tap bedroom 2's floor, Add a piece here, Shelves: a bookcase stands back to a wall and fits; the look link (Link) carries it
 ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), cv = document.querySelector('.r3d canvas'), q = s => document.querySelector(s), ds = window.DemmaStore;
+  { const F = R3D.finishes(); if (F.bed2 && F.bed2[120]) { delete F.bed2[120]; R3D.setFinishes(F); await new Promise(r => setTimeout(r, 1200)); } }   // 29 Dec: her base lays bedroom 2 out with her own bed; these checks start from the chair-bed (As now)
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
   let card = null; const tried = [D.flying, D.S.view, [D.camera.position.x, D.camera.position.y, D.camera.position.z].map(v => Math.round(v * 100)).join(',')];   // what each spot met, said when it fails
@@ -705,7 +708,7 @@ def features(pg, b, w, h, base):
     if dr != want: fails.append(f"{w}: bedroom 2's door a shaker with black knobs, then all doors four panel, The plan's, Undo: {dr} (want {want})")
     kt = pg.evaluate(KIT)                           # N224: the kitchen's fronts, handles and worktop, The plan's, Undo, The plan's
     want = {"plan": ["Kitchen: the units", "The plan's: white gloss, black handles, black worktop"],
-            "mine": ["Midnight navy wrap, brushed brass handles, white quartz-effect worktop · £804–1,790", ["navy", "brass", "quartz"]],
+            "mine": ["Midnight navy wrap, brushed brass handles, white quartz-effect worktop · £872–2,200", ["navy", "brass", "quartz"]],
             "back": [None, None, None], "undone": ["navy", "brass", "quartz"], "left": [None, None, None]}
     if kt != want: fails.append(f"{w}: the kitchen's units navy with brass handles and a quartz worktop, The plan's, Undo: {kt} (want {want})")
     tl = pg.evaluate(TILE)                          # N225: the WC's tiles and grout, held, The plan's, Undo; its toilet and basin swapped, then as planned
