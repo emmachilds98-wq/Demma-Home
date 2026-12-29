@@ -66,8 +66,11 @@ GARDEN_DEPTH = 1750.0
 # strip of muscari along its lawn side, the lawn to the trees at about 17 m, leaf litter under them to the far fence; a narrow bed along
 # the east fence. A wider concrete pad joins the back door to the path. The west fence is low by the house (the view photos), close-board
 # beyond; the east one lower all along (the client's photos, HOUSE.md)
+# N867 (Emma, 29 Dec: "a garden storage box to the left of the back door when looking out that goes across the wall to the fence but it
+# stores mainly soil and bbq things"): a lidded box against the back wall from the door's left edge (304, a few cm clear) to the west
+# fence; its depth 45 and height 70 are usual sizes for such a box (E, her real ones to follow in Measure)
 BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1450.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
-                   pad=dict(x0=218.0, d=90.0), fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
+                   pad=dict(x0=218.0, d=90.0), store_x0=310.0, store_d=45.0, store_h=70.0, fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
                    src="B: the back photo (photo_house_rear_24oct.jpg), the summer photo and the view photos, sized against the house (E)")
 
 # (N30's rest; the client, 8 Nov 2026: "make decisions for me"): ideas for the back garden, only to look at (one line each: what,
@@ -328,10 +331,10 @@ PORCH["surround"] = dict(pil=26.0, head=DOOR_H, top=222.0, apex=274.0, src="F: t
 # 160 × 25 at 205 (from the photo, just under the ivy); a 76 × 56 pegboard (IKEA SKÅDIS size) under it by the corner.
 # the client: "remember its two setups in the bedroom 3 also side by side. it can be seen in the image i gave you": along the
 # party wall from the back, the stacked pair (pink keyboard, the white PC under the desk), then by the window the side-by-side pair
-# (two 24-inch, 54 × 33: E; black keyboard, the mic on its boom arm, the glass PC under the desk). The oak desk runs wall to wall.
+# (two 27-inch, 61.5 × 37 each: E; black keyboard, the mic on its boom arm, the glass PC under the desk). The oak desk runs wall to wall.
 # the room 225 deep (z 274.4–499.4), the window in the middle of the front wall (x 326.9–422.9), the desk wall to wall.
 OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
-              dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
+              dual=dict(z=(374.0, 497.0), y0=96.0, h=37.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
               shelf=dict(z=(300.0, 488.0), d=25.0, y=205.0, t=4.0), pegboard=dict(z=(406.0, 482.0), y=(118.0, 174.0)),
               monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(413.0, 458.3), z=(288.0, 311.0), h=46.6),
               # 17 Dec 2026, the client: "it should be on a boom arm attached to the shelf above the desk" (it stood through the
@@ -355,7 +358,12 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
               # is 16 too tall for under the desk (71 clear), so it isn't one
               fridges=dict(c=380.0, gap=5.0, pro15=dict(w=26.6, d=33.5, h=41.0, src="subcold.com: Subcold Pro 15, 266 × 335 × 410 mm"),
                            dh57=dict(w=38.0, d=38.0, h=47.5, src="sealey.co.uk: Baridi DH57, 38 × 38 × 47.5 cm"),
-                           pro4=dict(w=19.5, d=24.3, h=27.0, c=370.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
+                           # 29 Dec 2026, the client: "some larger mini fridge options": the next two sizes up that still go under the desk
+                           # (71 clear): Subcold Eco50 (450 × 450 × 510 mm, 45 L net) and Eco75 (480 × 490 × 627 mm, 74 L net); the 100 L Eco100
+                           # (835 high) is 12 too tall
+                           eco50=dict(w=45.0, d=45.0, h=51.0, src="subcold.com: Subcold Eco50, 450 × 450 × 510 mm, 45 L net"),
+                           eco75=dict(w=48.0, d=49.0, h=62.7, src="subcold.com: Subcold Eco75, 480 × 490 × 627 mm, 74 L net"),
+                           pro4=dict(w=19.5, d=24.3, h=27.0, c=362.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
               src="client's photos (what goes where) + standard sizes (E)")
 
 # bedroom 2 as it is (inputs/photo_bedroom2_25oct.jpg, from its door looking towards the alley side): the block (the closed-off
@@ -429,7 +437,10 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 # the room close the door leaving full height ceiling either side ... It links the same in bedroom 2": not a low dormer ceiling over
 # the bath and toilet but a boxed run across both rooms at the dormer's front edge (its underside beam_y, as the photo from the door),
 # its sides splayed up to the ceiling, the ceiling full height either side. Width E (Measure: bath_vent). 18 Dec: "rectangular and link smoothly to the other side": straight sides, one run through both rooms.
-VENT = dict(w=40.0, src="client's photos (17 Dec 2026) + E (40 wide, 16 deep)")
+# 29 Dec, the client: the box "is also still too far back and isn't large enough, it drops slightly more but width is fine", and "make it
+# more editable so if its wrong again I can fix": shift moves it toward the door (z, cm, from the dormer's front edge), drop is how far its
+# underside hangs below the beam's height (BATH beam_y). Both E until she measures; all three are rows in Measure (bath_vent_*).
+VENT = dict(w=40.0, shift=10.0, drop=5.0, src="client's photos (17 Dec 2026) + E (40 wide); 29 Dec her words: 10 further forward, 5 lower (E)")
 
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in
@@ -444,8 +455,10 @@ WC = dict(pipe_box=dict(x=(445.0, 467.0), z=(-309.0, -286.0)), toilet=dict(x=(39
           # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
           # 18 Dec 2026, the client (N477): "make the lower bathroom sink smaller so the doorframe can be larger to match real life":
           # a slim 40 × 20 cloakroom basin (E), 10 off the door wall, clear of the 71 door's swing
-          basin=dict(z=(-185.0, -145.0), d=20.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=456.0,
-          mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
+          basin=dict(z=(-179.0, -139.0), d=20.0, rim=80.0), tiles=dict(y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=456.0,
+          mirror=dict(w=38.0, y=(134.0, 184.0)),
+          # 29 Dec, the client: "tiles ... in line with the sink exactly not shifted to the left and the sink is closer to the entrance" (photo: the tiles
+          # end where the basin ends): the basin 6 nearer the door (5.7 off its line, clear of the frame and the swing), the tiles and the mirror follow it
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
 # the lower stairs with a grille over it; by the front door the mirror over the bench on the party wall, a shoe rack each side of the
@@ -543,6 +556,9 @@ MASTER_DRESS = dict(curtains=dict(x=((14.0, 40.0), (205.0, 231.0)), pole=(13.0, 
 # window end (the photos of 25 Oct: its glow left of the screens; E: a 12 cm globe on a 9 cm foot) and the bathroom's light bar over the
 # mirror (27 Oct). x, z where it sits, y its light's height up from the floor, col its colour, k how bright, reach (cm) how far it lights.
 BATTENS = dict(x=(100.0, 250.0), z=(-200.0, -90.0))
+# 29 Dec: the upstairs bathroom's ceiling light moved off the room's middle (374.9, -175), over the bath's end rail, to the clear floor beyond the
+# bath (E: 412, 59 from the rail); its other choices are flush or hang clear of the rail and curtain (23_finish.js FIT_BATH)
+LIGHT_AT = {"bathroom": (412.0, -175.0)}
 LAMPS = {"bed3": dict(name="The purple lamp", x=430.0, z=487.0, y=82.0, col="#9a5cff", k=4.0, reach=280.0, src="client's photo (25 Oct) + E"),
          "bathroom": dict(name="The mirror's light bar", x=458.0, z=-128.5, y=162.0, col="#f3f5ff", k=1.6, reach=300.0, src="client's photo (27 Oct)")}
 
@@ -567,6 +583,13 @@ BED2_KEEP = set()      # the client: "you can remove everything from the bedroom
 # the living room ... The whole wall": the hall's side wall in line with the living room's recess by the door (the chimney breast's west
 # face, geometry.BREAST_X[1] = 303.5; the door 12 in from it, as in the living room): the garage 2.91 wide, the hall 1.02, the meter
 # cupboard (the electric box and the gas meter) 40 wide (the plans read 60).
+# N830 (the client, 29 Dec: the garage-side cupboard "is slimmer ... only fits the gas meter just so, probably 40cm deep max"; the other
+# "fits a full size metal bin ... at least 60cm deep"; "looking from inside at the front door it will move to the left since the bin
+# cupboard is now smaller"; "make sure i can adjust both cupboards and door"): the two cupboards and the front door from these numbers
+# (cm; E: the electric box 28 and the gas meter 26 just fit 31, a metal bin and more 60 inside; the porch between 70, its leaf 66 where it was 69.5), all in Measure (porch_*). `across`: how far it comes out across
+# the porch, `len`: its front-to-back size (72.6 at most: the hall's wall), `door`: its door's width; the front door's `door_w` and `door_off`
+# (from the porch's middle, + towards the party wall). Everything round them follows in _porch_fit(), run after her edits.
+PORCH_SET = dict(meter_across=31.0, bin_across=62.0, meter_len=72.6, bin_len=72.6, meter_door=55.6, bin_door=55.6, door_w=66.0, door_off=0.0)
 WALL_HALL = 303.5     # the hall's face of the wall to the garage (M: the living room's breast)
 # the client: "make sure the cupboard in the middle is a meter wide and the door for my master bedroom is only around 40cm from right
 # end of the corridor ... the light switch, should be centre of this gap ... bedroom two has a double so I suspect that it's bigger on
@@ -875,6 +898,31 @@ PROJ_OPTS = dict(screen=dict(x=227.0, z=(261.0, 411.0), top=231.8, w=84.0, drop=
 # (house z up: the viewer mirrors x), its case's top at the ceiling (235 - its 3.2 radius); the hung projector up against its ceiling plate
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
+
+
+def _porch_fit():
+    """N830: the porch's cupboards, their doors and the front door from PORCH_SET, after the client's numbers: the cupboards' walls move, the
+    porch's opening is what is left between them, the front door sits in it. Stopped (not drawn) where parts would collide: a cupboard
+    no longer than the hall's wall allows, the porch at least 50 across, the leaf 7 narrower than the porch, a door inside its cupboard."""
+    P, W = PORCH_SET, INSIDE["w"]; front = INSIDE["back"] + INSIDE["d"]; x0 = WALL_HALL
+    P["meter_across"] = max(20.0, min(P["meter_across"], W - x0 - 50.0 - 40.0))
+    P["bin_across"] = max(30.0, min(P["bin_across"], W - x0 - 50.0 - P["meter_across"]))
+    e_x1, w_x0 = x0 + P["meter_across"], W - P["bin_across"]
+    FIT["ground"]["front_store_e"] = dict(x0=x0, x1=round(e_x1, 1), z0=round(front - min(P["meter_len"], 72.6), 1))
+    FIT["ground"]["front_store_w"] = dict(x0=round(w_x0, 1), z0=round(front - min(P["bin_len"], 72.6), 1))
+    FIT["ground"]["porch"] = dict(x0=round(e_x1, 1), x1=round(w_x0, 1))
+    FIT_DOOR_LINE["store_e"], FIT_DOOR_LINE["store_w"] = round(e_x1, 1), round(w_x0, 1)
+    for did, ln, dw in (("store_e", P["meter_len"], P["meter_door"]), ("store_w", P["bin_len"], P["bin_door"])):
+        z0 = front - min(ln, 72.6); b = front - 10.7; a = max(z0 + 3.0, b - dw)
+        if a < b - 20 and (did == "store_w" and ln >= 72.6 and dw >= 55.6):
+            continue                                 # the plans' own door (433.1 to 488.7): left as it was
+        FIT_DOORS[did] = (round(a, 1), round(b, 1))
+    porch = w_x0 - e_x1; leaf = min(P["door_w"], porch - 7.0); mid = (e_x1 + w_x0) / 2 + max(-(porch - 7.0 - leaf) / 2, min(P["door_off"], (porch - 7.0 - leaf) / 2))
+    FIT_DOORS["hall_porch"] = (round(mid - leaf / 2, 1), round(mid + leaf / 2, 1))
+    next(o for o in OPENINGS if o["id"] == "front_door")["x"] = (round(e_x1, 1), round(w_x0, 1))
+
+
+_porch_fit()
 
 # the client (two photos down the hatch and a picture over the model): "secret room seems to be square not rectangle and has something
 # blocking towards the front. it roughly has this shape with a wall in the middle behind the kitchen and a drain shown by the yellow circle.

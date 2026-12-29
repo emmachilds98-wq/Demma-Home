@@ -14,7 +14,7 @@ function livShade() {
     gr.addColorStop(0, "rgba(0,0,0,0.34)"); gr.addColorStop(0.35, "rgba(0,0,0,0.12)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.clearRect(0, 0, w, h); g.fillStyle = gr; g.fillRect(0, 0, w, h); }, false);
   tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
   const mat = () => reg(new THREE.MeshBasicMaterial({ color: "#000000", map: tex, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, forceSinglePass: true,
-    polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -10 }));
+    polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -24 }));
   const E = R.HOUSE3.living.edges.map(([ax, az, bx, bz, nx, nz]) => [[ax, az], [bx, bz], [nx, nz]]);   // each wall's foot from the house file
   const band = (pos, uv, [a, b, n], y, w) => {
     const P = [a, b, [b[0] + n[0] * w, b[1] + n[1] * w], [a[0] + n[0] * w, a[1] + n[1] * w]].map(([x, z]) => v3(x, y, z)), U = [[0, 1], [1, 1], [1, 0], [0, 0]];
@@ -87,6 +87,11 @@ function buildShell() {
   /* N307 (Emma: "when standing in the hallway entrance looking in the living room ... it glitches the ceiling"): the first floor's walls
      and the stairwell's paint stand on its plane from above (seen from the hall, the house drawn too): it wins */
   Object.assign(ceilMat, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+  /* N781: white under warm lamps, as the house's ceilings (20_1 finPatch; Emma: "the lighting keeps making ceilings appear yellow") */
+  ceilMat.customProgramCacheKey = () => "livceil";
+  ceilMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 lw = vec3(0.2126, 0.7152, 0.0722);
+    float ld = max(dot(diffuseColor.rgb, lw), 1e-4); outgoingLight = mix(outgoingLight, diffuseColor.rgb * (dot(outgoingLight, lw) / ld + CEIL_LIFT), 0.9); }
+  #include <opaque_fragment>`.replace("CEIL_LIFT", CEIL_LIFT.toFixed(3))); };
   paintMats.set("ceilglow", reg(ceilMat));
   for (const [xa, xb, za, zb] of LS.ceiling) {   // N47: its pieces one draw
     const q = v3((xa + xb) / 2, C, (za + zb) / 2);
@@ -159,6 +164,8 @@ function buildShell() {
       flat(BG.pad.x0, xb, z0, zd, y0 + 1, texd("concrete", "#9b958a", xb - BG.pad.x0, BG.pad.d));  // the pad by the back door
       flat(xp, xb, zd, zl, y0 + 1, texd("concrete", "#9b958a", BG.path, BG.lawn_end));           // the path down the left (looking out)
       for (const [xa, xc, za] of [[xe, xp, zd], [xb, x1, z0], [x0, xl, z0]]) flat(xa, xc, za, zl, y0 + 0.5, at(PT, xc - xa, za - zl));   // the beds
+      if (BG.store_d) { const sx = BG.store_x0, sh = BG.store_h, sd = BG.store_d, wd = mat("#7b5d3e");   // N867: her garden storage box (soil, BBQ things), against the wall to the west fence
+        box(sx, x1 - 1, y0, y0 + sh - 3, z0 + 30, z0 - sd, wd); box(sx - 1.5, x1 - 1, y0 + sh - 3, y0 + sh, z0 + 31, z0 - sd - 1.5, mat("#6a4e32")); }   // the box and its lid
       const zt = z1; flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, to our far fence
       { /* N673: the east fence with its gate in the 1 m gap by the house: the boards and the gate (a panel, two rails) are one mesh, one draw. The
            gate's boards take the fence's picture squeezed to its width (u), the rails stand 3 proud on the garden side */
@@ -342,7 +349,7 @@ function buildStairs() {
       if (inn(p) !== inn(q)) o.push([zc, p[1] + (q[1] - p[1]) * (zc - p[0]) / (q[0] - p[0])]); });
     return o; };
   solid(cut(strP, R.ALC_D, true), sx0 - 2.2, sx0 - 0.2, str);
-  solid(cut(strP, R.ALC_D, false), sx0 - 1.8, sx0 - 0.2, str);
+  solid(cut(strP, R.ALC_D, false), sx0 - 0.6, sx0 - 0.2, str);   // N753: only its face by the stairs (0.4 behind the hall's wall, its hidden edge dotted through it)
   mergeStatic(g);   // N47: the treads and the landing's boards one draw (they were 13)
 }
 function placeChairs() { placeOptC(); }   // the flip-top's chair cupboard, hooks and seat are in git history

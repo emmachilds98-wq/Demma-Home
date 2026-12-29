@@ -339,6 +339,8 @@ function buildHouse() {
         const covers = bedCovers(P.boxes); for (const [mk, q] of covers.geos) ad(mk, q);
         for (const [mk, list] of Object.entries(P.boxes)) for (const q of list) if (!covers.skip.has(q)) ad(mk, houseBox(mk, ...q));
         for (const Q of P.prisms || []) ad(Q.m, prismGeo(Q));
+        for (const L of P.lathes || []) if (L.g) {   // a moulded cloth on a part (the shower curtain)
+          const g = loftGeo(L), c = v3(L.c[0], L.c[1], L.c[2]); g.translate(c.x, c.y, c.z); ad(L.m, g); }
         for (const [mk, geos] of Object.entries(pm)) put(g, geos, mat3(mk), true);
         if (into === cur && !bb.isEmpty()) { const V = roomOf({ boundingBox: bb }); if (V) g.userData.room = V[0]; }   // the room that holds it whole (09 roomCull)
         const kids = Object.values(P.parts || {}).map(Q => Object.assign(partG(Q, g, pv), { angle: Q.angle, axis: Q.axis }));
