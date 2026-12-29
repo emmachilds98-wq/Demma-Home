@@ -238,3 +238,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.19** (29 Dec 2026): the menus: Walls holds surfaces only, Floor names her floor, the cat cupboard keeps its tab
 - **V7.20** (29 Dec 2026): Bathroom: the ceiling box moved off the slope's top, the light over the bath where you circled
 - **V7.21** (29 Dec 2026): Handover for the next team
+- **V7.22** (29 Dec 2026): Bedroom 1's curtains close with no gaps; blinds sit inside the window
