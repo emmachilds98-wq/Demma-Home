@@ -448,8 +448,8 @@ function applyLight() {
   const outside = HOUSEV(S.view);                                                    // the built house in daylight
   /* N294 (Emma, 26 Nov: "light and walls change as I walk in"): the living room stood in with the house drawn round it takes the house
      rooms' fill, so a room looks the same through a doorway as from inside it */
-  const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv;
-  skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
+  const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv || !outside && !!R.HOUSE3;   // N781: the living room's views, one fill
+  skyFill.intensity = outside || inAny ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
   const inK = !!ROOMV();                                                                // in a room of the house, light off its pale floor and walls,
   const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");
   if (inAny && !day) { skyFill.color.set(DUSK.fill); skyFill.groundColor.set(DUSK.fill); }

@@ -100,7 +100,7 @@ function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asle
 addEventListener("visibilitychange", wake); addEventListener("focus", wake);
 function busy(now) {   // something still due: keep asking for frames
   const shut = glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween);
-  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left) return true;
+  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left || !shut && ssDue(now)) return true;
   if (walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) return true;
   if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade) return true;
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
@@ -160,11 +160,11 @@ function tick(now) {
   if (GS.need > 0 && !(probe > 0) && now - (frame.drawn || 0) < (Q.slow ? Q.T.slowGap : Q.T.gap)) return;   // N296: a slow computer at most about 33 a second (it ran flat out, fans loud)   // N296: at most about 72 pictures a second on a fast screen (144 Hz drew 144, the card flat out)
   if (GS.need > 0) {
     mirrorWalk(gap);   // N690
-    frame.drawn = now;
+    frame.drawn = LOOP.drawnT = now; SS.n = 0;
     const t = probe > 0 && !Q.low ? performance.now() : 0;
     const f0 = performance.now(); syncRig(); declutter(); const shq = shStag(active || walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size > 0)); try { draw(); } finally { shStagEnd(shq); } if (!START_MS.firstAt) { START_MS.firstAt = Math.round(performance.now()); START_MS.firstMs = Math.round(performance.now() - f0); dispatchEvent(new Event("r3d-first")); } FT.calls = gl.info.render.calls; FT.tris = gl.info.render.triangles; GS.need--; placeStickers(); FT[FT.n++ % 60] = performance.now() - f0;   // N13: r3d-first, the first picture (the landing's first screen goes)
     if (t) { const c = gl.getContext(); c.readPixels(0, 0, 1, 1, c.RGBA, c.UNSIGNED_BYTE, PX); probeT.push(performance.now() - t); probe--; if (!probe) autoQuality(); }
-  }
+  } else if (!active && !SH && !GS.tween && !probe && ssDue(now)) ssStep();   // N753: a still picture's edges smoothed
 }
 /* N240: the walk by the time passed, to a quarter second, in steps of a 20th (at 140 cm a second × the frame's time held to 0.1 s, a
    frame rate under ten walked slower than you meant; each step collides on its own, so a long frame never goes through a wall) */
@@ -207,7 +207,7 @@ function perfInfo() {   // the counts to watch each round (R3D.perf())
   return { calls: FT.calls, triangles: FT.tris, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length,
     lights: ls.length, shadows: ls.filter(l => l.castShadow).length, quality: S.quality, ratio: gl.getPixelRatio(), frameMs: med(FT),
     warm: PRE.queue.length, errors: errsNow().length, errorsKept: store.get("r3d-errors", []).length, caught: CAUGHT.n, caughtAt: CAUGHT.at.join(" "), gpu: GPU.slice(0, 80), bigGpu: BIG_GPU, ao: aoLive(), goodPhone: GOOD_PHONE, slow: Q.slow, tier: Q.tier + (Q.asked ? " (asked)" : Q.kept ? " (measured)" : ""),   // which graphics card, and whether it starts in HD
-    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
+    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), smooth: SS.n, view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
 }
 if (/[?&]perf\b/.test(location.search)) {   // ?perf shows the counts in a corner   // N50: in fewer words; Measure's Send carries them too
   const box = document.createElement("div"); box.className = "r3d-perf";

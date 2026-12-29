@@ -569,7 +569,7 @@ function finAt(hit) {   // a tap on a wall or a ceiling of the house: its room a
   if (FIN.kind[hk] === 2 && finSetup()) {   // N5d: a bed's duvet or pillows: the room's bedding
     const p = hit.point, fl = p.y / M < 0 ? 0 : p.y / M < 260 ? 1 : 2, ri = FIN.map.image.data[(fl * FIN.H + Math.max(0, Math.min(FIN.H - 1, Math.floor((p.z / M + 309) / 2)))) * FIN.W + Math.max(0, Math.min(FIN.W - 1, Math.floor(-p.x / M / 2)))];
     return ri ? { room: FIN.rooms[ri - 1], slot: 20 } : null; }
-  if (!(hk in FIN.kind) || !finSetup() || !hit.face) return null;
+  if (!(hk in FIN.kind) || FIN.kind[hk] > 3 || !finSetup() || !hit.face) return null;
   const p = hit.point, n = hit.face.normal, xc = -p.x / M, zc = p.z / M, yc = p.y / M, ceil = FIN.kind[hk] === 1, wood = FIN.kind[hk] === 3;
   let ri;
   { const o = ceil ? 0 : 3, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
