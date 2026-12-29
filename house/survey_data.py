@@ -350,6 +350,18 @@ CAT_HEAT = dict(socket=dict(y=175.0, z=30.0), pad=(42.0, 38.0), shelf_y=60.0, sh
 # vent's lobby kept clear, shelves 38 apart up the far wall to a lookout, a bed, a sisal board on the screen). E: made to fit
 CAT_SHARE = dict(screen_x=259.0, shelves=((40.0, 194.0, 226.0, 25.0), (78.0, 226.0, 257.0, 25.0), (116.0, 194.0, 226.0, 35.0), (154.0, 222.0, 257.0, 35.0)),
                  src="client (28 Dec 2026: improve the cat cupboard) + CatsPlay shelf spacing (CAT_HOME) + E (made to fit)")
+# N810 (the client, 29 Dec 2026: "Litter trays can be built anywhere in the house ... larder or in my downstairs bathroom one and one in the
+# hallway entrance"; two cats). Guidance read 29 Dec 2026: International Cat Care "Choosing a litter tray" and Battersea "Cat litter trays"
+# (a tray 1.5 times the cat's length, quiet, away from food, water and busy spots, one a cat plus one), Cats Protection "To pee or not to
+# pee" (jumbo 49 x 38 the least; not by external doors or thoroughfares), the Catit Jumbo listing (zooplus: 54 x 49 x 46.5, a way in
+# 21 to 24 wide and 26 high, a carbon filter). The tray here 60 x 42 (E, a jumbo open tray). The WC is left out: 34 beside the toilet,
+# the door's swing and the basin take the rest. Larder: a drawer in the void under the stairs, its front flush with the stair wall (the
+# way in keeps its 60), shelves past it. Hall: the bench 48 deep (was 35), its height kept (45, 42 inside); the way in at the end away
+# from the front door. Sizes E: made to fit
+LITTER = dict(tray=(60.0, 42.0, 14.0), hole=(23.0, 26.0),
+              larder=dict(z=(115.0, 187.0), d=78.0, shelves=(190.0, 261.0)),
+              hall=dict(x=(419.0, 467.0), z=(268.0, 368.0), h=45.0, split=332.0),
+              src="client (29 Dec 2026: litter trays built in) + International Cat Care, Battersea, Cats Protection guidance and the Catit Jumbo listing (read 29 Dec 2026) + E (made to fit)")
 CHALK_DOORS = []   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF; N651: the boiler cupboard's too
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set

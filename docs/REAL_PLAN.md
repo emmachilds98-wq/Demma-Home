@@ -812,3 +812,9 @@ guessed, with a Measure row); `tools/perf_budget.json` is never raised.
 | N825 | **HD surfaces, the weakest first**: list the five worst-looking surfaces from standing height (her rooms: kitchen, WC, hall, landing, bedrooms), give each a better photo texture or normal detail within the photo budget (9.2 MB). Done: before and after pictures in project files, `sizes` check green | `house/textures/`, `03_materials.js`, `20_1_house_materials.js` | after N824 | Open |
 | N826 | **Every row above looked at once** from standing height, PC and phone, before shipping each (one look, not a round) | project files | each row | Open |
 
+## 102. Built-in litter trays (29 Dec 2026)
+Emma, 29 Dec 2026: "Litter trays can be built anywhere in the house ... my first thought is larder or in my downstairs bathroom one and one in the hallway entrance"; two cats, a big open grey tray today. Guidance (read 29 Dec 2026): International Cat Care and Battersea (a tray 1.5 times the cat's length, quiet, away from food, water and busy spots; one a cat plus one), Cats Protection (jumbo 49 × 38 the least; not by external doors), Catit Jumbo listing (54 × 49 × 46.5, a way in 21 to 24 wide, 26 high, a carbon filter). Options only, off by default.
+
+| Row | What | Where | Sources | State |
+|---|---|---|---|---|
+| N810 | **Built-in litter trays, larder and hall.** Larder: a litter drawer under the stairs (a 60 × 42 tray on runners, a cat hole in its front, a vent grille), the shelves past it. Hall: the bench made 48 deep with a litter end (lift-up oak lid) or a litter drawer (pull out to scoop). The WC: not built (34 cm beside the toilet, the door's swing and the basin take the rest) | `survey_data.LITTER`, `model.litter_options`, `22_kitopts.js` slots 196, 148 | above | Open |

@@ -2223,6 +2223,29 @@ def kitchen_stores(o):
     for h in (130.0, 168.0):
         o.box("oak", fx, Y(h), rz0 + 1.8, xe, Y(h + 1.8), rz1 - 1.8)
         o.box("storebox", fx + 3, Y(h + 1.8), rz0 + 3, xe - 3, Y(h + 26), rz1 - 3)
+    # N810: a litter drawer in the void under the stairs (22_kitopts.js slot 196), in place of the stair wall's designs (it hides them): a
+    # birch front flush with the wall, the cat's way in at its back end (away from the door), a vent grille over it, the tray on
+    # full-extension runners (pull it out to scoop); the larder's shelves past it. survey_data.LITTER
+    Lt = D.LITTER; Ll = Lt["larder"]; tw, td, th = Lt["tray"]; hw_, hh_ = Lt["hole"]; lz0, lz1 = Ll["z"]
+    o.item("kopt.larder.litter", "A litter drawer under the stairs", "lower_store", src=Lt["src"], measure=False)
+    lh = soff(lz0) - U["clear"]                                      # under the slope at its low end
+    hz1 = lz1 - 6; hz0 = hz1 - hw_                                   # the way in
+    fa, fb = xe - 1.4, xe
+    o.box("birch", fa, Y(1.0), lz0 + 0.2, fb, Y(lh), hz0)            # the front, round the way in
+    o.box("birch", fa, Y(1.0), hz1, fb, Y(lh), lz1 - 0.2)
+    o.box("birch", fa, Y(4.0 + hh_), hz0, fb, Y(lh), hz1)
+    o.box("birch", fa, Y(1.0), hz0, fb, Y(4.0), hz1)
+    o.tube("birch", "x", fa, fb, (hz0 + hz1) / 2, Y(4.0 + hh_), hw_ / 2 - 0.1, 14)   # its round top
+    for zz in (hz0 - 1.2, hz1):                                      # an oak lining round the way in
+        o.box("oak", fa - 0.4, Y(4.0), zz, fb + 2.0, Y(4.0 + hh_), zz + 1.2)
+    o.box("black", fb + 2.0, Y(1.0), hz0, fb + 2.4, Y(4.0 + hh_ + hw_ / 2), hz1)        # the dark inside, seen through it
+    o.box("pnt_grey", fb + 4, Y(2.0), lz0 + 4, fb + 4 + tw, Y(2.0 + th), lz0 + 4 + td)   # the tray and its litter
+    o.box("pnt_beige", fb + 6, Y(2.0 + th - 6), lz0 + 6, fb + 2 + tw, Y(2.0 + th - 5), lz0 + 2 + td)
+    for k in range(5):                                               # the vent grille, a carbon filter behind it
+        o.box("steel", fa - 0.3, Y(lh - 14 + k * 2.2), lz0 + 8, fa, Y(lh - 13 + k * 2.2), lz0 + 40)
+    o.box("black", fa - 1.2, Y(lh - 20), lz0 + 46, fa, Y(lh - 17), lz0 + 60)            # the finger pull
+    o.box("gap", xe - 0.3, Y(0), lz0 - 0.4, xe, Y(1.0), lz1 + 0.4)
+    pantry(*Ll["shelves"], crates=False)
     # N663: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190), laid out as survey_data.CAT_HOME:
     # x from the far wall (X), z from the north wall (Zn). The north wall has the vent (x 258 to 284, a framed arch in this design)
     Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]
@@ -2793,6 +2816,60 @@ def lowland_options(o):
     _shelf_x(o, xw, -1, y + sh["y"], za + 4, zb - 4, sh["d"], sh["t"])
     o.box("cloth6", xw - 12, y + g_["y"] - 40, za + 10, xw - 4, y + g_["y"] - 1, za + 30)           # a tote bag on a peg
     o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
+
+
+def litter_hall(o):
+    """N810: the hall's shoe bench as a litter bench (22_kitopts.js slot 148, it hides hall.bench), 48 deep, its height kept: the
+    tray's end away from the front door, the shoes' end by it. lid: white sides and an oak lid that lifts; drawer: an oak drawer front
+    that pulls out to scoop, the way in on the end. Both: a vent grille, a carbon filter, a wipe-clean lining (survey_data.LITTER)."""
+    Lt, y = D.LITTER, FLOOR_Y["ground"]; H = Lt["hall"]
+    bx0, bx1 = H["x"]; bz0, bz1 = H["z"]; h, zs = H["h"], H["split"]
+    tw, td, th = Lt["tray"]; hw_, hh_ = Lt["hole"]
+    def body(front):
+        o.box(front, bx0 + 1, y, bz0, bx1, y + 4, bz1)                                     # the plinth
+        for z_ in (bz0, zs - 1, bz1 - 2):                                                  # the sides and the middle
+            o.box(front, bx0 + 1, y + 4, z_, bx1, y + h - 3, z_ + 2)
+        o.box(front, bx0 + 1, y + 4, bz0 + 2, bx1, y + 6, zs - 1)                          # the tray end's floor
+        o.box("pnt_grey", bx0 + 5, y + 6, bz0 + 3, bx0 + 5 + td, y + 6 + th, bz0 + 3 + tw)  # the tray and its litter
+        o.box("pnt_beige", bx0 + 7, y + th, bz0 + 5, bx0 + 3 + td, y + th + 1, bz0 + 1 + tw)
+        o.box("skirting", bx0 + 1, y + 20, zs + 1, bx1, y + 22, bz1 - 2)                   # the shoes' end: a shelf, a basket
+        o.box("rattan", bx0 + 3, y + 22, zs + 3, bx1 - 3, y + 40, bz1 - 4)
+        for k, sm in enumerate(("shoe_white", "shoe_black")):
+            o.lathe(sm, (bx0 + bx1) / 2, y + 4, zs + 10 + k * 16, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
+        o.rbar("check", "z", zs + 2, bz1 - 1, bx0 + 1, y + h, bx1 - 1, y + h + 5, 2.0)      # the cushion on the shoes' end
+        for k in range(4):                                                                 # the vent grille high on the back of the tray end
+            o.box("steel", bx0 + 0.7, y + h - 12 + k * 2.2, zs - 26, bx0 + 1.0, y + h - 11 + k * 2.2, zs - 6)
+    def hole_x(za):                                                                        # the way in on the front (x = bx0), from za along z
+        o.box("black", bx0 + 1.2, y + 4, za, bx0 + 1.6, y + 4 + hh_ + hw_ / 2, za + hw_)
+        for zz in (za - 1.2, za + hw_):
+            o.box("oak", bx0 + 0.4, y + 4, zz, bx0 + 2.4, y + 4 + hh_, zz + 1.2)
+    # lid: white, the front panel round the way in at the far end, an oak lid over the tray (its hinge strip at the wall), oak top on
+    o.item("kopt.hall.litter.lid", "A shoe bench with a litter end", "hall", src=Lt["src"], measure=False)
+    body("skirting")
+    za = bz0 + 6
+    o.box("skirting", bx0, y + 4, bz0 + 2, bx0 + 1.2, y + h - 3, za)
+    o.box("skirting", bx0, y + 4, za + hw_, bx0 + 1.2, y + h - 3, zs - 1)
+    o.box("skirting", bx0, y + 4 + hh_ + hw_ / 2, za, bx0 + 1.2, y + h - 3, za + hw_)
+    o.tube("skirting", "x", bx0, bx0 + 1.2, za + hw_ / 2, y + 4 + hh_, hw_ / 2 - 0.1, 14)
+    hole_x(za)
+    o.rbar("oak", "z", bz0, zs - 0.3, bx0, y + h - 3, bx1, y + h, 0.8)                     # the lid
+    o.rbar("oak", "z", zs + 0.3, bz1, bx0, y + h - 3, bx1, y + h, 0.8)                     # the fixed top over the shoes
+    o.box("black", bx1 - 4, y + h, bz0 + 6, bx1 - 1, y + h + 0.4, zs - 6)                  # its hinge
+    o.box("black", bx0 - 0.6, y + h - 6, bz0 + 30, bx0, y + h - 4, bz0 + 44)               # a finger lift
+    # drawer: an oak drawer front over the tray end, a long handle; the way in on the end facing the hall's corridor
+    o.item("kopt.hall.litter.drawer", "A shoe bench with a litter drawer", "hall", src=Lt["src"], measure=False)
+    body("skirting")
+    o.box("oak", bx0, y + 5, bz0 + 2.3, bx0 + 1.8, y + h - 3.3, zs - 1.3)                  # the drawer's front
+    o.box("black", bx0 - 2.4, y + h - 10, bz0 + 12, bx0, y + h - 8.6, zs - 12)             # its bar handle
+    xa = bx0 + 8; za_ = bz0
+    o.box("skirting", xa - 6, y + 4, za_ - 0.4, xa, y + h - 3, za_)                        # the end's skin round the way in
+    o.box("skirting", xa + hw_, y + 4, za_ - 0.4, bx1, y + h - 3, za_)
+    o.box("skirting", xa, y + 4 + hh_ + hw_ / 2, za_ - 0.4, xa + hw_, y + h - 3, za_)
+    o.tube("skirting", "z", za_ - 0.4, za_, xa + hw_ / 2, y + 4 + hh_, hw_ / 2 - 0.1, 14)
+    o.box("black", xa, y + 4, za_ + 1.2, xa + hw_, y + 4 + hh_ + hw_ / 2, za_ + 1.6)
+    for xx in (xa - 1.2, xa + hw_):
+        o.box("oak", xx, y + 4, za_ - 1.6, xx + 1.2, y + 4 + hh_, za_ + 2)
+    o.rbar("oak", "z", bz0, bz1, bx0, y + h - 3, bx1, y + h, 0.8)                         # one oak top
 
 
 def keyboard(o, base, key, x0, x1, z0, z1, y):
@@ -5136,7 +5213,7 @@ def build():
         if floor == "lower":
             steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_door_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o), lambda: lowland_options(o)]
         if floor == "ground":
-            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
+            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: litter_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
