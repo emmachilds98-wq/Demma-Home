@@ -2975,7 +2975,7 @@ def bed2(o):
     # the desk only (the client keeps the desk, the bed, the drawers and the red shelving)
     o.item("bed2.blind", "The blind", "bed2", kind="decor", src="client's photo", measure=False)
     op = next(p for p in D.OPENINGS if p["id"] == "bed2_window")   # the blind: a part now (N832), rolled up to start; its case on the dormer face
-    roller_in_recess(o, "bed2_blind", op, y, zi, zi - 6.5, zi - 4.0, "Bedroom 2's blind")   # N941: in the 7 deep reveal, under the head, as bedroom 3's
+    roller_in_recess(o, "bed2_blind", op, y, zi, zi + 0.3, zi + 2.5, "Bedroom 2's blind")   # N941: in the opening under its head, as bedroom 3's (the dormer's frame sits 1 behind its face: no deeper reveal)
     o.item("bed2.shelving", "The red shelving", "bed2", src="E (77 × 147 × 39)", data=("BED2", "shelving"), axis="z")
     if "shelving" in D.BED2_KEEP:
         s = B["shelving"]; x0, x1, z0, z1, h, T = s["x"][0], s["x"][1], s["z"][0], s["z"][1], s["h"], 3.8   # 2 × 4 cubes, open to the room

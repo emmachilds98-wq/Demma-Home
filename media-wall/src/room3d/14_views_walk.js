@@ -233,14 +233,17 @@ function walkRoom(x, feet, z) {             // walked into another room with its
   const LB = LIV().box;
   if (x > LB[0] && x < LB[1] && z > LB[2] && z < LB[3] + 2 && feet < 120 && feet > -60) {   // in the living room (not the kitchen under it)
     if (S.view !== "livstand" && z < LB[3] - 12) enterRoom("livstand"); return; }   // well past the door's line (to the hall's box, 45: no flicker in the doorway)
-  const rooms = R.HOUSE3.rooms || {};
-  for (const [id, r] of Object.entries(rooms)) {
-    if (x < r[0] || x > r[1] || z < r[2] || z > r[3] || Math.abs(feet - r[4]) > 130) continue;
-    if (id !== GS.hereRoom) { GS.hereRoom = id; brandPlace(); }
-    const v = ROOM_VIEW[id] || WALK_VIEW[id]; if (v && v !== S.view && VIEWS[v] && VIEWS[v].box) enterRoom(v);
-    return;
-  }
-  if (S.view !== OUTSIDE_V && outHere(x, feet, z)) { GS.hereRoom = null; enterRoom(OUTSIDE_V); }   // N310: out of the front or back door
+  const id = roomIn(x, z, r => Math.abs(feet - r[4]) <= 130);
+  if (!id) { if (S.view !== OUTSIDE_V && outHere(x, feet, z)) { GS.hereRoom = null; enterRoom(OUTSIDE_V); } return; }   // N310: out of the front or back door
+  if (id !== GS.hereRoom) { GS.hereRoom = id; brandPlace(); }
+  const v = ROOM_VIEW[id] || WALK_VIEW[id]; if (v && v !== S.view && VIEWS[v] && VIEWS[v].box) enterRoom(v);
+}
+function roomIn(x, z, ok) {   // N908: the smallest room round a point: the cat cupboard is in the kitchen's box, and turning in it said "kitchen"
+  let best = null, ba = Infinity;
+  for (const [id, r] of Object.entries(R.HOUSE3.rooms || {})) {
+    if (x < r[0] || x > r[1] || z < r[2] || z > r[3] || !ok(r, id)) continue;
+    const a = (r[1] - r[0]) * (r[3] - r[2]); if (a < ba) { best = id; ba = a; } }
+  return best;
 }
 function enterRoom(name, warm) {   // warm, the warm-up's visit there and back: no card shut, nothing resized, saved or shown
   if (!warm && GS.actId && typeof closeAct === "function") actLeave();
@@ -424,12 +427,8 @@ function standRoomAt(x, y, z) {             // [the room, its floor's level] at 
   if (!R.HOUSE3) return null;
   const LB = LIV().box;
   if (x > LB[0] && x < LB[1] && z > LB[2] && z < LB[3] && y > -30 && y < 245) return ["living", 0];
-  let best = null;
-  for (const [id, r] of Object.entries(R.HOUSE3.rooms || {})) {
-    if (x < r[0] || x > r[1] || z < r[2] || z > r[3] || y < r[4] - 30 || y > r[4] + 245) continue;
-    if (!best || ((ROOM_VIEW[id] || WALK_VIEW[id]) && !(ROOM_VIEW[best[0]] || WALK_VIEW[best[0]]))) best = [id, r[4]];
-  }
-  return best && (ROOM_VIEW[best[0]] || WALK_VIEW[best[0]]) ? best : null;
+  const id = roomIn(x, z, (r, k) => y >= r[4] - 30 && y <= r[4] + 245 && (ROOM_VIEW[k] || WALK_VIEW[k]));   // N908: the smallest
+  return id ? [id, R.HOUSE3.rooms[id][4]] : null;
 }
 function spotAt(e) {                        // where a double-click or the figure would stand you: {x, z, fy, id}, or null
   if (!R.HOUSE3) return null;
