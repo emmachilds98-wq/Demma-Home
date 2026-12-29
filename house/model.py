@@ -2339,8 +2339,11 @@ def office(o):
         o.box("black", W - 18, yb, m["z"][0], W - 17, yb + m["h"], m["z"][1])                 # a slim bezel, the back's housing rounded
         o.box("monitor_back", W - 17, yb + 3, m["z"][0] + 4, W - 13.5, yb + m["h"] - 3, m["z"][1] - 4)
         o.box("screen", W - 18.3, yb + 0.8, m["z"][0] + 0.8, W - 18, yb + m["h"] - 0.8, m["z"][1] - 0.8)
-    keyboard(o, "pink", "key_pink", d["x"][0] + 6, d["x"][0] + 19, zc - 18, zc + 18, y0 + d["h"])             # its pink keyboard
-    o.item("office.dual", "The side-by-side setup", "bed3", src="E (24-inch)", data=("OFFICE", "dual"), axis="z", on="office.desk")
+    o.item("office.keyboard", "Keyboard 1 (pink)", "bed3", src="E (full-size keyboard)", measure=False, axis="z", on="office.desk")   # its own piece, apart from the mouse (the client, 29 Dec)
+    keyboard(o, "pink", "key_pink", d["x"][0] + 6, d["x"][0] + 19, zc - 18, zc + 18, y0 + d["h"])
+    o.item("office.mouse", "Mouse 1", "bed3", src="E (a standard mouse)", measure=False, axis="z", on="office.desk")
+    mouse(o, d["x"][0] + 11, zc + 27, y0 + d["h"])
+    o.item("office.dual", "The side-by-side setup", "bed3", src="E (two 27-inch)", data=("OFFICE", "dual"), axis="z", on="office.desk")
     du = O["dual"]; zm = (du["z"][0] + du["z"][1]) / 2                # the second setup, side by side, by the window
     o.box("black", W - 22, y0 + d["h"], zm - 12, W - 6, y0 + d["h"] + 1.5, zm + 12)                          # the stand's foot
     o.box("black", W - 15, y0 + d["h"], zm - 2, W - 11, y0 + du["y0"] + du["h"] / 2, zm + 2)
@@ -2348,8 +2351,10 @@ def office(o):
         o.box("black", W - 21, y0 + du["y0"], za, W - 20, y0 + du["y0"] + du["h"], zb)
         o.box("monitor_back", W - 20, y0 + du["y0"] + 3, za + 3, W - 17, y0 + du["y0"] + du["h"] - 3, zb - 3)
         o.box("screen", W - 21.3, y0 + du["y0"] + 0.8, za + 0.8, W - 21, y0 + du["y0"] + du["h"] - 0.8, zb - 0.8)
-    keyboard(o, "black", "key_dark", d["x"][0] + 6, d["x"][0] + 20, zm - 22, zm + 22, y0 + d["h"])           # its black keyboard
-    o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zm + 29, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zm + 33)
+    o.item("office.keyboard2", "Keyboard 2 (black)", "bed3", src="E (full-size keyboard)", measure=False, axis="z", on="office.desk")
+    keyboard(o, "black", "key_dark", d["x"][0] + 6, d["x"][0] + 20, zm - 22, zm + 22, y0 + d["h"])
+    o.item("office.mouse2", "Mouse 2", "bed3", src="E (a standard mouse)", measure=False, axis="z", on="office.desk")
+    mouse(o, d["x"][0] + 11, zm + 31, y0 + d["h"])
     o.item("office.mic", "The mic on a boom arm off the shelf", "bed3", kind="decor", src="client (on the shelf over the desk); E (a shelf-clamp boom arm)", measure=False, on="office.shelf")
     mc = O["mic"]; mz = zm + mc["dz"]; xs, ys = W - s["d"], y0 + s["y"]                                    # 17 Dec, the client: the mic on a boom arm
     o.box("black", xs - 3, ys - 4, mz - 3, xs + 4, ys + s["t"] + 2, mz + 3)                               # clamped to the shelf's front edge, hanging
@@ -2398,7 +2403,6 @@ def office(o):
     p2 = O["pc2"]                                                                                             # its glass PC under the desk
     o.box("pc_white", p2["x"][0], y0, p2["z"][0], p2["x"][1], y0 + p2["h"], p2["z"][1])
     o.box("pc_glow", p2["x"][0] - 0.3, y0 + 3, p2["z"][0] + 2, p2["x"][0], y0 + p2["h"] - 3, p2["z"][1] - 2)
-    o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zc + 25, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zc + 29)      # the mouse (V2.17: rounded)
     o.item("office.pc", "Gaming PC 1 (a standard mid-tower)", "bed3", src="Corsair 4000D Airflow (453 × 230 × 466)", data=("OFFICE", "pc"), axis="z")
     pc = O["pc"]
     o.box("pc_white", pc["x"][0], y0, pc["z"][0], pc["x"][1], y0 + pc["h"], pc["z"][1])
@@ -2422,6 +2426,7 @@ def office_fridges(o, O, y0, W, d):
     backs a vent gap off the wall; the small one on the desk between the screens."""
     Fr = O["fridges"]; zc, g = Fr["c"], Fr["gap"]
     for key, name, body, under in (("pro15", "Mini fridge: Subcold Pro 15", "pc_white", True), ("dh57", "Mini fridge: Baridi 25 L", "black", True),
+                                   ("eco50", "Mini fridge: Subcold Eco50 (45 L)", "pc_white", True), ("eco75", "Mini fridge: Subcold Eco75 (74 L)", "pc_white", True),
                                    ("pro4", "Mini fridge: Subcold Pro 4, on the desk", "black", False)):
         f = Fr[key]; yb = y0 if under else y0 + d["h"]
         o.item("kopt.ofridge." + key, name, "bed3", kind="appliance", src=f["src"], data=("OFFICE", "fridges"), axis="z", measure=False)
@@ -2430,6 +2435,12 @@ def office_fridges(o, O, y0, W, d):
         o.box("black", x0 + 3, yb, za + 2, x0 + 6, yb + 1, zb - 2)
         o.box(body, x0, yb + 1, za + 0.3, x0 + 1.5, yb + f["h"] - 0.3, zb - 0.3)                    # its door
         o.box("steel", x0 - 1.2, yb + f["h"] * 0.35, zb - 3.5, x0, yb + f["h"] * 0.75, zb - 2.3)       # the handle at the free edge
+        o.box("gap", x0 - 0.1, yb + 1, za + 0.2, x0, yb + f["h"] - 0.3, za + 0.5)                      # the door's seal line, all round
+        o.box("gap", x0 - 0.1, yb + 1, zb - 0.5, x0, yb + f["h"] - 0.3, zb - 0.2)
+        o.box("gap", x0 - 0.1, yb + f["h"] - 0.6, za + 0.2, x0, yb + f["h"] - 0.3, zb - 0.2)
+        o.box("black", x0 - 0.2, yb + f["h"] * 0.35 - 0.6, zb - 3.7, x0, yb + f["h"] * 0.35, zb - 2.1)   # the handle's two mounts
+        o.box("black", x0 - 0.2, yb + f["h"] * 0.75, zb - 3.7, x0, yb + f["h"] * 0.75 + 0.6, zb - 2.1)
+        o.box("steel_dark", x1 - 3, yb + 1, za + 2, x1, yb + 4, zb - 2)                               # the vent grille at the back
 
 
 def office_options(o):
@@ -2633,9 +2644,23 @@ def lowland_options(o):
     o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
 
 
+def mouse(o, cx, cz, y):
+    """N830: a mouse as itself (E: 11.5 × 6.5 × 3.8, its long way along x): a tapered body, two buttons with a split between them, a scroll
+    wheel and a cable stub, not the one block it was."""
+    o.box("mouse", cx - 5.7, y, cz - 3.0, cx + 5.7, y + 1.4, cz + 3.0)                              # the base, wider at the heel
+    o.box("mouse", cx - 5.4, y + 1.4, cz - 3.2, cx + 1.0, y + 3.4, cz + 3.2)                        # the palm hump
+    o.box("mouse", cx + 1.0, y + 1.4, cz - 2.9, cx + 5.4, y + 2.6, cz + 2.9)                        # the buttons, sloping off
+    o.box("gap", cx + 1.2, y + 2.6, cz - 0.1, cx + 5.4, y + 2.7, cz + 0.1)                          # the split between them
+    o.box("gap", cx + 1.0, y + 2.0, cz - 2.9, cx + 1.1, y + 2.6, cz + 2.9)                          # where the buttons end
+    o.box("black", cx + 1.8, y + 2.6, cz - 0.4, cx + 3.2, y + 3.1, cz + 0.4)                        # the scroll wheel
+    o.box("black", cx + 5.4, y + 0.6, cz - 0.4, cx + 7.4, y + 1.0, cz + 0.4)                        # the cable stub
+
+
 def keyboard(o, base, key, x0, x1, z0, z1, y):
     """V2.17 (REAL_PLAN R4): a keyboard as itself: a low case and its rows of keys (E: 19 mm keys, 5 rows, a wider space bar)."""
-    o.box(base, x0, y, z0, x1, y + 1.6, z1)
+    o.box(base, x0, y, z0, x1, y + 1.0, z1)
+    o.box(base, x0 + 0.4, y + 1.0, z0 + 0.4, x1 - 0.4, y + 1.6, z1 - 0.4)                              # the case steps up to the keys' deck
+    o.box("black", x1 - 1.2, y - 0.0, z0 + 1, x1 - 0.2, y + 0.4, z0 + 4)                              # a back foot at each end
     rows, pitch = 5, (x1 - x0 - 1.6) / 5
     for r in range(rows):
         xa = x0 + 0.8 + r * pitch
@@ -3456,7 +3481,7 @@ def music(o):
         o.box("ring", mx + 3, my + 4, mz + 22, mx + 14, my + 15, mz + 22.4)
         o.box("ring", mx + 6, my + 17, mz + 22, mx + 11, my + 22, mz + 22.4)
     cx_ = (dx0 + dx1) / 2
-    o.box("screen", cx_ - 28, my + 6, dz0 + 4 + SH, cx_ + 28, my + 38, dz0 + 6 + SH)
+    o.box("screen", cx_ - 29.9, my + 6, dz0 + 4 + SH, cx_ + 29.9, my + 39.6, dz0 + 6 + SH)   # 27-inch, 59.8 × 33.6
     ry = dy + dk["riser"]                                          # N450 (the client: "put the monitor ... on a stand"): its stand, a foot and a neck
     o.box("black", cx_ - 11, ry, dz0 + 2 + SH, cx_ + 11, ry + 1, dz0 + 18 + SH)
     o.box("steel_dark", cx_ - 2.5, ry + 1, dz0 + 1.5 + SH, cx_ + 2.5, my + 26, dz0 + 4 + SH)
