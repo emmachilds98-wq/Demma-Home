@@ -90,7 +90,7 @@ function updatePlanBar() {
 /* v40.2, back to a good view whenever you're lost: the whole house, every floor */
 function wholeRoom() {
   if (SH) showStop(true);
-  if (GS.actId) closeAct();
+  if (GS.actId) actLeave();
   if (S.cam === "look") { S.cam = "orbit"; applyCam(false); syncButtons(); }
   if (R.HOUSE) GS.hfloor = "all";
   setView(R.HOUSE ? "house" : "room"); qs("#r3d-home")?.classList.remove("lost");
@@ -286,7 +286,8 @@ root.addEventListener("click", e => {
   if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // a house piece back, from the toast (or its room's floor card)
   if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
-  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
+  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode);
+    if (GS.actId) { actLeave(); if (hmOn()) renderAct(); } return; }   // in it, from above, on its own (v78b: the living room's views)
   if (d.hbed) { liftBed(d.hbed === "up"); return; }
   if (d.hroll) { const [k, w] = d.hroll.split(":"), ks = /^curtain[.]\w+$/.test(k) ? [k + ".l", k + ".r"].filter(q => HPARTS[q]) : [k];   // N833: a room's two panels together
     for (const q of ks) { rollScreen(q, w === "up"); if (/^curtain[.]/.test(q)) S.doors = Object.assign({}, S.doors, { [q]: w === "up" ? 1 : 0 }); }

@@ -18,6 +18,9 @@ Earlier versions: `docs/HISTORY.md`. The version shows faintly by "Home Plan" to
 - **No claude.ai copy** (4 Nov): Measure keeps rows on the device and Send makes a link (`tools/pull_edits.py --link`). The old repo
   `DIY` (rounds 1–82) is read-only.
 
+## Handover: kitchen, larder, cat homes (PR 661, 29 Dec 2026)
+Built: PRs 652 and 649 merged in; larder litter drawer (slot 196) and hall litter benches (slot 148) on their Designs cards (a choice's 7th item lists what it hides); home and dens cat layouts carry the heated pad. Left: before/after pictures (none taken; `R3D.set({aim:{eye,at,fov}})` with `THREE_LOCAL` works for shooting), the pull-out basket pantry and split larder (N821), CI not yet run. Estimates unconfirmed: cat hole 26 x 28, pipe box 8 x 12, bags 36 x 25 x 55, socket 175 up.
+
 ## Build, check, round
 ```bash
 npm ci && python3 -m pip install -r media-wall/requirements.txt   # three.js and esbuild; Playwright 1.63.0 for the browser checks
@@ -52,7 +55,8 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - A cream first screen, then the whole house; a welcome card once a device (Walk in · Look round; the name brings it back).
 - Pills over the 3D: the brand, Plan · Build · Buy; two rows at most under them (views, floors, Whole house, Hide); a floor's rooms.
   A row with more to slide to fades at that end; the chosen floor slides into view (V3.79).
-- The dock: View · Room · Look · Measure, then Edit on a computer or Plan on a phone; the figure drops you in where you let go.
+- **One menu for the whole house (N800–N807, 29 Dec):** Rooms in the dock opens it on the room you're in; a tab a room (the grid button shows all, by floor), then Designs (by part of the room), Walls, Floor, Lights, Changes. A tab takes you there; walking moves it. The old room card and Designs cards are gone: "Designs card `fin:...`" in older lines below means the room's Designs here.
+- The dock: View · Rooms · Look · Measure, then Edit on a computer or Plan on a phone; the figure drops you in where you let go.
 - Easier to use (REAL_PLAN section 71, N491–N501, 18 Dec): planned from a review of V6.06, Emma picked all three batches (A, B, C) in order. Done: N491 (the open dock button has an ink ring; Room lit while its card is up); N492 (one Undo · Redo pill; no gear: Share and Settings and help at the foot of ⋯); N493 (a slow start says "Getting the house ready" after 6 s); N494 (keys 1–5 press the dock; the phone's top pills 44 px). N495 (a computer's panels open bottom right by the dock; the pills stay put); N496 (a computer's cards from the dock open bottom right too); N497 (a phone's sheet goes low after a pick: low · half · full by swiping); N498 (a phone's Designs card shows every spot). N499 (Designs swatches show an icon of the piece); N500 (a room's card says Designs are made to fit, Ideas from the shops); N501 (Plan's room rows already take you there); N502 (a phone's pick really drops the sheet low; a computer's Undo · Redo beside the dock). Section 71 done. One place for changes (N551–N553, section 79): every house room's card opens Designs first, which holds its made-to-fit designs, rug, plant, storage ideas and the shops (set-ups, add a piece, your own); Walls and Floor are surfaces only, Lights its light; rooms without made-to-fit designs have a Designs card too (`fin:<room>:199`). N554: the site check picks the plant from Designs once the card has drawn, and the floor from the floor's own card.
 - On a touch screen the stick, bottom left, walks, moves the map or glides, by view; on a computer it shows only once you walk (N331); a card or panel puts it away. The figure says "Be there" under it; "Building the house…" shows until the first picture; a touch computer's pills are 40 px high.
 - Screen readers (N332): one hidden h1; the 3D's name says where you are; a polite line (`#r3d-where`) says the new place when it changes.

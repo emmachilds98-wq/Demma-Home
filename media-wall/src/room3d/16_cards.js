@@ -20,7 +20,7 @@ function pickItem(e) {
   if (houseG && houseG.visible && under(o, houseG)) { const w = winAt(o, p); if (w) return w; }   // N227: a window, dressed on its own
   if (houseG && houseG.visible && o.material && /^blind/.test(o.material.userData.hk || "")) return "hblinds";   // a blind (or its roller): its card
   if (houseG && houseG.visible && DS() && under(o, houseG)) { const k = housePiece([hit], q => cutAway(q)); if (k && HIT(k)) return "hitem:" + k; }   // a piece: its size
-  if (houseG && houseG.visible && under(o, houseG)) { const fa = finAt(hit); if (fa) return "fin:" + fa.room + ":" + fa.slot; }   // a wall or a ceiling: its colour
+  if (houseG && houseG.visible && under(o, houseG)) { const fa = finAt(hit); if (fa) return fa.dg || "fin:" + fa.room + ":" + fa.slot; }   // a wall or a ceiling: its colour
   if (HPARTS["door.living_door"] && under(o, livLeaf)) return "hdoor:door.living_door";   // the living room's side of its door
   { const ud = (o.material && !Array.isArray(o.material) && o.material.userData) || {};   // N5 (REAL_PLAN R7): the living room's walls, ceiling and skirting: the house's colours card
     if (ud.hk === "stairpaint" || (ud.ratio !== undefined && (under(o, shell) || under(o, fixtures)))) { const ch = ud.hk ? "w:stairs" : ud.ch;
@@ -159,11 +159,21 @@ const upRooms = () => R.HOUSE3 ? [...new Set(["outside", LIVR, ...Object.keys(R.
 function upsCard(room) {
   const L = roomUps(room), s = upSum(L);
   return [`${room === "outside" ? "Outside" : roomName(room)}: changes`, L.length ? upSay(s) + (s.hi ? " · " + upRange(s.lo, s.hi) : "") + (s.shi ? ", spent " + upRange(s.slo, s.shi) : "") : "Nothing changed yet",
-    [btn("All rooms", { upsall: "1" })], null,
-    `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Tap once when bought, again when done">${L.map(u =>
-      `<button type="button" data-updone="${encodeURIComponent(u.k)}" aria-pressed="${u.done || (u.bought && "mixed")}">${u.done ? "✓ " : u.bought ? "£ " : ""}${u.t}${u.hi ? ` · ${upRange(u.lo, u.hi)}` : ""}</button>`).join("")}</div></div>`];
+    [...(roomOuts(room).length ? [btn(`Taken out (${roomOuts(room).length})`, { actopen: "hout:" + room })] : []), btn("The whole list", { upsall: "1" })], null,
+    `<div class="r3d-fin dg-l"><div class="dg-p">${L.map(u => { const go = upCardOf(room, u.k), st = u.done ? "Done" : u.bought ? "Bought" : "Planned", i = u.t.indexOf(": ");
+      return `<div class="dg-row up"><button type="button" class="t"${go ? ` data-actopen="${go}"` : " disabled"}>${i > 0 ? u.t.slice(0, i) : u.t}<small>`
+        + `${[i > 0 ? finCap(u.t.slice(i + 2)) : "", u.hi ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ")}</small></button><button type="button" class="dg-ch ${st.toLowerCase()}" `
+        + `data-updone="${encodeURIComponent(u.k)}" aria-label="${u.t}: ${st.toLowerCase()}. Tap for the next step">${st}</button></div>`; }).join("")}</div></div>`];
 }
-const upsBtn = room => { const n = room && roomUps(room).length; return n ? [btn(`Changes (${n})`, { actopen: "ups:" + room })] : []; };
+function upCardOf(room, k) {   // N807: the card a change was made on
+  const p = /~x$/.test(k) ? "hout:" + room : /^door=/.test(k) ? "hdoor:" + k.split("=")[1] : /^[^=~]+~/.test(k) && room !== LIVR ? "hitem:" + k.split("~")[0] : ""; if (p) return p;
+  const n = parseInt(k, 10); if (room === LIVR) return k === "p" || /^(p|w\w+)=/.test(k) ? "fin:living:0" : n === 4 || n === 17 ? `fin:living:${n}` : "dg:living";
+  if (/^w=/.test(k)) return `fin:${room}:0`; if (!(n >= 0)) return "";
+  if (n >= 70 && n < 90) return `win:${room}:${n - 70}`; if (n === 6 || n === 8 || n === 98 || n === 99) return "hlit:" + room;
+  const key = room === "kitchen" && { 100: "cook", 101: "fridge", 108: "hob" }[n] || { 18: "rug", 23: "plant", 28: "ideas", 97: "151" }[n]; if (key) return `dg:${room}:${key}`;
+  if (n >= 100 && KOPT()[n]) return `dg:${dgHome(n)}:${n}`;
+  return `fin:${room}:${[93, 94, 106].includes(n) ? 92 : n === 96 ? 95 : [19, 21, 22, 24, 26].includes(n) ? 0 : n}`;
+}
 function upsAll() {   // [rows a room, the house's total]: Plan's and Measure's (N40) the same
   const rows = upRooms().map(r => [r, upSum(roomUps(r))]).filter(([, s]) => s.n);
   return [rows, rows.reduce((a, [, s]) => { for (const k in a) a[k] += s[k]; return a; }, { n: 0, d: 0, b: 0, lo: 0, hi: 0, slo: 0, shi: 0 })]; }
@@ -202,18 +212,11 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "hbed") { const P_ = HPARTS.bed_lift, up = !!(P_ && (P_.tw ? P_.tw.to === 1 : P_.t > 0.5));   // the client: the bed as a card, like the living room's
     return ["Ottoman bed", up ? "Lifted: four storage boxes inside" : "Pine; the base lifts from the foot", [
       btn(up ? "Lower the bed" : "Lift the bed", { hbed: up ? "down" : "up" }), ...(ROOMV() && GS.RMODE !== "above" ? [btn("View from above", { rmode: "above" })] : [])], null, finBedTray("master")]; }   // N5d: its bedding
-  if (id.startsWith("fin:")) { const [, rm, sl] = id.split(":"), house = R.HOUSE3 && (R.HOUSE3.rooms || {})[rm] && rm !== "living";   // a wall's or a ceiling's colours (23_finish.js)
-    const c = sl === "199" ? [`${roomName(rm)}: designs`, "Everything to add or swap here", [], null, '<div class="r3d-fin"></div>'] : finCard(id);   // N551
-    if (c && sl === "5" && house) c[2].unshift(btn("Designs", { actopen: designsOf(rm) }));   // N553: add a piece (here, the tap's spot), a plant, a rug: in Designs
-    const outs = sl === "5" ? roomOuts(rm) : []; if (c && outs.length) c[2].splice(1, 0, btn(`Taken out (${outs.length})`, { actopen: "hout:" + rm }));   // N149: what's out of the room, to put back
-    if (c && house && designsOf(rm) === id) {   // N506, N551: one place to add or swap: its designs, rug, plant, storage ideas, the shops
-      const sh = designsAll(rm); c[4] = c[4] ? c[4].replace(/<\/div>\s*$/, sh + "</div>") : `<div class="r3d-fin">${sh}</div>`; }
-    if (c) c[2].push(...upsBtn(rm));   // N23: the room's changes (N68: after the card's own buttons)
-    return c; }
+  if (id.startsWith("fin:")) return finCard(id);   // a wall's or a ceiling's colours (23_finish.js)
   if (id.startsWith("hout:")) { const rm = id.slice(5), outs = roomOuts(rm); if (!outs.length) return null;   // N149: a room's taken-out pieces, a tap each to put back
     return [`${roomName(rm)}: taken out`, outs.length === 1 ? "1 piece" : `${outs.length} pieces`, [...outs.map(k => btn("↩ " + HIT(k).n, { hputback: k })), ...(outs.length > 1 ? [btn("Put all back", { hputall: rm })] : [])]]; }
   if (id.startsWith("ups:")) return upsCard(id.slice(4));   // N23
-  if (id.startsWith("here:")) return hereCard(id.slice(5));   // N304: a room's card from the dock (25_dock.js)
+  if (id.startsWith("dg:")) return dgCard(id);   // N801: a room's Designs, a group of them (27_house_menu.js)
   if (id.startsWith("hlit:")) return litCard(id.slice(5));   // N304: its lights
   if (id.startsWith("ix:")) return ixCard(id.slice(3));   // N244: a room's ideas, a set-up at a time (24_ideas.js)
   if (id.startsWith("ixpl:")) return ixPlaceCard(id.slice(5));   // N291: a place, what fits it
@@ -235,7 +238,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...bed2Lift(k),
       ...screenRoll(k), ...(k === "master.curtains" ? [btn(curtOpenNow("master") ? "Draw them" : "Open them", { hroll: `curtain.master:${curtOpenNow("master") ? "down" : "up"}` })] : []),
       ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
-      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
+      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : [])], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
     return [it.n, pieceLine(k), [btn("Done", { actopen: "hitem:" + k }), ...(canTurn(k) ? [btn("Turn", { hturn: k })] : []), ...(it.add ? [] : [btn("The plan's", { hreset: k })])],
@@ -428,11 +431,11 @@ function fixAct(d, fine) {             // the card's fixture and head buttons; t
 /* N68: every card one shape: its name, how it is now, its main tray, three buttons, then More; never past the top pills or the
    dock: it scrolls inside */
 function renderAct() {
-  const items = GS.actId && actItems(GS.actId);
-  if (!items) { closeAct(); return; }
+  if (GS.actId) GS.actId = hmId(GS.actId); const items = GS.actId && actItems(GS.actId);
+  if (!items) { if (hmOn() && !/^dg:[^:]+$/.test(GS.actId)) { GS.actId = "dg:" + hmRoomOf(GS.actId); renderAct(); } else closeAct(); return; }
   const [title, st, bs, fields, tray, extra] = items;
   qs("#r3d-act-h").textContent = title; qs("#r3d-act-st").textContent = st;
-  qsa(".r3d-actmore", act).forEach(m => m.remove());
+  qsa(".r3d-actmore", act).forEach(m => m.remove()); hmHead();
   const box = qs("#r3d-acts"); box.textContent = "";
   qsa(".r3d-actfields").forEach(m => m.remove()); qsa(".r3d-fin", act).forEach(m => m.remove());
   if (tray) { const w = document.createElement("div"); w.innerHTML = tray; box.before(w.firstElementChild); }   // a wall's colours
@@ -443,7 +446,7 @@ function renderAct() {
       + `<input type="number" inputmode="decimal" step="1" value="${v}" data-hfield="${f}" aria-label="${t} in cm"><button type="button" data-hstep="${f}" data-by="1" aria-label="${t}: 1 cm more">+</button></span></div>`).join("")
       + `<p class="note">${/^hsize:/.test(GS.actId) ? "Drag it to move, ↔ ↕ to resize. " : ""}${DS() && DS().mode === "shared" ? "Saved for you both" : "Saved on this device"}</p>`;   // N150
     box.before(w); }
-  if (/^(hitem|hsize|hswap|hadd|ixp):/.test(GS.actId)) selOf(GS.actId.split(":")[1]); else if (/^ixpl:/.test(GS.actId)) ixPlaceSel(); else clearSel();
+  if (/^(hitem|hsize|hswap|hadd|ixp):/.test(GS.actId)) selOf(GS.actId.split(":")[1]); else if (/^ixpl:/.test(GS.actId)) ixPlaceSel(); else if (!dgSel(GS.actId)) clearSel();
   // (the approved redesign): a card shows its first three buttons; everything else sits under More (N265: ⋯)
   let shownN = 0, more = null;
   const fold = () => { if (!more) { more = document.createElement("details"); more.className = "r3d-actmore"; more.open = actMoreOpen;
@@ -451,7 +454,7 @@ function renderAct() {
     return more.querySelector(".acts"); };
   /* N285: on a phone a card is a sheet: its first row of choices stays (up to its first swatch tray, else two chip rows); the rest of
      its tray goes under More, as do its buttons after three */
-  const fin = SHEET() && !/^fin:[^:]+:1\d\d$/.test(GS.actId || "") && qs(".r3d-fin", act);   // N498: a Designs card keeps every spot in sight (it scrolls)
+  const fin = SHEET() && !/^(dg|ups):/.test(GS.actId || "") && qs(".r3d-fin", act);   // N498: a Designs card keeps every spot in sight (it scrolls)
   if (fin) { const kids = [...fin.children], sw = kids.findIndex(k => k.classList.contains("r3d-fintray")), chips = kids.map((k, i) => k.classList.contains("r3d-finsc") ? i : -1).filter(i => i >= 0);
     const keep = sw >= 0 ? sw : chips.length > 1 ? chips[1] : kids.length, rest = kids.slice(keep + 1).filter(k => !k.classList.contains("r3d-finpic"));
     if (rest.length) { const w = document.createElement("div"); w.className = "r3d-fin"; w.append(...rest); fold().before(w); } }
@@ -468,7 +471,7 @@ function renderAct() {
   }
   if (more && !fold().children.length) fold().remove();
   qsa(".acts", act).forEach(a => { a.style.maxHeight = "none"; a.style.overflowY = "visible"; });   // the card scrolls as one, not a box in it
-  placeAct();
+  placeAct(); hmScroll(GS.actId);
 }
 const SHEET = () => matchMedia("(max-width: 899px)").matches;   // a phone's card is a sheet over the dock (room3d_page.py)
 function placeAct() {
@@ -479,10 +482,13 @@ function placeAct() {
   for (const el of document.querySelectorAll(".brand, .r3d-gear, .hnav, .r3d-mini")) { const r = el.getBoundingClientRect(); if (r.height && r.top - sr.top < sh / 3) top0 = Math.max(top0, r.bottom - sr.top + 8); }
   const fit = room => { if (act.offsetHeight > room) { const cs = getComputedStyle(act); act.style.maxHeight = Math.max(160, room - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) + "px"; act.style.overflowY = "auto"; } };
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
-    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, act.classList.contains("low") ? 150 : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
+    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room,
+      act.classList.contains("low") ? (hmOn() ? 196 : 150) : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
   fit(sh - 90 - top0);
   if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
+  if (hmIs(GS.actId)) { act.classList.remove("beside", "onright", "above"); act.classList.add("docked");
+    act.style.left = (sw - pw - 16) + "px"; act.style.top = top0 + "px"; return; }   // N801: always the same place
   act.classList.remove("beside", "onright");
   /* N146: beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */
   const tg = actTarget();
@@ -527,19 +533,21 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
     else if (dy > 70 && !c.contains("low") && !actMoreOpen) { c.add("low"); placeAct(); }
     else if (dy > 70) closeAct(); };
   document.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low; N502: in capture, before the cards' router stops it
-    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fin button")) return;
+    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fin button:not([data-actopen])")) return;
     setTimeout(() => { if (act.hidden) return; act.classList.remove("full"); act.classList.add("low"); placeAct(); }); }, true);
   act.addEventListener("touchend", end); act.addEventListener("touchcancel", end); }
 let actMoreOpen = false;
 function openAct(id, xy) {
   if (popId) closePop(); clearAim();
   if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full", "low"); }   // a new card opens folded (N285: at its peek)
-  GS.actId = id; actXY = xy; act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
+  GS.actId = id; actXY = xy || (hmIs(hmId(id)) ? dockMid() : xy); act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
   if (!act.hidden) { const f = qs("#r3d-acts button"); if (f) f.focus({ preventScroll: true }); }
 }
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
 let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
-function closeAct() { GS.actId = null; root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
+function actLeave() { if (!hmOn()) closeAct(); }   // N801: you went somewhere: a piece's card shuts, the house menu comes with you (hmSync)
+function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv("");
+  root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
 if (act) {
   act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap
     // a mouse's too (a double-click's second click pressed the card's button under it: the bed's "See it from above", a floor's colour)
@@ -585,11 +593,11 @@ if (act) {
       const row = ds.rows("edits")[k + "~add"], L = row && hcAddOf(HCAT[row.value].k), v = d.haddgo ? L && L[((+x % L.length) + L.length) % L.length] : hcAddOf(x)[0]; if (!row || !v) return;
       const [nx, nz] = addSpot(row.room, v, +row.x, +row.z, +row.y, k);   // N218: the new piece's own spot, nearest the last
       ds.put("edits", k + "~add", Object.assign({}, row, { value: v, x: cmR(nx), z: cmR(nz) })).then(() => { if (GS.actId) renderAct(); }); return; }
-    if (d.finidea != null && GS.actId && GS.actId.startsWith("fin:")) { ideaSet(GS.actId.split(":")[1], d.finidea); renderAct(); return; }   // N212
+    if (d.finidea != null && onFin(GS.actId || "")) { ideaSet(GS.actId.split(":")[1], d.finidea); renderAct(); return; }   // N212
     if (d.hideago) { const [k, x] = d.hideago.split(":"), it = HIT(k), I = it && IDEAS().find(i => i.id === it.idea); if (!I) return;   // N242: the plan's idea or a shop's
       const L = [null, ...(I.o || []).map(r => r[0])]; ideaChoose(it.look, I.id, L[((+x % L.length) + L.length) % L.length]); GS.actId = `hitem:idea.${I.id}.0`; renderAct(); return; }
     if (d.hidea) { const [r, q] = d.hidea.split(":"); closeAct(); if (ideaOn(r).includes(q)) ideaSet(r, q); return; }
-    if (d.finplant != null && GS.actId && GS.actId.startsWith("fin:")) { plantSet(GS.actId.split(":")[1], d.finplant || null); renderAct(); return; }   // N5
+    if (d.finplant != null && onFin(GS.actId || "")) { plantSet(GS.actId.split(":")[1], d.finplant || null); renderAct(); return; }   // N5
     if (d.hremove && HIT(d.hremove) && HIT(d.hremove).look) { const r = HIT(d.hremove).look; closeAct(); plantSet(r, null); return; }
     if (d.hremove && HIT(d.hremove) && HIT(d.hremove).add) { const k = d.hremove, ds = DS(); closeAct();   // an added piece: its rows go
       Promise.all(Object.entries(ds.rows("edits")).filter(([, v]) => v && v.item === k).map(([rid]) => ds.del("edits", rid))).then(() => toast("Removed")); return; }
@@ -612,7 +620,8 @@ if (act) {
   let lastPtr = "mouse";
   canvas.addEventListener("pointerdown", e => { lastPtr = e.pointerType; }, true);
   canvas.addEventListener("dblclick", e => { if (S.edit || MEAS.on || lastPtr !== "mouse") return; clearTimeout(tapT); e.preventDefault(); floorHop(e); });   // on a PC, a double-click stands you there (a phone's double-tap is the pointerup's: iOS can send a dblclick too)
-  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp]; if (GS.actId) closeAct(); });   // the touch's own time, so a slow frame between down and up can't turn a tap into a long press
+  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp];
+    if (GS.actId) { actLeave(); if (hmOn() && SHEET()) { act.classList.remove("full"); act.classList.add("low"); placeAct(); } } });   // the touch's own time, so a slow frame between down and up can't turn a tap into a long press
   canvas.addEventListener("pointerup", e => {
     const t = tapDown; tapDown = null;
     if (!t || S.edit || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 6 || e.timeStamp - t[2] > Math.max(600, DBL_MS)) return;
