@@ -365,6 +365,15 @@ Object.assign(HCAT, {
         B(a ? "pot" : "jar", a + 8, T, 8, a + 18, T + 12, 18); stBooks(B, a + 21, a + tw - T - 1, T, 20 / 0.95, 1, D - 4, a + 3); }
       B(ST, tw, br, 0, W - tw, br + T, D - 4); B(ST, tw, H - T, 0, W - tw, H, D - 4); B("led", tw + 4, H - T - 0.6, 3, W - tw - 4, H - T, 5);
       stBooks(B, tw + 6, W - tw - 6, br + T, Math.min(17, H - br - 4) / 0.95, 1, D - 6, 7); } },
+  mf_recseat: { n: "Window seat with record bays", k: "idea", w: 150, d: 38, h: 45, ref: "madefit", src: "Made to fit, 18 mm oak, a cushion",   // N742
+    b: (W, H, D, B) => { const T = 1.8, top = H - 6, n = 4, bw = (W - T * (n + 1)) / n; B(ST, 0, top - 2.5, 0, W, top, D); B(ST, 0, 0, 0, W, 3, D);
+      for (let i = 0; i <= n; i++) { const u = i * (bw + T); B(ST, u, 3, 0, u + T, top - 2.5, D); }
+      for (let i = 0; i < n; i++) { const u = T + i * (bw + T); B("birch", u, 3, 0, u + bw, top - 2.5, 0.8); stLPs(B, u + 0.5, u + bw - 0.5, 3, 2, i * 3); }
+      B("cloth3", 1, top, 1, W - 1, H, D - 1); } },
+  mf_eavesdoor: { n: "Eaves cupboard doors", k: "idea", w: 98, d: 8, h: 107, ref: "madefit", src: "Made to fit, 12 mm ply doors in a 6 cm oak frame",   // N743
+    b: (W, H, D, B) => { const f = 4; B(ST, 0, 0, 0, W, f, D); B(ST, 0, H - f, 0, W, H, D); B(ST, 0, 0, 0, f, H, D); B(ST, W - f, 0, 0, W, H, D); B(ST, W / 2 - 0.8, 0, 0, W / 2 + 0.8, H, D);
+      for (const [a, b] of [[f + 0.3, W / 2 - 1.1], [W / 2 + 1.1, W - f - 0.3]]) B("door_white", a, f + 0.3, D - 3, b, H - f - 0.3, D - 0.4);
+      for (const u of [W / 2 - 5, W / 2 + 3.4]) B("knob", u, H / 2 - 1.5, D - 0.4, u + 1.6, H / 2 + 1.5, D); } },
   mf_tower: { n: "Lit display tower", k: "idea", w: 36, d: 30, h: 108, ref: "madefit", src: "Made to fit, 18 mm oak, a warm LED strip",   // N744
     b: (W, H, D, B) => { const T = 1.8, n = 4, g = (H - 6 - T) / n; B(ST, 1, 0, 3, W - 1, 6, D - 4); for (const u of [0, W - T]) B(ST, u, 6, 0, u + T, H, D);
       B("birch", T, 6, 0, W - T, H, 0.6); for (let i = 0; i <= n; i++) B(ST, T, 6 + i * g, 0.6, W - T, 6 + i * g + T, D);

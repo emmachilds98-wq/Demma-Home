@@ -73,6 +73,12 @@ TYPES = {
     "workwall": dict(n="Workshop wall: pegboard, shelves, bins", look="mf_workwall", what="a bench and pegboard, then three deep shelves with bins",
                      size=lambda w, d, h: (w, min(d, 45), min(h, 200)), oak=lambda W, D, H: _oak((100, D), (H, D), (H, D), (100, 40), (W, D), (W, D)),
                      ply=lambda W, D, H: _oak((100, 105)), fit=lambda W, D, H: [("steel bins", 6, 6), ("pegs and hooks", 1, 20)], days=2),
+    "recseat": dict(n="Window seat with record bays", look="mf_recseat", what="a cushioned oak seat on four open bays, each for about 50 LPs on edge",
+                    size=lambda w, d, h: (w, min(d, 38), 45), oak=lambda W, D, H: _oak((W, D), (D, H), (D, H), *[(D, H)] * 3, (W, H)),
+                    fit=lambda W, D, H: [("seat cushion, made to length (E)", 1, 60)], days=2),
+    "eavesdoor": dict(n="Eaves cupboard doors", look="mf_eavesdoor", what="two painted doors, 49 wide, into the closed-off eaves, a frame round them",
+                      size=lambda w, d, h: (w, min(d, 8), h), oak=lambda W, D, H: _oak((W, 6), (W, 6), (H, 6), (H, 6)), ply=lambda W, D, H: _oak((W, H)),
+                      fit=lambda W, D, H: [("hinges", 4, HINGE), ("knobs", 2, 4), ("magnetic catches", 2, 3)], days=1),
     "airer": dict(n="Ceiling pulley airer, made to length", look="st_airer", what="cast-iron rack ends, four pine laths cut to the place, a pulley",
                   size=lambda w, d, h: (w, min(d, 38), min(h, 17)), oak=lambda W, D, H: 0,
                   fit=lambda W, D, H: [("Clothesmaid kit with laths cut to length", 1, 74.99 + 15 * max(0, (W - 90) / 30))], days=0.25),
@@ -90,7 +96,8 @@ TYPES = {
 # The plan's named pieces, where a place takes them (a nook's id, or the place's own); the gaps' pieces by what their place takes.
 NAMED = {"records": "records", "faceout": "faceout", "bath_slope": "slope", "store": "pullout", "hall_floor3": "bench",
          "landing_floor4": "alcove", "landing_floor5": "alcove",
-         "master_winseat": "radbench", "master_bedhead": "bedhead"}
+         "master_winseat": "radbench", "master_bedhead": "bedhead",
+         "bed2_winseat": "recseat", "bed2_eaves": "eavesdoor", "living_winseat": "radbench"}
 # N700: more than one piece a place (a place's first piece is _type_for's): (place, type), id mf_<place>_<type>
 EXTRA = [("landing_floor3", "display"), ("landing_floor3", "fullcab"), ("landing_floor6", "fullcab"), ("landing_floor2", "fullcab"),
          ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall"),

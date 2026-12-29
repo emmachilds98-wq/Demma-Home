@@ -304,6 +304,17 @@ MADE = [dict(id="master_winseat", room="master", n="Under the window, over the r
         dict(id="master_bedhead", room="master", n="Over the bed's head", at="wall", back="x0",
              box=[3.0, 400.0, 203.0, 33.0, 492.0, 450.0], kinds=["wall"], over=[],
              why="over the bedsides from 140, a shelf over the print (to 210) joining them"),
+        dict(id="bed2_winseat", room="bed2", n="Under the dormer window, in place of the music desk", at="floor", back="z0",
+             box=[112.0, 260.0, -307.5, 262.0, 305.0, -269.5], kinds=["seat", "chest"], over=["music.desk", "music.chair", "skirting"],
+             why="a seat 45 high under the sill (86) with record bays under it; the music desk and its chair go while it is chosen"),
+        dict(id="bed2_eaves", room="bed2", n="The closed-off eaves, by the window", at="wall", back="z0",
+             box=[0.0, 303.0, -166.0, 98.0, 410.0, -158.0], kinds=["wall"], block=True,
+             over=["music.kallax", "the Kallax drawers' pull", "the Kallax doors' pull"],
+             why="two doors in the block's face (98 wide, 43 to 150 up) into 848 litres; the Kallax, which stands 14 in front, moves while it is chosen"),
+        dict(id="living_winseat", room="living", n="Under the living window, over the radiator", at="floor", back="z0",
+             box=[152.0, 0.0, -308.0, 252.0, 78.0, -268.0], kinds=["seat"],
+             over=["radiator", "skirting", "curtains, drawn", "sofa seat", "sofa back", "sofa bed", "sofa bed's stools"],
+             why="a slatted bench 100 wide over the radiator under the window (sill 88), clear of rear speaker 2 (from 257); the sofa moves while it is chosen"),
 ]
 
 
@@ -313,7 +324,7 @@ def _made():
         b = m["box"]
         w, d = (b[5] - b[2], b[3] - b[0]) if m["back"][0] == "x" else (b[3] - b[0], b[5] - b[2])
         out.append(dict(room=m["room"], n=m["n"], at=m["at"], back=m["back"], box=b, w=round(w, 1), d=round(d, 1), h=round(b[4] - b[1], 1),
-                        clr=0, kinds=m["kinds"], never=[], why=m["why"], nook=m["id"], made=m["over"]))
+                        clr=0, kinds=m["kinds"], never=[], why=m["why"], nook=m["id"], made=m["over"], block=m.get("block", False)))
     return out
 
 
@@ -494,7 +505,8 @@ def checks():
             b = p["box"][:4] + [p["box"][1] + 75] + p["box"][5:]
             w = _why(b, p["room"], None, soft="rug" in p["kinds"] and len(p["kinds"]) == 1)
         elif "made" in p:
-            w = [x for x in _why(p["box"], p["room"], p["back"]) if not any(x.endswith(" of " + o) or x.startswith(o + " of") for o in p["made"])]
+            w = [x for x in _why(p["box"], p["room"], p["back"]) if not (p.get("block") and "back not on" in x)
+                 and not any(x == o or x.endswith(" of " + o) or x.startswith(o + " of") for o in p["made"])]
         elif p.get("nook"):
             w = [] if inside(p["box"], p["room"]) or p["room"] == "living" else ["outside its room"]   # the rest: storage_ideas.checks
         else:
