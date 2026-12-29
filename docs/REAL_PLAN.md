@@ -812,3 +812,15 @@ guessed, with a Measure row); `tools/perf_budget.json` is never raised.
 | N825 | **HD surfaces, the weakest first**: list the five worst-looking surfaces from standing height (her rooms: kitchen, WC, hall, landing, bedrooms), give each a better photo texture or normal detail within the photo budget (9.2 MB). Done: before and after pictures in project files, `sizes` check green | `house/textures/`, `03_materials.js`, `20_1_house_materials.js` | after N824 | Open |
 | N826 | **Every row above looked at once** from standing height, PC and phone, before shipping each (one look, not a round) | project files | each row | Open |
 
+## 106. Textures and detail quick to arrive again (29 Dec 2026)
+
+Her words, 29 Dec: "textures and detail are starting to slow down again too, can you improve that in our work." Measured first, V6.49 beside
+V7.06 (PC path, the same machine, software graphics): the last photo came 31 s after the first picture then, 86 s now; 27 pictures drawn while
+they came then, 81 now. Not the downloads (CI: 10.95 to 11.29 MB on the PC, 12.83 to 13.18 on the iPhone) nor the pieces drawn (the whole
+house 217 to 159, the landing 250 to 201; the living room 310 to 338). Nothing here lowers quality or raises a budget.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N870 | **The photos stop queueing behind the warm-up.** Since N756 each batch of photos waits for a turn of the warm-up (a room's shaders, a mirror's room) and two full pictures. Photos of what's on screen go first and never wait; the rest share turns, a batch at a time; a photo that isn't in view draws nothing; while many come, a few pictures a second, not one each. The warm-up still gets its turns (N756's fault stays fixed). Done: the last photo as soon as in V6.49 or sooner, the warm-up finishes, hitch-walk green | `02_textures.js` | PR 655 edits the renderer, not this | Claimed (`claude/project-thread-bhk646`) |
+| N871 | **A swinging door doesn't restart the mirrors.** Each frame of a door's swing counted as the room changing, so on a PC the mirror's room was begun again and again while you walked through. It waits till the door is still. Done: no mirror picture drawn while a door swings, one round after | `09_house_views.js`, `01_renderer.js` | PR 655 | Claimed (`claude/project-thread-bhk646`) |
+| N872 | **The check says when the photos are in.** The speed line prints how long the photos took and how many pictures were drawn while they came, so a slower queue shows the day it's made | `tools/check_site.py` | | Claimed (`claude/project-thread-bhk646`) |
