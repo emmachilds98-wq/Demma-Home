@@ -7,7 +7,7 @@
 const HM_FLOORS = [["Outside", ["outside"]], ["Ground floor", ["living", "hall", "garage"]],
   ["Lower floor", ["kitchen", "lower_store", "kitchen_cupboard", "wc", "lower_landing"]],
   ["First floor", ["landing", "master", "bed2", "bed3", "bathroom"]]];
-const HM_NAME = { outside: "Outside", living: "Living room", lower_store: "Larder", kitchen_cupboard: "Cupboard", lower_landing: "Lower landing" };
+const HM_NAME = { outside: "Outside", living: "Living room", lower_store: "Larder", kitchen_cupboard: "Cupboard", lower_landing: "Lower landing", bed3: "Office" };   // N900: her names
 const HM_SECS = [["dg", "Designs"], ["walls", "Walls"], ["floor", "Floor"], ["lights", "Lights"], ["ups", "Changes"]];
 const hmName = r => HM_NAME[r] || roomName(r);
 function hmHas(r) { return r === "outside" || r === LIVR || !!((R.HOUSE3 || {}).rooms || {})[r]; }
@@ -40,6 +40,7 @@ function hmSync() {   // where you are changed: the menu to its tab, the section
     if (hmOn() && GS.hmAt === r && !GS.hmTo && hmRoomOf(GS.actId) !== r) { GS.actId = hmCard(r, hmSec(GS.actId)); renderAct(); } }, 250);
 }
 function hmOpen() { if (hmOn()) { closeAct(); return; } if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close();
+  const tt = qs("#r3d-toast.tips"); if (tt) tt.hidden = true;   // N900: the first-room tips go once the menu's open (they sat over its tabs)
   const r = hmWhere(); if (!r || r === "outside") GS.hmAll = true; if (r && r !== LIVR && r !== "outside") dockAt(r); openAct("dg:" + (r || "outside"), dockMid()); }
 function hmGo(r) {   // a tab: its card at once, and you taken there (its shaders built first: goRoom)
   GS.hmAll = false; GS.actId = hmCard(r, hmSec(GS.actId)); const there = r === hmWhere();
@@ -101,12 +102,13 @@ if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, {
    at (the button's data-), tray (its own, in place of c)}; a link: {go, part, name, now} opens a card of its own */
 function dgGroups(r) {
   const L = [], p = kitPicks(), at = Object.keys(KOPT()).filter(n => dgHome(+n) === r);
-  const kit = (key, name, slot, a, list, on, ids) => L.push({ key, slot, part: "appliance", name, at: a, on, plan: list[0][0],
+  const PK = (((R.HOUSE3 || {}).plan_finishes || {}).rooms || {}).kitchen || {}, pk = (list, n) => list.some(([k]) => k === PK[n]) ? PK[n] : list[0][0];   // N900: her plan's
+  const kit = (key, name, slot, a, list, on, ids) => L.push({ key, slot, part: "appliance", name, at: a, on, plan: pk(list, slot),
     c: list.map(([k, t, l, c]) => [k, t, l, "#dcd6ca", c, ids[k] || ids.now || []]) });
   if (r === "kitchen") { kit("cook", "Cooking", 100, "kitc", KIT_COOK, p.cook, { now: ["kitchen.cooker"], raised: ["kopt.cook.housing"] });
     if (p.cook === "raised") kit("hob", "The hob", 108, "kith2", KIT_HOB, p.hob, { now: ["kitchen.cooker"] }); }
   if (r === "kitchen" || r === "lower_store") kit("fridge", "The fridge", 101, "kitr", KIT_FRIDGE, p.fk, r === "kitchen" ? { now: ["kitchen.fridge"] } : { now: ["kopt.fridge.larder"] });
-  for (const n of at) { const G = KOPT()[n]; L.push({ key: n, slot: +n, part: koptPart(+n), name: G.name, at: "kopt", pre: n + ".", on: koptNow(+n), plan: G.plan, c: G.c }); }
+  for (const n of at) { const G = KOPT()[n]; L.push({ key: n, slot: +n, part: koptPart(+n), name: G.name, at: "kopt", pre: n + ".", on: koptNow(+n), plan: koptPlan(+n), c: G.c }); }
   const mg = r === "bathroom" && L.find(g => g.slot === 151), mn = mg && bathNow().m;   // the arched mirrors of slot 97 with the group's own: one row, one pick
   if (mg) { mg.c = [...mg.c, ...BATH_MIRS.filter(([k]) => k === "arch" || k === "brass" || k === mn).map(m => ["m-" + m[0], m[1], `${m[2]} × ${m[3]}, ${m[1].toLowerCase()}`, m[6], m[7], []])];
     if (mn !== "oak") mg.on = "m-" + mn; }
@@ -128,9 +130,10 @@ function dgGroups(r) {
 }
 function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
-  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; if (g.slot === 151) o[q][97] = null; }
-  for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: as it is`); renderAct();
+  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = g.plan; if (g.slot === 151) o[q][97] = null; }
+  for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: the plan's`); renderAct();
 }
+function dgTag(g, k) { return k === g.plan ? "<small>Plan</small>" : /^(now|none)$/.test(k) ? "<small>Today</small>" : ""; }   // N900: her plan's, and today's
 function dgIcon(c, t, ic) {   // a swatch in its colour, with what it is on it
   const m = (KOPT_IC.find(([re]) => re.test(t.toLowerCase())) || [])[1] || ic; return `<i style="--c:${c}">${m ? `<span class="ms" aria-hidden="true">${m}</span>` : ""}</i>`; }
 function dgCard(id) {   // [title, now, buttons, -, the tray]
@@ -142,7 +145,7 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
     return [g.name, p[2] + (p[4][1] ? ` · ${upRange(...p[4])}` : ""),
       finButtons(g.on !== g.plan && ["The plan's", { [g.at]: (g.pre || "") + g.plan }], g.on !== g.plan ? "the room as planned" : ""), null,
       `<div class="r3d-fin"><div class="r3d-fintray dg-c" role="group" aria-label="${g.name}">${g.c.map(([k, t, , c]) => `<button type="button" class="sw" data-${g.at}="${(g.pre || "") + k}" `
-        + `aria-pressed="${k === g.on}"${lock && k !== g.on ? " disabled" : ""}>${dgIcon(c, t)}<span>${t}</span>${k === g.plan ? "<small>Plan</small>" : ""}</button>`).join("")}</div></div>`]; }
+        + `aria-pressed="${k === g.on}"${lock && k !== g.on ? " disabled" : ""}>${dgIcon(c, t)}<span>${t}</span>${dgTag(g, k)}</button>`).join("")}</div></div>`]; }
   const row = q => { const p = q.c && (q.c.find(([k]) => k === q.on) || q.c[0]), now = p ? p[1] : q.now || "", ch = q.go ? q.ch : q.on !== q.plan;
     return `<button type="button" class="dg-row" data-actopen="${q.go || `dg:${r}:${q.key}`}">`
       + `${dgIcon(p ? p[3] : "#e8e1d3", p ? p[1] : "", (DPARTS.find(([k]) => k === q.part) || [])[2])}<span class="t">${q.name}<small>${now}</small></span>`
@@ -154,7 +157,8 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
     + (shops ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>`
       + `${r === "outside" ? "The garden" : "Add something"}</h4><div class="r3d-finsc r3d-shops">${shops}</div></section>` : "");
   const ch = L.some(g_ => g_.slot && g_.on !== g_.plan);
-  return [hmName(r), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "As planned: tap a part to try something else",
+  const sum = [ch ? "Changed from the plan" : "The plan's", s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"} from today` : "tap a part to try another"];   // N900
+  return [hmName(r), [...sum, s.hi ? upRange(s.lo, s.hi) : ""].filter(Boolean).join(" · "),
     r === "outside" ? [] : [...(ch ? [btn("The plan's", { dgplan: r })] : []), btn("Move a piece", { hmovehint: r }),
       GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })],
     null, `<div class="r3d-fin dg-l">${tray}</div>`];

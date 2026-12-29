@@ -923,3 +923,14 @@ Emma, 29 Dec 13:57: "i want my version of the house plan to be what appears for 
 | Row | What, and done when | Files | Clashes, order | State |
 |---|---|---|---|---|
 | N890 | **Her V7.14 link is the default.** The living room opens with the grey sofa bed, Card Room Green walls and her Film lighting (bias off, bar 1 at 60); a device still on the old defaults (pale mint, green sofa, Evening) moves once, a visitor's own picks stay. Her new rows (larder bag bays, WC arch mirror) join the base; the WC arch mirror, bedroom 2's cup, bedroom 3's Wolston fitting join the plan's scheme (v9). | `00_setup.js`, `house/base_edits.json`, `plan_finishes.json`, `client_finishes.json` | Before the menus and design names thread | Claimed (`claude/project-thread-k8347l`) |
+
+## 112. Designs that match her plan, and the menu's names (29 Dec 2026)
+
+Her words, 29 Dec 13:58: "the designs need adjusting now to have the right positions and names. further improve all menus and ui design given recent changes." Her V7.14 link is the base (section 111, N890); these rows make the Designs agree with it.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N900 | **The plan's mark is on her picks.** A group's Plan tag, its "Changed" mark, its "The plan's" button and the room's "The plan's" follow `plan_finishes.json` (`koptPlan`; the kitchen's cooking, hob and fridge too), not "As it is"; the first choice is tagged Today. Done: the kitchen's chimney hood says Plan, nothing of hers says Changed | `22_kitopts.js`, `27_house_menu.js` | after N890 | Built |
+| N901 | **Designs sit round what she moved.** Bedroom 2's pegboard and two shelves "over the radiator" go over her radiator on the front wall (x 37-101); her bed by the door 5.5 off it (z1 71, clear of the radiator); the WC's basket 2.5 clear of her toilet; the office's Pro 4 fridge in front of her monitors (12 off the wall). Left: "head to the front" still meets her radiator by 4.5 (the desk is behind it): hers to say | `survey_data.py`, `model.py` | | Built |
+| N902 | **Names that say what is there:** bedroom 2's lines (clear of your radiator, the door opens to its foot), the office tab "Office", a room's Designs line "As planned" or "Not as planned", then its changes from today | `22_kitopts.js`, `27_house_menu.js` | | Built |
+| N903 | **The first-room tips don't sit over the menu** (they covered the tabs at both sizes) | `09_house_views.js`, `27_house_menu.js` | | Built |

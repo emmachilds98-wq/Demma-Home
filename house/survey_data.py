@@ -423,7 +423,7 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
                            # (835 high) is 12 too tall
                            eco50=dict(w=45.0, d=45.0, h=51.0, src="subcold.com: Subcold Eco50, 450 × 450 × 510 mm, 45 L net"),
                            eco75=dict(w=48.0, d=49.0, h=62.7, src="subcold.com: Subcold Eco75, 480 × 490 × 627 mm, 74 L net"),
-                           pro4=dict(w=19.5, d=24.3, h=27.0, c=362.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
+                           pro4=dict(w=19.5, d=24.3, h=27.0, c=362.0, gap=12.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
               src="client's photos (what goes where) + standard sizes (E)")
 
 # bedroom 2 as it is (inputs/photo_bedroom2_25oct.jpg, from its door looking towards the alley side): the block (the closed-off
@@ -859,10 +859,10 @@ MUSIC = dict(desk=dict(x=(102.0, 270.0), z=(-288.0, -218.0), h=80.0, t=3.0, rise
 # More storage: the Kallax with eight 2-drawer inserts, or the KALLAX door inserts on the top rows; over the door an oak shelf with three
 # boxes, or a white cupboard 30 deep.
 BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0, mat=20.0, lift=50.0),
-                 door=dict(x0=0.0, z1=76.5, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
+                 door=dict(x0=0.0, z1=71.0, amp=dict(x=(2.0, 26.0), z=(-128.0, -81.0)), hooks=dict(z=(-122.0, -84.0), y=78.0)),
                  wall=dict(x0=51.0, z1=76.5, guitars=[(36.0, -60.0), (36.0, -32.0)]),
                  shelf=dict(y=211.0, d=25.0, t=2.5, z=(-30.0, 58.0)), cup=dict(y=(210.0, 234.0), d=30.0, z=(-30.0, 58.0)),
-                 # N510: z1 76.5, off the oak slat panels on the back wall (79.5, 3 deep)
+                 # N510: z1 76.5, off the oak slat panels on the back wall (79.5, 3 deep); N900: by the door, z1 71, clear of her radiator (z 72 on)
                  src="client (17 Dec 2026: her bed back as an option, layouts and storage) + ikea.com (KALLAX inserts 33 × 33) + E")
 # N464 (the client, 17 Dec 2026: "id also like more wall storage ideas in bedroom 2, bedroom 1, and the entrance hall. keep original plans
 # for now but make it an option"): wall storage on each room's Designs card, nothing as the plan. Placed on walls the plan leaves bare:
@@ -870,7 +870,9 @@ BED2_OPTS = dict(bed=dict(w=144.0, l=195.0, head=7.0, head_h=105.0, base_h=32.0,
 # switch); bedroom 1's wall facing the bed's foot (39 to the foot: shallow and high only) and over its door; the hall over the bench (coats
 # clear of the lamp), over the living room's door (clear of the light bar) and on the corridor's wall past the living room door's swing.
 WALL_OPTS = dict(bed2=dict(shelf=dict(z=(-140.0, 74.0), y=198.0, d=22.0, t=3.0), cup=dict(z=(-80.0, 40.0), y=(170.0, 230.0), d=37.0, n=2),
-                           peg=dict(z=(-88.0, -32.0), y=(130.0, 186.0)), ledge=dict(z=(-88.0, -32.0), ys=(140.0, 175.0), d=20.0, t=2.5)),   # N510: past the acoustic panels
+                           # N900 (29 Dec 2026): over the radiator where she put it (her base: bed2.radiator along 35, out 32, x 35-103 on the
+                           # front wall), so along x there; clear of the oak slats (x 104 on) and the side shelf (to x 22)
+                           peg=dict(x=(37.0, 101.0), y=(130.0, 186.0)), ledge=dict(x=(41.0, 97.0), ys=(140.0, 175.0), d=20.0, t=2.5)),
                  master=dict(x=251.0, door_x=270.0, shelf=dict(z=(290.0, 470.0), ys=(140.0, 175.0), d=20.0, t=2.5),
                              peg=dict(z=(285.0, 475.0), y=160.0, n=9, shelf=14.0),
                              over=dict(z=(147.0, 265.0), y=211.0, d=25.0, t=2.5), cup=dict(z=(147.0, 265.0), y=(210.0, 234.0), d=30.0)),
@@ -906,7 +908,7 @@ BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=160.0, shelf=185.0, d=20.0, t=2
                prints=dict(z=((-262.0, -232.0), (-226.0, -196.0)), y=(132.0, 172.0)),
                src="client (18 Dec 2026: storage and display fitted to every room; 28 Dec: more designs, the toilet and basin kept) + E (made to fit, standard sizes)")
 WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0, 180.0), sd=12.0),
-               rad=dict(z=(-255.0, -200.0), y=110.0, d=12.0, t=2.0, basket=dict(y=(90.0, 108.0), d=20.0, z=(-248.0, -208.0))),
+               rad=dict(z=(-255.0, -200.0), y=110.0, d=12.0, t=2.0, basket=dict(y=(90.0, 108.0), d=20.0, z=(-245.5, -205.5))),
                # N771 (28 Dec, the client: "without changing the bathroom toilet and sink improve options of design in there too"): the mirror
                # over the tiles three ways (the cabinet a hand toward the window, clear of the light's cord at x 384, z -150); over the door
                # (its caps to about 207, the cord kept clear: from x 390); half panelling on the side wall (the pipe box to the door's corner,

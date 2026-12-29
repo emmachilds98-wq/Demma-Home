@@ -835,6 +835,6 @@ function tipToast(tips, ms) {
 function firstRoom(id) {
   if (!id || document.body.classList.contains("sheet-open")) return;
   const seen = store.get("dh-firstroom", {}); if (seen[id]) return; seen[id] = 1; store.set("dh-firstroom", seen);
-  setTimeout(() => tipToast(["Tap a wall to paint it", "Tap a piece to swap it", "Tap Rooms to change the rest"], 6000), 900);
+  setTimeout(() => { if (!hmOn()) tipToast(["Tap a wall to paint it", "Tap a piece to swap it", "Tap Rooms to change the rest"], 6000); }, 900);   // N900: not over the open menu
 }
 document.getElementById("r3d-keys")?.addEventListener("click", () => tipToast(["W S or the wheel: walk", "A D: step aside", "Q E or ← →: turn", "R F: up and down", "Drag: look round", "H: the whole house", "1–5: the dock", "Ctrl+Z: undo", "Esc: close"], 9000));
