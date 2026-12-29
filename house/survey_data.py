@@ -203,6 +203,15 @@ KITCHEN = dict(
 # oak shelves over the radiator, clear of the boiler's cover. The covers keep the Alpha E-Tec Plus's service gaps (its manual, 2.3:
 # 5 mm each side, 150 below, 235 above with a horizontal flue, 450 in front: so the front lifts off), from the back wall to the
 # ceiling, 2 in front of the case; no vents needed (its manual, 4.2: no air vents for cooling in a cupboard).
+# N780 (the client, 28 Dec 2026: "Give the kitchen an acceptable door given the small amount of space, use various space saving options
+# to avoid clunky doors everywhere"): options for her open frame (it stays the plan). Her switch sits on the bar's side (base_edits, along
+# 155.9), so the wall past the frame's stairs end (z -44 to the nook's corner, 86 bare) takes a slider or a pocket. A hinged leaf either way
+# doesn't fit: in, it stands across the bar's end or the way to the store; out, across the WC door or the stairs' foot (a 92 landing)
+KDOOR_OPTS = dict(src="E (made to fit her 80.4 opening) + the listings in fit.SOURCES n780kdoor",
+                  slide=dict(w=84.0, t=3.5, off=1.2, track=(4.0, 4.5), park=2.0),   # an 84 leaf over the opening's 80, on a soft-close wall track
+                  pocket=dict(t=3.5, pull=6.0),                                     # an Eclisse kit for a 100 finished wall, a 762 leaf (its 80 frame)
+                  bifold=dict(t=3.0, deg=75.0),                                     # two 39 panels, folding back against the bar's end
+                  fold=dict(n=10, t=1.2, zig=1.0, keep=0.16))                       # a PVC concertina, ten slats, stacks to about 13 at the bar end
 KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -128.0), stools=((322.0, -244.0), (322.0, -190.0))),
                     round=dict(c=(300.0, -216.0), r=35.0, h=74.0, chairs=((300.0, -268.0, "+z"), (300.0, -164.0, "-z"))),
                     tall=dict(z=(-168.0, -123.0), h=212.0, plinth=15.0,   # N510: 45 wide, clear of the radiator

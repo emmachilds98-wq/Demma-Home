@@ -1544,7 +1544,11 @@ SOURCES["n398wrap"] = ("Kitchen fronts as vinyl wrap on the gloss doors (N398): 
                        "wood effects (The Range and Sports Direct listings, Dec 2026), a roll wraps two 500 × 715 doors with their edges: about £6 a door "
                        "yourself (E); a wrapping fitter about £45 a door (Checkatrade's vinyl wrapping guide, E). Handle shapes, each: knobs about £3–8, "
                        "cup pulls (96 mm) £4–10, push-to-open latches for no handles £8–14 (Wickes and Screwfix ranges, E)")
-ORDER.extend(["n225tiles", "n225suites", "n224glass", "n226doors", "n224units", "n398wrap", "n225fit", "pulleyairer"])
+SOURCES["n780kdoor"] = ("The kitchen door's options (read 28 Dec 2026): Eclisse single pocket door kit for a 100 mm finished wall, 762 × 1981 "
+                         "door (ironmongerydirect.co.uk, SKU 533414; 95 mm kit SKU 821073); white primed 2 panel bi-fold internal doors 1981 × 762 "
+                         "and 838 × 35 (homebase.co.uk 0792193, 0792329); the Eurostar plain white folding accordion door (diy.com, B&Q); a "
+                         "soft-close wall sliding door track for an 80 to 90 leaf (E); rough prices with a fitter (E)")
+ORDER.extend(["n225tiles", "n225suites", "n224glass", "n226doors", "n780kdoor", "n224units", "n398wrap", "n225fit", "pulleyairer"])
 # N241 (23 Nov 2026): the living room's radiator shelf and the window seat's drawers (options); books in the drawers spine-up
 SOURCES["paperback"] = ("UK book sizes, w × h: A-format 11.1 × 17.8, B-format 12.9 × 19.8 (the usual paperback novel), Demy 13.8 × 21.6, "
                         "Royal 15.6 × 23.4 (publishing.co.uk/guides/standard-book-sizes-uk, read 23 Nov 2026)")
