@@ -746,3 +746,12 @@ For the next team. Same rules as section 99: options only on each room's Designs
 | N744 | Bedroom 3 (office) | **Corner display tower and a slim printer cupboard**: lit shelves for her knick-knacks; a closed cupboard for paper and cables | office_low place 36 × 30 × 108 for the tower; under-window cupboard only if the radiator (x 323 to 408, y 15 to 65) allows, else none | same | Planned |
 | N745 | Living room | **Window seat with storage** under the living window, only as an option beside the finished media wall: games, throws, toys | window x 73 to 308 (235 wide), sill 88, back wall; seat 150 to 230 wide × 35 deep × 45 high (E: the sofa and the radiator decide the width) | same | Planned |
 | N746 | Every room above | **Seen from standing height** at PC and phone size, before and after pictures in the project files; counts in `STATE.md` | project files | N740 to N745 | Planned |
+
+## 100. The view steady as you walk in (28 Dec 2026)
+Emma (28 Dec): "keep improving so my view doesn't change as I walk in rooms. It should be realistic therefore lamps and shadows shouldn't just ping to different shades".
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **No light pings as you walk.** A phone (and a PC in Fast) holds eight house lights (Fast four), the nearest rooms'; at a doorway a slot was handed to another room's light and went dark here and lit there on the same frame (a phone walk hall, living room, landing, kitchen: 41 lit lights jumped, 39 in view). Now a slot fades out where it was, moves while dark (the shadow light's shadows drawn again there) and fades in, 0.45 s each way; a light kept keeps its slot; a warm-up's visit off screen leaves the fades alone | `09_house_views.js` (`fadeSet`, `fadeTick`, `poolPick`), `14_views_walk.js`, `17_render_loop.js`, `18_caption_hd.js` | | Claimed (`claude/project-thread-layw95`) |
+| N781 | **The weakest surfaces and shading, better** within the speed budget | | N780 | Open |
+

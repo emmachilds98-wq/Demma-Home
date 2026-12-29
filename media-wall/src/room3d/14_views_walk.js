@@ -247,8 +247,8 @@ function enterRoom(name, warm) {   // warm, the warm-up's visit there and back: 
   if (VIEWS[name] && VIEWS[name].box) GS.RMODE = "stand";   // walked out of the living room into the house's rooms: still walking
   if (houseG && was !== HOUSEV(name)) {                   // between the living room (drawn on its own) and the house's rooms
     houseG.visible = HOUSEV(name); setAbove(true); if (garden3d) garden3d.visible = HOUSEV(name);
-    if (started) { applyLight(); if (!warm) sizeRenderer(); } }
-  applyFloors(); placeRoomLights(); outdoor(); viewShadow(); CHG.n = chg; if (warm) return;   // N690: the same room from another: the mirrors stand
+    if (started) { FADE.hold = !!warm; applyLight(); FADE.hold = false; if (!warm) sizeRenderer(); } }
+  FADE.hold = !!warm; applyFloors(); placeRoomLights(); FADE.hold = false; outdoor(); viewShadow(); CHG.n = chg; if (warm) return;   // N690: the same room from another: the mirrors stand
   syncRmode(); store.set(KEY, S); updateCaption(); brandPlace();
   qsa("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === name)));
 }
