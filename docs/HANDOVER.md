@@ -14,7 +14,19 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 29 Dec 2026 evening, main V7.20
+## Take over now: 29 Dec 2026 night, main V7.25 (read this part first)
+**Planned next (29 Dec, her words: "plan that for next team"):** the blinds and window dressings look buggy, the office (bedroom 3) roller blind most. Plan only, nothing built: `REAL_PLAN.md` section 117, rows N966 (see the fault first, phone and PC, open and closed, inside and from the doorway) to N969.
+
+**State at 19:55, the client at 98% usage.** Main is V7.25 (V7.23 item textures, V7.24 the larder under the stairs with the ninth design "oak crates", boiler covers, cat cupboard bowls and the WC designs, V7.25 the living room window bench). V7.25's publishing run was still going at 19:55: a merge to `main` cancels the running publish, so merge nothing until it finishes (about 35 min once started).
+**Open PRs and what each needs (merge main in first, take the next version at merge with `tools/ship.py` from the PR's own branch name, merge in one group):**
+- **679** (N950-N958, bedroom wall cupboards and features): conflicts with main, and its `browser (site)` check fails on every run: a tap on Bedroom 2's walls opens no card at all (reproduced locally; master and kitchen work, main passes). Cause not found; look at its new bed2 items being visible or pickable by default and at the `slotOf` room filter in `23_finish.js`. Another thread was fixing it.
+- **685** (N909, N966-N969: lighter checks and the blinds plan): draft, held. Her card "loosen the checks?" is unanswered.
+- **687** (docs only, N970-N978: the main buttons' plan): draft; her card "which main buttons?" is unanswered, so the section may change. Nothing built.
+- **688** (N932, N933: the shops' pieces in each room's Designs list by part, rugs, plants, lamps, dressers; with labels on, a shop piece says its shop and price): checks were not finished; the label tag (`shopTags` in `27_house_menu.js`) was still hidden in a test, probably because it is drawn only when a frame is (see its last commit); look at it in a room with labels on. Phone picture still to take. Pictures in project files `shop-pieces-n932/` (won't carry over).
+- **689** (N970: the stair wall's lowest picture ledge shows whole from the living room): the wall paint must stay clipped and the ledges must not move.
+**Cheap rules:** push every commit; `[skip ci]` in a commit starts no checks; a failing check gets one re-run; her usage is nearly spent.
+
+## Earlier: 29 Dec 2026 evening, main V7.20
 **Update after V7.20 (29 Dec, 17:45, the client at 89% usage):** shipped today after V7.13: V7.14 shower curtain (672), her Share link as everyone's base (673, N890), the Designs Plan marks (674, N900), V7.19 menus (677), V7.20 the bathroom's ceiling box off the slope's top and its light over the bath where she circled (678; both E, `survey_data.VENT`, `LIGHT_AT`). On their last CI checks, shipping themselves: 680 (N940-N942 curtains with no gaps, blinds in the window) and 679 (N950-N958 bedroom wall cupboards, wall features, made-to-fit). 681 (N960-N964 textures: calmer wood, smoother gloss and fridge, plastics and books on shared textures) is on CI and ships itself; what's left is in REAL_PLAN N964. Draft, its thread saved the work: 682 (N920-N939 larder under the stairs, cats, boiler, WC, garage designs; **she chose the made-to-fit larder cupboards as the plan**). **Next team, first:** check whether 680, 679 and 681 merged and ship (`ship.py`) any that did not; then finish 682 and the menus draft: merge main in, `checks.py --quick`, push, let CI go green, `ship.py`. New ask, not started: **ideas listed under the part of the room they go on**, in every room (e.g. the hall display case under the wall opposite the stairs). Not started: the living room bench and wall designs, which need the sofa and media wall rebuilt as house items first (N745).
 
 **Earlier the same day (V7.13):**
@@ -82,6 +94,9 @@ on the tape; the rest of Measure's guesses (`docs/STATE.md` "Open with the clien
 - Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
 - Per change: `python3 tools/checks.py --quick` and `python3 house/privacy_check.py`, at most one quick look; push every commit at once.
   CI runs the browser checks (about 10 to 15 minutes a PR). No long local Playwright runs, no polling CI.
+- Checks cost (29 Dec, client: "make this how all future teams run"): look at CI once when it should be done; re-run a failed job at most
+  once, only for a shown flake; group finished PRs into few releases. Docs-only PRs and main merges that equal a green PR's tree skip the
+  browser checks (N909, `build.yml`). The full rule is in `CLAUDE.md` ("How checks run").
 - In the PR: tick the row in `REAL_PLAN.md`, update `STATE.md`'s lines for what changed. Not `VERSION` or `HISTORY.md`.
 - Ship: `python3 tools/ship.py "words"`: merges main, takes the next free version, writes `VERSION` and one `HISTORY.md` line (only it
   writes those), quick checks, pushes, merges. Main's CI red? Fix it first, from one read of the failing job's log.

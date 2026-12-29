@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: read
+  checks: read   # N909: main's merge reads whether the pull request's browser checks passed
 
 concurrency:   # a pull request's newer push replaces its run; on main every merge gets its own run, never cancelled (N258: with one group a
   # newer merge dropped the pending one, so runs 937-957 all ended cancelled and main's CI never finished)
@@ -139,6 +140,8 @@ jobs:
         run: python tools/checks.py --only sizes
       - name: Only documents changed? (then the browser checks rest)
         id: changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then range="origin/${{ github.base_ref }}...HEAD"
           elif [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then range="${{ github.event.before }}..${{ github.sha }}"
@@ -147,6 +150,22 @@ jobs:
           # N258: the PC's walk (hitch, the longest) only when the 3D, the house, the speed budget, the packages or CI changed
           if [ -n "$range" ] && ! git diff --name-only $range | grep -qE '^media-wall/src/[^/]*\.(py|js|css)$|^media-wall/src/room3d/|^house/|^tools/(check_site\.py|perf_budget\.json)$|^package|^\.github/'; then
             echo 'checks=["site","features","page","taps-1280","taps-390"]'; else echo 'checks=["site","features","hitch-speed","hitch-walk","page","taps-1280","taps-390"]'; fi >> "$GITHUB_OUTPUT"
+          # N909 (Emma, 29 Dec: "make the usage and time spent on checks less"): a merge to main whose tree is exactly the pull request's
+          # head (nothing else came in) has been checked when one of the PR's commits had every browser check green and only
+          # VERSION or documents changed after it (tools/ship.py pushes its version commit and merges at once, so the head's own run is
+          # still going). Any other difference, a missing, cancelled or red check, or a hand-run build runs them all, as before.
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/main" ] && git rev-parse -q --verify HEAD^2 >/dev/null 2>&1 \
+             && git diff --quiet HEAD^2 HEAD; then
+            tip=$(git rev-parse HEAD^2); ok=no
+            for c in $(git rev-list --max-count=8 HEAD^1..HEAD^2); do
+              if git diff --name-only $c $tip | grep -qvE '^VERSION$|^docs/|\.md$'; then break; fi
+              r=$(gh api "repos/${{ github.repository }}/commits/$c/check-runs?per_page=100" \
+                --jq '[.check_runs[]|select(.name|startswith("browser"))] | if length>0 and all(.conclusion=="success") then "yes" else "no" end' 2>/dev/null || echo no)
+              if [ "$r" = "yes" ]; then ok=yes; echo "browser checks green on $c"; break; fi
+            done
+            echo "same tree as the pull request's head; already checked: $ok"
+            if [ "$ok" = "yes" ]; then echo "heavy=false" >> "$GITHUB_OUTPUT"; fi
+          fi
           cat "$GITHUB_OUTPUT"
       - name: Hand the site to the browser checks
         uses: actions/upload-artifact@v7
