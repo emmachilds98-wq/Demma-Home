@@ -25,6 +25,9 @@ def _master_front():
 ROWS = [
     # id, room, what, where, drawn, (how, path)
     ("bath_ceiling", "bathroom", "The ceiling over the toilet", "up from the floor", lambda: D.BATH["beam_y"], ("set", ("BATH", "beam_y"))),
+    ("bath_vent_shift", "bathroom", "The ceiling box: how far forward", "toward the door from the dormer's front edge (also bedroom 2's)", lambda: D.VENT["shift"], ("set", ("VENT", "shift"))),
+    ("bath_vent_drop", "bathroom", "The ceiling box: how far it hangs down", "below the ceiling over the toilet (also bedroom 2's)", lambda: D.VENT["drop"], ("set", ("VENT", "drop"))),
+    ("bath_vent_w", "bathroom", "The ceiling box: its width", "across, front to back (also bedroom 2's)", lambda: D.VENT["w"], ("set", ("VENT", "w"))),
     ("bath_slope", "bathroom", "Where the slope starts over the tiled box", "up from the floor", lambda: D.BATH["slope_y0"], ("set", ("BATH", "slope_y0"))),
     ("bath_vanity", "bathroom", "The vanity's width", "along its front", lambda: round(D.BATH["vanity"]["z"][1] - D.BATH["vanity"]["z"][0], 1), ("length", ("BATH", "vanity", "z"))),
     ("bath_cord", "bathroom", "The light's pull cord", "ceiling to the bob", lambda: D.PULL_CORDS[0]["drop"], ("set", ("PULL_CORDS", 0, "drop"))),
@@ -61,6 +64,14 @@ ROWS = [
     ("living_door", "living", "The living room door's width", "inside the frame", lambda: (lambda g: g.DOOR_X[1] - g.DOOR_X[0])(__import__("model").Gm), None),   # fitted between the breast and the wider stairs
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
+    ("porch_meter_across", "porch", "The meter cupboard: how far it comes out across the porch", "porch wall to garage wall, outside", lambda: D.PORCH_SET["meter_across"], ("set", ("PORCH_SET", "meter_across"))),   # N830, E: her 'slimmer, 40cm max'
+    ("porch_bin_across", "porch", "The bin cupboard: how far it comes out across the porch", "porch wall to party wall, outside", lambda: D.PORCH_SET["bin_across"], ("set", ("PORCH_SET", "bin_across"))),   # N830, E: her 'at least 60cm'
+    ("porch_meter_len", "porch", "The meter cupboard: front to back of the house", "outside, 72.6 at most (the hall's wall)", lambda: D.PORCH_SET["meter_len"], ("set", ("PORCH_SET", "meter_len"))),   # N830, E
+    ("porch_bin_len", "porch", "The bin cupboard: front to back of the house", "outside, 72.6 at most (the hall's wall)", lambda: D.PORCH_SET["bin_len"], ("set", ("PORCH_SET", "bin_len"))),   # N830, E
+    ("porch_meter_door", "porch", "The meter cupboard's door width", "inside the frame", lambda: D.PORCH_SET["meter_door"], ("set", ("PORCH_SET", "meter_door"))),   # N830, E
+    ("porch_bin_door", "porch", "The bin cupboard's door width", "inside the frame", lambda: D.PORCH_SET["bin_door"], ("set", ("PORCH_SET", "bin_door"))),   # N830, E
+    ("porch_door_w", "porch", "The front door's leaf width", "inside the frame, a hand narrower than the porch", lambda: D.PORCH_SET["door_w"], ("set", ("PORCH_SET", "door_w"))),   # N830, E
+    ("porch_door_off", "porch", "The front door from the porch's middle", "+ towards the bin cupboard, - towards the meters", lambda: D.PORCH_SET["door_off"], ("set", ("PORCH_SET", "door_off"))),   # N830, E: centred
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
     ("garage_ldesk", "garage", "The L desk's long run", "along the wall", lambda: D.GARAGE["desk"]["len"], ("set", ("GARAGE", "desk", "len"))),
     ("garage_ldesk_d", "garage", "The L desk's depth", "front to back", lambda: D.GARAGE["desk"]["d"], ("set", ("GARAGE", "desk", "d"))),
@@ -68,6 +79,9 @@ ROWS = [
     ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),
     ("garden_border", "garden", "The bed by the path, fence to path", "across the bed", lambda: D.BACK_GARDEN["border"], ("set", ("BACK_GARDEN", "border"))),
     ("garden_depth", "garden", "The garden's length to the far fence", "from the back wall", lambda: D.BACK_GARDEN["length"], ("set", ("BACK_GARDEN", "length"))),   # survey_data.GARDEN_DEPTH
+    ("garden_store_x", "garden", "The storage box's start, from the east fence side", "along the back wall (it runs to the west fence)", lambda: D.BACK_GARDEN["store_x0"], ("set", ("BACK_GARDEN", "store_x0"))),
+    ("garden_store_d", "garden", "The storage box's depth", "out from the back wall", lambda: D.BACK_GARDEN["store_d"], ("set", ("BACK_GARDEN", "store_d"))),
+    ("garden_store_h", "garden", "The storage box's height", "floor to lid", lambda: D.BACK_GARDEN["store_h"], ("set", ("BACK_GARDEN", "store_h"))),
     ("garden_lawn", "garden", "The lawn's length to the trees", "from the back wall", lambda: D.BACK_GARDEN["lawn_end"], ("set", ("BACK_GARDEN", "lawn_end"))),
     ("secret_pier", "secret", "The brick pier's length", "out from the back wall", lambda: D.SECRET["pier"]["d"], ("set", ("SECRET", "pier", "d"))),
 ]

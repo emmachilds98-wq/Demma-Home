@@ -79,6 +79,24 @@ TYPES = {
     "eavesdoor": dict(n="Eaves cupboard doors", look="mf_eavesdoor", what="two painted doors, 49 wide, into the closed-off eaves, a frame round them",
                       size=lambda w, d, h: (w, min(d, 8), h), oak=lambda W, D, H: _oak((W, 6), (W, 6), (H, 6), (H, 6)), ply=lambda W, D, H: _oak((W, H)),
                       fit=lambda W, D, H: [("hinges", 4, HINGE), ("knobs", 2, 4), ("magnetic catches", 2, 3)], days=1),
+    "toolwall": dict(n="Tool wall: French cleats, every tool in outline", look="mf_toolwall", what="a ply panel with oak cleats, hammers, saws, spanners, pliers, drill, level and clamps hung in rows, tins for fixings",
+                     size=lambda w, d, h: (w, min(d, 12), min(h, 140)), oak=lambda W, D, H: _oak((W, 40), (W, 40)), ply=lambda W, D, H: _oak((W, H)),
+                     fit=lambda W, D, H: [("tins and hooks", 1, 30)], days=1),
+    "workbench": dict(n="Workbench with vice and drawers", look="mf_workbench", what="a 5 cm ply top, a vice, two drawers and a cupboard, a bench lamp, power tools below",
+                      size=lambda w, d, h: (w, min(d, 60), 90), oak=lambda W, D, H: _oak((W, D)), ply=lambda W, D, H: _oak((W, D), (D, H), (D, H), (W, H), (W, 60)),
+                      fit=lambda W, D, H: [("vice", 1, 60), ("drawer runners, a pair", 2, RUNNERS), ("bench lamp", 1, 20), ("hinges", 2, HINGE)], days=2),
+    "hoist": dict(n="Ceiling hoist for a bike and a ladder", look="mf_hoist", what="two ceiling pulleys and rope, a bike hung by its wheels, a ladder on rails",
+                  size=lambda w, d, h: (w, d, min(h, 85)), oak=lambda W, D, H: 0,
+                  fit=lambda W, D, H: [("bike hoist pulley kit", 1, 35), ("ladder rails and straps", 1, 25)], days=0.5),
+    "boxbay": dict(n="Box bay for large boxes", look="mf_boxbay", what="deep ply shelves for six large boxes, two tall flat ones at the side",
+                   size=lambda w, d, h: (w, min(d, 60), min(h, 200)), oak=lambda W, D, H: 0, ply=lambda W, D, H: _oak((H, D), (H, D), *[(W, D)] * 5),
+                   fit=lambda W, D, H: [("screws and brackets", 1, 15)], days=1),
+    "gstore": dict(n="House storage cupboard", look="mf_gstore", what="a tall slim cupboard, two doors, shelves for paint, cleaning things, bin bags and the vacuum",
+                   size=lambda w, d, h: (w, min(d, 55), min(h, 200)), oak=lambda W, D, H: 0, ply=lambda W, D, H: _oak((H, D), (H, D), (W, H), *[(W, D)] * 5),
+                   fit=lambda W, D, H: [("hinges", 4, HINGE), ("handles", 2, 6)], days=1.5),
+    "gardenrack": dict(n="Garden tools: wall rack and a place for the mower", look="mf_gardenrack", what="a rail with spade, fork, rake, broom, strimmer, loppers and shears on hooks, the mower parked in front",
+                       size=lambda w, d, h: (w, min(d, 100), min(h, 210)), oak=lambda W, D, H: 0, ply=lambda W, D, H: _oak((W, 40)),
+                       fit=lambda W, D, H: [("steel rail and hooks", 1, 35)], days=0.5),
     "airer": dict(n="Ceiling pulley airer, made to length", look="st_airer", what="cast-iron rack ends, four pine laths cut to the place, a pulley",
                   size=lambda w, d, h: (w, min(d, 38), min(h, 17)), oak=lambda W, D, H: 0,
                   fit=lambda W, D, H: [("Clothesmaid kit with laths cut to length", 1, 74.99 + 15 * max(0, (W - 90) / 30))], days=0.25),
@@ -97,11 +115,12 @@ TYPES = {
 NAMED = {"records": "records", "faceout": "faceout", "bath_slope": "slope", "store": "pullout", "hall_floor3": "bench",
          "landing_floor4": "alcove", "landing_floor5": "alcove",
          "master_winseat": "radbench", "master_bedhead": "bedhead",
-         "bed2_winseat": "recseat", "bed2_eaves": "eavesdoor", "living_winseat": "radbench"}
+         "bed2_winseat": "recseat", "bed2_eaves": "eavesdoor", "living_winseat": "radbench",
+         "garage_toolwall": "toolwall", "garage_bench": "workbench", "garage_hoist": "hoist", "garage_gardenrack": "gardenrack"}
 # N700: more than one piece a place (a place's first piece is _type_for's): (place, type), id mf_<place>_<type>
 EXTRA = [("landing_floor3", "display"), ("landing_floor3", "fullcab"), ("landing_floor6", "fullcab"), ("landing_floor2", "fullcab"),
          ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall"),
-         ("office_low", "tower")]
+         ("office_low", "tower"), ("garage_floor3", "boxbay"), ("garage_floor2", "gstore")]
 GAP_TYPE = {"wall": "wallcab", "lamp": "lamp", "table": "sidetable"}
 
 

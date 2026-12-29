@@ -49,14 +49,18 @@ function hmGo(r) {   // a tab: its card at once, and you taken there (its shader
   if (ROOM_VIEW[r]) { goRoom(ROOM_VIEW[r]); return; }
   const b = R.HOUSE3.rooms[r]; readyThen(WALK_VIEW[r], () => { if (GS.hmTo === r) goStand((b[0] + b[1]) / 2, b[4], (b[2] + b[3]) / 2, null, 1100); });
 }
+function hmParts(r) {   // N805: the surfaces Walls holds, a chip each
+  const sl = (((R.HOUSE3 || {}).finish_areas || {})[r] || {}).slope; return [["0", "Walls"], ["4", "Ceiling"], ["17", "Woodwork"], ...(sl ? [["29", "Slopes"]] : [])];
+}
 function hmHead() {   // the head on the cards' box, or none for a piece's own card
-  const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on && GS.actId === "dg:" + LIVR);
-  if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), sub = GS.actId !== hmCard(r, sec);
+  const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on ? GS.actId : "");
+  if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), parts = sec === "walls" ? hmParts(r) : [],
+    sub = GS.actId !== hmCard(r, sec) && !parts.some(([k]) => GS.actId === `fin:${r}:${k}`);
   if (!h) { h = document.createElement("div"); h.id = "r3d-hm"; h.className = "hm-head"; act.querySelector(".grab").after(h);
     h.innerHTML = `<div class="hm-tabs"><button type="button" class="hm-all" data-hmall="1" aria-label="All rooms" title="All rooms"><span class="ms" aria-hidden="true">grid_view</span></button>`
       + `<div class="hm-row" role="group" aria-label="Rooms">${HM_FLOORS.map(([f, L]) => `<span class="hm-fl">${f}</span>`
         + L.filter(hmHas).map(q => `<button type="button" data-hmroom="${q}">${hmName(q)}</button>`).join("")).join("")}</div>`
-      + `<button type="button" class="x" aria-label="Close"><span class="ms" aria-hidden="true">close</span></button></div><div class="hm-secs" role="group"></div>`;
+      + `<button type="button" class="x" aria-label="Close"><span class="ms" aria-hidden="true">close</span></button></div><div class="hm-secs" role="group"></div><div class="hm-parts r3d-finsc" role="group" aria-label="Which part"></div>`;
     qs(".hm-row", h).addEventListener("wheel", e => { if (e.deltaY && !GS.hmAll) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
   h.classList.toggle("all", !!GS.hmAll); qs(".hm-all", h).setAttribute("aria-expanded", String(!!GS.hmAll));
   const n = roomUps(r).length, was = h.dataset.r;
@@ -65,6 +69,8 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   const html = hmSecs(r).map(([k, t]) => `<button type="button" data-hmsec="${k}" aria-pressed="${k === sec}">${t}${k === "ups" && n ? `<b>${n}</b>` : ""}</button>`).join("");
   if (s.dataset.h !== html) { const f = s.contains(document.activeElement) && document.activeElement.dataset.hmsec;
     s.innerHTML = html; s.dataset.h = html; if (f) qs(`[data-hmsec="${f}"]`, s)?.focus(); }
+  const pt = qs(".hm-parts", h); pt.hidden = !parts.length;
+  pt.innerHTML = parts.map(([k, t]) => `<button type="button" data-hmpart="${k}" aria-pressed="${GS.actId === `fin:${r}:${k}`}">${t}</button>`).join("");
   let b = qs(".hm-back", act); if (b) b.remove();   // one of a section's own cards: back to it, by its name
   act.classList.toggle("sub", sub);
   if (sub) { b = document.createElement("button"); b.type = "button"; b.className = "hm-back"; b.dataset.actopen = hmCard(r, sec);
@@ -72,21 +78,23 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   if (was !== r || GS.hmAll) { h.dataset.r = r; const t = qs(`[data-hmroom="${r}"]`, h), w = qs(".hm-row", h);
     if (t && !GS.hmAll) w.scrollLeft = t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2; }
 }
-function hmLiv(on) {   // the living room's own panel, shown in its tab while that's open; back in the dock's panel after
-  const p = qs("#r3d-dp-room"); let h = qs("#r3d-hm-liv"); if (!p || (!on && !h)) return;
-  if (!h) { h = document.createElement("div"); h.id = "r3d-hm-liv"; h.className = "r3d-ui"; act.append(h); GS.hmPar = p.parentNode; }
-  h.hidden = !on; if (on && p.parentNode !== h) { h.append(p); p.hidden = false; } else if (!on && p.parentNode === h) { GS.hmPar.append(p); p.hidden = true; }
+function hmLiv(id) {   // N806: the living room's own panel, or its lights from View, shown in its tab while that's open; each back in its place after
+  const want = id === "dg:" + LIVR ? "#r3d-dp-room" : id === "hlit:" + LIVR ? ".r3d-livlights" : ""; if ((GS.hmLivAt || "") === want) return;
+  let h = qs("#r3d-hm-liv"); if (!h) { h = document.createElement("div"); h.id = "r3d-hm-liv"; h.className = "r3d-ui"; act.append(h); }
+  for (const [n, at, hid] of GS.hmOut || []) { at.replaceWith(n); n.hidden = hid; }
+  GS.hmOut = want ? qsa(want).map(n => { const at = document.createComment("hm"), hid = n.hidden; n.replaceWith(at); h.append(n); n.hidden = false; return [n, at, hid]; }) : [];
+  GS.hmLivAt = want; h.hidden = !want;
 }
 function hmScroll(id) {   // a new card from its top, a section where you left it
   if (GS.hmLast === id) return; const L = GS.hmTops || (GS.hmTops = {}); if (GS.hmLast) L[GS.hmLast] = GS.hmTop || 0;
   GS.hmLast = id; const n = String(id).split(":").length; act.scrollTop = n < 3 ? L[id] || 0 : 0; GS.hmTop = act.scrollTop;
 }
 if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, { passive: true });
-  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-dgplan]"); if (performance.now() - actAt < 350) return;
+  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-hmpart],[data-dgplan]"); if (performance.now() - actAt < 350) return;
     const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
     if (d.hmall) { GS.hmAll = !GS.hmAll; act.classList.remove("low"); renderAct(); } else if (d.hmroom) hmGo(d.hmroom); else if (d.dgplan) dgPlan(d.dgplan);
-    else if (d.hmsec === "lights" && hmRoomOf(GS.actId) === LIVR) DemmaTools.open("views");
+    else if (d.hmpart) { GS.actId = `fin:${hmRoomOf(GS.actId)}:${d.hmpart}`; renderAct(); }
     else { GS.actId = hmCard(hmRoomOf(GS.actId), d.hmsec); act.classList.remove("low"); renderAct(); } }, true); }
 
 /* a room's Designs, by the part of the room. A group: {key, part, name, c: [[key, name, line, colour, [lo, hi], its pieces]], on, plan,
@@ -99,13 +107,16 @@ function dgGroups(r) {
     if (p.cook === "raised") kit("hob", "The hob", 108, "kith2", KIT_HOB, p.hob, { now: ["kitchen.cooker"] }); }
   if (r === "kitchen" || r === "lower_store") kit("fridge", "The fridge", 101, "kitr", KIT_FRIDGE, p.fk, r === "kitchen" ? { now: ["kitchen.fridge"] } : { now: ["kopt.fridge.larder"] });
   for (const n of at) { const G = KOPT()[n]; L.push({ key: n, slot: +n, part: koptPart(+n), name: G.name, at: "kopt", pre: n + ".", on: koptNow(+n), plan: G.plan, c: G.c }); }
+  const mg = r === "bathroom" && L.find(g => g.slot === 151), mn = mg && bathNow().m;   // the arched mirrors of slot 97 with the group's own: one row, one pick
+  if (mg) { mg.c = [...mg.c, ...BATH_MIRS.filter(([k]) => k === "arch" || k === "brass" || k === mn).map(m => ["m-" + m[0], m[1], `${m[2]} × ${m[3]}, ${m[1].toLowerCase()}`, m[6], m[7], []])];
+    if (mn !== "oak") mg.on = "m-" + mn; }
   const go = (part, name, id, now, ch) => L.push({ go: id, part, name, now, ch });
   if (r === "outside") { const o = (S.fin || {}).outside || {}, c = n => o[n] ? finCap(finName(o[n])) : "White";
     go("window", "Window frames", "fin:outside:9", c(9), !!o[9]); go("door", "Front door", "fin:outside:10", c(10), !!o[10]); return L; }
   winsOf(r).forEach((w, j, W) => { const q = winNow(r, j); go("window", W.length > 1 ? `Window ${j + 1}` : "Curtains and blinds", `win:${r}:${j}`, finCap(winSay(q.k, q.c)), !!finGet(r, 70 + j)); });
   if (r === "kitchen") { const q = kitNow(), nm = (K, k) => (K.find(([x]) => x === k) || [0, ""])[1];
     go("storage", "The units", "fin:kitchen:92", `${nm(KIT_FRONTS, q.f)}, ${nm(KIT_TOPS, q.t).toLowerCase()} top`, [92, 93, 94, 106].some(n => finGet(r, n))); }
-  if (r === "bathroom") go("appliance", "Taps, bath panel and mirror", "fin:bathroom:95", "", [95, 96, 97].some(n => finGet(r, n)));
+  if (r === "bathroom") go("appliance", "Taps and bath panel", "fin:bathroom:95", upNm(BATH_FITS, bathNow().f), [95, 96].some(n => finGet(r, n)));
   if (r === "master") go("furniture", "The bedding", "fin:master:20", finGet(r, 20) ? (FIN_BED.find(([h]) => h === finGet(r, 20)) || [0, ""])[1] : "The plan's", !!finGet(r, 20));
   if (["kitchen", "bathroom", "wc"].includes(r)) { const q = tileOf(r); go("also", r === "bathroom" ? "The tiles" : "The splashback", `fin:${r}:90`, q ? q.st[1] : "The plan's", !!q); }
   const own = (key, name, part, tray, on, now, plan = "") => { if (tray) L.push({ key, name, part, tray, on, plan, now }); };
@@ -115,9 +126,9 @@ function dgGroups(r) {
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
   return L;
 }
-function dgHome(n) { return n === 104 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
+function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
-  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; }
+  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; if (g.slot === 151) o[q][97] = null; }
   for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: as it is`); renderAct();
 }
 function dgIcon(c, t, ic) {   // a swatch in its colour, with what it is on it

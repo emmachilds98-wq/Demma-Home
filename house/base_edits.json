@@ -47,17 +47,17 @@
   "office.monitors~along": {
    "item": "office.monitors",
    "field": "along",
-   "value": 18.6
+   "value": 22.6
   },
   "office.dual~along": {
    "item": "office.dual",
    "field": "along",
-   "value": 100.6
+   "value": 98.6
   },
   "office.dual~out": {
    "item": "office.dual",
    "field": "out",
-   "value": 6
+   "value": 4
   },
   "office.monitors~out": {
    "item": "office.monitors",
@@ -168,6 +168,91 @@
    "item": "wc.toilet",
    "field": "along",
    "value": 17.9
+  },
+  "office.dual~w": {
+   "item": "office.dual",
+   "field": "w",
+   "value": 124
+  },
+  "office.monitors~up": {
+   "item": "office.monitors",
+   "field": "up",
+   "value": 73
+  },
+  "light.master~along": {
+   "item": "light.master",
+   "field": "along",
+   "value": 100.5
+  },
+  "light.master~out": {
+   "item": "light.master",
+   "field": "out",
+   "value": 122
+  },
+  "light.master~up": {
+   "item": "light.master",
+   "field": "up",
+   "value": 188
+  },
+  "kopt.larder.bagpair~along": {
+   "item": "kopt.larder.bagpair",
+   "field": "along",
+   "value": 112.8
+  },
+  "kopt.larder.bagpair~out": {
+   "item": "kopt.larder.bagpair",
+   "field": "out",
+   "value": 60
+  },
+  "kopt.larder.bagpair~turn": {
+   "item": "kopt.larder.bagpair",
+   "field": "turn",
+   "value": 1
+  },
+  "kopt.larder.custom~turn": {
+   "item": "kopt.larder.custom",
+   "field": "turn",
+   "value": 1
+  },
+  "kopt.larder.custom~along": {
+   "item": "kopt.larder.custom",
+   "field": "along",
+   "value": 112.8
+  },
+  "kopt.larder.custom~out": {
+   "item": "kopt.larder.custom",
+   "field": "out",
+   "value": 36
+  },
+  "store_e~along": {
+   "item": "store_e",
+   "field": "along",
+   "value": 5.3
+  },
+  "garage.ldesk~w": {
+   "item": "garage.ldesk",
+   "field": "w",
+   "value": 200
+  },
+  "kopt.landing.mirror.tall~along": {
+   "item": "kopt.landing.mirror.tall",
+   "field": "along",
+   "value": 209.2
+  },
+  "kopt.landing.stairs.ledges~along": {
+   "item": "kopt.landing.stairs.ledges",
+   "field": "along",
+   "value": 23.2
+  },
+  "bath.mat~along": {
+   "item": "bath.mat",
+   "field": "along",
+   "value": 86.3
+  },
+  "bath.mat~out": {
+   "item": "bath.mat",
+   "field": "out",
+   "value": 40
   }
  },
  "dropped": {

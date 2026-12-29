@@ -374,6 +374,59 @@ Object.assign(HCAT, {
     b: (W, H, D, B) => { const f = 4; B(ST, 0, 0, 0, W, f, D); B(ST, 0, H - f, 0, W, H, D); B(ST, 0, 0, 0, f, H, D); B(ST, W - f, 0, 0, W, H, D); B(ST, W / 2 - 0.8, 0, 0, W / 2 + 0.8, H, D);
       for (const [a, b] of [[f + 0.3, W / 2 - 1.1], [W / 2 + 1.1, W - f - 0.3]]) B("door_white", a, f + 0.3, D - 3, b, H - f - 0.3, D - 0.4);
       for (const u of [W / 2 - 5, W / 2 + 3.4]) B("knob", u, H / 2 - 1.5, D - 0.4, u + 1.6, H / 2 + 1.5, D); } },
+  /* N830 to N834: the garage's tools and storage, in plain birch ply and steel (the room's own look) */
+  mf_toolwall: { n: "Tool wall: French cleats", k: "idea", w: 150, d: 12, h: 140, ref: "madefit", src: "Made to fit, 12 mm ply panel, oak cleats",
+    b: (W, H, D, B) => { B("birch", 0, 0, 0, W, H, 1.5); for (const v of [18, 52, 86, 120]) B(ST, 1, v, 1.5, W - 1, v + 3, 3.5);   // the panel and four cleat rails
+      for (let i = 0; i < 4; i++) { const u = 8 + i * 12; B("pine", u + 3, 54, 3.5, u + 5, 70, 5); B("steel", u + 1, 70, 3.5, u + 7, 74, 6.5); }   // hammers and mallets by the head
+      for (let i = 0; i < 3; i++) { const u = 62 + i * 22; B("steel", u, 90, 3.5, u + 19, 112, 4.2); B("black", u + 2, 112, 3.5, u + 8, 119, 5.5); }   // saws: blade, handle
+      for (let i = 0; i < 8; i++) B("steel", 8 + i * 5, 20 - (i % 3) * 3, 3.5, 11 + i * 5, 50 - (i % 3) * 3, 4.8);   // spanners, graded
+      for (let i = 0; i < 6; i++) { const u = 52 + i * 5; B("steel", u, 56, 3.5, u + 1.2, 80, 4.7); B(i % 2 ? "black" : "brass", u - 0.4, 40, 3.5, u + 1.6, 56, 5.5); }   // screwdrivers
+      for (let i = 0; i < 3; i++) { const u = 90 + i * 9; B("black", u, 30, 3.5, u + 5, 50, 5.5); B("steel", u + 0.5, 50, 3.5, u + 4.5, 60, 4.8); }   // pliers
+      B("brass", 92, 122, 3.5, 148, 128, 6); B("black", 94, 60, 3.5, 94 + 20, 64, 5);   // a spirit level; a tape
+      B(ST, 8, 86, 3.5, 40, 87.8, 12); B("black", 12, 88, 4, 26, 102, 9); B("steel", 26, 94, 5, 38, 96, 7);   // a shelf for the drill
+      for (let i = 0; i < 4; i++) B("storebox", 112 + i * 9, 20, 3.5, 119 + i * 9, 30, 8); } },
+  mf_workbench: { n: "Workbench with vice and drawers", k: "idea", w: 150, d: 60, h: 90, ref: "madefit", src: "Made to fit, 12 mm ply, 5 cm top, a vice",
+    b: (W, H, D, B) => { const T = 1.8; B("birch", 0, H - 5, 0, W, H, D); B("pine", 0, H - 6, 0, W, H - 5, D);   // the top, an edging under
+      for (const u of [0, 55, W - T]) B("birch", u, 0, 0, u + T, H - 6, D - 1);   // the frame
+      B("birch", T, 0, 0, W - T, H - 6, 1); B("birch", T, 6, 1, W - T, 8, D - 3); B("birch", 55, 30, 1, W - T, 32, D - 3);   // back, the plinth, a shelf
+      for (const v of [40, 15]) { B("birch", 0.3 + T, v, D - 1, 55 - 0.3, v + 24, D); B("handle_black", 20, v + 17, D, 36, v + 19, D + 1.5); }   // two drawers
+      B("door_wood", 56, 9, D - 1, W - 0.3, 29, D); B("door_wood", 56, 33, D - 1, W - 0.3, 79, D); B("handle_black", 62, 55, D, 64, 70, D + 1.5);   // the cupboard
+      B("steel_dark", W - 22, H, D - 22, W - 8, H + 9, D - 6); B("steel", W - 24, H + 2, D - 8, W - 6, H + 9, D - 4); B("black", W - 4, H + 3, D - 9, W + 2, H + 5, D - 7);   // the vice
+      B("black", 10, H, 6, 12, H + 40, 8); B("black", 10, H + 40, 6, 36, H + 42, 8); B("led", 30, H + 38, 5, 36, H + 40, 9);   // a bench lamp on its arm
+      B("black", 70, H, 14, 112, H + 12, 40); B("steel", 70, H + 12, 14, 80, H + 16, 40);   // a drill case
+      B("storebox", 78, 8, 8, 108, 28, D - 10); } },
+  mf_hoist: { n: "Ceiling hoist for a bike and a ladder", k: "idea", w: 38, d: 180, h: 85, ref: "madefit", src: "Made to fit, bike hoist pulleys and ladder rails",
+    b: (W, H, D, B) => { const c = W / 2;
+      const disc = (m, tc, vc, r) => { for (let i = -r; i <= r; i += 3) { const hw = Math.sqrt(r * r - i * i); B(m, c - 1.4, vc + i, tc - hw, c + 1.4, vc + i + 3, tc + hw); } };
+      for (const t of [28, 152]) { B("steel_dark", c - 4, H - 6, t - 4, c + 4, H, t + 4); B("steel", c - 0.3, 20, t - 0.3, c + 0.3, H - 6, t + 0.3); }   // the pulleys and their ropes
+      disc("black", 20, 20, 17); disc("steel_dark", 20, 20, 12); disc("black", 160, 20, 17); disc("steel_dark", 160, 20, 12);   // two wheels hung by the ropes
+      B("steel", c - 1, 30, 20, c + 1, 32, 160); B("steel", c - 1, 20, 100, c + 1, 44, 102); B("black", c - 4, 46, 90, c + 4, 48, 112);   // frame, seat post, saddle
+      B("steel", c - 5, 34, 156, c + 5, 36, 160); B("black", c - 1, 20, 18, c + 1, 36, 20);   // handlebar, fork
+      for (const u of [c - 14, c + 14]) { B("steel", u - 1, H - 10, 10, u + 1, H - 8, D - 10); }   // the ladder's rails
+      for (let t = 18; t < D - 16; t += 24) B("steel", c - 14, H - 11, t, c + 14, H - 9, t + 2.5);   // its rungs
+      for (const t of [14, D - 14]) { B("black", c - 16, H - 14, t, c - 12, H, t + 3); B("black", c + 12, H - 14, t, c + 16, H, t + 3); } } },   // its hangers
+  mf_boxbay: { n: "Box bay for large boxes", k: "idea", w: 80, d: 60, h: 200, ref: "madefit", src: "Made to fit, 12 mm ply shelves, large boxes",
+    b: (W, H, D, B) => { const T = 1.8, cw = 58; B("birch", 1, 0, 3, W - 1, 4, D - 4); for (const u of [0, W - T]) B("birch", u, 4, 0, u + T, H, D); B("birch", T, 4, 0, W - T, H, 0.8);
+      const n = 5, g = (H - 4) / n; for (let i = 1; i <= n; i++) B("birch", T, 4 + i * g - T, 0.8, cw + T, 4 + i * g, D);   // five shelves, the left column
+      for (let i = 0; i < n; i++) { const v = 4 + i * g; B("pine", T + 1, v, 3, cw, v + g - T - 4, D - 4);
+        B("paper", T + 1, v + (g - T) / 2 - 1, D - 4, cw, v + (g - T) / 2 + 2, D - 3.8); }   // a box a level, a tape
+      for (const [u, h] of [[cw + T + 1, 150], [cw + T + 8, 120]]) { B("pine", u, 4, 4, u + 7, 4 + h, D - 6);
+        B("paper", u + 1, 4 + h * 0.5, D - 6, u + 6, 4 + h * 0.5 + 3, D - 5.8); } } },   // two tall flat ones
+  mf_gstore: { n: "House storage cupboard", k: "idea", w: 40, d: 55, h: 200, ref: "madefit", src: "Made to fit, 12 mm ply, painted doors",
+    b: (W, H, D, B) => { const T = 1.8; B("birch", 1, 0, 3, W - 1, 6, D - 4); B("birch", 0, 6, 0, W, H, D - 2); B("birch", 0, H, 0, W, H + 0.1, D);
+      for (const [a, b] of [[0.3, W / 2 - 0.15], [W / 2 + 0.15, W - 0.3]]) B("door_white", a, 6.3, D - 2, b, H - 0.3, D - 0.4);
+      for (const u of [W / 2 - 4, W / 2 + 2.4]) B("handle_black", u, 95, D - 0.4, u + 1.6, 125, D + 1.2); } },
+  mf_gardenrack: { n: "Garden tools: wall rack and a place for the mower", k: "idea", w: 51, d: 100, h: 210, ref: "madefit", src: "Made to fit, a steel rail and hooks; the mower is hers",
+    b: (W, H, D, B) => { B("birch", 0, 120, 0, W, 160, 1.5); B("steel", 0, 150, 1.5, W, 153, 4);   // a backboard and its rail
+      const tools = [[3, "pine", 170, 8], [10, "pine", 170, 8], [17, "pine", 175, 7], [24, "steel", 160, 6], [31, "steel", 150, 6]];   // spade, fork, rake, broom, strimmer: handle height, head width
+      for (const [u, m, h, hw] of tools) { B(m, u, 150 - h * 0.6, 4, u + 2.5, 150 + 20, 6.5); B("steel", u - hw / 2 + 1, 150 - h * 0.6 - 8, 4, u + hw / 2 + 2, 150 - h * 0.6, 5.5); }
+      B("black", 31, 140, 4, 36, 160, 8); B("steel", 31, 140, 4, 33, 142, 14);   // the strimmer's motor and its guard
+      for (const u of [40, 45]) { B("steel", u, 118, 4, u + 1.5, 150, 5.5); B("black", u - 0.5, 118, 4, u + 2, 128, 6); }   // shears and loppers by their handles
+      const c = W / 2, w = 22, wheel = (u, t) => { for (let i = -6; i <= 6; i += 3) { const hw = Math.sqrt(36 - i * i); B("black", u, 7 + i, t - hw, u + 3, 10 + i, t + hw); } };
+      B("steel_dark", c - w, 9, 18, c + w, 21, 80); B("ivy", c - w + 4, 21, 22, c + w - 4, 28, 70);
+      wheel(c - w - 2, 26); wheel(c + w - 1, 26); wheel(c - w - 2, 72); wheel(c + w - 1, 72);   // the mower: deck, grass box, wheels
+      for (let k = 0; k < 6; k++) B("black", c - 12, 21 + k * 8, 80 + k * 2.4, c + 12, 24 + k * 8, 83 + k * 2.4);   // its handle, rising
+      B("black", c - 12, 68, 94, c + 12, 71, 96); } },
   mf_tower: { n: "Lit display tower", k: "idea", w: 36, d: 30, h: 108, ref: "madefit", src: "Made to fit, 18 mm oak, a warm LED strip",   // N744
     b: (W, H, D, B) => { const T = 1.8, n = 4, g = (H - 6 - T) / n; B(ST, 1, 0, 3, W - 1, 6, D - 4); for (const u of [0, W - T]) B(ST, u, 6, 0, u + T, H, D);
       B("birch", T, 6, 0, W - T, H, 0.6); for (let i = 0; i <= n; i++) B(ST, T, 6 + i * g, 0.6, W - T, 6 + i * g + T, D);
