@@ -239,3 +239,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.20** (29 Dec 2026): Bathroom: the ceiling box moved off the slope's top, the light over the bath where you circled
 - **V7.21** (29 Dec 2026): Handover for the next team
 - **V7.22** (29 Dec 2026): Bedroom 1's curtains close with no gaps; blinds sit inside the window
+- **V7.23** (29 Dec 2026): every item's textures more real: calmer wood, smoother gloss, plastics and books on shared textures
