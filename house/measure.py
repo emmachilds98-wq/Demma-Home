@@ -68,6 +68,9 @@ ROWS = [
     ("garden_path", "garden", "The path's width", "across the concrete", lambda: D.BACK_GARDEN["path"], ("set", ("BACK_GARDEN", "path"))),
     ("garden_border", "garden", "The bed by the path, fence to path", "across the bed", lambda: D.BACK_GARDEN["border"], ("set", ("BACK_GARDEN", "border"))),
     ("garden_depth", "garden", "The garden's length to the far fence", "from the back wall", lambda: D.BACK_GARDEN["length"], ("set", ("BACK_GARDEN", "length"))),   # survey_data.GARDEN_DEPTH
+    ("garden_store_x", "garden", "The storage box's start, from the east fence side", "along the back wall (it runs to the west fence)", lambda: D.BACK_GARDEN["store_x0"], ("set", ("BACK_GARDEN", "store_x0"))),
+    ("garden_store_d", "garden", "The storage box's depth", "out from the back wall", lambda: D.BACK_GARDEN["store_d"], ("set", ("BACK_GARDEN", "store_d"))),
+    ("garden_store_h", "garden", "The storage box's height", "floor to lid", lambda: D.BACK_GARDEN["store_h"], ("set", ("BACK_GARDEN", "store_h"))),
     ("garden_lawn", "garden", "The lawn's length to the trees", "from the back wall", lambda: D.BACK_GARDEN["lawn_end"], ("set", ("BACK_GARDEN", "lawn_end"))),
     ("secret_pier", "secret", "The brick pier's length", "out from the back wall", lambda: D.SECRET["pier"]["d"], ("set", ("SECRET", "pier", "d"))),
 ]

@@ -66,8 +66,11 @@ GARDEN_DEPTH = 1750.0
 # strip of muscari along its lawn side, the lawn to the trees at about 17 m, leaf litter under them to the far fence; a narrow bed along
 # the east fence. A wider concrete pad joins the back door to the path. The west fence is low by the house (the view photos), close-board
 # beyond; the east one lower all along (the client's photos, HOUSE.md)
+# N867 (Emma, 29 Dec: "a garden storage box to the left of the back door when looking out that goes across the wall to the fence but it
+# stores mainly soil and bbq things"): a lidded box against the back wall from the door's left edge (304, a few cm clear) to the west
+# fence; its depth 45 and height 70 are usual sizes for such a box (E, her real ones to follow in Measure)
 BACK_GARDEN = dict(x=(-12.0, 479.0), length=GARDEN_DEPTH, lawn_end=1450.0, border=80.0, path=70.0, edge=20.0, border_e=30.0,
-                   pad=dict(x0=218.0, d=90.0), fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
+                   pad=dict(x0=218.0, d=90.0), store_x0=310.0, store_d=45.0, store_h=70.0, fence_w=dict(low=110.0, low_to=450.0, h=180.0), fence_e=120.0,
                    src="B: the back photo (photo_house_rear_24oct.jpg), the summer photo and the view photos, sized against the house (E)")
 
 # (N30's rest; the client, 8 Nov 2026: "make decisions for me"): ideas for the back garden, only to look at (one line each: what,
