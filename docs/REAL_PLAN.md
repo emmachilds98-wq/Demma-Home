@@ -16,6 +16,8 @@ Sections 1–28 (5–23 Nov) are in `docs/archive/REAL_PLAN_1-28.md`, sections 2
 A comment or note that says "REAL_PLAN section 20" (or any number up to 36) means those files; a done row's full text is in
 `docs/archive/REAL_PLAN_done_rows.md`. Rows from 1–28 still open or in part are listed at the top of `REAL_PLAN_1-28.md`.
 
+**Release 1 (PR 666, 29 Dec):** 657, 656, 659, 660, 654, 655, 665 and 658 shipped together as one version; 661 and 663 are release 2; 662 stays a draft.
+
 ## Open work in order (29 Dec 2026, main V7.05)
 Shipped since V7.01: N824 lights fade (V7.03), N770-N772 WC (V7.04), N780 kitchen door (V7.05). PRs in this order, each merges main first, then `ship.py --pr`:
 1. **PR 647** (N758, N758b: her V6.100 and V7.01 links as the base). 2. **PR 646** (N790-N794 kitchen gas pipe, covers, layouts). 3. **PR 652** (larder, cat flap, bowls, socket, heat pad; renumber its N790s to N821-N823). 4. **PR 649** (N810 litter trays; page slots, hide list, `check_model`). 5. **kitchen WIP branch** `claude/project-thread-gjhbo3-n795-wip` (N795 and layouts) to a PR. 6. **PR 648** last (N800-N803 Designs by part; it tags every `KOPT()` group). Close **PR 499** (N270; N685 did it). PR 654 (N830 bin cupboard) is its own thread.
