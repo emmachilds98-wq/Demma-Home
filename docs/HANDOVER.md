@@ -20,7 +20,13 @@ photo, N756). Versions now go V7, V7.01 ... (`ship.py` FROM = "7.00"). Since V6.
 the walk's real hitch N755, bathroom tiles, plan tidy, drive tracks N733); V6.98 textures (white doors, mat pile, bathroom tiles); V6.99
 upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bathroom looks good at 6.99". Her V6.100 link had 0 page errors.
 
-**Open PRs, in the order to ship** (each: merge main into it, renumber its section and rows if they clash with main, `tools/checks.py
+**Ship in this order** (one at a time; after each, merge main into the next): **650** (light files only, any time) → **647** → **645**
+(both `base_edits.json` and `seedBase`; 645 alone touches `25_dock.js`) → **646** → **644** → **652** → **649** → the kitchen WIP branch
+`claude/project-thread-gjhbo3-n795-wip` (the boxed strip over the back door and three more layouts; make it a PR after 646) → **648** last
+(N800 tags every `KOPT()` group, so it goes after all the groups exist; it rebuilds the Designs card in `25_dock.js`). Every one from 646 to
+the WIP branch edits `house/model.py`, `survey_data.py` and `22_kitopts.js`: expect small conflicts in the slot lists; keep both sides.
+
+**Open PRs, in that order's detail** (each: merge main into it, renumber its section and rows if they clash with main, `tools/checks.py
 --quick`, push, wait for CI green, then `python3 tools/ship.py "her words" --pr N`; never merge any other way):
 1. **PR 647** (N758, branch `claude/project-thread-8s69xz`): her V6.100 link is the base: 6 larder rows in `house/base_edits.json` (40
    rows), her colours and Designs in `client_finishes.json` and the plan scheme v7 (`plan_finishes.json`), and `seedBase` gives each base row
@@ -54,9 +60,8 @@ upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bat
 9. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
    between rooms instead of switching. Cause, confirmed: the phone's (and Fast's, `?pool`) 8 pooled lights were handed to the nearest
    rooms' lights at a doorway in one frame, and the warm-up's off-screen visits left the pool shuffled. Built: `fadeSet`/`fadeTick`/`fadeNow`
-   (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Left: measure with
-   `THREE_LOCAL=node_modules/three python3 tools/walkprobe.py _site phone` ("per frame: lit" should reach 0; 41 on main, 37 before
-   `poolBack`), then CI and ship. Suspected, unchecked: by day on a phone the sun's shadow box switches at the living room door (`sunAt`).
+   (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Measured on the phone walk: 0 lights jump
+   (41 on main). Left: CI, one look, ship. Its rows are section 100 now. Suspected, unchecked: by day on a phone the sun's shadow box switches at the living room door (`sunAt`).
    PR 649's section also says 101: renumber it.
 
 **Her asks of 28 and 29 Dec as rows** (`docs/REAL_PLAN.md` section 104 has each brief: goal, files, what's decided, done when, clashes):
