@@ -87,6 +87,11 @@ function buildShell() {
   /* N307 (Emma: "when standing in the hallway entrance looking in the living room ... it glitches the ceiling"): the first floor's walls
      and the stairwell's paint stand on its plane from above (seen from the hall, the house drawn too): it wins */
   Object.assign(ceilMat, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
+  /* N781: white under warm lamps, as the house's ceilings (20_1 finPatch; Emma: "the lighting keeps making ceilings appear yellow") */
+  ceilMat.customProgramCacheKey = () => "livceil";
+  ceilMat.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <opaque_fragment>", `{ vec3 lw = vec3(0.2126, 0.7152, 0.0722);
+    float ld = max(dot(diffuseColor.rgb, lw), 1e-4); outgoingLight = mix(outgoingLight, diffuseColor.rgb * (dot(outgoingLight, lw) / ld + CEIL_LIFT), 0.9); }
+  #include <opaque_fragment>`.replace("CEIL_LIFT", CEIL_LIFT.toFixed(3))); };
   paintMats.set("ceilglow", reg(ceilMat));
   for (const [xa, xb, za, zb] of LS.ceiling) {   // N47: its pieces one draw
     const q = v3((xa + xb) / 2, C, (za + zb) / 2);

@@ -114,7 +114,7 @@ function finPatch(m, k) {   // the walls' and ceilings' materials read the palet
       ly += ld * RECIPROCAL_PI * up * 1.6 * (1.0 - smoothstep(0.7, 1.0, abs(normalize(vFinN).y))); }
     #endif
     // N697: a white door or skirting facing into a room, where no lamp reaches, drew blue-grey: a little of its own colour back (N696's china)
-    if (finKind > 2.5) ly += ld * 0.12;
+    if (finKind > 2.5) ly += ld * 0.12; else ly += ld * ${CEIL_LIFT.toFixed(3)};
     outgoingLight = mix(outgoingLight, diffuseColor.rgb * (ly / ld), finKind > 2.5 ? 0.88 : 1.0); }
   #include <opaque_fragment>`);
     if (wall) paintGrain(sh);   // N172: the emulsion's tone and sheen

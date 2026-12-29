@@ -122,6 +122,7 @@ function paintGrain(sh) {
   diffuseColor.rgb *= 1.0 + 0.09 * (pgT - 0.5);`).replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
   roughnessFactor *= mix(0.76, 0.95, pgN(vec3(vPgP.x * 4.3, vPgP.y * 0.6, vPgP.z * 4.3) + 1.7));`);
 }
+const CEIL_LIFT = 0.1;   // N781: a white ceiling reads white, not slate: a little of its own colour back (as the woodwork, N697)
 function paintMat(ratio, eggshell, both, ch = "wall") {
   const k = ratio.toFixed(2) + (eggshell ? "e" : "") + (both ? "d" : "") + ch;
   // the client: "ensure walls are all smooth but ceilings have the popcorn artex type ceiling": the walls flat emulsion, the ceilings artex
