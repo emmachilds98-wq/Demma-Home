@@ -140,7 +140,9 @@ function dgGroups(r) {
   return L;
 }
 const HM_PCS = [["store", "Shelves, drawers and units", "storage", ["shelves", "chest", "unit", "shoes", "wardrobe", "more"]],
-  ["furn", "Beds, desks, seats and tables", "furniture", ["bed", "bedside", "desk", "chair", "seat", "table", "stool", "dchair", "trolley"]], ["soft", "Lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
+  ["furn", "Beds, desks, seats and tables", "furniture",
+    ["bed", "bedside", "desk", "chair", "seat", "table", "stool", "dchair", "trolley"]],
+  ["soft", "Lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
 function hmPieces(r, kinds) {   // N932: the catalogue's pieces that fit a place in this room, by kind: a button each (name, size); the shop is on its own card
   if (!HPL) { ixData().then(() => { if (GS.actId && hmIs(GS.actId)) renderAct(); }); return { n: 0, html: "" }; }
   const by = {}; for (const q of HCAT_ADD) { const C = HCAT[q]; if (C && !C.own && kinds.includes(C.k) && placesFor(r, q).length) (by[C.k] || (by[C.k] = [])).push(q); }
