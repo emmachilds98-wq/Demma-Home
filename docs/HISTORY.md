@@ -225,3 +225,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.06** (29 Dec 2026): Kitchen: a gas hob shows its gas pipe from the boiler, two more boiler covers, a shorter bar with a tall unit, the boiler's pipes stop at the bar
 - **V7.07** (29 Dec 2026): her V6.100, V7.01 and V7.03 links are the base
 - **V7.08** (29 Dec 2026): release 1: garage, office, blinds, bin cupboards, surfaces, photo queue, bathroom
+- **V7.09** (29 Dec 2026): one menu for the whole house, a tab a room, with the larder, litter trays and cat homes
