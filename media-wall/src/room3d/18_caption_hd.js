@@ -13,6 +13,7 @@ function updateCaption() {
 }
 function still(w, h) {
   if (!started) start();
+  fadeNow();   // N780: the lights where they're going
   const pr = gl.getPixelRatio(), size = gl.getSize(new THREE.Vector2()), asp = camera.aspect;
   const fov0 = camera.fov;
   gl.setPixelRatio(1); gl.setSize(w, h, false); camera.aspect = w / h; camera.fov = fitFov(GS.baseFov); camera.clearViewOffset(); camera.updateProjectionMatrix();
