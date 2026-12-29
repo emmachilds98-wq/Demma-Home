@@ -273,7 +273,7 @@ function winAll() {   // every window but the living room's: its item, room, flo
     const xm = (x0 + x1) / 2, Y = (H.finish_floor_y || {})[f] || []; let best = null;   // the piece of floor furthest out at its middle
     (H.finish_pieces[f] || []).forEach(([, a, b, z0, z1], i) => { const z = side === "n" ? z0 : z1; if (a <= xm && b >= xm && (!best || (side === "n" ? z < best.z : z > best.z))) best = { z, y: Y[i] || 0 }; });
     const b = m[1].b, z = b && Math.abs(b[5] - b[2]) < 40 && b[3] - b[0] < x1 - x0 + 20 ? (side === "n" ? b[5] : b[2]) : best && best.z;   // its frame's room side (a dormer's sits in from the room's edge)
-    return best && { id: m[0], room: m[1].r, n: m[1].n, f, s: side === "n" ? 1 : -1, x0, x1, sill, head, yf: best.y, z }; }).filter(Boolean);
+    return best && { id: m[0], room: m[1].r, n: m[1].n, f, s: side === "n" ? 1 : -1, x0, x1, sill, head, yf: best.y, z, rev: Math.abs(best.z - z) }; }).filter(Boolean);
 }
 const winsOf = room => winAll().filter(w => w.room === room);
 const winOf = id => { const w = winAll().find(q => q.id === id); return w ? `win:${w.room}:${winsOf(w.room).indexOf(w)}` : null; };   // a window's card by its item
@@ -299,17 +299,16 @@ function winGeos(w, k, c, shut) {   // N834: shut: across / down   // [[geometri
   const cloth = (xa, xb, ya, yb, z, wave) => { const g = new THREE.PlaneGeometry((xb - xa) * M, (yb - ya) * M, wave ? 12 : 1, 1), P = g.attributes.position;
     if (wave) for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin((P.getX(i) / ((xb - xa) * M) + 0.5) * Math.PI * 6) * 0.025);
     if (w.s < 0) g.rotateY(Math.PI); const q = at((xa + xb) / 2, (ya + yb) / 2, z); g.translate(q.x, q.y, q.z); g.computeVertexNormals(); F.push(g); };
-  const xa = w.x0 - 4, xb = w.x1 + 4;   // a blind face-fixed, 4 cm past the window each side
+  const xa = w.x0 + 0.2, xb = w.x1 - 0.2, d = Math.min(12, Math.max(7, w.rev || 0));   // N942: a blind in the recess, tight to its sides, d deep (her words: "in the window area")
   if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = shut ? W / 2 + 18 : W * 0.3 + 15;
     for (const x of [w.x0 - 15, w.x1 + 15 - pw]) cloth(x, x + pw, bot + 1, ct, 14, true);
     rod(M3, w.x0 - 20, w.x1 + 20, ct + 3, 14, 1.2); }
-  else if (k === "roller") { const yb = shut ? bot + 4 : top - 4;   // a tube over the window, the cloth down to the sill (shut) or rolled up in it, a weighted bar
-    rod(F, xa, xb, top + 6, 5, 3.5); if (shut) { cloth(xa + 1, xb - 1, yb, top + 6, 8.6, false); box(M3, xa + 1, xb - 1, yb - 2.5, yb, 7.6, 9.6); }
-    box(M3, xa - 1.5, xa, top + 1, top + 10, 0, 9); box(M3, xb, xb + 1.5, top + 1, top + 10, 0, 9); }
-  else if (k === "roman") { const yb = shut ? bot + 3 : top - 12;   // a headrail in its cloth, the face down to its folds stacked at the foot (shut) or at the head (up)
-    box(F, xa, xb, top + 2, top + 9, 0, 6); if (top + 2 - (yb + 12) > 0.5) cloth(xa, xb, yb + 12, top + 2, 6.4, false);
-    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, 7.6 - i * 0.5, 3.2);
-    if (shut) for (let y = yb + 28; y < top - 6; y += 22) rod(F, xa, xb, y, 6.6, 1.6); }
+  else if (k === "roller") { const yb = shut ? bot + 2 : top - 8.5;   // a cassette under the head, the cloth down to the sill (shut) or rolled up in it, a weighted bar
+    box(M3, xa, xb, top - 8.5, top - 0.2, 0.8, d - 0.2); if (shut) { cloth(xa, xb, yb, top - 8.5, d - 2.2, false); box(M3, xa, xb, yb - 2, yb, d - 3, d - 1.2); } }
+  else if (k === "roman") { const yb = shut ? bot + 3 : top - 20;   // a headrail under the head, the face down to its folds stacked at the foot (shut) or under the rail (up)
+    box(F, xa, xb, top - 6, top - 0.2, 0.8, d - 0.6); if (top - 6 - (yb + 12) > 0.5) cloth(xa, xb, yb + 12, top - 6, d - 1.2, false);
+    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, d - 3.4 - i * 0.4, 3.2);
+    if (shut) for (let y = yb + 28; y < top - 12; y += 22) rod(F, xa, xb, y, d - 0.6, 1.0); }
   else if (k === "shutters") {   // in the opening, on its sill: an L-frame, panels of two tiers, louvres half open (63 mm: fit.SOURCES windress)
     box(S3, w.x0 - 4, w.x1 + 4, top, top + 4, 0, 2.5); box(S3, w.x0 - 4, w.x0, bot, top, 0, 2.5); box(S3, w.x1, w.x1 + 4, bot, top, 0, 2.5);
     const n = W > 130 ? 4 : 2, pw = W / n, mid = bot + H / 2;

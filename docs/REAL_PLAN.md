@@ -986,3 +986,25 @@ at a time (each merge cancels the running publish).
 **Groups 4 to 6 (their own threads' rows, ship first):** 4, the upstairs bathroom's ceiling box and its light's position ("Move bathroom ceiling box and
 light"); 5, bedroom 1's curtain gaps and blinds inside the window ("Fix curtain gaps and blind positions"); 6, the Walls and Floor menus (N906, N907,
 PR 677) and the menu staying on the room she is in ("Improve menus and design names").
+
+## 114. Curtains with no gaps, blinds in the window (29 Dec 2026)
+
+Her words, 29 Dec 16:42: "bedroom 1 curtains have gaps in when drawn and blinds sit above the window rather than in the window area".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N940 | **Bedroom 1's curtains drawn with no gaps:** each panel one soft cloth (a waved section along its width), not strips set at different depths (seen from the side, light showed between them) | `model.py` (`master_dress`) | | Built |
+| N941 | **Bedroom 2's blind in the recess:** its case under the head inside the opening (the dormer frame is almost flush), tight to the sides, down to the sill, as bedroom 3's (N832) | `model.py` (`bed2`) | | Built |
+| N942 | **A window's roller or Roman blind (her pick on its card) in the recess:** headrail under the head, cloth between the reveal's sides, not face-fixed over the window | `23_finish.js` (`winGeos`) | | Built |
+
+## 116. Every item's textures, more real (29 Dec 2026)
+
+Her words, 29 Dec 16:48: "make textures and render better of all items too". A look round at standing height (V7.18, PC size, Fast and HD): of 149 finishes in the house, 65 have no texture; the weakest seen were the pine furniture (lemon yellow, the photo's studio colour), the oak shelves (orange), every black piece (chairs, monitors, frames, legs: 642 pieces as flat card), the white plastics, the books' flat covers, and the gloss fridge and units drawing brush strokes as brushed steel's lines (her larder picture). Shared finishes first, so the new designs lift too. No new photo, no new shader kind; the photo budget (9.2 MB) and the speed budget kept.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N960 | **The wood photos as the wood looks in a room:** coated pine's lemon yellow to waxed honey, its darker stain and the oak veneer a little calmer (`build_textures.py --grade`, in place, once a key). Done: beds, drawers, balusters and shelves read as pine and oak, not orange | `house/textures/` | | Built |
+| N961 | **Gloss doors and the fridge smooth:** the gloss finish's brush strokes at 0.3 on the units and the white appliances (they drew as brushed steel's lines on a big door) | `20_4_house_build.js` (mat3) | | Built |
+| N962 | **Black and white plastics, powder coat:** chairs, screens' backs, frames, legs and the white cases a satin's fine stipple in their own colour (the wardrobes' foil, shared: no new photo), black still lifted to show its shape | `20_1_house_materials.js` (HTEX_AS), `20_4_house_build.js` | | Built |
+| N963 | **Books in cloth covers:** each book's colour over the canvas weave, fine | `20_1_house_materials.js` | | Built |
+| N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Partly: a 1280 HD sheet (master, office, kitchen, WC) in the old project's files only. In this test browser the change is slight (the pine a little calmer; the plastics' foil and the books' weave hardly show at room distance). **Left for the next team:** look on her PC and iPhone; if the wood still reads orange, take `GRADE` further (restore the three maps from git first, the step runs once a key); the black plastics may want a stronger stipple of their own (a made texture, a few KB); the larder from inside (no view name: `R3D.set({aim})` after Stand) |
