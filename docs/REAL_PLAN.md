@@ -916,6 +916,13 @@ Her words, 28 Dec: "keep improving so my view doesn't change as I walk in rooms.
 | N888 | **Thin lines hold together while moving, on a PC.** A real graphics card's picture drawn with 8 samples a pixel (was 4), so a moulding's or rail's thin edge breaks up half as much as you walk (N753's left-over). Costs no draws, shaders or MB (the budget's measures); the card's memory for the picture about doubles (about 0.35 GB at 1440p, both RTX cards have 12). Phones stay at 4: an iPhone's chip allows no more | `01_renderer.js` (`TIERS.pc.msaa`) | N753 | Built (not measurable in the test browser, which stops at 4) |
 | N889 | **The shower curtain's stack hangs like cloth** (look round V7.13, phone, HD, by day). Drawn back, its two faces lay a hair apart and the back showed through in streaks, and its foot bent into the tub in one crease at the rim. Its faces now apart square to the cloth as it hangs in the stack, it leans into the tub over the 24 cm above the rim, and it clears the tub drawn back or across. Also looked at: the bathroom mirror reflects on the phone in HD; the hall, kitchen, living room and stairs nothing wrong seen at phone size | `house/model.py` (the curtain's `fold`) | | Built, before and after on the PR |
 
+## 111. Her 29 Dec look is what everyone sees (29 Dec 2026)
+
+Emma, 29 Dec 13:57: "i want my version of the house plan to be what appears for everyone on visit, the sofa the paint, the designs and anything else you can adjust" (her V7.14 Share link).
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N890 | **Her V7.14 link is the default.** The living room opens with the grey sofa bed, Card Room Green walls and her Film lighting (bias off, bar 1 at 60); a device still on the old defaults (pale mint, green sofa, Evening) moves once, a visitor's own picks stay. Her new rows (larder bag bays, WC arch mirror) join the base; the WC arch mirror, bedroom 2's cup, bedroom 3's Wolston fitting join the plan's scheme (v9). | `00_setup.js`, `house/base_edits.json`, `plan_finishes.json`, `client_finishes.json` | Before the menus and design names thread | Open |
 ## 112. Designs that match her plan, and the menu's names (29 Dec 2026)
 
 Her words, 29 Dec 13:58: "the designs need adjusting now to have the right positions and names. further improve all menus and ui design given recent changes." Her V7.14 link is the base (section 111, N890); these rows make the Designs agree with it.
