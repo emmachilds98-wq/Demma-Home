@@ -4046,9 +4046,17 @@ def contacts(o, floor):
         H_ = D.HALL; fp += [(H_["bench"]["x"], H_["bench"]["z"]), (H_["shoes"]["x"], H_["shoes"]["z"])]
     elif floor == "lower":
         t = D.WC["toilet"]; fp += [(t["x"], (BACK + 12, BACK + t["d"]))]
+    rs = rooms(floor)
     for (x0, x1), (z0, z1) in fp:
         g = 6.0
-        o.box("contact", x0 - g, y, z0 - g, x1 + g, y + 0.3, z1 + g)
+        a0, a1, b0, b1 = x0 - g, x1 + g, z0 - g, z1 + g
+        cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+        r = next((r for r in rs if r["x0"] <= cx <= r["x1"] and r["z0"] <= cz <= r["z1"]), None)
+        if r:                                                      # 29 Dec: not under the skirting or into the wall (a soft dark patch drawn forward over the skirting's foot, flickering as you move)
+            m_ = SKIRT_T + 0.2
+            a0, a1, b0, b1 = max(a0, r["x0"] + m_), min(a1, r["x1"] - m_), max(b0, r["z0"] + m_), min(b1, r["z1"] - m_)
+        if a1 > a0 and b1 > b0:
+            o.box("contact", a0, y, b0, a1, y + 0.3, b1)
 
 
 SHADE_KINDS = {"furniture", "appliance"}
