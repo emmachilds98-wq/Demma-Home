@@ -661,6 +661,27 @@ def contrast():
     (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
 
 
+# N960 (Emma, 29 Dec 2026: "make textures and render better of all items"): the wood photos as the real finish looks in a room, not the
+# photo's studio colour: key: (colour kept, green kept): coated pine's lemon yellow to a waxed honey, the oak veneer's orange a little calmer
+GRADE = {"pine": (0.64, 0.96), "pine_dark": (0.78, 0.98), "oak": (0.68, 0.98)}
+
+
+def grade():
+    """python3 house/textures/build_textures.py --grade   the wood photos' colour toned in place (GRADE; no download), once a key"""
+    import numpy as np
+    meta = json.loads((HERE / "textures.json").read_text())
+    for key, (sat, gk) in GRADE.items():
+        f = HERE / f"{key}_map.jpg"
+        if meta[key].get("grade") or not f.exists():
+            print("grade", key, "already done" if f.exists() else "no picture"); continue
+        a = np.asarray(Image.open(f).convert("RGB"), np.float32); w = np.array([0.299, 0.587, 0.114], np.float32)
+        L = (a * w).sum(-1, keepdims=True); out = L + (a - L) * sat
+        out[..., 1] *= gk; out *= L.mean() / max((out * w).sum(-1).mean(), 1)   # its brightness kept
+        Image.fromarray(np.clip(out, 0, 255).astype("uint8")).save(f, quality=78, optimize=True)   # as --slim
+        meta[key]["grade"] = [sat, gk]; print("grade", key, f.stat().st_size)
+    (HERE / "textures.json").write_text(json.dumps(meta, indent=1) + "\n")
+
+
 def flakes():
     """python3 house/textures/build_textures.py --flakes   V3.50 (N102): the garage's chipboard box read as flat tan card: pressed wood
     chips, a few mm each, light and dark, lying every way, a hair of relief between them (map, relief, roughness: the marble's mix)"""
@@ -889,4 +910,4 @@ def slim():
 
 
 if __name__ == "__main__":
-    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--loop": carpet_loop, "--slim": slim, "--bedding": bedding, "--seams": seams, "--polish": polish, "--contrast": contrast, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()
+    {"--buff": buff, "--rough": rough, "--tiles": tiles, "--finishes": lambda: finishes(set(sys.argv[2:]) or None), "--floors": floors, "--pine": pine_old, "--loop": carpet_loop, "--slim": slim, "--bedding": bedding, "--seams": seams, "--polish": polish, "--contrast": contrast, "--grade": grade, "--flakes": flakes, "--fabrics": fabrics, "--slub": slub, "--textiles": textiles}.get((sys.argv[1:] or [""])[0], lambda: main(sys.argv[1]))()

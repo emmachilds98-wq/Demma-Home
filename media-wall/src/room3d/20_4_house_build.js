@@ -53,9 +53,11 @@ function buildHouse() {
       if (m.normalMap && NS) m.normalScale.set(NS, NS);
       if (m.normalMap && T && T.normal && HTEX_AS[k] === "joinery") m.normalScale.set(0.45, 0.45);   // N588: painted smooth, its grain a hint
       if ((k === "bpanel" || k === "curtain") && m.normalMap) m.normalScale.set(0.15, 0.15);   // N696: a smooth panel, a fine cloth
+      if ((k === "gloss" || k === "kunit") && m.normalMap) m.normalScale.set(0.3, 0.3);   // N961: a lacquered door or a fridge's front smooth (its brush strokes drew as brushed steel's lines)
+      if (/^book\d$/.test(k) && m.normalMap) m.normalScale.set(0.5, 0.5);   // N963: book cloth, fine
       if (/^(cloth\d|rug|sisal|bathmat)$/.test(k) && m.normalMap) m.normalScale.set(1.8, 1.8);   // N585: a weave you can see from the bed
       if (!LOWD) { m.userData.hk = k; m.envMap = houseEnv(); m.envMapIntensity = finishEnv(m); }   // one neutral room, made once (the iPhones too)
-      if (!m.map && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
+      if ((!m.map || T.tint) && !gl3 && !BLACK_KEEP.has(k)) liftBlack(m.color);   // N96: a black piece shows its shape (it drew as a hole)
       if ((!m.map || T.tint) && !WHITE_KEEP.has(k)) capWhite(m.color);   // N184: a white under the clip, the palette's too (finPatch); the bedding as N113 left it
       if (k === "mirror") { m.color.set("#ffffff"); m.map = MIRROR_SHEEN; mirrorFirst(m); }   // the hall's and the bathroom's mirrors as the living room's (grey before; as metal, black)
       if (gl3) glassTod(m);

@@ -238,3 +238,7 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.19** (29 Dec 2026): the menus: Walls holds surfaces only, Floor names her floor, the cat cupboard keeps its tab
 - **V7.20** (29 Dec 2026): Bathroom: the ceiling box moved off the slope's top, the light over the bath where you circled
 - **V7.21** (29 Dec 2026): Handover for the next team
+- **V7.22** (29 Dec 2026): Bedroom 1's curtains close with no gaps; blinds sit inside the window
+- **V7.23** (29 Dec 2026): every item's textures more real: calmer wood, smoother gloss, plastics and books on shared textures
+- **V7.24** (29 Dec 2026): larder under the stairs, crates design, boiler covers, cat cupboard bowls, downstairs bathroom designs, ideas listed under their part of the room
+- **V7.25** (29 Dec 2026): living room window bench, a fourth choice in the sofa row

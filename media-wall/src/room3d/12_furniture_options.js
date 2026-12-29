@@ -13,7 +13,7 @@ function buildFurniture() {
     scene.remove(g); g.position.set(cx * M, 0, -cz * M); g.visible = true; delete G.sofa;
     movable("sofa", "Your sofa", g, () => ({ x: cx, z: cz, rot: 0 }), so.x[1] - so.x[0], so.end - so.back, [], false, { when: sofaMine });
   }
-  buildSofaBed(); buildSofaBed2();
+  buildSofaBed(); buildSofaBed2(); buildWinBench();
 }
 /* the room's sofa (S.sofa): yours, or the green corner sofa bed and its storage chaise in place of your sofa and the navy ottoman,
    its corner in your sofa's, its back on the same line; each part moves, turns and takes a colour in Edit. Sizes: geometry.SOFABED ("amelia") */
@@ -306,6 +306,21 @@ function buildSofaBed2() {
   WORK.lid3 = anim(v => { oh.rotation.x = -1.5 * sm(v); });
   const ox = so.x[0] + W - A - O.w / 2 - 0.5, oz = so.back + D + O.d / 2 + 0.5;
   movable("ott3", "Its storage ottoman", c, () => ({ x: ox, z: oz, rot: 0 }), O.w, O.d, [fabO], false, { when: () => S.sofa === "grey", follow: "sofa3" });
+}
+/* N745: the window bench over the radiator (house/places.py living_winseat: 100 × 40 × 78, x 152 to 252, clear of rear speaker 2). An option
+   in the sofa's row: while it is chosen none of the three sofas shows (each shows only for its own S.sofa), off by default. */
+function buildWinBench() {
+  const W = 100, D = 40, H = 78, T = 1.8, top = H - 6;
+  const wood = reg(new THREE.MeshStandardMaterial({ color: "#c48c57", map: OAK_TEX, roughness: 0.55 }));
+  const fab = reg(new THREE.MeshPhysicalMaterial({ color: "#9a9f98", roughness: 0.94, sheen: 0.35, sheenRoughness: 0.5,
+    sheenColor: new THREE.Color("#949190"), map: SLUB, bumpMap: SLUB, bumpScale: 1.5, vertexColors: true }));
+  const g = new THREE.Group(), x0 = -W / 2, z0 = -D / 2;   // z0 the window wall's side (z runs negative towards it), the room side at z0 + D
+  for (const u of [x0, x0 + W - T]) ibox(g, u, 0, z0 + 1, T, top, D - 1, wood);                 // the two ends
+  ibox(g, x0, top - 2.5, z0, W, 2.5, D, wood);                                              // the top under the cushion
+  for (let u = x0 + T + 2; u + 2.5 < x0 + W - T - 1; u += 6) ibox(g, u, 6, z0 + D - 2, 2.5, top - 8.5, 2, wood);   // the slats the radiator's heat comes through
+  ibox(g, x0 + T, 6, z0 + D - 2, W - 2 * T, 3, 2, wood);                                            // the rail under them
+  cush(g, 0, top, 0, W - 2, 6, D - 2, fab, 1.2, 0.8, 3);
+  movable("winbench", "Window bench over the radiator", g, () => ({ x: 202, z: -288, rot: 0 }), W, D, [fab], false, { when: () => S.sofa === "bench" });
 }
 let bar2;
 

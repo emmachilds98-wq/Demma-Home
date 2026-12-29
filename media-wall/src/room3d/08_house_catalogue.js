@@ -912,10 +912,12 @@ function ideaCost(I, key) {   // N244: an idea's rough cost: a shop's buy its pr
   if (Array.isArray(I.cost)) return I.cost.slice(0, 2);
   const m = String(I.line || "").match(/£([\d,]+)(?:\s*[–-]\s*£?([\d,]+))?/), f = s => +s.replace(/,/g, ""); return m ? [f(m[1]), f(m[2] || m[1])] : [0, 0];
 }
-const ideaTray = room => { const L = ideasIn(room), on = ideaOn(room); if (!L.length) return "";
-  return `<span class="r3d-finlab">Storage ideas (to look at)</span><div class="r3d-finsc" role="group" aria-label="Storage ideas">`
+const IDEA_PART = { airer: "window", overdoor: "door", books: "door", drawers: "storage", store: "storage" };   // N931: the part of the room an idea goes on (the rest: the walls)
+const ideaPart = i => IDEA_PART[i.id] || "wall";
+const ideaTray = (room, part) => { const A = ideasIn(room), L = part ? A.filter(i => ideaPart(i) === part) : A, on = ideaOn(room); if (!L.length) return "";
+  return `<span class="r3d-finlab">${part ? "Ideas for here (to look at)" : "Storage ideas (to look at)"}</span><div class="r3d-finsc" role="group" aria-label="Storage ideas">`
     + L.map(i => `<button type="button" data-finidea="${i.id}" aria-pressed="${on.includes(i.id)}">${i.n}</button>`).join("")
-    + (L.length > 1 ? `<button type="button" data-finidea="${on.length === L.length ? "" : "*"}" aria-pressed="false">${on.length === L.length ? "None" : "All"}</button>` : "") + `</div>`; };
+    + (!part && L.length > 1 ? `<button type="button" data-finidea="${on.length === L.length ? "" : "*"}" aria-pressed="false">${on.length === L.length ? "None" : "All"}</button>` : "") + `</div>`; };
 function ideaCard(k) {   // a tapped idea's piece: its one line, hide it; N242: ‹ › the plan's idea and each shop's buy, its size, fit, price and page
   const it = HIT(k), I = it && IDEAS().find(i => i.id === it.idea); if (!I) return null;
   const L = [null, ...(I.o || []).map(r => ideaOptKey(I, r[0]))], i = Math.max(0, L.indexOf(it.add)), C = L[i] && HCAT[L[i]];
