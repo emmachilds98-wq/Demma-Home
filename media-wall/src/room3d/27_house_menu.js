@@ -164,9 +164,10 @@ function shopTags() {
   if (now - SHT.t > 500) { SHT.t = now;
     SHT.L = !r ? [] : Object.keys(R.HOUSE3.items).filter(k => { const it = R.HOUSE3.items[k]; if (it.r !== r || !it.add) return false;
       const C = HCAT[pieceNow(k).swap || it.add]; return C && C.shop && !pieceNow(k).removed; }); }
-  const w = stage.clientWidth, h = stage.clientHeight, on = {}; if (SHT.L.length) { camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); }   // this frame's view, not the last one's
+  const w = stage.clientWidth, h = stage.clientHeight, on = {};
+  if (SHT.L.length) { camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); }   // this frame's view
   for (const k of SHT.L) { const C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add], b = pieceBox(k);
-    _p.copy(v3((b[0] + b[3]) / 2, b[4], (b[2] + b[5]) / 2)).project(camera);   // v3 takes cm
+    _p.copy(v3((b[0] + b[3]) / 2, b[4], (b[2] + b[5]) / 2)).project(camera);
     let el = SHT.els[k];
     if (!el) { el = SHT.els[k] = document.createElement("div");
       el.style.cssText = "position:absolute;pointer-events:none;transform:translate(-50%,-100%);font:600 11px sans-serif;background:rgba(250,246,238,.92);"
