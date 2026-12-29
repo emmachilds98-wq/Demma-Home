@@ -2504,6 +2504,32 @@ def wc_options(o):
         o.box(art, xe + 2.7, y + pr["y"][0] + 7, a + 6, xe + 3.0, y + pr["y"][1] - 7, b - 6)
 
 
+def lowland_options(o):
+    """N772: the lower landing's designs on its side wall (survey_data.LOWLAND_OPTS), `kopt.lowland.wall.<choice>`, hidden till picked
+    (22_kitopts.js slot 170). Nothing is the plan."""
+    L, y, src = D.LOWLAND_OPTS, FLOOR_Y["lower"], D.LOWLAND_OPTS["src"]
+    xw = next(q for q in rooms("lower") if q["id"] == "lower_landing")["x1"]; za, zb = L["z"]
+    m_ = L["mirror"]; a, b = m_["z"]; y0, y1 = y + m_["y"][0], y + m_["y"][1]
+    o.item("kopt.lowland.wall.mirror", "A tall mirror on the landing", "lower_landing", src=src, axis="z", measure=False)
+    o.box("black", xw - 2.4, y0, a, xw, y1, b)
+    o.box("mirror", xw - 2.7, y0 + 1.5, a + 1.5, xw - 2.4, y1 - 1.5, b - 1.5)
+    l_ = L["ledges"]
+    o.item("kopt.lowland.wall.ledges", "Two picture ledges on the landing", "lower_landing", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["y"]):
+        o.box("oak", xw - l_["d"], y + yy - 2, za + 4, xw, y + yy, zb - 4)
+        o.box("oak", xw - l_["d"], y + yy, za + 4, xw - l_["d"] + 1.5, y + yy + 2.5, zb - 4)   # its lip
+        for (c, d_, h), art in zip(((za + 8, za + 34, 30), (za + 38, za + 58, 22)) if k == 0 else (((za + 10, za + 50, 34),)), ("pnt_green", "pnt_tan", "pnt_navy")[k * 2:]):
+            _frame_x(o, c, d_, y + yy, y + yy + h, xw - 1.5, art)
+    g_ = L["pegs"]; sh = g_["shelf"]
+    o.item("kopt.lowland.wall.pegs", "A peg rail and shelf on the landing", "lower_landing", src=src, axis="z", measure=False)
+    o.box("oak", xw - 2, y + g_["y"] - 4.5, za + 4, xw, y + g_["y"] + 4.5, zb - 4)              # the rail
+    for i in range(g_["n"]):
+        o.tube("oak", "x", xw - 9, xw - 2, za + 4 + (i + 0.5) * (zb - za - 8) / g_["n"], y + g_["y"], 1.1, 10)
+    _shelf_x(o, xw, -1, y + sh["y"], za + 4, zb - 4, sh["d"], sh["t"])
+    o.box("cloth6", xw - 12, y + g_["y"] - 40, za + 10, xw - 4, y + g_["y"] - 1, za + 30)           # a tote bag on a peg
+    o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
+
+
 def keyboard(o, base, key, x0, x1, z0, z1, y):
     """V2.17 (REAL_PLAN R4): a keyboard as itself: a low case and its rows of keys (E: 19 mm keys, 5 rows, a wider space bar)."""
     o.box(base, x0, y, z0, x1, y + 1.6, z1)
@@ -4843,7 +4869,7 @@ def build():
         steps = [lambda: walls_for(o, floor, rs, ds, y, y + CEIL), lambda: outer_walls(o, floor), lambda: floors_and_fittings(o, floor, rs),
                  lambda: skirting(o, floor, rs), lambda: door_leaves(o, floor)]
         if floor == "lower":
-            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o)]
+            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o), lambda: lowland_options(o)]
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":

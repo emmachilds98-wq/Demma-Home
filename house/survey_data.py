@@ -809,6 +809,12 @@ WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0
                panel=dict(z=(-286.0, -136.0), h=110.0, t=1.2, board=9.5, cap=3.0),
                prints=dict(z=((-262.0, -232.0), (-226.0, -196.0)), y=(132.0, 172.0)),
                src="client (18 Dec 2026: storage and display fitted to every room; 28 Dec: more designs, the toilet and basin kept) + E (made to fit, standard sizes)")
+# N772 (28 Dec, the client: "plus any further options elsewhere"): the lower landing (outside the WC, the kitchen door opposite) had no
+# designs. Its side wall (x 467) from the WC door's frame to the stairs' switch (z -126 to -56): a tall mirror, two picture ledges, or a
+# Shaker peg rail with a shelf, all slim (the passage is 92 wide: 77 left past the rail's shelf)
+LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
+                    pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
+                    src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
