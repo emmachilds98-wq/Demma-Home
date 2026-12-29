@@ -128,6 +128,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The hall's light option, the black Annuschka as its listing, three slim lit bars hinged end to end, the 300 one, from the ceiling point to just short of the living room's door (N370).
 - The hall's lights checked against their shops (N378, 3 Dec); its lights, racks, mirror and bench drawn finer (round tubes, rounded bars, turned hinges, chrome cups).
 - The hall's light bar option: one long black pole the hall's length, its strip turned up the ceiling, to the prints, to the far wall or down, its glow following (N373, N486).
+- **Light and edges (N753, N781, N825, 29 Dec):** every living room view uses one fill and its ceiling is white like the house's (`CEIL_LIFT`); kitchen units, gloss, landing rails and door grooves keep their own white (finish kind 3.5, `FIN.kind`); a view held still for a quarter of a second smooths its thin lines over 8 draws (`ssStep`).
 - Each wall, ceiling and slope one even baked light (no line where two pieces of a wall meet); ceilings keep none of the lights' warmth (N455).
 - Every ceiling white unless picked otherwise: the living room's in Look or its card, the house's in View or a ceiling's card (N370).
 - The walls' emulsion smooth but not flat: a faint tone across a wall and a soft sheen in the roller's laps, worked out in the walls' shader (V4.15). The garage's slab has its joint, tyre tracks and an oil mark, its walls a cooler masonry paint (V4.18).
