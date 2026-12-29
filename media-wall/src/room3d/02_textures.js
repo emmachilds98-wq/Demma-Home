@@ -212,6 +212,7 @@ function upStep(now, busy) {   // from the frame loop, every frame
   if (busy) { upGo = upGo || now; upMv = now; } else upGo = 0;
   if (!UPQ.length) { if (upShade && !busy) { upShade = false; MIR.era++; reshadow(); dirty(); } return; }
   if (busy ? now - upGo < 3000 || now - upT < 1000 : now - upMv < 200) return;
+  if (!busy && preT < upT && warmDue()) return;   // N756: the warm-up's turn between photos (on slow frames the photos took every pause: the living room's waited 15 min)
   let i = 0;
   if (busy) { const seen = onScreen(); i = UPQ.findIndex(j => texSeen(j.tex, seen)); if (i < 0) { upT = now; return; } }
   const t0 = performance.now();
