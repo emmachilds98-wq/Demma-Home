@@ -99,13 +99,16 @@ function dgGroups(r) {
     if (p.cook === "raised") kit("hob", "The hob", 108, "kith2", KIT_HOB, p.hob, { now: ["kitchen.cooker"] }); }
   if (r === "kitchen" || r === "lower_store") kit("fridge", "The fridge", 101, "kitr", KIT_FRIDGE, p.fk, r === "kitchen" ? { now: ["kitchen.fridge"] } : { now: ["kopt.fridge.larder"] });
   for (const n of at) { const G = KOPT()[n]; L.push({ key: n, slot: +n, part: koptPart(+n), name: G.name, at: "kopt", pre: n + ".", on: koptNow(+n), plan: G.plan, c: G.c }); }
+  const mg = r === "bathroom" && L.find(g => g.slot === 151), mn = mg && bathNow().m;   // the arched mirrors of slot 97 with the group's own: one row, one pick
+  if (mg) { mg.c = [...mg.c, ...BATH_MIRS.filter(([k]) => k === "arch" || k === "brass" || k === mn).map(m => ["m-" + m[0], m[1], `${m[2]} × ${m[3]}, ${m[1].toLowerCase()}`, m[6], m[7], []])];
+    if (mn !== "oak") mg.on = "m-" + mn; }
   const go = (part, name, id, now, ch) => L.push({ go: id, part, name, now, ch });
   if (r === "outside") { const o = (S.fin || {}).outside || {}, c = n => o[n] ? finCap(finName(o[n])) : "White";
     go("window", "Window frames", "fin:outside:9", c(9), !!o[9]); go("door", "Front door", "fin:outside:10", c(10), !!o[10]); return L; }
   winsOf(r).forEach((w, j, W) => { const q = winNow(r, j); go("window", W.length > 1 ? `Window ${j + 1}` : "Curtains and blinds", `win:${r}:${j}`, finCap(winSay(q.k, q.c)), !!finGet(r, 70 + j)); });
   if (r === "kitchen") { const q = kitNow(), nm = (K, k) => (K.find(([x]) => x === k) || [0, ""])[1];
     go("storage", "The units", "fin:kitchen:92", `${nm(KIT_FRONTS, q.f)}, ${nm(KIT_TOPS, q.t).toLowerCase()} top`, [92, 93, 94, 106].some(n => finGet(r, n))); }
-  if (r === "bathroom") go("appliance", "Taps, bath panel and mirror", "fin:bathroom:95", "", [95, 96, 97].some(n => finGet(r, n)));
+  if (r === "bathroom") go("appliance", "Taps and bath panel", "fin:bathroom:95", upNm(BATH_FITS, bathNow().f), [95, 96].some(n => finGet(r, n)));
   if (r === "master") go("furniture", "The bedding", "fin:master:20", finGet(r, 20) ? (FIN_BED.find(([h]) => h === finGet(r, 20)) || [0, ""])[1] : "The plan's", !!finGet(r, 20));
   if (["kitchen", "bathroom", "wc"].includes(r)) { const q = tileOf(r); go("also", r === "bathroom" ? "The tiles" : "The splashback", `fin:${r}:90`, q ? q.st[1] : "The plan's", !!q); }
   const own = (key, name, part, tray, on, now, plan = "") => { if (tray) L.push({ key, name, part, tray, on, plan, now }); };
@@ -117,7 +120,7 @@ function dgGroups(r) {
 }
 function dgHome(n) { return n === 104 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
-  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; }
+  const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; if (g.slot === 151) o[q][97] = null; }
   for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: as it is`); renderAct();
 }
 function dgIcon(c, t, ic) {   // a swatch in its colour, with what it is on it

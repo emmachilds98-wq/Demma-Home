@@ -158,10 +158,20 @@ function upsCard(room) {
   const L = roomUps(room), s = upSum(L);
   return [`${room === "outside" ? "Outside" : roomName(room)}: changes`, L.length ? upSay(s) + (s.hi ? " · " + upRange(s.lo, s.hi) : "") + (s.shi ? ", spent " + upRange(s.slo, s.shi) : "") : "Nothing changed yet",
     [...(roomOuts(room).length ? [btn(`Taken out (${roomOuts(room).length})`, { actopen: "hout:" + room })] : []), btn("The whole list", { upsall: "1" })], null,
-    `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Tap once when bought, again when done">${L.map(u =>
-      `<button type="button" data-updone="${encodeURIComponent(u.k)}" aria-pressed="${u.done || (u.bought && "mixed")}">${u.done ? "✓ " : u.bought ? "£ " : ""}${u.t}${u.hi ? ` · ${upRange(u.lo, u.hi)}` : ""}</button>`).join("")}</div></div>`];
+    `<div class="r3d-fin dg-l"><div class="dg-p">${L.map(u => { const go = upCardOf(room, u.k), st = u.done ? "Done" : u.bought ? "Bought" : "Planned", i = u.t.indexOf(": ");
+      return `<div class="dg-row up"><button type="button" class="t"${go ? ` data-actopen="${go}"` : " disabled"}>${i > 0 ? u.t.slice(0, i) : u.t}<small>`
+        + `${[i > 0 ? finCap(u.t.slice(i + 2)) : "", u.hi ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ")}</small></button><button type="button" class="dg-ch ${st.toLowerCase()}" `
+        + `data-updone="${encodeURIComponent(u.k)}" aria-label="${u.t}: ${st.toLowerCase()}. Tap for the next step">${st}</button></div>`; }).join("")}</div></div>`];
 }
-const upsBtn = room => { const n = room && roomUps(room).length; return n ? [btn(`Changes (${n})`, { actopen: "ups:" + room })] : []; };
+function upCardOf(room, k) {   // N807: the card a change was made on
+  const p = /~x$/.test(k) ? "hout:" + room : /^door=/.test(k) ? "hdoor:" + k.split("=")[1] : /^[^=~]+~/.test(k) && room !== LIVR ? "hitem:" + k.split("~")[0] : ""; if (p) return p;
+  const n = parseInt(k, 10); if (room === LIVR) return k === "p" || /^(p|w\w+)=/.test(k) ? "fin:living:0" : n === 4 || n === 17 ? `fin:living:${n}` : "dg:living";
+  if (/^w=/.test(k)) return `fin:${room}:0`; if (!(n >= 0)) return "";
+  if (n >= 70 && n < 90) return `win:${room}:${n - 70}`; if (n === 6 || n === 8 || n === 98 || n === 99) return "hlit:" + room;
+  const key = room === "kitchen" && { 100: "cook", 101: "fridge", 108: "hob" }[n] || { 18: "rug", 23: "plant", 28: "ideas", 97: "151" }[n]; if (key) return `dg:${room}:${key}`;
+  if (n >= 100 && KOPT()[n]) return `dg:${dgHome(n)}:${n}`;
+  return `fin:${room}:${[93, 94, 106].includes(n) ? 92 : n === 96 ? 95 : [19, 21, 22, 24, 26].includes(n) ? 0 : n}`;
+}
 function upsAll() {   // [rows a room, the house's total]: Plan's and Measure's (N40) the same
   const rows = upRooms().map(r => [r, upSum(roomUps(r))]).filter(([, s]) => s.n);
   return [rows, rows.reduce((a, [, s]) => { for (const k in a) a[k] += s[k]; return a; }, { n: 0, d: 0, b: 0, lo: 0, hi: 0, slo: 0, shi: 0 })]; }
@@ -226,7 +236,7 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...bed2Lift(k),
       ...screenRoll(k),
       ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
-      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
+      ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : [])], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
     return [it.n, pieceLine(k), [btn("Done", { actopen: "hitem:" + k }), ...(canTurn(k) ? [btn("Turn", { hturn: k })] : []), ...(it.add ? [] : [btn("The plan's", { hreset: k })])],

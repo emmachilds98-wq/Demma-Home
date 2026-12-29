@@ -276,7 +276,10 @@ const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"],
   [/drawer|pull-out|box|basket/, "inventory_2"], [/shel|ledge/, "shelves"], [/cupboard|cabinet|wardrobe|door/, "door_sliding"], [/light|lamp/, "light"],
   [/table|desk|bar\b/, "table_restaurant"], [/bed|sofa/, "bed"], [/fridge|oven|cooker|hob|hood|sink/, "kitchen"]];
 cardOn("[data-kopt]", id => id.startsWith("dg:"), d => {   // through the cards' router
-  const [n, k] = d.kopt.split("."), r = koptRoom(+n); if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
+  const [n, k] = d.kopt.split("."), r = koptRoom(+n);
+  if (n === "151") {   // the bathroom's mirror: this group's or slot 97's (22_bath.js), one at a time
+    finWrite(r, k.startsWith("m-") ? { 97: k.slice(2), 151: null } : { 97: null, 151: k }); toast("The mirror: changed"); return; }
+  if (!koptOk(r, +n, k)) return; finWrite(r, { [n]: k }); toast(`${KOPT()[n].name}: ${koptPick(+n)[1].toLowerCase()}`);
 });
 const bedDesignOf = id => /^(master[.](wardrobe\d(\.fit)?|bedside\d+|chest|print)|kopt[.]bed1[.].+)$/.test(id);   // a tap on these: Designs on its card
 const bed2DesignOf = id => /^(music[.](chairbed|amp|guitars|kallax)|kopt[.]bed2[.].+)$/.test(id);   // N450: bedroom 2's
