@@ -570,10 +570,10 @@ BED2_KEEP = set()      # the client: "you can remove everything from the bedroom
 # N830 (the client, 29 Dec: the garage-side cupboard "is slimmer ... only fits the gas meter just so, probably 40cm deep max"; the other
 # "fits a full size metal bin ... at least 60cm deep"; "looking from inside at the front door it will move to the left since the bin
 # cupboard is now smaller"; "make sure i can adjust both cupboards and door"): the two cupboards and the front door from these numbers
-# (cm; E: the gas meter 26 just fits 34.5, a metal bin and more 60 inside), all in Measure (porch_*). `across`: how far it comes out across
+# (cm; E: the electric box 28 and the gas meter 26 just fit 31, a metal bin and more 60 inside; the porch between 70, its leaf 66 where it was 69.5), all in Measure (porch_*). `across`: how far it comes out across
 # the porch, `len`: its front-to-back size (72.6 at most: the hall's wall), `door`: its door's width; the front door's `door_w` and `door_off`
 # (from the porch's middle, + towards the party wall). Everything round them follows in _porch_fit(), run after her edits.
-PORCH_SET = dict(meter_across=34.5, bin_across=62.0, meter_len=72.6, bin_len=72.6, meter_door=55.6, bin_door=55.6, door_w=60.0, door_off=0.0)
+PORCH_SET = dict(meter_across=31.0, bin_across=62.0, meter_len=72.6, bin_len=72.6, meter_door=55.6, bin_door=55.6, door_w=66.0, door_off=0.0)
 WALL_HALL = 303.5     # the hall's face of the wall to the garage (M: the living room's breast)
 # the client: "make sure the cupboard in the middle is a meter wide and the door for my master bedroom is only around 40cm from right
 # end of the corridor ... the light switch, should be centre of this gap ... bedroom two has a double so I suspect that it's bigger on

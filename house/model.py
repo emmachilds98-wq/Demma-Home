@@ -1150,11 +1150,11 @@ def porch(o):
     # the client: the garage side's cupboard "houses my electric box and my gas meter": both on its back wall
     Mt = D.METERS; ez = e["z0"] + 0.5
     el, ga = Mt["electric"], Mt["gas"]
-    ex0 = e["x0"] + 3.5
+    ex0 = e["x0"] + 1.8
     o.box("fitting", ex0, el["y"], ez, ex0 + el["w"], el["y"] + el["h"], ez + el["d"])                 # the electric meter box
     o.box("glass_dark", ex0 + 8, el["y"] + 30, ez + el["d"], ex0 + 22, el["y"] + 40, ez + el["d"] + 0.3)   # its meter's display
     o.box("steel", ex0 + el["w"] / 2 - 2, 0, ez + 2, ex0 + el["w"] / 2 + 2, el["y"], ez + 6)           # the cable down
-    gx0 = e["x0"] + 4
+    gx0 = e["x0"] + 3
     o.box("fitting", gx0, ga["y"], ez, gx0 + ga["w"], ga["y"] + ga["h"], ez + ga["d"])                 # the gas meter
     o.box("primrose", gx0 + ga["w"] / 2 - 1.2, ga["y"] + ga["h"], ez + 4, gx0 + ga["w"] / 2 + 1.2, el["y"] - 5, ez + 7)   # its pipe
     # the bins: the client's other cupboard is the bin cupboard
