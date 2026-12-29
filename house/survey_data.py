@@ -503,7 +503,9 @@ BATH = dict(strip_x=400.0, box_z=-191.0, box_h=125.0, slope_y0=133.0, beam_y=219
 # 29 Dec, the client: the box "is also still too far back and isn't large enough, it drops slightly more but width is fine", and "make it
 # more editable so if its wrong again I can fix": shift moves it toward the door (z, cm, from the dormer's front edge), drop is how far its
 # underside hangs below the beam's height (BATH beam_y). Both E until she measures; all three are rows in Measure (bath_vent_*).
-VENT = dict(w=40.0, shift=10.0, drop=5.0, src="client's photos (17 Dec 2026) + E (40 wide); 29 Dec her words: 10 further forward, 5 lower (E)")
+# 29 Dec 16:40, her screenshot ("box on the ceiling still needs moving"): its window side now where the slope tops out, the box all on
+# the door's side of it, as the photo from the door (shift = half its width, was 10).
+VENT = dict(w=40.0, shift=20.0, drop=5.0, src="client's photos (17 Dec 2026) + E (40 wide); 29 Dec her words: forward, 5 lower; her screenshot: off the slope's top (E)")
 
 # the client's photos (inputs/photo_wc_25oct.jpg, photo_hall_*_25oct.jpg, photo_stairs_*_25oct.jpg, photo_landing_*_25oct.jpg):
 # the WC: the yellow suite, a low-level cistern under the window with its flush pipe; the small wall-hung basin on the right as you go in
@@ -621,7 +623,8 @@ MASTER_DRESS = dict(curtains=dict(x=((14.0, 40.0), (205.0, 231.0)), pole=(13.0, 
 BATTENS = dict(x=(100.0, 250.0), z=(-200.0, -90.0))
 # 29 Dec: the upstairs bathroom's ceiling light moved off the room's middle (374.9, -175), over the bath's end rail, to the clear floor beyond the
 # bath (E: 412, 59 from the rail); its other choices are flush or hang clear of the rail and curtain (23_finish.js FIT_BATH)
-LIGHT_AT = {"bathroom": (412.0, -175.0)}
+# 29 Dec 16:40, her screenshot's circle ("where current light is roughly"): over the bath's middle, inside the rail (E: 318, -170)
+LIGHT_AT = {"bathroom": (318.0, -170.0)}
 LAMPS = {"bed3": dict(name="The purple lamp", x=430.0, z=487.0, y=82.0, col="#9a5cff", k=4.0, reach=280.0, src="client's photo (25 Oct) + E"),
          "bathroom": dict(name="The mirror's light bar", x=458.0, z=-128.5, y=162.0, col="#f3f5ff", k=1.6, reach=300.0, src="client's photo (27 Oct)")}
 

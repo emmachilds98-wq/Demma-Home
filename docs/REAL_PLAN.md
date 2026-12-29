@@ -944,8 +944,9 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 |---|---|---|---|---|
 | N904 | **The first-room tips never sit over a card or panel** (they covered the menu's tabs and the top of every card) | `27_house_menu.js`, `09_house_views.js` | | Built |
 | N905 | **What's picked is in sight:** a card opening scrolls each row of choices to its picked one (the plan's floor, a fitting, a colour were off the edge on a phone) | `27_house_menu.js` | | Built |
-| N906 | **Walls holds surfaces only:** its Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone | `23_finish.js` | after the rewording PR | Open |
-| N907 | **Each card's line says what's on:** Floor's "The plan's" names the floor, Walls' the colour | `23_finish.js` | after the rewording PR | Open |
+| N906 | **Walls holds surfaces only:** a house room's Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone; the living room keeps its own | `23_finish.js` | after the rewording PR | Built |
+| N907 | **Each card's line says what's on:** Floor's "The plan's: Grey oak LVT" (the menu shows no title), Walls' "The plan's: Card Room Green" | `23_finish.js` | after the rewording PR | Built |
+| N908 | **A small space is its own place** (her words, 29 Dec 16:45: "if im in the cat cupboard or smaller areas and pan the camera because im technically in the kitchen it keeps changing the design menu to that room, can we stop that"). The cupboard's box is inside the kitchen's, and where you stood took the first room found: now the smallest (`roomIn`), so the menu stays on the cupboard while you look round, and changes only when you walk out or tap a tab. Done: standing in the cupboard says Cupboard (it said Kitchen) | `14_views_walk.js` | | Built |
 
 ## 115. Her 29 Dec evening requests, one plan (29 Dec 2026)
 
