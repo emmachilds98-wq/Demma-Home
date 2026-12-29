@@ -407,6 +407,17 @@ Object.assign(HCAT, {
     b: (W, H, D, B) => { const T = 1.8; B("birch", 1, 0, 3, W - 1, 6, D - 4); B("birch", 0, 6, 0, W, H, D - 2); B("birch", 0, H, 0, W, H + 0.1, D);
       for (const [a, b] of [[0.3, W / 2 - 0.15], [W / 2 + 0.15, W - 0.3]]) B("door_white", a, 6.3, D - 2, b, H - 0.3, D - 0.4);
       for (const u of [W / 2 - 4, W / 2 + 2.4]) B("handle_black", u, 95, D - 0.4, u + 1.6, 125, D + 1.2); } },
+  mf_gardenrack: { n: "Garden tools: wall rack and a place for the mower", k: "idea", w: 51, d: 100, h: 210, ref: "madefit", src: "Made to fit, a steel rail and hooks; the mower is hers",
+    b: (W, H, D, B) => { B("birch", 0, 120, 0, W, 160, 1.5); B("steel", 0, 150, 1.5, W, 153, 4);   // a backboard and its rail
+      const tools = [[3, "pine", 170, 8], [10, "pine", 170, 8], [17, "pine", 175, 7], [24, "steel", 160, 6], [31, "steel", 150, 6]];   // spade, fork, rake, broom, strimmer: handle height, head width
+      for (const [u, m, h, hw] of tools) { B(m, u, 150 - h * 0.6, 4, u + 2.5, 150 + 20, 6.5); B("steel", u - hw / 2 + 1, 150 - h * 0.6 - 8, 4, u + hw / 2 + 2, 150 - h * 0.6, 5.5); }
+      B("black", 31, 140, 4, 36, 160, 8); B("steel", 31, 140, 4, 33, 142, 14);   // the strimmer's motor and its guard
+      for (const u of [40, 45]) { B("steel", u, 118, 4, u + 1.5, 150, 5.5); B("black", u - 0.5, 118, 4, u + 2, 128, 6); }   // shears and loppers by their handles
+      const c = W / 2, w = 22, wheel = (u, t) => { for (let i = -6; i <= 6; i += 3) { const hw = Math.sqrt(36 - i * i); B("black", u, 7 + i, t - hw, u + 3, 10 + i, t + hw); } };
+      B("steel_dark", c - w, 9, 18, c + w, 21, 80); B("ivy", c - w + 4, 21, 22, c + w - 4, 28, 70);
+      wheel(c - w - 2, 26); wheel(c + w - 1, 26); wheel(c - w - 2, 72); wheel(c + w - 1, 72);   // the mower: deck, grass box, wheels
+      for (let k = 0; k < 6; k++) B("black", c - 12, 21 + k * 8, 80 + k * 2.4, c + 12, 24 + k * 8, 83 + k * 2.4);   // its handle, rising
+      B("black", c - 12, 68, 94, c + 12, 71, 96); } },
   mf_tower: { n: "Lit display tower", k: "idea", w: 36, d: 30, h: 108, ref: "madefit", src: "Made to fit, 18 mm oak, a warm LED strip",   // N744
     b: (W, H, D, B) => { const T = 1.8, n = 4, g = (H - 6 - T) / n; B(ST, 1, 0, 3, W - 1, 6, D - 4); for (const u of [0, W - T]) B(ST, u, 6, 0, u + T, H, D);
       B("birch", T, 6, 0, W - T, H, 0.6); for (let i = 0; i <= n; i++) B(ST, T, 6 + i * g, 0.6, W - T, 6 + i * g + T, D);

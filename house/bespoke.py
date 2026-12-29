@@ -88,6 +88,9 @@ TYPES = {
     "gstore": dict(n="House storage cupboard", look="mf_gstore", what="a tall slim cupboard, two doors, shelves for paint, cleaning things, bin bags and the vacuum",
                    size=lambda w, d, h: (w, min(d, 55), min(h, 200)), oak=lambda W, D, H: 0, ply=lambda W, D, H: _oak((H, D), (H, D), (W, H), *[(W, D)] * 5),
                    fit=lambda W, D, H: [("hinges", 4, HINGE), ("handles", 2, 6)], days=1.5),
+    "gardenrack": dict(n="Garden tools: wall rack and a place for the mower", look="mf_gardenrack", what="a rail with spade, fork, rake, broom, strimmer, loppers and shears on hooks, the mower parked in front",
+                       size=lambda w, d, h: (w, min(d, 100), min(h, 210)), oak=lambda W, D, H: 0, ply=lambda W, D, H: _oak((W, 40)),
+                       fit=lambda W, D, H: [("steel rail and hooks", 1, 35)], days=0.5),
     "airer": dict(n="Ceiling pulley airer, made to length", look="st_airer", what="cast-iron rack ends, four pine laths cut to the place, a pulley",
                   size=lambda w, d, h: (w, min(d, 38), min(h, 17)), oak=lambda W, D, H: 0,
                   fit=lambda W, D, H: [("Clothesmaid kit with laths cut to length", 1, 74.99 + 15 * max(0, (W - 90) / 30))], days=0.25),
@@ -106,7 +109,7 @@ TYPES = {
 NAMED = {"records": "records", "faceout": "faceout", "bath_slope": "slope", "store": "pullout", "hall_floor3": "bench",
          "landing_floor4": "alcove", "landing_floor5": "alcove",
          "master_winseat": "radbench", "master_bedhead": "bedhead",
-         "garage_toolwall": "toolwall", "garage_bench": "workbench", "garage_hoist": "hoist"}
+         "garage_toolwall": "toolwall", "garage_bench": "workbench", "garage_hoist": "hoist", "garage_gardenrack": "gardenrack"}
 # N700: more than one piece a place (a place's first piece is _type_for's): (place, type), id mf_<place>_<type>
 EXTRA = [("landing_floor3", "display"), ("landing_floor3", "fullcab"), ("landing_floor6", "fullcab"), ("landing_floor2", "fullcab"),
          ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall"),
