@@ -514,7 +514,7 @@ function winCard(id) {
   const st = q.plan ? `The plan's: ${q.k === "roller" ? `a roller blind, ${S.blinds ? "down" : "rolled up"}` : "nothing"}` : [finCap(winSay(q.k, q.c)), q.room ? "the room's" : cost].filter(Boolean).join(" · ");
   const bs = finButtons(q.own ? ["The plan's", { winplan: "1" }] : q.plan && q.k === "roller" && [S.blinds ? "Roll it up" : "Pull it down", { tog: "blinds" }], "the window as planned",
     [...(!q.plan && /^(curtains|roller|roman)$/.test(q.k) ? [btn(winShut(w.id) ? (q.k === "curtains" ? "Open them" : "Roll it up") : (q.k === "curtains" ? "Draw them" : "Pull it down"), { windraw: winShut(w.id) ? "0" : "1" })] : []),   // N834
-      ...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : []), ...upsBtn(room)]);
+      ...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : [])]);
   const L = q.k === "none" ? [] : winFabs(q.k);
   return [w.n, st, bs, null, `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="What's on it">${WIN_KINDS.map(([k, t]) => `<button type="button" data-winkind="${k}" aria-pressed="${!q.plan && q.k === k}">${t}</button>`).join("")}</div>`
     + (L.length ? finTray(q.k === "shutters" ? "Finishes" : "Fabrics", L.map(([k, t, h]) => finSwatch("winfab", k, t, h, !q.plan && q.c === k)).join(""), false) : "") + `</div>`];
@@ -672,7 +672,7 @@ const SLOTS = [
   { n: 97, name: "mirror", ok: (v, r, k) => bathOk(r, k, v), plan: "oak", apply: () => bathApply() },
   { n: 102, name: "the breakfast bar", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(), ups: (r, o, add) => { if (r === "kitchen") koptUps(add); } },   // N396
   { n: 103, name: "the boiler's cover", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N397
-  { n: 190, name: "the cupboard", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N663: the cat home
+  { n: 190, name: "the cupboard", ok: (v, r, k) => koptOk(r, k, v), plan: "tree", apply: () => koptApply() },   // N663: the cat home
   { n: 180, name: "the kitchen door", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N780
   { n: 104, name: "under the stairs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },   // N480: the larder
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
@@ -966,7 +966,7 @@ function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, bo
   const bs = finButtons(now !== plan && !own && ["The plan's", { finf: "plan" }], "the room as it is", finCopyBtns(room));
   const tray = own ? null : `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Where it goes">${[["room", "This room"], ["floor", "Whole floor"]].map(([k, t]) => `<button type="button" data-finsc="${k}" aria-pressed="${finScope === k}">${t}</button>`).join("")}</div>`
     + finTray("Floors", FIN_FLOORS.map(([k, t]) => finSwatch("finf", k, t, finFloorCol(k), now === k)).join(""), false) + `</div>`;
-  const more = room === LIVR || !(R.HOUSE3.rooms || {})[room] ? `<div class="r3d-fin">${finRugTray(room)}</div>` : room === "landing" ? stairTray(room) : null;   // N5: the rug; N551: a house room's rug, plant and storage ideas are in its Designs
+  const more = room === "landing" ? stairTray(room) : null;   // a rug is in Designs
   return [`${roomName(room)} · ${finFloorName(now || laid)}`, st, bs, null, tray, more];
 }
 let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture · Curtains) and the card it's on
@@ -976,14 +976,6 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (slot === 5) return finFloorCard(room);
   if (slot === 90) return tileCard(room);   // N225
   if (slot === 92) return kitCard();   // N224
-  if (slot === 100 || slot === 102 || slot === 103 || slot === 104) return kitOptCard();   // N395: the kitchen's designs
-  if (slot >= 107 && slot <= 109 && room === "bed3") return officeCard();   // N405: the office's mini fridge (N485: and storage)
-  if (slot >= 110 && slot <= 119 && room === "master") return bedOptCard();   // N410: bedroom 1's
-  if (slot >= 120 && slot <= 124 && room === "bed2") return bedOptCard("bed2");   // N450: bedroom 2's
-  if (slot >= 140 && slot <= 142 && room === "hall") return bedOptCard("hall");   // N464: the hall's
-  if ((slot >= 150 && slot <= 152 && room === "bathroom") || (slot >= 160 && slot <= 165 && room === "wc")) return bedOptCard(room);   // N510
-  if (slot >= 130 && slot <= 134 && room === "landing") return bedOptCard("landing");
-  if (slot === 170 && room === "lower_landing") return bedOptCard("lower_landing");   // N772   // N470: the landing's
   if (slot === 95) return bathCard();   // N225: the taps and the bath panel
   if (slot === 20) return [`${roomName(room)}: the bedding`, now ? (FIN_BED.find(([h]) => h === now) || [0, now])[1] : "The plan's", finButtons(), null, finBedTray(room)];
   if (room === "outside") return [`Outside: ${slot === 9 ? "the window frames" : "the front door"}`, now ? finCap(finName(now)) : "White, as planned",
@@ -1009,10 +1001,8 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
     + (finPairs(now).length ? `<span class="r3d-finlab">Goes with it (its maker's pick)</span><div class="r3d-fintray" role="group" aria-label="Goes with it">${finSw(finPairs(now), null)}</div>` : "")
     + (FIN_PIC ? `<div class="r3d-finpic"><img src="${FIN_PIC.url}" data-finpicimg="1" alt="Your photo: tap a colour in it"><span class="r3d-finlab">Tap a colour in your photo</span></div>` : "")
     + `</div>`;
-  const more = ceil && !liv ? `<span class="r3d-finlab">Bulbs</span>${finBulbTray(room)}${finFitTray(room)}` : "";   // N68: under More; N265: a wall's paper, panels, picture and curtains on its chips
   return [`${roomName(room)}: ${ceil ? "the ceiling" : wood ? (liv ? "skirting and door" : "the woodwork") : slope ? "the slopes" : finScope === "wall" ? `the ${finSlotName(room, slot)}` : "the walls"}`, nm,
-    [...finBtns(!drawn && !slope, { finc: "" }, room), ...(!liv && !ceil && !wood && !slope ? [btn("Woodwork", { actopen: `fin:${room}:17` })] : []),   // N216: its skirting, doors, frames and radiators
-      ...(ceil && ((R.HOUSE3.finish_areas || {})[room] || {}).slope ? [btn("Slopes", { actopen: `fin:${room}:29` })] : [])], null, tray, more && `<div class="r3d-fin">${more}</div>`];   // N214
+    [...finBtns(!drawn && !slope, { finc: "" }, room)], null, tray];   // N805: ceiling, woodwork and slopes are the chips over it (27_house_menu.js hmParts)
 }
 function finHold(on) {   // Hold to compare: while held, the palette empty (the house as drawn); let go, your colours back
   // the living room's own colours, rug and curtains held apart from the house's palette (that waits for the house; As it is doesn't)
@@ -1066,8 +1056,8 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-look
 document.addEventListener("keydown", e => { if (e.key === "Escape" && ASIDE && !e.defaultPrevented && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || "")) { e.preventDefault(); lookMine(); } });
 finSchDraw();
 /* N254 (C2): the finish cards' buttons through the one click router (16_cards.js cardOn): a selector, which cards, what it does */
-const cardRoom = id => id === "hbed" ? "master" : id.startsWith("fin:") ? id.split(":")[1] : id.startsWith("hlit:") ? id.slice(5) : id.startsWith("hitem:") ? (HIT(id.slice(6)) || {}).r : null;
-const onFin = id => id.startsWith("fin:"), onFinItem = id => onFin(id) || id.startsWith("hitem:") || id.startsWith("hlit:");   // N304: the dock's lights card
+const cardRoom = id => id === "hbed" ? "master" : /^(fin|dg):/.test(id) ? id.split(":")[1] : id.startsWith("hlit:") ? id.slice(5) : id.startsWith("hitem:") ? (HIT(id.slice(6)) || {}).r : null;
+const onFin = id => /^(fin|dg):/.test(id), onFinItem = id => onFin(id) || id.startsWith("hitem:") || id.startsWith("hlit:");   // N304: the dock's lights card
 const finSaid = (L, v, what, none) => v ? (L.find(([k]) => k === v) || [0, v])[1].toLowerCase() + what : none;
 cardOn("[data-windraw]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"); winDraw(room, +j, d.windraw === "1"); renderAct(); });   // N834: a dressed window drawn or open
 cardOn("[data-winkind],[data-winfab],[data-winplan]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"), q = winNow(room, +j);   // N227: a window's card
