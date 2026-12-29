@@ -973,6 +973,7 @@ at a time (each merge cancels the running publish).
 | N927 | **A slim tilt-out oak shoe cabinet** on the lower landing by the back door's way (56 × 17 × 104, 75 left to walk) | `model.py` `lowland_shoes`, `22_kitopts.js` 170 | | Built |
 | N928 | **The garage's designs** looked over and added to where a spot is free | `model.py`, `22_kitopts.js` | | Open: not started (29 Dec, usage) |
 | N929 | **Each row seen in 3D**, pictures to her | project files `larder-cats/` | each row | Larder pictured; cats, boiler, WC pictures left (camera: `goStandAt` then drag to turn; `R3D.set({aim})` clamps to the room) |
+| N931 | **Every storage idea is listed under the part of the room it goes on** (cupboards, walls, window, doors), not in one lump; the lump stays for links | `08_house_catalogue.js` `ideaPart`, `27_house_menu.js` | with N906 | Built (30 Dec: not looked at in a browser) |
 
 **Group 2: bedrooms, office, living room, hall and landing** (thread "Design bedroom wall storage and features"): its own rows, N950 to N958 (PR 679).
 
