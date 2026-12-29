@@ -1009,7 +1009,7 @@ Her words, 29 Dec 16:48: "make textures and render better of all items too". A l
 | N963 | **Books in cloth covers:** each book's colour over the canvas weave, fine | `20_1_house_materials.js` | | Built |
 | N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Partly: a 1280 HD sheet (master, office, kitchen, WC) in the old project's files only. In this test browser the change is slight (the pine a little calmer; the plastics' foil and the books' weave hardly show at room distance). **Left for the next team:** look on her PC and iPhone; if the wood still reads orange, take `GRADE` further (restore the three maps from git first, the step runs once a key); the black plastics may want a stronger stipple of their own (a made texture, a few KB); the larder from inside (no view name: `R3D.set({aim})` after Stand) |
 
-## 117. The main buttons, fewer and each with one job (29 Dec 2026, a plan: nothing built)
+## 118. The main buttons, fewer and each with one job (29 Dec 2026, a plan: nothing built)
 
 Her words, 29 Dec 19:28: "review the design of our buttons like view, rooms, look, measure and edit and decide whether we can improve, reduce, expand or just generally make all these spaces work better and or change them. do the same for other main area buttons and ensure any restructuring is in the plan for all the app". Looked at on V7.25, 393 × 852 and 1280 × 800.
 
