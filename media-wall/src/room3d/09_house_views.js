@@ -164,6 +164,12 @@ function fadeTick(dt) {   // from the frame loop: true while a slot is on its wa
   if (sh) viewShadow();   // the shadow light moved while dark: its shadows drawn again there
   return busy;
 }
+/* a warm-up's visit off screen picks the next room's lights into POOL: put back after, and the slots drawn as they were (they jumped) */
+const poolKeep = () => ({ pts: POOL.pts.slice(), wins: POOL.wins.slice(), key: POOL.key, sh: POOL.sh });
+function poolBack(k) {
+  Object.assign(POOL, k);
+  for (const list of [ROOMLIGHTS, WINLIGHTS]) list.forEach(l => { const f = l.userData.fd; if (f) { l.userData.fl = f.tgt.L; fadePut(l, f.cur, f.w); } });
+}
 function fadeNow() {   // a saved picture: the lights where they're going
   for (const list of [ROOMLIGHTS, WINLIGHTS]) list.forEach(l => { const f = l.userData.fd; if (f) { f.cur = f.tgt; f.w = 1; fadePut(l, f.cur, 1); } });
 }

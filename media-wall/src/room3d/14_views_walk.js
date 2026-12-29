@@ -269,12 +269,12 @@ function warmAt(key, go, back) {   // a visit off screen: go there, ask for the 
   const was = gl.getRenderTarget(), su = gl.shadowMap.needsUpdate;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
   if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
-  let job = Promise.resolve(); const vis = [];
+  let job = Promise.resolve(); const vis = [], pk = poolKeep();
   try { go(); scene.traverseVisible(o => { if (o.isMesh) vis.push(o); }); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
     /* N755: the garage's slab, hidden in the living room's view till you walk in from the hall, asked for there too (it built mid-walk) */
     const slab = []; if (S.view === "livstand") houseG.traverse(o => { if (o.isMesh && o.material && o.material.userData && o.material.userData.livPlain) slab.push(o); });
     job = capWait(Promise.all([compileClipped(camera, true), ...(slab.length ? [compileClipped(camera, false, slab)] : [])])); }
-  finally { gl.setRenderTarget(was); back(); gl.shadowMap.needsUpdate = su; }
+  finally { gl.setRenderTarget(was); back(); poolBack(pk); gl.shadowMap.needsUpdate = su; }
   WARMP.set(key + S.quality, job); WARMB = job; job.then(() => { if (WARMB === job) WARMB = null; geoWarm(vis); });   // N103: then its shapes   // the build's promise, so a room can wait for it
   dirty(); return true;
 }
@@ -303,10 +303,10 @@ function readyThen(to, go) {   // go now if the room's shaders are built (or can
     go(); });
 }
 function roomVisit(id, fn) {   // N690: a room as it is when you stand in it, off screen, and back (its shadows as they were)
-  const v = S.view, rm = GS.RMODE, hr = GS.hereRoom, f = GS.hfloor, su = gl.shadowMap.needsUpdate, chg = CHG.n;
+  const v = S.view, rm = GS.RMODE, hr = GS.hereRoom, f = GS.hfloor, su = gl.shadowMap.needsUpdate, chg = CHG.n; const pk = poolKeep();
   try { if (v === "house") livShow(); GS.hereRoom = id === "living" ? null : id; enterRoom(id === "living" ? "livstand" : ROOM_VIEW[id], true); gl.shadowMap.needsUpdate = false; fn(); }
   finally { GS.hereRoom = hr; enterRoom(v, true); GS.RMODE = rm; if (v === "house") { setAbove(false); GS.hfloor = f; applyFloors(); livingFromOutside(); } else if (rm !== "stand") applyFloors();
-    gl.shadowMap.needsUpdate = su; CHG.n = chg; }
+    gl.shadowMap.needsUpdate = su; CHG.n = chg; poolBack(pk); }
 }
 function warmRoom(to) { const v = S.view, rm = GS.RMODE; return warmAt(to, () => enterRoom(to, true), () => { enterRoom(v, true); GS.RMODE = rm; }); }
 /* N54: a pause at a time, the house warms the living room and each floor off screen too */
