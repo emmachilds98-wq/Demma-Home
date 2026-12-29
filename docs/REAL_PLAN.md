@@ -754,5 +754,5 @@ Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Wi
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|
 | N770 | **The WC mat fits round the pan.** Its cut-out is the pan's foot a finger clear (it was 3 to 8 clear, its back 7 off); it goes where the toilet goes (a rider), so her moved toilet takes it; her device's old mat rows go once | `house/model.py`, `base_edits.json`, `08_house_edits.js` | | Claimed (`claude/project-thread-udzyl1`) |
-| N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Claimed (`claude/project-thread-udzyl1`) |
-| N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Claimed (`claude/project-thread-udzyl1`) |
+| N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Built, PR 645 (mirror three ways, over the door, half panelling, prints; slots 162-165) |
+| N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Built in part, PR 645: the lower landing (slot 170); not looked at in 3D yet |
