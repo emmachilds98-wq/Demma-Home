@@ -946,3 +946,53 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N905 | **What's picked is in sight:** a card opening scrolls each row of choices to its picked one (the plan's floor, a fitting, a colour were off the edge on a phone) | `27_house_menu.js` | | Built |
 | N906 | **Walls holds surfaces only:** its Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone | `23_finish.js` | after the rewording PR | Open |
 | N907 | **Each card's line says what's on:** Floor's "The plan's" names the floor, Walls' the colour | `23_finish.js` | after the rewording PR | Open |
+
+## 114. Her 29 Dec evening requests, one plan (29 Dec 2026)
+
+Her words, 29 Dec 16:38: "can you make more bespoke furniture and storage ideas in all rooms for the designs"; 16:46 (a picture of the larder,
+cupboards, worktop and shelves running on under the stairs' slope): "can you make the larder designs by default make more use of the under the
+stair space like this way"; 16:48: "improve designs for covering the boiler, all cat cupboard designs have bowls and various options, the larder
+designs could be expanded too as well as downstairs bathroom. improve wall cupboard options for bedroom too and other wall features. make textures
+and render better of all items too. now consolidate all my requests and write the plan and distribute correctly through threads".
+New designs are options in each room's Designs, off by default; her plan (`plan_finishes.json`, `base_edits.json`) stays. Cheap to draw: existing
+materials, a few boxes a piece (the perf budget is hers to raise). **Order:** groups 4 to 6 ship first, then the designs in groups, merges timed one
+at a time (each merge cancels the running publish).
+
+**Group 1: the larder, cats, boiler, kitchen, downstairs bathroom, garage** (thread "Design bespoke furniture and storage ideas")
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N920 | **Every larder design uses the space under the stairs' slope**, as her picture: units carry on into the void under the flight (x 382 on), stepped to the soffit, her plan's pick kept | `model.py` `kitchen_stores`, `survey_data.LARDER` | first; litter drawer (196) and cat designs kept clear | Claimed (`claude/project-thread-mqt13r`) |
+| N921 | **The beige patch on the larder's tall door** (her picture): find what shows through and fix it | `model.py` | with N920 | Claimed (`claude/project-thread-mqt13r`) |
+| N922 | **More larder designs** (her "could be expanded") | `model.py`, `22_kitopts.js` 104 | after N920 | Open |
+| N923 | **Every cat cupboard design has the bowls** (2 wet metal, 1 china dry, 1 metal water, N822) **and choices for them** (a raised stand, a mat, a feeder) | `model.py`, `22_kitopts.js` 190 | | Open |
+| N924 | **Better boiler covers**: the covers improved and more of them, the manual's gaps kept | `model.py`, `22_kitopts.js` 103 | | Open |
+| N925 | **The kitchen's designs** looked over with the boiler covers | `22_kitopts.js` 102, 105 | after N924 | Open |
+| N926 | **More downstairs bathroom (WC) designs**, the toilet and basin kept | `model.py` `wc_options`, `22_kitopts.js` 160-165 | | Open |
+| N927 | **A slim tilt-out oak shoe cabinet** on the lower landing by the back door's way (56 × 17 × 104, 75 left to walk) | `model.py` `lowland_shoes`, `22_kitopts.js` 170 | | Built |
+| N928 | **The garage's designs** looked over and added to where a spot is free | `model.py`, `22_kitopts.js` | | Open |
+| N929 | **Each row seen in 3D**, pictures to her | project files `bespoke/` | each row | Open |
+
+**Group 2: bedrooms, office, living room, hall, landing** (thread "Design bedroom wall storage and features")
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N940 | Hall: an oak drop-zone ledge in the corridor (110 × 12 at 100, a drawer, key hooks, a post rack), slot 142 | `model.py`, `22_kitopts.js` | WIP patch `bespoke/wip_n940_n945_and_n927.patch` (project files; drop its N927 part, shipped in group 1) | Drawn, to hand over |
+| N941 | Landing: a lit oak niche cabinet on the wall ahead (60 × 12 × 90, glass door and shelves), slot 131 | as N940 | as N940 | Drawn, to hand over |
+| N942 | Bedroom 2: face-out record ledges on the side wall (two 100 × 9, six records), slot 123 | as N940 | as N940 | Drawn, to hand over |
+| N943 | Bedroom 1: a jewellery cabinet with a mirror door in the gap by the wardrobes (42 × 10 × 60), slot 119 | as N940 | as N940 | Drawn, to hand over |
+| N944 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N940 | as N940 | Drawn, to hand over |
+| N945 | Upstairs bathroom: an oak mirror cabinet with an open cubby, slot 151 | as N940 | as N940; the bathroom's ceiling box thread first | Drawn, to hand over |
+| N946 | **Better bedroom wall cupboards** (bedroom 1: 114, 115, 116; bedroom 2: 122, 123) | `model.py`, `22_kitopts.js` | | Open |
+| N947 | **More wall features** in the bedrooms and the office (display, lit niches, panelling, art) | as N946 | | Open |
+| N948 | Office, living room (N745 window bench: needs the sofa as house pieces), hall and landing: storage looked over | as N946 | | Open |
+
+**Group 3: textures and rendering of every item** (thread "Make every item's textures realistic")
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N960 | **Every item's materials and textures more real** within the speed budget, before and after pictures | `model.py` MATS, room3d materials | after groups 4 to 6 | Open |
+
+**Groups 4 to 6 (their own threads' rows, ship first):** 4, the upstairs bathroom's ceiling box and its light's position ("Move bathroom ceiling box and
+light"); 5, bedroom 1's curtain gaps and blinds inside the window ("Fix curtain gaps and blind positions"); 6, the Walls and Floor menus (N906, N907,
+PR 677) and the menu staying on the room she is in ("Improve menus and design names").

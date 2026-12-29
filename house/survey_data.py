@@ -924,6 +924,16 @@ WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0
 LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
                     pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
                     src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
+# N940-N945 (the client, 29 Dec 2026: "can you make more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit
+# piece a room in the media wall's oak, each a new choice in a spot the room's Designs already clear (the walk, the doors, the radiators),
+# so it swaps with what is there. Options only, sizes E (made to fit). x/z: the wall's span, y: heights off the floor, d: out from the wall.
+BESPOKE_OPTS = dict(hall=dict(z=(135.0, 245.0), y=100.0, d=12.0, drawer=11.0),           # the corridor wall: 73 wide, 61 left past it at the hip
+                    landing=dict(x=(395.0, 455.0), y=(105.0, 195.0), d=12.0, shelves=(135.0, 165.0)),   # the wall ahead, clear of the mirror (x 463)
+                    bed2=dict(z=(-80.0, 20.0), ys=(118.0, 156.0), d=9.0, sleeve=31.4),   # the side wall, over the bed by the door and the amp
+                    master=dict(z=(154.0, 196.0), y=(110.0, 170.0), d=10.0),              # the head wall's gap between the sliders' track and the bedside
+                    office=dict(n=3),                                                     # the low cupboards' spot (OFFICE_OPTS low), drawers
+                    bath=dict(cubby=14.0),                                                # the mirror cabinet's spot (BATH_OPTS mcab), an open cubby under
+                    src="client (29 Dec 2026: more bespoke furniture and storage in every room) + E (made to fit, 18 mm oak)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the
