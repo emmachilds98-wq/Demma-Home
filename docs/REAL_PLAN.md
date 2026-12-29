@@ -981,7 +981,7 @@ at a time (each merge cancels the running publish).
 | N941 | Landing: a lit oak niche cabinet on the wall ahead (60 × 12 × 90, glass door and shelves), slot 131 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
 | N942 | Bedroom 2: face-out record ledges on the side wall (two 100 × 9, six records), slot 123 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
 | N943 | Bedroom 1: a jewellery cabinet with a mirror door in the gap by the wardrobes (42 × 10 × 60), slot 119 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
-| N944 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
+| N944 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`); the group's picks now stick: slot 108 was read as the kitchen's hob in every room (`23_finish.js` slotOf) |
 | N945 | Upstairs bathroom: an oak mirror cabinet with an open cubby, slot 151 | as N940 | as N940; the bathroom's ceiling box thread first | Built (`claude/project-thread-9ksek7`) |
 | N946 | **Better bedroom wall cupboards** (bedroom 1: 114, 115, 116; bedroom 2: 122, 123) | `model.py`, `22_kitopts.js` | | Built: bedroom 1's cupboards round a lit niche over the bed (114 `niche`); bedroom 2's oak-fronted cupboards with a lit record ledge under (123 `oak`) |
 | N947 | **More wall features** in the bedrooms and the office (display, lit niches, panelling, art) | as N946 | | Built: bedroom 1's oak slat wall over the headboard with a lit cap shelf (114 `slats`); the office's lit oak display box over the bifold (109 `lit`). Panelling is already in Walls for every room |
