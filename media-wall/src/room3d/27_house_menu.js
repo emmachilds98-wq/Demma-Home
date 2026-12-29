@@ -164,7 +164,7 @@ function shopTags() {
   if (now - SHT.t > 500) { SHT.t = now;
     SHT.L = !r ? [] : Object.keys(R.HOUSE3.items).filter(k => { const it = R.HOUSE3.items[k]; if (it.r !== r || !it.add) return false;
       const C = HCAT[pieceNow(k).swap || it.add]; return C && C.shop && !pieceNow(k).removed; }); }
-  const w = stage.clientWidth, h = stage.clientHeight, on = {};
+  const w = stage.clientWidth, h = stage.clientHeight, on = {}; if (SHT.L.length) camera.updateMatrixWorld();   // this frame's view, not the last one's
   for (const k of SHT.L) { const C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add], b = pieceBox(k);
     _p.copy(v3(-(b[0] + b[3]) / 200, b[4] / 100, (b[2] + b[5]) / 200)).project(camera);
     let el = SHT.els[k];
