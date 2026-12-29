@@ -160,20 +160,29 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
 let FIT_TONE = null;
+const fitTone = () => FIT_TONE || (FIT_TONE = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }));
 const WOL_URL = "https://www.dunelm.com/product/wolston-3-light-spotlight-1000189426?defaultSkuId=30856961";
 const WOL_COLS = ["#94ab8c", "#55807e", "#b97a23"], WOL_WOOD = "#b5855c";   // N836: sage, dusty teal and mustard shades, the light oak-look necks (the Dunelm photo's colours)
-function wolstonDraw(x, y, z, white, glow, tone, lathe) {   // N836: Dunelm's Wolston 3-light (H 20.5 × dia 41, shades 15: dunelm.com 1000189426): a round canopy, three stems, three bell shades on knuckles
-  const col = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], 3 * i); g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; };
+function wolstonDraw(x, y, z, white, glow, tone, lathe) {   // N836: Dunelm's Wolston 3-light (H 20.5, shades 15: 1000189426)
+  const col = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], 3 * i);
+    g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; };
   white.push(lathe([[0, 0], [11, 0], [11, 1.4], [10, 2.6], [0, 2.6]], x, y - 2.6, z));
-  const seg = 24, bell = [[2.5, -0.6], [2.7, -5], [3.4, -5.1], [4.8, -6.6], [6.6, -9], [7.4, -12], [7.5, -14]], neck = [[2.4, -0.6], [2.6, -5.2]];
-  const q = new THREE.Quaternion(), up = new THREE.Vector3(0, -1, 0), P = (px, py, pz) => v3(px, py, pz);
-  [[0, 20, 0], [120, 0, 1], [240, 20, 2]].forEach(([deg, tilt, i]) => { const a = deg * Math.PI / 180 + 0.5, rx = Math.cos(a), rz = Math.sin(a), t = tilt * Math.PI / 180, hx = x + 13 * rx, hz = z + 13 * rz, hy = y - 6.5;
-    const mk = (prof, hex) => { const g = new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(r * M, h * M)), seg); q.setFromUnitVectors(up, new THREE.Vector3(-Math.sin(t) * rx, -Math.cos(t), Math.sin(t) * rz)); g.applyQuaternion(q); const c = P(hx, hy, hz); g.translate(c.x, c.y, c.z); return col(g, hex); };
-    tone.push(mk(bell, WOL_COLS[i]), mk(neck, WOL_WOOD));
-    const a0 = P(x + 9 * rx, y - 1.4, z + 9 * rz), a1 = P(hx, hy, hz), d = a1.clone().sub(a0), st = new THREE.CylinderGeometry(0.55 * M, 0.55 * M, d.length(), 8);   // the stem, canopy rim to knuckle
-    st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())); const m = a0.clone().add(a1).multiplyScalar(0.5); st.translate(m.x, m.y, m.z); tone.push(col(st, WOL_COLS[i]));
-    const kn = new THREE.SphereGeometry(1.3 * M, 10, 8), c = P(hx, hy, hz); kn.translate(c.x, c.y, c.z); tone.push(col(kn, WOL_COLS[i]));
-    const bg = new THREE.LatheGeometry([[0, -8.2], [1.5, -8.8], [2.7, -10.4], [2.9, -12], [2, -13.2], [0, -13.6]].map(([r, h]) => new THREE.Vector2(r * M, h * M)), 12); bg.applyQuaternion(q); bg.translate(c.x, c.y, c.z); glow.push(bg); });
+  const bell = [[2.9, -5], [3.8, -6.6], [5.4, -10], [6.9, -13.6], [7.5, -15.5]], neck = [[2.3, -0.4], [2.8, -5]];
+  const bulb = [[0, -8.2], [1.5, -8.8], [2.7, -10.4], [2.9, -12], [2, -13.2], [0, -13.6]];
+  const q = new THREE.Quaternion(), down = new THREE.Vector3(0, -1, 0), up = new THREE.Vector3(0, 1, 0);
+  const spin = (prof, seg) => new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(r * M, h * M)), seg);
+  [[0, 50], [120, 0], [240, 50]].forEach(([deg, tilt], i) => {   // two heads tilted out, the middle one straight down (the photo)
+    const a = deg * Math.PI / 180 + 0.5, rx = Math.cos(a), rz = Math.sin(a), t = tilt * Math.PI / 180;
+    const hx = x + 8 * rx, hz = z + 8 * rz, hy = y - 5, c = v3(hx, hy, hz);
+    q.setFromUnitVectors(down, new THREE.Vector3(-Math.sin(t) * rx, -Math.cos(t), Math.sin(t) * rz));
+    const put = (g, hex) => { g.applyQuaternion(q); g.translate(c.x, c.y, c.z); return hex ? col(g, hex) : g; };
+    tone.push(put(spin(bell, 28), WOL_COLS[i]), put(spin(neck, 14), WOL_WOOD)); glow.push(put(spin(bulb, 12)));
+    const a0 = v3(hx, y - 2.6, hz), d = c.clone().sub(a0), m = a0.clone().add(c).multiplyScalar(0.5);   // the stem, canopy to knuckle
+    const st = new THREE.CylinderGeometry(0.55 * M, 0.55 * M, d.length(), 8);
+    st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d.clone().normalize())); st.translate(m.x, m.y, m.z);
+    const kn = new THREE.SphereGeometry(1.3 * M, 10, 8); kn.translate(c.x, c.y, c.z);
+    tone.push(col(st, WOL_COLS[i]), col(kn, WOL_COLS[i])); });
 }
 function finFitApply() {
   if (!FIN.mat3 || !houseG) return;
@@ -198,7 +207,7 @@ function finFitApply() {
       else if (FIT_OPT.has(k)) { if (L.opt) finOptDraw(L, k, into, H, white, glow); }
       else if (k === "spots") for (const [dx, dz] of [[-45, -45], [45, -45], [-45, 45], [45, 45]]) { white.push(lathe([[0, 0], [4.3, 0], [4.3, 0.8], [0, 0.8]], x + dx, y - 0.8, z + dz));
         glow.push(lathe([[0, 0], [3.2, 0], [3.2, 0.9], [0, 0.9]], x + dx, y - 1.7, z + dz)); }
-      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(k === "globe" || k === "dome" ? "dome_lit" : "bulb")], [shade, FIT_SHADE], [tone, FIT_TONE || (FIT_TONE = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }))]]) if (geos.length) {
+      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(k === "globe" || k === "dome" ? "dome_lit" : "bulb")], [shade, FIT_SHADE], [tone, fitTone()]]) if (geos.length) {
         const me = new THREE.Mesh(mergeGeometries(geos), mat); geos.forEach(q => q.dispose()); me.castShadow = false; me.userData.finFit = L.room; into.add(me); FIT_LAID.push(me); } } }
   dirty();
 }
@@ -207,7 +216,8 @@ const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pr
 const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
   const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
-  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", planFin()[room] && planFin()[room][8] ? "The old pendant" : "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
+  const first = (planFin()[room] || {})[8] ? "The old pendant" : "The plan's";   // N836: where the plan fits a light, "" is the pendant that was
+  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", first], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
   return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (now === "wolston" ? `<div class="r3d-fin"><a href="${WOL_URL}" target="_blank" rel="noopener" aria-label="See it at Dunelm (a new tab)">Dunelm ↗</a></div>` : "")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")

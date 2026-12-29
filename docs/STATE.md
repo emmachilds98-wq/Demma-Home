@@ -118,6 +118,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - Boiler cupboard door at the landing face, chalkboard the whole upper door (N667, 28 Dec); the garage door 5 nearer the front.
 - **Bedroom 2's door at the bathroom's corner (N530, 18 Dec):** its frame starts at the corner (no stub), the boiler cupboard's door and cupboard 5.2 along with it.
 - **The bathroom's pull cord (18 Dec):** just inside on the left as you walk in (the stairs' side).
+- **The office's ceiling light (N836, 29 Dec):** Dunelm's Wolston 3-light (H 20.5 × dia 41; sage, dusty teal and mustard shades, oak-look necks) is the plan's light for bedroom 3 (`plan_finishes` v7) and a Light fitting chip in every room, with its Dunelm link; the old pendant is the chip "The old pendant". Heads fixed (two tilted out, one down).
 - **Bedroom radiators (17 Dec):** the office's centred under its window. The master's from the client's photos (17 Dec): a 1200 × 600 panel centred under the window, 17 short of it each side.
 - **The air vent boxing (N556, 18 Dec):** a plain rectangle, 40 wide, straight sides, one run through bedroom 2 and the bathroom (E).
 - **Bedroom 2's radiator (N555, 18 Dec):** a 60 wide panel on the wall shared with bedroom 1 (x 201–261, 15 up), beside the bed; not on the landing wall by the door (E: width; where: the client).
