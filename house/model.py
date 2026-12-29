@@ -2298,7 +2298,7 @@ def office(o):
     o.item("office.keyboard", "Keyboard 1 (pink)", "bed3", src="E (full-size keyboard)", measure=False, axis="z", on="office.desk")   # its own piece, apart from the mouse (the client, 29 Dec)
     keyboard(o, "pink", "key_pink", d["x"][0] + 6, d["x"][0] + 19, zc - 18, zc + 18, y0 + d["h"])
     o.item("office.mouse", "Mouse 1", "bed3", src="E (a standard mouse)", measure=False, axis="z", on="office.desk")
-    o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zc + 25, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zc + 29)
+    mouse(o, d["x"][0] + 11, zc + 27, y0 + d["h"])
     o.item("office.dual", "The side-by-side setup", "bed3", src="E (two 27-inch)", data=("OFFICE", "dual"), axis="z", on="office.desk")
     du = O["dual"]; zm = (du["z"][0] + du["z"][1]) / 2                # the second setup, side by side, by the window
     o.box("black", W - 22, y0 + d["h"], zm - 12, W - 6, y0 + d["h"] + 1.5, zm + 12)                          # the stand's foot
@@ -2310,7 +2310,7 @@ def office(o):
     o.item("office.keyboard2", "Keyboard 2 (black)", "bed3", src="E (full-size keyboard)", measure=False, axis="z", on="office.desk")
     keyboard(o, "black", "key_dark", d["x"][0] + 6, d["x"][0] + 20, zm - 22, zm + 22, y0 + d["h"])
     o.item("office.mouse2", "Mouse 2", "bed3", src="E (a standard mouse)", measure=False, axis="z", on="office.desk")
-    o.box("mouse", d["x"][0] + 7.5, y0 + d["h"], zm + 29, d["x"][0] + 14.5, y0 + d["h"] + 3.2, zm + 33)
+    mouse(o, d["x"][0] + 11, zm + 31, y0 + d["h"])
     o.item("office.mic", "The mic on a boom arm off the shelf", "bed3", kind="decor", src="client (on the shelf over the desk); E (a shelf-clamp boom arm)", measure=False, on="office.shelf")
     mc = O["mic"]; mz = zm + mc["dz"]; xs, ys = W - s["d"], y0 + s["y"]                                    # 17 Dec, the client: the mic on a boom arm
     o.box("black", xs - 3, ys - 4, mz - 3, xs + 4, ys + s["t"] + 2, mz + 3)                               # clamped to the shelf's front edge, hanging
@@ -2600,9 +2600,23 @@ def lowland_options(o):
     o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
 
 
+def mouse(o, cx, cz, y):
+    """N830: a mouse as itself (E: 11.5 × 6.5 × 3.8, its long way along x): a tapered body, two buttons with a split between them, a scroll
+    wheel and a cable stub, not the one block it was."""
+    o.box("mouse", cx - 5.7, y, cz - 3.0, cx + 5.7, y + 1.4, cz + 3.0)                              # the base, wider at the heel
+    o.box("mouse", cx - 5.4, y + 1.4, cz - 3.2, cx + 1.0, y + 3.4, cz + 3.2)                        # the palm hump
+    o.box("mouse", cx + 1.0, y + 1.4, cz - 2.9, cx + 5.4, y + 2.6, cz + 2.9)                        # the buttons, sloping off
+    o.box("gap", cx + 1.2, y + 2.6, cz - 0.1, cx + 5.4, y + 2.7, cz + 0.1)                          # the split between them
+    o.box("gap", cx + 1.0, y + 2.0, cz - 2.9, cx + 1.1, y + 2.6, cz + 2.9)                          # where the buttons end
+    o.box("black", cx + 1.8, y + 2.6, cz - 0.4, cx + 3.2, y + 3.1, cz + 0.4)                        # the scroll wheel
+    o.box("black", cx + 5.4, y + 0.6, cz - 0.4, cx + 7.4, y + 1.0, cz + 0.4)                        # the cable stub
+
+
 def keyboard(o, base, key, x0, x1, z0, z1, y):
     """V2.17 (REAL_PLAN R4): a keyboard as itself: a low case and its rows of keys (E: 19 mm keys, 5 rows, a wider space bar)."""
-    o.box(base, x0, y, z0, x1, y + 1.6, z1)
+    o.box(base, x0, y, z0, x1, y + 1.0, z1)
+    o.box(base, x0 + 0.4, y + 1.0, z0 + 0.4, x1 - 0.4, y + 1.6, z1 - 0.4)                              # the case steps up to the keys' deck
+    o.box("black", x1 - 1.2, y - 0.0, z0 + 1, x1 - 0.2, y + 0.4, z0 + 4)                              # a back foot at each end
     rows, pitch = 5, (x1 - x0 - 1.6) / 5
     for r in range(rows):
         xa = x0 + 0.8 + r * pitch
