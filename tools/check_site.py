@@ -726,7 +726,7 @@ def features(pg, b, w, h, base):
       R3D.setFinishes({ bed2: { 0: '#899081', 5: 'oak', 8: 'dome' } }); await sl(200); q('#r3d-finschname').value = 'A'; q('#r3d-finschsave').click();
       R3D.setFinishes({ landing: { 4: '#e8c0c8' } }); await sl(200); q('[data-finsch="0"]').click(); await sl(300);
       const got = JSON.stringify(R3D.finishes()); try { localStorage.removeItem('dh-fin-schemes'); } catch (e) {} R3D.setFinishes(was); return got; }""")
-    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"},"living":{"0":"#899081","1":"#899081","2":"#899081","3":"#899081"}}':   # 27 Dec: her living room's colours are the base now (client_finishes.json)
+    if sc != '{"bed2":{"0":"#899081","5":"oak","8":"dome"}}':   # N890: her living room's Card Room Green is the room's own default now, not a finish of its own
         fails.append(f"{w}: the house's colours saved as a scheme, others set, the scheme back: {sc} (want bedroom 2's back wall, oak floor and flush dome)")
     c3 = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, is_mobile=True, has_touch=True, service_workers="block")   # 28 Dec: her base (house/base_edits.json) seeded into a fresh device
     p3 = c3.new_page(); p3.set_default_timeout(300000); localcdn.route(p3); e3 = []; p3.on("pageerror", lambda e: e3.append("pageerror: " + str(e)[:300])); p3.goto(base + "index.html?seedbase")
