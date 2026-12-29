@@ -775,7 +775,13 @@ Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Wi
 | N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Built, PR 645 (mirror three ways, over the door, half panelling, prints; slots 162-165) |
 | N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Built in part, PR 645: the lower landing (slot 170); not looked at in 3D yet |
 
-## 103. The kitchen: a gas hob from the boiler, more boiler covers, layouts without the bar (28 Dec 2026)
+## 103. A space-saving kitchen door (28 Dec 2026)
+Emma (28 Dec): "Give the kitchen an acceptable door given the small amount of space, use various space saving options to avoid clunky doors everywhere". Her doorway (80.4 wide, V6.85) and her switch stay; the empty frame stays the plan. Options only, on the kitchen's Designs card.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **Kitchen door options** on the kitchen's Designs card (slot 180): a sliding door on the wall parking toward the store (her switch is on the bar's side), a pocket door into the stair wall, a bifold folding against the bar's end, a concertina stacking at the bar's end; each opens as you walk up or tap it. A hinged door either way and a slider on the landing face don't fit (the bar, the way to the store, the WC door, the stairs' foot) | `model.py`, `22_kitopts.js`, `19_controls.js`, `23_finish.js` | N710 | Built, PR 644 (pictures: project files kitchen-door/) |
+
+## 105. The kitchen: a gas hob from the boiler, more boiler covers, layouts without the bar (28 Dec 2026)
 Emma (28 Dec): "gas hob top and add how we'd get that there from the current boiler position. Ways to adapt designs and make options to cover the boiler and improve the kitchen. Overall design kept but you can remove the breakfast bar ... the two chairs should remain if possible but able to switch it up too". Options only, the plan stays the default; the kitchen door and its swing are N780's (keep x 320 to 365, z -136 to -44 clear).
 
 | Row | What | Files | Needs | State |
