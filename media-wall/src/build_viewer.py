@@ -967,7 +967,7 @@ CHAPTERS = [("c-room", "The room", "home", 50, "Sizes, the door, the stairs, the
             ("side", "The side wall", "desktop_windows", 235, "One oak run out to the PC"),
             ("joinery", "Oak joinery", "carpenter", 70, "Joints, the cutting list"),
             ("dining", "The dining wall", "table_restaurant", 50, "The dining cabinet, six chairs inside"),
-            ("paint", "Paint & light", "palette", 165, "Your pale mint, four presets"),
+            ("paint", "Paint & light", "palette", 165, "Card Room Green, four presets"),
             ("network", "Network & power", "router", 25, "Decos, switches, the electrics"),
             ("views", "Drawn views", "draw", 125, "Every view in four greens"),
             ("fit", "Fit proof", "straighten", 95, "Every item against its size"),
@@ -989,7 +989,7 @@ def chapter_facts(rows, fc, nfit):
     return {
         "c-room": chips(f"<b>{g.CEIL:g}</b> ceiling", f"<b>{g.ALC_W:g} × {g.ALC_D:g}</b> alcove", "Door hinged on the breast side, opens in",
                         "A straight stair flight, rising towards the door", f"<b>{g.WINDOW_REVEAL + g.SILL['nose']:g}</b> window ledge ({g.WINDOW_REVEAL:g} reveal + {g.SILL['nose']:g} nose)", "Soft grey carpet"),
-        "wall": flist + chips('LG C6 55" on its stand', "Artisan oak in your pale mint", "Steps 6–10", _ph(rows, "4 Base unit", "5 Oak joinery")),
+        "wall": flist + chips('LG C6 55" on its stand', "Artisan oak in Card Room Green", "Steps 6–10", _ph(rows, "4 Base unit", "5 Oak joinery")),
         "records": chips(f"<b>~{g.ALL_LPS}</b> LPs", f"<b>{g.WALL_LPS}</b> face-out in the wall", f"<b>{g.STAND_LPS}</b> in the vinyl stand (70 × 32 × 78)",
                          "Two snug LP crates (33 cm trough) in bay 3", f"Game drawers: about <b>{48 + g.SLIM_GAMES}</b> games", f"Series X shelf at {g.RZ_SHELF_TOP:g}; the lid opens to {g.LID_CLEAR_TO:g}"),
         "side": chips("One oak run sweeping out to the PC", f"PC shelf at <b>{g.LEDGE_TOP:g}</b>", "Leads through a brush grommet into conduit in the wall", "A warm LED strip underneath", "Step 10"),

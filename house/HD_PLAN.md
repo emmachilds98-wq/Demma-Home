@@ -67,7 +67,7 @@ Exact sizes are what make it look right; everything else builds on them.
 - Physically based textures (colour, roughness, bump) for brick, roof tiles, render, concrete, paving, carpet, oak, laminate, tile,
   paint, grass, bark: CC0 sets (ambientCG, Poly Haven), each cited in `house/SOURCES.md`.
 - Sized for the web: compressed (KTX2/Basis) at two sizes, the small one for phones; loaded as the camera nears.
-- Each room's real finishes from the survey; the living room keeps its plan (the pale mint, artisan oak).
+- Each room's real finishes from the survey; the living room keeps its plan (Card Room Green, artisan oak, the grey sofa bed).
 - **Known snag to solve first:** the shared page can't load textures from its asset store into the 3D room (v50: a cross-origin
   texture). Fetch them as blobs and decode them (`fetch` → `createImageBitmap`), or host them on GitHub Pages; test before relying on it.
 

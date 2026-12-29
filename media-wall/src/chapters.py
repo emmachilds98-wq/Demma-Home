@@ -62,7 +62,7 @@ JOBS = [
     ("cables", "Cables and the socket", "The Cat6 runs, the double socket and the PC's conduits: your own job, with the stop list.", [(3, None)],
      ["Cat6 solid pure copper", "Cat6 tools", "A double socket", "Electrical safety kit", "Insulated (VDE) screwdrivers",
       "Conduit: 38 mm and 25 mm oval", "For the chase"], "2–3 days"),
-    ("paint", "Paint", "Your pale mint on the walls and the skirting.", [(4, None)], ["Your pale mint", "Woodwork primer"], "2–3 days"),
+    ("paint", "Paint", "Card Room Green on the walls and the skirting.", [(4, None)], ["Card Room Green", "Woodwork primer"], "2–3 days"),
     ("lighting", "Lighting", "The two spot bars and the LED strips.", [(12, None)],
      ["Two Dunelm Elements Wolston", "Eight smart colour E14 bulbs", "Smart colour strips", "Optional: a smart button", "Later: aluminium channel"], "1 day"),
     ("connect", "Connect and finish", "The TV, the consoles, the sound and the turntable, wired and tidied.", [(13, None)],

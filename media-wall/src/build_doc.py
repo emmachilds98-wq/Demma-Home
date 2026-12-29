@@ -17,9 +17,9 @@ GUIDE_NAME = f"Home_Plan_{LABEL}_Build_Guide.pdf"
 
 
 DECK = False   # True while the plan page (build_viewer.py) borrows these sections: images become art/ keys
-DECK_ART = {"render_v13_join_clean.png": "art_join_mint", "render_v13_join_key_scene.png": "key_join",
-            "render_v13_drawers.png": "art_drawers_mint", "render_v13_dining_four.png": "art_four_mint",
-            "render_v13_dining_six.png": "art_six_mint", "render_v13_side.png": "art_side_mint",
+DECK_ART = {"render_v13_join_clean.png": "art_join_card_room", "render_v13_join_key_scene.png": "key_join",
+            "render_v13_drawers.png": "art_drawers_card_room", "render_v13_dining_four.png": "art_four_card_room",
+            "render_v13_dining_six.png": "art_six_card_room", "render_v13_side.png": "art_side_card_room",
             "paint_grid.png": "doc_paint", "skirting_options.png": "doc_skirt",
             "render_v39_3d_ideas_window.png": "3d_ideas_window", "render_v39_3d_glass_case.png": "3d_glass_case", "render_v39_3d_bar_shut.png": "3d_bar_shut", "render_v39_3d_ottoman.png": "3d_ottoman", "render_v39_3d_beside_trolley_out.png": "3d_beside_trolley_out", "render_v39_3d_sg_barcase.png": "3d_sg_barcase", "render_v39_3d_sg_bartrolley.png": "3d_sg_bartrolley",
             "render_v39_3d_plants_corner.png": "3d_plants_corner", "render_v39_3d_records_breast.png": "3d_records_breast", "render_v39_3d_plants_breast.png": "3d_plants_breast",
@@ -105,8 +105,8 @@ TRACK = [
     ("To buy", "A powered USB 3 hub, 4-port with its own adapter, screwed under the side run's front edge below the PC: pads, the keyboard and a stick within reach of the sofa <b>(new in v17)</b>", "2 Cables and power", "1", 15, 30),
     ("To buy", "A remote power button for the PC: a wireless switch on the motherboard's power header (card in a spare slot), its push button on the wrap ledge <b>(new in v17)</b>", "2 Cables and power", "1", 10, 30),
     ("To buy", "A magnetic mesh dust filter cut to the PC's top exhaust <b>(new in v17)</b>", "2 Cables and power", "1", 5, 10),
-    ("To do", "Get a sample pot of your pale mint mixed to #dbffc8 at B&Q (Valspar); paint an A4 board and check it by day and with the LED strip on", "3 Paint", "", None, None),
-    ("To buy", "Your pale mint (#dbffc8), mixed in Valspar at B&Q: V700 Premium Blend matt for walls, ceiling, alcove and chimney breast (three 2.5 L tins, about £29 each); V700 Interior Wood & Metal eggshell for skirting and radiator (the door and its frame stay white, v20); primer and undercoat <b>(v51: your colour)</b>", "3 Paint", "", 110, 190),
+    ("To do", "Get a sample pot of Card Room Green (Farrow & Ball No. 79); paint an A4 board and check it by day and with the LED strip on", "3 Paint", "", None, None),
+    ("To buy", "Card Room Green (Farrow & Ball No. 79): Estate Emulsion matt for walls, alcove and chimney breast (three 2.5 L tins, about £61 each); Estate Eggshell for skirting and radiator (the door and its frame stay white, v20); primer and undercoat <b>(29 Dec: your colour)</b>", "3 Paint", "", 190, 260),
     ("To buy", "Woodwork primer, sanding pads and sugar soap for the white skirting and door", "3 Paint", "1", 20, 40),
     ("To do", "Paint the whole room before anything is fixed: alcove and breast included; skirting and door from white to eggshell", "3 Paint", "", None, None),
     ("Done", "Check the alcove back wall for fixings (solid)", "4 Base unit", "", None, None),
@@ -243,7 +243,7 @@ def scenes_html():
 
 
 def paint_table():
-    """v38: each wall's area and the paint it needs (two coats). Every wall is the pale mint in the plan (v51); the 3D room's Look tries others."""
+    """v38: each wall's area and the paint it needs (two coats). Every wall is Card Room Green in the plan (N890); the 3D room's Look tries others."""
     a = G.wall_areas()
     rows = "".join(f"<tr><td>{G.WALL_NAMES[k]}</td><td>{v:.1f} m²</td><td>{G.paint_litres(v):.1f} L</td></tr>" for k, v in a.items())
     t = sum(a.values())
@@ -360,6 +360,7 @@ def other_options_html():
         ("Easy-care plants (Look: Plants)", "The stand and the sill", "snake plants and pothos in 12 cm pots", "9–15 each", sup("snakeplant")),
         ("One pot finish for all (Look: Pots)", "The stand, the sill, the shelf", "about 23 pots, 12–24 cm", "3–8 each", sup("persillade")),
         ("Self-watering inserts", "The stand's bigger pots", "15 across, 1.2 litres, in a 16–17 pot", "7 each", sup("elhoinsert")),
+        ("The grey corner sofa bed, the room's sofa (Room, The sofa)", "Your sofa's corner", f"{n(g.SOFABED2['w'])} × {n(g.SOFABED2['d'])} × {n(g.SOFABED2['h'])}", "to check", sup("btm")),
         ("The green corner sofa bed (Room, The sofa)", "The sofa's corner", f"{n(g.SOFABED['w'])} × {n(g.SOFABED['sec_d'])} × {n(g.SOFABED['h'])}", "700–950", sup("amelia")),
         (f"Decor to try ({len(deco)} pieces)", "Round the room", "typical shop sizes", f"{dlo:,}–{dhi:,} together", ""),
         (f"Small ideas ({len(ideas.idea_options())})", "Round the room", "drawn to the room", f"{ilo:,}–{ihi:,} together", ""),
@@ -536,7 +537,7 @@ def steps():
                  "Before you fill a chase, photograph it with a tape measure in shot, and mark every route on the plan."],
              check="The socket tester shows correct wiring on both outlets, both Cat6 runs test good end to end, and every route is photographed."),
         dict(n=4, part=["Paint"], title="Paint", who="You", time="2–3 days, then a week to cure", buy=["3 Paint"], see=[("paint", "Paint and light")],
-             do=["Paint an A4 board in your pale mint (a sample pot mixed at B&Q) and look at it by day and with the LED strip on.",
+             do=["Paint an A4 board in Card Room Green (a sample pot) and look at it by day and with the LED strip on.",
                  "Wash the skirting and door with sugar soap, sand to a key, and prime them.",
                  "Two coats of emulsion on the walls, ceiling, alcove and chimney breast.",
                  "Two coats of eggshell in the same green on the skirting and radiator (the door and its frame stay white).",
@@ -937,8 +938,8 @@ def _plan(deck=False):
 
 <h2>1 · The plan on a page</h2>
 <div class="hero">
-<figure class="render">{img("render_v13_join_clean.png", "The artisan oak media wall in the pale mint, the table by the stairs")}
-<figcaption>Drawn to your measurements, in your pale mint.</figcaption></figure>
+<figure class="render">{img("render_v13_join_clean.png", "The artisan oak media wall in Card Room Green, the table by the stairs")}
+<figcaption>Drawn to your measurements, in Card Room Green.</figcaption></figure>
 <div class="summary">
 <div><b>£{money(tl, th)}</b><span>the whole plan, item by item in section 11; no electrician on top</span></div>
 <div><b>{c[fit.PASS]} of {nfit}</b><span>fit checks pass outright; {c[fit.TIGHT]} are tight, {c[fit.CHECK]} need a check on site (section 3)</span></div>
@@ -950,7 +951,7 @@ def _plan(deck=False):
 <tr><td>Dining</td><td>The compact dining cabinet under your shelf by the stairs: two oak boxes, {n(g.CAB['len'])} long and {n(g.CAB['d'])} deep, with the table and your six grey padded folding chairs inside. The table swings down and opens to {n(g.CAB['len_open'])} × {n(g.CAB['top'][0])}, six in comfort; packed away it's two plain oak doors. The chimney breast keeps a “now playing” ledge and two framed LPs. It's the only table now: the long sliding cabinet and the flip-top are set aside (appendix). A more compact version, an {n(g.CAB80['top'][0])}-wide table, makes it {n(g.CAB['len'] - g.CAB80['len'])} shorter but keeps four chairs inside, not six (section 5): your call.</td></tr>
 <tr><td>Records and games</td><td>About {LPS} LPs: {g.WALL_LPS} in the wall, every one face-out ({2 * g.TRAY_LPS} in the LP crates, 8 on the two ledges, 3 on the “now playing” ledge), and {g.STAND_LPS} in your vinyl stand ({g.RECORD_SHELF["lps_top"]} face-out on top, {g.RECORD_SHELF["lps_bottom"]} spine-up between its wires). Games: about {48 + g.SLIM_GAMES} face-out or spine-up in the game drawers, and 32 PS1 games in the plinth drawer.</td></tr>
 <tr><td>Heights</td><td>Worktop and table {n(g.WORKTOP)} · TV centre 116.5 · Series X shelf {n(g.RZ_SHELF_TOP)} · ledges and PC shelf {n(g.LEDGE_TOP)} · high shelf {n(g.HIGH_TOP)}, {n(g.CEIL - g.HIGH_TOP)} under the {n(g.CEIL)} ceiling.</td></tr>
-<tr><td>Colour and light</td><td>Your pale mint (#dbffc8, Valspar mixed at B&amp;Q), colour-drenched. The ceiling LED strip, smart colour strips in the uprights and under the side run, a bias light, and two Wolston-style spot bars with smart colour bulbs on your two existing ceiling points; one app, one scene for the lot.</td></tr>
+<tr><td>Colour and light</td><td>Card Room Green (Farrow &amp; Ball No. 79), colour-drenched. The ceiling LED strip, smart colour strips in the uprights and under the side run, a bias light, and two Wolston-style spot bars with smart colour bulbs on your two existing ceiling points; one app, one scene for the lot.</td></tr>
 <tr><td>Power and network</td><td>Your own job: the side-wall socket becomes a double, left for the 10-gang (everything modern, the PC included), right for the retro set, switched at the wall. Deco A in bedroom 3, Cat6 down the airing cupboard.</td></tr>
 </table>
 <h3>What it costs, piece by piece</h3>
@@ -969,7 +970,7 @@ def _plan(deck=False):
 <tr><td>TV alcove, east wall to the breast</td><td class="num">{n(g.ALC_W*10)} × {n(g.ALC_D*10)}</td><td>Floor to ceiling</td></tr>
 <tr><td>Chimney breast</td><td class="num">{n(g.BREAST_W*10)}</td><td>Projects 380 on the alcove side, 390 on the west side: the dining wall</td></tr>
 <tr><td>Window and radiator (north wall, facing 14° east of north)</td><td class="num">2350 · 1370</td><td>Window starts 730 from the east wall; radiator ends 130 inside its west end; the glass from {n(g.WINDOW_Y[0]*10)} to {n(g.WINDOW_Y[1]*10)} up, set {n(g.WINDOW_REVEAL*10)} back in its reveal over a deep sill (v17, from your note; the depth is drawn, please check it)</td></tr>
-<tr><td>Skirting</td><td class="num">60 × 20</td><td>White now; pale mint eggshell in the plan</td></tr>
+<tr><td>Skirting</td><td class="num">60 × 20</td><td>White now; Card Room Green eggshell in the plan</td></tr>
 <tr><td>West end: recess, door, stair box</td><td class="num">935 / 1045 / 660 / 820</td><td>Drawn roughly: please confirm which is which</td></tr>
 <tr><td>Stairs, beside the door</td><td class="num">820 wide</td><td>They go <b>up</b> to the first floor, rising away from the room; on the room side a low white wall with your banister above it, from your photo: a square post at the foot and two flat slats up to the wall by the door<sup>{fit.ORDER.index("photo23stairs") + 1}</sup></td></tr>
 </table>
@@ -1155,7 +1156,7 @@ def _plan(deck=False):
 </ul></div>
 
 <h2 class="pb">7 · The oak joinery</h2>
-<p>Above the worktop the wall is furniture rather than cladding: two solid oak uprights, shelves carried on joints you can see, and the pale mint wall showing between them.</p>
+<p>Above the worktop the wall is furniture rather than cladding: two solid oak uprights, shelves carried on joints you can see, and the green wall showing between them.</p>
 <ul>
 <li><b>Uprights:</b> solid oak, 4.5 × 30 cm, {n(g.UPRIGHT_LEN)} cm long, each on two 10 mm dowels into the worktop, scribed to the ceiling and held to the back wall with concealed brackets; the left one also screws to the side wall.</li>
 <li><b>Wedged through-tenons:</b> the Series X shelf (top {n(g.RZ_SHELF_TOP)}) passes through the left upright on two tenons, 6 cm wide and 2.4 thick, 12 and 20 cm from the wall. They're wedged and planed flush: standing proud, they'd touch the TV.</li>
@@ -1179,18 +1180,18 @@ def _plan(deck=False):
 </table>
 
 <h2 class="pb">8 · Paint and light</h2>
-<h3>Paint: your pale mint, #dbffc8</h3>
-<p>Your own colour (v51, from your saved plan), colour-drenched: walls, ceiling, alcove, chimney breast, skirting and the radiator. The door and its frame stay white (v20). No named paint matches it: B&amp;Q mixes it in Valspar<sup>{fit.ORDER.index("valspar") + 1}</sup>. Get a sample pot first: a colour picked on a screen often comes out brighter on a wall, so ask for it a shade softer if the board looks too green.</p>
+<h3>Paint: Card Room Green, Farrow &amp; Ball No. 79</h3>
+<p>Your colour (29 Dec, from your link), colour-drenched: walls, alcove, chimney breast, skirting and the radiator; the ceiling stays white. The door and its frame stay white (v20). A dark, grey green; B&amp;Q sells it ready mixed<sup>{fit.ORDER.index("cardroom") + 1}</sup>. Get a sample pot first and look at it by day and in the evening light.</p>
 <figure>{img("paint_grid.png", "The artisan oak render in four greens")}
-<figcaption>Your pale mint (chosen) beside Card Room Green (the plan until v50), Sage Green and Treron.</figcaption></figure>
+<figcaption>Card Room Green (chosen) beside your pale mint, Sage Green and Treron.</figcaption></figure>
 <ul>
-<li><b>Finishes:</b> Valspar V700 Premium Blend matt on walls, ceiling, alcove and breast; V700 Interior Wood &amp; Metal eggshell in the same colour on skirting and radiator (the door stays white).</li>
+<li><b>Finishes:</b> Estate Emulsion on walls, alcove and breast; Estate Eggshell in the same colour on skirting and radiator (the door and ceiling stay white).</li>
 <li><b>Order:</b> paint before anything is fixed, so nothing needs cutting in round the uprights, shelves or the dining wall.</li>
 </ul>
 {paint_table()}
-<h3>Skirting: the pale mint too</h3>
+<h3>Skirting: the green too</h3>
 <figure>{img("skirting_options.png", "Three skirting options")}</figure>
-<p>Recommended: the pale mint in eggshell, which completes the drench. Darker option: Green Smoke. Over the white gloss: wash, key, woodwork primer, two coats of eggshell.</p>
+<p>Recommended: Card Room Green in eggshell, which completes the drench. Darker option: Green Smoke. Over the white gloss: wash, key, woodwork primer, two coats of eggshell.</p>
 <h3>Light, in three warm layers</h3>
 <ul>
 <li><b>The LED strip on the ceiling</b> (as now): round the room's edge, into the alcove and across the breast; 2700K on a dimmer.</li>

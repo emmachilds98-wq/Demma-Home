@@ -10,7 +10,7 @@ function livRow() {
   const o = {}, h = paintHex(); [0, 1, 2, 3].forEach(s => o[s] = h); if (S.ceil !== DEF.ceil) o[4] = LIV_HEX.test(S.ceil) ? S.ceil : h; if (LIV_HEX.test(S.skirt)) o[17] = S.skirt;
   LIV_W.forEach((k, i) => { if (LIV_HEX.test(S.walls[k] || "")) o[11 + i] = S.walls[k]; }); if (S.decor.rug !== DEF.decor.rug) o[18] = S.decor.rug; if (S.decor.curtains !== DEF.decor.curtains) o[19] = S.decor.curtains; return o;
 }
-function livBase(hex) {   // the walls' paint: one of the paints by its key, else your own colour; none: the plan's (pale mint)
+function livBase(hex) {   // the walls' paint: one of the paints by its key, else your own colour; none: the plan's (Card Room Green)
   const k = hex && Object.keys(R.PAINTS).find(q => R.PAINTS[q].hex.toLowerCase() === hex.toLowerCase());
   if (!hex) S.paint = DEF.paint; else if (k) S.paint = k; else { S.paint = "custom"; S.custom = hex; }
 }
@@ -559,7 +559,7 @@ function finRugTray(room) {
   return `<span class="r3d-finlab">Rug</span><div class="r3d-finsc" role="group" aria-label="Rug">`
     + [["", "None"], ...FIN_RUGS].map(([v, t]) => `<button type="button" data-finrug="${v}" aria-pressed="${(now || "") === v}">${t}</button>`).join("") + `</div>`;
 }
-function finSwatches() {   // the paints to start with: the living room's (the client's pale mint first), and white
+function finSwatches() {   // the paints to start with: the living room's (Card Room Green, the plan, and her pale mint), and white
   const L = [["#f4f3ef", "White"]];
   for (const [k, p] of Object.entries(R.PAINTS || {})) { const hex = p.hex || p[0], nm = String(p.name || p.label || p[1] || k).replace(/\s*\(#[0-9a-f]{6}\)/i, "").split(",")[0]; if (hex) L.push([hex, nm]); }
   return L;

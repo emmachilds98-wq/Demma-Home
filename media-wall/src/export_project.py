@@ -16,8 +16,8 @@ import fit
 HERE = pathlib.Path(__file__).parent
 
 
-V13 = {"drawers": "art_drawers_mint", "join_clean": "art_join_mint", "join_key_scene": "key_join", "side": "art_side_mint",
-       "dining_four": "art_four_mint", "dining_six": "art_six_mint"}   # the drawn renders' pictures in art/ (make_images)
+V13 = {"drawers": "art_drawers_card_room", "join_clean": "art_join_card_room", "join_key_scene": "key_join", "side": "art_side_card_room",
+       "dining_four": "art_four_card_room", "dining_six": "art_six_card_room"}   # the drawn renders' pictures in art/ (make_images)
 
 
 def pic_of(name):
@@ -58,7 +58,7 @@ def project():
     tl = sum(p["lo"] for p in phases); th = sum(p["hi"] for p in phases)
     opts = [dict(key=k, name=n, size=sz, lo=cost[0], hi=cost[1], where=plain(where)) for k, n, sz, cost, _why, where in ideas.SUGGEST]
     return dict(id="media-wall", name="The media wall", room="living", version=B.LABEL, cost=[tl, th],
-                what="The artisan oak media wall in the alcove, the compact dining cabinet by the stairs, the PC side wall, in your pale mint.",
+                what="The artisan oak media wall in the alcove, the compact dining cabinet by the stairs, the PC side wall, in Card Room Green.",
                 fit=dict(fits=c[fit.PASS], tight=c[fit.TIGHT], check=c[fit.CHECK], no=c[fit.NO]),
                 files=[dict(name="The plan (PDF)", href=f"media-wall/out/{B.PDF_NAME}"), dict(name="The build guide (PDF)", href=f"media-wall/out/{B.GUIDE_NAME}"),
                        dict(name="The plan, phone edition", href=f"media-wall/out/{B.PDF_NAME.replace('.pdf', '_phone.pdf')}"),

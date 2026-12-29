@@ -61,7 +61,7 @@ def saved_looks():
     items = {i["id"]: i["name"] for i in XH.house()["items"]}
     plan = json.loads((H / "plan_finishes.json").read_text()).get("rooms", {})
     hexes = lambda r, sl: sorted({v.upper() for s, v in sl.items() if re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)) and (int(s) <= 4 or int(s) in (9, 10) or 11 <= int(s) <= 17 or int(s) >= 29)
-                                  and v.lower() != (plan.get(r, {}).get(s) or ("#dbffc8" if r == "living" else "")).lower()})
+                                  and v.lower() != (plan.get(r, {}).get(s) or ("#899081" if r == "living" else "")).lower()})
     few = lambda xs: ", ".join(xs[:6]) + (f" and {len(xs) - 6} more" if len(xs) > 6 else "")
     lines = []
     for x in L[:8]:

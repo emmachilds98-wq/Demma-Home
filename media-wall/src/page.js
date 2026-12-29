@@ -23,10 +23,11 @@ $$(".toc").forEach(nav => {
   }
 });
 /* ---------- the render viewer */
-const NAMES = { mint: "your pale mint (#dbffc8), the chosen colour", card_room: "Farrow & Ball Card Room Green No. 79", treron: "Farrow & Ball Treron No. 292", sage: "Little Greene Sage Green No. 80", deep: "the deep forest green from earlier versions" };
+const NAMES = { mint: "your pale mint (#dbffc8)", card_room: "Farrow & Ball Card Room Green No. 79, the chosen colour", treron: "Farrow & Ball Treron No. 292", sage: "Little Greene Sage Green No. 80", deep: "the deep forest green from earlier versions" };
 const VIEWS = { join: "Artisan oak media wall", side: "The PC side wall, seen from the room", drawers: "Every drawer out" };
-const view = Object.assign({ style: "join", paint: "mint", key: false, dims: false }, store.get("mw13-view", {}));
+const view = Object.assign({ style: "join", paint: "card_room", key: false, dims: false }, store.get("mw13-view", {}));
 if (!view.v51) { view.v51 = 1; view.paint = "mint"; }   // v51, client: "Switch to the pale mint": once, a saved view moves to it
+if (!view.v890) { view.v890 = 1; if (view.paint === "mint") view.paint = "card_room"; }   // N890, 29 Dec: her link's Card Room Green
 const shot = $("#shot"), cap = $("#cap"), keyBtn = $("#k-key"), dims = $("#dims"), dimsBtn = $("#k-dims");
 function draw() {
   if (!VIEWS[view.style]) view.style = "join";

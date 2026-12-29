@@ -48,7 +48,7 @@ SHORT = [
     ("Lighting", "Smart colour strips", "1 set", "Smart colour LED strip, 4.5 m, with channels"),
     ("Lighting", "Optional: a smart button", "1", "Smart scene button (optional)"),
     ("Lighting", "Later: aluminium channel", "1", "Ceiling strip channel and diffuser (later)"),
-    ("Paint", "Your pale mint", "1 lot", "Valspar mixed to #dbffc8 at B&Q: emulsion, eggshell, primer"),
+    ("Paint", "Card Room Green", "1 lot", "Farrow & Ball No. 79: Estate Emulsion, eggshell, primer"),
     ("Paint", "Woodwork primer", "1 set", "Woodwork primer, sanding pads, sugar soap"),
     ("Network", "TP-Link TL-SG108", "2", "TP-Link TL-SG108 8-port switch"),
     ("Network", "Cat6 patch leads", "11", "Cat6 patch lead, 0.5–2 m"),
