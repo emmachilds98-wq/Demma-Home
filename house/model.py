@@ -1158,9 +1158,13 @@ def porch(o):
     o.box("fitting", gx0, ga["y"], ez, gx0 + ga["w"], ga["y"] + ga["h"], ez + ga["d"])                 # the gas meter
     o.box("primrose", gx0 + ga["w"] / 2 - 1.2, ga["y"] + ga["h"], ez + 4, gx0 + ga["w"] / 2 + 1.2, el["y"] - 5, ez + 7)   # its pipe
     # the bins: the client's other cupboard is the bin cupboard
-    for k in range(2):                                                                    # the left (west) one: recycling boxes, stacked
+    # N830 (the client, 29 Dec: the left cupboard "fits a full size metal bin for black bins and some things beside it"): a galvanised
+    # dustbin (E: 38 across, 62 high, a rolled rim, a lid) at the back, the two recycling boxes stacked in front, turned on end (E: 38 x 30)
+    bx, bz = (wst["x0"] + wst["x1"]) / 2, wst["z0"] + 21.5
+    o.lathe("steel", bx, 0.5, bz, [(0.0, 0.0), (18.5, 0.0), (19.0, 2.0), (19.0, 56.0), (19.6, 57.0), (19.6, 59.0), (18.0, 60.0), (17.0, 61.5), (2.0, 62.5), (2.0, 64.5), (0.0, 64.5)])
+    for k in range(2):
         bb = P_["box"]; y0_ = 0.5 + k * bb["h"]
-        o.box("recycle", wst["x0"] + 2.5, y0_, FRONT - 0.5 - bb["w"], min(wst["x1"] - 0.5, wst["x0"] + 2.5 + bb["d"]), y0_ + bb["h"] - 0.5, FRONT - 0.5)
+        o.box("recycle", wst["x0"] + 1.5, y0_, FRONT - 0.5 - 30, wst["x1"] - 1.5, y0_ + bb["h"] - 0.5, FRONT - 0.5)
 
 
 def _house_shell(o, span, gcol, var=None):
