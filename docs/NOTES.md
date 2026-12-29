@@ -179,6 +179,10 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   `sw.js` waits 1 s for the page (`WAIT`, N562; was 2), then serves the kept copy (tested with a local server whose delay is set by a `.txt` file).
   N109 (V3.58): `PX` takes one picture of a key too (`road_nor`); `--slim` re-saves in place, then the gallery pixel-diff proves it (mean
   difference under 0.1 of 255). A view's nearest distance decides: a floor 1.6 m, the outside's relief 2–4 m, the road the drive's width.
+- **Photos and lamps (N870 to N873):** sending a photo must not ask for a picture each, nor wait for the warm-up: `upStep` sends what's on
+  screen first and shows it every 0.3 s; between those pictures one frame has nothing to draw, which is the warm-up's turn (N756). Compare two
+  builds one at a time, never side by side: together they read three times apart, alone twice. A light at nought still costs its full
+  shading in three's loops: `directLight.visible` is its own word for "adds nothing" (01 softLamps). Don't undo either when touching lights.
 - **Opening (N560 to N562, V6.46):** a file only the module names is found late: page, `room3d`, three, the tables, the bake's list, its data
   were six steps one after another. A new file the start waits for goes in `EARLY_JS` (and is asked for only where it's used). Software graphics build shaders
   on the page's thread, so a timer or an import in that wait fires late there; `loadPhotos()` is called straight, not by a timer. What the start costs
