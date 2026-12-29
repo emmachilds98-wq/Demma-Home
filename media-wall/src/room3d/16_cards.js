@@ -541,7 +541,7 @@ function openAct(id, xy) {
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
 let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
 function actLeave() { if (!hmOn()) closeAct(); }   // N801: you went somewhere: a piece's card shuts, the house menu comes with you (hmSync)
-function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv(false);
+function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv("");
   root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
 if (act) {
   act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap

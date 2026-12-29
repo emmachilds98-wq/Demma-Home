@@ -50,7 +50,7 @@ function hmGo(r) {   // a tab: its card at once, and you taken there (its shader
   const b = R.HOUSE3.rooms[r]; readyThen(WALK_VIEW[r], () => { if (GS.hmTo === r) goStand((b[0] + b[1]) / 2, b[4], (b[2] + b[3]) / 2, null, 1100); });
 }
 function hmHead() {   // the head on the cards' box, or none for a piece's own card
-  const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on && GS.actId === "dg:" + LIVR);
+  const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on ? GS.actId : "");
   if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), sub = GS.actId !== hmCard(r, sec);
   if (!h) { h = document.createElement("div"); h.id = "r3d-hm"; h.className = "hm-head"; act.querySelector(".grab").after(h);
     h.innerHTML = `<div class="hm-tabs"><button type="button" class="hm-all" data-hmall="1" aria-label="All rooms" title="All rooms"><span class="ms" aria-hidden="true">grid_view</span></button>`
@@ -72,10 +72,12 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   if (was !== r || GS.hmAll) { h.dataset.r = r; const t = qs(`[data-hmroom="${r}"]`, h), w = qs(".hm-row", h);
     if (t && !GS.hmAll) w.scrollLeft = t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2; }
 }
-function hmLiv(on) {   // the living room's own panel, shown in its tab while that's open; back in the dock's panel after
-  const p = qs("#r3d-dp-room"); let h = qs("#r3d-hm-liv"); if (!p || (!on && !h)) return;
-  if (!h) { h = document.createElement("div"); h.id = "r3d-hm-liv"; h.className = "r3d-ui"; act.append(h); GS.hmPar = p.parentNode; }
-  h.hidden = !on; if (on && p.parentNode !== h) { h.append(p); p.hidden = false; } else if (!on && p.parentNode === h) { GS.hmPar.append(p); p.hidden = true; }
+function hmLiv(id) {   // N806: the living room's own panel, or its lights from View, shown in its tab while that's open; each back in its place after
+  const want = id === "dg:" + LIVR ? "#r3d-dp-room" : id === "hlit:" + LIVR ? ".r3d-livlights" : ""; if ((GS.hmLivAt || "") === want) return;
+  let h = qs("#r3d-hm-liv"); if (!h) { h = document.createElement("div"); h.id = "r3d-hm-liv"; h.className = "r3d-ui"; act.append(h); }
+  for (const [n, at, hid] of GS.hmOut || []) { at.replaceWith(n); n.hidden = hid; }
+  GS.hmOut = want ? qsa(want).map(n => { const at = document.createComment("hm"), hid = n.hidden; n.replaceWith(at); h.append(n); n.hidden = false; return [n, at, hid]; }) : [];
+  GS.hmLivAt = want; h.hidden = !want;
 }
 function hmScroll(id) {   // a new card from its top, a section where you left it
   if (GS.hmLast === id) return; const L = GS.hmTops || (GS.hmTops = {}); if (GS.hmLast) L[GS.hmLast] = GS.hmTop || 0;
@@ -86,7 +88,6 @@ if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, {
     const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
     if (d.hmall) { GS.hmAll = !GS.hmAll; act.classList.remove("low"); renderAct(); } else if (d.hmroom) hmGo(d.hmroom); else if (d.dgplan) dgPlan(d.dgplan);
-    else if (d.hmsec === "lights" && hmRoomOf(GS.actId) === LIVR) DemmaTools.open("views");
     else { GS.actId = hmCard(hmRoomOf(GS.actId), d.hmsec); act.classList.remove("low"); renderAct(); } }, true); }
 
 /* a room's Designs, by the part of the room. A group: {key, part, name, c: [[key, name, line, colour, [lo, hi], its pieces]], on, plan,

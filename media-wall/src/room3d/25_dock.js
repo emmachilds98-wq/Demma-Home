@@ -26,7 +26,9 @@ function dockAt(room) {   // where + a piece goes: by you, in the room (Add a pi
 }
 const dockMid = () => Object.assign([stage.clientWidth / 2, stage.clientHeight * 0.3], { dock: true });   // N496: a card from the dock stands by it, as the panels do
 function designsOf(room) { return "dg:" + room; }   // a room's Designs in the house menu (27_house_menu.js)
-function litCard(room) {   // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
+function litCard(room) {
+  if (room === LIVR) return ["Living room: the lights", "", []];   // N806: its own lights, moved in by hmLiv
+    // a room's lights: its fitting first (N362: the hall's options in sight on a phone), its bulbs (warm to daylight), how bright
   if (!R.HOUSE3 || !H3R(room)) return null; const fb = finBulb(room);
   return [`${roomName(room)}: the lights`, `${(FIN_BULBS.find(([v]) => v === (fb.k || "2700")) || [0, "Warm"])[1]} bulbs, ${((FIN_LUX.find(([v]) => +v === fb.lux) || [0, "normal"])[1]).toLowerCase()}`,
     [], null, `<div class="r3d-fin">${finFitTray(room)}<span class="r3d-finlab">The bulbs</span>${finBulbTray(room)}</div>`];

@@ -107,7 +107,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .r3d-act.hm:not(.sub) > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .r3d-act.hm > .st { margin-right: 0; } .r3d-act.hm > .st:empty { display: none; }
 .dg-l { gap: 16px; } .dg-p { display: grid; gap: 6px; } .dg-p h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 15px Fredoka, system-ui, sans-serif; } .dg-p h4 .ms { font-size: 19px; color: var(--mut); }
-.dg-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
+.dg-row { box-sizing: border-box; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .dg-row:hover { background: var(--soft); } .dg-row i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000022; } .dg-row i .ms { font-size: 19px; color: #1e1a16aa; }
 .dg-row .t { font: 600 14.5px Figtree, system-ui, sans-serif; } .dg-row small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-row .go { grid-column: 4; font-size: 20px; color: var(--mut); }
 .dg-ch { grid-column: 3; grid-row: 1; padding: 2px 8px; border-radius: 9px; background: oklch(0.9 0.07 50); font: 600 11.5px Figtree, system-ui, sans-serif; }
@@ -590,7 +590,7 @@ body.hv .r3d-livlights, body.hv .r3d-tourgo { display: none !important; }
 @media (min-width: 600px) and (max-width: 899px) {   /* a tablet's dock the PC's pill, not a bar the screen's width with three buttons in it */
   .r3d-dock { left: 50%; right: auto; transform: translateX(-50%); padding: 6px 16px 4px; }
   .r3d-bubbles, body.hv .r3d-bubbles { width: auto; gap: 12px; } .r3d-bub, body.hv .r3d-bub { flex: 0 0 64px; } }
-@media (max-width: 599px) { .r3d:is(.actopen, .tools-open) .r3d-toast { top: 132px !important; bottom: auto !important; } }
+@media (max-width: 599px) { .r3d:has(.r3d-act.hm:not([hidden])) .r3d-toast { top: 188px !important; bottom: auto !important; } .r3d:is(.tools-open, .actopen):not(:has(.r3d-act.hm:not([hidden]))) .r3d-toast { top: 132px !important; bottom: auto !important; } }
 /* N285 (Emma, 24 Nov: "the buttons on mobile are now really crowded and hard to use and read"): one structure on a phone. On the screen:
    the brand and its gear (Settings: Share, quality, labels, help), one row of the view's pills under it, the dock, at most one card or
    panel. A card is a sheet: its name and one line, one row of choices sliding sideways, two or three buttons and More; half the screen
@@ -813,7 +813,7 @@ def controls(gallery=""):
                          for k, _t, size, *_ in ideas.idea_options() if k != "cushions")      # the cushions are Decor's
                + '</div></div>')
     dec = {k: (lab, opts) for k, lab, opts in DECOR}
-    MAIN_DECOR = (("ceiling", "The ceiling (to try, for later)"), ("rug", "The rug"))   # Look opens on the walls, the ceiling and the rug
+    MAIN_DECOR = (("rug", "The rug"), ("ceiling", "The ceiling (to try, for later)"))
     decor_main = "".join(f'<div class="grp r3d-decor"><span class="label">{html.escape(t)}</span><div class="seg" role="group" aria-label="{html.escape(t)}">'
                          + "".join(f'<button type="button" data-decor="{k}:{v}" aria-pressed="false">{html.escape(n)}</button>' for v, n in dec[k][1]) + '</div>'
                          + (f'<p class="r3d-hint2">{html.escape(CEIL_NOTE)}</p>' if k == "ceiling" else "") + '</div>' for k, t in MAIN_DECOR)
@@ -907,6 +907,7 @@ def controls(gallery=""):
             # client: "interchange my current sofa and ottoman with this sofabed ... make the ui to switch between the sofa designs easy to find"
             seg("sofa", [("mine", "Yours"), ("bed", "Green sofa bed"), ("grey", "Grey corner")], "The sofa",   # N440: the BTM, to try
                 '<button type="button" class="chip" data-showopen="bed"><span class="ms" aria-hidden="true">play_arrow</span> Watch the bed open</button>'),
+            decor_main,   # N806: the rug and the rest of its things with its furniture (they were in Look)
             # client: "Make sure anything that I can remove can be re added via the ui menu": what's out of the room, a tap each to put back
             '<div class="grp r3d-outrow" id="r3d-outrow" hidden><span class="label">Taken out</span><div class="seg r3d-outl" id="r3d-outl"></div></div>',
             # the table, the media wall's drawers and the coffee table's top in one row of switches (V3.75: the lift-top's the plan's)
@@ -922,7 +923,7 @@ def controls(gallery=""):
             seg("foot", [("off", "Hide"), ("on", "Show")], "The floor it needs, open"),
             '<div class="grp"><div class="seg"><button type="button" data-tog="curtains" aria-pressed="false">Curtains drawn</button></div></div>',
             BESIDE_SEG,
-            opts_html(), picks, ideas_g, sugg_g,
+            decor_g, opts_html(), picks, ideas_g, sugg_g,
             '<p class="caption"><button type="button" class="chip" data-nav="ideas">Every idea, with pictures</button></p></details>',
             # item 13: "Save my plan"; v50, client: "Improve the save copy paste criteria and selection to get better info ... now
             # we have a lot of custom options": choose what goes in, read it, then share, copy or save it for us
@@ -945,7 +946,7 @@ def controls(gallery=""):
                  '<div class="seg r3d-find"><input type="text" id="r3d-finschname" placeholder="Plan A" aria-label="Name for this plan" maxlength="24">'
                  '<button type="button" class="chip" id="r3d-finschsave">Save this plan</button></div></div>') + swatches + '<div class="grp"><span class="label">A feature wall</span><div class="seg" role="group" aria-label="A feature wall">'
                  '<button type="button" data-feature="breast">The breast in Green Smoke</button><button type="button" data-feature="media">The media wall in Green Smoke</button>'
-                 '<button type="button" data-feature="none">All one colour</button></div></div>' + decor_main + '<details class="r3d-more r3d-fold"><summary>More: the oak, the floor, cushions, curtains</summary>' + trims + decor_g + '</details>'
+                 '<button type="button" data-feature="none">All one colour</button></div></div>' + '<details class="r3d-more r3d-fold"><summary>More: the oak and the floor</summary>' + trims + '</details>'
                  # the house's ceilings, white or any colour (N265: here in Look, out of View)
                  + seg("hceil", [("white", "White")], "The house's ceilings",
                        '<label class="chip r3d-anycol">Any colour <input type="color" id="r3d-hceil" value="#f4f3ef" aria-label="The house\'s ceilings: any colour"></label>'),
