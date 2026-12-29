@@ -82,6 +82,9 @@ on the tape; the rest of Measure's guesses (`docs/STATE.md` "Open with the clien
 - Claim a row: `python3 tools/claim.py N###` (its branch, the row marked Claimed, a draft PR). One row a PR, only its files.
 - Per change: `python3 tools/checks.py --quick` and `python3 house/privacy_check.py`, at most one quick look; push every commit at once.
   CI runs the browser checks (about 10 to 15 minutes a PR). No long local Playwright runs, no polling CI.
+- Checks cost (29 Dec, client: "make this how all future teams run"): look at CI once when it should be done; re-run a failed job at most
+  once, only for a shown flake; group finished PRs into few releases. Docs-only PRs and main merges that equal a green PR's tree skip the
+  browser checks (N909, `build.yml`). The full rule is in `CLAUDE.md` ("How checks run").
 - In the PR: tick the row in `REAL_PLAN.md`, update `STATE.md`'s lines for what changed. Not `VERSION` or `HISTORY.md`.
 - Ship: `python3 tools/ship.py "words"`: merges main, takes the next free version, writes `VERSION` and one `HISTORY.md` line (only it
   writes those), quick checks, pushes, merges. Main's CI red? Fix it first, from one read of the failing job's log.
