@@ -905,3 +905,11 @@ more to draw in the whole house, 15% in the living room, 9% on the landing (soft
 | N871 | **A swinging door doesn't restart the mirrors.** Each frame of a door's swing counted as the room changing, so on a PC the mirror's room was begun again and again while you walked through. It waits till the door is still. Done: no mirror picture drawn while a door swings, one round after | `09_house_views.js`, `01_renderer.js` | PR 655 | Built; read from the code, not timed (this browser is too slow for the mirrors to draw while walking) |
 | N872 | **The check says when the photos are in.** The speed line prints how long from the first photo to the last (`photos in over N s`), so a slower queue shows the day it's made | `tools/check_site.py` | | Built |
 | N873 | **A lamp that doesn't reach a surface isn't worked out for it.** Every lamp in the house was worked out in full for every pixel, those switched off and those rooms away too. They're skipped, where their light is nought anyway. Done: the same picture to the bit, a cheaper one to draw, moving and still | `01_renderer.js` (softLamps) | PR 655 edits the same file | Built: living room 21% cheaper to draw, whole house 9%, landing and kitchen 6%; living room and kitchen, day and evening, 0 of 100,000 pixels differ |
+
+## 107. Light that holds still through the living room door (29 Dec 2026)
+
+Her words, 28 Dec: "keep improving so my view doesn't change as I walk in rooms. It should be realistic therefore lamps and shadows shouldn't just ping to different shades." V7.03 faded the pooled lamps; left (walk-light notes): on a phone and the PC's Fast path the sun's shadow box was the living room's own (11 m round the room) while you stood in it and the whole house's everywhere else, so at the living room door the sun's shadows jumped (sharper or softer, and rooms seen through the door lit by sun through their walls, outside the small box).
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N887 | **One sun box indoors, always.** The living room uses the house's sun box as every other room does (as a real card already did in HD), so nothing about the sun changes as you walk through its door. Done: the sun's box the same from the living room and the hall, by day, phone path | `09_house_views.js` (`placeRoomLights`, `sunAt`) | | Open |

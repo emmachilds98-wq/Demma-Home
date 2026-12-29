@@ -14,7 +14,9 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 29 Dec 2026, after main V7.07 (written at about 85% usage)
+## Take over now: 29 Dec 2026, main V7.08 (written at about 85% usage)
+**Update after V7.08:** release 1 (PR 666) is merged as V7.08: garage, office, blinds, bin cupboards, surfaces, photo queue, upstairs bathroom. Her yes: first-picture shaders limit raised by one (`shaders_first` phone 28, computer 32) for this release. **Next: PR 663 (release 2, one menu with 661 inside it)**: merge main into it once, place the new groups, normal push, full checks, ship with `--pr 663` from its own branch name. The PR 666 items below are done; the part PRs 657, 656, 659, 660, 654, 655, 665 and 658 are shipped in it (close any still open). 662 stays a draft.
+
 **Live:** main is V7.07 (V7.01 to V7.07: lights fade between rooms, the WC mat and designs, the kitchen door options, the kitchen gas pipe and boiler covers, and her V6.100, V7.01 and V7.03 Share links as the base: `house/base_edits.json` 49 rows, `client_finishes.json`, `plan_finishes.json`). The site republishes on every push to `main`; one run at a time matters, because a merge **cancels the running publish**. Merge in groups, let each finish (about 35 min once it starts; a queue of PR checks can delay it for ten more).
 
 **Rules learned today (do these):**
