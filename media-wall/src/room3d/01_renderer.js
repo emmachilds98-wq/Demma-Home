@@ -20,7 +20,7 @@ const MASKED = !SMALL && !matchMedia("(pointer: coarse)").matches && !/nvidia|ge
    (BIG_GPU, GOOD_PHONE, HI, LOWD, PHONE_HD) are read from it */
 const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live shadow size · post: through the composer · ao: the shade from the start
                   // gap/slowGap: ms between pictures at least (fast screen / slow device) · msaa, aoN: samples
-  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 8, aoN: 16 },   // a real graphics card (N753: 8 edge samples, 4 broke thin mouldings into dashes)
+  pc:    { hd: true,  ratio: 2,   map: 2048, post: true,  ao: true,  gap: 12, slowGap: 30, msaa: 4, aoN: 16 },   // a real graphics card
   phone: { hd: true,  ratio: 2,   map: 2048, post: true,  ao: false, gap: 0,  slowGap: 0,  msaa: 4, aoN: 16 },   // an iPhone, a strong Android (N682: no live shade)
   low:   { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 0,  msaa: 0, aoN: 8 },    // a phone without a strong chip
   other: { hd: false, ratio: 1.5, map: 1024, post: false, ao: false, gap: 0,  slowGap: 30, msaa: 4, aoN: 16 },   // a laptop's own chip, a tablet
@@ -306,7 +306,7 @@ function draw() {                     // a frame: through the composer with AO, 
    still a quarter second it is drawn SS_N times more, each a part of a pixel along, and the average shown: smooth edges, nothing extra
    while you move (PCs' fans, N296). Not in the checks (software drawing takes seconds a picture); ?ss to try it there, ?noss for none */
 const SS_N = 8, SS = { n: 0, s: 0.6, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
-const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c && now - (LOOP.drawnT || 0) > 250;
+const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c && now - (LOOP.drawnT || 0) > 250 && !UPQ.length && !upShade && !warmDue();   // never in the way of photos or parts still loading
 const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - 0.5; };
 function ssStep() {
   const c = AO.c, w = AO.w, h = AO.h, k = SS.n, pw = Math.floor(w * AO.pr), ph = Math.floor(h * AO.pr);

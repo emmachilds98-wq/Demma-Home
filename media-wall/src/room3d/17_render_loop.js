@@ -100,7 +100,7 @@ function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asle
 addEventListener("visibilitychange", wake); addEventListener("focus", wake);
 function busy(now) {   // something still due: keep asking for frames
   const shut = glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween);
-  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left || SS.n && SS.n < SS_N) return true;
+  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left || !shut && ssDue(now)) return true;
   if (walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) return true;
   if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade) return true;
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
