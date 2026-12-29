@@ -2310,6 +2310,38 @@ def kitchen_stores(o):
         o.tube("black", "y", Y(CEIL - 22), Y(CEIL - 1.5), x, z, 0.3, 4)
         o.lathe("cloth6", x, Y(CEIL - 34), z, [(0, 0), (4, 0), (10, 12), (9.4, 12), (3.4, 0.6), (0, 0.6)])
         o.lathe("bulb", x, Y(CEIL - 35), z, [(0, 0), (2.6, 0), (3.2, 3), (2, 6), (0, 6.4)])
+    def cat_feed(style, xa, xb, za, zb, water):                                                    # N923: her bowls (survey_data.CAT_FOOD: 2 wet steel, a china
+        Fd_ = D.CAT_FOOD; w2, dr, wa = Fd_["wet"] / 2, Fd_["dry"] / 2, Fd_["water"] / 2               # dry plate, a steel water bowl) in every cat layout, a way each
+        def wet(x, y, z):
+            o.lathe("steel", x, Y(y), z, [(0, 0), (w2 - 1.5, 0), (w2, 4), (w2 - 0.8, 4), (w2 - 2.2, 0.8), (0, 0.8)])
+            o.lathe("cloth6", x, Y(y + 0.8), z, [(0, 0), (w2 - 2.4, 0), (w2 - 2.6, 1.4), (0, 2.2)])
+        def dry(x, y, z):
+            o.lathe("sanitary", x, Y(y), z, [(0, 0), (dr - 2.5, 0), (dr, 2.5), (dr - 0.6, 2.5), (dr - 3.0, 0.7), (0, 0.7)])
+            for dx_, dz_ in ((-2, 0), (1, 1.5), (0, -2), (2.5, -0.5)):
+                o.box("pine_dark", x + dx_ - 0.6, Y(y + 0.7), z + dz_ - 0.6, x + dx_ + 0.6, Y(y + 1.7), z + dz_ + 0.6)
+        xm, zm = (xa + xb) / 2, (za + zb) / 2
+        if style == "raised":                                                                          # an oak stand 12 high, the three set into its top
+            o.box("oak", xa, Y(10), za, xb, Y(12), zb)
+            for lx in (xa + 1, xb - 3):
+                o.box("oak", lx, Y(0), za + 1, lx + 2, Y(10), zb - 1)
+            for x in (xa + w2 + 1, xa + 3 * w2 + 2):
+                wet(x, 12, zm)
+            dry(xb - dr - 2, 12, zm)
+        elif style == "tray":                                                                          # a lipped oak tray on the floor, wipe-clean
+            o.box("oak", xa, Y(0), za, xb, Y(1.0), zb)
+            for bx0, bz0, bx1, bz1 in ((xa, za, xb, za + 1.2), (xa, zb - 1.2, xb, zb), (xa, za, xa + 1.2, zb), (xb - 1.2, za, xb, zb)):
+                o.box("oak", bx0, Y(1.0), bz0, bx1, Y(2.5), bz1)
+            wet(xa + w2 + 2, 1.0, za + w2 + 2); wet(xb - w2 - 2, 1.0, za + w2 + 2); dry(xm, 1.0, zb - dr - 1.5)
+        else:                                                                                          # on a mat, as the cat tree's
+            o.box("cloth5", xa, Y(0), za, xb, Y(0.4), zb)
+            wet(xa + w2 + 0.5, 0.4, za + w2 + 0.5); wet(xb - w2 - 0.5, 0.4, za + w2 + 0.5); dry(xm, 0.4, zb - dr - 0.5)
+        wx, wy, wz, fountain = water                                                                   # the water apart from the food
+        if fountain:                                                                                   # a ceramic fountain (white, a steel top)
+            o.lathe("pc_white", wx, Y(wy), wz, [(0, 0), (9, 0), (9.5, 8), (8.5, 9), (0, 9)])
+            o.lathe("steel", wx, Y(wy + 9), wz, [(0, 0), (4, 0), (3.6, 2.4), (0, 3)])
+        else:
+            o.lathe("steel", wx, Y(wy), wz, [(0, 0), (wa - 2, 0), (wa, 6), (wa - 0.8, 6), (wa - 2.6, 0.8), (0, 0.8)])
+            o.lathe("glass", wx, Y(wy + 0.8), wz, [(0, 0), (wa - 2.8, 0), (wa - 1.2, 4.6), (0, 4.6)])
     o.item("kopt.cat.home", "A cat home in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
     for i, (h, xa, xb, dp) in enumerate(Ch["steps"]):               # a stair of shelves on the south wall: 38 apart, transit 25 deep, lounges 40
         o.box("birch", X(xa), Y(h), cz1 - dp, X(xb), Y(h + 2.4), cz1)
@@ -2343,6 +2375,7 @@ def kitchen_stores(o):
     bed_round(X(250.0), 80.4, cz1 - 14.0, 11.0, "cloth4", "cloth6")                                       # a second bed: a round one on step 2
     o.tube("rattan", "y", Y(100), Y(CEIL - 3), X(250.0), Zn(3.0), 1.3, 8); o.lathe("rattan", X(250.0), Y(96), Zn(3.0), [(0, 0), (3, 0), (4, 4), (3, 8), (0, 8)])   # a hanging sisal rope with a knot to bat and climb
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                              # a sisal mat just inside the way in (the lobby)
+    cat_feed("raised", 238.0, 284.0, 12.0, 30.0, (216.0, 0.0, 25.0, False))                               # N923: a raised oak feeder, the water under the shelves
     # N671: two more cat layouts, clearly different from the stair. The way in (centre of the north wall, x 227.6 to 253.6, from the floor)
     # keeps a lobby clear: x 224 to 257, z 0 to 26 from the north wall, floor to 40, in every design.
     o.item("kopt.cat.tree", "A cat tree and ledges in the cupboard", "kitchen_cupboard", src=Ch["src"], measure=False)
@@ -2412,6 +2445,7 @@ def kitchen_stores(o):
     cat_pad(196.0, 220.0, 41.0, cz1 - 30.0, cz1); cat_light(X(236.0), cz0 + 20.0)                         # N823: the heated pad on the bench, a soft pendant over the lobby
     bed_round(X(238.0), 41.0, cz1 - 14.0, 11.0, "cloth2", "cloth6")                                       # a round bed on the bench's carpet top
     o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
+    cat_feed("tray", 258.0, 288.0, 6.0, 34.0, (240.0, 41.0, 22.0, True))                                   # N923: an oak tray of bowls by the door, a fountain on the bench
     # N792: the way in (the N664 hole, central on the wall from the floor, N670) gets a real cat flap in every cat layout: a painted board fills
     # the hole round the flap's cut-out (survey_data.CAT_FLAP, a PetSafe Staywell 4-way locking flap: an assumed size), the flap's white frame
     # on each face, its tunnel through the wall, its clear flap and the lock dial; the trim round the hole on the kitchen's face as before
@@ -2465,6 +2499,7 @@ def kitchen_stores(o):
     o.lathe("cloth2", X(208.0), Y(0), Zn(14.0), [(0, 0), (13, 0), (13, 8), (9, 17), (4, 20), (0, 20)])       # a dome bed in the far corner
     o.lathe("pot", X(206.0), Y(42.4), cz1 - 12.0, [(0, 0), (6, 0), (7, 9), (0, 9)])                          # cat grass on the first shelf
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                                  # a sisal mat inside the way in
+    cat_feed("mat", 230.0, 258.0, 7.0, 35.0, (214.0, 0.0, 28.0, False))                                    # N923: the bowls on a mat on the cats' side, water under the ledge
     cat_light(X(230.0), Zn(30.0))
     # N661 (the client, 28 Dec 2026: "better ways to incorporate the fridge freezer"): a gloss housing round the larder's fridge: a side
     # panel on its stair-wall side, a filler by the wall, a cupboard over it to 232, the doors in line with the fridge's (E, made to fit)

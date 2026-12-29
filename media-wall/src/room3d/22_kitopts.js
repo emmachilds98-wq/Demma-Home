@@ -54,12 +54,12 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   190: { name: "The cupboard: cleaning or cat home", part: "storage", plan: "tree", c: [   // N794: her cat tree layout is the plan (29 Dec 2026)
       // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
-    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a locking cat flap in the vent (E)",
+    ["cat", "Cat home", "For two cats: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel; your bowls on a raised oak feeder, water under the shelves (E)",
       "#a98a5c", [300, 650], ["kopt.cat.home", "kopt.cat.flap"]],
     ["tree", "Cat tree and ledges", "A sisal tree to the ceiling, ledges to a lookout, a warm shelf with a Pet Remedy 15 W heat pad, 2 wet-food bowls, a dry-food plate, water apart (E)",
       "#8c7a5a", [400, 800], ["kopt.cat.tree", "kopt.cat.flap"]],
-    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
-    ["share", "Cats and cleaning", "An oak slatted screen and gate: vacuum, mop and a locked spray cabinet by the door, shelves to a lookout and beds for the cats (E)",
+    ["dens", "Cosy dens", "A carpeted bench with two den cubes, soft shelves to a lookout, a sisal post; your bowls on an oak tray by the door, a water fountain on the bench (E)", "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
+    ["share", "Cats and cleaning", "An oak slatted screen and gate: vacuum, mop and a locked spray cabinet by the door; shelves, beds and your bowls on a mat on the cats' side (E)",
       "#9a8466", [300, 600], ["kopt.cat.share", "kopt.cat.flap"]]] },
   105: { name: "Extractor", part: "appliance", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
