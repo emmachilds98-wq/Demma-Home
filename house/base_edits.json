@@ -223,6 +223,36 @@
    "item": "kopt.larder.custom",
    "field": "out",
    "value": 36
+  },
+  "store_e~along": {
+   "item": "store_e",
+   "field": "along",
+   "value": 5.3
+  },
+  "garage.ldesk~w": {
+   "item": "garage.ldesk",
+   "field": "w",
+   "value": 200
+  },
+  "kopt.landing.mirror.tall~along": {
+   "item": "kopt.landing.mirror.tall",
+   "field": "along",
+   "value": 209.2
+  },
+  "kopt.landing.stairs.ledges~along": {
+   "item": "kopt.landing.stairs.ledges",
+   "field": "along",
+   "value": 23.2
+  },
+  "bath.mat~along": {
+   "item": "bath.mat",
+   "field": "along",
+   "value": 86.3
+  },
+  "bath.mat~out": {
+   "item": "bath.mat",
+   "field": "out",
+   "value": 40
   }
  },
  "dropped": {
