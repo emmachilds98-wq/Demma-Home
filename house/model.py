@@ -805,8 +805,9 @@ def _door_leaf(o, op, side, face, yb, yt):
         # N652 (28 Dec: "any other unopening doors"): the panel is a part hinged at its head: a tap swings it up under the garage's ceiling (SHUT: a tap only)
         pg = o.part("door.garage_door", ((x0 + x1) / 2, yt - 4, z - s * 1.5), "x", 88.0, label="The garage door")
         pg.box("upvc", x0 + 4, yb, z, x1 - 4, yt - 4, z - s * 3)
-        for k in range(1, 8):
-            yy = yb + (yt - yb) * k / 8; pg.box("rib", x0 + 4, yy - 0.6, z + s * 0.5, x1 - 4, yy + 0.6, z + s * 1.2)
+        for k in range(1, 15):                                      # N677: its pressed ribs as her street picture's: 14, each a raised white band and the shade line under it
+            yy = yb + (yt - yb) * k / 15; pg.box("upvc", x0 + 4, yy - 1.4, z, x1 - 4, yy + 1.4, z + s * 1.6)
+            pg.box("rib", x0 + 4, yy - 2.2, z, x1 - 4, yy - 1.4, z + s * 0.8)
         pg.box("black", (x0 + x1) / 2 - 8, yb + 95, z + s * 1.2, (x0 + x1) / 2 + 8, yb + 98, z + s * 2.6)   # its pull handle
 
 
