@@ -206,7 +206,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["mirror", "Tall mirror", "40 × 120 in a thin black frame, a last look on the way out (E)", "#26282a", [40, 80], ["kopt.lowland.wall.mirror"]],
     ["ledges", "Picture ledges", "Two 62 × 10 oak ledges at 120 and 160, frames on them (E)", "#b8844f", [35, 70], ["kopt.lowland.wall.ledges"]],
-    ["pegs", "Peg rail and shelf", "Oak Shaker rail at 160, five pegs, a 15 deep shelf over it: bags, a basket (E)", "#c9a06a", [35, 70], ["kopt.lowland.wall.pegs"]]] },
+    ["pegs", "Peg rail and shelf", "Oak Shaker rail at 160, five pegs, a 15 deep shelf over it: bags, a basket (E)", "#c9a06a", [35, 70], ["kopt.lowland.wall.pegs"]],
+    // N927: by the back door
+    ["shoes", "Slim shoe cabinet", "56 × 17 × 104 oak, two tilt-out flaps for garden shoes, keys on top; 75 left to walk (E, made to fit)", "#a87a48", [180, 300], ["kopt.lowland.wall.shoes"]]] },
   // N464: the entrance hall's wall storage, its card fin:hall:140
   140: { room: "hall", card: 140, name: "Over the bench", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],

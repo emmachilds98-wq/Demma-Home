@@ -269,7 +269,10 @@ KITCHEN["options"] = dict(
 # on the back wall over the washer dryer's corner (60 × 60, 85 high under, HOUSE.md) three shelves 30 deep; one high shelf 25 deep at
 # 200 over the way in (over your head). The way to the back 61 wide. The cupboard (100 deep from its door, 60 wide): shelves 30 deep on
 # its far wall at 120, 150 and 180, the cleaning things in front. E: standard pantry sizes (shelves 25 to 30 deep, 36 apart)
-LARDER = dict(shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
+# N920 (the client, 29 Dec 2026, her picture: "make the larder designs by default make more use of the under the stair space like this way"):
+# the stair-wall designs stand 36 back into the open space under the flight (her own move of the made-to-fit cupboards: out 36), each
+# piece stepped under the soffit, 1 clear; the way in to the back wider by as much
+LARDER = dict(under_slope=dict(dx=36.0, clear=1.0), shelves=dict(z=(115.0, 261.0), d=28.0, levels=(28.0, 64.0, 100.0, 136.0, 172.0)),
               back=dict(d=30.0, levels=(100.0, 136.0, 172.0)), high=dict(z=(115.0, 228.0), d=25.0, h=200.0),
               cupboard=dict(d=30.0, levels=(120.0, 150.0, 180.0)), src="client (16 and 17 Dec 2026: designed, clear of the doorway) + E (standard pantry shelving)")
 # N480 (the client, 18 Dec 2026: "is there anyway we can utilise the under stair space, happy to have another seperate design"): the
@@ -924,6 +927,9 @@ WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0
 LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
                     pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
                     src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
+# N927 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): the lower landing's side wall,
+# by the back door's way out: a slim made-to-fit oak shoe cabinet, two tilt-out flaps (75 left to walk past). Options only, sizes E.
+BESPOKE_LOW = dict(z=(-120.0, -64.0), h=104.0, d=17.0, src="client (29 Dec 2026: more bespoke furniture and storage) + E (made to fit, 18 mm oak)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the

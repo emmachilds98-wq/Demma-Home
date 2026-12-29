@@ -1,6 +1,6 @@
 {
   "_": "N199 (REAL_PLAN section 24): the plan's scheme for each room the client hasn't chosen: one calm, warm palette through the house. Slots as 23_finish.js keeps them: 0-3 the walls, 5 the floor, 6 the bulbs (K). Fittings, curtains and prints stay a tap away on each room's card (they add draws and shaders at the first picture). Ceilings stay white artex (DECISIONS, 5 Nov); the living room keeps its own; the stair wall follows the living room's. A device's own choice always wins; As it is shows the house today. old: an earlier plan's values per room; a device still on them takes the new plan's when v changes. N385 (13 Dec, v5): the hall's plan (pine restored, CorDuo spots, Shaker panelling in French Gray, School House White, the peg rail and radiator shelf); the landing on the stairs' grey carpet. N620 (27 Dec, v6): the landing on the looped carpet (her photo). 29 Dec (v7): her V6.100 Share link is the plan (bedroom 2's sage walls, the kitchen's gas hob and Designs, the master's, landing's and WC's storage). 29 Dec (v9): her V7.14 link (the WC's arch mirror, bedroom 2's cup, bedroom 3's Wolston fitting).",
-  "v": 9,
+  "v": 10,
   "rooms": {
     "hall": {
       "0": "#e3ded0",
@@ -77,7 +77,8 @@
       "103": "gloss",
       "105": "chimney",
       "108": "gas",
-      "190": "tree"
+      "190": "tree",
+      "104": "custom"
     },
     "bathroom": {
       "0": "#cfd9d0",

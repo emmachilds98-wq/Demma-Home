@@ -20,6 +20,7 @@ Earlier versions: `docs/HISTORY.md`. The version shows faintly by "Home Plan" to
 
 ## Handover: kitchen, larder, cat homes (PR 661, 29 Dec 2026)
 Built: PRs 652 and 649 merged in; larder litter drawer (slot 196) and hall litter benches (slot 148) on their Designs cards (a choice's 7th item lists what it hides); home and dens cat layouts carry the heated pad. Left: before/after pictures (none taken; `R3D.set({aim:{eye,at,fov}})` with `THREE_LOCAL` works for shooting), the pull-out basket pantry and split larder (N821), CI not yet run. Estimates unconfirmed: cat hole 26 x 28, pipe box 8 x 12, bags 36 x 25 x 55, socket 175 up.
+- The larder under the stairs (N920, 29 Dec): her plan is the made-to-fit cupboards (slot 104 custom); every stair-wall design stands 36 back under the flight, stepped to the soffit (`model._UnderSlope`); the beige patch on the larder fridge is its water dispenser. The lower landing has a slim oak shoe cabinet design (N927, slot 170).
 
 ## Build, check, round
 ```bash
