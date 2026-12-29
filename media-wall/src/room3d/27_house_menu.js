@@ -129,15 +129,35 @@ function dgGroups(r) {
   if (["kitchen", "bathroom", "wc"].includes(r)) { const q = tileOf(r); go("also", r === "bathroom" ? "The tiles" : "The splashback", `fin:${r}:90`, q ? q.st[1] : "The plan's", !!q); }
   const own = (key, name, part, tray, on, now, plan = "") => { if (tray) L.push({ key, name, part, tray, on, plan, now }); };
   const rug = finGet(r, 18) || "", pl = finGet(r, 23) || "", id = ideasIn(r), io = ideaOn(r).length;
-  if (id.length) own("ideas", "Storage ideas", "storage", ideaTray(r), io, `${io} of ${id.length} showing`, 0);
+  if (id.length) { own("ideas", "Storage ideas", "storage", ideaTray(r), io, `${io} of ${id.length} showing`, 0); L[L.length - 1].hide = true; }   // N909: all at once (Measure, the checks)
+  const pf = String(((planFin()[r] || {})[28]) || "").split(",").map(q => q.split(":")[0]), on28 = ideaOn(r);
+  for (const I of id) {   // N909: each idea a row of its own, in the part of the room it goes on, beside the design for that spot
+    const n = ideaHome(I), at = n ? L.findIndex(q => q.slot === n) : -1, on = on28.includes(I.id);
+    const q = { key: "idea." + I.id, idea: I, part: n ? koptPart(n) : "storage", name: I.n, home: n, go: `dg:${r}:idea.${I.id}`,
+      now: on ? "Showing (an idea)" : "An idea, not shown", ch: on !== pf.includes(I.id) };
+    let i = at + 1; while (at >= 0 && L[i] && L[i].idea && L[i].home === n) i++; if (at >= 0) L.splice(i, 0, q); else L.push(q); }
   own("rug", "Rug", "soft", finRugTray(r), rug, (FIN_RUGS.find(([k]) => k === rug) || [0, "None"])[1]);
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
   return L;
+}
+function ideaHome(I) {   // N909: the design whose pieces sit where an idea goes (the most overlap, 15 round each), or none
+  const M = ideaHome.m || (ideaHome.m = new Map()); if (M.has(I.id)) return M.get(I.id); const its = (R.HOUSE3 || {}).items || {}, g = b => [0, 1, 2, 3, 4, 5].map(i => b[i] + (i < 3 ? -15 : 15));
+  const ov = (a, b) => [0, 1, 2].reduce((v, q) => v * Math.max(0, Math.min(a[q + 3], b[q + 3]) - Math.max(a[q], b[q])), 1);
+  let best = null, bv = 0; const ib = I.parts.map(p => g(p.b));
+  for (const [n, G] of Object.entries(KOPT())) { if (dgHome(+n) !== I.room) continue;
+    for (const id of [...(G.tap || []), ...G.c.flatMap(c => c[5])]) { const b = (its[id] || {}).b; if (!b) continue;
+      const v = Math.max(...ib.map(q => ov(q, g(b)))) * (koptPart(+n) === "furniture" ? 0.3 : 1); if (v > bv) { bv = v; best = +n; } } }   // a wall's own first
+  M.set(I.id, best); return best;
 }
 function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
   const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = g.plan; if (g.slot === 151) o[q][97] = null; }
   for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: the plan's`); renderAct();
+}
+function dgAlso(r, g) {   // N909: the ideas for this spot, under its choices
+  const I = ideasIn(r).filter(i => ideaHome(i) === g.slot && g.at === "kopt"), on = ideaOn(r); if (!I.length) return "";
+  return `<span class="r3d-finlab">Ideas for this spot</span><div class="r3d-finsc" role="group" aria-label="Ideas for this spot">`
+    + I.map(i => `<button type="button" data-finidea="${i.id}" aria-pressed="${on.includes(i.id)}">${i.n}</button>`).join("") + `</div>`;
 }
 function dgTag(g, k) { return k === g.plan ? "<small>Plan</small>" : /^(now|none)$/.test(k) ? "<small>Today</small>" : ""; }   // N900: her plan's, and today's
 function dgIcon(c, t, ic) {   // a swatch in its colour, with what it is on it
@@ -147,17 +167,21 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
   if (r === LIVR) return [hmName(r), "", []];
   const L = dgGroups(r), g = key && L.find(q => q.key === key); if (key && !g) return null;
   if (g && g.tray) return [g.name, g.now, [], null, `<div class="r3d-fin dg-own">${g.tray}</div>`];
+  if (g && g.idea) { const I = g.idea, c = ideaCost(I, ideaPick(r, I.id)), on = ideaOn(r).includes(I.id), hm = g.home && KOPT()[g.home];   // N909
+    return [I.n, [I.line || I.what, c[1] ? upRange(...c) : ""].filter(Boolean).join(" · "), [], null, `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="${I.n}">`
+      + `<button type="button" data-finidea="${I.id}" aria-pressed="${on}">${on ? "Showing" : "Show it"}</button>`
+      + (hm ? `<button type="button" data-actopen="dg:${r}:${g.home}">${hm.name}</button>` : "") + `</div></div>`]; }
   if (g) { const p = g.c.find(([k]) => k === g.on) || g.c[0], lock = g.key === "fridge" && kitPicks().cook === "raised";
     return [g.name, p[2] + (p[4][1] ? ` · ${upRange(...p[4])}` : ""),
       finButtons(g.on !== g.plan && ["The plan's", { [g.at]: (g.pre || "") + g.plan }], g.on !== g.plan ? "the room as planned" : ""), null,
       `<div class="r3d-fin"><div class="r3d-fintray dg-c" role="group" aria-label="${g.name}">${g.c.map(([k, t, , c]) => `<button type="button" class="sw" data-${g.at}="${(g.pre || "") + k}" `
-        + `aria-pressed="${k === g.on}"${lock && k !== g.on ? " disabled" : ""}>${dgIcon(c, t)}<span>${t}</span>${dgTag(g, k)}</button>`).join("")}</div></div>`]; }
+        + `aria-pressed="${k === g.on}"${lock && k !== g.on ? " disabled" : ""}>${dgIcon(c, t)}<span>${t}</span>${dgTag(g, k)}</button>`).join("")}</div>${dgAlso(r, g)}</div>`]; }
   const row = q => { const p = q.c && (q.c.find(([k]) => k === q.on) || q.c[0]), now = p ? p[1] : q.now || "", ch = q.go ? q.ch : q.on !== q.plan;
     return `<button type="button" class="dg-row" data-actopen="${q.go || `dg:${r}:${q.key}`}">`
       + `${dgIcon(p ? p[3] : "#e8e1d3", p ? p[1] : "", (DPARTS.find(([k]) => k === q.part) || [])[2])}<span class="t">${q.name}<small>${now}</small></span>`
       + `${ch ? '<b class="dg-ch">Changed</b>' : ""}<span class="ms go" aria-hidden="true">chevron_right</span></button>`; };
   const s = upSum(roomUps(r)), shops = r === "outside" ? '<button type="button" data-hereix="garden">Garden set-ups</button>' : DS() ? dgShops(r) : "";
-  const tray = DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k); if (!Q.length) return "";
+  const tray = DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k && !q.hide); if (!Q.length) return "";
     return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
       + `${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join("")
     + (shops ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>`
@@ -176,7 +200,10 @@ function dgShops(r) {   // the shops' set-ups, a piece, her own
 }
 function dgSel(id) {   // a group just opened: a dashed box where it goes, and you turned to face it; a pick clears the box, to see the design itself
   const [k, r, key] = String(id || "").split(":"); if (k !== "dg" || !key) { GS.dgAt = null; return false; }
-  if (GS.dgAt === id) return false; GS.dgAt = id; const g = dgGroups(r).find(q => q.key === key), its = (R.HOUSE3 || {}).items || {}; if (!g || !g.c) return false;
+  if (GS.dgAt === id) return false; GS.dgAt = id; const g = dgGroups(r).find(q => q.key === key), its = (R.HOUSE3 || {}).items || {};
+  if (g && g.idea) { const B = g.idea.parts.map(p => p.b), b = [0, 1, 2, 3, 4, 5].map(i => Math[i < 3 ? "min" : "max"](...B.map(q => q[i])));   // N909: where the idea goes
+    selPiece({ box: b, keep: true }); if (hmWhere() === r && !GS.hmTo) dgFace(b); return true; }
+  if (!g || !g.c) return false;
   const on = g.c.find(([c]) => c === g.on) || g.c[0], bx = L => L.map(i => (its[i] || {}).b).filter(Boolean); let B = bx(on[5] || []);
   if (!B.length) B = bx((g.c.find(c => bx(c[5] || []).length) || [0, 0, 0, 0, 0, []])[5]); if (!B.length) return false;
   const b = [0, 1, 2, 3, 4, 5].map(i => Math[i < 3 ? "min" : "max"](...B.map(q => q[i]))); selPiece({ box: b, keep: true }); if (hmWhere() === r && !GS.hmTo) dgFace(b); return true;
