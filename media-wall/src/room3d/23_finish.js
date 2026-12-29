@@ -250,7 +250,7 @@ function houseMat(key, m) { const P = HMATS.paint; houseClip(m, P && CLIPSRC.get
 const curtMat = k => CURT_MATS[k] || (CURT_MATS[k] = houseMat(`curt_${k}`, new THREE.MeshStandardMaterial({ color: (FIN_CURT.find(([q]) => q === k) || [])[2] || CURTAIN_COLS[k] || "#e6e0d2", roughness: 0.95, side: THREE.DoubleSide })));
 const shutMat = k => k === "white" ? FIN.mat3("upvc") : k === "oak" ? FIN.mat3("oak")
   : CURT_MATS["s_" + k] || (CURT_MATS["s_" + k] = houseMat(`shut_${k}`, new THREE.MeshStandardMaterial({ color: (WIN_SHUT.find(([q]) => q === k) || [])[2] || "#f1efe9", roughness: 0.6 })));
-function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: z counts into the room from its inside face
+function winGeos(w, k, c, shut) {   // N834: shut: across / down   // [[geometries, material]] for a window dressed: z counts into the room from its inside face
   const top = w.yf + w.head, bot = w.yf + w.sill, H = top - bot, W = w.x1 - w.x0, F = [], M3 = [], S3 = [], at = (x, y, z) => v3(x, y, w.z + w.s * z);
   const box = (L, xa, xb, ya, yb, za, zb) => { const g = new THREE.BoxGeometry((xb - xa) * M, (yb - ya) * M, (zb - za) * M), q = at((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2); g.translate(q.x, q.y, q.z); L.push(g); return g; };
   const rod = (L, xa, xb, y, z, r) => { const g = new THREE.CylinderGeometry(r * M, r * M, (xb - xa) * M, 12); g.rotateZ(Math.PI / 2); const q = at((xa + xb) / 2, y, z); g.translate(q.x, q.y, q.z); L.push(g); };
@@ -258,15 +258,16 @@ function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: 
     if (wave) for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin((P.getX(i) / ((xb - xa) * M) + 0.5) * Math.PI * 6) * 0.025);
     if (w.s < 0) g.rotateY(Math.PI); const q = at((xa + xb) / 2, (ya + yb) / 2, z); g.translate(q.x, q.y, q.z); g.computeVertexNormals(); F.push(g); };
   const xa = w.x0 - 4, xb = w.x1 + 4;   // a blind face-fixed, 4 cm past the window each side
-  if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = W * 0.3 + 15;
+  if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = shut ? W / 2 + 18 : W * 0.3 + 15;
     for (const x of [w.x0 - 15, w.x1 + 15 - pw]) cloth(x, x + pw, bot + 1, ct, 14, true);
     rod(M3, w.x0 - 20, w.x1 + 20, ct + 3, 14, 1.2); }
-  else if (k === "roller") { const yb = top - H * 0.42;   // a tube over the window, the cloth down to under half way, a weighted bar
-    rod(F, xa, xb, top + 6, 5, 3.5); cloth(xa + 1, xb - 1, yb, top + 6, 8.6, false); box(M3, xa + 1, xb - 1, yb - 2.5, yb, 7.6, 9.6);
+  else if (k === "roller") { const yb = shut ? bot + 4 : top - 4;   // a tube over the window, the cloth down to the sill (shut) or rolled up in it, a weighted bar
+    rod(F, xa, xb, top + 6, 5, 3.5); if (shut) { cloth(xa + 1, xb - 1, yb, top + 6, 8.6, false); box(M3, xa + 1, xb - 1, yb - 2.5, yb, 7.6, 9.6); }
     box(M3, xa - 1.5, xa, top + 1, top + 10, 0, 9); box(M3, xb, xb + 1.5, top + 1, top + 10, 0, 9); }
-  else if (k === "roman") { const yb = top - H * 0.38;   // a headrail in its cloth, the face down to its folds stacked at the foot
-    box(F, xa, xb, top + 2, top + 9, 0, 6); cloth(xa, xb, yb + 12, top + 2, 6.4, false);
-    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, 7.6 - i * 0.5, 3.2); }
+  else if (k === "roman") { const yb = shut ? bot + 3 : top - 12;   // a headrail in its cloth, the face down to its folds stacked at the foot (shut) or at the head (up)
+    box(F, xa, xb, top + 2, top + 9, 0, 6); if (top + 2 - (yb + 12) > 0.5) cloth(xa, xb, yb + 12, top + 2, 6.4, false);
+    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, 7.6 - i * 0.5, 3.2);
+    if (shut) for (let y = yb + 28; y < top - 6; y += 22) rod(F, xa, xb, y, 6.6, 1.6); }
   else if (k === "shutters") {   // in the opening, on its sill: an L-frame, panels of two tiers, louvres half open (63 mm: fit.SOURCES windress)
     box(S3, w.x0 - 4, w.x1 + 4, top, top + 4, 0, 2.5); box(S3, w.x0 - 4, w.x0, bot, top, 0, 2.5); box(S3, w.x1, w.x1 + 4, bot, top, 0, 2.5);
     const n = W > 130 ? 4 : 2, pw = W / n, mid = bot + H / 2;
@@ -277,13 +278,19 @@ function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: 
         const g = new THREE.BoxGeometry((p1 - p0 - 9) * M, 0.9 * M, 6.3 * M), q = at((p0 + p1) / 2, y, 2); g.rotateX(0.7); g.translate(q.x, q.y, q.z); S3.push(g); } } }
   return [[F, () => curtMat(c)], [M3, () => CURT_MATS.pole || (CURT_MATS.pole = houseMat("curt_pole", new THREE.MeshStandardMaterial({ color: "#3b3a38", roughness: 0.4, metalness: 0.6 })))], [S3, () => shutMat(c)]];
 }
+const winShut = id => !!((S.wshut || {})[id]);   // N834: a dressed window's curtains drawn, its blind down (this device); the first look is open
+const winVis = me => me.userData.wshut === winShut(me.userData.winId);
+function winDraw(room, j, on) { const w = winsOf(room)[j]; if (!w) return; S.wshut = Object.assign({}, S.wshut, { [w.id]: on ? 1 : 0 }); store.set(KEY, S);
+  for (const m of CURT_LAID) if (m.userData.winId === w.id) m.visible = !finHeld && winVis(m); dirty(); }
 function finCurtApply() {
   if (!finSetup() || !houseG) return;
   if (!AFTER_FLOOR.has("win")) AFTER_FLOOR.set("win", () => { finFloorApply(); doorApply(); });   // N227, N255: a floor rebuilt (an edit) drops what's laid on it: laid again
   for (const m of CURT_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } CURT_LAID = [];
   for (const w of winAll()) { const g = HFLOOR[w.f], j = winsOf(w.room).indexOf(w), now = winNow(w.room, j); if (!g || now.plan || now.k === "none") continue;
-    for (const [geos, mat] of winGeos(w, now.k, now.c)) if (geos.length) { const m = mat(), me = new THREE.Mesh(m.map ? worldUV(mergeGeometries(geos), m.userData.hk) : mergeGeometries(geos), m); geos.forEach(q => q.dispose());
-      me.receiveShadow = true; me.castShadow = true; me.userData.finRoom = w.room; me.userData.win = `win:${w.room}:${j}`; me.visible = !finHeld; g.add(me); CURT_LAID.push(me); } }
+    for (const shut of now.k === "shutters" ? [false] : [false, true]) for (const [geos, mat] of winGeos(w, now.k, now.c, shut)) if (geos.length) {
+      const m = mat(), me = new THREE.Mesh(m.map ? worldUV(mergeGeometries(geos), m.userData.hk) : mergeGeometries(geos), m); geos.forEach(q => q.dispose());
+      me.receiveShadow = true; me.castShadow = true; me.userData.finRoom = w.room; me.userData.win = `win:${w.room}:${j}`; me.userData.wshut = shut; me.userData.winId = w.id;
+      me.visible = !finHeld && winVis(me); g.add(me); CURT_LAID.push(me); } }
   winPlanHide(); dirty();
 }
 function winPlanHide() {   // the plan's roller blinds where she's dressed the window her own way (their faces folded to a point; back while Hold to compare)
@@ -464,7 +471,8 @@ function winCard(id) {
   const q = winNow(room, +j), cost = q.own ? upRange(...winCost(w, finGet(room, 70 + +j)).map(Math.round)) : "";
   const st = q.plan ? `The plan's: ${q.k === "roller" ? `a roller blind, ${S.blinds ? "down" : "rolled up"}` : "nothing"}` : [finCap(winSay(q.k, q.c)), q.room ? "the room's" : cost].filter(Boolean).join(" · ");
   const bs = finButtons(q.own ? ["The plan's", { winplan: "1" }] : q.plan && q.k === "roller" && [S.blinds ? "Roll it up" : "Pull it down", { tog: "blinds" }], "the window as planned",
-    [...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : []), ...upsBtn(room)]);
+    [...(!q.plan && /^(curtains|roller|roman)$/.test(q.k) ? [btn(winShut(w.id) ? (q.k === "curtains" ? "Open them" : "Roll it up") : (q.k === "curtains" ? "Draw them" : "Pull it down"), { windraw: winShut(w.id) ? "0" : "1" })] : []),   // N834
+      ...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : []), ...upsBtn(room)]);
   const L = q.k === "none" ? [] : winFabs(q.k);
   return [w.n, st, bs, null, `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="What's on it">${WIN_KINDS.map(([k, t]) => `<button type="button" data-winkind="${k}" aria-pressed="${!q.plan && q.k === k}">${t}</button>`).join("")}</div>`
     + (L.length ? finTray(q.k === "shutters" ? "Finishes" : "Fabrics", L.map(([k, t, h]) => finSwatch("winfab", k, t, h, !q.plan && q.c === k)).join(""), false) : "") + `</div>`];
@@ -970,7 +978,7 @@ function finHold(on) {   // Hold to compare: while held, the palette empty (the 
   else if (!on && livHeld !== null) { [S.paint, S.custom, S.walls, S.ceil, S.skirt, S.decor.rug, S.decor.curtains] = JSON.parse(livHeld); livHeld = null; applyDecor(); repaint(); syncButtons(); updateCaption(); }
   if (!FIN.pal) return;
   if (on && !finHeld) {    finHeld = FIN.pal.image.data.slice(); for (let i = 3; i < finHeld.length; i += 4) FIN.pal.image.data[i] = 0; FIN_LAID.forEach(m => m.visible = false); RUG_LAID.forEach(m => m.visible = false); CURT_LAID.forEach(m => m.visible = false); PIC_LAID.forEach(m => m.visible = false); PAPER_LAID.forEach(m => m.visible = false); PANEL_LAID.forEach(m => m.visible = false); FIT_LAID.forEach(m => m.visible = false); Object.values(FIN_PEND).forEach(g => g.visible = true); }
-  else if (!on && finHeld) {    FIN.pal.image.data.set(finHeld); finHeld = null; FIN_LAID.forEach(m => m.visible = true); RUG_LAID.forEach(m => m.visible = true); CURT_LAID.forEach(m => m.visible = true); PIC_LAID.forEach(m => m.visible = true); PAPER_LAID.forEach(m => m.visible = true); PANEL_LAID.forEach(m => m.visible = true); FIT_LAID.forEach(m => m.visible = true); for (const [r, g] of Object.entries(FIN_PEND)) g.visible = !finGet(r, 8); }
+  else if (!on && finHeld) {    FIN.pal.image.data.set(finHeld); finHeld = null; FIN_LAID.forEach(m => m.visible = true); RUG_LAID.forEach(m => m.visible = true); CURT_LAID.forEach(m => m.visible = winVis(m)); PIC_LAID.forEach(m => m.visible = true); PAPER_LAID.forEach(m => m.visible = true); PANEL_LAID.forEach(m => m.visible = true); FIT_LAID.forEach(m => m.visible = true); for (const [r, g] of Object.entries(FIN_PEND)) g.visible = !finGet(r, 8); }
   FIN.pal.needsUpdate = true; finOut(); winPlanHide(); tileApply(); kitApply(); bathApply(); doorApply();   // N227: the plan's blinds back while held; N225: the plan's tiles
 }
 /* N151: As it is: the house without Look's colours, Edit's moves, adds and take-outs (set aside, not changed); tap again for
@@ -1019,6 +1027,7 @@ finSchDraw();
 const cardRoom = id => id === "hbed" ? "master" : id.startsWith("fin:") ? id.split(":")[1] : id.startsWith("hlit:") ? id.slice(5) : id.startsWith("hitem:") ? (HIT(id.slice(6)) || {}).r : null;
 const onFin = id => id.startsWith("fin:"), onFinItem = id => onFin(id) || id.startsWith("hitem:") || id.startsWith("hlit:");   // N304: the dock's lights card
 const finSaid = (L, v, what, none) => v ? (L.find(([k]) => k === v) || [0, v])[1].toLowerCase() + what : none;
+cardOn("[data-windraw]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"); winDraw(room, +j, d.windraw === "1"); renderAct(); });   // N834: a dressed window drawn or open
 cardOn("[data-winkind],[data-winfab],[data-winplan]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"), q = winNow(room, +j);   // N227: a window's card
   winSet(room, +j, d.winplan ? null : d.winkind === "none" ? "none" : d.winkind ? `${d.winkind}.${q.k === d.winkind && q.c ? q.c : winFabs(d.winkind).some(([k]) => k === q.c) ? q.c : winFabs(d.winkind)[0][0]}` : `${q.k}.${d.winfab}`); });
 cardOn("[data-finfit]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;

@@ -119,6 +119,7 @@ function partPose(P, t) {   // three's x is flipped: the foot rises (about z), a
   else if (P.axis === "keep") P.g.scale.y = 1 / (1 - t * 0.99);           // its bar rides up with it, its own size
   else if (P.axis === "sz") P.g.position.z = (P.z0 ?? (P.z0 = P.g.position.z)) + t * P.angle * M;   // N780: a slider or a pocket door runs along z
   else if (P.axis === "cz") P.g.scale.z = 1 - t * P.angle / 100;          // a concertina squashes to its stack
+  else if (P.axis === "cx") P.g.scale.x = 1 - t * P.angle / 100;          // N833: a curtain panel gathers to its stack along x
   else if (P.axis === "y") P.g.rotation.y = -r; else if (P.axis === "x") P.g.rotation.x = r; else P.g.rotation.z = -r;
   if (livLeaf && P === HPARTS["door.living_door"]) livDoorPose(P, r);
   for (const K of P.kids || []) partPose(K, t);
@@ -287,7 +288,9 @@ root.addEventListener("click", e => {
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
   if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) closeAct(); return; }   // in it, from above, on its own (v78b: the living room's views)
   if (d.hbed) { liftBed(d.hbed === "up"); return; }
-  if (d.hroll) { const [k, w] = d.hroll.split(":"); rollScreen(k, w === "up"); renderAct(); return; }   // N535: bedroom 1's screen, from its card
+  if (d.hroll) { const [k, w] = d.hroll.split(":"), ks = /^curtain[.]\w+$/.test(k) ? [k + ".l", k + ".r"] : [k];   // N833: a room's two panels together
+    for (const q of ks) { rollScreen(q, w === "up"); if (/^curtain[.]/.test(q)) S.doors = Object.assign({}, S.doors, { [q]: w === "up" ? 1 : 0 }); }
+    if (ks.length > 1) store.set(KEY, S); renderAct(); return; }   // N535: bedroom 1's screen, from its card
   if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
   if (d.hdoor) { swingDoor(d.hdoor, !doorOpen(HPARTS[d.hdoor])); if (GS.actId) renderAct(); return; }   // a door's card
   if (d.hdoors) { swingAll(d.hdoors === "open"); return; }

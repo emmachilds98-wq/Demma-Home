@@ -387,7 +387,11 @@ function envSoon() {
    and the evening's fill warm, as lamplight off the walls is; the ceilings stay white (Emma, 17 Dec: 20_1's finPatch) */
 const DUSK = { win: 0.4, col: "#8d90ab", fill: "#ffd9b0", k: 0.42 };
 let lastTod = null;   // the time of day applyLight last saw
-function blindsApply() { if (HMATS && HMATS.blind_cloth) HMATS.blind_cloth.visible = !!S.blinds; }   // the client: "pull blinds up ... give ability to close them": rolled up unless pulled down
+const BLIND_PARTS = ["office_blind", "bed2_blind"];   // N832: the plan's roller blinds, parts (the screen's way): the house's Pull blinds toggle (S.blinds) lowers or raises them
+function blindsApply() {
+  for (const k of BLIND_PARTS) { const P = HPARTS[k]; if (!P) continue; const to = S.blinds ? 0 : 1;
+    if (P.tw ? P.tw.to === to : P.t === to) continue; P.tw = { a: P.t, to, t0: performance.now() }; dirty(); }
+}
 function applyLight() {
   blindsApply(); bakeTod();
   placeRoomLights();                                          // a room of the house: its ceiling lights, day or evening
