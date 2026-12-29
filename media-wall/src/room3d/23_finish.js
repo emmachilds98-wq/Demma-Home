@@ -628,7 +628,7 @@ const SLOTS = [
   { n: 110, name: "the wardrobes' doors", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N410: bedroom 1
     ups: (r, o, add) => { if (r === "master") koptUps(add, "master"); } },
   { n: 111, to: 119, name: "bedroom 1's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply() },
-  { n: 120, to: 124, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
+  { n: 120, to: 125, name: "bedroom 2's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "now", apply: () => koptApply(),   // N450
     ups: (r, o, add) => { if (r === "bed2") koptUps(add, "bed2"); } },
   { n: 135, to: 136, name: "the stairs' finish", plan: null, apply: () => stairFinApply(),   // N621, N622: the flights' treads
     ok: (v, r, k) => r === "landing" && STAIR_OPTS[k].some(([q]) => q === v) },
