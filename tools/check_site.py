@@ -529,11 +529,11 @@ def over_budget(path, got):
 
 
 # Edit room on a phone, "Look round from here" on: a finger dragging the ottoman moves it, not the view (it turned the view too).
-# the room's sofa is the green sofa bed, so the piece dragged is its storage chaise (the navy ottoman goes with your own sofa); the
+# the green sofa bed swapped in (the grey is the room's sofa since N890), so the piece dragged is its storage chaise (the navy ottoman goes with your own sofa); the
 # finger lands on the chaise's open end, clear of the C-table that reaches over its other end
 EDITPT = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)); if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close();
   const fr = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // V3.55: frames, not fixed waits (CI's take seconds)
-  R3D.set({ view: 'room' }); await fr(); for (let i = 0; i < 150 && (D.flying || D.S.view !== 'room'); i++) await sl(200);
+  R3D.set({ view: 'room', sofa: 'bed' }); await fr(); for (let i = 0; i < 150 && (D.flying || D.S.view !== 'room'); i++) await sl(200);   // N890: the grey sofa is the default; the green one's chaise is dragged
   D.S.edit || document.getElementById('r3d-editbtn').click(); document.querySelector('[data-cam=look]').click(); await fr();
   D.camera.updateMatrixWorld();   // Look round turns the eye; until a frame draws, project() used the old turn (25 px off: the touch missed the ottoman)
   const b = new D.THREE.Box3().setFromObject(D.MOV.chaise2.pivot), v = new D.THREE.Vector3(b.min.x + (b.max.x - b.min.x) * 0.1, b.max.y * 0.6, b.min.z + (b.max.z - b.min.z) * 0.25).project(D.camera), r = document.querySelector('.r3d canvas').getBoundingClientRect();
