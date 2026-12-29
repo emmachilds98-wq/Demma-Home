@@ -289,7 +289,10 @@ const winCost = (w, v) => { const k = String(v).split(".")[0]; return k === "shu
 const winSay = (k, c) => k === "none" ? "nothing" : `${upNm(WIN_KINDS, k).toLowerCase()}${c ? ", " + upNm(winFabs(k), c).toLowerCase() : ""}`;
 let CURT_LAID = []; const CURT_MATS = {};
 function houseMat(key, m) { const P = HMATS.paint; houseClip(m, P && CLIPSRC.get(P) || [], !!(P && P.clipIntersection)); HMATS[key] = m; return m; }   // with the house's, so a floor's cut takes it too
-const curtMat = k => CURT_MATS[k] || (CURT_MATS[k] = houseMat(`curt_${k}`, new THREE.MeshStandardMaterial({ color: (FIN_CURT.find(([q]) => q === k) || [])[2] || CURTAIN_COLS[k] || "#e6e0d2", roughness: 0.95, side: THREE.DoubleSide })));
+function curtWeave() {   // N980: the cloth's weave, the blinds' own relief (shared, no new photo), its tiles repeating over a panel (see winGeos cloth)
+  const J = houseTex("lycksele"), t = J && J.normal; if (!t) return {};
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; return { normalMap: t, normalScale: new THREE.Vector2(0.7, 0.7) }; }
+const curtMat = k => CURT_MATS[k] || (CURT_MATS[k] = houseMat(`curt_${k}`, new THREE.MeshStandardMaterial({ color: (FIN_CURT.find(([q]) => q === k) || [])[2] || CURTAIN_COLS[k] || "#e6e0d2", roughness: 0.95, side: THREE.DoubleSide, ...curtWeave() })));
 const shutMat = k => k === "white" ? FIN.mat3("upvc") : k === "oak" ? FIN.mat3("oak")
   : CURT_MATS["s_" + k] || (CURT_MATS["s_" + k] = houseMat(`shut_${k}`, new THREE.MeshStandardMaterial({ color: (WIN_SHUT.find(([q]) => q === k) || [])[2] || "#f1efe9", roughness: 0.6 })));
 function winGeos(w, k, c, shut) {   // N834: shut: across / down   // [[geometries, material]] for a window dressed: z counts into the room from its inside face
@@ -298,6 +301,7 @@ function winGeos(w, k, c, shut) {   // N834: shut: across / down   // [[geometri
   const rod = (L, xa, xb, y, z, r) => { const g = new THREE.CylinderGeometry(r * M, r * M, (xb - xa) * M, 12); g.rotateZ(Math.PI / 2); const q = at((xa + xb) / 2, y, z); g.translate(q.x, q.y, q.z); L.push(g); };
   const cloth = (xa, xb, ya, yb, z, wave) => { const g = new THREE.PlaneGeometry((xb - xa) * M, (yb - ya) * M, wave ? 12 : 1, 1), P = g.attributes.position;
     if (wave) for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin((P.getX(i) / ((xb - xa) * M) + 0.5) * Math.PI * 6) * 0.025);
+    const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (xb - xa) / 30, uv.getY(i) * (yb - ya) / 30);   // N980: a weave tile a 30 cm
     if (w.s < 0) g.rotateY(Math.PI); const q = at((xa + xb) / 2, (ya + yb) / 2, z); g.translate(q.x, q.y, q.z); g.computeVertexNormals(); F.push(g); };
   const xa = w.x0 + 0.2, xb = w.x1 - 0.2, d = Math.min(12, Math.max(7, w.rev || 0));   // N942: a blind in the recess, tight to its sides, d deep (her words: "in the window area")
   if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = shut ? W / 2 + 18 : W * 0.3 + 15;
