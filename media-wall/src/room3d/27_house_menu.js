@@ -158,6 +158,24 @@ function hmNew(v) {   // N932: a piece added at its spot in the room, then its o
   ds.put("edits", id + "~add", { item: id, field: "add", value: key, room: rm, x: cmR(x), z: cmR(z), y }).catch(() => toast("That didn't save: try again"));
   GS.actId = "hadd:" + id; renderAct();
 }
+const SHT = { els: {}, L: [], t: 0 };   // N932: with labels on, a shop's piece in this room says where it's from (its shop and price)
+function shopTags() {
+  const r = labelsOn && R.HOUSE3 && ROOMV() ? hmWhere() : null, now = performance.now();
+  if (now - SHT.t > 500) { SHT.t = now;
+    SHT.L = !r ? [] : Object.keys(R.HOUSE3.items).filter(k => { const it = R.HOUSE3.items[k]; if (it.r !== r || !it.add) return false;
+      const C = HCAT[pieceNow(k).swap || it.add]; return C && C.shop && !pieceNow(k).removed; }); }
+  const w = stage.clientWidth, h = stage.clientHeight, on = {};
+  for (const k of SHT.L) { const C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add], b = pieceBox(k);
+    _p.copy(v3(-(b[0] + b[3]) / 200, b[4] / 100, (b[2] + b[5]) / 200)).project(camera);
+    let el = SHT.els[k];
+    if (!el) { el = SHT.els[k] = document.createElement("div");
+      el.style.cssText = "position:absolute;pointer-events:none;transform:translate(-50%,-100%);font:600 11px sans-serif;background:rgba(250,246,238,.92);"
+        + "color:#2b2740;padding:2px 7px;border-radius:9px;white-space:nowrap;z-index:3"; stage.append(el); }
+    const t = `${C.shop} · £${C.p % 1 ? C.p.toFixed(2) : C.p}`; if (el.textContent !== t) el.textContent = t;
+    const ok = _p.z > -1 && _p.z < 1 && Math.abs(_p.x) < 1 && Math.abs(_p.y) < 1; el.hidden = !ok;
+    if (ok) { el.style.left = (_p.x + 1) / 2 * w + "px"; el.style.top = (1 - _p.y) / 2 * h + "px"; } on[k] = 1; }
+  for (const k in SHT.els) if (!on[k]) { SHT.els[k].remove(); delete SHT.els[k]; }
+}
 function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
   const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = g.plan; if (g.slot === 151) o[q][97] = null; }
