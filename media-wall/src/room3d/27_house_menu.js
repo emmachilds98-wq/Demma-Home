@@ -126,7 +126,7 @@ function dgGroups(r) {
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
   return L;
 }
-function dgHome(n) { return n === 104 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
+function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
   const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; if (g.slot === 151) o[q][97] = null; }
   for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: as it is`); renderAct();

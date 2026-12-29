@@ -33,13 +33,27 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["bags", "Recycling bag bays", "The white and blue 50 L bags in two bays beside the fridge-freezer, a cupboard in front, a worktop and oak shelves over (sizes made to fit, E)",
       "#4a6a8a", [450, 900], ["kopt.larder.bagpair"]],
     ["store", "Bags and a tall cupboard", "Two bag bays beside the fridge-freezer, a tall cupboard in front, a worktop and shelves; 60 left to walk (E, made to fit)",
-      "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
-  190: { name: "The cupboard: cleaning or cat home", part: "storage", plan: "now", c: [   // N663: the second cupboard, beside the larder
+      "#c9a06a", [900, 1700], ["kopt.larder.store"]],
+    ["slim", "One-jar-deep shelves", "Oak shelves 15 deep, 22 apart, floor to 200: every jar in one row; the white and blue bags on pegboard hooks by the door (E, made to fit)",
+      "#d9b98a", [350, 700], ["kopt.larder.slim"]],
+    ["coffee", "Pantry with a coffee station", "Drawers and cupboards, an oak worktop with the coffee machine and kettle, glass cupboards over, a bottle rack (E, made to fit)",
+      "#6b4a32", [1100, 2000], ["kopt.larder.coffee"]]] },
+  // N810: a built-in litter drawer for the cats; the choice hides the larder's own shelves and every other larder design (7th item)
+  196: { name: "A litter drawer under the stairs", part: "storage", plan: "now", c: [
+    ["now", "Nothing", "No litter tray in the larder, as now", "#d6cdbf", [0, 0], []],
+    ["litter", "Litter drawer", "A birch drawer on runners in the void under the stairs, the cats' way in at its back end, a vent over, shelves past it (E, made to fit)",
+      "#c9a06a", [300, 700], ["kopt.larder.litter"],
+      ["larder.shelves", "kopt.larder.pull", "kopt.larder.bins", "kopt.larder.custom", "kopt.larder.bagpair", "kopt.larder.store", "kopt.larder.slim", "kopt.larder.coffee"]]] },
+  190: { name: "The cupboard: cleaning or cat home", part: "storage", plan: "tree", c: [   // N794: her cat tree layout is the plan (29 Dec 2026)
+      // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
-    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
-      "#a98a5c", [300, 650], ["kopt.cat.home"]],
-    ["tree", "Cat tree and ledges", "A sisal tree to the ceiling with four platforms, ledges up the wall to a lookout, a hammock bed, two scratchers (E)", "#8c7a5a", [350, 750], ["kopt.cat.tree"]],
-    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens"]]] },
+    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a locking cat flap in the vent (E)",
+      "#a98a5c", [300, 650], ["kopt.cat.home", "kopt.cat.flap"]],
+    ["tree", "Cat tree and ledges", "A sisal tree to the ceiling, ledges to a lookout, a warm shelf with a Pet Remedy 15 W heat pad, 2 wet-food bowls, a dry-food plate, water apart (E)",
+      "#8c7a5a", [400, 800], ["kopt.cat.tree", "kopt.cat.flap"]],
+    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
+    ["share", "Cats and cleaning", "An oak slatted screen and gate: vacuum, mop and a locked spray cabinet by the door, shelves to a lookout and beds for the cats (E)",
+      "#9a8466", [300, 600], ["kopt.cat.share", "kopt.cat.flap"]]] },
   105: { name: "Extractor", part: "appliance", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
@@ -185,6 +199,13 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["hooks", "Shelf and hooks", "65 × 25 oak shelf at 175, two baskets, five coat hooks under it, clear of the lamp (E)", "#b8844f", [40, 80], ["kopt.hall.bench.hooks"]],
     ["cab", "Wall cabinet", "65 × 30 white, 170 to 210 up, key hooks under it (E)", "#ebeae6", [80, 140], ["kopt.hall.bench.cab"]]] },
+  // N810: the shoe bench with a built-in litter tray; hides the plain bench
+  148: { room: "hall", card: 140, name: "Litter in the bench", part: "storage", plan: "now", c: [
+    ["now", "Nothing", "The shoe bench as now", "#d6cdbf", [0, 0], []],
+    ["lid", "Litter end under a lid", "The bench 48 deep, a lift-up lid over a tray at one end, the cats' way in through its side (E, made to fit)",
+      "#b8844f", [250, 500], ["kopt.hall.litter.lid"], ["hall.bench"]],
+    ["drawer", "Litter drawer", "The bench 48 deep with a pull-out litter drawer in its front (E, made to fit)",
+      "#c9a06a", [300, 600], ["kopt.hall.litter.drawer"], ["hall.bench"]]] },
   141: { room: "hall", card: 140, name: "Over the living room door", part: "door", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "70 × 20 at 211, three baskets on it (E)", "#b8844f", [35, 70], ["kopt.hall.door.shelf"]],
@@ -238,6 +259,7 @@ function koptPick(n) { return KOPT()[n].c.find(([q]) => q === koptNow(n)) || KOP
 function koptKey() { return Object.keys(KOPT()).map(n => koptNow(+n)).join(); }
 function koptHidden() {   // every choice's pieces but the picked one's
   const H = new Set(); for (const n of Object.keys(KOPT())) { const p = koptPick(+n); for (const c of KOPT()[n].c) if (c !== p) c[5].forEach(id => H.add(id)); for (const id of p[5]) H.delete(id); }
+  for (const n of Object.keys(KOPT())) (koptPick(+n)[6] || []).forEach(id => H.add(id));   // N810: what the picked choice takes the place of
   return H;
 }
 function koptOff() { const o = {}; for (const id of koptHidden()) o[id] = { from: [0, 0, 0, 0, 0, 0], to: [0, 0, 0, 0, 0, 0], removed: true }; return o; }
@@ -249,7 +271,7 @@ function koptMoved(v) {   // an added piece (the lava lamp) standing where bedro
   return Object.assign({}, v, { x: s[1], z: s[2] });
 }
 function catDoor() {   // N664: the cat home picked, its chalkboard door opens so it's seen (a tap can still shut it)
-  if (!String(koptNow(190)).match(/^(cat|tree|dens)$/) || catDoor.on) return; catDoor.on = true;
+  if (!String(koptNow(190)).match(/^(cat|tree|dens|share)$/) || catDoor.on) return; catDoor.on = true;
   setTimeout(() => { catDoor.on = false; const P = typeof HPARTS !== "undefined" && HPARTS["door.cupboard_door"]; if (P && !doorOpen(P)) swingDoor("door.cupboard_door", true); }, 1500);
 }
 function koptApply() {   // a pick: the floors of the rooms whose picks changed built again (only those)
@@ -271,7 +293,7 @@ function koptAt(hit) {   // a tap on the bar, the boiler or a shown choice: the 
 function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its rough price
   for (const n of koptOf(r)) { const p = koptPick(+n); if (p[0] !== KOPT()[n].plan) add(`${n}=${p[0]}`, `${KOPT()[n].name}: ${p[1].toLowerCase()}`, p[4]); }
 }
-const KOPT_IC = [[/^(nothing|none|as (it is|now))/, "remove"], 
+const KOPT_IC = [[/litter/, "pets"], [/^(nothing|none|as (it is|now))/, "remove"], 
   [/^cat |dens/, "pets"], [/bag bays|bags/, "recycling"], [/built in/, "kitchen"], [/beer|bottle/, "sports_bar"], [/screen|projector/, "tv"], [/hook|peg|rail/, "checkroom"],
   [/drawer|pull-out|box|basket/, "inventory_2"], [/shel|ledge/, "shelves"], [/cupboard|cabinet|wardrobe|door/, "door_sliding"], [/light|lamp/, "light"],
   [/table|desk|bar\b/, "table_restaurant"], [/bed|sofa/, "bed"], [/fridge|oven|cooker|hob|hood|sink/, "kitchen"]];
