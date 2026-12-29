@@ -179,6 +179,10 @@ what's true now in `docs/STATE.md`. Two older reviews are in `docs/archive/revie
   `sw.js` waits 1 s for the page (`WAIT`, N562; was 2), then serves the kept copy (tested with a local server whose delay is set by a `.txt` file).
   N109 (V3.58): `PX` takes one picture of a key too (`road_nor`); `--slim` re-saves in place, then the gallery pixel-diff proves it (mean
   difference under 0.1 of 255). A view's nearest distance decides: a floor 1.6 m, the outside's relief 2–4 m, the road the drive's width.
+- **Photos and lamps (N870 to N873):** sending a photo must not ask for a picture each, nor wait for the warm-up: `upStep` sends what's on
+  screen first and shows it every 0.3 s; between those pictures one frame has nothing to draw, which is the warm-up's turn (N756). Compare two
+  builds one at a time, never side by side: together they read three times apart, alone twice. A light at nought still costs its full
+  shading in three's loops: `directLight.visible` is its own word for "adds nothing" (01 softLamps). Don't undo either when touching lights.
 - **Opening (N560 to N562, V6.46):** a file only the module names is found late: page, `room3d`, three, the tables, the bake's list, its data
   were six steps one after another. A new file the start waits for goes in `EARLY_JS` (and is asked for only where it's used). Software graphics build shaders
   on the page's thread, so a timer or an import in that wait fires late there; `loadPhotos()` is called straight, not by a timer. What the start costs
@@ -668,3 +672,5 @@ V2.75 (N26): the speed budget. tools/checks.py fails a round that goes over: 'si
 - A diagonal line across a plain wall is one box face whose two triangles were told apart (N653: by the room under each one's middle). Raycast it in the page and read the two faces' `uv1` before looking for overlapping paint. Judge baked light only with a bake at the workflow's size and samples: a quick 32-sample one shows smudges that aren't on the site.
 - `photos_mb` counts the baked maps too (about 0.5 MB), which only the workflow adds: `python3 house/bake.py _site --put DIR` then `checks.py --only sizes` before pushing a new photo.
 - `shaders_spot` far over (24 to 36) with nothing changed: read "warm after N s" in the check's line first (N665). The test browser has no parallel shader building, so the hidden parts go one at a time before any room is warmed; stepping in before that builds the living room's for its six extra lamps. On a PC the rooms go first, and a tap waits for them (`readyThen`).
+- A jagged, blocky edge that comes and goes with the view: two faces in one plane too few depth steps apart. Under 10 `polygonOffsetUnits` between them still ties; the shades have 24 (N753). Raise the units in the page with `R3D._dbg` first: if the blocks go, that's it.
+- The still view's smoothing is off in a test browser (it is too slow there): `?ss`, or call `R3D._dbg.ssStep()` 8 times and read the canvas (N753).

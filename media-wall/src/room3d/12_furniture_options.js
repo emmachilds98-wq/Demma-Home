@@ -387,7 +387,11 @@ function envSoon() {
    and the evening's fill warm, as lamplight off the walls is; the ceilings stay white (Emma, 17 Dec: 20_1's finPatch) */
 const DUSK = { win: 0.4, col: "#8d90ab", fill: "#ffd9b0", k: 0.42 };
 let lastTod = null;   // the time of day applyLight last saw
-function blindsApply() { if (HMATS && HMATS.blind_cloth) HMATS.blind_cloth.visible = !!S.blinds; }   // the client: "pull blinds up ... give ability to close them": rolled up unless pulled down
+const BLIND_PARTS = ["office_blind", "bed2_blind"];   // N832: the plan's roller blinds, parts (the screen's way): the house's Pull blinds toggle (S.blinds) lowers or raises them
+function blindsApply() {
+  for (const k of BLIND_PARTS) { const P = HPARTS[k]; if (!P) continue; const to = S.blinds ? 0 : 1;
+    if (P.tw ? P.tw.to === to : P.t === to) continue; P.tw = { a: P.t, to, t0: performance.now() }; dirty(); }
+}
 function applyLight() {
   blindsApply(); bakeTod();
   placeRoomLights();                                          // a room of the house: its ceiling lights, day or evening
@@ -444,8 +448,8 @@ function applyLight() {
   const outside = HOUSEV(S.view);                                                    // the built house in daylight
   /* N294 (Emma, 26 Nov: "light and walls change as I walk in"): the living room stood in with the house drawn round it takes the house
      rooms' fill, so a room looks the same through a doorway as from inside it */
-  const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv;
-  skyFill.intensity = outside || inLiv ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
+  const inLiv = S.view === "livstand" && !!(R.HOUSE3 && houseG), inAny = !!ROOMV() || inLiv || !outside && !!R.HOUSE3;   // N781: the living room's views, one fill
+  skyFill.intensity = outside || inAny ? (day ? (hd && inAny && WINLIGHTS.some(l => l.visible) ? 1.4 : 2.6) : 0.5) : hd ? 0 : day ? 3.5 : 1;   // a room with windows, by day in HD: less even fill, more from its windows and light (it read flat and grey)               // Fast's living room (no window light) as bright as the other rooms
   const inK = !!ROOMV();                                                                // in a room of the house, light off its pale floor and walls,
   const sky = outside && !inK; skyFill.color.set(sky ? "#dfe8f1" : hemi.color); skyFill.groundColor.set(sky ? "#5d5446" : "#d9d3c9");
   if (inAny && !day) { skyFill.color.set(DUSK.fill); skyFill.groundColor.set(DUSK.fill); }

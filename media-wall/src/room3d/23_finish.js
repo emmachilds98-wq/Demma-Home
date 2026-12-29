@@ -97,13 +97,16 @@ function finBulbTray(room) {
     + `<div class="r3d-finsc" role="group" aria-label="How bright">${chips(FIN_LUX, "finlux", b.lux === 1 ? "1" : String(b.lux))}</div>`;
 }
 const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"],
-  ["corduo", "Cable spots"], ["rotabar", "Light bar"]];   // F5: the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
-const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
+  ["bar", "Slim LED bar"], ["ring", "Round LED ring"], ["twin", "Two small domes"],
+  ["corduo", "Cable spots"], ["rotabar", "Light bar"], ["wolston", "Wolston 3-light"]];   // F5: the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
+const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, bar: 3, ring: 3, twin: 8, corduo: 14, rotabar: 6, wolston: 14 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
   rotabar: [["", "Up the ceiling"], ["180", "Straight up"], ["90", "To the prints"], ["270", "To the far wall"], ["down", "Down"]] };   // N486: both sides
+const FIT_LIT = new Set(["globe", "dome", "bar", "ring", "twin"]);
+const FIT_BATH = new Set(["bar", "ring", "twin"]);   // 29 Dec: the upstairs bathroom's own choices, flush (clear of the shower rail and curtain)
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -159,6 +162,31 @@ function finOptDraw(L, k, into, H, white, glow) {   // the hall's cable spots or
   fitLay(into, by, L.room);
 }
 function finFitDrop(room) { const k = finGet(room, 8); return k ? FIT_DROP[k] : 40; }
+let FIT_TONE = null;
+const fitTone = () => FIT_TONE || (FIT_TONE = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide }));
+const WOL_URL = "https://www.dunelm.com/product/wolston-3-light-spotlight-1000189426?defaultSkuId=30856961";
+const WOL_COLS = ["#94ab8c", "#55807e", "#b97a23"], WOL_WOOD = "#b5855c";   // N836: sage, dusty teal and mustard shades, the light oak-look necks (the Dunelm photo's colours)
+function wolstonDraw(x, y, z, white, glow, tone, lathe) {   // N836: Dunelm's Wolston 3-light (H 20.5, shades 15: 1000189426)
+  const col = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], 3 * i);
+    g.setAttribute("color", new THREE.BufferAttribute(a, 3)); return g; };
+  white.push(lathe([[0, 0], [11, 0], [11, 1.4], [10, 2.6], [0, 2.6]], x, y - 2.6, z));
+  const bell = [[2.9, -5], [3.8, -6.6], [5.4, -10], [6.9, -13.6], [7.5, -15.5]], neck = [[2.3, -0.4], [2.8, -5]];
+  const bulb = [[0, -8.2], [1.5, -8.8], [2.7, -10.4], [2.9, -12], [2, -13.2], [0, -13.6]];
+  const q = new THREE.Quaternion(), down = new THREE.Vector3(0, -1, 0), up = new THREE.Vector3(0, 1, 0);
+  const spin = (prof, seg) => new THREE.LatheGeometry(prof.map(([r, h]) => new THREE.Vector2(r * M, h * M)), seg);
+  [[0, 50], [120, 0], [240, 50]].forEach(([deg, tilt], i) => {   // two heads tilted out, the middle one straight down (the photo)
+    const a = deg * Math.PI / 180 + 0.5, rx = Math.cos(a), rz = Math.sin(a), t = tilt * Math.PI / 180;
+    const hx = x + 8 * rx, hz = z + 8 * rz, hy = y - 5, c = v3(hx, hy, hz);
+    q.setFromUnitVectors(down, new THREE.Vector3(-Math.sin(t) * rx, -Math.cos(t), Math.sin(t) * rz));
+    const put = (g, hex) => { g.applyQuaternion(q); g.translate(c.x, c.y, c.z); return hex ? col(g, hex) : g; };
+    tone.push(put(spin(bell, 28), WOL_COLS[i]), put(spin(neck, 14), WOL_WOOD)); glow.push(put(spin(bulb, 12)));
+    const a0 = v3(hx, y - 2.6, hz), d = c.clone().sub(a0), m = a0.clone().add(c).multiplyScalar(0.5);   // the stem, canopy to knuckle
+    const st = new THREE.CylinderGeometry(0.55 * M, 0.55 * M, d.length(), 8);
+    st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(up, d.clone().normalize())); st.translate(m.x, m.y, m.z);
+    const kn = new THREE.SphereGeometry(1.3 * M, 10, 8); kn.translate(c.x, c.y, c.z);
+    tone.push(col(st, WOL_COLS[i]), col(kn, WOL_COLS[i])); });
+}
 function finFitApply() {
   if (!FIN.mat3 || !houseG) return;
   for (const m of FIT_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } FIT_LAID = [];
@@ -170,7 +198,7 @@ function finFitApply() {
   FIT_SHADE = FIT_SHADE || new THREE.MeshStandardMaterial({ color: "#efe7d8", roughness: 0.95, side: THREE.DoubleSide, emissive: "#ffe2b8", emissiveIntensity: 0.12 });
   for (const [f, F] of Object.entries((R.HOUSE3 || {}).floors || {})) { const into = HFLOOR[f]; if (!into) continue;
     for (const L of F.lights || []) { if (L.lamps) finLampDraw(L, into, H);
-      const k = finGet(L.room, 8); if (!k) continue; const { x, z } = L, y = L.y + 2, white = [], glow = [], shade = [];
+      const k = finGet(L.room, 8); if (!k) continue; const { x, z } = L, y = L.y + 2, white = [], glow = [], shade = [], tone = [];
       const rose = () => white.push(lathe([[0, 0], [4, 0], [5, 0.6], [5, 1.7], [0, 1.7]], x, y - 2, z));
       const bulb = d => { white.push(rod(x, y - d, y - 2, z), lathe([[0, 0], [1.7, 0], [1.7, 4], [1.2, 4.6], [0, 4.6]], x, y - d - 4, z));
         glow.push(lathe([[0, 0], [1.6, 0.3], [2.7, 1.4], [3.1, 3], [2.7, 4.8], [1.6, 6.6], [1.3, 8.5], [0, 8.5]], x, y - d - 12.5, z)); };
@@ -178,10 +206,21 @@ function finFitApply() {
       else if (k === "drum") { rose(); bulb(26); shade.push(lathe([[20, 0], [20, 22], [19.6, 22], [19.6, 0.4]], x, y - 44, z)); }
       else if (k === "globe") { rose(); white.push(rod(x, y - 22, y - 2, z)); glow.push(lathe([[0, 0], [5, 0.6], [9.5, 4], [12.5, 10], [12.5, 15], [9.5, 21], [4, 24.3], [3, 25], [0, 25]], x, y - 47, z)); }
       else if (k === "dome") { white.push(lathe([[0, 0], [16.5, 0], [16.5, 1.2], [0, 1.2]], x, y - 1.2, z)); glow.push(lathe([[0, 0], [8, 0.6], [13, 2.6], [15.8, 5.4], [16, 7.2], [0, 7.2]], x, y - 8.4, z)); }
+      else if (k === "bar") {
+        const box = (a, b, c, yy) => fitPut(new THREE.BoxGeometry(a * M, b * M, c * M), null, x, yy, z);
+        white.push(box(7, 1.6, 62, y - 2.8)); glow.push(box(5, 0.5, 58, y - 3.8)); }
+      else if (k === "ring") {
+        white.push(lathe([[0, 0], [21, 0], [21, 1.4], [0, 1.4]], x, y - 3.2, z));
+        glow.push(lathe([[15, 0], [19.5, 0], [19.5, 0.6], [15, 0.6]], x, y - 3.8, z)); }
+      else if (k === "twin") for (const dz of [-22, 22]) {
+        white.push(lathe([[0, 0], [10, 0], [10, 1.2], [0, 1.2]], x, y - 3.2, z + dz));
+        glow.push(lathe([[0, 0], [5, 0.4], [8.5, 2], [9.5, 4.4], [0, 4.4]], x, y - 7.6, z + dz)); }
+      else if (k === "wolston") wolstonDraw(x, y, z, white, glow, tone, lathe);
       else if (FIT_OPT.has(k)) { if (L.opt) finOptDraw(L, k, into, H, white, glow); }
       else if (k === "spots") for (const [dx, dz] of [[-45, -45], [45, -45], [-45, 45], [45, 45]]) { white.push(lathe([[0, 0], [4.3, 0], [4.3, 0.8], [0, 0.8]], x + dx, y - 0.8, z + dz));
         glow.push(lathe([[0, 0], [3.2, 0], [3.2, 0.9], [0, 0.9]], x + dx, y - 1.7, z + dz)); }
-      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(k === "globe" || k === "dome" ? "dome_lit" : "bulb")], [shade, FIT_SHADE]]) if (geos.length) {
+      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(FIT_LIT.has(k) ? "dome_lit" : "bulb")],
+        [shade, FIT_SHADE], [tone, fitTone()]]) if (geos.length) {
         const me = new THREE.Mesh(mergeGeometries(geos), mat); geos.forEach(q => q.dispose()); me.castShadow = false; me.userData.finFit = L.room; into.add(me); FIT_LAID.push(me); } } }
   dirty();
 }
@@ -190,8 +229,11 @@ const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pr
 const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
   const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
-  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
+  const first = (planFin()[room] || {})[8] ? "The old pendant" : "The plan's";   // N836: where the plan fits a light, "" is the pendant that was
+  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", first],
+    ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v) && (room === "bathroom" || !FIT_BATH.has(v)))];   // the hall: its three
   return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
+    + (now === "wolston" ? `<div class="r3d-fin"><a href="${WOL_URL}" target="_blank" rel="noopener" aria-label="See it at Dunelm (a new tab)">Dunelm ↗</a></div>` : "")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
     + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "")
     // Emma, 17 Dec: "light bar still cant be rotated": the 360° bar's strip turned about its pole, any angle
@@ -250,7 +292,7 @@ function houseMat(key, m) { const P = HMATS.paint; houseClip(m, P && CLIPSRC.get
 const curtMat = k => CURT_MATS[k] || (CURT_MATS[k] = houseMat(`curt_${k}`, new THREE.MeshStandardMaterial({ color: (FIN_CURT.find(([q]) => q === k) || [])[2] || CURTAIN_COLS[k] || "#e6e0d2", roughness: 0.95, side: THREE.DoubleSide })));
 const shutMat = k => k === "white" ? FIN.mat3("upvc") : k === "oak" ? FIN.mat3("oak")
   : CURT_MATS["s_" + k] || (CURT_MATS["s_" + k] = houseMat(`shut_${k}`, new THREE.MeshStandardMaterial({ color: (WIN_SHUT.find(([q]) => q === k) || [])[2] || "#f1efe9", roughness: 0.6 })));
-function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: z counts into the room from its inside face
+function winGeos(w, k, c, shut) {   // N834: shut: across / down   // [[geometries, material]] for a window dressed: z counts into the room from its inside face
   const top = w.yf + w.head, bot = w.yf + w.sill, H = top - bot, W = w.x1 - w.x0, F = [], M3 = [], S3 = [], at = (x, y, z) => v3(x, y, w.z + w.s * z);
   const box = (L, xa, xb, ya, yb, za, zb) => { const g = new THREE.BoxGeometry((xb - xa) * M, (yb - ya) * M, (zb - za) * M), q = at((xa + xb) / 2, (ya + yb) / 2, (za + zb) / 2); g.translate(q.x, q.y, q.z); L.push(g); return g; };
   const rod = (L, xa, xb, y, z, r) => { const g = new THREE.CylinderGeometry(r * M, r * M, (xb - xa) * M, 12); g.rotateZ(Math.PI / 2); const q = at((xa + xb) / 2, y, z); g.translate(q.x, q.y, q.z); L.push(g); };
@@ -258,15 +300,16 @@ function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: 
     if (wave) for (let i = 0; i < P.count; i++) P.setZ(i, Math.sin((P.getX(i) / ((xb - xa) * M) + 0.5) * Math.PI * 6) * 0.025);
     if (w.s < 0) g.rotateY(Math.PI); const q = at((xa + xb) / 2, (ya + yb) / 2, z); g.translate(q.x, q.y, q.z); g.computeVertexNormals(); F.push(g); };
   const xa = w.x0 - 4, xb = w.x1 + 4;   // a blind face-fixed, 4 cm past the window each side
-  if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = W * 0.3 + 15;
+  if (k === "curtains") { const ct = w.yf + Math.min(w.head + 12, (R.HOUSE3.ceil || 235) - 5), pw = shut ? W / 2 + 18 : W * 0.3 + 15;
     for (const x of [w.x0 - 15, w.x1 + 15 - pw]) cloth(x, x + pw, bot + 1, ct, 14, true);
     rod(M3, w.x0 - 20, w.x1 + 20, ct + 3, 14, 1.2); }
-  else if (k === "roller") { const yb = top - H * 0.42;   // a tube over the window, the cloth down to under half way, a weighted bar
-    rod(F, xa, xb, top + 6, 5, 3.5); cloth(xa + 1, xb - 1, yb, top + 6, 8.6, false); box(M3, xa + 1, xb - 1, yb - 2.5, yb, 7.6, 9.6);
+  else if (k === "roller") { const yb = shut ? bot + 4 : top - 4;   // a tube over the window, the cloth down to the sill (shut) or rolled up in it, a weighted bar
+    rod(F, xa, xb, top + 6, 5, 3.5); if (shut) { cloth(xa + 1, xb - 1, yb, top + 6, 8.6, false); box(M3, xa + 1, xb - 1, yb - 2.5, yb, 7.6, 9.6); }
     box(M3, xa - 1.5, xa, top + 1, top + 10, 0, 9); box(M3, xb, xb + 1.5, top + 1, top + 10, 0, 9); }
-  else if (k === "roman") { const yb = top - H * 0.38;   // a headrail in its cloth, the face down to its folds stacked at the foot
-    box(F, xa, xb, top + 2, top + 9, 0, 6); cloth(xa, xb, yb + 12, top + 2, 6.4, false);
-    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, 7.6 - i * 0.5, 3.2); }
+  else if (k === "roman") { const yb = shut ? bot + 3 : top - 12;   // a headrail in its cloth, the face down to its folds stacked at the foot (shut) or at the head (up)
+    box(F, xa, xb, top + 2, top + 9, 0, 6); if (top + 2 - (yb + 12) > 0.5) cloth(xa, xb, yb + 12, top + 2, 6.4, false);
+    for (let i = 0; i < 4; i++) rod(F, xa, xb, yb + 3.2 + i * 3.4, 7.6 - i * 0.5, 3.2);
+    if (shut) for (let y = yb + 28; y < top - 6; y += 22) rod(F, xa, xb, y, 6.6, 1.6); }
   else if (k === "shutters") {   // in the opening, on its sill: an L-frame, panels of two tiers, louvres half open (63 mm: fit.SOURCES windress)
     box(S3, w.x0 - 4, w.x1 + 4, top, top + 4, 0, 2.5); box(S3, w.x0 - 4, w.x0, bot, top, 0, 2.5); box(S3, w.x1, w.x1 + 4, bot, top, 0, 2.5);
     const n = W > 130 ? 4 : 2, pw = W / n, mid = bot + H / 2;
@@ -277,13 +320,19 @@ function winGeos(w, k, c) {   // [[geometries, material]] for a window dressed: 
         const g = new THREE.BoxGeometry((p1 - p0 - 9) * M, 0.9 * M, 6.3 * M), q = at((p0 + p1) / 2, y, 2); g.rotateX(0.7); g.translate(q.x, q.y, q.z); S3.push(g); } } }
   return [[F, () => curtMat(c)], [M3, () => CURT_MATS.pole || (CURT_MATS.pole = houseMat("curt_pole", new THREE.MeshStandardMaterial({ color: "#3b3a38", roughness: 0.4, metalness: 0.6 })))], [S3, () => shutMat(c)]];
 }
+const winShut = id => !!((S.wshut || {})[id]);   // N834: a dressed window's curtains drawn, its blind down (this device); the first look is open
+const winVis = me => me.userData.wshut === winShut(me.userData.winId);
+function winDraw(room, j, on) { const w = winsOf(room)[j]; if (!w) return; S.wshut = Object.assign({}, S.wshut, { [w.id]: on ? 1 : 0 }); store.set(KEY, S);
+  for (const m of CURT_LAID) if (m.userData.winId === w.id) m.visible = !finHeld && winVis(m); dirty(); }
 function finCurtApply() {
   if (!finSetup() || !houseG) return;
   if (!AFTER_FLOOR.has("win")) AFTER_FLOOR.set("win", () => { finFloorApply(); doorApply(); });   // N227, N255: a floor rebuilt (an edit) drops what's laid on it: laid again
   for (const m of CURT_LAID) { m.parent && m.parent.remove(m); m.geometry.dispose(); } CURT_LAID = [];
   for (const w of winAll()) { const g = HFLOOR[w.f], j = winsOf(w.room).indexOf(w), now = winNow(w.room, j); if (!g || now.plan || now.k === "none") continue;
-    for (const [geos, mat] of winGeos(w, now.k, now.c)) if (geos.length) { const m = mat(), me = new THREE.Mesh(m.map ? worldUV(mergeGeometries(geos), m.userData.hk) : mergeGeometries(geos), m); geos.forEach(q => q.dispose());
-      me.receiveShadow = true; me.castShadow = true; me.userData.finRoom = w.room; me.userData.win = `win:${w.room}:${j}`; me.visible = !finHeld; g.add(me); CURT_LAID.push(me); } }
+    for (const shut of now.k === "shutters" ? [false] : [false, true]) for (const [geos, mat] of winGeos(w, now.k, now.c, shut)) if (geos.length) {
+      const m = mat(), me = new THREE.Mesh(m.map ? worldUV(mergeGeometries(geos), m.userData.hk) : mergeGeometries(geos), m); geos.forEach(q => q.dispose());
+      me.receiveShadow = true; me.castShadow = true; me.userData.finRoom = w.room; me.userData.win = `win:${w.room}:${j}`; me.userData.wshut = shut; me.userData.winId = w.id;
+      me.visible = !finHeld && winVis(me); g.add(me); CURT_LAID.push(me); } }
   winPlanHide(); dirty();
 }
 function winPlanHide() {   // the plan's roller blinds where she's dressed the window her own way (their faces folded to a point; back while Hold to compare)
@@ -464,7 +513,8 @@ function winCard(id) {
   const q = winNow(room, +j), cost = q.own ? upRange(...winCost(w, finGet(room, 70 + +j)).map(Math.round)) : "";
   const st = q.plan ? `The plan's: ${q.k === "roller" ? `a roller blind, ${S.blinds ? "down" : "rolled up"}` : "nothing"}` : [finCap(winSay(q.k, q.c)), q.room ? "the room's" : cost].filter(Boolean).join(" · ");
   const bs = finButtons(q.own ? ["The plan's", { winplan: "1" }] : q.plan && q.k === "roller" && [S.blinds ? "Roll it up" : "Pull it down", { tog: "blinds" }], "the window as planned",
-    [...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : [])]);
+    [...(!q.plan && /^(curtains|roller|roman)$/.test(q.k) ? [btn(winShut(w.id) ? (q.k === "curtains" ? "Open them" : "Roll it up") : (q.k === "curtains" ? "Draw them" : "Pull it down"), { windraw: winShut(w.id) ? "0" : "1" })] : []),   // N834
+      ...(HIT(w.id) ? [btn("The frame", { actopen: "hitem:" + w.id })] : [])]);
   const L = q.k === "none" ? [] : winFabs(q.k);
   return [w.n, st, bs, null, `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="What's on it">${WIN_KINDS.map(([k, t]) => `<button type="button" data-winkind="${k}" aria-pressed="${!q.plan && q.k === k}">${t}</button>`).join("")}</div>`
     + (L.length ? finTray(q.k === "shutters" ? "Finishes" : "Fabrics", L.map(([k, t, h]) => finSwatch("winfab", k, t, h, !q.plan && q.c === k)).join(""), false) : "") + `</div>`];
@@ -533,7 +583,7 @@ function finAt(hit) {   // a tap on a wall or a ceiling of the house: its room a
   if (FIN.kind[hk] === 2 && finSetup()) {   // N5d: a bed's duvet or pillows: the room's bedding
     const p = hit.point, fl = p.y / M < 0 ? 0 : p.y / M < 260 ? 1 : 2, ri = FIN.map.image.data[(fl * FIN.H + Math.max(0, Math.min(FIN.H - 1, Math.floor((p.z / M + 309) / 2)))) * FIN.W + Math.max(0, Math.min(FIN.W - 1, Math.floor(-p.x / M / 2)))];
     return ri ? { room: FIN.rooms[ri - 1], slot: 20 } : null; }
-  if (!(hk in FIN.kind) || !finSetup() || !hit.face) return null;
+  if (!(hk in FIN.kind) || FIN.kind[hk] > 3 || !finSetup() || !hit.face) return null;
   const p = hit.point, n = hit.face.normal, xc = -p.x / M, zc = p.z / M, yc = p.y / M, ceil = FIN.kind[hk] === 1, wood = FIN.kind[hk] === 3;
   let ri;
   { const o = ceil ? 0 : 3, fl = yc < 0 ? 0 : yc < 260 ? 1 : 2;
@@ -960,7 +1010,7 @@ function finHold(on) {   // Hold to compare: while held, the palette empty (the 
   else if (!on && livHeld !== null) { [S.paint, S.custom, S.walls, S.ceil, S.skirt, S.decor.rug, S.decor.curtains] = JSON.parse(livHeld); livHeld = null; applyDecor(); repaint(); syncButtons(); updateCaption(); }
   if (!FIN.pal) return;
   if (on && !finHeld) {    finHeld = FIN.pal.image.data.slice(); for (let i = 3; i < finHeld.length; i += 4) FIN.pal.image.data[i] = 0; FIN_LAID.forEach(m => m.visible = false); RUG_LAID.forEach(m => m.visible = false); CURT_LAID.forEach(m => m.visible = false); PIC_LAID.forEach(m => m.visible = false); PAPER_LAID.forEach(m => m.visible = false); PANEL_LAID.forEach(m => m.visible = false); FIT_LAID.forEach(m => m.visible = false); Object.values(FIN_PEND).forEach(g => g.visible = true); }
-  else if (!on && finHeld) {    FIN.pal.image.data.set(finHeld); finHeld = null; FIN_LAID.forEach(m => m.visible = true); RUG_LAID.forEach(m => m.visible = true); CURT_LAID.forEach(m => m.visible = true); PIC_LAID.forEach(m => m.visible = true); PAPER_LAID.forEach(m => m.visible = true); PANEL_LAID.forEach(m => m.visible = true); FIT_LAID.forEach(m => m.visible = true); for (const [r, g] of Object.entries(FIN_PEND)) g.visible = !finGet(r, 8); }
+  else if (!on && finHeld) {    FIN.pal.image.data.set(finHeld); finHeld = null; FIN_LAID.forEach(m => m.visible = true); RUG_LAID.forEach(m => m.visible = true); CURT_LAID.forEach(m => m.visible = winVis(m)); PIC_LAID.forEach(m => m.visible = true); PAPER_LAID.forEach(m => m.visible = true); PANEL_LAID.forEach(m => m.visible = true); FIT_LAID.forEach(m => m.visible = true); for (const [r, g] of Object.entries(FIN_PEND)) g.visible = !finGet(r, 8); }
   FIN.pal.needsUpdate = true; finOut(); winPlanHide(); tileApply(); kitApply(); bathApply(); doorApply();   // N227: the plan's blinds back while held; N225: the plan's tiles
 }
 /* N151: As it is: the house without Look's colours, Edit's moves, adds and take-outs (set aside, not changed); tap again for
@@ -1009,6 +1059,7 @@ finSchDraw();
 const cardRoom = id => id === "hbed" ? "master" : /^(fin|dg):/.test(id) ? id.split(":")[1] : id.startsWith("hlit:") ? id.slice(5) : id.startsWith("hitem:") ? (HIT(id.slice(6)) || {}).r : null;
 const onFin = id => /^(fin|dg):/.test(id), onFinItem = id => onFin(id) || id.startsWith("hitem:") || id.startsWith("hlit:");   // N304: the dock's lights card
 const finSaid = (L, v, what, none) => v ? (L.find(([k]) => k === v) || [0, v])[1].toLowerCase() + what : none;
+cardOn("[data-windraw]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"); winDraw(room, +j, d.windraw === "1"); renderAct(); });   // N834: a dressed window drawn or open
 cardOn("[data-winkind],[data-winfab],[data-winplan]", id => id.startsWith("win:"), (d, id) => { const [, room, j] = id.split(":"), q = winNow(room, +j);   // N227: a window's card
   winSet(room, +j, d.winplan ? null : d.winkind === "none" ? "none" : d.winkind ? `${d.winkind}.${q.k === d.winkind && q.c ? q.c : winFabs(d.winkind).some(([k]) => k === q.c) ? q.c : winFabs(d.winkind)[0][0]}` : `${q.k}.${d.winfab}`); });
 cardOn("[data-finfit]", onFinItem, (d, id) => { const room = cardRoom(id); if (!room) return false;

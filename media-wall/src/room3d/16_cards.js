@@ -15,6 +15,8 @@ function pickItem(e) {
   const BL = HPARTS.bed_lift;                                                    // the master's ottoman bed: its card
   if (BL && houseG && houseG.visible) { const bx = new THREE.Box3().setFromObject(BL.g); bx.min.y -= 0.6; bx.expandByScalar(0.03); if (bx.containsPoint(p)) return "hbed"; }
   if (houseG && houseG.visible) for (const [k, P] of Object.entries(HPARTS)) if (k.startsWith("door.") && under(o, P.g)) return "hdoor:" + k;
+  if (houseG && houseG.visible) for (const [k, P] of Object.entries(HPARTS))
+    if (/^curtain[.]\w+[.]/.test(k) && under(o, P.g)) return "hcurt:" + k.split(".")[1];   // N833: a room's curtains (bedroom 1, the bathroom)
   if (houseG && houseG.visible && under(o, houseG)) { const w = winAt(o, p); if (w) return w; }   // N227: a window, dressed on its own
   if (houseG && houseG.visible && o.material && /^blind/.test(o.material.userData.hk || "")) return "hblinds";   // a blind (or its roller): its card
   if (houseG && houseG.visible && DS() && under(o, houseG)) { const k = housePiece([hit], q => cutAway(q)); if (k && HIT(k)) return "hitem:" + k; }   // a piece: its size
@@ -108,7 +110,7 @@ const UPC = { walls: [40, 80], wall: [15, 35], ceil: [20, 40], skirt: [15, 35], 
   floor: { carpet_grey: [20, 45], carpet_loop: [20, 45],
     carpet: [20, 45], laminate: [20, 40], oak: [50, 90], pine: [30, 60], tile_f: [35, 70], marble: [80, 150], quarry: [45, 85], herring: [70, 115], lvt_grey: [45, 75], porcelain: [60, 110],
     pine_old: [15, 35] },   // a m², laid (N56: fit.SOURCES upfloors)
-  fit: { bare: [5, 15], drum: [20, 60], globe: [25, 70], dome: [15, 45], spots: [40, 120], corduo: [190, 270], rotabar: [134, 230] },
+  fit: { bare: [5, 15], drum: [20, 60], globe: [25, 70], dome: [15, 45], spots: [40, 120], corduo: [190, 270], rotabar: [134, 230], bar: [25, 70], ring: [30, 90], twin: [20, 60], wolston: [32, 32] },
   hlamp: { akari: [230, 270], bellhop: [150, 190], type75: [180, 220] },   // N349: the hall's lamps   // N349: the CorDuo set and five lamps; the light bar (4 m) and an electrician's hour
   kind: { bed: [200, 550], wardrobe: [150, 450], chest: [60, 220], bedside: [30, 100], desk: [60, 220], shelves: [40, 160], seat: [100, 350], chair: [60, 200], rug: [40, 160], plant: [10, 45],
     table: [40, 300], unit: [60, 300], lamp: [25, 120], more: [25, 120] },
@@ -234,13 +236,15 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:140" })] : []),   // N464
       ...(bathDesignOf(k) ? [btn("Designs", { actopen: bathDesignOf(k) })] : []),   // N510
       ...bed2Lift(k),
-      ...screenRoll(k),
+      ...screenRoll(k), ...(k === "master.curtains" ? [btn(curtOpenNow("master") ? "Draw them" : "Open them", { hroll: `curtain.master:${curtOpenNow("master") ? "down" : "up"}` })] : []),
       ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : [])], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
     return [it.n, pieceLine(k), [btn("Done", { actopen: "hitem:" + k }), ...(canTurn(k) ? [btn("Turn", { hturn: k })] : []), ...(it.add ? [] : [btn("The plan's", { hreset: k })])],
       FIELDS.filter(([f]) => !(door && (f === "h" || f === "up")) && !(f === "out" && it.op)).map(([f, t]) => [f, t, cmR(c[f])])]; }
+  if (id.startsWith("hcurt:")) { const r = id.slice(6), open = curtOpenNow(r);   // N833
+    return [r === "bath" ? "The shower curtain" : "Bedroom 1's curtains", open ? "Open" : "Drawn", [btn(open ? "Draw them" : "Open them", { hroll: `curtain.${r}:${open ? "down" : "up"}` })]]; }
   if (id === "hblinds") return ["The blinds", S.blinds ? "Down" : "Rolled up", [btn(S.blinds ? "Roll them up" : "Pull them down", { tog: "blinds" })]];
   if (id.startsWith("hdoor:")) { const k = id.slice(6), P = HPARTS[k]; if (!P) return null; const op = doorOpen(P);   // a door's card
     const any = Object.entries(HPARTS).some(([q, Q]) => q.startsWith("door.") && doorOpen(Q));
@@ -322,6 +326,7 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
 /* N440: the three sofas, one row on each one's card (the Room panel's switch too) */
+function curtOpenNow(r) { return doorOpen(HPARTS[`curtain.${r}.l`]); }   // N833: a room's curtain panels (up is open, the stack)
 function screenRoll(k) {   // N535: bedroom 1's pull-down screen, from its card
   if (k !== "kopt.bed1.screen.pull" || !HPARTS.bed1_screen) return []; const up = doorOpen(HPARTS.bed1_screen);
   return [btn(up ? "Pull it down" : "Roll it up", { hroll: `bed1_screen:${up ? "down" : "up"}` })];
