@@ -168,16 +168,11 @@
    "item": "wc.toilet",
    "field": "along",
    "value": 17.9
-  },
-  "wc.mat~along": {
-   "item": "wc.mat",
-   "field": "along",
-   "value": 16.9
-  },
-  "wc.mat~out": {
-   "item": "wc.mat",
-   "field": "out",
-   "value": -7
   }
- }
+ },
+ "dropped": {
+  "wc.mat~along": 16.9,
+  "wc.mat~out": -7
+ },
+ "dropped_why": "N770: the WC mat now goes where the toilet goes (a rider); a device's old mat rows go once, if still as seeded"
 }
