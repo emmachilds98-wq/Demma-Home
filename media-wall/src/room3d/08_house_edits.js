@@ -258,16 +258,17 @@ document.addEventListener("click", e => {
   if (v && v !== S.view) setView(v);
   let n = 0; const mark = () => (GS.tween && n++ < 60) ? setTimeout(mark, 150) : selOf(id); setTimeout(mark, 300);   // outlined once the fly ends
 });
-/* 27 Dec (the client: "make this version the base"): her own Measure rows (house/base_edits.json) go into a device's store once, the rows it
-   doesn't have yet; a device's own rows always win, and putting a piece back afterwards isn't undone (the flag) */
+/* 27 Dec (the client: "make this version the base"): her own Measure rows (house/base_edits.json) go into a device's store, each once, where it
+   has no row of its own; a device's own rows always win, and putting a piece back afterwards isn't undone (the flag) */
 let seeded = false;
 function seedBase() {
   const ds = DS(), rows = (R.HOUSE3 || {}).base_edits, auto = navigator.webdriver && !/[?&]seedbase\b/.test(location.search);
   if (seeded || !ds || !rows || auto) return; seeded = true;   // not in the automated checks, which start from the plan (?seedbase: the one covering her base)
-  let done = false; try { done = localStorage.getItem("demma_base_seeded_v1") === "1"; } catch (e) { done = false; }
-  if (done) return; try { localStorage.setItem("demma_base_seeded_v1", "1"); } catch (e) { seeded = true; }
-  const have = ds.rows("edits") || {};
-  for (const [rid, row] of Object.entries(rows)) if (!have[rid]) ds.put("edits", rid, Object.assign({}, row));
+  /* 29 Dec (her V6.100 link the base): each base row once, so rows added to the base later reach a device seeded before */
+  let had = []; try { had = JSON.parse(localStorage.getItem("demma_base_seeded_v2") || "[]"); } catch (e) { had = []; }
+  const have = ds.rows("edits") || {}, fresh = Object.keys(rows).filter(rid => !had.includes(rid)); if (!fresh.length) return;
+  try { localStorage.setItem("demma_base_seeded_v2", JSON.stringify([...had, ...fresh])); } catch (e) { return; }
+  for (const rid of fresh) if (!have[rid]) ds.put("edits", rid, Object.assign({}, rows[rid]));
 }
 window.addEventListener("demma-rows", e => { if (e.detail !== "edits") return; seedBase(); storeEdits(); paintEdits();
   if (GS.actId && /^hsize:|^hitem:|^hswap:|^hadd:/.test(GS.actId)) { const id = GS.actId.split(":")[1]; selOf(id); const st = qs("#r3d-act-st"), ai = actItems(GS.actId); if (!ai) closeAct(); else if (st) st.textContent = ai[1]; } });

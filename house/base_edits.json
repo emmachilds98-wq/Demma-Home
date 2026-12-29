@@ -1,5 +1,5 @@
 {
- "from": "the client, in the app, 27 Dec 2026 (two Share links): her Measure rows, seeded once on a device (08_house_edits.js seedBase); the doors are in survey_data.FIT_DOORS",
+ "from": "the client, in the app (Share links of 27 Dec 2026, V6.79 on 28 Dec and V6.100 on 29 Dec): her Measure rows, seeded on a device where it has none of its own (08_house_edits.js seedBase); the doors are in survey_data.FIT_DOORS",
  "rows": {
   "add.rpglamp~add": {
    "item": "add.rpglamp",
@@ -178,6 +178,36 @@
    "item": "wc.mat",
    "field": "out",
    "value": -7
+  },
+  "kopt.larder.bagpair~along": {
+   "item": "kopt.larder.bagpair",
+   "field": "along",
+   "value": 112.8
+  },
+  "kopt.larder.bagpair~out": {
+   "item": "kopt.larder.bagpair",
+   "field": "out",
+   "value": 60
+  },
+  "kopt.larder.bagpair~turn": {
+   "item": "kopt.larder.bagpair",
+   "field": "turn",
+   "value": 1
+  },
+  "kopt.larder.custom~turn": {
+   "item": "kopt.larder.custom",
+   "field": "turn",
+   "value": 1
+  },
+  "kopt.larder.custom~along": {
+   "item": "kopt.larder.custom",
+   "field": "along",
+   "value": 112.8
+  },
+  "kopt.larder.custom~out": {
+   "item": "kopt.larder.custom",
+   "field": "out",
+   "value": 36
   }
  }
 }
