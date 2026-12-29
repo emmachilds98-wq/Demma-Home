@@ -14,38 +14,64 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 28 Dec 2026, main V6.91
-**What is live (main, V6.91):** Emma's own Measure version is the base the site opens with (V6.62, `house/base_edits.json`); the evening look; the
-speed work of PR 611 (house pieces that differ only in colour share a draw on a PC); every door opens (room doors, back, garage, boiler
-cupboard, kitchen cupboards and appliances, the bedroom 1 option doors; N650 to N669, rows done); looped carpet; gardens, front and back;
-two more kitchen designs and the cat home; the hitch check split in two (`hitch-walk`, `hitch-speed`).
+## Take over now: 29 Dec 2026, main V7
+**What is live (main, V7, 29 Dec):** everything to V6.100 plus V7 (PR 643: on a slow computer the warm-up no longer waits behind every
+photo, N756). Versions now go V7, V7.01 ... (`ship.py` FROM = "7.00"). Since V6.91: V6.92 to V6.97 (HISTORY lines, the publish guard N754,
+the walk's real hitch N755, bathroom tiles, plan tidy, drive tracks N733); V6.98 textures (white doors, mat pile, bathroom tiles); V6.99
+upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bathroom looks good at 6.99". Her V6.100 link had 0 page errors.
 
-**Merged since this section was first written:** PR 620 (V6.83: both bathrooms, roof tiles, seams), PR 617 (V6.84: the lighting round,
-N680 to N685, the screenshot-timeout fix), PR 630 (V6.85: N710/N713, her kitchen door, switch and saved edits as the base), PR 624 (V6.86: the
-pavement), PR 633 (V6.87: N750, the hall's warm-up asks for the living room's garden: hitch-walk was red on main from V6.84), PR 625 (V6.88: the
-larder bags), PR 626 (V6.89: N752, mirrors always), PR 629 (V6.90: the stairwell), PR 631 (V6.91: N711 page errors). PR 628 (N696, the main bath's
-second round) and PR 623 (N700 to N702, made-to-fit designs) were merged through the API without `ship.py`, so they took no version of their own;
-they went live in V6.88's and V6.91's builds, and V6.92 gives them their line in HISTORY. Always merge with `ship.py`.
+**Open PRs, in the order to ship** (each: merge main into it, renumber its section and rows if they clash with main, `tools/checks.py
+--quick`, push, wait for CI green, then `python3 tools/ship.py "her words" --pr N`; never merge any other way):
+1. **PR 647** (N758, branch `claude/project-thread-8s69xz`): her V6.100 link is the base: 6 larder rows in `house/base_edits.json` (40
+   rows), her colours and Designs in `client_finishes.json` and the plan scheme v7 (`plan_finishes.json`), and `seedBase` gives each base row
+   once, so devices seeded before get the new ones. Not taken: `kopt.larder.bags` (a piece no longer in the model). CI was running.
+2. **PR 645** (N770, `claude/project-thread-udzyl1`): the WC mat fits round the pan and goes where the toilet goes; it drops the base's two
+   mat rows (a "dropped" list in `seedBase`). Also built: N771 WC designs (slots 162 to 165: mirrors, over the door, half panelling, prints;
+   toilet and basin untouched) and N772 the lower landing's side wall (slot 170), not looked at yet: stand in it facing x 467 once.
+   Clashes with 647 in `base_edits.json` and `seedBase`: ship 647 first, then merge main here and keep both (each row once, and the dropped list).
+3. **PR 644** (N780 door, `claude/project-thread-ttmgtv`): four kitchen door options on the kitchen's Designs (slot 180): slider on the
+   wall (recommended: no building work, never covers her switch), pocket, bifold, concertina; her open frame stays the plan. Main merged at
+   b34574d, CI pending. If PR 648 lands first, give group 180 its `part`.
+4. **PR 646** (N790 to N794, `claude/project-thread-gjhbo3`): gas pipe from the boiler's gas to a gas hob or cooker, two more boiler covers,
+   a layout in the bar's space keeping her two stools, the boiler's pipes stop at the bar (her words: none further down till her photo), the
+   tall unit clear of her door. Shows "dirty": merge main and fix the conflict.
+5. **PR 648** (N800 to N803, `claude/project-thread-sb9bn0`): the Designs menu by part of the room, then every menu the same way (N800 to N807,
+   section 101 on its branch). Only the plan is pushed. Build N800 (each `KOPT()` group gets `part`) and ship it first, then N801 to N807 in order. N800 covers the groups the other PRs add: the WC's 162 to 165, the lower landing's 170, the door's 180, the litter trays' 148 and 196.
+6. **PR 649** (N810, `claude/project-thread-vv2jni`): built-in litter trays, part built. The pieces are in `model.py` and
+   `survey_data.LITTER` (a jumbo open tray, 60 × 42 × 14, with a 23 × 26 way in). The WC can't take one: only 34 cm is free beside her
+   moved toilet. Recommended: a lift-lid tray in the hall's shoe bench (made 48 deep) and a pull-out drawer in the larder under the stairs.
+   Left to do: the page slots in `22_kitopts.js` (196 larder, 148 hall), the hide list in `koptHidden`, `check_model`, one look, then ship.
+   Kitchen thread: it touches the larder.
+7. **PR 499** (N270, bake the living room): old; overlaps N685. Close it unless a look shows the living room still differs.
 
-**Open PRs (all drafts; each needs main merged in, its rows renumbered if they clash, then `tools/ship.py`):**
-- **PR 632** (N601): the bathroom's tile ends meet at every corner (the wall joins thread).
-- **PR 499** (N270, bake the living room): old, conflicts. Do not merge as it stands; its piece (the living room's shell taking the baked light)
-  overlaps PR 617's N685. Decide after 617 whether it is still needed.
+8. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
+   between rooms instead of switching. Cause, confirmed: the phone's (and Fast's, `?pool`) 8 pooled lights were handed to the nearest
+   rooms' lights at a doorway in one frame, and the warm-up's off-screen visits left the pool shuffled. Built: `fadeSet`/`fadeTick`/`fadeNow`
+   (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Left: measure with
+   `THREE_LOCAL=node_modules/three python3 tools/walkprobe.py _site phone` ("per frame: lit" should reach 0; 41 on main, 37 before
+   `poolBack`), then CI and ship. Suspected, unchecked: by day on a phone the sun's shadow box switches at the living room door (`sunAt`).
+   PR 649's section also says 101: renumber it.
 
-**Open rows and the cause of each** (`docs/REAL_PLAN.md`; tick or fix the rows' states as you go: several still read "Built, PR open" for work
-already merged, e.g. N620 to N622 and N634/N673):
-- **N710, her kitchen door and switch as the base** (section 97): she widened the kitchen door to 80.4 and moved its switch; both are in her
-  link only. Built in PR 630 (shipping next); after it lands, look at the doorway and its switch once in her own version. **N711, 8 page errors** in her link on PC (V6.79): next step: reproduce in her
-  base, read the console. **N712, mirrors reflect only when clicked**: already built in PR 626 (N690): finish it, do not start again. **N713**: the rest of her saved edits (guitars,
-  WC toilet and mat; not the larder bags, PR 625 replaces that layout) go into the base with N710: she said "do all my changes".
-- **N601 bathroom tile ends, N603 paint splits, N605/N606 wall and stair line:** looked at 27 Dec; N601 and N603 are open (PR 620 may cover
-  the bathroom).
-- **N675 to N677 the outside's finishes** (brick courses, grass depth, roof tile, porch, garage door, front door) match her street picture
-  (not stored): textures thread; N677 open.
-- **N608 her look is the base:** part done (doors, office, mirror, finishes); the rest of her edits (out from wall, lamps, what she took out)
-  were folded by hand; keep `base_edits.json` in step with her newest Share link only when she says "make this the base".
-- Waiting on her: the cat hole's size and whether the boiler cupboard is for the cats (recommend no); her front garden photo; the
-  rest of `docs/STATE.md` "Open with the client".
+**Her asks of 28 and 29 Dec as rows** (`docs/REAL_PLAN.md` section 104 has each brief: goal, files, what's decided, done when, clashes):
+kitchen layouts and boiler covers (PR 646, then N820), the larder (N821), the cat cupboard's bowls (N822) and socket and a real heater
+(N823), the kitchen door (PR 644), the WC mat and designs (PR 645, N771), litter trays (N810), light that never jumps between rooms
+(N824, PR 650) and HD surfaces (N825), the Designs menu then every menu (PR 648, N800 to N803), more options elsewhere (N772).
+Older open rows: N753 edge speckle (her picture), N731 front door colour, N732 grass depth, N677 brick, garage door, Georgian bars; N740 to
+N746 made to fit round 2 (check what V6.100 built first).
+
+**Can run side by side:** the Designs menu (N800s, `22_kitopts.js`/`25_dock.js`/`16_cards.js`), the light (N824, N825: render loop,
+lights, materials), the cat cupboard (N822, N823) and the WC (N771) touch different files. **One after another:** everything in the kitchen
+(PR 646, PR 644, N820, N821, N810's larder tray) shares `model.py`'s kitchen and larder and `22_kitopts.js`: one thread, in that order.
+`base_edits.json` and `seedBase`: PR 647, then PR 645.
+
+**Waiting on Emma** (ask once, short): the cat hole's size; a front garden photo; screenshots of the bathroom wall over bedroom 2's
+doorway, any wall with two shades, and the speckled edges (room and device); a photo of the boiler pipes under the bar (N794); which litter
+tray places she wants built first (she said the larder or the downstairs WC, and the hall).
+
+**Start prompt for the next team** (Emma pastes this):
+> Continue the Demma Home project in the GitHub repo emmachilds98-wq/Demma-Home. Read CLAUDE.md, then docs/HANDOVER.md "Take over now"
+> and do it in its order: ship the open PRs (647 first) with tools/ship.py, then build the rows in docs/REAL_PLAN.md section 104. Use at
+> most four threads, one for the kitchen and larder. Check lightly, push every commit, never write my address.
 
 **Her rules (in her words in `docs/DECISIONS.md` and `CLAUDE.md`):** never write her address or anything that pins the house (run
 `python3 house/privacy_check.py` before every commit; do not paste her Share links into the repo, read them with `tools/pull_edits.py
@@ -60,9 +86,7 @@ case by case, e.g. the landing 256, photos 6.8 MB, then). CI runs: build, bake, 
 hitch-speed. A red check with numbers over budget is real; a screenshot timeout is the known one (PR 617). Row numbers: take the next free
 number at the end of the plan and check the open PRs' rows first (the 680 clash above).
 
-**Order:** 1) N753 edge speckle (claimed); 2) the helpers' open rows (each: merge main, quick checks, ship); 4) N710
-(her kitchen door and switch), N711 (page errors), N712 (mirrors); 5) decide 499; 6) N601/N603 and the outside's finishes; 7) the parked
-rows below stay parked. Each team: claim with `python3 tools/claim.py N###`, build on its own `claude/...` branch, push every commit.
+**Order:** the open PRs above, then section 104's rows; the parked rows below stay parked. Each team: claim with `python3 tools/claim.py N###`, build on its own `claude/...` branch, push every commit.
 
 ## Earlier next-team note (18 Dec 2026, V6.07; superseded by the section above)
 Emma's standing rules: the address is never written; every wall, ceiling and floor stays customisable; light soft and natural, the same
