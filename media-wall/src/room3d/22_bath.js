@@ -70,7 +70,7 @@ function tileSet(room, style, grout) {   // her tile (null: the plan's, its grou
 function tileCard(room) {   // [title, now, buttons, -, the tray]: the tiles, then their grout
   const q = tileOf(room), u = q && roomUps(room).find(x => x.k.startsWith("90="));
   const glass = q && q.st[6] === 2, st = q ? [glass ? q.st[1] : `${q.st[1]}, ${q.g[1].toLowerCase()} grout`, u ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ") : `The plan's: ${TILE_PLAN[room]}`;
-  const bs = finButtons(q && ["The plan's", { tileplan: "1" }], "the tiles as planned", room === "kitchen" ? [btn("The units", { actopen: "fin:kitchen:92" })] : room === "bathroom" ? [btn("Taps and mirror", { actopen: "fin:bathroom:95" })] : []);   // N224, N225
+  const bs = finButtons(q && ["The plan's", { tileplan: "1" }], "the tiles as planned", room === "kitchen" ? [btn("The units", { actopen: "fin:kitchen:92" })] : room === "bathroom" ? [btn("Taps and panel", { actopen: "fin:bathroom:95" })] : []);   // N224, N225
   return [`${roomName(room)}: ${room === "kitchen" ? "the splashback" : "the tiles"}`, st, bs, null, `<div class="r3d-fin">${finTray("Tiles", tileStyles(room).map(([k, t, w, h, c]) => finSwatch("tile", k, `${t}, ${w} × ${h} cm`, c, q && q.st[0] === k, t)).join(""), false)}`
     + (q && !glass ? finTray("Grout", TILE_GROUT.map(([k, t, c]) => finSwatch("grout", k, t, c, q.g[0] === k)).join("")) : "") + `</div>`];
 }
@@ -85,7 +85,7 @@ const BATH_PANELS = [["white", "White", "#e7e8e6", [0, 0]], ["oakwood", "Oak", "
 const BATH_FIT_LAB = [80, 150];   // a plumber's half day to swap the taps
 const bathOk = (room, k, v) => room === "bathroom" && ((k === 95 && BATH_FITS.some(([q]) => q === v)) || (k === 96 && BATH_PANELS.some(([q]) => q === v)) || (k === 97 && BATH_MIRS.some(([q]) => q === v)));
 const bathNow = () => ({ f: finGet("bathroom", 95) || slotPlan(95), p: finGet("bathroom", 96) || slotPlan(96), m: finGet("bathroom", 97) || slotPlan(97) });   // the plan's: 23_finish.js SLOTS
-function bathAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "bfit" || hk === "bpanel" || (hit && hit.object.userData.bmir) ? { room: "bathroom", slot: 95 } : null; }
+function bathAt(hit) { const m = hit && hit.object && hit.object.material, hk = m && !Array.isArray(m) && (m.userData || {}).hk; return hk === "bfit" || hk === "bpanel" ? { room: "bathroom", slot: 95 } : hit && hit.object.userData.bmir ? { room: "bathroom", slot: 151, dg: "dg:bathroom:151" } : null; }
 function bathUps(add) {
   const q = bathNow(), f = BATH_FITS.find(([k]) => k === q.f), p = BATH_PANELS.find(([k]) => k === q.p);
   if (q.f !== "black") add(`95=${q.f}`, `Taps and shower: ${f[1].toLowerCase()}`, [f[5][0] + BATH_FIT_LAB[0], f[5][1] + BATH_FIT_LAB[1]]);
@@ -101,20 +101,19 @@ function bathApply() {   // the fittings' finish, the panel's colour (oak: its p
 }
 function bathSet(slot, v) {
   finWrite("bathroom", { [slot]: v }); const q = bathNow();
-  toast(`Bathroom: ${slot === 95 ? upNm(BATH_FITS, q.f).toLowerCase() + " taps and shower" : slot === 97 ? (q.m === "oak" ? "the plan's mirror" : upNm(BATH_MIRS, q.m).toLowerCase() + " mirror") : upNm(BATH_PANELS, q.p).toLowerCase() + " bath panel"}`);
+  toast(`Bathroom: ${slot === 95 ? upNm(BATH_FITS, q.f).toLowerCase() + " taps and shower" : upNm(BATH_PANELS, q.p).toLowerCase() + " bath panel"}`);
 }
 function bathCard() {   // [title, now, buttons, -, the tray]
-  const q = bathNow(), plan = q.f === "black" && q.p === "white" && q.m === "oak", L = roomUps("bathroom").filter(u => /^9[567]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0);
-  const st = plan ? "The plan's: black taps, white panel, oak mirror" : [`${upNm(BATH_FITS, q.f)} taps, ${upNm(BATH_PANELS, q.p).toLowerCase()} panel, ${q.m === "oak" ? "oak" : upNm(BATH_MIRS, q.m).toLowerCase()} mirror`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
+  const q = bathNow(), plan = q.f === "black" && q.p === "white", L = roomUps("bathroom").filter(u => /^9[56]=/.test(u.k)), lo = L.reduce((a, u) => a + u.lo, 0), hi = L.reduce((a, u) => a + u.hi, 0);
+  const st = plan ? "The plan's: black taps, white panel" : [`${upNm(BATH_FITS, q.f)} taps, ${upNm(BATH_PANELS, q.p).toLowerCase()} panel`, hi ? upRange(lo, hi) : ""].filter(Boolean).join(" · ");
   const bs = finButtons(!plan && ["The plan's", { bathplan: "1" }], "as planned", [btn("The tiles", { actopen: "fin:bathroom:90" }),
     ...[["bath.toilet", "Toilet"], ["bath.vanity", "Vanity"]].filter(([id]) => typeof swapKind === "function" && swapKind(id)).map(([id, t]) => btn(t, { actopen: "hswap:" + id }))]);   // the bathroom's own suites: its Swap it (08_house_catalogue.js)
-  return ["Bathroom: taps, panel, mirror", st, bs, null, `<div class="r3d-fin">${finTray("Taps and shower", BATH_FITS.map(([k, t, c]) => finSwatch("bathf", k, t, c, q.f === k)).join(""))}`
-    + finTray("Bath panel", BATH_PANELS.map(([k, t, c]) => finSwatch("bathp", k, t, c, q.p === k)).join(""))
-    + finTray("Mirror", [["oak", "Oak, the plan's", 0, 0, 0, 0, "#b8844f"], ...BATH_MIRS].map(r => finSwatch("bathm", r[0], r[1], r[6], q.m === r[0])).join("")) + `</div>`];
+  return ["Taps and bath panel", st, bs, null, `<div class="r3d-fin">${finTray("Taps and shower", BATH_FITS.map(([k, t, c]) => finSwatch("bathf", k, t, c, q.f === k)).join(""))}`
+    + finTray("Bath panel", BATH_PANELS.map(([k, t, c]) => finSwatch("bathp", k, t, c, q.p === k)).join("")) + `</div>`];
 }
-cardOn("[data-bathf],[data-bathp],[data-bathm],[data-bathplan]", id => id === "fin:bathroom:95", d => {   // N254: the cards' router
-  if (d.bathplan) { finWrite("bathroom", { 95: null, 96: null, 97: null }); toast("Bathroom: the plan's taps, panel and mirror"); }
-  else if (d.bathf) bathSet(95, d.bathf); else if (d.bathm) bathSet(97, d.bathm); else bathSet(96, d.bathp); });
+cardOn("[data-bathf],[data-bathp],[data-bathplan]", id => id === "fin:bathroom:95", d => {   // N254: the cards' router
+  if (d.bathplan) { finWrite("bathroom", { 95: null, 96: null }); toast("Bathroom: the plan's taps and panel"); }
+  else if (d.bathf) bathSet(95, d.bathf); else bathSet(96, d.bathp); });
 /* N225 (its rest): the bathroom's mirror hers (slot 97): round, a mirror cabinet, arched in black or brass. The plan's oak frame and its
    light bar folded away (their faces to a point, as the plan's blinds), hers drawn on the wall from the house's own materials (no new
    shader), the bar over its top; the plan's back while held. fit.SOURCES n225mirror */

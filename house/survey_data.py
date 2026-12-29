@@ -292,6 +292,20 @@ LARDER["bags"] = dict(z=(175.0, 261.0), front=(115.0, 174.0), d=28.0, bay_h=84.0
 # fridge (its door swings in the way in, clear of them: they are 28 deep, x 351 to 380, the fridge ends at 347); the front 60 is cupboard. No bin.
 LARDER["store"] = dict(bays=((175.0, 218.0), (219.0, 261.0)), tall=(115.0, 174.0), tall_h=205.0, d=28.0, bay_h=84.0, shelves=(110.0, 140.0, 170.0),
                        src=LARDER["bags"]["src"] + " + a tall cupboard (E)")
+# N790 (the client, 28 Dec 2026: "I want more designs for larder"): one-jar-deep shelves. Shallow pantry shelves 15 deep, 22 apart, floor
+# to 200 on the stair wall, so every jar and tin stands in one row with nothing hidden behind; the white and blue canvas bags hang on hooks
+# from a pegboard on the opposite wall by the door (the door opens against the stair wall; the fridge door, if it is in here, swings at z 140+),
+# each hung 36 wide, 45 tall, 12 out (E).
+# The way in stays 60 wide (379.5 - 15 to 290.7 + 14). E: made to fit
+LARDER["slim"] = dict(z=(115.0, 261.0), d=15.0, levels=(22.0, 44.0, 66.0, 88.0, 110.0, 132.0, 154.0, 176.0, 198.0), hook_y=112.0,
+                      peg=dict(z=(55.0, 135.0), y=(60.0, 190.0)), bag=(36.0, 45.0, 12.0),
+                      src="client (28 Dec 2026: more larder designs) + E (one-deep pantry shelves, pegboard, bag hooks: made to fit)")
+# N791 (same message): a pantry with a coffee station. On the stair wall: base cupboards 28 deep with a drawer row, a birch worktop at 90
+# with a compact capsule machine side-on (Nespresso Essenza Mini, 8.4 x 33 x 20.4, nespresso.com) and a kettle on it, a new socket, a mug
+# rail under glass-fronted wall cupboards 28 deep (140 to 205, a warm strip under), and a bottle rack 32 wide at the back. 60 to walk.
+LARDER["coffee"] = dict(z=(115.0, 228.0), d=28.0, base_h=86.0, top=2.4, wall=(140.0, 205.0), rack=(229.0, 261.0), rack_h=205.0,
+                        machine=(8.4, 33.0, 20.4),
+                        src="client (28 Dec 2026: more larder designs) + Nespresso Essenza Mini size (nespresso.com) + E (made-to-fit pantry)")
 # N664 (the client, 28 Dec 2026: "an air vent on the side that looks towards the back door, its big enough for them to climb through and it no
 # longer has a cover"): the cleaning cupboard's wall to the kitchen has an open vent hole, its cover gone. (axis, line): the wall's own;
 # a, b along it; y up from the floor. E: 26 wide, 28 tall, from 3 up, as in the client's photo (low in the wall, a little way along from the door)
@@ -314,6 +328,43 @@ WALL_HOLES = [dict(id="cupboard_vent", floor="lower", axis="x", line=-23.8, a=22
 CAT_HOME = dict(transit_d=25.0, lounge_d=40.0, post_h=85.0,
                 steps=((38.0, 196.0, 232.0, 25.0), (76.0, 232.0, 268.0, 25.0), (114.0, 196.0, 240.0, 40.0), (152.0, 240.0, 276.0, 25.0), (190.0, 232.0, 288.0, 40.0)),
                 src="client (28 Dec 2026: a cat home for 2 cats, sensory) + CatsPlay and Toronto Humane Society cat-shelf and enrichment guidance, Catster scratching-post sizes (read 28 Dec 2026) + E (made to fit)")
+# N792 (the client, 28 Dec 2026: "improvements on the cat cupboard"): a real cat flap in the open vent, so the cats can be kept in or out.
+# The flap's size is ours (her cat hole's size is still to come): a PetSafe Staywell 4-way locking classic flap (petsafe.com: frame 22.3 x
+# 22.3, flap opening 14.0 x 16.2, cut-out 16.9 x 16.9), set in a painted board that fills the 26 x 31 hole, its cut-out 9.3 up (E: about
+# belly height). Change these numbers when she measures. Only the cupboard has a way in: nothing of the cats' goes in the boiler cupboard.
+CAT_FLAP = dict(frame=(22.3, 22.3), opening=(14.0, 16.2), cutout=(16.9, 16.9), y=9.3,
+                src="PetSafe Staywell 4-way locking classic cat flap (petsafe.com sizing chart, read 28 Dec 2026) + E (its height; her hole's size still to come)")
+# N794 (the client, 29 Dec 2026: "make sure we can fit food and water if needed so 2 wet food metal bowls, 1 shallow china dry food plate/bowl
+# and one water bowl metal ... make these the default for the plan"): the cat tree layout (hers, in her link) is now the plan's cupboard. The
+# food on a grey silicone mat under the warm shelf, the water bowl apart in the far corner (cats drink more with water away from food). E sizes:
+# steel bowls 13 across, 4 deep; the china plate 16 across, 2.5 deep; the water bowl 18 across, 6 deep.
+CAT_FOOD = dict(mat=(226.0, 261.0, 8.0, 32.0), wet=13.0, dry=16.0, water=18.0, src="client (29 Dec 2026: food and water bowls) + E (bowl sizes)")
+# N795 (the client, 29 Dec 2026: "There's a plug in the cat cupboard about 3/4 of the way up the wall on the back wall from the door, it
+# currently plugs in the fridge ... could plug in their heater ... more of a real product"): the socket on the far wall (from the door), 175 up,
+# 30 in from the vent wall (E: placed from her words); the fridge behind that wall plugs in through it. The heat: a Pet Remedy low voltage
+# heated pet pad (viovet.co.uk, feedem.co.uk, read 29 Dec 2026: 42 x 38, 15 W through a 12 V AC adaptor, two thermostats, 30 to 35 C,
+# a 2.7 m chew-resistant sheathed cable; about 42 pounds), under a fleece on a 42 x 38 oak warm shelf at 60 in the tree layout (in place of the
+# hammock), its cable in white trunking down the wall to the socket (about 1.9 m). The fridge (about 100 to 150 W) and the pad (15 W) share a
+# double socket easily; if it is a single, fit a double rather than an adaptor.
+CAT_HEAT = dict(socket=dict(y=175.0, z=30.0), pad=(42.0, 38.0), shelf_y=60.0, shelf_x=(244.0, 286.0), w=15,
+                src="client (29 Dec 2026: the socket, a real heater) + Pet Remedy low voltage heated pet pad (viovet.co.uk, feedem.co.uk, read 29 Dec 2026)")
+# N793 (same message): the cupboard shared, cats and cleaning. A slatted oak screen with a gate 33 in from the door keeps the cleaning side
+# (the stick vacuum on its dock, mop and broom clips, the ironing board, a lockable cabinet for the sprays at 150) from the cats' side (the
+# vent's lobby kept clear, shelves 38 apart up the far wall to a lookout, a bed, a sisal board on the screen). E: made to fit
+CAT_SHARE = dict(screen_x=259.0, shelves=((40.0, 194.0, 226.0, 25.0), (78.0, 226.0, 257.0, 25.0), (116.0, 194.0, 226.0, 35.0), (154.0, 222.0, 257.0, 35.0)),
+                 src="client (28 Dec 2026: improve the cat cupboard) + CatsPlay shelf spacing (CAT_HOME) + E (made to fit)")
+# N810 (the client, 29 Dec 2026: "Litter trays can be built anywhere in the house ... larder or in my downstairs bathroom one and one in the
+# hallway entrance"; two cats). Guidance read 29 Dec 2026: International Cat Care "Choosing a litter tray" and Battersea "Cat litter trays"
+# (a tray 1.5 times the cat's length, quiet, away from food, water and busy spots, one a cat plus one), Cats Protection "To pee or not to
+# pee" (jumbo 49 x 38 the least; not by external doors or thoroughfares), the Catit Jumbo listing (zooplus: 54 x 49 x 46.5, a way in
+# 21 to 24 wide and 26 high, a carbon filter). The tray here 60 x 42 (E, a jumbo open tray). The WC is left out: 34 beside the toilet,
+# the door's swing and the basin take the rest. Larder: a drawer in the void under the stairs, its front flush with the stair wall (the
+# way in keeps its 60), shelves past it. Hall: the bench 48 deep (was 35), its height kept (45, 42 inside); the way in at the end away
+# from the front door. Sizes E: made to fit
+LITTER = dict(tray=(60.0, 42.0, 14.0), hole=(23.0, 26.0),
+              larder=dict(z=(115.0, 187.0), d=78.0, shelves=(190.0, 261.0)),
+              hall=dict(x=(419.0, 467.0), z=(268.0, 368.0), h=45.0, split=332.0),
+              src="client (29 Dec 2026: litter trays built in) + International Cat Care, Battersea, Cats Protection guidance and the Catit Jumbo listing (read 29 Dec 2026) + E (made to fit)")
 CHALK_DOORS = []   # the kitchen's two (the store's, the cupboard's) swing now: model.DOOR_LEAF; N651: the boiler cupboard's too
 # the client: "remember to include the bin cupboards in my entrance doorway too. there's a step before the front door and 2
 # cupboards, one left and right, then front door ahead": the porch is open to the street (the front photo: white inside, the door set

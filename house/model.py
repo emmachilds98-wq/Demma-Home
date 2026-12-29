@@ -2138,6 +2138,118 @@ def kitchen_stores(o):
     o.box("kunit", xe - 2.0, Y(0), St["bays"][0][0], xe, Y(1.0), St["bays"][-1][1])
     run_over(St["bays"][0][0], St["bays"][-1][1], St["d"], St["bay_h"], 22.0, St["shelves"], 30.0)
     o.box("black", xe - St["d"] + 3, Y(0), tz0, xe, Y(8), tz1)
+    # N790: one-jar-deep shelves on the stair wall (15 deep, 22 apart, a thin rail on each), the two canvas bags on pegboard hooks by the door
+    Sl = L["slim"]; sz0, sz1 = Sl["z"]; sx = xe - Sl["d"]; lv = Sl["levels"]
+    o.item("kopt.larder.slim", "One-jar-deep shelves and bag hooks", "lower_store", src=Sl["src"], measure=False)
+    for zu in (sz0, (sz0 + sz1) / 2 - 0.9, sz1 - 1.8):
+        o.box("oak", sx, Y(0), zu, xe, Y(lv[-1] + 1.8), zu + 1.8)
+    for k, h in enumerate(lv):
+        o.box("oak", sx, Y(h), sz0, xe, Y(h + 1.8), sz1)
+        o.box("steel", sx, Y(h + 4.0), sz0 + 1.8, sx + 0.4, Y(h + 4.6), sz1 - 1.8)             # a thin rail, so a jar can't walk off
+        top, xc, z = Y(h + 1.8), xe - Sl["d"] / 2, sz0 + 6.0
+        if k == len(lv) - 1:                                                                 # the top: slim boxes for spares
+            while z + 24 < sz1:
+                o.box("storebox", sx + 1.5, top, z, xe - 1.5, top + 20, z + 24); z += 27
+            continue
+        while z < sz1 - 7:                                                                   # one row: jars, tins, bottles, nothing hidden
+            kind = (k + int(z / 11)) % 3
+            if kind == 0:
+                o.lathe("jar", xc, top, z + 3, [(0, 0), (4.2, 0), (4.4, 14.5), (3.6, 16), (0, 16)])
+                o.lathe("pine", xc, top + 16, z + 3, [(0, 0), (3.8, 0), (3.8, 2.2), (0, 2.2)])
+            elif kind == 1:
+                o.lathe("steel", xc, top, z + 3, [(0, 0), (3.7, 0), (3.7, 10.8), (0, 10.8)])
+                o.lathe("book%d" % ((k + int(z)) % 6), xc, top + 1.5, z + 3, [(3.72, 0), (3.78, 0), (3.78, 7.5), (3.72, 7.5)])
+            else:
+                o.lathe("glass_dark" if int(z) % 2 else "glass", xc, top, z + 3, [(0, 0), (3.0, 0), (3.0, 12), (1.1, 15.5), (1.0, 18), (0, 18)])
+            z += 11.0
+    Pg = Sl["peg"]; pz0, pz1 = Pg["z"]; bw, bh, bo = Sl["bag"]; hy = Sl["hook_y"]
+    o.box("pegboard", x0, Y(Pg["y"][0]), pz0, x0 + 1.2, Y(Pg["y"][1]), pz1)                        # a white pegboard on the wall by the door
+    for i, (zc, m) in enumerate(((pz0 + 3 + bw / 2, "pc_white"), (pz1 - 3 - bw / 2, "recycle"))):  # the white bag, the blue bag, each on two hooks
+        for dz in (-9, 9):
+            o.box("black", x0 + 1.2, Y(hy - 0.6), zc + dz - 0.4, x0 + 5.0, Y(hy + 0.6), zc + dz + 0.4)
+        o.box(m, x0 + 1.4, Y(hy - 6 - bh), zc - bw / 2, x0 + 1.4 + bo, Y(hy - 6), zc + bw / 2)          # the bag, part full
+        for dz in (-9, 9):
+            o.box(m, x0 + 3.4, Y(hy - 6), zc + dz - 1.2, x0 + 4.4, Y(hy + 0.6), zc + dz + 1.2)          # its handles up to the hooks
+    o.box("oak", x0 + 1.2, Y(150), pz0 + 2, x0 + 13, Y(151.8), pz1 - 2)                               # a pegboard shelf over them: tea towels, foil, bags
+    for j in range(3):
+        o.box("storebox", x0 + 2.0, Y(151.8), pz0 + 5 + j * 25, x0 + 12, Y(166), pz0 + 27 + j * 25)
+    # N791: a pantry with a coffee station: drawer-and-door base, oak worktop, the machine side-on and a kettle, glass wall cupboards, a bottle rack
+    Co = L["coffee"]; cz_0, cz_1 = Co["z"]; fx = xe - Co["d"]; bh_ = Co["base_h"]
+    o.item("kopt.larder.coffee", "A pantry with a coffee station", "lower_store", src=Co["src"], measure=False)
+    o.box("black", fx + 3, Y(0), cz_0, xe, Y(8), cz_1)                                               # the plinth
+    o.box("kunit", fx + 1.8, Y(8), cz_0, xe, Y(bh_), cz_1)                                           # the carcass
+    nb = 3; wb = (cz_1 - cz_0) / nb
+    for i in range(nb):
+        za, zb = cz_0 + i * wb + 0.3, cz_0 + (i + 1) * wb - 0.3; zm = (za + zb) / 2
+        o.box("kunit", fx, Y(8.3), za, fx + 1.8, Y(bh_ - 17), zb)                                    # a door
+        o.box("kunit", fx, Y(bh_ - 16.4), za, fx + 1.8, Y(bh_ - 0.3), zb)                            # a drawer over it
+        o.box("khandle", fx - 1.8, Y(bh_ - 9), zm - 7, fx, Y(bh_ - 7.4), zm + 7)
+        o.box("khandle", fx - 1.8, Y(bh_ - 30), zm - 7, fx, Y(bh_ - 28.4), zm + 7)
+    wt = bh_ + Co["top"]
+    o.box("oak", xe - 30, Y(bh_), cz_0, xe, Y(wt), cz_1)                                              # the oak worktop
+    mw, md, mh = Co["machine"]                                                                     # the capsule machine side-on, its cup tray to the front
+    o.box("black_app", xe - 4 - mw, Y(wt), cz_0 + 8, xe - 4, Y(wt + mh), cz_0 + 8 + md)
+    o.box("chrome", xe - 4 - mw - 0.4, Y(wt + 3), cz_0 + 8 + md - 9, xe - 4 + 0.4, Y(wt + 3.8), cz_0 + 8 + md - 1)
+    o.lathe("pot", xe - 4 - mw / 2, Y(wt + 3.8), cz_0 + 8 + md - 5, [(0, 0), (2.8, 0), (3.4, 7), (0, 7)])   # a cup on its tray
+    o.lathe("steel", xe - 15, Y(wt), cz_0 + 64, [(0, 0), (8, 0), (8.5, 4), (7.5, 20), (4, 23), (0, 23)])  # the kettle
+    o.box("black", xe - 15 - 1, Y(wt + 6), cz_0 + 72, xe - 15 + 1, Y(wt + 20), cz_0 + 75)                 # its handle
+    o.box("bin_white", xe - 1.2, Y(wt + 14), cz_0 + 50, xe, Y(wt + 22.6), cz_0 + 64)                     # a new double socket over the worktop
+    for z in (cz_0 + 88, cz_0 + 98):                                                                  # a jar of coffee, one of tea
+        o.lathe("jar", xe - 14, Y(wt), z, [(0, 0), (4.2, 0), (4.4, 14), (0, 14)])
+        o.lathe("oak", xe - 14, Y(wt + 14), z, [(0, 0), (4.4, 0), (4.4, 2), (0, 2)])
+    w0, w1 = Co["wall"]
+    o.box("steel", fx + 3, Y(w0 - 8.6), cz_0 + 40, fx + 3.6, Y(w0 - 8), cz_1 - 6)                     # the mug rail, mugs hung on it
+    for k in range(6):
+        zm = cz_0 + 46 + k * 11
+        o.box("steel", fx + 3, Y(w0 - 12), zm - 0.2, fx + 3.6, Y(w0 - 8.6), zm + 0.2)
+        o.lathe("book%d" % (k % 6) if k % 2 else "pot", fx + 3.3, Y(w0 - 22), zm, [(0, 0), (3.6, 0), (4.0, 9.5), (0, 9.5)])
+    o.box("kunit", fx + 1.8, Y(w0), cz_0, xe, Y(w1), cz_1)                                            # glass-fronted wall cupboards over it
+    o.box("led", fx + 3, Y(w0 - 0.6), cz_0 + 3, fx + 4.5, Y(w0), cz_1 - 3)                             # a warm strip under them
+    for i in range(nb):
+        za, zb = cz_0 + i * wb + 0.3, cz_0 + (i + 1) * wb - 0.3
+        o.box("kunit", fx, Y(w0 + 0.3), za, fx + 1.8, Y(w0 + 5), zb); o.box("kunit", fx, Y(w1 - 5), za, fx + 1.8, Y(w1 - 0.3), zb)
+        o.box("kunit", fx, Y(w0 + 5), za, fx + 1.8, Y(w1 - 5), za + 4.7); o.box("kunit", fx, Y(w0 + 5), zb - 4.7, fx + 1.8, Y(w1 - 5), zb)
+        o.box("glass", fx + 0.6, Y(w0 + 5), za + 4.7, fx + 1.2, Y(w1 - 5), zb - 4.7)                     # its glass, the jars seen through it
+        o.box("khandle", fx - 1.8, Y(w0 + 3), (zb if i < nb - 1 else za) - (5.5 if i < nb - 1 else -4.0), fx, Y(w0 + 16), (zb if i < nb - 1 else za) - (4.0 if i < nb - 1 else -5.5))
+        for z in range(int(za) + 7, int(zb) - 7, 9):
+            o.lathe("jar", xe - 12, Y(w0 + 1), z + 3, [(0, 0), (3.8, 0), (4.0, 15), (0, 15)])
+            o.lathe("glass", xe - 12, Y(w0 + 33), z + 3, [(0, 0), (3.8, 0), (4.0, 12), (0, 12)])
+        o.box("birch", fx + 1.8, Y(w0 + 31), za, xe, Y(w0 + 32.6), zb)                                 # a shelf inside
+    rz0, rz1 = Co["rack"]; rh = Co["rack_h"]                                                         # the bottle rack, bottles below, boxes above
+    o.box("oak", fx, Y(0), rz0, xe, Y(rh), rz0 + 1.8); o.box("oak", fx, Y(0), rz1 - 1.8, xe, Y(rh), rz1)
+    o.box("oak", fx, Y(rh - 1.8), rz0, xe, Y(rh), rz1)
+    for k in range(12):
+        h = 4.0 + k * 10.0
+        o.box("oak", fx, Y(h), rz0 + 1.8, xe, Y(h + 1.2), rz1 - 1.8)
+        if k < 11:
+            for j in range(3):
+                o.tube(("btl_green", "glass_dark", "btl_brown")[(k + j) % 3], "x", fx + 1, xe - 3, Y(h + 5.4), rz0 + 7 + j * 9, 3.6, 8)
+    for h in (130.0, 168.0):
+        o.box("oak", fx, Y(h), rz0 + 1.8, xe, Y(h + 1.8), rz1 - 1.8)
+        o.box("storebox", fx + 3, Y(h + 1.8), rz0 + 3, xe - 3, Y(h + 26), rz1 - 3)
+    # N810: a litter drawer in the void under the stairs (22_kitopts.js slot 196), in place of the stair wall's designs (it hides them): a
+    # birch front flush with the wall, the cat's way in at its back end (away from the door), a vent grille over it, the tray on
+    # full-extension runners (pull it out to scoop); the larder's shelves past it. survey_data.LITTER
+    Lt = D.LITTER; Ll = Lt["larder"]; tw, td, th = Lt["tray"]; hw_, hh_ = Lt["hole"]; lz0, lz1 = Ll["z"]
+    o.item("kopt.larder.litter", "A litter drawer under the stairs", "lower_store", src=Lt["src"], measure=False)
+    lh = soff(lz0) - U["clear"]                                      # under the slope at its low end
+    hz1 = lz1 - 6; hz0 = hz1 - hw_                                   # the way in
+    fa, fb = xe - 1.4, xe
+    o.box("birch", fa, Y(1.0), lz0 + 0.2, fb, Y(lh), hz0)            # the front, round the way in
+    o.box("birch", fa, Y(1.0), hz1, fb, Y(lh), lz1 - 0.2)
+    o.box("birch", fa, Y(4.0 + hh_), hz0, fb, Y(lh), hz1)
+    o.box("birch", fa, Y(1.0), hz0, fb, Y(4.0), hz1)
+    o.tube("birch", "x", fa, fb, (hz0 + hz1) / 2, Y(4.0 + hh_), hw_ / 2 - 0.1, 14)   # its round top
+    for zz in (hz0 - 1.2, hz1):                                      # an oak lining round the way in
+        o.box("oak", fa - 0.4, Y(4.0), zz, fb + 2.0, Y(4.0 + hh_), zz + 1.2)
+    o.box("black", fb + 2.0, Y(1.0), hz0, fb + 2.4, Y(4.0 + hh_ + hw_ / 2), hz1)        # the dark inside, seen through it
+    o.box("pnt_grey", fb + 4, Y(2.0), lz0 + 4, fb + 4 + tw, Y(2.0 + th), lz0 + 4 + td)   # the tray and its litter
+    o.box("pnt_beige", fb + 6, Y(2.0 + th - 6), lz0 + 6, fb + 2 + tw, Y(2.0 + th - 5), lz0 + 2 + td)
+    for k in range(5):                                               # the vent grille, a carbon filter behind it
+        o.box("steel", fa - 0.3, Y(lh - 14 + k * 2.2), lz0 + 8, fa, Y(lh - 13 + k * 2.2), lz0 + 40)
+    o.box("black", fa - 1.2, Y(lh - 20), lz0 + 46, fa, Y(lh - 17), lz0 + 60)            # the finger pull
+    o.box("gap", xe - 0.3, Y(0), lz0 - 0.4, xe, Y(1.0), lz1 + 0.4)
+    pantry(*Ll["shelves"], crates=False)
     # N663: the cat home, in place of the cleaning cupboard's contents (a choice, Designs card, slot 190), laid out as survey_data.CAT_HOME:
     # x from the far wall (X), z from the north wall (Zn). The north wall has the vent (x 258 to 284, a framed arch in this design)
     Ch = D.CAT_HOME; cxa, cz0, cz1 = cu["x0"] + 2.0, cu["z0"] + 2.0, cu["z1"]
@@ -2150,11 +2262,10 @@ def kitchen_stores(o):
         o.box(cush, xa, Y(y), za, xb, Y(y + 4.5), zb)
         for bx0, bz0, bx1, bz1 in ((xa, za, xb, za + 3.0), (xa, zb - 3.0, xb, zb), (xa, za, xa + 3.0, zb), (xb - 3.0, za, xb, zb)):
             o.box(rim, bx0, Y(y + 4.5), bz0, bx1, Y(y + 10.0), bz1)
-    def cat_heater(za, zb, ya, yb):                                                                     # a pet-safe wall panel (a low-watt thermostatic one, E) on the west wall, its cable boxed up into the ceiling
-        o.box("pc_white", cxa, Y(ya), za, cxa + 3.0, Y(yb), zb)
-        for k_ in range(7): o.box("black", cxa + 3.0, Y(ya + 6 + k_ * (yb - ya - 14) / 6.0), za + 3, cxa + 3.4, Y(ya + 7.5 + k_ * (yb - ya - 14) / 6.0), zb - 3)
-        o.box("steel", cxa + 3.0, Y(ya + 2), zb - 8, cxa + 4.2, Y(ya + 5), zb - 5)                         # the thermostat dial
-        o.box("pc_white", cxa, Y(yb), za + 2.0, cxa + 1.8, Y(CEIL), za + 3.8)                              # the cable's conduit, up out of reach
+    def cat_pad(xa, xb, y, za, zb):                                                                     # N823: the Pet Remedy heated pad (survey_data.CAT_HEAT) under a fleece on a shelf top, cut down to fit it; its cable down to the trunking
+        o.box("cloth5", X(xa), Y(y), za, X(xb), Y(y + 1.0), zb)
+        o.box("cloth4", X(xa) + 1.0, Y(y + 1.0), za + 1.0, X(xb) - 1.0, Y(y + 3.6), zb - 1.0)
+        o.box("cloth5", X(xa) - 1.2, Y(y - 30), zb - 1.0, X(xa) - 0.2, Y(y + 1.0), zb)
     def cat_light(x, z):                                                                                  # a soft warm pendant (a piece to look at; the room's lights stay as they are)
         o.lathe("pc_white", x, Y(CEIL - 1.5), z, [(0, 0), (5, 0), (5, 1.5), (0, 1.5)])
         o.tube("black", "y", Y(CEIL - 22), Y(CEIL - 1.5), x, z, 0.3, 4)
@@ -2189,7 +2300,7 @@ def kitchen_stores(o):
         o.lathe("cloth6" if xs_ < 260 else "brass", X(xs_), Y(ym_ - 5), cz1 - 10.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])
     o.tube("cloth2", "y", Y(CEIL - 30), Y(CEIL - 3), X(262.0), Zn(14.0), 0.2, 4)                       # a feather wand's cord hung from the ceiling,
     o.box("cloth1", X(262.0) - 1.5, Y(CEIL - 40), Zn(14.0) - 0.5, X(262.0) + 1.5, Y(CEIL - 30), Zn(14.0) + 0.5)   # its feathers
-    cat_heater(cz0 + 31.0, cz0 + 55.0, 48.0, 100.0); cat_light(X(246.0), Zn(18.0))                       # N681: a heater by the first step, a soft pendant over the lobby
+    cat_pad(196.0, 232.0, 38.0 + 4.4, cz1 - 25.0, cz1); cat_light(X(246.0), Zn(18.0))                       # N823: the heated pad on the first step, a soft pendant over the lobby
     bed_round(X(250.0), 80.4, cz1 - 14.0, 11.0, "cloth4", "cloth6")                                       # a second bed: a round one on step 2
     o.tube("rattan", "y", Y(100), Y(CEIL - 3), X(250.0), Zn(3.0), 1.3, 8); o.lathe("rattan", X(250.0), Y(96), Zn(3.0), [(0, 0), (3, 0), (4, 4), (3, 8), (0, 8)])   # a hanging sisal rope with a knot to bat and climb
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                              # a sisal mat just inside the way in (the lobby)
@@ -2209,14 +2320,34 @@ def kitchen_stores(o):
     o.box("cloth2", X(266.0), Y(194.4), cz1 - 22.0, X(286.0), Y(200.0), cz1 - 3.0)                           # a lookout bolster on the top ledge by the door
     o.box("led", X(228.0), Y(109.4), cz1 - 21.0, X(286.0), Y(110.0), cz1 - 20.0)                              # a warm strip under the low ledge (a finish, not a light)
     o.box("birch", X(194.0), Y(120), cz0 + 4.0, X(219.0), Y(122.4), cz0 + 26.0); o.box("cloth6", X(195.0), Y(122.4), cz0 + 5.0, X(218.0), Y(124.4), cz0 + 25.0)   # a west-wall ledge, clear of the way in
-    o.box("cloth0", X(238.0), Y(58.0), cz1 - 24.0, X(286.0), Y(62.0), cz1 - 1.0)                              # a hammock bed on a frame at 60 (slate blue), under the ledges
-    o.box("cloth0", X(238.0), Y(62.0), cz1 - 24.0, X(240.0), Y(70.0), cz1 - 1.0); o.box("cloth0", X(284.0), Y(62.0), cz1 - 24.0, X(286.0), Y(70.0), cz1 - 1.0)
-    o.box("pine", X(238.0), Y(52.0), cz1 - 22.0, X(239.8), Y(58.0), cz1 - 2.0); o.box("pine", X(284.2), Y(52.0), cz1 - 22.0, X(286.0), Y(58.0), cz1 - 2.0)
+    Ht, Fd = D.CAT_HEAT, D.CAT_FOOD                                                                            # N795: the warm shelf at 60 (was the hammock), the heat pad on it under a fleece
+    hx0_, hx1_ = X(Ht["shelf_x"][0]), X(Ht["shelf_x"][1]); hy_ = Ht["shelf_y"]; pw_, pd_ = Ht["pad"]
+    o.box("oak", hx0_, Y(hy_), cz1 - pd_ - 1, hx1_, Y(hy_ + 2.4), cz1)
+    o.box("pine", hx0_, Y(hy_ - 5), cz1 - pd_ + 2, hx0_ + 1.8, Y(hy_), cz1 - 2); o.box("pine", hx1_ - 1.8, Y(hy_ - 5), cz1 - pd_ + 2, hx1_, Y(hy_), cz1 - 2)
+    o.box("cloth5", hx0_ + 0.2, Y(hy_ + 2.4), cz1 - pd_ - 0.5, hx0_ + pw_ - 0.2, Y(hy_ + 3.4), cz1 - 0.5)          # the Pet Remedy pad, 42 x 38, grey
+    o.box("cloth4", hx0_ + 1.0, Y(hy_ + 3.4), cz1 - pd_ + 0.5, hx0_ + pw_ - 1.0, Y(hy_ + 6.0), cz1 - 1.5)           # a fleece over it (its maker's advice)
+    o.box("cloth5", hx0_ - 2.0, Y(hy_ - 2.0), cz1 - 1.6, hx0_ + 3.0, Y(hy_ + 3.4), cz1)                             # its cable down off the shelf to the trunking
+    mx0, mx1, mz0, mz1 = Fd["mat"]                                                                              # N794: the food on a mat, under the warm shelf
+    o.box("cloth5", X(mx0), Y(0), mz0, X(mx1), Y(0.4), mz1)
+    for k_, xb_ in enumerate((mx0 + 8, mx0 + 21)):                                                             # two steel bowls for wet food
+        o.lathe("steel", X(xb_), Y(0.4), mz0 + 7.5, [(0, 0), (Fd["wet"] / 2 - 1.5, 0), (Fd["wet"] / 2, 4), (Fd["wet"] / 2 - 0.8, 4), (Fd["wet"] / 2 - 2.2, 0.8), (0, 0.8)])
+        o.lathe("cloth6", X(xb_), Y(1.2), mz0 + 7.5, [(0, 0), (Fd["wet"] / 2 - 2.4, 0), (Fd["wet"] / 2 - 2.6, 1.4), (0, 2.2)])
+    o.lathe("sanitary", X(mx0 + 15), Y(0.4), mz1 - 8.5, [(0, 0), (Fd["dry"] / 2 - 2.5, 0), (Fd["dry"] / 2, 2.5), (Fd["dry"] / 2 - 0.6, 2.5), (Fd["dry"] / 2 - 3.0, 0.7), (0, 0.7)])   # the shallow china plate for dry food
+    for dx_, dz_ in ((-2, 0), (1, 1.5), (0, -2), (2.5, -0.5), (-1, 2.5)):
+        o.box("pine_dark", X(mx0 + 15) + dx_ - 0.6, Y(1.1), mz1 - 8.5 + dz_ - 0.6, X(mx0 + 15) + dx_ + 0.6, Y(2.1), mz1 - 8.5 + dz_ + 0.6)
+    o.lathe("steel", X(206.0), Y(0), cz0 + 12.0, [(0, 0), (Fd["water"] / 2 - 2, 0), (Fd["water"] / 2, 6), (Fd["water"] / 2 - 0.8, 6), (Fd["water"] / 2 - 2.6, 0.8), (0, 0.8)])   # the water bowl, apart from the food
+    o.lathe("glass", X(206.0), Y(0.8), cz0 + 12.0, [(0, 0), (Fd["water"] / 2 - 2.8, 0), (Fd["water"] / 2 - 1.2, 4.6), (0, 4.6)])
+    tz_c = cz0 + Ht["socket"]["z"]                                                                              # the cable's trunking: down the far wall from the socket, round the corner, along to the shelf
+    wx_ = cu["x0"]; sy_ = Ht["socket"]["y"]
+    o.box("pc_white", wx_, Y(hy_ + 3), tz_c + 2.4, wx_ + 1.6, Y(sy_ - 4.5), tz_c + 4.0)
+    o.box("pc_white", wx_, Y(hy_ + 3), tz_c + 2.4, wx_ + 1.6, Y(hy_ + 4.6), cz1)
+    o.box("pc_white", wx_, Y(hy_ + 3), cz1 - 1.6, hx0_, Y(hy_ + 4.6), cz1)
+    o.box("pc_white", wx_ + 1.4, Y(sy_ - 4), tz_c + 0.6, wx_ + 6.4, Y(sy_ + 3.5), tz_c + 6.6)                    # the pad's 12 V adaptor in the socket's right half
     o.box("rattan", X(266.0), Y(15), cz0, X(286.0), Y(100), cz0 + 1.4)                                       # a sisal board east of the way in
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                                  # a sisal mat just inside the way in (the lobby)
     o.lathe("pot", X(272.0), Y(114.4), cz1 - 12.0, [(0, 0), (6, 0), (7, 9), (0, 9)])                          # cat grass on the low ledge
     o.tube("steel", "y", Y(172), Y(189.6), X(275.0), cz1 - 12.0, 0.12, 4); o.lathe("cloth6", X(275.0), Y(166), cz1 - 12.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord under the top ledge
-    cat_heater(cz0 + 4.0, cz0 + 28.0, 40.0, 92.0); cat_light(X(236.0), Zn(12.0))                          # N681: a heater on the west wall, a soft pendant over the lobby
+    cat_light(X(236.0), Zn(12.0))                                                                          # N681: a soft pendant over the lobby (N795: the heat is the pad)
     bed_round(X(206.0), 124.4, cz0 + 15.0, 10.0, "cloth4", "cloth2")                                      # a second bed: a round one on the west ledge
     o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
     o.box("rattan", X(262.0), Y(0), cz0 + 28.0, X(280.0), Y(16.0), cz0 + 44.0)                            # a sisal cube to scratch and sit on
@@ -2239,17 +2370,63 @@ def kitchen_stores(o):
     o.box("rattan", X(266.0), Y(15), cz0, X(286.0), Y(100), cz0 + 1.4)                                       # a sisal board east of the way in
     o.box("rattan", X(194.0), Y(15), cz0, X(218.0), Y(100), cz0 + 1.4)                                       # and one west of it
     o.tube("steel", "y", Y(166), Y(150), X(236.0), cz1 - 27.0, 0.12, 4); o.lathe("cloth5", X(236.0), Y(145), cz1 - 27.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord
-    cat_heater(cz0 + 4.0, cz0 + 28.0, 30.0, 82.0); cat_light(X(236.0), cz0 + 20.0)                         # N681: a heater on the west wall, a soft pendant over the lobby
+    cat_pad(196.0, 220.0, 41.0, cz1 - 30.0, cz1); cat_light(X(236.0), cz0 + 20.0)                         # N823: the heated pad on the bench, a soft pendant over the lobby
     bed_round(X(238.0), 41.0, cz1 - 14.0, 11.0, "cloth2", "cloth6")                                       # a round bed on the bench's carpet top
     o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
-    # the way in (N664 hole, central on the wall and from the floor up, N670): framed, its top corners rounded to an arch (E), on the kitchen's face and in the wall
+    # N792: the way in (the N664 hole, central on the wall from the floor, N670) gets a real cat flap in every cat layout: a painted board fills
+    # the hole round the flap's cut-out (survey_data.CAT_FLAP, a PetSafe Staywell 4-way locking flap: an assumed size), the flap's white frame
+    # on each face, its tunnel through the wall, its clear flap and the lock dial; the trim round the hole on the kitchen's face as before
+    F = D.CAT_FLAP
+    o.item("kopt.cat.flap", "A 4-way locking cat flap in the vent", "kitchen_cupboard", src=F["src"], measure=False)
     hx0, hx1, hy0, hy1 = D.WALL_HOLES[0]["a"], D.WALL_HOLES[0]["b"], D.WALL_HOLES[0]["y"][0], D.WALL_HOLES[0]["y"][1]
-    r_ = (hx1 - hx0) / 2; ys = hy1 - r_; zw0, zw1 = cu["z0"] - T_IN / 2 - 0.5, cu["z0"] + T_IN / 2 + 0.5
-    for sx, a0_ in ((-1, hx0), (1, hx1)):                                                                   # the spandrels fill the hole's top corners
-        arc = [((hx0 + hx1) / 2 + sx * r_ * math.cos(t * math.pi / 12), ys + r_ * math.sin(t * math.pi / 12)) for t in range(1, 6)]
-        o.prism("woodwork", "z", zw0, zw1, [(a0_, ys), (a0_, hy1), ((hx0 + hx1) / 2, hy1)] + arc[::-1])
+    zw0, zw1 = cu["z0"] - T_IN / 2 - 0.5, cu["z0"] + T_IN / 2 + 0.5
+    fxc = (hx0 + hx1) / 2; cw, chh = F["cutout"]; cy0 = F["y"]; cy1 = cy0 + chh; cyc = (cy0 + cy1) / 2
+    for xa_, xb_, ya_, yb_ in ((hx0, fxc - cw / 2, hy0, hy1), (fxc + cw / 2, hx1, hy0, hy1), (fxc - cw / 2, fxc + cw / 2, hy0, cy0), (fxc - cw / 2, fxc + cw / 2, cy1, hy1)):
+        o.box("woodwork", xa_, Y(ya_), zw0 + 0.5, xb_, Y(yb_), zw1 - 0.5)                                    # the board round the cut-out
+    fw_, fh_ = F["frame"]; ow, oh = F["opening"]
+    for za_, zb_ in ((zw0 - 1.2, zw0 + 0.5), (zw1 - 0.5, zw1 + 1.2)):                                       # its frame, each face: a square round the opening
+        for xa_, xb_, ya_, yb_ in ((fxc - fw_ / 2, fxc - ow / 2, cyc - fh_ / 2, cyc + fh_ / 2), (fxc + ow / 2, fxc + fw_ / 2, cyc - fh_ / 2, cyc + fh_ / 2),
+                                   (fxc - ow / 2, fxc + ow / 2, cyc - fh_ / 2, cyc - oh / 2), (fxc - ow / 2, fxc + ow / 2, cyc + oh / 2, cyc + fh_ / 2)):
+            o.box("pc_white", xa_, Y(ya_), za_, xb_, Y(yb_), zb_)
+    for xa_, xb_, ya_, yb_ in ((fxc - cw / 2, fxc - ow / 2, cy0, cy1), (fxc + ow / 2, fxc + cw / 2, cy0, cy1), (fxc - ow / 2, fxc + ow / 2, cy0, cyc - oh / 2), (fxc - ow / 2, fxc + ow / 2, cyc + oh / 2, cy1)):
+        o.box("pc_white", xa_, Y(ya_), zw0 + 0.5, xb_, Y(yb_), zw1 - 0.5)                                    # its tunnel through the wall
+    o.box("glass", fxc - ow / 2 + 0.3, Y(cyc - oh / 2 + 0.3), (zw0 + zw1) / 2 - 0.2, fxc + ow / 2 - 0.3, Y(cyc + oh / 2), (zw0 + zw1) / 2 + 0.2)   # the clear flap
+    o.box("black", fxc - 2.5, Y(cyc + oh / 2 + 0.6), zw0 - 1.8, fxc + 2.5, Y(cyc + fh_ / 2 - 0.6), zw0 - 1.2)  # the 4-way lock's dial, on the kitchen face
     for xa_, xb_, ya_, yb_ in ((hx0 - 3, hx0, max(hy0 - 2, 0.0), hy1 + 3), (hx1, hx1 + 3, max(hy0 - 2, 0.0), hy1 + 3), (hx0 - 3, hx1 + 3, hy1, hy1 + 3)) + (((hx0 - 3, hx1 + 3, hy0 - 2, hy0),) if hy0 > 2 else ()):
-        o.box("woodwork", xa_, Y(ya_), zw0 - 0.8, xb_, Y(yb_), zw0)                                         # its trim, 3 wide, 0.8 proud
+        o.box("woodwork", xa_, Y(ya_), zw0 - 0.8, xb_, Y(yb_), zw0)                                         # the trim round the hole, 3 wide, 0.8 proud
+    # N793: the cupboard shared: a slatted oak screen with a gate (survey_data.CAT_SHARE) keeps the cleaning side by the door from the cats'
+    Cs = D.CAT_SHARE; scx = X(Cs["screen_x"])
+    o.item("kopt.cat.share", "Cats and cleaning, a screen between", "kitchen_cupboard", src=Cs["src"], measure=False)
+    zz = cz0
+    while zz < cz1 - 0.5:                                                                                   # the screen: oak slats 4 wide, 2 apart, floor to ceiling
+        o.box("oak", scx, Y(0), zz, scx + 1.8, Y(CEIL - 1), min(zz + 4.0, cz1)); zz += 6.0
+    o.box("oak", scx - 0.4, Y(0), cz0, scx + 2.2, Y(4), cz1); o.box("oak", scx - 0.4, Y(CEIL - 5), cz0, scx + 2.2, Y(CEIL - 1), cz1)   # its rails
+    o.box("oak", scx - 0.4, Y(96), cz0, scx + 2.2, Y(100), cz1)
+    for yh in (20.0, 160.0):                                                                                # the gate's hinges and its latch, on the cleaning side
+        o.box("black", scx + 1.8, Y(yh), cz1 - 8, scx + 2.4, Y(yh + 7), cz1 - 6)
+    o.box("brass", scx + 1.8, Y(110), cz0 + 6, scx + 3.2, Y(113), cz0 + 12)
+    ex = cu["x1"]                                                                                           # the cleaning side, by the door
+    o.box("pc_white", scx + 4, Y(0), cz0 + 3, scx + 20, Y(6), cz0 + 12); o.tube("steel", "y", Y(6), Y(108), scx + 12, cz0 + 9, 1.3, 8)   # the stick vacuum on its dock
+    o.box("black", scx + 8, Y(70), cz0 + 4, scx + 16, Y(92), cz0 + 13); o.box("pc_white", scx + 9, Y(100), cz0 + 0.5, scx + 15, Y(112), cz0 + 3)
+    for zc, head in ((cz0 + 22, "cloth4"), (cz0 + 30, "black")):                                            # the mop and the broom in their clips
+        o.tube("pine", "y", Y(6), Y(130), ex - 6, zc, 1.1, 8)
+        o.box(head, ex - 15, Y(0), zc - 3, ex - 1, Y(6), zc + 3)
+    o.box("black", ex - 8, Y(118), cz0 + 18, ex - 0.5, Y(120), cz0 + 34)
+    o.box("cloth1", scx + 2.4, Y(0), cz1 - 39, scx + 5.4, Y(122), cz1 - 1)                                  # the ironing board on end, against the screen
+    o.box("pc_white", scx + 6, Y(150), cz1 - 15, ex - 1, Y(190), cz1)                                       # a cabinet for the sprays, locked, out of the cats' way
+    o.box("kunit", scx + 6, Y(150.3), cz1 - 16.8, ex - 1, Y(189.7), cz1 - 15)
+    o.box("brass", ex - 6, Y(166), cz1 - 18, ex - 4.5, Y(172), cz1 - 16.8)
+    for i, (h, xa, xb, dp) in enumerate(Cs["shelves"]):                                                     # the cats' side: shelves 38 apart up the far wall to a lookout
+        o.box("birch", X(xa), Y(h), cz1 - dp, X(xb), Y(h + 2.4), cz1)
+        o.box(("cloth4", "cloth6", "cloth0", "cloth6")[i], X(xa) + 1, Y(h + 2.4), cz1 - dp + 1, X(xb) - 1, Y(h + 4.4), cz1 - 1)
+        o.box("pine", X(xa), Y(h - 4), cz1 - dp + 3, X(xa) + 1.8, Y(h), cz1 - 2); o.box("pine", X(xb) - 1.8, Y(h - 4), cz1 - dp + 3, X(xb), Y(h), cz1 - 2)
+    bed_round(X(210.0), 118.4, cz1 - 17.0, 12.0, "cloth4", "cloth6")                                       # a round bed on the third shelf
+    o.box("cloth2", X(226.0), Y(158.4), cz1 - 31.0, X(253.0), Y(163.0), cz1 - 3.0)                          # a bolster on the lookout
+    o.box("rattan", scx - 1.4, Y(15), cz0 + 30, scx, Y(100), cz0 + 54)                                      # a sisal board on the screen's cats' face
+    o.lathe("cloth2", X(208.0), Y(0), Zn(14.0), [(0, 0), (13, 0), (13, 8), (9, 17), (4, 20), (0, 20)])       # a dome bed in the far corner
+    o.lathe("pot", X(206.0), Y(42.4), cz1 - 12.0, [(0, 0), (6, 0), (7, 9), (0, 9)])                          # cat grass on the first shelf
+    o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                                  # a sisal mat inside the way in
+    cat_light(X(230.0), Zn(30.0))
     # N661 (the client, 28 Dec 2026: "better ways to incorporate the fridge freezer"): a gloss housing round the larder's fridge: a side
     # panel on its stair-wall side, a filler by the wall, a cupboard over it to 232, the doors in line with the fridge's (E, made to fit)
     o.item("kopt.fridge.housing", "A built-in housing round the larder fridge", "lower_store", src="client (28 Dec 2026) + E (made-to-fit panels, 18 mm)", measure=False)
@@ -2259,6 +2436,13 @@ def kitchen_stores(o):
     o.box("kunit", hx0, Y(182), hz0 - 1.8, hx1, Y(232), bz1)                                       # the cupboard over it
     o.box("kunit", hx0, Y(181.8), hz0 - 3.6, hx1, Y(231.8), hz0 - 1.8)                             # its door, flush with the panels' fronts
     o.box("khandle", (hx0 + hx1) / 2 - 5, Y(184), hz0 - 6.4, (hx0 + hx1) / 2 + 5, Y(185.6), hz0 - 3.6)
+    # N795: the cupboard's double socket on its far wall (from the door), 175 up; the fridge behind the wall plugs in through it
+    Sk = D.CAT_HEAT["socket"]; skz = cu["z0"] + Sk["z"]
+    o.item("cupboard.socket", "The cupboard's socket (the fridge's)", "kitchen_cupboard", src=D.CAT_HEAT["src"], measure=False)
+    o.box("pc_white", cu["x0"], Y(Sk["y"] - 4.3), skz - 7.3, cu["x0"] + 1.2, Y(Sk["y"] + 4.3), skz + 7.3)
+    for dz in (-3.6, 3.6):
+        o.box("black", cu["x0"] + 1.2, Y(Sk["y"] - 1.0), skz + dz - 1.6, cu["x0"] + 1.4, Y(Sk["y"] + 1.6), skz + dz + 1.6)
+    o.box("pc_white", cu["x0"] + 1.4, Y(Sk["y"] - 2.5), skz - 6.0, cu["x0"] + 4.4, Y(Sk["y"] + 2.0), skz - 1.4)   # the fridge's plug, its lead through the wall
     # ---- the cupboard: a cleaning cupboard
     o.item("cupboard.shelves", "The cleaning cupboard's shelves", "kitchen_cupboard", src=L["src"], data=("LARDER", "cupboard"), axis="z")
     C = L["cupboard"]; cx0, cz0, cz1 = cu["x0"], cu["z0"], cu["z1"]; cx1 = cx0 + C["d"]
@@ -2660,6 +2844,60 @@ def lowland_options(o):
     _shelf_x(o, xw, -1, y + sh["y"], za + 4, zb - 4, sh["d"], sh["t"])
     o.box("cloth6", xw - 12, y + g_["y"] - 40, za + 10, xw - 4, y + g_["y"] - 1, za + 30)           # a tote bag on a peg
     o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
+
+
+def litter_hall(o):
+    """N810: the hall's shoe bench as a litter bench (22_kitopts.js slot 148, it hides hall.bench), 48 deep, its height kept: the
+    tray's end away from the front door, the shoes' end by it. lid: white sides and an oak lid that lifts; drawer: an oak drawer front
+    that pulls out to scoop, the way in on the end. Both: a vent grille, a carbon filter, a wipe-clean lining (survey_data.LITTER)."""
+    Lt, y = D.LITTER, FLOOR_Y["ground"]; H = Lt["hall"]
+    bx0, bx1 = H["x"]; bz0, bz1 = H["z"]; h, zs = H["h"], H["split"]
+    tw, td, th = Lt["tray"]; hw_, hh_ = Lt["hole"]
+    def body(front):
+        o.box(front, bx0 + 1, y, bz0, bx1, y + 4, bz1)                                     # the plinth
+        for z_ in (bz0, zs - 1, bz1 - 2):                                                  # the sides and the middle
+            o.box(front, bx0 + 1, y + 4, z_, bx1, y + h - 3, z_ + 2)
+        o.box(front, bx0 + 1, y + 4, bz0 + 2, bx1, y + 6, zs - 1)                          # the tray end's floor
+        o.box("pnt_grey", bx0 + 5, y + 6, bz0 + 3, bx0 + 5 + td, y + 6 + th, bz0 + 3 + tw)  # the tray and its litter
+        o.box("pnt_beige", bx0 + 7, y + th, bz0 + 5, bx0 + 3 + td, y + th + 1, bz0 + 1 + tw)
+        o.box("skirting", bx0 + 1, y + 20, zs + 1, bx1, y + 22, bz1 - 2)                   # the shoes' end: a shelf, a basket
+        o.box("rattan", bx0 + 3, y + 22, zs + 3, bx1 - 3, y + 40, bz1 - 4)
+        for k, sm in enumerate(("shoe_white", "shoe_black")):
+            o.lathe(sm, (bx0 + bx1) / 2, y + 4, zs + 10 + k * 16, [(0, 0), (4.4, 0), (4.6, 1.2), (4.4, 3.4), (3.4, 5.6), (1.8, 6.6), (0, 6.8)], 2.3, 1.0)
+        o.rbar("check", "z", zs + 2, bz1 - 1, bx0 + 1, y + h, bx1 - 1, y + h + 5, 2.0)      # the cushion on the shoes' end
+        for k in range(4):                                                                 # the vent grille high on the back of the tray end
+            o.box("steel", bx0 + 0.7, y + h - 12 + k * 2.2, zs - 26, bx0 + 1.0, y + h - 11 + k * 2.2, zs - 6)
+    def hole_x(za):                                                                        # the way in on the front (x = bx0), from za along z
+        o.box("black", bx0 + 1.2, y + 4, za, bx0 + 1.6, y + 4 + hh_ + hw_ / 2, za + hw_)
+        for zz in (za - 1.2, za + hw_):
+            o.box("oak", bx0 + 0.4, y + 4, zz, bx0 + 2.4, y + 4 + hh_, zz + 1.2)
+    # lid: white, the front panel round the way in at the far end, an oak lid over the tray (its hinge strip at the wall), oak top on
+    o.item("kopt.hall.litter.lid", "A shoe bench with a litter end", "hall", src=Lt["src"], measure=False)
+    body("skirting")
+    za = bz0 + 6
+    o.box("skirting", bx0, y + 4, bz0 + 2, bx0 + 1.2, y + h - 3, za)
+    o.box("skirting", bx0, y + 4, za + hw_, bx0 + 1.2, y + h - 3, zs - 1)
+    o.box("skirting", bx0, y + 4 + hh_ + hw_ / 2, za, bx0 + 1.2, y + h - 3, za + hw_)
+    o.tube("skirting", "x", bx0, bx0 + 1.2, za + hw_ / 2, y + 4 + hh_, hw_ / 2 - 0.1, 14)
+    hole_x(za)
+    o.rbar("oak", "z", bz0, zs - 0.3, bx0, y + h - 3, bx1, y + h, 0.8)                     # the lid
+    o.rbar("oak", "z", zs + 0.3, bz1, bx0, y + h - 3, bx1, y + h, 0.8)                     # the fixed top over the shoes
+    o.box("black", bx1 - 4, y + h, bz0 + 6, bx1 - 1, y + h + 0.4, zs - 6)                  # its hinge
+    o.box("black", bx0 - 0.6, y + h - 6, bz0 + 30, bx0, y + h - 4, bz0 + 44)               # a finger lift
+    # drawer: an oak drawer front over the tray end, a long handle; the way in on the end facing the hall's corridor
+    o.item("kopt.hall.litter.drawer", "A shoe bench with a litter drawer", "hall", src=Lt["src"], measure=False)
+    body("skirting")
+    o.box("oak", bx0, y + 5, bz0 + 2.3, bx0 + 1.8, y + h - 3.3, zs - 1.3)                  # the drawer's front
+    o.box("black", bx0 - 2.4, y + h - 10, bz0 + 12, bx0, y + h - 8.6, zs - 12)             # its bar handle
+    xa = bx0 + 8; za_ = bz0
+    o.box("skirting", xa - 6, y + 4, za_ - 0.4, xa, y + h - 3, za_)                        # the end's skin round the way in
+    o.box("skirting", xa + hw_, y + 4, za_ - 0.4, bx1, y + h - 3, za_)
+    o.box("skirting", xa, y + 4 + hh_ + hw_ / 2, za_ - 0.4, xa + hw_, y + h - 3, za_)
+    o.tube("skirting", "z", za_ - 0.4, za_, xa + hw_ / 2, y + 4 + hh_, hw_ / 2 - 0.1, 14)
+    o.box("black", xa, y + 4, za_ + 1.2, xa + hw_, y + 4 + hh_ + hw_ / 2, za_ + 1.6)
+    for xx in (xa - 1.2, xa + hw_):
+        o.box("oak", xx, y + 4, za_ - 1.6, xx + 1.2, y + 4 + hh_, za_ + 2)
+    o.rbar("oak", "z", bz0, bz1, bx0, y + h - 3, bx1, y + h, 0.8)                         # one oak top
 
 
 def mouse(o, cx, cz, y):
@@ -5053,7 +5291,7 @@ def build():
         if floor == "lower":
             steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_door_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o), lambda: lowland_options(o)]
         if floor == "ground":
-            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
+            steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: litter_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
             steps += [lambda: secret(o)]
         if floor == "first":
