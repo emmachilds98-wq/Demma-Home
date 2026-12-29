@@ -1050,7 +1050,7 @@ def roof(o):
                                                (ZC_BACK, under_back(ZC_BACK) - 1.5), (bz, under_back(bz) - 1.5), (bz, yf)])   # inside only; N450: from the closed-off corner's face, the slot to it filled (Emma's picture)
         else:                                                      # the client: by the toilet the wall goes up from the tiled box
             B = D.BATH; hb = yf + B["box_h"]                         # straight; over the box's front it slopes first (v82: to the beam)
-            vz0 = vent_z()[0]; yb_ = yf + B["beam_y"]                 # N690: and on under the box to the slope's top (the roof's timbers showed there)
+            vz0 = vent_z()[0]; yb_ = yf + vent_y()                 # N690: and on under the box to the slope's top (the roof's timbers showed there)
             o.prism("paint", "x", xi, xi + 1, [(zi, hb), (zi, yf + CEIL), (vz0, yf + CEIL), (vz0, yb_), (DORMER_BACK, yb_), (B["box_z"], yf + B["slope_y0"]), (B["box_z"], hb)])   # 17 Dec: up to the full-height ceiling, to the vent's box
     # the client: "improve the roof top there": the flat roof falls 4 to the front (GRP on a deck), a slim white fascia with a grey
     # drip trim along its top, the white soffit under it, a gutter along the front into a downpipe onto the main roof, lead where the
@@ -3622,8 +3622,8 @@ def bathroom(o):
     o.box(T, xa_ - 0.4, y, zi, xa_ + 0.4, y + til["cheek"], B["box_z"] - 0.4)   # the box's side (v81: level with its top, as the photo)
     o.box(T, xa_ - 0.4, y, B["box_z"] - 0.4, xw, y + B["box_h"], B["box_z"] + 0.4)   # the box's front (v68: flat-topped)
     vz0, vz1 = vent_z(); bzt = B["box_z"] + 0.4                    # 18 Dec, the client: the empty wall by the sink tiled too: up the roof's slope, under the vent, to the ceiling
-    ys_ = B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"])
-    o.prism(T, "x", xw - 0.4, xw + 0.4, [(bzt, y), (bzt, y + B["slope_y0"]), (vz0, y + ys_), (vz0, y + B["beam_y"]), (vz1, y + B["beam_y"]), (vz1, y + CEIL), (-41.4, y + CEIL), (-41.4, y)])   # N601: to the ceiling, no strip; behind the vanity, on to the door wall's corner (27 Dec, N604: it stopped 43 short, a bare strip of wall)
+    ys_ = min(vent_y(), B["slope_y0"] + (B["beam_y"] - B["slope_y0"]) * (vz0 - B["box_z"]) / (DORMER_BACK - B["box_z"]))
+    o.prism(T, "x", xw - 0.4, xw + 0.4, [(bzt, y), (bzt, y + B["slope_y0"]), (vz0, y + ys_), (vz0, y + vent_y()), (vz1, y + vent_y()), (vz1, y + CEIL), (-41.4, y + CEIL), (-41.4, y)])   # N601: to the ceiling, no strip; behind the vanity, on to the door wall's corner (27 Dec, N604: it stopped 43 short, a bare strip of wall)
     o.item("bath.mirror", "Mirror", "bathroom", src="client's photo (27 Oct) + E", data=("BATH", "mirror"), axis="z")
     m = B["mirror"]; (m0, m1), (my0, my1) = m["z"], m["y"]              # the mirror over the basin, a thin wood frame, its light bar
     o.box("oak", xw - 2.6, y + my0, m0, xw - 0.4, y + my1, m1)
@@ -4872,7 +4872,7 @@ def vent_box(o):
     at the beam's height (BATH beam_y), its sides straight up to the ceiling, a rectangle, one run through both rooms (survey_data.VENT)."""
     V, yf = D.VENT, FLOOR_Y["first"]
     z0, z1 = vent_z()
-    yb_, yc = yf + D.BATH["beam_y"], yf + CEIL
+    yb_, yc = yf + vent_y(), yf + CEIL
     prof = [(z0, yc + 2), (z0, yb_), (z1, yb_), (z1, yc + 2)]   # 18 Dec, the client: rectangular, straight sides
     o.item("bath.vent", "The vent's boxing", "bathroom", kind="finish", src=V["src"], measure=False)
     bx0 = min(r["x0"] for r in rooms("first") if r["room"] == "bathroom")
@@ -4885,7 +4885,13 @@ def vent_box(o):
 
 def vent_z():
     """Where the vent's boxing runs (z0, z1): centred on the dormer's front edge, where the beam was."""
-    return DORMER_BACK - D.VENT["w"] / 2, DORMER_BACK + D.VENT["w"] / 2
+    c = DORMER_BACK + D.VENT["shift"]
+    return c - D.VENT["w"] / 2, c + D.VENT["w"] / 2
+
+
+def vent_y():
+    """The boxing's underside, up from the floor (29 Dec: lower than the beam by VENT drop; Measure edits it)."""
+    return D.BATH["beam_y"] - D.VENT["drop"]
 
 
 def ground_ceilings(o):

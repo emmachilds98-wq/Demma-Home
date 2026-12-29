@@ -25,6 +25,9 @@ def _master_front():
 ROWS = [
     # id, room, what, where, drawn, (how, path)
     ("bath_ceiling", "bathroom", "The ceiling over the toilet", "up from the floor", lambda: D.BATH["beam_y"], ("set", ("BATH", "beam_y"))),
+    ("bath_vent_shift", "bathroom", "The ceiling box: how far forward", "toward the door from the dormer's front edge (also bedroom 2's)", lambda: D.VENT["shift"], ("set", ("VENT", "shift"))),
+    ("bath_vent_drop", "bathroom", "The ceiling box: how far it hangs down", "below the ceiling over the toilet (also bedroom 2's)", lambda: D.VENT["drop"], ("set", ("VENT", "drop"))),
+    ("bath_vent_w", "bathroom", "The ceiling box: its width", "across, front to back (also bedroom 2's)", lambda: D.VENT["w"], ("set", ("VENT", "w"))),
     ("bath_slope", "bathroom", "Where the slope starts over the tiled box", "up from the floor", lambda: D.BATH["slope_y0"], ("set", ("BATH", "slope_y0"))),
     ("bath_vanity", "bathroom", "The vanity's width", "along its front", lambda: round(D.BATH["vanity"]["z"][1] - D.BATH["vanity"]["z"][0], 1), ("length", ("BATH", "vanity", "z"))),
     ("bath_cord", "bathroom", "The light's pull cord", "ceiling to the bob", lambda: D.PULL_CORDS[0]["drop"], ("set", ("PULL_CORDS", 0, "drop"))),

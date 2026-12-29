@@ -801,3 +801,13 @@ guessed, with a Measure row); `tools/perf_budget.json` is never raised.
 | N825 | **HD surfaces, the weakest first**: list the five worst-looking surfaces from standing height (her rooms: kitchen, WC, hall, landing, bedrooms), give each a better photo texture or normal detail within the photo budget (9.2 MB). Done: before and after pictures in project files, `sizes` check green | `house/textures/`, `03_materials.js`, `20_1_house_materials.js` | after N824 | Open |
 | N826 | **Every row above looked at once** from standing height, PC and phone, before shipping each (one look, not a round) | project files | each row | Open |
 
+
+## 105. Upstairs bathroom: fittings, curtain, lights, the ceiling box (29 Dec 2026)
+Emma (29 Dec): glitching graphic on the skirting by the sink; taps centre back on the bath, plug in the middle; stainless steel look on the sink's and bath's plug holes and overflows (bodies stay white till she says); a flexible PVC/metal shower rail on the ceiling with a white curtain that opens and closes like the others; the ceiling light must not hit them, several bathroom light choices; the ceiling box through the bathroom into bedroom 2 "too far back and not large enough, drops slightly more, width fine", and "more editable". Furniture freeze lifted for these (her ask). Options off by default, lights in the Lights menu, one warm steady look.
+| Row | What | Files | State |
+|---|---|---|---|
+| N830 | **Ceiling box moved and editable**: 10 further toward the door and 5 lower (E), width as is; three Measure rows (forward, drop, width) move the bathroom's and bedroom 2's parts together | `survey_data.py` (VENT), `model.py` (`vent_z`, `vent_y`), `measure.py` | Built |
+| N831 | **Skirting glitch by the sink**: find the faces fighting, fix, check the same fault elsewhere in the room | `model.py` | Open |
+| N832 | **Bath taps centre back, plug in the middle**; steel overflow and plug holes on bath and sink | `model.py` | Open |
+| N833 | **Flexible ceiling rail and white curtain that opens and closes** like the house's other curtains | `model.py`, `20_go.js` | Open |
+| N834 | **Bathroom light choices** clear of the rail and curtain, in the Lights menu | `model.py`, `11_lights.js` | Open |
