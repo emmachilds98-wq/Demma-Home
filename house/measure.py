@@ -61,6 +61,14 @@ ROWS = [
     ("living_door", "living", "The living room door's width", "inside the frame", lambda: (lambda g: g.DOOR_X[1] - g.DOOR_X[0])(__import__("model").Gm), None),   # fitted between the breast and the wider stairs
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
+    ("porch_meter_across", "porch", "The meter cupboard: how far it comes out across the porch", "porch wall to garage wall, outside", lambda: D.PORCH_SET["meter_across"], ("set", ("PORCH_SET", "meter_across"))),   # N830, E: her 'slimmer, 40cm max'
+    ("porch_bin_across", "porch", "The bin cupboard: how far it comes out across the porch", "porch wall to party wall, outside", lambda: D.PORCH_SET["bin_across"], ("set", ("PORCH_SET", "bin_across"))),   # N830, E: her 'at least 60cm'
+    ("porch_meter_len", "porch", "The meter cupboard: front to back of the house", "outside, 72.6 at most (the hall's wall)", lambda: D.PORCH_SET["meter_len"], ("set", ("PORCH_SET", "meter_len"))),   # N830, E
+    ("porch_bin_len", "porch", "The bin cupboard: front to back of the house", "outside, 72.6 at most (the hall's wall)", lambda: D.PORCH_SET["bin_len"], ("set", ("PORCH_SET", "bin_len"))),   # N830, E
+    ("porch_meter_door", "porch", "The meter cupboard's door width", "inside the frame", lambda: D.PORCH_SET["meter_door"], ("set", ("PORCH_SET", "meter_door"))),   # N830, E
+    ("porch_bin_door", "porch", "The bin cupboard's door width", "inside the frame", lambda: D.PORCH_SET["bin_door"], ("set", ("PORCH_SET", "bin_door"))),   # N830, E
+    ("porch_door_w", "porch", "The front door's leaf width", "inside the frame, a hand narrower than the porch", lambda: D.PORCH_SET["door_w"], ("set", ("PORCH_SET", "door_w"))),   # N830, E
+    ("porch_door_off", "porch", "The front door from the porch's middle", "+ towards the bin cupboard, - towards the meters", lambda: D.PORCH_SET["door_off"], ("set", ("PORCH_SET", "door_off"))),   # N830, E: centred
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
     ("garage_ldesk", "garage", "The L desk's long run", "along the wall", lambda: D.GARAGE["desk"]["len"], ("set", ("GARAGE", "desk", "len"))),
     ("garage_ldesk_d", "garage", "The L desk's depth", "front to back", lambda: D.GARAGE["desk"]["d"], ("set", ("GARAGE", "desk", "d"))),
