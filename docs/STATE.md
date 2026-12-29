@@ -180,7 +180,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - As it is (the view's row): the house without Look's colours and Edit's changes; tap again for your plan (V3.90).
 
 **The living room (the media wall project):**
-- The sofa bed (Lovesofas Amelia, Blade Green; an option, no buy rows) is the room's sofa; Room → The sofa swaps yours back,
+- The grey corner sofa bed (BTM, `SOFABED2`) is the room's sofa since N890 (29 Dec, her link), with Card Room Green walls and her Film lighting (`00_setup.js` `MINE29`); the green sofa bed (Lovesofas Amelia, an option, no buy rows) and your own are a swap away,
   upholstered the same way (V3.86). Its card says if its biggest box goes in the doors (`fit.sofabed_fit_line`, Measure's rows; V4.17).
 - N440: a third sofa to try, Room → The sofa → Grey corner: the BTM 6603G (261 × 203 × 88, `geometry.SOFABED2`, `fit` "btm"), its loose
   ottoman, the tray and reading light on its arm; Pull the bed out slides its 55 × 114.5 out beside the side seats (2.5 clear of the coffee table).
