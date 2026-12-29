@@ -1,5 +1,5 @@
 {
- "from": "the client, in the app (27 Dec 2026; her V6.100 Share link, 29 Dec)",
+ "from": "the client, in the app (27 Dec 2026; her V6.100 Share link, 29 Dec; her V7.14 link, 29 Dec 13:57)",
  "rooms": {
   "hall": {
    "0": "#e3ded0",
@@ -50,7 +50,8 @@
    "3": "#e8e08d",
    "5": "carpet_grey",
    "6": "3000",
-   "107": "dh57"
+   "107": "dh57",
+   "8": "wolston"
   },
   "bed2": {
    "0": "#899081",
@@ -60,7 +61,8 @@
    "5": "carpet_grey",
    "6": "2700",
    "29": "#d6cdbf",
-   "120": "door"
+   "120": "door",
+   "123": "cup"
   },
   "kitchen": {
    "0": "#efe9df",
@@ -92,7 +94,8 @@
    "5": "porcelain",
    "6": "3000",
    "160": "shelves",
-   "161": "shelf"
+   "161": "shelf",
+   "162": "arch"
   },
   "living": {
    "0": "#899081",
