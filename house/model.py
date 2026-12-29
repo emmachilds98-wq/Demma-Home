@@ -1641,12 +1641,15 @@ def kitchen(o):
     o.tube("fitting", "z", B["z"][0], fz + fr, xf + 13.4, Y(fyc), fr, 16)
     o.tube("fitting", "z", B["z"][0], B["z"][0] + 1.2, xf + 13.4, Y(fyc), fr + 2.2, 16)
     # the copper pipe up the wall on its left to the ceiling, the fused spur by the ceiling
-    o.tube("copper", "y", Y(ya + 20), Y(CEIL), xw - 3, zb + 4, 1.1, 8)
+    o.tube("copper", "y", Y(ya - 5), Y(CEIL), xw - 3, zb + 4, 1.1, 8)   # the gas, from the ceiling (her photo, 29 Dec), turning in under it
+    o.tube("copper", "z", zb - 8, zb + 4, xw - 3, Y(ya - 5), 1.1, 8)
+    o.tube("brass", "z", zb - 14, zb - 8, xw - 3, Y(ya - 5), 1.5, 8)                                  # its gas valve, the yellow lever
+    o.box("primrose", xw - 9, Y(ya - 6), zb - 12, xw - 4.5, Y(ya - 4), zb - 10)
     o.box("bin_white", xw - 4, Y(CEIL - 22), zb + 6, xw, Y(CEIL - 13), zb + 14)
     # under it, the valves and pipes down to the bar (the photo: copper and brass)
     for k_, dz in enumerate((-15, -7, 1, 9, 15)):
         zc = zm + dz
-        o.tube("copper", "y", Y(0), Y(ya), xw - 6, zc, 1.1, 8)          # down the wall behind the bar to the floor
+        o.tube("copper", "y", Y(B["h"]), Y(ya), xw - 6, zc, 1.1, 8)     # down the wall to the bar's top, no further (the client, 29 Dec)
         o.tube("brass", "y", Y(ya - 14 - 4 * (k_ % 2)), Y(ya - 9 - 4 * (k_ % 2)), xw - 6, zc, 1.8, 8)
         o.box("handle_black", xw - 9.5, Y(ya - 12.5 - 4 * (k_ % 2)), zc - 0.6, xw - 7.5, Y(ya - 10.5 - 4 * (k_ % 2)), zc + 0.6)
     o.item("kitchen.radiator", "The kitchen radiator", "kitchen", kind="radiator", src="client's photo (30 Oct) + E", data=("KITCHEN", "radiator"), axis="z")
@@ -1732,20 +1735,22 @@ def kitchen_cooking(o, K, Y, TOP, DEEP, unit, front):
     for i in range(4):                                               # its knobs along the front
         kz = hz0 + 9 + i * (hw - 18) / 3
         o.lathe("black", hx0 + hd - 3.5, Y(TOP + 0.6), kz, [(0, 0), (1.9, 0), (1.9, 2.2), (0, 2.4)])
-    # N790: the gas to it, from the boiler's supply (survey_data.KITCHEN_OPTS gas): low along the back wall, behind the units, to the gap
+    # N790: the gas to it, new, drawn yellow so it reads apart from the boiler's pipes: from its supply over the back door, behind the units, to the gap
     G = D.KITCHEN_OPTS["gas"]; (tx, tz), gy, gw, gb, gr = G["tee"], Y(G["y"]), G["wall"], G["back"], G["r"]
     o.item("kopt.cook.gas.run", "The gas pipe from the boiler", "kitchen", kind="fitting", src=D.KITCHEN_OPTS["src"], measure=False)
     ty, hy, dx = Y(G["tee_y"]), Y(G["high"]), G["drop"]
     o.tube("brass", "y", ty - 1.5, ty + 1.5, tx, tz, 1.4, 8)                                     # the tee on the boiler's pipe,
-    o.tube("copper", "z", gb, tz, tx, ty, gr, 8)                                                 # back to the corner,
-    o.tube("copper", "y", ty, hy, tx, gb, gr, 8)                                                 # up over the back door's head,
-    o.tube("copper", "x", dx, tx, gb, hy, gr, 8)                                                 # across,
-    o.tube("copper", "y", gy, hy, dx, gb, gr, 8)                                                 # down beside the window,
-    o.tube("copper", "x", gw, dx, gb, gy, gr, 8)                                                 # low behind the units,
-    o.tube("copper", "z", gb, G["riser"], gw, gy, gr, 8)                                         # along the east wall to the gap
+    ux = G["up"]
+    o.tube("primrose", "z", gb, tz, tx, ty, gr, 8)                                                 # back to the wall under any cover,
+    o.tube("primrose", "x", ux, tx, gb, ty, gr, 8)                                                 # out past the cover's front,
+    o.tube("primrose", "y", ty, hy, ux, gb, gr, 8)                                                 # up over the back door's head,
+    o.tube("primrose", "x", dx, ux, gb, hy, gr, 8)                                                 # across,
+    o.tube("primrose", "y", gy, hy, dx, gb, gr, 8)                                                 # down beside the window,
+    o.tube("primrose", "x", gw, dx, gb, gy, gr, 8)                                                 # low behind the units,
+    o.tube("primrose", "z", gb, G["riser"], gw, gy, gr, 8)                                         # along the east wall to the gap
     for top, iid, name in ((G["tap"], "kopt.cook.gas.cooker", "The cooker's bayonet tap"), (G["valve"], "kopt.cook.gas.hob", "The hob's valve under the worktop")):
         o.item(iid, name, "kitchen", kind="fitting", src=D.KITCHEN_OPTS["src"], measure=False)
-        o.tube("copper", "y", gy, Y(top), gw, G["riser"], gr, 8)
+        o.tube("primrose", "y", gy, Y(top), gw, G["riser"], gr, 8)
         o.box("brass", 0.6, Y(top - 2), G["riser"] - 2, gw + 2.5, Y(top + 2), G["riser"] + 2)   # the tap or valve, its yellow lever
         o.box("primrose", gw + 2.5, Y(top - 0.6), G["riser"] - 1, gw + 7, Y(top + 0.6), G["riser"] + 1)
     I = O["ind"]
@@ -1850,15 +1855,6 @@ def kitchen_options(o):
     for y_a, y_b in ((yb0 - T, yb0 + 5), (Y(CEIL - 6), Y(CEIL - 0.3))):
         o.box("oak", xf - T, y_a, za + 0.3, xf, y_b, z1 - 0.3)
     # N792: the bar's wall left clear (the radiator on show): a counter on the back wall with her stools, a bench nook, a drop-leaf table
-    f_ = Q["fold"]; (fz0, fz1), fd, fh, ft = f_["z"], f_["d"], f_["h"], f_["t"]
-    o.item("kopt.bar.fold", "A fold-down oak counter", "kitchen", src=src, data=("KITCHEN_OPTS", "fold"), axis="z", measure=False)
-    o.box("oak", xw - 4, Y(fh - ft - 4), fz0, xw, Y(fh - ft), fz1)                               # the batten it hinges on
-    o.box("oak", xw - fd, Y(fh - ft), fz0, xw, Y(fh), fz1)                                        # the leaf, up
-    for bz in f_["brackets"]:                                                                     # its folding brackets, black
-        o.prism("black", "z", bz - 1, bz + 1, [(xw, Y(fh - 30)), (xw, Y(fh - ft)), (xw - fd + 5, Y(fh - ft)), (xw - 1.5, Y(fh - 30))])
-    for n_, (cx_, cz_) in enumerate(f_["stools"]):
-        o.item("kopt.bar.fold.stool" + ("" if not n_ else str(n_ + 1)), "Stool %d at the counter" % (n_ + 1), "kitchen", src=src, measure=False, axis="z")
-        bar_stool(o, cx_, cz_, Y(0), "+x")
     sh_ = Q["short"]
     o.item("kopt.bar.short", "The bar, shorter", "kitchen", src=src, data=("KITCHEN_OPTS", "short"), axis="z", measure=False)
     o.box("worktop", B["x"][0], Y(B["h"] - 3.8), za, xw, Y(B["h"]), sh_["z1"])

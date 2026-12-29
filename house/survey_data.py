@@ -209,19 +209,20 @@ KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -
                               shelves=dict(z=(-237.0, -180.0), d=25.0, levels=(118.0, 150.0))),
                     cover=dict(side=0.5, below=15.0, front=2.0, t=1.8, slat=(3.6, 1.4)),
                     # the client (28 Dec 2026: "you can remove the breakfast bar to try new designs ... the two chairs should remain if
-                    # possible"): two more, both in the bar's own space (the back door, x 228 to 304, and its swing stay clear; nothing past
-                    # z -138, her door's side). fold: an oak counter 120 × 35 at 92 on folding brackets, down flat over the radiator when
-                    # not used, her two stools; short: the bar cut to end at -184 (over the radiator) and the 35 wide tall unit by the door
-                    fold=dict(z=(-300.0, -180.0), d=35.0, h=92.0, t=3.0, brackets=(-290.0, -190.0), stools=((302.0, -268.0), (302.0, -212.0))),
+                    # possible"): one more in the bar's own space (the back door, x 228 to 304, and its swing stay clear; nothing past
+                    # z -138, her door's side; the radiator kept clear): short, the bar cut to end at -184 (over
+                    # the radiator) and the 35 wide tall unit by the door
                     short=dict(z1=-184.0, stools=((276.0, -280.0), (276.0, -222.0))),
                     # N791: two more covers, the same service gaps: gloss doors to match the wall cupboards; an oak frame, a cane front
-                    # gas (N790): a gas pipe for a gas cooker or hob, teed off the boiler's own supply under it (its middle pipe, x 358.8,
-                    # at 125), 15 mm copper clipped to the back wall: up to 214 over the back door (its head 205), across, down beside
+                    # gas (N790): a gas pipe for a gas cooker or hob, teed off the boiler's gas pipe where it comes down from the ceiling
+                    # beside it (her photo, 29 Dec: x 361.8, z -252, at 140), down to 118 under any boiler cover's base, 15 mm copper clipped to the back wall, out past the cover's front (x 330: never inside
+                    # a closed cover), up to 214 over the back door (its head 205), across, down beside
                     # the window behind the washer's end (x 222), low (6 up) behind the units' plinths, round the corner and along the east
                     # wall to the cooker's gap, up to a bayonet tap at 30 (a cooker) or an isolation valve under the worktop (a hob).
                     # Not in the ceiling's pipe box: a gas pipe in a closed box needs it vented (GSIUR reg. 19(6)); about 8.5 m (E)
-                    gas=dict(tee=(358.8, -277.0), tee_y=125.0, high=214.0, drop=222.0, y=6.0, wall=2.5, back=-306.5, riser=-179.0, tap=30.0, valve=78.0, r=0.8),
-                    src="client (16 Dec 2026: replacements and covers wanted; 28 Dec: more, a gas hob) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents) + DESIGN.md + "
+                    gas=dict(tee=(361.8, -252.0), tee_at=140.0, tee_y=118.0, up=330.0, high=214.0, drop=222.0, y=6.0, wall=2.5, back=-306.5, riser=-179.0, tap=30.0, valve=78.0, r=0.8),
+                    src="client (16 Dec 2026: replacements and covers wanted; 28 Dec: more, a gas hob) + Alpha E-Tec Plus manual (2.3 clearances, 4.2 vents; her badge, 29 Dec: 28NX, whose Sep 2023 manual, 5.2, asks 5 each side, 150 below, "
+                        "240 above with a horizontal flue, 450 in front, and 4.2 no vents) + DESIGN.md + "
                         "GSIUR 1998 reg. 19(6) (a gas pipe in a void, vented) + BS 6172 (a hob: rigid pipe, a valve under it) + E")
 # N395 (the client, 16 Dec 2026: "oven should have an option of current setup and improved gas hob and oven combo. i have a mid oven for
 # inbetween a tall cabinet so its raised in the air too"; "you can adjust fridge location maybe to the larder"): options, drawn off. The

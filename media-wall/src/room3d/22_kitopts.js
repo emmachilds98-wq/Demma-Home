@@ -12,9 +12,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
       "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
     ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
-    // N792: in the bar's own space, the back door and its swing clear
-    ["fold", "Fold-down counter", "Oak 120 × 35 at 92 on folding brackets, down flat over the radiator when not used; your two stools (E)", "#a87a48",
-      [120, 230], ["kopt.bar.fold", "kopt.bar.fold.stool", "kopt.bar.fold.stool2"]],
+    // N792: in the bar's own space, the back door and its swing clear, the radiator kept clear
     ["short", "Shorter bar, tall unit", "The bar ends over the radiator, your stools at it; a gloss 35 × 60 × 212 larder unit by the door (E)", "#7f8d72",
       [300, 500], ["kopt.bar.short", "kopt.bar.short.stool", "kopt.bar.short.stool2", "kopt.bar.tall"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
