@@ -749,6 +749,15 @@ For the next team. Same rules as section 99: options only on each room's Designs
 | N745 | Living room | **Window seat with storage** under the living window, only as an option beside the finished media wall: games, throws, toys | window x 73 to 308 (235 wide), sill 88, back wall; seat 150 to 230 wide × 35 deep × 45 high (E: the sofa and the radiator decide the width) | same | Not built (28 Dec): the sofa and the radiator stand under the window. A later option: the seat as a swap for the sofa |
 | N746 | Every room above | **Seen from standing height** at PC and phone size, before and after pictures in the project files; counts in `STATE.md` | project files | N740 to N745 | Open: hers to look at standing in each room (CI draws them; no screenshot round, CLAUDE.md) |
 
+## 100. The view steady as you walk in (28 Dec 2026)
+Emma (28 Dec): "keep improving so my view doesn't change as I walk in rooms. It should be realistic therefore lamps and shadows shouldn't just ping to different shades".
+
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N780 | **No light pings as you walk.** A phone (and a PC in Fast) holds eight house lights (Fast four), the nearest rooms'; at a doorway a slot was handed to another room's light and went dark here and lit there on the same frame (a phone walk hall, living room, landing, kitchen: 41 lit lights jumped, 39 in view). Now a slot fades out where it was, moves while dark (the shadow light's shadows drawn again there) and fades in, 0.45 s each way; a light kept keeps its slot; a warm-up's visit off screen leaves the fades alone | `09_house_views.js` (`fadeSet`, `fadeTick`, `poolPick`), `14_views_walk.js`, `17_render_loop.js`, `18_caption_hd.js` | | Done |
+| N781 | **The weakest surfaces and shading, better** within the speed budget | | N780 | Open |
+
+
 ## 101. The Designs menu, then every menu: one structure, one look (29 Dec 2026)
 Emma (29 Dec): "It's a bit hard to look through it without knowing where it is. It seems a bit mixed up with no overall structure"; "ensure it's easier to use and there's uniform design and there's nothing missing that I have to find in other menus"; "do that for other menus in our review and anything else you can think of". Designs first, then the other menus one PR each.
 | Row | What | Files | Needs | State |
