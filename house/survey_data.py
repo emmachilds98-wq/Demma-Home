@@ -798,10 +798,32 @@ OFFICE_OPTS = dict(low=dict(x=264.0, d=20.0, h=60.0, z=((314.0, 343.0), (429.0, 
 BATH_OPTS = dict(rad=dict(x=(384.0, 430.0), rail=160.0, shelf=185.0, d=20.0, t=2.5, cab=dict(y=(160.0, 210.0), d=20.0)),
                  mcab=dict(z=(-157.5, -99.5), y=(108.0, 162.0), d=14.0),
                  bath=dict(z=(-230.0, -170.0), ys=(130.0, 155.0), d=12.0, caddy=dict(z=(-202.0, -180.0), t=1.6)),
-                 src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
+                 # N771 (28 Dec, the client: "without changing the bathroom toilet and sink improve options of design in there too"): the mirror
+               # over the tiles three ways (the cabinet a hand toward the window, clear of the light's cord at x 384, z -150); over the door
+               # (its caps to about 207, the cord kept clear: from x 390); half panelling on the side wall (the pipe box to the door's corner,
+               # under the slim cabinet's 150); two prints by the basin over the shelf's 126
+               mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0), round=45.0, cab=dict(z=(-192.0, -154.0), y=(132.0, 182.0), d=12.0), arch=dict(w=36.0, y=(128.0, 188.0))),
+               door=dict(x=(390.0, 465.0), y=213.0, t=3.0, d=18.0, cup=dict(y=(209.0, 233.0), d=25.0)),
+               panel=dict(z=(-286.0, -136.0), h=110.0, t=1.2, board=9.5, cap=3.0),
+               prints=dict(z=((-262.0, -232.0), (-226.0, -196.0)), y=(132.0, 172.0)),
+               src="client (18 Dec 2026: storage and display fitted to every room; 28 Dec: more designs, the toilet and basin kept) + E (made to fit, standard sizes)")
 WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0, 180.0), sd=12.0),
                rad=dict(z=(-255.0, -200.0), y=110.0, d=12.0, t=2.0, basket=dict(y=(90.0, 108.0), d=20.0, z=(-248.0, -208.0))),
-               src="client (18 Dec 2026: storage and display fitted to every room) + E (made to fit, standard sizes)")
+               # N771 (28 Dec, the client: "without changing the bathroom toilet and sink improve options of design in there too"): the mirror
+               # over the tiles three ways (the cabinet a hand toward the window, clear of the light's cord at x 384, z -150); over the door
+               # (its caps to about 207, the cord kept clear: from x 390); half panelling on the side wall (the pipe box to the door's corner,
+               # under the slim cabinet's 150); two prints by the basin over the shelf's 126
+               mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0), round=45.0, cab=dict(z=(-192.0, -154.0), y=(132.0, 182.0), d=12.0), arch=dict(w=36.0, y=(128.0, 188.0))),
+               door=dict(x=(390.0, 465.0), y=213.0, t=3.0, d=18.0, cup=dict(y=(209.0, 233.0), d=25.0)),
+               panel=dict(z=(-286.0, -136.0), h=110.0, t=1.2, board=9.5, cap=3.0),
+               prints=dict(z=((-262.0, -232.0), (-226.0, -196.0)), y=(132.0, 172.0)),
+               src="client (18 Dec 2026: storage and display fitted to every room; 28 Dec: more designs, the toilet and basin kept) + E (made to fit, standard sizes)")
+# N772 (28 Dec, the client: "plus any further options elsewhere"): the lower landing (outside the WC, the kitchen door opposite) had no
+# designs. Its side wall (x 467) from the WC door's frame to the stairs' switch (z -126 to -56): a tall mirror, two picture ledges, or a
+# Shaker peg rail with a shelf, all slim (the passage is 92 wide: 77 left past the rail's shelf)
+LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
+                    pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
+                    src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
 # N470 (the client, 17 Dec 2026: "at the top of the stairs on the top floor id like a long mirror on the right side that is affordable and
 # large enough to view a whole outfit in, then design what else can go here and on the long wall up the stairs and above the stair well
 # hole in the empty wall next to the bathroom"): options only. The mirror on the party wall at the top (the right coming up), between the

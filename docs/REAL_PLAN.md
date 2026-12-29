@@ -767,7 +767,15 @@ Emma (29 Dec): "It's a bit hard to look through it without knowing where it is. 
 | N802 | **Nothing left in other menus.** The designs that live elsewhere (the kitchen's units and splashback, the bathroom's taps and tiles, bedding, curtains, the lights' fittings, the hall's light options) linked from the room's Designs under "Also in this room", one setting in one place | `25_dock.js` | N801 | Open |
 | N803 | **The other menus, the same way** (Walls, Floor, Lights, Changes, Taken out, the living room's panels): the same rows, the same "Plan"/"Changed" mark, one tap back; a row each menu as found | `16_cards.js`, `23_finish.js` | N801 | Open: rows to add per menu |
 
-## 102. A space-saving kitchen door (28 Dec 2026)
+## 102. The downstairs WC's mat and designs, and options where rooms have the fewest (28 Dec 2026)
+Emma (28 Dec): "Make the downstairs bathroom mat fit round the toilet better. Without changing the bathroom toilet and sink improve options of design in there too. Plus any further options elsewhere." Options only, the plan stays the default.
+| Row | What | Files | Needs | State |
+|---|---|---|---|---|
+| N770 | **The WC mat fits round the pan.** Its cut-out is the pan's foot a finger clear (it was 3 to 8 clear, its back 7 off); it goes where the toilet goes (a rider), so her moved toilet takes it; her device's old mat rows go once | `house/model.py`, `base_edits.json`, `08_house_edits.js` | | Claimed (`claude/project-thread-udzyl1`) |
+| N771 | **WC designs**: walls, floor, storage over the cistern, mirror, a light: options on its Designs card; toilet and basin as they are | `house/model.py`, `25_dock.js` | N770 | Built, PR 645 (mirror three ways, over the door, half panelling, prints; slots 162-165) |
+| N772 | **More options in the rooms with the fewest** (not the kitchen, larder, bathroom; not PR 639's made-to-fit pieces) | as N771 | N771 | Built in part, PR 645: the lower landing (slot 170); not looked at in 3D yet |
+
+## 103. A space-saving kitchen door (28 Dec 2026)
 Emma (28 Dec): "Give the kitchen an acceptable door given the small amount of space, use various space saving options to avoid clunky doors everywhere". Her doorway (80.4 wide, V6.85) and her switch stay; the empty frame stays the plan. Options only, on the kitchen's Designs card.
 | Row | What | Files | Needs | State |
 |---|---|---|---|---|

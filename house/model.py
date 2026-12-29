@@ -2487,7 +2487,8 @@ def bath_options(o):
 
 def wc_options(o):
     """N510: the WC's options (survey_data.WC_OPTS), each its own piece `kopt.wc.<group>.<choice>`, hidden by the page till picked
-    (22_kitopts.js slots 160-161): beside the toilet, over the radiator. Nothing is the plan."""
+    (22_kitopts.js slots 160-165): beside the toilet, by the basin (N653 took the radiator), N771: the mirror, over the door, panelling,
+    prints. Nothing is the plan (the mirror: the slim one)."""
     W, y, src = D.WC_OPTS, FLOOR_Y["lower"], D.WC_OPTS["src"]
     r = next(q for q in rooms("lower") if q["id"] == "wc"); xe, xw = r["x1"], r["x0"]
     s_ = W["side"]; za, zb = s_["z"]
@@ -2504,16 +2505,88 @@ def wc_options(o):
             o.box("cloth5", xe - 11, y + yy, za + 6, xe - 1, y + yy + 14, za + 20)                # a plant and a print leaning
             o.box("black", xe - 3, y + yy, zb - 32, xe - 1.5, y + yy + 26, zb - 8)
     q = W["rad"]; za, zb = q["z"]
-    o.item("kopt.wc.rad.shelf", "An oak shelf over the radiator", "wc", src=src, axis="z", measure=False)
+    o.item("kopt.wc.rad.shelf", "An oak shelf by the basin", "wc", src=src, axis="z", measure=False)
     _shelf_x(o, xw, 1, y + q["y"], za, zb, q["d"], q["t"])
     for i in range(3):
         o.box("pc_white", xw + 1, y + q["y"], za + 5 + i * 12, xw + 11, y + q["y"] + 10, za + 15 + i * 12)
     o.box("cloth3", xw + 1, y + q["y"], zb - 16, xw + 11, y + q["y"] + 16, zb - 4)
     b_ = q["basket"]; za, zb = b_["z"]
-    o.item("kopt.wc.rad.basket", "A wall basket of rolls over the radiator", "wc", src=src, axis="z", measure=False)
+    o.item("kopt.wc.rad.basket", "A wall basket of rolls by the basin", "wc", src=src, axis="z", measure=False)
     o.box("rattan", xw, y + b_["y"][0], za, xw + b_["d"], y + b_["y"][1], zb)
     for i in range(3):
         o.box("pc_white", xw + 4, y + b_["y"][1] - 4, za + 3 + i * 12, xw + 14, y + b_["y"][1] + 4, za + 13 + i * 12)
+    # N771: the mirror three ways (the plan's slim one, wc.mirror, goes when one is picked)
+    mr, xe = W["mirror"], xw + 0.3; zc, yc = sum(mr["z"]) / 2, y + sum(mr["y"]) / 2
+    o.item("kopt.wc.mirror.round", "A round mirror over the basin", "wc", src=src, axis="z", measure=False)
+    o.tube("black", "x", xe, xe + 1.4, zc, yc, mr["round"] / 2, 48)                            # a thin black ring
+    o.tube("mirror", "x", xe + 1.4, xe + 1.8, zc, yc, mr["round"] / 2 - 1.4, 48)
+    c_ = mr["cab"]; za, zb = c_["z"]; ya, yb = y + c_["y"][0], y + c_["y"][1]
+    o.item("kopt.wc.mirror.cab", "A mirror cabinet over the basin", "wc", src=src, axis="z", measure=False)
+    o.box("wardrobe", xe, ya, za, xe + c_["d"] - 1.8, yb, zb)
+    o.box("wardrobe", xe + c_["d"] - 1.8, ya + 0.2, za + 0.2, xe + c_["d"], yb - 0.2, zb - 0.2)   # its door, a mirror on it
+    o.box("mirror", xe + c_["d"], ya + 1.5, za + 1.5, xe + c_["d"] + 0.3, yb - 1.5, zb - 1.5)
+    a_ = mr["arch"]; hw, ya, yb = a_["w"] / 2, y + a_["y"][0], y + a_["y"][1]
+    arch = lambda i: [(zc - hw + i, ya + i), (zc + hw - i, ya + i)] + [(zc + (hw - i) * math.cos(math.radians(7.5 * k)), yb - hw + (hw - i) * math.sin(math.radians(7.5 * k))) for k in range(25)]
+    o.item("kopt.wc.mirror.arch", "An arched oak mirror over the basin", "wc", src=src, axis="z", measure=False)
+    o.prism("oak", "x", xe, xe + 2.2, arch(0))
+    o.prism("mirror", "x", xe + 2.2, xe + 2.5, arch(2.5))
+    # over the door: an oak shelf and its baskets, or a white cupboard (the front wall's face at the room's z1)
+    v_ = W["door"]; xa, xb = v_["x"]; zw = r["z1"]
+    o.item("kopt.wc.door.shelf", "An oak shelf over the WC door", "wc", src=src, axis="x", measure=False)
+    o.box("oak", xa, y + v_["y"], zw - v_["d"], xb, y + v_["y"] + v_["t"], zw)
+    bw = (xb - xa - 12) / 3
+    for i, m in enumerate(("rattan", "storebox", "rattan")):
+        o.box(m, xa + 3 + i * (bw + 3), y + v_["y"] + v_["t"], zw - v_["d"] + 2, xa + 3 + i * (bw + 3) + bw, y + v_["y"] + v_["t"] + 15, zw - 2)
+    c_ = v_["cup"]; ya, yb = y + c_["y"][0], y + c_["y"][1]
+    o.item("kopt.wc.door.cup", "A cupboard over the WC door", "wc", src=src, axis="x", measure=False)
+    o.box("wardrobe", xa, ya, zw - c_["d"] + 1.8, xb, yb, zw)
+    xm = (xa + xb) / 2
+    for a, b in ((xa, xm - 0.15), (xm + 0.15, xb)):
+        o.box("wardrobe", a + 0.15, ya + 0.2, zw - c_["d"], b - 0.15, yb - 0.2, zw - c_["d"] + 1.8)
+        o.box("chrome", (a + b) / 2 - 6, ya + 2.5, zw - c_["d"] - 2.4, (a + b) / 2 + 6, ya + 3.5, zw - c_["d"])
+    # half panelling on the side wall: tongue and groove boards, a capping rail on top, white or sage
+    pn = W["panel"]; za, zb = pn["z"]; n = int((zb - za) // pn["board"])
+    for k, m in (("white", "woodwork"), ("sage", "door_sage")):
+        o.item(f"kopt.wc.panel.{k}", f"Half panelling on the side wall, {k}", "wc", src=src, axis="z", measure=False)
+        xp = r["x1"] - pn["t"]
+        o.box(m, xp, y, za, r["x1"], y + pn["h"], zb)
+        for i in range(1, n + 1):                                                              # the boards' V grooves
+            zz = za + i * (zb - za) / (n + 1)
+            o.box("gap", xp - 0.25, y + 12, zz - 0.4, xp, y + pn["h"] - 1, zz + 0.4)
+        o.box(m, r["x1"] - pn["cap"], y + pn["h"], za, r["x1"], y + pn["h"] + 2.5, zb)          # the capping rail
+    # two prints by the basin, over the shelf
+    pr = W["prints"]
+    o.item("kopt.wc.prints.two", "Two prints by the basin", "wc", src=src, axis="z", measure=False)
+    for (a, b), art in zip(pr["z"], ("pnt_green", "pnt_tan")):
+        o.box("black", xe, y + pr["y"][0], a, xe + 2.4, y + pr["y"][1], b)
+        o.box("paper", xe + 2.4, y + pr["y"][0] + 2, a + 2, xe + 2.7, y + pr["y"][1] - 2, b - 2)
+        o.box(art, xe + 2.7, y + pr["y"][0] + 7, a + 6, xe + 3.0, y + pr["y"][1] - 7, b - 6)
+
+
+def lowland_options(o):
+    """N772: the lower landing's designs on its side wall (survey_data.LOWLAND_OPTS), `kopt.lowland.wall.<choice>`, hidden till picked
+    (22_kitopts.js slot 170). Nothing is the plan."""
+    L, y, src = D.LOWLAND_OPTS, FLOOR_Y["lower"], D.LOWLAND_OPTS["src"]
+    xw = next(q for q in rooms("lower") if q["id"] == "lower_landing")["x1"]; za, zb = L["z"]
+    m_ = L["mirror"]; a, b = m_["z"]; y0, y1 = y + m_["y"][0], y + m_["y"][1]
+    o.item("kopt.lowland.wall.mirror", "A tall mirror on the landing", "lower_landing", src=src, axis="z", measure=False)
+    o.box("black", xw - 2.4, y0, a, xw, y1, b)
+    o.box("mirror", xw - 2.7, y0 + 1.5, a + 1.5, xw - 2.4, y1 - 1.5, b - 1.5)
+    l_ = L["ledges"]
+    o.item("kopt.lowland.wall.ledges", "Two picture ledges on the landing", "lower_landing", src=src, axis="z", measure=False)
+    for k, yy in enumerate(l_["y"]):
+        o.box("oak", xw - l_["d"], y + yy - 2, za + 4, xw, y + yy, zb - 4)
+        o.box("oak", xw - l_["d"], y + yy, za + 4, xw - l_["d"] + 1.5, y + yy + 2.5, zb - 4)   # its lip
+        for (c, d_, h), art in zip(((za + 8, za + 34, 30), (za + 38, za + 58, 22)) if k == 0 else (((za + 10, za + 50, 34),)), ("pnt_green", "pnt_tan", "pnt_navy")[k * 2:]):
+            _frame_x(o, c, d_, y + yy, y + yy + h, xw - 1.5, art)
+    g_ = L["pegs"]; sh = g_["shelf"]
+    o.item("kopt.lowland.wall.pegs", "A peg rail and shelf on the landing", "lower_landing", src=src, axis="z", measure=False)
+    o.box("oak", xw - 2, y + g_["y"] - 4.5, za + 4, xw, y + g_["y"] + 4.5, zb - 4)              # the rail
+    for i in range(g_["n"]):
+        o.tube("oak", "x", xw - 9, xw - 2, za + 4 + (i + 0.5) * (zb - za - 8) / g_["n"], y + g_["y"], 1.1, 10)
+    _shelf_x(o, xw, -1, y + sh["y"], za + 4, zb - 4, sh["d"], sh["t"])
+    o.box("cloth6", xw - 12, y + g_["y"] - 40, za + 10, xw - 4, y + g_["y"] - 1, za + 30)           # a tote bag on a peg
+    o.box("rattan", xw - 13, y + sh["y"], zb - 30, xw - 1, y + sh["y"] + 14, zb - 8)            # a basket on the shelf
 
 
 def keyboard(o, base, key, x0, x1, z0, z1, y):
@@ -4448,10 +4521,15 @@ def wc(o):
     o.box("black", bx_ - 2, y + 0.5, bz_ + 8.5, bx_ + 2, y + 2, bz_ + 11.5)                     # its pedal
     o.lathe("black", bx_ + 4, y, bz_ + 23, [(0, 0), (4.5, 0), (4.5, 12), (4.0, 12.5), (0, 12.5)])   # the brush's holder
     o.lathe("black", bx_ + 4, y + 12.5, bz_ + 23, [(0, 0), (0.7, 0), (0.7, 26), (0, 26)])          # and its handle
-    o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan)", measure=False)
-    q = lambda cx_, cz_, a0, r_=5: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
-    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 20, zb + 66, 0) + q(tx - 20, zb + 66, 90) + q(tx - 20, zb + 27, 180) + [(tx - 12.5, zb + 22), (tx - 12.5, zb + 46)]
-            + [(tx - 12.5 * math.cos(math.radians(15 * k)), zb + 46 + 8 * math.sin(math.radians(15 * k))) for k in range(1, 12)] + [(tx + 12.5, zb + 46), (tx + 12.5, zb + 22)] + q(tx + 20, zb + 27, 270))   # one piece, cut round the pan's foot
+    o.item("wc.mat", "The pedestal mat", "wc", kind="decor", src="client's photo (30 Oct) + E (50 × 50, cut round the pan's foot, N770)", measure=False, on="wc.toilet")
+    # N770 (28 Dec, the client: "make the downstairs bathroom mat fit round the toilet better"): 50 × 50, its cut-out the pan's own foot
+    # (pan(): 9.5 each side, 15 to 46 off the wall, its front a half round 9.5 × 11.9) a finger (1) clear all round, from the back edge
+    q = lambda cx_, cz_, a0, r_=4: [(cx_ + r_ * math.cos(math.radians(a0 + 15 * k)), cz_ + r_ * math.sin(math.radians(a0 + 15 * k))) for k in range(7)]
+    hc, zs, zf = 10.5, zb + 34.1, zb + 47.0                                                    # the cut-out's half width, where its round starts, its front
+    m0, m1 = zb + 15, zb + 65                                                                  # the mat's back (level with the pan's back) and front edges
+    o.prism("bathmat", "y", y + 0.1, y + 1.3, q(tx + 21, m1 - 4, 0) + q(tx - 21, m1 - 4, 90) + q(tx - 21, m0 + 4, 180) + q(tx - hc - 1.5, m0 + 1.5, 270, 1.5)
+            + [(tx - hc, zs)] + [(tx - hc * math.cos(math.radians(10 * k)), zs + (zf - zs) * math.sin(math.radians(10 * k))) for k in range(1, 18)] + [(tx + hc, zs)]
+            + q(tx + hc + 1.5, m0 + 1.5, 180, 1.5) + q(tx + 21, m0 + 4, 270))   # one piece, its mouth's corners softened
 
 
 def stair_wall(o):
@@ -4850,7 +4928,7 @@ def build():
         steps = [lambda: walls_for(o, floor, rs, ds, y, y + CEIL), lambda: outer_walls(o, floor), lambda: floors_and_fittings(o, floor, rs),
                  lambda: skirting(o, floor, rs), lambda: door_leaves(o, floor)]
         if floor == "lower":
-            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_door_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o)]
+            steps += [lambda: stairs(o), lambda: kitchen(o), lambda: kitchen_options(o), lambda: kitchen_door_options(o), lambda: kitchen_stores(o), lambda: wc(o), lambda: wc_options(o), lambda: lowland_options(o)]
         if floor == "ground":
             steps += [lambda: lower_ceilings(o), lambda: hall(o), lambda: wall_store_hall(o), lambda: garage_box(o), lambda: garage_store(o)]
         if floor == "lower":
