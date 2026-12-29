@@ -42,9 +42,16 @@ upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bat
    moved toilet. Recommended: a lift-lid tray in the hall's shoe bench (made 48 deep) and a pull-out drawer in the larder under the stairs.
    Left to do: the page slots in `22_kitopts.js` (196 larder, 148 hall), the hide list in `koptHidden`, `check_model`, one look, then ship.
    Kitchen thread: it touches the larder.
-7. **PR 499** (N270, bake the living room): old; overlaps N685. Close it unless a look shows the living room still differs.
+7. **PR 652** (`claude/project-thread-dul79w`; its rows N790 to N795 clash with PR 646's: renumber to N821 to N823's ids): larder
+   `slim` and `coffee`; a cat flap in the vent (PetSafe Staywell 4-way, `survey_data.CAT_FLAP`, size assumed); a cats-and-cleaning
+   layout `share`; her cat tree is slot 190's plan; the bowls (two steel wet, a china dry plate, steel water apart); `cupboard.socket`
+   on the far wall 175 up (a guess from her words; fridge and pad share a double socket); a Pet Remedy low-voltage heated pad (42 × 38,
+   15 W, viovet.co.uk) in place of the hammock. Left: the home and dens layouts still draw the old wall heater (swap for the pad or drop
+   it); one look inside the tree layout; CI; ship. The oven needs its own supply (an electrician to confirm). Nothing of the cats' in the
+   boiler cupboard.
+8. **PR 499** (N270, bake the living room): old; overlaps N685. Close it unless a look shows the living room still differs.
 
-8. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
+9. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
    between rooms instead of switching. Cause, confirmed: the phone's (and Fast's, `?pool`) 8 pooled lights were handed to the nearest
    rooms' lights at a doorway in one frame, and the warm-up's off-screen visits left the pool shuffled. Built: `fadeSet`/`fadeTick`/`fadeNow`
    (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Left: measure with
