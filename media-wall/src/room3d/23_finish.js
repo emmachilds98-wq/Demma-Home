@@ -96,7 +96,8 @@ function finBulbTray(room) {
   return `<div class="r3d-finsc" role="group" aria-label="Bulbs">${chips(FIN_BULBS, "finbulb", b.k || "2700")}</div>`
     + `<div class="r3d-finsc" role="group" aria-label="How bright">${chips(FIN_LUX, "finlux", b.lux === 1 ? "1" : String(b.lux))}</div>`;
 }
-const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"], ["bar", "Slim LED bar"], ["ring", "Round LED ring"], ["twin", "Two small domes"],
+const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"],
+  ["bar", "Slim LED bar"], ["ring", "Round LED ring"], ["twin", "Two small domes"],
   ["corduo", "Cable spots"], ["rotabar", "Light bar"]];   // F5: the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
 const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, bar: 3, ring: 3, twin: 8, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
@@ -179,9 +180,15 @@ function finFitApply() {
       else if (k === "drum") { rose(); bulb(26); shade.push(lathe([[20, 0], [20, 22], [19.6, 22], [19.6, 0.4]], x, y - 44, z)); }
       else if (k === "globe") { rose(); white.push(rod(x, y - 22, y - 2, z)); glow.push(lathe([[0, 0], [5, 0.6], [9.5, 4], [12.5, 10], [12.5, 15], [9.5, 21], [4, 24.3], [3, 25], [0, 25]], x, y - 47, z)); }
       else if (k === "dome") { white.push(lathe([[0, 0], [16.5, 0], [16.5, 1.2], [0, 1.2]], x, y - 1.2, z)); glow.push(lathe([[0, 0], [8, 0.6], [13, 2.6], [15.8, 5.4], [16, 7.2], [0, 7.2]], x, y - 8.4, z)); }
-      else if (k === "bar") { const box = (a, b, c, yy) => fitPut(new THREE.BoxGeometry(a * M, b * M, c * M), null, x, yy, z); white.push(box(7, 1.6, 62, y - 2.8)); glow.push(box(5, 0.5, 58, y - 3.8)); }
-      else if (k === "ring") { white.push(lathe([[0, 0], [21, 0], [21, 1.4], [0, 1.4]], x, y - 3.2, z)); glow.push(lathe([[15, 0], [19.5, 0], [19.5, 0.6], [15, 0.6]], x, y - 3.8, z)); }
-      else if (k === "twin") for (const dz of [-22, 22]) { white.push(lathe([[0, 0], [10, 0], [10, 1.2], [0, 1.2]], x, y - 3.2, z + dz)); glow.push(lathe([[0, 0], [5, 0.4], [8.5, 2], [9.5, 4.4], [0, 4.4]], x, y - 7.6, z + dz)); }
+      else if (k === "bar") {
+        const box = (a, b, c, yy) => fitPut(new THREE.BoxGeometry(a * M, b * M, c * M), null, x, yy, z);
+        white.push(box(7, 1.6, 62, y - 2.8)); glow.push(box(5, 0.5, 58, y - 3.8)); }
+      else if (k === "ring") {
+        white.push(lathe([[0, 0], [21, 0], [21, 1.4], [0, 1.4]], x, y - 3.2, z));
+        glow.push(lathe([[15, 0], [19.5, 0], [19.5, 0.6], [15, 0.6]], x, y - 3.8, z)); }
+      else if (k === "twin") for (const dz of [-22, 22]) {
+        white.push(lathe([[0, 0], [10, 0], [10, 1.2], [0, 1.2]], x, y - 3.2, z + dz));
+        glow.push(lathe([[0, 0], [5, 0.4], [8.5, 2], [9.5, 4.4], [0, 4.4]], x, y - 7.6, z + dz)); }
       else if (FIT_OPT.has(k)) { if (L.opt) finOptDraw(L, k, into, H, white, glow); }
       else if (k === "spots") for (const [dx, dz] of [[-45, -45], [45, -45], [-45, 45], [45, 45]]) { white.push(lathe([[0, 0], [4.3, 0], [4.3, 0.8], [0, 0.8]], x + dx, y - 0.8, z + dz));
         glow.push(lathe([[0, 0], [3.2, 0], [3.2, 0.9], [0, 0.9]], x + dx, y - 1.7, z + dz)); }
