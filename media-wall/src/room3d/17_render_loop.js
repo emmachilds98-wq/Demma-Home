@@ -74,6 +74,7 @@ function livShow() {   // N37: what's put away shown again for a moment (applySt
 /* N322: the labels listed once a floor and view (not each frame), decluttered only when the camera or the screen changed */
 const DCL = { key: "", L: [], cam: new THREE.Matrix4(), proj: new THREE.Matrix4(), wh: "" };
 function declutter() {
+  shopTags();   // N932
   if (!houseG || !houseG.visible || !canvas.clientWidth) return;
   const key = S.view + GS.hfloor + GS.roomKey + GS.RMODE + labelsOn + houseG.children.length, wh = canvas.clientWidth + "x" + canvas.clientHeight;
   if (key !== DCL.key) { DCL.key = key; DCL.wh = ""; DCL.L = []; houseG.traverseVisible(o => { if (o.isSprite && o.userData.hlabel && o.userData.px) DCL.L.push(o); });

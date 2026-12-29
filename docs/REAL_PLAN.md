@@ -1011,6 +1011,14 @@ Her words, 29 Dec 16:48: "make textures and render better of all items too". A l
 | N963 | **Books in cloth covers:** each book's colour over the canvas weave, fine | `20_1_house_materials.js` | | Built |
 | N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Partly: a 1280 HD sheet (master, office, kitchen, WC) in the old project's files only. In this test browser the change is slight (the pine a little calmer; the plastics' foil and the books' weave hardly show at room distance). **Left for the next team:** look on her PC and iPhone; if the wood still reads orange, take `GRADE` further (restore the three maps from git first, the step runs once a key); the black plastics may want a stronger stipple of their own (a made texture, a few KB); the larder from inside (no view name: `R3D.set({aim})` after Stand) |
 
+## 118. The shops' pieces in each room's normal Designs list (29 Dec 2026)
+
+Her words, 29 Dec 19:23: "the shop fits should be in the normal menu to add to a room with clear description buttons in the right categories but i should just be able to find out that its in a shop and where if i get up labels and other info"; 19:23: "make sure any other additions like that not appearing in the menu are added too".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N932 | **Each room's Designs lists the pieces it can take, under their part of the room** (Cupboards and storage; Furniture and layout; Rug and plant for lamps, rugs and plants), a button each with its name and size, the kinds that fit a place in that room only; a tap adds it at its spot. The shop and where to buy it are on the piece's own card (and its label), not on the button. "A piece" under Add something goes | `27_house_menu.js` `dgGroups`, `hmNew` | after 682 | Built |
+| N933 | **Everything else the house can add or swap checked against the menus.** Found missing: rugs from the shops, plants, lamps, dressers (the "A piece" button was their only way in; now in each room by part); the garden set-ups stay in Outside. Toilets and basins are swaps, on their own cards. A cheap check that every addable kind is in a menu: told to the checks thread | `27_house_menu.js` `HM_PCS` | with N932 | Built |
 ## 117. Bedroom wall storage and features, and made-to-fit pieces (29 Dec 2026)
 
 Her words, 29 Dec 16:48: "improve wall cupboard options for bedroom too and other wall features" (the evening plan is section 115).
