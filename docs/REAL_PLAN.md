@@ -923,6 +923,7 @@ Emma, 29 Dec 13:57: "i want my version of the house plan to be what appears for 
 | Row | What, and done when | Files | Clashes, order | State |
 |---|---|---|---|---|
 | N890 | **Her V7.14 link is the default.** The living room opens with the grey sofa bed, Card Room Green walls and her Film lighting (bias off, bar 1 at 60); a device still on the old defaults (pale mint, green sofa, Evening) moves once, a visitor's own picks stay. Her new rows (larder bag bays, WC arch mirror) join the base; the WC arch mirror, bedroom 2's cup, bedroom 3's Wolston fitting join the plan's scheme (v9). | `00_setup.js`, `house/base_edits.json`, `plan_finishes.json`, `client_finishes.json` | Before the menus and design names thread | Claimed (`claude/project-thread-k8347l`) |
+| N891b | **The plan's words follow her look (N890).** The PDF and the pages say Card Room Green (Farrow & Ball No. 79, £61 a 2.5 L tin at B&Q) where they said pale mint: its paint chapter, buy rows, renders (`render.MAIN_PAINT`), the old room page's default; the grey corner sofa bed is named the room's sofa in the options list. | `build_doc.py`, `render.py`, `fit.py`, `page.js` and the captions | After N890 | Built, PR open |
 
 ## 112. Designs that match her plan, and the menu's names (29 Dec 2026)
 
@@ -934,4 +935,14 @@ Her words, 29 Dec 13:58: "the designs need adjusting now to have the right posit
 | N901 | **Designs sit round what she moved.** Bedroom 2's pegboard and two shelves "over the radiator" go over her radiator on the front wall (x 37-101); her bed by the door 5.5 off it (z1 71, clear of the radiator); the WC's basket 2.5 clear of her toilet; the office's Pro 4 fridge in front of her monitors (12 off the wall). Left: "head to the front" still meets her radiator by 4.5 (the desk is behind it): hers to say | `survey_data.py`, `model.py` | | Built |
 | N902 | **Names that say what is there:** bedroom 2's lines (clear of your radiator, the door opens to its foot), the office tab "Office", a room's Designs line "As planned" or "Not as planned", then its changes from today | `22_kitopts.js`, `27_house_menu.js` | | Built |
 | N903 | **The first-room tips don't sit over the menu** (they covered the tabs at both sizes) | `09_house_views.js`, `27_house_menu.js` | | Built |
-| N891b | **The plan's words follow her look (N890).** The PDF and the pages say Card Room Green (Farrow & Ball No. 79, £61 a 2.5 L tin at B&Q) where they said pale mint: its paint chapter, buy rows, renders (`render.MAIN_PAINT`), the old room page's default; the grey corner sofa bed is named the room's sofa in the options list. | `build_doc.py`, `render.py`, `fit.py`, `page.js` and the captions | After N890 | Built, PR open |
+
+## 113. Every menu, as a first-time visitor sees it (29 Dec 2026)
+
+Her words, 29 Dec 13:58: "further improve all menus and ui design given recent changes"; 00:07: "ensure it's easier to use and there's uniform design and there's nothing missing that I have to find in other menus". A look through Walls, Floor, Lights, Changes, View, Look and Measure at 393 × 852 and 1280 × 800 (V7.16).
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N904 | **The first-room tips never sit over a card or panel** (they covered the menu's tabs and the top of every card) | `27_house_menu.js`, `09_house_views.js` | | Built |
+| N905 | **What's picked is in sight:** a card opening scrolls each row of choices to its picked one (the plan's floor, a fitting, a colour were off the edge on a phone) | `27_house_menu.js` | | Built |
+| N906 | **Walls holds surfaces only:** its Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone | `23_finish.js` | after the rewording PR | Open |
+| N907 | **Each card's line says what's on:** Floor's "The plan's" names the floor, Walls' the colour | `23_finish.js` | after the rewording PR | Open |
