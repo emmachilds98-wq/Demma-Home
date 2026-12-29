@@ -14,91 +14,31 @@ Reference when you need it: `docs/DECISIONS.md` (her decisions, her words), `doc
 `docs/STORAGE.md` (the storage ideas' numbers), `house/HOUSE.md` and `house/EVIDENCE.md` (house facts and what each size rests on).
 Old plans, reviews and full history: `docs/archive/` (never needed to start).
 
-## Take over now: 29 Dec 2026, main V7
-**What is live (main, V7, 29 Dec):** everything to V6.100 plus V7 (PR 643: on a slow computer the warm-up no longer waits behind every
-photo, N756). Versions now go V7, V7.01 ... (`ship.py` FROM = "7.00"). Since V6.91: V6.92 to V6.97 (HISTORY lines, the publish guard N754,
-the walk's real hitch N755, bathroom tiles, plan tidy, drive tracks N733); V6.98 textures (white doors, mat pile, bathroom tiles); V6.99
-upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bathroom looks good at 6.99". Her V6.100 link had 0 page errors.
+## Take over now: 29 Dec 2026, after main V7.07 (written at about 85% usage)
+**Live:** main is V7.07 (V7.01 to V7.07: lights fade between rooms, the WC mat and designs, the kitchen door options, the kitchen gas pipe and boiler covers, and her V6.100, V7.01 and V7.03 Share links as the base: `house/base_edits.json` 49 rows, `client_finishes.json`, `plan_finishes.json`). The site republishes on every push to `main`; one run at a time matters, because a merge **cancels the running publish**. Merge in groups, let each finish (about 35 min once it starts; a queue of PR checks can delay it for ten more).
 
-**Ship in this order** (one at a time; after each, merge main into the next): **650** (light files only, any time) → **647** → **645**
-(both `base_edits.json` and `seedBase`; 645 alone touches `25_dock.js`) → **646** → **644** → **652** → **649** → the kitchen WIP branch
-`claude/project-thread-gjhbo3-n795-wip` (the boxed strip over the back door and three more layouts; make it a PR after 646) → **648** last
-(N800 tags every `KOPT()` group, so it goes after all the groups exist; it rebuilds the Designs card in `25_dock.js`). Every one from 646 to
-the WIP branch edits `house/model.py`, `survey_data.py` and `22_kitopts.js`: expect small conflicts in the slot lists; keep both sides.
+**Rules learned today (do these):**
+1. Ship from a checkout with the **PR's own branch name** (`git checkout -B <the PR's head> origin/<head>`, then `python3 tools/ship.py "words" --pr N`). Shipping from a renamed local branch merged the PR without its VERSION line (fixed by PR 664).
+2. `python3 tools/checks.py --quick` needs `npm ci` first (the `names` check).
+3. A browser check that fails once gets one re-run of the failed job; `hitch-walk` "the warm-up never finished" came and went on the same code (photos stuck in the queue, `D.loop.photos`; PR 665 is the fix, N870 to N873).
+4. Merge main into a branch, keep both sides in docs and plan rows, and renumber rows that clash. Never revert another thread's work.
+5. Perf limits are hers to raise; she said yes to phone `draws_house` 228 (29 Dec) and earlier to rtx landing 256.
 
-**Open PRs, in that order's detail** (each: merge main into it, renumber its section and rows if they clash with main, `tools/checks.py
---quick`, push, wait for CI green, then `python3 tools/ship.py "her words" --pr N`; never merge any other way):
-1. **PR 647** (N758, branch `claude/project-thread-8s69xz`): her V6.100 link is the base: 6 larder rows in `house/base_edits.json` (40
-   rows), her colours and Designs in `client_finishes.json` and the plan scheme v7 (`plan_finishes.json`), and `seedBase` gives each base row
-   once, so devices seeded before get the new ones. Not taken: `kopt.larder.bags` (a piece no longer in the model). CI was running.
-2. **PR 645** (N770, `claude/project-thread-udzyl1`): the WC mat fits round the pan and goes where the toilet goes; it drops the base's two
-   mat rows (a "dropped" list in `seedBase`). Also built: N771 WC designs (slots 162 to 165: mirrors, over the door, half panelling, prints;
-   toilet and basin untouched) and N772 the lower landing's side wall (slot 170), not looked at yet: stand in it facing x 467 once.
-   Clashes with 647 in `base_edits.json` and `seedBase`: ship 647 first, then merge main here and keep both (each row once, and the dropped list).
-3. **PR 644** (N780 door, `claude/project-thread-ttmgtv`): four kitchen door options on the kitchen's Designs (slot 180): slider on the
-   wall (recommended: no building work, never covers her switch), pocket, bifold, concertina; her open frame stays the plan. Main merged at
-   b34574d, CI pending. If PR 648 lands first, give group 180 its `part`.
-4. **PR 646** (N790 to N794, `claude/project-thread-gjhbo3`): gas pipe from the boiler's gas to a gas hob or cooker, two more boiler covers,
-   a layout in the bar's space keeping her two stools, the boiler's pipes stop at the bar (her words: none further down till her photo), the
-   tall unit clear of her door. Shows "dirty": merge main and fix the conflict.
-5. **PR 648** (N800 to N803, `claude/project-thread-sb9bn0`): the Designs menu by part of the room, then every menu the same way (N800 to N807,
-   section 101 on its branch). Only the plan is pushed. Build N800 (each `KOPT()` group gets `part`) and ship it first, then N801 to N807 in order. N800 covers the groups the other PRs add: the WC's 162 to 165, the lower landing's 170, the door's 180, the litter trays' 148 and 196.
-6. **PR 649** (N810, `claude/project-thread-vv2jni`): built-in litter trays, part built. The pieces are in `model.py` and
-   `survey_data.LITTER` (a jumbo open tray, 60 × 42 × 14, with a 23 × 26 way in). The WC can't take one: only 34 cm is free beside her
-   moved toilet. Recommended: a lift-lid tray in the hall's shoe bench (made 48 deep) and a pull-out drawer in the larder under the stairs.
-   Left to do: the page slots in `22_kitopts.js` (196 larder, 148 hall), the hide list in `koptHidden`, `check_model`, one look, then ship.
-   Kitchen thread: it touches the larder.
-7. **PR 652** (`claude/project-thread-dul79w`; its rows N790 to N795 clash with PR 646's: renumber to N821 to N823's ids): larder
-   `slim` and `coffee`; a cat flap in the vent (PetSafe Staywell 4-way, `survey_data.CAT_FLAP`, size assumed); a cats-and-cleaning
-   layout `share`; her cat tree is slot 190's plan; the bowls (two steel wet, a china dry plate, steel water apart); `cupboard.socket`
-   on the far wall 175 up (a guess from her words; fridge and pad share a double socket); a Pet Remedy low-voltage heated pad (42 × 38,
-   15 W, viovet.co.uk) in place of the hammock. Left: the home and dens layouts still draw the old wall heater (swap for the pad or drop
-   it); one look inside the tree layout; CI; ship. The oven needs its own supply (an electrician to confirm). Nothing of the cats' in the
-   boiler cupboard.
-8. **PR 499** (N270, bake the living room): old; overlaps N685. Close it unless a look shows the living room still differs.
+**Open PRs and the exact next step (each body has its own notes):**
+- **PR 666, release 1** (branch `claude/release-v7-08`): 657 garage, 656 office fridges and screens, 659 blinds, 660 office light, 654 bin cupboard depth, 655 weakest surfaces and speckled edges, 665 photo queue, merged in one branch. Next: wait for CI green, merge only after V7.07 is deployed, then `ship.py --pr 666` from branch `claude/release-v7-08`. Its parts' PRs (657, 656, 659, 660, 654, 655, 665) close when it merges.
+- **PR 658** (upstairs bathroom: steel fittings, centred taps, flexible rail and opening curtain, light choices): code conflicts with 655 in `16_cards.js` and `23_finish.js`. Next: after 666 merges, merge main into it, keep both sides, CI, ship. Her asks: skirting glitch by the sink, taps centre back, plug in the middle, steel sinks and bath with plug holes and overflow, a ceiling-fixed flexible rail with a white curtain, lights that don't collide, several bathroom light options.
+- **PR 661** (N810, N821-N823: larder, litter trays, cat homes; it merges 652 and 649): wait for its pictures and CI; ship after 666. Then close 652, 649 and the WIP branch `claude/project-thread-gjhbo3-n795-wip` if folded in.
+- **PR 663** (one menu for the whole house; N800 to N804, N806, N807; its thread merges main once after 661 to place the new groups) and **PR 648** (the plan it grew from; close when 663 ships).
+- **PR 662** (made-to-fit round 2, N742, N743, N745; swaps not wired): draft for the next team, after 663.
+- Closed: 499 (reason on the PR). PR 654 is in release 1.
 
-9. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
-   between rooms instead of switching. Cause, confirmed: the phone's (and Fast's, `?pool`) 8 pooled lights were handed to the nearest
-   rooms' lights at a doorway in one frame, and the warm-up's off-screen visits left the pool shuffled. Built: `fadeSet`/`fadeTick`/`fadeNow`
-   (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Measured on the phone walk: 0 lights jump
-   (41 on main). Left: CI, one look, ship. Its rows are section 100 now. Suspected, unchecked: by day on a phone the sun's shadow box switches at the living room door (`sunAt`).
-   PR 649's section also says 101: renumber it.
+**Known faults and how to test them:** `hitch-walk` stalls (see rule 3; test: CI's `browser (hitch-walk)`); the stair wall's two shades and speckled edges (655 works on them: look from the stairs at the edge of thin pieces); PR 658's glitch on the skirting beside the sink (look from the sink toward the bath). Test a base change by opening the site in a fresh browser profile (the base seeds once per row).
 
-**Her asks of 28 and 29 Dec as rows** (`docs/REAL_PLAN.md` section 104 has each brief: goal, files, what's decided, done when, clashes):
-kitchen layouts and boiler covers (PR 646, then N820), the larder (N821), the cat cupboard's bowls (N822) and socket and a real heater
-(N823), the kitchen door (PR 644), the WC mat and designs (PR 645, N771), litter trays (N810), light that never jumps between rooms
-(N824, PR 650) and HD surfaces (N825), the Designs menu then every menu (PR 648, N800 to N803), more options elsewhere (N772).
-Older open rows: N753 edge speckle (her picture), N731 front door colour, N732 grass depth, N677 brick, garage door, Georgian bars; N740 to
-N746 made to fit round 2 (check what V6.100 built first).
+**Waiting on Emma:** the cat hole's size; a front garden photo; the boiler pipes' photo; screenshots of any two-shade wall and speckled edge with room and device; which litter tray. Parked by her: N229, N234, N235/N275, N228, N262, N267, N340-N344.
 
-**Can run side by side:** the Designs menu (N800s, `22_kitopts.js`/`25_dock.js`/`16_cards.js`), the light (N824, N825: render loop,
-lights, materials), the cat cupboard (N822, N823) and the WC (N771) touch different files. **One after another:** everything in the kitchen
-(PR 646, PR 644, N820, N821, N810's larder tray) shares `model.py`'s kitchen and larder and `22_kitopts.js`: one thread, in that order.
-`base_edits.json` and `seedBase`: PR 647, then PR 645.
+**Order to work in:** 666, 658, 661, 663 (then close 648), 662, then Opus rows (light and surfaces N825 to N781 follow-ups, N731 front door, N732 grass, N677 brick, garage door), then N740-N746 made to fit where not done. Kitchen, larder and cats share `model.py`, `22_kitopts.js` and `survey_data.py`: one thread, in order. The Designs menu files (`22_kitopts.js`, `25_dock.js`, `16_cards.js`) clash with every new design group: land 663 before adding groups.
 
-**Waiting on Emma** (ask once, short): the cat hole's size; a front garden photo; screenshots of the bathroom wall over bedroom 2's
-doorway, any wall with two shades, and the speckled edges (room and device); a photo of the boiler pipes under the bar (N794); which litter
-tray places she wants built first (she said the larder or the downstairs WC, and the hall).
-
-**Start prompt for the next team** (Emma pastes this):
-> Continue the Demma Home project in the GitHub repo emmachilds98-wq/Demma-Home. Read CLAUDE.md, then docs/HANDOVER.md "Take over now"
-> and do it in its order: ship the open PRs (647 first) with tools/ship.py, then build the rows in docs/REAL_PLAN.md section 104. Use at
-> most four threads, one for the kitchen and larder. Check lightly, push every commit, never write my address.
-
-**Her rules (in her words in `docs/DECISIONS.md` and `CLAUDE.md`):** never write her address or anything that pins the house (run
-`python3 house/privacy_check.py` before every commit; do not paste her Share links into the repo, read them with `tools/pull_edits.py
---link` and keep only the numbers); furniture and layouts are finished except what she asks for; lighting the same in every room, warm,
-cosy, always on; every wall, ceiling and floor customisable; no time-of-day for outside beyond the evening look; she reports bugs, you
-check lightly (`tools/checks.py --quick`, privacy check, one quick look, push, let CI run); few threads (3 to 5), plan rows first, push
-at once; merge a completed green PR without asking (she said so).
-
-**Checks and budgets:** `tools/perf_budget.json` is law: rtx draws house 175, landing 230, living 410, shaders on the spot 3; iPhone
-landing 239, living 273, house 175; photos 9.2 MB, first visit 15 MB. **Never raise a budget yourself**: ask her (she has said yes only
-case by case, e.g. the landing 256, photos 6.8 MB, then). CI runs: build, bake, page, site, features, taps-390, taps-1280, hitch-walk,
-hitch-speed. A red check with numbers over budget is real; a screenshot timeout is the known one (PR 617). Row numbers: take the next free
-number at the end of the plan and check the open PRs' rows first (the 680 clash above).
-
-**Order:** the open PRs above, then section 104's rows; the parked rows below stay parked. Each team: claim with `python3 tools/claim.py N###`, build on its own `claude/...` branch, push every commit.
+**A short, honest review of the project.** Works well: the one-file 3D site opens on the whole house, every piece is an item tagged with its source, her Share links turn into the base in one step (`base_edits.json`), CI covers phone and PC walks and the features, and the plan and history are in the repo. Weak or risky: (a) the perf budget is nearly spent (landing draws, first-visit MB, shaders), so each new design group costs draws and she is asked to raise limits; (b) CI's browser jobs are slow (35 to 40 min) and share runners, so parallel PRs make publishing late and merges cancel each other's publish; (c) the same few files (`22_kitopts.js`, `25_dock.js`, `model.py`, `survey_data.py`, `REAL_PLAN.md`) conflict in nearly every PR; (d) the sizes marked E (guessed) and the assumed doors and pipes need her measurements; (e) the hitch-walk check is timing-sensitive; (f) not looked at on a real phone by the team: mirrors by day and the living room mirror, the stairwell colour, the main bath finish. Priorities: 1) land the queue in groups and keep the site live; 2) the one Designs menu (663), because it decides where all new options go; 3) keep draws and the first visit within budget (merge small pieces, N424); 4) HD surfaces and light that holds still; 5) get her real measurements and photos for the E sizes.
 
 ## Earlier next-team note (18 Dec 2026, V6.07; superseded by the section above)
 Emma's standing rules: the address is never written; every wall, ceiling and floor stays customisable; light soft and natural, the same
