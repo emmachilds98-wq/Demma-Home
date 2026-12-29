@@ -230,3 +230,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.11** (29 Dec 2026): the outside: lawn with depth, garage door ribs, front door checked white
 - **V7.12** (29 Dec 2026): the sun's shadows hold still through the living room door; thin lines smoother while moving on a PC
 - **V7.13** (29 Dec 2026): made-to-fit round 2: bedroom 2's window seat with record bays and eaves cupboard doors
+- **V7.14** (29 Dec 2026): the shower curtain's stack hangs like cloth
