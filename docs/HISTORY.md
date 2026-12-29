@@ -231,3 +231,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.12** (29 Dec 2026): the sun's shadows hold still through the living room door; thin lines smoother while moving on a PC
 - **V7.13** (29 Dec 2026): made-to-fit round 2: bedroom 2's window seat with record bays and eaves cupboard doors
 - **V7.14** (29 Dec 2026): the shower curtain's stack hangs like cloth
+- **V7.15** (29 Dec 2026): your version is what everyone sees: the grey sofa bed, Card Room Green, your Film lights, your last moved pieces
