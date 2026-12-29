@@ -98,6 +98,7 @@ function hmScroll(id) {   // a new card from its top, a section where you left i
 }
 if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, { passive: true });
   act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-hmpart],[data-dgplan]"); if (performance.now() - actAt < 350) return;
+    const nw = e.target.closest("[data-hnew]"); if (nw) { e.stopPropagation(); hmNew(nw.dataset.hnew); return; }   // N932
     const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
     if (d.hmall) { GS.hmAll = !GS.hmAll; act.classList.remove("low"); renderAct(); } else if (d.hmroom) hmGo(d.hmroom); else if (d.dgplan) dgPlan(d.dgplan);
@@ -134,7 +135,26 @@ function dgGroups(r) {
       if (q.length) { const n = q.filter(i => ideaOn(r).includes(i.id)).length; own("ideas_" + k, q.length === 1 ? q[0].n : "Ideas", k, ideaTray(r, k), n, `${n} of ${q.length} showing`, 0); } } }
   own("rug", "Rug", "soft", finRugTray(r), rug, (FIN_RUGS.find(([k]) => k === rug) || [0, "None"])[1]);
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
+  if (r !== LIVR) for (const [k, name, part, kinds] of HM_PCS) {   // N932: the shops' pieces, by part
+    const T = hmPieces(r, kinds); if (T.n) own("pcs_" + k, name, part, T.html, 0, `${T.n} to add`, 0); }
   return L;
+}
+const HM_PCS = [["store", "Shelves, drawers and units", "storage", ["shelves", "chest", "unit", "shoes", "wardrobe", "more"]],
+  ["furn", "Beds, desks, seats and tables", "furniture", ["bed", "bedside", "desk", "chair", "seat", "table", "stool", "dchair", "trolley"]], ["soft", "Lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
+function hmPieces(r, kinds) {   // N932: the catalogue's pieces that fit a place in this room, by kind: a button each (name, size); the shop is on its own card
+  if (!HPL) { ixData().then(() => { if (GS.actId && hmIs(GS.actId)) renderAct(); }); return { n: 0, html: "" }; }
+  const by = {}; for (const q of HCAT_ADD) { const C = HCAT[q]; if (C && !C.own && kinds.includes(C.k) && placesFor(r, q).length) (by[C.k] || (by[C.k] = [])).push(q); }
+  const ks = kinds.filter(k => by[k]), n = ks.reduce((a, k) => a + by[k].length, 0), nm = q => HCAT[q].n.split(",")[0];
+  return { n, html: ks.map(k => `<span class="r3d-finlab">${HCAT_KINDS[k] || k}</span><div class="r3d-fintray dg-c" role="group" aria-label="${HCAT_KINDS[k] || k}">`
+    + by[k].map(q => `<button type="button" class="sw" data-hnew="${r}:${q}" aria-pressed="false">${dgIcon("#dcd6ca", nm(q), "add")}<span>${nm(q)}`
+      + `<small>${[HCAT[q].w, HCAT[q].d, HCAT[q].h].map(v => Math.round(v)).join(" × ")} cm</small></span></button>`).join("") + "</div>").join("") };
+}
+function hmNew(v) {   // N932: a piece added at its spot in the room, then its own card (kinds, shops, where to buy)
+  const [rm, key] = v.split(":"), r = (R.HOUSE3.rooms || {})[rm], ds = DS(); if (!r || !ds || !HCAT[key]) return; dockAt(rm);
+  const y = cmR(Math.max(r[4], Math.min(r[4] + 5, TAPAT[1]))), s = spotFor(rm, key, TAPAT[0], TAPAT[2], y); if (!s) { toast("There's no free place for it here"); return; }
+  const [x, z] = addSpot(rm, key, TAPAT[0], TAPAT[2], y), id = "add." + Math.random().toString(36).slice(2, 10);
+  ds.put("edits", id + "~add", { item: id, field: "add", value: key, room: rm, x: cmR(x), z: cmR(z), y }).catch(() => toast("That didn't save: try again"));
+  GS.actId = "hadd:" + id; renderAct();
 }
 function dgHome(n) { return n === 104 || n === 196 ? "lower_store" : n === 190 ? "kitchen_cupboard" : koptRoom(n); }   // the tab a group is on
 function dgPlan(r) {   // the room's designs back to the plan's (not its links: each has its own)
@@ -173,7 +193,7 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
 }
 function dgShops(r) {   // the shops' set-ups, a piece, her own
   const ix = typeof ixRoom === "function" && ixRoom() === r;
-  return [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "A piece"], ["data-hownadd", "Your own piece"]].filter(Boolean)
+  return [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hownadd", "Your own piece"]].filter(Boolean)
     .map(([a, t]) => `<button type="button" ${a}="${r}">${t}</button>`).join("");
 }
 function dgSel(id) {   // a group just opened: a dashed box where it goes, and you turned to face it; a pick clears the box, to see the design itself
