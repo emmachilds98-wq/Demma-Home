@@ -188,6 +188,14 @@ function shStagEnd(ls) {
 }
 let probe = 3; const probeT = [], PX = new Uint8Array(4);   // if this device takes too long over a full HD frame, drop to Fast (unless you picked a quality yourself)
 let preT = 0;
+function loopWhy() {   // N756: why a warm-up waits (the hitch checks print it when one never finishes)
+  const t = performance.now(), r = n => Math.round(t - n);
+  return { need: GS.need, tween: !!GS.tween, moving: !!GS.moving, sh: !!SH, probe, live: LIVE, low: !!Q.low, view: S.view, idle: r(PRE.idleT), pre: r(preT),
+    shadowDue: gl.shadowMap.needsUpdate, parts: PRE.queue.length, done: PRE.done, photos: UPQ.length, busy: !!PRE.busy, warmb: !!WARMB, frame: r(LOOP.t) }; }
+function warmDue() {   // N756: the warm-up still has parts or rooms to build (the photos then take turns with it)
+  if (PRE.queue.length || PRE.busy || WARMB) return true;
+  const rooms = !LOWD && (S.view === "house" || S.view === "livstand" || GS.RMODE === "stand");   // where warmSwitch visits the rooms
+  return rooms && Object.keys(VIEWS).some(k => VIEWS[k].box && !WARMED.has(k + S.quality)); }
 const FT = []; FT.n = 0;   // the last 60 frames' times, for R3D.perf()
 const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(1) : null; };
 // N50: the graphics chip's family only ("RTX 5070", "Apple GPU"), never the driver's whole string
