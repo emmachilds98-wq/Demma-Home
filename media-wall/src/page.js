@@ -460,7 +460,7 @@ async function verGet(have, auto) {   // the site's version against the page's; 
   if (now === have) {   // 16 Dec ("get the latest button not working"): the site itself may not have the newest merge yet
     if (auto) return null;
     let main = ""; try { main = (await (await fetch("https://raw.githubusercontent.com/emmachilds98-wq/Demma-Home/main/VERSION?t=" + Date.now(), { cache: "no-store" })).text()).trim(); } catch (_) {}
-    const n = v => +String(v).replace(/[^\d.]/g, "") || 0;
+    const n = v => { const [a, b] = String(v).replace(/[^\d.]/g, "").split("."); return (+a || 0) * 1e4 + (+b || 0); };   // 6.100 after 6.99, 7.00 after both
     return tell(n(main) > n(have) ? `${have} is the newest live. V${main} is on its way: try again in a few minutes` : `Up to date: ${have}`);
   }
   tell(`Getting ${now}…`);
