@@ -264,8 +264,9 @@ let seeded = false;
 function seedBase() {
   const ds = DS(), rows = (R.HOUSE3 || {}).base_edits, auto = navigator.webdriver && !/[?&]seedbase\b/.test(location.search);
   if (seeded || !ds || !rows || auto) return; seeded = true;   // not in the automated checks, which start from the plan (?seedbase: the one covering her base)
-  if (!localStorage.getItem("demma_base_dropped_v1")) { try { localStorage.setItem("demma_base_dropped_v1", "1"); } catch (e) { /* no storage */ }   // N770: a row the base dropped goes, if she hasn't changed it since
-    const have0 = ds.rows("edits") || {}; for (const [rid, v] of Object.entries(R.HOUSE3.base_dropped || {})) if (have0[rid] && have0[rid].value === v) ds.del("edits", rid); }
+  let gone = false; try { gone = localStorage.getItem("demma_base_dropped_v1") === "1"; localStorage.setItem("demma_base_dropped_v1", "1"); } catch (e) { gone = true; }
+  if (!gone) { const have0 = ds.rows("edits") || {};   // N770: a row the base dropped goes, if she hasn't changed it since
+    for (const [rid, v] of Object.entries(R.HOUSE3.base_dropped || {})) if (have0[rid] && have0[rid].value === v) ds.del("edits", rid); }
   /* 29 Dec (her V6.100 link the base): each base row once, so rows added to the base later reach a device seeded before */
   let had = []; try { had = JSON.parse(localStorage.getItem("demma_base_seeded_v2") || "[]"); } catch (e) { had = []; }
   const have = ds.rows("edits") || {}, fresh = Object.keys(rows).filter(rid => !had.includes(rid)); if (!fresh.length) return;
