@@ -48,9 +48,9 @@ const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone wi
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
 gl.shadowMap.autoUpdate = false;          // shadows don't move with the camera, so they're redrawn only when the room changes
-const CHG = { n: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
+const CHG = { n: 0, t: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
 const viewShadow = () => { gl.shadowMap.needsUpdate = true; };   // only what's in view changed: the mirrors keep theirs
-const reshadow = () => { viewShadow(); CHG.n++; };
+const reshadow = () => { viewShadow(); CHG.n++; CHG.t = performance.now(); };
 /* the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
    switch builds no shaders; a light in a hideable group moves to the always-shown lightRig. still() (LIVE false) draws as it always did */
 const lightRig = new THREE.Group(); lightRig.name = "lightRig";
@@ -302,6 +302,27 @@ function draw() {                     // a frame: through the composer with AO, 
     gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; }   // the count covers every pass
   else gl.render(scene, camera);
 }
+/* N753 (edge speckle): a moulding's step is a fraction of a pixel wide across a room, so it drew as dashes. Once the picture has been
+   still a quarter second it is drawn SS_N times more, each a part of a pixel along, and the average shown: smooth edges, nothing extra
+   while you move (PCs' fans, N296). Not in the checks (software drawing takes seconds a picture); ?ss to try it there, ?noss for none */
+const SS_N = 8, SS = { n: 0, s: 0.6, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
+// never in the way of photos or parts still loading
+const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c
+  && now - (LOOP.drawnT || 0) > 250 && !UPQ.length && !upShade && !warmDue();
+const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - 0.5; };
+function ssStep() {
+  const c = AO.c, w = AO.w, h = AO.h, k = SS.n, pw = Math.floor(w * AO.pr), ph = Math.floor(h * AO.pr);
+  if (!SS.q) SS.q = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: null }, a: { value: 1 } }, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+    vertexShader: "varying vec2 u; void main() { u = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }",
+    fragmentShader: "uniform sampler2D t; uniform float a; varying vec2 u; void main() { gl_FragColor = vec4(texture2D(t, u).rgb, a); }" }));
+  if (!SS.rt) SS.rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, depthBuffer: false }); else if (SS.rt.width !== pw || SS.rt.height !== ph) SS.rt.setSize(pw, ph);
+  const u = SS.q.material.uniforms, auto = gl.autoClear, put = (to, tex, a) => { u.t.value = tex; u.a.value = a; gl.setRenderTarget(to); SS.q.render(gl); };
+  camera.setViewOffset(w, h, shift.x + halton(k + 1, 2) * SS.s / AO.pr, shift.y + halton(k + 1, 3) * SS.s / AO.pr, w, h);
+  c.renderToScreen = false; gl.info.autoReset = false;
+  try { c.render(); gl.autoClear = false; put(SS.rt, c.readBuffer.texture, 1 / (k + 1)); if (k > 1) put(null, SS.rt.texture, 1); }
+  finally { c.renderToScreen = true; gl.autoClear = auto; gl.info.autoReset = true; gl.setRenderTarget(null); applyShift(); }
+  SS.n++;
+}
 function syncRig() {                  // each frame: a rigged light follows its owner, and leaves with it (a rebuilt cabinet)
   for (let k = RIGGED.length - 1; k >= 0; k--) {
     const l = RIGGED[k], o = l.userData.owner;
@@ -334,7 +355,8 @@ function softLamps() {
   const loop = (kind, size, own) => { const call = "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
     const at = C.lights_fragment_begin.indexOf(call, C.lights_fragment_begin.indexOf(`get${kind}LightInfo(`)); if (at < 0) return;
     const lamp = kind === "Point" ? "pointLight" : "spotLight";
-    const soft = `#ifdef STANDARD
+    const soft = `if ( directLight.visible ) {
+		#ifdef STANDARD
 		{ float lampRough = material.roughness; vec3 lampWas = reflectedLight.directSpecular;
 		material.roughness = sqrt( min( 1.0, lampRough * lampRough + ${f(size / 2)} / max( 0.2, length( ${lamp}.position - geometryPosition ) ) ) );
 		${call}
@@ -346,9 +368,13 @@ function softLamps() {
 		}
 		#else
 		${call}
-		#endif`;
+		#endif
+		}`;
     C.lights_fragment_begin = C.lights_fragment_begin.slice(0, at) + soft + C.lights_fragment_begin.slice(at + call.length); };
   loop("Point", LAMP_R, n > 0); loop("Spot", SPOT_R, false);
+  /* N873: a lamp that's off or whose reach ends short of this pixel adds nothing, yet each was worked out in full for every pixel (most of
+     the house's, in any one room): it's skipped, the picture the same to the bit. An area light only by its colour (its tables are looked up) */
+  { const a = "RE_Direct_RectArea( rectAreaLight,"; C.lights_fragment_begin = C.lights_fragment_begin.replace(a, "if ( rectAreaLight.color != vec3( 0.0 ) ) " + a); }
   if (n) { C.lights_pars_begin = pars + C.lights_pars_begin;   // where this pixel is in the house, once
     C.lights_fragment_begin = C.lights_fragment_begin.replace("IncidentLight directLight;", "IncidentLight directLight;\nvec3 lampAt = geometryPosition * mat3( viewMatrix ) + cameraPosition;"); }
 }
