@@ -246,3 +246,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.27** (29 Dec 2026): Bedroom wall designs, wall taps fixed
 - **V7.28** (29 Dec 2026): Stairwell picture ledge kept in the living room
 - **V7.29** (29 Dec 2026): Shop pieces in each room's menu, with their shop on labels
+- **V7.30** (29 Dec 2026): The plan for the main buttons (docs only)
