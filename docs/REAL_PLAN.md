@@ -946,3 +946,15 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N905 | **What's picked is in sight:** a card opening scrolls each row of choices to its picked one (the plan's floor, a fitting, a colour were off the edge on a phone) | `27_house_menu.js` | | Built |
 | N906 | **Walls holds surfaces only:** its Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone | `23_finish.js` | after the rewording PR | Open |
 | N907 | **Each card's line says what's on:** Floor's "The plan's" names the floor, Walls' the colour | `23_finish.js` | after the rewording PR | Open |
+
+## 114. Every item's textures, more real (29 Dec 2026)
+
+Her words, 29 Dec 16:48: "make textures and render better of all items too". A look round at standing height (V7.18, PC size, Fast and HD): of 149 finishes in the house, 65 have no texture; the weakest seen were the pine furniture (lemon yellow, the photo's studio colour), the oak shelves (orange), every black piece (chairs, monitors, frames, legs: 642 pieces as flat card), the white plastics, the books' flat covers, and the gloss fridge and units drawing brush strokes as brushed steel's lines (her larder picture). Shared finishes first, so the new designs lift too. No new photo, no new shader kind; the photo budget (9.2 MB) and the speed budget kept.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N960 | **The wood photos as the wood looks in a room:** coated pine's lemon yellow to waxed honey, its darker stain and the oak veneer a little calmer (`build_textures.py --grade`, in place, once a key). Done: beds, drawers, balusters and shelves read as pine and oak, not orange | `house/textures/` | | Built |
+| N961 | **Gloss doors and the fridge smooth:** the gloss finish's brush strokes at 0.3 on the units and the white appliances (they drew as brushed steel's lines on a big door) | `20_4_house_build.js` (mat3) | | Built |
+| N962 | **Black and white plastics, powder coat:** chairs, screens' backs, frames, legs and the white cases a satin's fine stipple in their own colour (the wardrobes' foil, shared: no new photo), black still lifted to show its shape | `20_1_house_materials.js` (HTEX_AS), `20_4_house_build.js` | | Built |
+| N963 | **Books in cloth covers:** each book's colour over the canvas weave, fine | `20_1_house_materials.js` | | Built |
+| N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Open |
