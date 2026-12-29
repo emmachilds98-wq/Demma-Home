@@ -1010,7 +1010,24 @@ Her words, 29 Dec 16:48: "make textures and render better of all items too". A l
 | N963 | **Books in cloth covers:** each book's colour over the canvas weave, fine | `20_1_house_materials.js` | | Built |
 | N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Partly: a 1280 HD sheet (master, office, kitchen, WC) in the old project's files only. In this test browser the change is slight (the pine a little calmer; the plastics' foil and the books' weave hardly show at room distance). **Left for the next team:** look on her PC and iPhone; if the wood still reads orange, take `GRADE` further (restore the three maps from git first, the step runs once a key); the black plastics may want a stronger stipple of their own (a made texture, a few KB); the larder from inside (no view name: `R3D.set({aim})` after Stand) |
 
-## 117. Blinds and window dressings look buggy (29 Dec 2026, plan only: for the next team, not built)
+## 117. Bedroom wall storage and features, and made-to-fit pieces (29 Dec 2026)
+
+Her words, 29 Dec 16:48: "improve wall cupboard options for bedroom too and other wall features" (the evening plan is section 115).
+
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N950 | Hall: an oak drop-zone ledge in the corridor (110 × 12 at 100, a drawer, key hooks, a post rack), slot 142 | `model.py`, `22_kitopts.js` | WIP patch `bespoke/wip_n940_n945_and_n927.patch` (project files; drop its N927 part, shipped in group 1) | Built (`claude/project-thread-9ksek7`) |
+| N951 | Landing: a lit oak niche cabinet on the wall ahead (60 × 12 × 90, glass door and shelves), slot 131 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N952 | Bedroom 2: face-out record ledges on the side wall (two 100 × 9, six records), slot 123 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N953 | Bedroom 1: a jewellery cabinet with a mirror door in the gap by the wardrobes (42 × 10 × 60), slot 119 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N954 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`); the group's picks now stick: slot 108 was read as the kitchen's hob in every room (`23_finish.js` slotOf) |
+| N955 | Upstairs bathroom: an oak mirror cabinet with an open cubby, slot 151 | as N950 | as N950; the bathroom's ceiling box thread first | Built (`claude/project-thread-9ksek7`) |
+| N956 | **Better bedroom wall cupboards** (bedroom 1: 114, 115, 116; bedroom 2: 122, 123) | `model.py`, `22_kitopts.js` | | Built: bedroom 1's cupboards round a lit niche over the bed (114 `niche`); bedroom 2's oak-fronted cupboards with a lit record ledge under (123 `oak`) |
+| N957 | **More wall features** in the bedrooms and the office (display, lit niches, panelling, art) | as N956 | | Built: bedroom 1's oak slat wall over the headboard with a lit cap shelf (114 `slats`); the office's lit oak display box over the bifold (109 `lit`). Panelling is already in Walls for every room |
+| N958 | Office, living room (N745 window bench: needs the sofa as house pieces), hall and landing: storage looked over | as N956 | | Built in part: the hall's drop ledge (N950) and the landing's lit niche (N951). The living room can't take Designs yet: its sofa and media wall are drawn by the living room's own code, not as house pieces (N745) |
+
+## 119. Blinds and window dressings look buggy (29 Dec 2026, plan only: for the next team, not built)
 Her words, 29 Dec 19:26: "still showing some issues with the render of the roller blind too in the office bedroom 3, make textures of blinds and window decor better as seems very buggy right now". What the glitch looks like isn't known yet: **step one is to see it** (N966). Every cause below is a guess until then. Rules for both rows: nothing changes as she moves or turns (`steady-light`), furniture shapes stay as they are (only how the blinds and dressings look), stay inside `tools/perf_budget.json` (no new draws or shaders without telling the coordinator; she raises a limit, not an agent), and a blind or curtain still opens and closes (N831-N834).
 
 | Row | What | Files | Needs | State |

@@ -92,6 +92,7 @@ const GLOWQ = new THREE.Quaternion(), GLOWV = new THREE.Vector3();
 function glowCard(mat, cm, at) {
   const me = new THREE.Mesh(new THREE.PlaneGeometry(cm * M, cm * M), mat);
   me.position.copy(at); me.renderOrder = 5; me.userData.at = at.clone();
+  me.raycast = () => {};   // a glow is only seen, never tapped: it sat 15 cm from the camera and took every tap in a room (PR 679's lit ledges)
   me.onBeforeRender = (r, sc, cam) => { const p = me.parent; if (!p) return;
     p.getWorldQuaternion(GLOWQ).invert().multiply(cam.quaternion); me.quaternion.copy(GLOWQ);
     GLOWV.setFromMatrixPosition(cam.matrixWorld); p.worldToLocal(GLOWV); GLOWV.sub(me.userData.at);
@@ -107,7 +108,8 @@ function bulbHalos() {
   HALO = { mat, ms: [], glow: mat.clone(), gs: [] };   // the meshes hidden, not the material: a hidden material's shader was still built for the first picture (21 to 22); hidden meshes wait for the idle warm-up (precompile)
   const geo = new THREE.CircleGeometry(48 * M, 28); geo.rotateX(Math.PI / 2);   // facing down
   for (const F of Object.values(R.HOUSE3.floors)) for (const L of F.lights || []) { const g = FIN_PEND[L.room]; if (!g || L.drop != null) continue;
-    const me = new THREE.Mesh(geo, mat); me.position.copy(v3(L.x, L.y + 1.6, L.z)); me.renderOrder = 4; me.userData.halo = true; me.visible = false; g.add(me); HALO.ms.push(me); }
+    const me = new THREE.Mesh(geo, mat); me.position.copy(v3(L.x, L.y + 1.6, L.z)); me.renderOrder = 4;
+    me.userData.halo = true; me.raycast = () => {}; me.visible = false; g.add(me); HALO.ms.push(me); }
   for (const g of Object.values(FIN_PEND)) for (const c of [...g.children]) {   // N346: each fitting's lit bulb or dome (its own mesh in the light's group)
     const k = c.isMesh && c.material && c.material.userData.hk; if (k !== "bulb" && k !== "dome_lit") continue;
     c.geometry.computeBoundingSphere(); const me = glowCard(HALO.glow, k === "bulb" ? 24 : 44, c.geometry.boundingSphere.center);

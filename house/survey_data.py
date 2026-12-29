@@ -933,6 +933,24 @@ WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0
 LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
                     pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
                     src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
+# N950-N955 (the client, 29 Dec 2026: "can you make more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit
+# piece a room in the media wall's oak, each a new choice in a spot the room's Designs already clear (the walk, the doors, the radiators),
+# so it swaps with what is there. Options only, sizes E (made to fit). x/z: the wall's span, y: heights off the floor, d: out from the wall.
+BESPOKE_OPTS = dict(hall=dict(z=(135.0, 245.0), y=100.0, d=12.0, drawer=11.0),           # the corridor wall: 73 wide, 61 left past it at the hip
+                    landing=dict(x=(395.0, 455.0), y=(105.0, 195.0), d=12.0, shelves=(135.0, 165.0)),   # the wall ahead, clear of the mirror (x 463)
+                    bed2=dict(z=(-80.0, 20.0), ys=(118.0, 156.0), d=9.0, sleeve=31.4),   # the side wall, over the bed by the door and the amp
+                    master=dict(z=(154.0, 196.0), y=(110.0, 170.0), d=10.0),              # the head wall's gap between the sliders' track and the bedside
+                    office=dict(n=3),                                                     # the low cupboards' spot (OFFICE_OPTS low), drawers
+                    bath=dict(cubby=14.0),                                                # the mirror cabinet's spot (BATH_OPTS mcab), an open cubby under
+                    src="client (29 Dec 2026: more bespoke furniture and storage in every room) + E (made to fit, 18 mm oak)")
+# N956, N957 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom 1's head wall over
+# the headboard (118 high) between the bedsides, bedroom 2's side wall where its wall cupboards go, the office over its bifold. Each a new
+# choice in the group that holds that spot, so it swaps with what is there. Options only, sizes E (made to fit). y: off the floor, d: out.
+BEDWALL_OPTS = dict(slats=dict(z=(250.0, 403.0), y=(121.0, 200.0), slat=2.7, gap=1.3, cap=14.0),          # bedroom 1: oak slats over the bed, a lit cap shelf
+                    niche=dict(z=(249.0, 403.0), y=(165.0, 205.0), d=32.0, w=54.0),                     # bedroom 1: cupboards each side of a lit open niche
+                    bed2=dict(z=(-78.0, 40.0), y=(170.0, 230.0), d=32.0, ledge=dict(y=140.0, d=10.0)),   # bedroom 2: oak cupboards, a lit record ledge under
+                    office=dict(x=(289.0, 365.0), y=(212.0, 236.0), d=24.0),                             # the office over the bifold: a lit oak display box
+                    src="client (29 Dec 2026: better bedroom wall cupboards and wall features) + E (made to fit, 18 mm oak, a warm LED strip)")
 # N927 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): the lower landing's side wall,
 # by the back door's way out: a slim made-to-fit oak shoe cabinet, two tilt-out flaps (75 left to walk past). Options only, sizes E.
 BESPOKE_LOW = dict(z=(-120.0, -64.0), h=104.0, d=17.0, src="client (29 Dec 2026: more bespoke furniture and storage) + E (made to fit, 18 mm oak)")
