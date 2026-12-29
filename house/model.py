@@ -2258,11 +2258,10 @@ def kitchen_stores(o):
         o.box(cush, xa, Y(y), za, xb, Y(y + 4.5), zb)
         for bx0, bz0, bx1, bz1 in ((xa, za, xb, za + 3.0), (xa, zb - 3.0, xb, zb), (xa, za, xa + 3.0, zb), (xb - 3.0, za, xb, zb)):
             o.box(rim, bx0, Y(y + 4.5), bz0, bx1, Y(y + 10.0), bz1)
-    def cat_heater(za, zb, ya, yb):                                                                     # a pet-safe wall panel (a low-watt thermostatic one, E) on the west wall, its cable boxed up into the ceiling
-        o.box("pc_white", cxa, Y(ya), za, cxa + 3.0, Y(yb), zb)
-        for k_ in range(7): o.box("black", cxa + 3.0, Y(ya + 6 + k_ * (yb - ya - 14) / 6.0), za + 3, cxa + 3.4, Y(ya + 7.5 + k_ * (yb - ya - 14) / 6.0), zb - 3)
-        o.box("steel", cxa + 3.0, Y(ya + 2), zb - 8, cxa + 4.2, Y(ya + 5), zb - 5)                         # the thermostat dial
-        o.box("pc_white", cxa, Y(yb), za + 2.0, cxa + 1.8, Y(CEIL), za + 3.8)                              # the cable's conduit, up out of reach
+    def cat_pad(xa, xb, y, za, zb):                                                                     # N823: the Pet Remedy heated pad (survey_data.CAT_HEAT) under a fleece on a shelf top, cut down to fit it; its cable down to the trunking
+        o.box("cloth5", X(xa), Y(y), za, X(xb), Y(y + 1.0), zb)
+        o.box("cloth4", X(xa) + 1.0, Y(y + 1.0), za + 1.0, X(xb) - 1.0, Y(y + 3.6), zb - 1.0)
+        o.box("cloth5", X(xa) - 1.2, Y(y - 30), zb - 1.0, X(xa) - 0.2, Y(y + 1.0), zb)
     def cat_light(x, z):                                                                                  # a soft warm pendant (a piece to look at; the room's lights stay as they are)
         o.lathe("pc_white", x, Y(CEIL - 1.5), z, [(0, 0), (5, 0), (5, 1.5), (0, 1.5)])
         o.tube("black", "y", Y(CEIL - 22), Y(CEIL - 1.5), x, z, 0.3, 4)
@@ -2297,7 +2296,7 @@ def kitchen_stores(o):
         o.lathe("cloth6" if xs_ < 260 else "brass", X(xs_), Y(ym_ - 5), cz1 - 10.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])
     o.tube("cloth2", "y", Y(CEIL - 30), Y(CEIL - 3), X(262.0), Zn(14.0), 0.2, 4)                       # a feather wand's cord hung from the ceiling,
     o.box("cloth1", X(262.0) - 1.5, Y(CEIL - 40), Zn(14.0) - 0.5, X(262.0) + 1.5, Y(CEIL - 30), Zn(14.0) + 0.5)   # its feathers
-    cat_heater(cz0 + 31.0, cz0 + 55.0, 48.0, 100.0); cat_light(X(246.0), Zn(18.0))                       # N681: a heater by the first step, a soft pendant over the lobby
+    cat_pad(196.0, 232.0, 38.0 + 4.4, cz1 - 25.0, cz1); cat_light(X(246.0), Zn(18.0))                       # N823: the heated pad on the first step, a soft pendant over the lobby
     bed_round(X(250.0), 80.4, cz1 - 14.0, 11.0, "cloth4", "cloth6")                                       # a second bed: a round one on step 2
     o.tube("rattan", "y", Y(100), Y(CEIL - 3), X(250.0), Zn(3.0), 1.3, 8); o.lathe("rattan", X(250.0), Y(96), Zn(3.0), [(0, 0), (3, 0), (4, 4), (3, 8), (0, 8)])   # a hanging sisal rope with a knot to bat and climb
     o.box("rattan", X(232.0), Y(0), cz0 + 4.0, X(252.0), Y(1.0), cz0 + 24.0)                              # a sisal mat just inside the way in (the lobby)
@@ -2367,7 +2366,7 @@ def kitchen_stores(o):
     o.box("rattan", X(266.0), Y(15), cz0, X(286.0), Y(100), cz0 + 1.4)                                       # a sisal board east of the way in
     o.box("rattan", X(194.0), Y(15), cz0, X(218.0), Y(100), cz0 + 1.4)                                       # and one west of it
     o.tube("steel", "y", Y(166), Y(150), X(236.0), cz1 - 27.0, 0.12, 4); o.lathe("cloth5", X(236.0), Y(145), cz1 - 27.0, [(0, 0), (2.5, 0), (3, 3), (2.5, 6), (0, 6)])   # a ball on a cord
-    cat_heater(cz0 + 4.0, cz0 + 28.0, 30.0, 82.0); cat_light(X(236.0), cz0 + 20.0)                         # N681: a heater on the west wall, a soft pendant over the lobby
+    cat_pad(196.0, 220.0, 41.0, cz1 - 30.0, cz1); cat_light(X(236.0), cz0 + 20.0)                         # N823: the heated pad on the bench, a soft pendant over the lobby
     bed_round(X(238.0), 41.0, cz1 - 14.0, 11.0, "cloth2", "cloth6")                                       # a round bed on the bench's carpet top
     o.tube("cloth5", "x", X(260.0), X(286.0), Y(11), cz0 + 13.0, 10.0, 12)                                 # a play tunnel on the floor by the door
     # N792: the way in (the N664 hole, central on the wall from the floor, N670) gets a real cat flap in every cat layout: a painted board fills
