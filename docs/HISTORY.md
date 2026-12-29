@@ -236,3 +236,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.17** (29 Dec 2026): the menus: tips never over a card, each row opens on what's picked
 - **V7.18** (29 Dec 2026): the plan says Card Room Green and the grey sofa bed, as your look
 - **V7.19** (29 Dec 2026): the menus: Walls holds surfaces only, Floor names her floor, the cat cupboard keeps its tab
+- **V7.20** (29 Dec 2026): Bathroom: the ceiling box moved off the slope's top, the light over the bath where you circled
