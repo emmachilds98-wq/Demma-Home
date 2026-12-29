@@ -75,7 +75,10 @@ if (R.FIRM) { DEF.sugg = Object.fromEntries(R.FIRM.sugg.map(k => [k, true])); DE
   DEF.beside = R.FIRM.beside; DEF.cabw = R.FIRM.cabw; DEF.decor = Object.assign({}, DEF.decor, R.FIRM.decor);
   DEF.ideas = Object.fromEntries((R.FIRM.ideas || []).map(k => [k, true])); }
 /* N99: the stair curtain up by default, drawn back so the stairs stay open */
-if (R.STAIR_CURTAIN) { DEF.sugg.stairscurtain = true; DEF.scopen = true; }   // the C-table is in the plan   // the window corner holds the plant stand or the record shelf   // the table by the stairs by default; the laser off
+if (R.STAIR_CURTAIN) { DEF.sugg.stairscurtain = true; DEF.scopen = true; }
+/* N890, the client 29 Dec: "i want my version of the house plan to be what appears for everyone": her V7.14 link's living room */
+const MINE29 = { paint: "card_room", sofa: "grey", scene: "film", lv: { strip: 10, uprights: 15, bias: 0, bar1: 60, bar2: 10, lamp: 60, accent: 35 } };
+Object.assign(DEF, MINE29);   // the C-table is in the plan   // the window corner holds the plant stand or the record shelf   // the table by the stairs by default; the laser off
 const KEY = "mw18-3d";
 const S = Object.assign({}, DEF, store.get(KEY, {}));
 S.hgarden = true; S.hstreet = false;   // N310, the client 27 Nov: "remove neighbours by default but ensure my fences, driveway and walkways still exist unless i choose to remove them"; N181 (13 Nov): every open starts so (a saved choice doesn't come back)
@@ -154,6 +157,10 @@ oldScene(S);
 if (!(S.scene in SCENES)) S.scene = DEF.scene;
 if (S.tod !== "day") S.tod = "evening";
 const LAYERS = ["strip", "uprights", "bias", "bar1", "bar2", "lamp", "accent"];   // accent, the glass case, the bar, the PC and the like
+if (!S.v890) {   // N890: once, a device still on the old defaults (pale mint, the green sofa bed, Evening as it came) moves to hers; its own picks stay
+  S.v890 = 1; if (S.paint === "mint") S.paint = MINE29.paint; if (S.sofa === "bed") S.sofa = MINE29.sofa;
+  if (S.scene === "evening" && (!S.lv || LAYERS.every(k => (S.lv[k] ?? 0) === (SCENES.evening.levels[k] ?? 0))) && S.master === 100) S.scene = "film", S.lv = Object.assign({}, MINE29.lv); }
+if (S.lv === DEF.lv) S.lv = Object.assign({}, MINE29.lv);   // her levels, its own copy
 if (!S.lv) S.lv = Object.assign({}, SCENES[S.scene].levels);
 if (S.lv.accent === undefined) S.lv.accent = SCENES[S.scene].levels.accent ?? 70;      // a room saved before Accents
 const tableOpen = () => S.dining && S.dining !== "folded";
