@@ -500,10 +500,8 @@ const FIN_PAIRS = {
   sage: [["#f8f4e3", "Little Greene Stock"], ["#e9e6d5", "Little Greene Portland Stone Pale"], ["#e1dbc6", "Little Greene Green Stone Light"], ["#d2ceb8", "Little Greene Green Stone"],
     ["#cab49c", "Little Greene Lute"], ["#c09f66", "Little Greene Bassoon"], ["#5371b8", "Little Greene Mambo"], ["#132019", "Little Greene Obsidian Green"]] };
 const finPairs = hex => { const k = hex && Object.keys(R.PAINTS || {}).find(q => R.PAINTS[q].hex.toLowerCase() === hex.toLowerCase()); return (k && FIN_PAIRS[k]) || []; };
-function finCurtTray(room) {   // the living room's curtains (its Look); N227: any other room's windows, each to its own card
-  const liv = room === LIVR, now = liv ? S.decor.curtains : "", W = liv ? [] : winsOf(room);
-  if (!liv) return W.length ? `<span class="r3d-finlab">${W.length > 1 ? "Its windows" : "Its window"}</span><div class="r3d-finsc" role="group" aria-label="Windows">`
-    + W.map((w, j) => { const q = winNow(room, j); return `<button type="button" data-actopen="win:${room}:${j}">${W.length > 1 ? `${j + 1}: ` : ""}${finCap(winSay(q.k, q.c))}</button>`; }).join("") + `</div>` : "";
+function finCurtTray() {   // the living room's curtains (its Look); N906: a house room's windows are in its Designs
+  const now = S.decor.curtains;
   return `<span class="r3d-finlab">Curtains</span><div class="r3d-finsc" role="group" aria-label="Curtains">`
     + LIV_CURT.map(([v, t]) => `<button type="button" data-fincurt="${v}" aria-pressed="${now === v}">${t}</button>`).join("") + `</div>`;
 }
@@ -962,14 +960,15 @@ function stairTray(room) {
 function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, boards and tiles; N209: "Bedroom 2 · Grey carpet"
   if (finScope !== "room" && finScope !== "floor") finScope = "room";
   const now = finGet(room, 5), plan = finPlanFloor(room), laid = finLaid(room), own = room === FIN_OWN, u = now && now !== plan && now !== laid && roomUps(room).find(q => q.k === "5=" + now);
-  const st = own ? "Its own" : now && now === plan ? "The plan's" : now && now !== laid ? ["Your pick", u ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ") : "As it is";
+  const nf = finFloorName(now || laid);   // N907: the line names the floor (the menu shows no title)
+  const st = own ? "Its own" : now && now === plan ? `The plan's: ${nf}` : now && now !== laid ? [`Your pick: ${nf}`, u ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ") : `As it is: ${nf}`;
   const bs = finButtons(now !== plan && !own && ["The plan's", { finf: "plan" }], "the room as it is", finCopyBtns(room));
   const tray = own ? null : `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Where it goes">${[["room", "This room"], ["floor", "Whole floor"]].map(([k, t]) => `<button type="button" data-finsc="${k}" aria-pressed="${finScope === k}">${t}</button>`).join("")}</div>`
     + finTray("Floors", FIN_FLOORS.map(([k, t]) => finSwatch("finf", k, t, finFloorCol(k), now === k)).join(""), false) + `</div>`;
   const more = room === "landing" ? stairTray(room) : null;   // a rug is in Designs
-  return [`${roomName(room)} · ${finFloorName(now || laid)}`, st, bs, null, tray, more];
+  return [`${roomName(room)} · ${nf}`, st, bs, null, tray, more];
 }
-let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture · Curtains) and the card it's on
+let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture; the living room's Curtains) and the card it's on
 function finCard(id) {   // [title, now, buttons, -, the tray]
   const [, room, s] = id.split(":"), slot = +s, ceil = slot === 4, slope = slot === 29, v = finGet(room, slot);   // N214: a wall's own, else its side's; the slopes' own colour
   const now = slope ? (LIV_HEX.test(v || "") ? v : null) : v || (slot >= 30 ? finGet(room, finSide(room, slot)) : null);
@@ -985,12 +984,13 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (finScope === "floor" || (liv && slot === 17) || slope) finScope = "room";
   const wood = slot === 17;   // N216: a room's skirting, door leaves, frames and radiators
   if ((ceil || wood || (liv && !named)) && finScope === "wall") finScope = "room";
-  const nm = slope && !now ? (v ? "With the walls" : "With the ceiling") : drawn ? "The plan's" : finCap(finName(now)), mine = finMine();
+  const pc = !liv && drawn && (planFin()[room] || {})[slot], mine = finMine();   // N907: the plan's colour by its name
+  const nm = slope && !now ? (v ? "With the walls" : "With the ceiling") : drawn ? (LIV_HEX.test(pc || "") ? `The plan's: ${finCap(finName(pc))}` : "The plan's") : finCap(finName(now));
   const scopes = slope ? [["", "With the ceiling"], ["walls", "With the walls"]] : liv && slot === 17 ? [] : ceil || wood || (liv && !named) ? [["room", "This room"], ["house", "Whole house"]] : [["wall", "This wall"], ["room", "This room"], ["house", "Whole house"]];
-  const tabs = ceil || wood || slope ? [] : [["paint", "Paint"], ...(liv ? [] : [["paper", "Paper"], ["panels", "Panels"], ["picture", "Picture"]]), ...(finCurtTray(room) ? [["curtains", "Curtains"]] : [])];
+  const tabs = ceil || wood || slope ? [] : [["paint", "Paint"], ...(liv ? [["curtains", "Curtains"]] : [["paper", "Paper"], ["panels", "Panels"], ["picture", "Picture"]])];   // N906: a house room's in Designs
   if (!FIN_TAB || FIN_TAB.id !== id || !tabs.some(([k]) => k === FIN_TAB.k)) FIN_TAB = { id, k: "paint" };   // N265: a wall's card opens on its paint
   const chips = tabs.length ? `<div class="r3d-finsc" role="group" aria-label="What's on it">${tabs.map(([k, t]) => `<button type="button" data-fintab="${k}" aria-pressed="${FIN_TAB.k === k}">${t}</button>`).join("")}</div>` : "";
-  const side = finSide(room, slot), other = { paper: () => finPaperTray(room, side), panels: () => finPanelTray(room, side), picture: () => finPicTray(room, side), curtains: () => finCurtTray(room) }[FIN_TAB.k];
+  const side = finSide(room, slot), other = { paper: () => finPaperTray(room, side), panels: () => finPanelTray(room, side), picture: () => finPicTray(room, side), curtains: () => finCurtTray() }[FIN_TAB.k];
   const tray = other ? `<div class="r3d-fin">${chips}${other()}</div>` : `<div class="r3d-fin">${chips}<div class="r3d-finsc" role="group" aria-label="${slope ? "The slopes" : "Where it goes"}">${scopes.map(([k, t]) => `<button type="button" data-fin${slope ? "slope" : "sc"}="${k}" aria-pressed="${slope ? (v || "") === k : finScope === k}">${t}</button>`).join("")}</div>`
     + `<div class="r3d-fintray" role="group" aria-label="Colours">${finSw(finSwatches(), now)}`
     + `<label class="sw any" title="Any colour"><input type="color" data-finany="1" value="${now || "#f4f3ef"}" aria-label="Any colour"><span>Any</span></label>`
