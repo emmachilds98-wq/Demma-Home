@@ -948,7 +948,17 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N907 | **Each card's line says what's on:** Floor's "The plan's: Grey oak LVT" (the menu shows no title), Walls' "The plan's: Card Room Green" | `23_finish.js` | after the rewording PR | Built |
 | N908 | **A small space is its own place** (her words, 29 Dec 16:45: "if im in the cat cupboard or smaller areas and pan the camera because im technically in the kitchen it keeps changing the design menu to that room, can we stop that"). The cupboard's box is inside the kitchen's, and where you stood took the first room found: now the smallest (`roomIn`), so the menu stays on the cupboard while you look round, and changes only when you walk out or tap a tab. Done: standing in the cupboard says Cupboard (it said Kitchen) | `14_views_walk.js` | | Built |
 
-## 114. Every item's textures, more real (29 Dec 2026)
+## 114. Curtains with no gaps, blinds in the window (29 Dec 2026)
+
+Her words, 29 Dec 16:42: "bedroom 1 curtains have gaps in when drawn and blinds sit above the window rather than in the window area".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N940 | **Bedroom 1's curtains drawn with no gaps:** each panel one soft cloth (a waved section along its width), not strips set at different depths (seen from the side, light showed between them) | `model.py` (`master_dress`) | | Built |
+| N941 | **Bedroom 2's blind in the recess:** its case under the head inside the opening (the dormer frame is almost flush), tight to the sides, down to the sill, as bedroom 3's (N832) | `model.py` (`bed2`) | | Built |
+| N942 | **A window's roller or Roman blind (her pick on its card) in the recess:** headrail under the head, cloth between the reveal's sides, not face-fixed over the window | `23_finish.js` (`winGeos`) | | Built |
+
+## 116. Every item's textures, more real (29 Dec 2026)
 
 Her words, 29 Dec 16:48: "make textures and render better of all items too". A look round at standing height (V7.18, PC size, Fast and HD): of 149 finishes in the house, 65 have no texture; the weakest seen were the pine furniture (lemon yellow, the photo's studio colour), the oak shelves (orange), every black piece (chairs, monitors, frames, legs: 642 pieces as flat card), the white plastics, the books' flat covers, and the gloss fridge and units drawing brush strokes as brushed steel's lines (her larder picture). Shared finishes first, so the new designs lift too. No new photo, no new shader kind; the photo budget (9.2 MB) and the speed budget kept.
 
