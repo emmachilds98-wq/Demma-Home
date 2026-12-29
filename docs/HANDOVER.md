@@ -36,7 +36,7 @@ upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bat
    a layout in the bar's space keeping her two stools, the boiler's pipes stop at the bar (her words: none further down till her photo), the
    tall unit clear of her door. Shows "dirty": merge main and fix the conflict.
 5. **PR 648** (N800 to N803, `claude/project-thread-sb9bn0`): the Designs menu by part of the room, then every menu the same way (N800 to N807,
-   section 101 on its branch). Only the plan is pushed. Build N800 (each `KOPT()` group gets `part`) and ship it first, then N801 to N807 in order.
+   section 101 on its branch). Only the plan is pushed. Build N800 (each `KOPT()` group gets `part`) and ship it first, then N801 to N807 in order. N800 covers the groups the other PRs add: the WC's 162 to 165, the lower landing's 170, the door's 180, the litter trays' 148 and 196.
 6. **PR 649** (N810, `claude/project-thread-vv2jni`): built-in litter trays, part built. The pieces are in `model.py` and
    `survey_data.LITTER` (a jumbo open tray, 60 × 42 × 14, with a 23 × 26 way in). The WC can't take one: only 34 cm is free beside her
    moved toilet. Recommended: a lift-lid tray in the hall's shoe bench (made 48 deep) and a pull-out drawer in the larder under the stairs.
