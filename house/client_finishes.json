@@ -76,7 +76,8 @@
    "103": "gloss",
    "105": "chimney",
    "108": "gas",
-   "190": "tree"
+   "190": "tree",
+   "104": "custom"
   },
   "bathroom": {
    "0": "#cfd9d0",

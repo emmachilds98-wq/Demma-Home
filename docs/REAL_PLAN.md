@@ -948,6 +948,45 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N907 | **Each card's line says what's on:** Floor's "The plan's: Grey oak LVT" (the menu shows no title), Walls' "The plan's: Card Room Green" | `23_finish.js` | after the rewording PR | Built |
 | N908 | **A small space is its own place** (her words, 29 Dec 16:45: "if im in the cat cupboard or smaller areas and pan the camera because im technically in the kitchen it keeps changing the design menu to that room, can we stop that"). The cupboard's box is inside the kitchen's, and where you stood took the first room found: now the smallest (`roomIn`), so the menu stays on the cupboard while you look round, and changes only when you walk out or tap a tab. Done: standing in the cupboard says Cupboard (it said Kitchen) | `14_views_walk.js` | | Built |
 
+## 115. Her 29 Dec evening requests, one plan (29 Dec 2026)
+
+Her words, 29 Dec 16:38: "can you make more bespoke furniture and storage ideas in all rooms for the designs"; 16:46 (a picture of the larder,
+cupboards, worktop and shelves running on under the stairs' slope): "can you make the larder designs by default make more use of the under the
+stair space like this way"; 16:48: "improve designs for covering the boiler, all cat cupboard designs have bowls and various options, the larder
+designs could be expanded too as well as downstairs bathroom. improve wall cupboard options for bedroom too and other wall features. make textures
+and render better of all items too. now consolidate all my requests and write the plan and distribute correctly through threads".
+New designs are options in each room's Designs, off by default; her plan (`plan_finishes.json`, `base_edits.json`) stays. Cheap to draw: existing
+materials, a few boxes a piece (the perf budget is hers to raise). **Order:** groups 4 to 6 ship first, then the designs in groups, merges timed one
+at a time (each merge cancels the running publish).
+
+**Group 1: the larder, cats, boiler, kitchen, downstairs bathroom, garage** (thread "Design bespoke furniture and storage ideas")
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N920 | **Every larder design uses the space under the stairs' slope**, as her picture: units carry on into the void under the flight (x 382 on), stepped to the soffit (`_UnderSlope`, 36 back: her own move); her card (17:20): the made-to-fit cupboards are the plan (`plan_finishes` kitchen 104, v 10), her old moves of them dropped (`base_edits` dropped) | `model.py` `kitchen_stores`, `survey_data.LARDER` | first; litter drawer (196) and cat designs kept clear | Built |
+| N921 | **The beige patch on the larder's tall door** (her picture): it is her fridge-freezer's cream water dispenser (from her photos), not a fault | | with N920 | Done (nothing to change) |
+| N922 | **More larder designs** (her "could be expanded"): oak crates on a frame, 30 deep, three tiers, stepped to the slope (E, made to fit); more later | `model.py`, `survey_data.py` `LARDER["crates"]`, `22_kitopts.js` 104 | after N920 | Built (crates, pictured at PC and phone: project files `larder-crates/`) |
+| N923 | **Every cat cupboard design has the bowls** (2 wet metal, 1 china dry, 1 metal water, N822), a way each: the cat home on a raised oak feeder (water under the shelves), the dens on an oak tray by the door (a water fountain on the bench), cats and cleaning on a mat (water under the ledge), the cat tree's mat as before (`cat_feed`) | `model.py`, `22_kitopts.js` 190 | | Built |
+| N924 | **Better boiler covers**: two more on the same shell, the manual's gaps kept: sage Shaker doors (a frame round a sunk panel, brass knobs) and an oak front with three spice rails | `model.py`, `22_kitopts.js` 103 | | Built |
+| N925 | **The kitchen's designs** looked over with the boiler covers | `22_kitopts.js` 102, 105 | after N924 | Looked over (29 Dec, with the bars, extractors and sliding door: sheet `kitchen-lookover-n925/`): nothing plainly wrong |
+| N926 | **More downstairs bathroom (WC) designs**, the toilet and basin kept: an oak roll cubby beside the toilet (160), an oak-framed mirror with a ledge (162), oak slat half panelling (164) | `model.py` `wc_options`, `22_kitopts.js` 160-165 | | Built |
+| N927 | **A slim tilt-out oak shoe cabinet** on the lower landing by the back door's way (56 × 17 × 104, 75 left to walk) | `model.py` `lowland_shoes`, `22_kitopts.js` 170 | | Built |
+| N928 | **The garage's designs** looked over and added to where a spot is free | `model.py`, `22_kitopts.js` | | Looked over (29 Dec, the six pictures from N830): nothing plainly wrong |
+| N929 | **Each row seen in 3D**, pictures to her | project files `larder-cats/` | each row | Seen at PC (project files `pr682-looks/`, `larder-crates/`): boiler Shaker and spice-rail covers, WC cubby, mirror cabinet and sage panelling, larder crates; the larder's earlier ones in `larder-cat2/`. Not yet clearly framed: the cat cupboard's bowls (earlier pictures in `cat-round4/`); phone pictures |
+| N931 | **Every storage idea is listed under the part of the room it goes on** (cupboards, walls, window, doors), not in one lump; the lump stays for links | `08_house_catalogue.js` `ideaPart`, `27_house_menu.js` | with N906 | Built (30 Dec: not looked at in a browser) |
+
+**Group 2: bedrooms, office, living room, hall and landing** (thread "Design bedroom wall storage and features"): its own rows, N950 to N958 (PR 679).
+
+**Group 3: textures and rendering of every item** (thread "Make every item's textures realistic")
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N960 | **Every item's materials and textures more real** within the speed budget, before and after pictures | `model.py` MATS, room3d materials | after groups 4 to 6 | Open |
+
+**Groups 4 to 6 (their own threads' rows, ship first):** 4, the upstairs bathroom's ceiling box and its light's position ("Move bathroom ceiling box and
+light"); 5, bedroom 1's curtain gaps and blinds inside the window ("Fix curtain gaps and blind positions"); 6, the Walls and Floor menus (N906, N907,
+PR 677) and the menu staying on the room she is in ("Improve menus and design names").
+
 ## 114. Curtains with no gaps, blinds in the window (29 Dec 2026)
 
 Her words, 29 Dec 16:42: "bedroom 1 curtains have gaps in when drawn and blinds sit above the window rather than in the window area".

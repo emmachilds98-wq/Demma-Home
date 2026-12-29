@@ -129,7 +129,9 @@ function dgGroups(r) {
   if (["kitchen", "bathroom", "wc"].includes(r)) { const q = tileOf(r); go("also", r === "bathroom" ? "The tiles" : "The splashback", `fin:${r}:90`, q ? q.st[1] : "The plan's", !!q); }
   const own = (key, name, part, tray, on, now, plan = "") => { if (tray) L.push({ key, name, part, tray, on, plan, now }); };
   const rug = finGet(r, 18) || "", pl = finGet(r, 23) || "", id = ideasIn(r), io = ideaOn(r).length;
-  if (id.length) own("ideas", "Storage ideas", "storage", ideaTray(r), io, `${io} of ${id.length} showing`, 0);
+  if (id.length) { own("ideas", "Storage ideas", "none", ideaTray(r), io, `${io} of ${id.length} showing`, 0);   // N931: all of them (kept for links), and each idea again under its part of the room
+    for (const [k, t] of [["storage", "Cupboards and storage"], ["wall", "On the walls"], ["window", "By the window"], ["door", "Doors and over them"]]) { const q = id.filter(i => ideaPart(i) === k);
+      if (q.length) { const n = q.filter(i => ideaOn(r).includes(i.id)).length; own("ideas_" + k, q.length === 1 ? q[0].n : "Ideas", k, ideaTray(r, k), n, `${n} of ${q.length} showing`, 0); } } }
   own("rug", "Rug", "soft", finRugTray(r), rug, (FIN_RUGS.find(([k]) => k === rug) || [0, "None"])[1]);
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
   return L;
