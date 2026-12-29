@@ -14,7 +14,14 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
     // N792: in the bar's own space, the back door and its swing clear, the radiator kept clear
     ["short", "Shorter bar, tall unit", "The bar ends over the radiator, your stools at it; a gloss 35 × 60 × 212 larder unit by the door (E)", "#7f8d72",
-      [300, 500], ["kopt.bar.short", "kopt.bar.short.stool", "kopt.bar.short.stool2", "kopt.bar.tall"]]] },
+      [300, 500], ["kopt.bar.short", "kopt.bar.short.stool", "kopt.bar.short.stool2", "kopt.bar.tall"]],
+    // N796: no bar, the radiator and both doors clear; her two stools kept in each
+    ["bistro", "High bistro table", "60 Ø oak at 92 on a black pedestal, by the radiator, not over it; your two stools (E)", "#b8844f",
+      [90, 180], ["kopt.bar.bistro", "kopt.bar.bistro.stool", "kopt.bar.bistro.stool2"]],
+    ["island", "Trolley island", "Oak-topped trolley 80 × 50 at 90 on castors, a drawer and a shelf; wheel it where you need it; your stools (E)", "#c9a06a",
+      [150, 300], ["kopt.bar.island", "kopt.bar.island.stool", "kopt.bar.island.stool2"]],
+    ["wall", "Counter on the cupboard", "Oak 90 × 40 at 92 that folds flat on the cupboard's kitchen wall, the cats' way in kept under it; your stools (E)", "#a87a48",
+      [110, 220], ["kopt.bar.wall", "kopt.bar.wall.stool", "kopt.bar.wall.stool2"]]] },
   103: { name: "Boiler cover", plan: "now", tap: ["kitchen.boiler"], c: [
     ["now", "As it is", "The boiler on show", "#f2f2f0", [0, 0], []],
     ["oak", "Oak slats", "Oak box to the ceiling round the 40 × 70 × 30 boiler, slatted lift-off front; 15 clear below (Alpha E-Tec manual)", "#b8844f", [120, 220], ["kopt.boiler.oak"]],

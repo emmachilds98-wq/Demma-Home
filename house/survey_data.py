@@ -213,6 +213,15 @@ KITCHEN_OPTS = dict(slim=dict(d=30.0, h=92.0, t=3.8, brackets=(-298.0, -170.0, -
                     # z -138, her door's side; the radiator kept clear): short, the bar cut to end at -184 (over
                     # the radiator) and the 35 wide tall unit by the door
                     short=dict(z1=-184.0, stools=((276.0, -280.0), (276.0, -222.0))),
+                    # N796 (coordinator for the client, 29 Dec: more without the bar): bistro, a 60 Ø table at 92 by the radiator (5 off
+                    # it), her stools at its west and south sides, out of the back door's swing (z under -233 at x 228 to 304); island, an
+                    # oak-topped trolley 80 × 50 at 90 on castors mid-floor, her stools on its east side (80 to the east units, 64 to the
+                    # bar wall); wall, a 90 × 40 fold-down counter at 92 on the cupboard's kitchen wall (z -23.8, x 190.5 to 290.7), the cat
+                    # vent under it kept, her stools in front, flat to 12 when not used. No other wall is free: the bar wall has the
+                    # radiator and her door, the back wall the window and the back door, the east and front walls the units (E)
+                    bistro=dict(c=(320.0, -215.0), r=30.0, h=92.0, stools=((268.0, -215.0, "+x"), (320.0, -163.0, "-z"))),
+                    island=dict(x=(140.0, 220.0), z=(-180.0, -130.0), h=90.0, stools=((246.0, -170.0), (246.0, -140.0))),
+                    wall=dict(x=(195.0, 285.0), z=-23.8, d=40.0, h=92.0, stools=((218.0, -86.0), (262.0, -86.0))),
                     # N791: two more covers, the same service gaps: gloss doors to match the wall cupboards; an oak frame, a cane front
                     # gas (N790): a gas pipe for a gas cooker or hob, teed off the boiler's gas pipe where it comes down from the ceiling
                     # beside it (her photo, 29 Dec: x 361.8, z -252, at 140), down to 118 under any boiler cover's base, 15 mm copper clipped to the back wall, out past the cover's front (x 330: never inside
