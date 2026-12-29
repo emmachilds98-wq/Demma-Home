@@ -76,13 +76,25 @@ TYPES = {
     "airer": dict(n="Ceiling pulley airer, made to length", look="st_airer", what="cast-iron rack ends, four pine laths cut to the place, a pulley",
                   size=lambda w, d, h: (w, min(d, 38), min(h, 17)), oak=lambda W, D, H: 0,
                   fit=lambda W, D, H: [("Clothesmaid kit with laths cut to length", 1, 74.99 + 15 * max(0, (W - 90) / 30))], days=0.25),
+    # N740, N741, N744 (REAL_PLAN section 100)
+    "radbench": dict(n="Window bench over the radiator", look="mf_radbench", what="an oak top under the sill on a slatted front the heat comes through, a cushion",
+                     size=lambda w, d, h: (w, min(d, 40), min(h, 78)), oak=lambda W, D, H: _oak((W, D), (D, H), (D, H), (W, H / 2)),
+                     fit=lambda W, D, H: [("seat cushion, made to length (E)", 1, 60)], days=1.5),
+    "bedhead": dict(n="Bed-head bridge with lit shelves", look="mf_bedhead", what="an oak cupboard over each bedside, a lit shelf under it, a shelf over the print joining them",
+                    size=lambda w, d, h: (w, min(d, 30), h), oak=lambda W, D, H: _oak(*[(41, H)] * 4, *[(41, D)] * 6, (W, D), (W, 20)),
+                    ply=lambda W, D, H: _oak((82, H)), fit=lambda W, D, H: [("hinges", 4, HINGE), ("knobs", 2, 4), ("LED strips and driver", 1, 30)], days=2.5),
+    "tower": dict(n="Lit display tower", look="mf_tower", what="an open oak tower of four shelves, a warm LED strip under each, for her knick-knacks",
+                  size=lambda w, d, h: (w, min(d, 30), h), oak=lambda W, D, H: _oak((H, D), (H, D), *[(W, D)] * 5),
+                  ply=lambda W, D, H: _oak((W, H)), fit=lambda W, D, H: [("LED strip and driver", 1, 18)], days=1),
 }
 # The plan's named pieces, where a place takes them (a nook's id, or the place's own); the gaps' pieces by what their place takes.
 NAMED = {"records": "records", "faceout": "faceout", "bath_slope": "slope", "store": "pullout", "hall_floor3": "bench",
-         "landing_floor4": "alcove", "landing_floor5": "alcove"}
+         "landing_floor4": "alcove", "landing_floor5": "alcove",
+         "master_winseat": "radbench", "master_bedhead": "bedhead"}
 # N700: more than one piece a place (a place's first piece is _type_for's): (place, type), id mf_<place>_<type>
 EXTRA = [("landing_floor3", "display"), ("landing_floor3", "fullcab"), ("landing_floor6", "fullcab"), ("landing_floor2", "fullcab"),
-         ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall")]
+         ("master_floor2", "fullcab"), ("kitchen_floor2", "pantry"), ("hall_floor2", "bench"), ("garage_floor1", "workwall"),
+         ("office_low", "tower")]
 GAP_TYPE = {"wall": "wallcab", "lamp": "lamp", "table": "sidetable"}
 
 
