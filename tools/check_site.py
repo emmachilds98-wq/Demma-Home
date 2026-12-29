@@ -377,8 +377,9 @@ ADD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeou
     const o = { clientX: r.left + (c.x + 1) / 2 * cv.clientWidth, clientY: r.top + (1 - c.y) / 2 * cv.clientHeight, bubbles: true, pointerId: 1, button: 0, isPrimary: true };
     cv.dispatchEvent(new PointerEvent('pointerdown', o)); cv.dispatchEvent(new PointerEvent('pointerup', o)); await sl(600); card = D.actId; tried.push([x, z, Math.round(o.clientX), Math.round(o.clientY), card]); if (card === 'fin:bed2:5') break; }
   const g = q('#r3d-act [data-hmsec="dg"]'); if (g) { g.click(); await sl(400); }   // N553: the floor's Designs, then Add a piece (the tap's spot kept)
-  const b = q('#r3d-act [data-hadd]'); if (!b) return { card, tried }; b.click(); await sl(300);
-  const id = (D.actId || '').split(':')[1]; q('#r3d-act [data-hcatk$=":shelves"]').click();
+  const o2 = q('#r3d-act [data-actopen="dg:bed2:pcs_shelves"]'); if (!o2) return { card, tried }; o2.click(); await sl(400);   // N932: the piece is in the room's menu, under its part
+  const b = q('#r3d-act [data-hnew="bed2:bookcase"]'); if (!b) return { card, tried, nob: 1 }; b.click(); await sl(300);
+  const id = (D.actId || '').split(':')[1];
   const E = D.HEDITS, ok = await wait(() => E[id] && E[id].add === 'bookcase' && D.PICK.first.some(p => p.id === id)); await sl(300);
   const t = ok && E[id].to, wall = ok && [Math.abs(t[0] - 0.5), Math.abs(t[3] - 269.5), Math.abs(t[2] + 308.5), Math.abs(t[5] - 79)].some(d => d < 1);   // bedroom 2's outline, 0.5 in
   const line = q('#r3d-act-st').textContent; if (D.actId) q('#r3d-act .x').click();
