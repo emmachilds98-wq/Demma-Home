@@ -947,3 +947,13 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N906 | **Walls holds surfaces only:** a house room's Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone; the living room keeps its own | `23_finish.js` | after the rewording PR | Built |
 | N907 | **Each card's line says what's on:** Floor's "The plan's: Grey oak LVT" (the menu shows no title), Walls' "The plan's: Card Room Green" | `23_finish.js` | after the rewording PR | Built |
 | N908 | **A small space is its own place** (her words, 29 Dec 16:45: "if im in the cat cupboard or smaller areas and pan the camera because im technically in the kitchen it keeps changing the design menu to that room, can we stop that"). The cupboard's box is inside the kitchen's, and where you stood took the first room found: now the smallest (`roomIn`), so the menu stays on the cupboard while you look round, and changes only when you walk out or tap a tab. Done: standing in the cupboard says Cupboard (it said Kitchen) | `14_views_walk.js` | | Built |
+
+## 114. Curtains with no gaps, blinds in the window (29 Dec 2026)
+
+Her words, 29 Dec 16:42: "bedroom 1 curtains have gaps in when drawn and blinds sit above the window rather than in the window area".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N940 | **Bedroom 1's curtains drawn with no gaps:** each panel one soft cloth (a waved section along its width), not strips set at different depths (seen from the side, light showed between them) | `model.py` (`master_dress`) | | Built |
+| N941 | **Bedroom 2's blind in the recess:** its case under the head inside the opening (the dormer frame is almost flush), tight to the sides, down to the sill, as bedroom 3's (N832) | `model.py` (`bed2`) | | Built |
+| N942 | **A window's roller or Roman blind (her pick on its card) in the recess:** headrail under the head, cloth between the reveal's sides, not face-fixed over the window | `23_finish.js` (`winGeos`) | | Built |

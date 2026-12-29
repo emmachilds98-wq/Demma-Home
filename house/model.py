@@ -2975,12 +2975,7 @@ def bed2(o):
     # the desk only (the client keeps the desk, the bed, the drawers and the red shelving)
     o.item("bed2.blind", "The blind", "bed2", kind="decor", src="client's photo", measure=False)
     op = next(p for p in D.OPENINGS if p["id"] == "bed2_window")   # the blind: a part now (N832), rolled up to start; its case on the dormer face
-    xa, xb, yh = op["x"][0] + 3, op["x"][1] - 3, y + op["head"]
-    o.box("blind", op["x"][0] + 1, yh - 2, zi, op["x"][1] - 1, yh + 7, zi + 7)
-    cl = o.part("bed2_blind", ((xa + xb) / 2, yh - 2, zi + 1), "roll", 0, t0=1, label="Bedroom 2's blind")
-    cl.box("blind_cloth", xa, yh - 70, zi + 0.5, xb, yh - 2, zi + 1.5)
-    bb = cl.part("bed2_blind_bar", ((xa + xb) / 2, yh - 70, zi + 1), "keep", 0)
-    bb.box("blind", xa, yh - 71.5, zi + 0.3, xb, yh - 70, zi + 1.8)
+    roller_in_recess(o, "bed2_blind", op, y, zi, zi + 0.3, zi + 2.5, "Bedroom 2's blind")   # N941: in the opening under its head, as bedroom 3's (the dormer's frame sits 1 behind its face: no deeper reveal)
     o.item("bed2.shelving", "The red shelving", "bed2", src="E (77 × 147 × 39)", data=("BED2", "shelving"), axis="z")
     if "shelving" in D.BED2_KEEP:
         s = B["shelving"]; x0, x1, z0, z1, h, T = s["x"][0], s["x"][1], s["z"][0], s["z"][1], s["h"], 3.8   # 2 × 4 cubes, open to the room
@@ -3053,10 +3048,10 @@ def master_dress(o):
     (la, lb), (ra, rb) = c["x"]; mid = (c["pole"][0] + c["pole"][1]) / 2
     for nm, outer, far in (("curtain.master.l", la, mid + 1.5), ("curtain.master.r", rb, mid - 1.5)):
         pn = o.part(nm, (outer, y + c["y"][0], zc), "cx", round((1 - abs(lb - la) / abs(far - outer)) * 100, 1), t0=1, label="The curtains")
-        n = int(abs(far - outer) / 3)
-        for k in range(n):
-            x_ = outer + (far - outer) * k / n; dz = 1.6 * math.sin(k * 1.7)
-            pn.box("cloth3", x_, y + c["y"][0], zc - 3.2 + dz, x_ + (far - outer) / n + (0.4 if far > outer else -0.4), y + c["y"][1] - 2, zc - 1.4 + dz)
+        # N940 (29 Dec: "gaps in when drawn"): one cloth, its section a soft wave along the width (a fold every 12), 1.2 thick; strips
+        # at different depths let the window show between them from the side
+        n = max(8, int(abs(far - outer) / 1.5)); wv = [(outer + (far - outer) * k / n, zc - 2.3 + 1.6 * math.sin(2 * math.pi * abs(far - outer) * k / n / 12)) for k in range(n + 1)]
+        pn.prism("cloth3", "y", y + c["y"][0], y + c["y"][1] - 2, [(x_, z_ - 0.6) for x_, z_ in wv] + [(x_, z_ + 0.6) for x_, z_ in wv[::-1]], sm=True)
     r = Dd["rug"]
     o.item("master.rug", "The rug", "master", kind="decor", src=Dd["src"], data=("MASTER_DRESS", "rug"), axis="z")
     o.box("sisal", r["x"][0], y, r["z"][0], r["x"][1], y + 1, r["z"][1])
