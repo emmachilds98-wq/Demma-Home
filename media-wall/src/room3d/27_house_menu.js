@@ -63,12 +63,14 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   qsa("[data-hmroom]", h).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hmroom === r)));
   const s = qs(".hm-secs", h); s.setAttribute("aria-label", hmName(r));
   const html = hmSecs(r).map(([k, t]) => `<button type="button" data-hmsec="${k}" aria-pressed="${k === sec}">${t}${k === "ups" && n ? `<b>${n}</b>` : ""}</button>`).join("");
-  if (s.dataset.h !== html) { const f = s.contains(document.activeElement) && document.activeElement.dataset.hmsec; s.innerHTML = html; s.dataset.h = html; if (f) qs(`[data-hmsec="${f}"]`, s)?.focus(); }
+  if (s.dataset.h !== html) { const f = s.contains(document.activeElement) && document.activeElement.dataset.hmsec;
+    s.innerHTML = html; s.dataset.h = html; if (f) qs(`[data-hmsec="${f}"]`, s)?.focus(); }
   let b = qs(".hm-back", act); if (b) b.remove();   // one of a section's own cards: back to it, by its name
   act.classList.toggle("sub", sub);
   if (sub) { b = document.createElement("button"); b.type = "button"; b.className = "hm-back"; b.dataset.actopen = hmCard(r, sec);
     b.innerHTML = `<span class="ms" aria-hidden="true">chevron_left</span>${HM_SECS.find(([k]) => k === sec)[1]}`; qs("#r3d-act-h").before(b); }
-  if (was !== r || GS.hmAll) { h.dataset.r = r; const t = qs(`[data-hmroom="${r}"]`, h), w = qs(".hm-row", h); if (t && !GS.hmAll) w.scrollLeft = t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2; }
+  if (was !== r || GS.hmAll) { h.dataset.r = r; const t = qs(`[data-hmroom="${r}"]`, h), w = qs(".hm-row", h);
+    if (t && !GS.hmAll) w.scrollLeft = t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2; }
 }
 function hmLiv(on) {   // the living room's own panel, shown in its tab while that's open; back in the dock's panel after
   const p = qs("#r3d-dp-room"); let h = qs("#r3d-hm-liv"); if (!p || (!on && !h)) return;
@@ -80,16 +82,19 @@ function hmScroll(id) {   // a new card from its top, a section where you left i
   GS.hmLast = id; const n = String(id).split(":").length; act.scrollTop = n < 3 ? L[id] || 0 : 0; GS.hmTop = act.scrollTop;
 }
 if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, { passive: true });
-  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-dgplan]"); if (!b || performance.now() - actAt < 350) return;
+  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-dgplan]"); if (performance.now() - actAt < 350) return;
+    const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
     if (d.hmall) { GS.hmAll = !GS.hmAll; act.classList.remove("low"); renderAct(); } else if (d.hmroom) hmGo(d.hmroom); else if (d.dgplan) dgPlan(d.dgplan);
-    else if (d.hmsec === "lights" && hmRoomOf(GS.actId) === LIVR) DemmaTools.open("views"); else { GS.actId = hmCard(hmRoomOf(GS.actId), d.hmsec); act.classList.remove("low"); renderAct(); } }, true); }
+    else if (d.hmsec === "lights" && hmRoomOf(GS.actId) === LIVR) DemmaTools.open("views");
+    else { GS.actId = hmCard(hmRoomOf(GS.actId), d.hmsec); act.classList.remove("low"); renderAct(); } }, true); }
 
 /* a room's Designs, by the part of the room. A group: {key, part, name, c: [[key, name, line, colour, [lo, hi], its pieces]], on, plan,
    at (the button's data-), tray (its own, in place of c)}; a link: {go, part, name, now} opens a card of its own */
 function dgGroups(r) {
   const L = [], p = kitPicks(), at = Object.keys(KOPT()).filter(n => dgHome(+n) === r);
-  const kit = (key, name, slot, a, list, on, ids) => L.push({ key, slot, part: "appliance", name, at: a, on, plan: list[0][0], c: list.map(([k, t, l, c]) => [k, t, l, "#dcd6ca", c, ids[k] || ids.now || []]) });
+  const kit = (key, name, slot, a, list, on, ids) => L.push({ key, slot, part: "appliance", name, at: a, on, plan: list[0][0],
+    c: list.map(([k, t, l, c]) => [k, t, l, "#dcd6ca", c, ids[k] || ids.now || []]) });
   if (r === "kitchen") { kit("cook", "Cooking", 100, "kitc", KIT_COOK, p.cook, { now: ["kitchen.cooker"], raised: ["kopt.cook.housing"] });
     if (p.cook === "raised") kit("hob", "The hob", 108, "kith2", KIT_HOB, p.hob, { now: ["kitchen.cooker"] }); }
   if (r === "kitchen" || r === "lower_store") kit("fridge", "The fridge", 101, "kitr", KIT_FRIDGE, p.fk, r === "kitchen" ? { now: ["kitchen.fridge"] } : { now: ["kopt.fridge.larder"] });
@@ -115,31 +120,38 @@ function dgPlan(r) {   // the room's designs back to the plan's (not its links: 
   const o = {}; for (const g of dgGroups(r)) if (g.slot) { const q = g.at === "kopt" ? koptRoom(g.slot) : "kitchen"; (o[q] || (o[q] = {}))[g.slot] = null; }
   for (const [q, v] of Object.entries(o)) finWrite(q, v); toast(`${hmName(r)}: as it is`); renderAct();
 }
-function dgIcon(c, t) { const m = KOPT_IC.find(([re]) => re.test(t.toLowerCase())); return `<i style="--c:${c}">${m ? `<span class="ms" aria-hidden="true">${m[1]}</span>` : ""}</i>`; }
+function dgIcon(c, t, ic) {   // a swatch in its colour, with what it is on it
+  const m = (KOPT_IC.find(([re]) => re.test(t.toLowerCase())) || [])[1] || ic; return `<i style="--c:${c}">${m ? `<span class="ms" aria-hidden="true">${m}</span>` : ""}</i>`; }
 function dgCard(id) {   // [title, now, buttons, -, the tray]
   const [, r, key] = id.split(":"); if (!hmHas(r)) return null;
   if (r === LIVR) return [hmName(r), "", []];
   const L = dgGroups(r), g = key && L.find(q => q.key === key); if (key && !g) return null;
   if (g && g.tray) return [g.name, g.now, [], null, `<div class="r3d-fin dg-own">${g.tray}</div>`];
   if (g) { const p = g.c.find(([k]) => k === g.on) || g.c[0], lock = g.key === "fridge" && kitPicks().cook === "raised";
-    return [g.name, p[2] + (p[4][1] ? ` · ${upRange(...p[4])}` : ""), finButtons(g.on !== g.plan && ["The plan's", { [g.at]: (g.pre || "") + g.plan }], g.on !== g.plan ? "the room as planned" : ""), null,
+    return [g.name, p[2] + (p[4][1] ? ` · ${upRange(...p[4])}` : ""),
+      finButtons(g.on !== g.plan && ["The plan's", { [g.at]: (g.pre || "") + g.plan }], g.on !== g.plan ? "the room as planned" : ""), null,
       `<div class="r3d-fin"><div class="r3d-fintray dg-c" role="group" aria-label="${g.name}">${g.c.map(([k, t, , c]) => `<button type="button" class="sw" data-${g.at}="${(g.pre || "") + k}" `
         + `aria-pressed="${k === g.on}"${lock && k !== g.on ? " disabled" : ""}>${dgIcon(c, t)}<span>${t}</span>${k === g.plan ? "<small>Plan</small>" : ""}</button>`).join("")}</div></div>`]; }
   const row = q => { const p = q.c && (q.c.find(([k]) => k === q.on) || q.c[0]), now = p ? p[1] : q.now || "", ch = q.go ? q.ch : q.on !== q.plan;
-    return `<button type="button" class="dg-row" data-actopen="${q.go || `dg:${r}:${q.key}`}">${dgIcon(p ? p[3] : "#e8e1d3", p ? p[1] : q.name)}<span class="t">${q.name}<small>${now}</small></span>`
+    return `<button type="button" class="dg-row" data-actopen="${q.go || `dg:${r}:${q.key}`}">`
+      + `${dgIcon(p ? p[3] : "#e8e1d3", p ? p[1] : "", (DPARTS.find(([k]) => k === q.part) || [])[2])}<span class="t">${q.name}<small>${now}</small></span>`
       + `${ch ? '<b class="dg-ch">Changed</b>' : ""}<span class="ms go" aria-hidden="true">chevron_right</span></button>`; };
   const s = upSum(roomUps(r)), shops = r === "outside" ? '<button type="button" data-hereix="garden">Garden set-ups</button>' : DS() ? dgShops(r) : "";
   const tray = DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k); if (!Q.length) return "";
-    return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join("")
-    + (shops ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>${r === "outside" ? "The garden" : "Add something"}</h4><div class="r3d-finsc r3d-shops">${shops}</div></section>` : "");
+    return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
+      + `${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join("")
+    + (shops ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>`
+      + `${r === "outside" ? "The garden" : "Add something"}</h4><div class="r3d-finsc r3d-shops">${shops}</div></section>` : "");
   const ch = L.some(g_ => g_.slot && g_.on !== g_.plan);
   return [hmName(r), s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"}${s.hi ? " · " + upRange(s.lo, s.hi) : ""}` : "As planned: tap a part to try something else",
-    r === "outside" ? [] : [...(ch ? [btn("The plan's", { dgplan: r })] : []), btn("Move a piece", { hmovehint: r }), GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })],
+    r === "outside" ? [] : [...(ch ? [btn("The plan's", { dgplan: r })] : []), btn("Move a piece", { hmovehint: r }),
+      GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })],
     null, `<div class="r3d-fin dg-l">${tray}</div>`];
 }
 function dgShops(r) {   // the shops' set-ups, a piece, her own
   const ix = typeof ixRoom === "function" && ixRoom() === r;
-  return [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "A piece"], ["data-hownadd", "Your own piece"]].filter(Boolean).map(([a, t]) => `<button type="button" ${a}="${r}">${t}</button>`).join("");
+  return [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hadd", "A piece"], ["data-hownadd", "Your own piece"]].filter(Boolean)
+    .map(([a, t]) => `<button type="button" ${a}="${r}">${t}</button>`).join("");
 }
 function dgSel(id) {   // a group just opened: a dashed box where it goes, and you turned to face it; a pick clears the box, to see the design itself
   const [k, r, key] = String(id || "").split(":"); if (k !== "dg" || !key) { GS.dgAt = null; return false; }

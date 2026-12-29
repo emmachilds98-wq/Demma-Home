@@ -467,11 +467,13 @@ function placeAct() {
   for (const el of document.querySelectorAll(".brand, .r3d-gear, .hnav, .r3d-mini")) { const r = el.getBoundingClientRect(); if (r.height && r.top - sr.top < sh / 3) top0 = Math.max(top0, r.bottom - sr.top + 8); }
   const fit = room => { if (act.offsetHeight > room) { const cs = getComputedStyle(act); act.style.maxHeight = Math.max(160, room - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) + "px"; act.style.overflowY = "auto"; } };
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
-    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room, act.classList.contains("low") ? (hmOn() ? 196 : 150) : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
+    fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room,
+      act.classList.contains("low") ? (hmOn() ? 196 : 150) : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
   fit(sh - 90 - top0);
   if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
-  if (hmIs(GS.actId)) { act.classList.remove("beside", "onright", "above"); act.classList.add("docked"); act.style.left = (sw - pw - 16) + "px"; act.style.top = top0 + "px"; return; }   // N801: always the same place
+  if (hmIs(GS.actId)) { act.classList.remove("beside", "onright", "above"); act.classList.add("docked");
+    act.style.left = (sw - pw - 16) + "px"; act.style.top = top0 + "px"; return; }   // N801: always the same place
   act.classList.remove("beside", "onright");
   /* N146: beside its piece (its right, else its left), the arrow at it; under or over the tap only when the piece fills the width */
   const tg = actTarget();
@@ -529,7 +531,8 @@ function openAct(id, xy) {
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
 let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
 function actLeave() { if (!hmOn()) closeAct(); }   // N801: you went somewhere: a piece's card shuts, the house menu comes with you (hmSync)
-function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv(false); root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
+function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv(false);
+  root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
 if (act) {
   act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap
     // a mouse's too (a double-click's second click pressed the card's button under it: the bed's "See it from above", a floor's colour)
@@ -602,7 +605,8 @@ if (act) {
   let lastPtr = "mouse";
   canvas.addEventListener("pointerdown", e => { lastPtr = e.pointerType; }, true);
   canvas.addEventListener("dblclick", e => { if (S.edit || MEAS.on || lastPtr !== "mouse") return; clearTimeout(tapT); e.preventDefault(); floorHop(e); });   // on a PC, a double-click stands you there (a phone's double-tap is the pointerup's: iOS can send a dblclick too)
-  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp]; if (GS.actId) { actLeave(); if (hmOn() && SHEET()) { act.classList.remove("full"); act.classList.add("low"); placeAct(); } } });   // the touch's own time, so a slow frame between down and up can't turn a tap into a long press
+  canvas.addEventListener("pointerdown", e => { tapDown = (S.edit || e.button > 0) ? null : [e.clientX, e.clientY, e.timeStamp];
+    if (GS.actId) { actLeave(); if (hmOn() && SHEET()) { act.classList.remove("full"); act.classList.add("low"); placeAct(); } } });   // the touch's own time, so a slow frame between down and up can't turn a tap into a long press
   canvas.addEventListener("pointerup", e => {
     const t = tapDown; tapDown = null;
     if (!t || S.edit || Math.hypot(e.clientX - t[0], e.clientY - t[1]) > 6 || e.timeStamp - t[2] > Math.max(600, DBL_MS)) return;

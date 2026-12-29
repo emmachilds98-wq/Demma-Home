@@ -223,7 +223,8 @@ function walkMove(side, fwd, turn, dt) {    // -1..1 each; true if the eye moved
   walkRoom(x, WALK.feet, z); warmNear(x, WALK.feet, z); walkDoors(x, WALK.feet, z);
   return true;
 }
-const WALK_VIEW = { lower_landing: "kitchen", lower_stairs: "kitchen", lower_store: "kitchen", kitchen_cupboard: "kitchen" };   // walked down the lower stairs, the lower floor's view (it stayed the hall's)
+const WALK_VIEW = { lower_landing: "kitchen", lower_stairs: "kitchen", lower_store: "kitchen", kitchen_cupboard: "kitchen" };
+// walked down the lower stairs, the lower floor's view (it stayed the hall's)
 function walkRoom(x, feet, z) {             // walked into another room with its own view: be in it, where you stand
   const L = FLIGHT();
   // and only with your feet at its tread there: the flight climbs over the hall, and walking in the hall under it took you into the living room

@@ -8,7 +8,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "As it is", "The bar on chrome legs, two stools", "#26282a", [0, 0], ["kitchen.bar", "kitchen.stool", "kitchen.stool2"]],
     ["slim", "Slim oak counter", "Solid oak, 30 deep at 92, on brackets over the radiator; the stools tuck under (B&Q GoodHome Kava oak, cut)",
       "#b8844f", [120, 220], ["kopt.bar.slim", "kopt.bar.slim.stool", "kopt.bar.slim.stool2"]],
-    ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units (DESIGN.md)",
+    ["round", "Round table for two", "70 Ø pedestal table, two chairs, 90 clear toward the units",
       "#c9a06a", [90, 220], ["kopt.bar.round", "kopt.bar.round.chair", "kopt.bar.round.chair2"]],
     ["tall", "Tall larder unit", "Gloss 35 × 60 × 212 larder unit at the door end, clear of the radiator; two oak shelves over it (E, made to fit)", "#ebeae6", [260, 420], ["kopt.bar.tall"]],
     // N792: in the bar's own space, the back door and its swing clear, the radiator kept clear
@@ -44,7 +44,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
     ["glass", "Angled glass", "60 black glass, angled, quieter to work under (Bosch DWK67EM60B, B&Q)", "#26282a", [300, 480], ["kopt.hood.glass"]]] },
-  180: { name: "Kitchen door", part: "door", plan: "now", c: [   // N780 (slot 180: 106 is the units' handles) (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
+  180: { name: "Kitchen door", part: "door", plan: "now", c: [
+    // N780 (slot 180: 106 is the units' handles) (28 Dec 2026: "an acceptable door given the small amount of space"): none swings into the room
     ["now", "As it is", "Her 80 opening, no door", "#d6cdbf", [0, 0], []],
     ["slide", "Sliding door", "84 × 205 white leaf on a soft-close track, parks on the bare wall toward the store; no swing (E)", "#f2f2f0", [180, 380], ["kopt.kdoor.slide"]],
     ["pocket", "Pocket door", "A 762 leaf slides into the stair wall (Eclisse kit, 100 wall): building work, a stud wall only", "#ebeae6", [700, 1400], ["kopt.kdoor.pocket"]],
@@ -263,7 +264,8 @@ function koptAt(hit) {   // a tap on the bar, the boiler or a shown choice: the 
   const p = hit && hit.point, its = (R.HOUSE3 || {}).items || {}; if (!p) return null; const x = -p.x / M, y = p.y / M, z = p.z / M;
   for (const [n, G] of Object.entries(KOPT())) for (const id of [...(G.tap || []), ...koptPick(+n)[5]]) { const b = (its[id] || {}).b;
     if (G.room && !id.startsWith("kopt.")) continue;   // N410: bedroom 1's own pieces keep their cards (Designs is on them)
-    if (b && x > b[0] - 2 && x < b[3] + 2 && y > b[1] - 2 && y < b[4] + 2 && z > b[2] - 2 && z < b[5] + 2) return { room: koptRoom(+n), slot: G.card || (G.room ? 110 : 100), dg: `dg:${dgHome(+n)}:${n}` }; }
+    if (b && x > b[0] - 2 && x < b[3] + 2 && y > b[1] - 2 && y < b[4] + 2 && z > b[2] - 2 && z < b[5] + 2)
+      return { room: koptRoom(+n), slot: G.card || (G.room ? 110 : 100), dg: `dg:${dgHome(+n)}:${n}` }; }
   return null;
 }
 function koptUps(add, r = "kitchen") {   // Changes: each pick's line and its rough price

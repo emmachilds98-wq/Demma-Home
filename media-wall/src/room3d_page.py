@@ -88,7 +88,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 /* N801: the house menu (27_house_menu.js): the cards' box with a tab a room, then the room's five things; it scrolls under its head */
 .r3d-act.hm { width: 376px; box-sizing: border-box; padding: 0 16px 14px; overflow-y: auto; scrollbar-width: thin; } .r3d-act.hm > .x, .r3d-act.hm::before { display: none; }
 .r3d-act.hm > .grab { margin-top: 0; }
-.hm-head { position: sticky; top: 0; z-index: 3; margin: 0 -16px 10px; padding: 12px 16px 10px; background: var(--cream); box-shadow: 0 1px 0 #0000000f; }
+.hm-head { box-sizing: border-box; position: sticky; top: 0; z-index: 3; margin: 0 -16px 10px; padding: 12px 16px 10px; background: var(--cream); box-shadow: 0 1px 0 #0000000f; }
 .hm-tabs { display: flex; align-items: flex-start; gap: 6px; padding-right: 44px; } .hm-head .x { top: 12px; right: 12px; }
 .hm-row { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #0000 0, #000 12px calc(100% - 20px), #0000); padding: 0 12px 0 6px; }
 .hm-row::-webkit-scrollbar { display: none; } .hm-fl { display: none; }
@@ -97,7 +97,8 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .hm-row button:hover { background: var(--soft); } .hm-row button[aria-pressed=true], .hm-all[aria-expanded=true] { background: var(--ink); color: var(--cream); }
 .hm-head.all .hm-row { flex-wrap: wrap; overflow: visible; mask-image: none; padding: 0; gap: 6px; }
 .hm-head.all .hm-row button:not([aria-pressed=true]) { background: var(--soft); }
-.hm-head.all .hm-fl { display: block; flex: 1 0 100%; margin: 6px 0 -1px 2px; font: 600 12px Figtree, system-ui, sans-serif; color: var(--mut); } .hm-head.all .hm-fl:first-child { margin-top: 2px; }
+.hm-head.all .hm-fl { display: block; flex: 1 0 100%; margin: 6px 0 -1px 2px; font: 600 12px Figtree, system-ui, sans-serif; color: var(--mut); } .hm-head.all .hm-fl:first-child { display: none; }
+.hm-head.all .hm-all { position: absolute; } .hm-head.all .hm-row button:first-of-type { margin-left: 42px; } .hm-head.all .hm-tabs { padding-right: 0; } #r3d-hm-liv .r3d-dpanel > h2 { display: none; }
 .hm-secs { display: flex; margin-top: 10px; padding: 3px; border-radius: var(--r-pill); background: var(--soft); }
 .hm-secs button { flex: 1 1 auto; min-height: 34px; padding: 0 6px; border: 0; border-radius: var(--r-pill); background: none; color: var(--mut); font: 600 13.5px Figtree, system-ui, sans-serif; cursor: pointer; }
 .hm-secs button[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px #0002; }
@@ -108,13 +109,13 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .dg-l { gap: 16px; } .dg-p { display: grid; gap: 6px; } .dg-p h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 15px Fredoka, system-ui, sans-serif; } .dg-p h4 .ms { font-size: 19px; color: var(--mut); }
 .dg-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .dg-row:hover { background: var(--soft); } .dg-row i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000022; } .dg-row i .ms { font-size: 19px; color: #1e1a16aa; }
-.dg-row .t { font: 600 14.5px Figtree, system-ui, sans-serif; } .dg-row small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-row .go { font-size: 20px; color: var(--mut); }
-.dg-ch { padding: 2px 8px; border-radius: 9px; background: oklch(0.9 0.07 50); font: 600 11.5px Figtree, system-ui, sans-serif; }
+.dg-row .t { font: 600 14.5px Figtree, system-ui, sans-serif; } .dg-row small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-row .go { grid-column: 4; font-size: 20px; color: var(--mut); }
+.dg-ch { grid-column: 3; grid-row: 1; padding: 2px 8px; border-radius: 9px; background: oklch(0.9 0.07 50); font: 600 11.5px Figtree, system-ui, sans-serif; }
 .r3d-fintray.dg-c { flex-wrap: wrap; gap: 12px 8px; } .r3d-fintray.dg-c .sw { width: 78px; align-content: start; font-size: 12.5px; } .r3d-fintray.dg-c .sw span { max-width: 78px; } .r3d-fintray.dg-c .sw i { width: 48px; height: 48px; margin: 4px 0 2px; }
 .dg-c .sw small { padding: 0 7px; border-radius: 8px; background: var(--soft); color: var(--mut); font: 600 11px Figtree, system-ui, sans-serif; line-height: 16px; } .dg-c .sw:disabled { opacity: .45; }
 @media (max-width: 899px) {
   .r3d-act.hm { width: auto; padding: 0 16px 14px; } .r3d-act.hm > .grab { margin-top: 8px; } .hm-head { flex: 0 0 calc(100% + 32px) !important; margin: 0 -16px 2px; padding-top: 4px; }
-  .hm-head .x { top: 4px; width: 44px; height: 44px; } .hm-tabs { padding-right: 48px; } .hm-row button, .hm-all { min-height: 44px; font-size: 15px; } .hm-all { width: 44px; } .hm-secs { margin-top: 8px; } .hm-secs button { min-height: 44px; }
+  .hm-head.all .hm-row button:first-of-type { margin-left: 50px; } .hm-head .x { top: 4px; width: 44px; height: 44px; } .hm-tabs { padding-right: 48px; } .hm-row button, .hm-all { min-height: 44px; font-size: 15px; } .hm-all { width: 44px; } .hm-secs { margin-top: 8px; } .hm-secs button { min-height: 44px; }
   .r3d-act.hm > .hm-back { flex: 0 0 auto; min-height: 44px; margin-bottom: -8px; } .r3d-act.hm.sub #r3d-act-h { margin: 0; } .r3d-act.hm > .st { margin: 0 !important; white-space: normal !important; }
   .r3d-act.hm.low.sub > .hm-head, .r3d-act.hm.low.sub > .hm-back { display: none; } .r3d-act.hm.low .r3d-fintray.dg-c { flex-wrap: nowrap; }
 }

@@ -285,7 +285,8 @@ root.addEventListener("click", e => {
   if (d.hputback) { const k = d.hputback; setPiece(k, "removed", null).then(() => { toast(`${HIT(k).n} is back`); if (GS.actId) renderAct(); }); return; }   // a house piece back, from the toast (or its room's floor card)
   if (d.hputall) { const rm = d.hputall, ks = roomOuts(rm); Promise.all(ks.map(k => setPiece(k, "removed", null))).then(() => { toast(`Everything's back in ${roomName(rm)}`); if (GS.actId) renderAct(); }); return; }   // N149
   if (d.turnit) { const id = d.turnit; if (!MOV[id]) return; pushUndo(); turnItem(id, 90); placeAll(); store.set(KEY, S); dirty(); if (GS.actId) renderAct(); return; }   // a quarter turn from its card
-  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode); if (GS.actId) { actLeave(); if (hmOn()) renderAct(); } return; }   // in it, from above, on its own (v78b: the living room's views)
+  if (d.rmode) { if (LIVV()) setView(LIV_RMODE[d.rmode]); else setRmode(d.rmode);
+    if (GS.actId) { actLeave(); if (hmOn()) renderAct(); } return; }   // in it, from above, on its own (v78b: the living room's views)
   if (d.hbed) { liftBed(d.hbed === "up"); return; }
   if (d.hroll) { const [k, w] = d.hroll.split(":"); rollScreen(k, w === "up"); renderAct(); return; }   // N535: bedroom 1's screen, from its card
   if (d.hlift) { const [k, w] = d.hlift.split(":"); liftBed(w === "up", k); renderAct(); return; }   // N450: bedroom 2's leather bed, from its card                          // the bed's card
