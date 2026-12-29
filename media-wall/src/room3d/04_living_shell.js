@@ -159,6 +159,8 @@ function buildShell() {
       flat(BG.pad.x0, xb, z0, zd, y0 + 1, texd("concrete", "#9b958a", xb - BG.pad.x0, BG.pad.d));  // the pad by the back door
       flat(xp, xb, zd, zl, y0 + 1, texd("concrete", "#9b958a", BG.path, BG.lawn_end));           // the path down the left (looking out)
       for (const [xa, xc, za] of [[xe, xp, zd], [xb, x1, z0], [x0, xl, z0]]) flat(xa, xc, za, zl, y0 + 0.5, at(PT, xc - xa, za - zl));   // the beds
+      if (BG.store_d) { const sx = BG.store_x0, sh = BG.store_h, sd = BG.store_d, wd = mat("#7b5d3e");   // N837: her garden storage box (soil, BBQ things), against the wall to the west fence
+        box(sx, x1 - 1, y0, y0 + sh - 3, z0, z0 - sd, wd); box(sx - 1.5, x1 - 1, y0 + sh - 3, y0 + sh, z0 + 1, z0 - sd - 1.5, mat("#6a4e32")); }   // the box and its lid
       const zt = z1; flat(x0, x1, zl, zt, y0 + 0.3, at(LT, x1 - x0, zl - zt));   // under the trees, to our far fence
       { /* N673: the east fence with its gate in the 1 m gap by the house: the boards and the gate (a panel, two rails) are one mesh, one draw. The
            gate's boards take the fence's picture squeezed to its width (u), the rails stand 3 proud on the garden side */
