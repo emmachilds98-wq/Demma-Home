@@ -317,7 +317,7 @@ TILE = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
 WIN = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeout(r, ms)), q = s => document.querySelector(s), id = 'win:bed2:0';
   const wait = async f => { for (let i = 0; i < 200 && !f(); i++) await sl(150); return !!f(); };
   const kept = () => ((JSON.parse(localStorage.getItem('mw18-3d') || '{}').fin || {}).bed2 || {})[70] || null;
-  const n = () => { let c = 0; D.scene.traverse(o => { if (o.isMesh && o.userData.win === id) c++; }); return c; };
+  const n = () => { let c = 0; D.scene.traverse(o => { if (o.isMesh && o.userData.win === id && o.visible) c++; }); return c; };
   R3D.set({ view: 'bed2' }); await sl(800); for (let i = 0; i < 300 && D.flying; i++) await sl(100); await sl(300);
   D.openAct(id); await sl(600); const title = q('#r3d-act-h').textContent, plan = q('#r3d-act-st').textContent;
   q('#r3d-act [data-winkind="roman"]').click(); await sl(400); q('#r3d-act [data-winfab="blue"]').click(); await sl(600);

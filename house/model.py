@@ -2416,8 +2416,22 @@ def office(o):
     radiator(o, "x", FRONT - 3, -1, r["x"][0], r["x"][1], y0 + r["y"][0], y0 + r["y"][1])
     o.item("office.blind", "The roller blind", "bed3", kind="decor", src="client's photo", measure=False)
     op = next(p for p in D.OPENINGS if p["id"] == "bed3_window")
-    o.box("blind_cloth", op["x"][0] + 4, y0 + op["sill"] + 20, FRONT - 1.5, op["x"][1] - 4, y0 + op["head"], FRONT - 0.5)   # shown when the blinds are down (rolled up to start)
-    o.box("blind", op["x"][0] + 2, y0 + op["head"] - 2, FRONT - 6, op["x"][1] - 2, y0 + op["head"] + 6, FRONT - 0.5)
+    roller_in_recess(o, "office_blind", op, y0, FRONT, 502.0, 511.0, "bed3's blackout blind")
+
+
+def roller_in_recess(o, name, op, y0, z_in, z_cass, z_cloth, label):
+    """N832 (the client, 29 Dec: "black out blinds ... in the window sill area not outside so it tight to the sides"): a roller blind in the
+    window's reveal, between the room face and the frame: the cassette at the head and the cloth from it to the sill, 0.2 clear of each side
+    (a blackout roller's fit), its bar at the foot. A part (the screen's way, N535): the cloth rolls up into the cassette from its top, the bar
+    riding up with it; it starts rolled up (the house's Pull blinds toggle, S.blinds, lowers it)."""
+    xa, xb, yh, ys = op["x"][0] + 0.2, op["x"][1] - 0.2, y0 + op["head"], y0 + op["sill"]
+    zc = z_cloth; xm = (xa + xb) / 2
+    o.box("blind", xa, yh - 8.5, z_cass, xb, yh - 0.2, zc + 1.5)                                  # the cassette, over the cloth's top
+    cloth = o.part(name, (xm, yh - 8.5, zc), "roll", 0, t0=1, label=label)
+    cloth.box("blind_cloth", xa, ys + 2.0, zc, xb, yh - 8.5, zc + 0.5)                              # the cloth, down to the sill's bar
+    bar = cloth.part(name + "_bar", (xm, ys + 2.0, zc), "keep", 0)
+    bar.box("blind", xa, ys, zc - 0.8, xb, ys + 2.0, zc + 1.3)                                    # the bar at its foot
+    bar.box("black", xm - 1.0, ys - 7.0, zc - 0.2, xm + 1.0, ys, zc + 0.3)                        # its pull tab
 
 
 def office_fridges(o, O, y0, W, d):
@@ -2687,9 +2701,13 @@ def bed2(o):
             o.box("black", lx, y, d["z"][0] + 3, lx + 3, y + d["h"] - 3, d["z"][1] - 3)
     # the desk only (the client keeps the desk, the bed, the drawers and the red shelving)
     o.item("bed2.blind", "The blind", "bed2", kind="decor", src="client's photo", measure=False)
-    op = next(p for p in D.OPENINGS if p["id"] == "bed2_window")   # the blind, half down
-    o.box("blind_cloth", op["x"][0] + 3, y + op["head"] - 70, zi + 0.5, op["x"][1] - 3, y + op["head"], zi + 1.5)   # shown when the blinds are down
-    o.box("blind", op["x"][0] + 1, y + op["head"] - 2, zi, op["x"][1] - 1, y + op["head"] + 7, zi + 7)
+    op = next(p for p in D.OPENINGS if p["id"] == "bed2_window")   # the blind: a part now (N832), rolled up to start; its case on the dormer face
+    xa, xb, yh = op["x"][0] + 3, op["x"][1] - 3, y + op["head"]
+    o.box("blind", op["x"][0] + 1, yh - 2, zi, op["x"][1] - 1, yh + 7, zi + 7)
+    cl = o.part("bed2_blind", ((xa + xb) / 2, yh - 2, zi + 1), "roll", 0, t0=1, label="Bedroom 2's blind")
+    cl.box("blind_cloth", xa, yh - 70, zi + 0.5, xb, yh - 2, zi + 1.5)
+    bb = cl.part("bed2_blind_bar", ((xa + xb) / 2, yh - 70, zi + 1), "keep", 0)
+    bb.box("blind", xa, yh - 71.5, zi + 0.3, xb, yh - 70, zi + 1.8)
     o.item("bed2.shelving", "The red shelving", "bed2", src="E (77 × 147 × 39)", data=("BED2", "shelving"), axis="z")
     if "shelving" in D.BED2_KEEP:
         s = B["shelving"]; x0, x1, z0, z1, h, T = s["x"][0], s["x"][1], s["z"][0], s["z"][1], s["h"], 3.8   # 2 × 4 cubes, open to the room
@@ -2757,11 +2775,15 @@ def master_dress(o):
     o.prism("steel_dark", "x", c["pole"][0], c["pole"][1], [(zc + 1.2 * math.cos(i * math.pi / 5), y + c["y"][1] + 1.2 * math.sin(i * math.pi / 5)) for i in range(10)])
     for xb in (c["pole"][0] + 8, c["pole"][1] - 8):
         o.box("steel_dark", xb - 0.8, y + c["y"][1] - 0.8, zc, xb + 0.8, y + c["y"][1] + 0.8, FRONT)
-    for xa, xb in c["x"]:                                            # each curtain in folds
-        n = int((xb - xa) / 3)
+    # N833 (the client, 29 Dec: bedroom 1's curtains close): each panel a part that spreads from its outer edge across to the middle and
+    # squashes back to its stack (the concertina's way, along x); drawn shut, it starts open (the stacks as they were)
+    (la, lb), (ra, rb) = c["x"]; mid = (c["pole"][0] + c["pole"][1]) / 2
+    for nm, outer, far in (("curtain.master.l", la, mid + 1.5), ("curtain.master.r", rb, mid - 1.5)):
+        pn = o.part(nm, (outer, y + c["y"][0], zc), "cx", round((1 - abs(lb - la) / abs(far - outer)) * 100, 1), t0=1, label="The curtains")
+        n = int(abs(far - outer) / 3)
         for k in range(n):
-            x_ = xa + k * (xb - xa) / n; dz = 1.6 * math.sin(k * 1.7)
-            o.box("cloth3", x_, y + c["y"][0], zc - 3.2 + dz, x_ + (xb - xa) / n + 0.4, y + c["y"][1] - 2, zc - 1.4 + dz)
+            x_ = outer + (far - outer) * k / n; dz = 1.6 * math.sin(k * 1.7)
+            pn.box("cloth3", x_, y + c["y"][0], zc - 3.2 + dz, x_ + (far - outer) / n + (0.4 if far > outer else -0.4), y + c["y"][1] - 2, zc - 1.4 + dz)
     r = Dd["rug"]
     o.item("master.rug", "The rug", "master", kind="decor", src=Dd["src"], data=("MASTER_DRESS", "rug"), axis="z")
     o.box("sisal", r["x"][0], y, r["z"][0], r["x"][1], y + 1, r["z"][1])

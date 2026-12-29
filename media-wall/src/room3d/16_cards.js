@@ -15,6 +15,7 @@ function pickItem(e) {
   const BL = HPARTS.bed_lift;                                                    // the master's ottoman bed: its card
   if (BL && houseG && houseG.visible) { const bx = new THREE.Box3().setFromObject(BL.g); bx.min.y -= 0.6; bx.expandByScalar(0.03); if (bx.containsPoint(p)) return "hbed"; }
   if (houseG && houseG.visible) for (const [k, P] of Object.entries(HPARTS)) if (k.startsWith("door.") && under(o, P.g)) return "hdoor:" + k;
+  if (houseG && houseG.visible) for (const [k, P] of Object.entries(HPARTS)) if (/^curtain[.]master[.]/.test(k) && under(o, P.g)) return "hcurt:master";   // N833: bedroom 1's curtains
   if (houseG && houseG.visible && under(o, houseG)) { const w = winAt(o, p); if (w) return w; }   // N227: a window, dressed on its own
   if (houseG && houseG.visible && o.material && /^blind/.test(o.material.userData.hk || "")) return "hblinds";   // a blind (or its roller): its card
   if (houseG && houseG.visible && DS() && under(o, houseG)) { const k = housePiece([hit], q => cutAway(q)); if (k && HIT(k)) return "hitem:" + k; }   // a piece: its size
@@ -231,13 +232,15 @@ function actItems(id) {     // [title, how it is now, buttons]
       ...(hallDesignOf(k) ? [btn("Designs", { actopen: "fin:hall:140" })] : []),   // N464
       ...(bathDesignOf(k) ? [btn("Designs", { actopen: bathDesignOf(k) })] : []),   // N510
       ...bed2Lift(k),
-      ...screenRoll(k),
+      ...screenRoll(k), ...(k === "master.curtains" ? [btn(curtOpenNow("master") ? "Draw them" : "Open them", { hroll: `curtain.master:${curtOpenNow("master") ? "down" : "up"}` })] : []),
       ...(/^(office[.](desk|pc2?|cubes[12])|kopt[.](ofridge|office)[.].+)$/.test(k) ? [btn("Designs", { actopen: "fin:bed3:107" })] : []),   // N405, N485
       ...(it.k === "window" || /^(back|garage)_door$/.test(k) ? [btn("Colour outside", { actopen: "fin:outside:9" })] : []), ...(it.k === "window" && winOf(k) ? [btn("Dress it", { actopen: winOf(k) })] : []), ...(/^kitchen[.](units|wall_units|worktop)$/.test(k) ? [btn("Fronts and worktop", { actopen: "fin:kitchen:92" })] : []), ...upsBtn(it.r)], null,   // N224   // F12: its frame's outside
       it.k === "light" && it.r ? `<div class="r3d-fin"><span class="r3d-finlab">The bulbs</span>${finBulbTray(it.r)}${finFitTray(it.r)}</div>` : /\.bed$/.test(k) && it.r ? finBedTray(it.r) + (shop || "") : shop]; }   // N5d: a bed's bedding   // a light's bulbs; its fitting
   if (id.startsWith("hsize:")) { const k = id.slice(6), it = HIT(k); if (!it) return null; const c = pieceNow(k), door = it.k === "door";
     return [it.n, pieceLine(k), [btn("Done", { actopen: "hitem:" + k }), ...(canTurn(k) ? [btn("Turn", { hturn: k })] : []), ...(it.add ? [] : [btn("The plan's", { hreset: k })])],
       FIELDS.filter(([f]) => !(door && (f === "h" || f === "up")) && !(f === "out" && it.op)).map(([f, t]) => [f, t, cmR(c[f])])]; }
+  if (id === "hcurt:master") { const open = curtOpenNow("master");   // N833
+    return ["Bedroom 1's curtains", open ? "Open" : "Drawn", [btn(open ? "Draw them" : "Open them", { hroll: `curtain.master:${open ? "down" : "up"}` })]]; }
   if (id === "hblinds") return ["The blinds", S.blinds ? "Down" : "Rolled up", [btn(S.blinds ? "Roll them up" : "Pull them down", { tog: "blinds" })]];
   if (id.startsWith("hdoor:")) { const k = id.slice(6), P = HPARTS[k]; if (!P) return null; const op = doorOpen(P);   // a door's card
     const any = Object.entries(HPARTS).some(([q, Q]) => q.startsWith("door.") && doorOpen(Q));
@@ -319,6 +322,7 @@ function actItems(id) {     // [title, how it is now, buttons]
   if (id === "mov:pouf") return ["Storage ottoman", S.lid ? "Lid off: games in three layers, cards along one side" : "Navy velvet: games and cards inside", [
       btn(S.lid ? "Put the lid back" : "Lift the lid", { lid: S.lid ? "on" : "off" }), btn("Move", { actedit: "pouf" }), btn("Take it out", { takeout: "mov:pouf" }), btn("Read about it", { actgo: "c-room" })]];
 /* N440: the three sofas, one row on each one's card (the Room panel's switch too) */
+function curtOpenNow(r) { return doorOpen(HPARTS[`curtain.${r}.l`]); }   // N833: a room's curtain panels (up is open, the stack)
 function screenRoll(k) {   // N535: bedroom 1's pull-down screen, from its card
   if (k !== "kopt.bed1.screen.pull" || !HPARTS.bed1_screen) return []; const up = doorOpen(HPARTS.bed1_screen);
   return [btn(up ? "Pull it down" : "Roll it up", { hroll: `bed1_screen:${up ? "down" : "up"}` })];
