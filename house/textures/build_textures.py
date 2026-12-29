@@ -663,7 +663,7 @@ def contrast():
 
 # N960 (Emma, 29 Dec 2026: "make textures and render better of all items"): the wood photos as the real finish looks in a room, not the
 # photo's studio colour: key: (colour kept, green kept): coated pine's lemon yellow to a waxed honey, the oak veneer's orange a little calmer
-GRADE = {"pine": (0.74, 0.97), "pine_dark": (0.84, 0.98), "oak": (0.8, 0.99)}
+GRADE = {"pine": (0.64, 0.96), "pine_dark": (0.78, 0.98), "oak": (0.68, 0.98)}
 
 
 def grade():
