@@ -2663,7 +2663,7 @@ def office_fridges(o, O, y0, W, d):
                                    ("pro4", "Mini fridge: Subcold Pro 4, on the desk", "black", False)):
         f = Fr[key]; yb = y0 if under else y0 + d["h"]
         o.item("kopt.ofridge." + key, name, "bed3", kind="appliance", src=f["src"], data=("OFFICE", "fridges"), axis="z", measure=False)
-        x1 = W - g; x0 = x1 - f["d"]; c = f.get("c", zc); za, zb = c - f["w"] / 2, c + f["w"] / 2
+        x1 = W - f.get("gap", g); x0 = x1 - f["d"]; c = f.get("c", zc); za, zb = c - f["w"] / 2, c + f["w"] / 2
         o.box(body, x0 + 1.5, yb + 1, za, x1, yb + f["h"], zb)                                       # the body on its feet
         o.box("black", x0 + 3, yb, za + 2, x0 + 6, yb + 1, zb - 2)
         o.box(body, x0, yb + 1, za + 0.3, x0 + 1.5, yb + f["h"] - 0.3, zb - 0.3)                    # its door
@@ -3567,6 +3567,15 @@ def bed2_made(o):
     for u in (44.0, 52.4):
         o.box("brass", ex0 + u, ey0 + 51, ez1 - 0.4, ex0 + u + 1.6, ey0 + 54, ez1)
 
+class _XZ:
+    """N900: a wall's pieces drawn as on a wall along z, put on a wall along x: each box's x and z swapped."""
+    def __init__(self, o):
+        self.o = o
+
+    def box(self, m, x0, y0, z0, x1, y1, z1, *a, **k):
+        return self.o.box(m, min(z0, z1), y0, min(x0, x1), max(z0, z1), y1, max(x0, x1), *a, **k)
+
+
 def _shelf_x(o, xw, sgn, y, za, zb, d, t, brackets=True):
     """An oak shelf on a wall along z at x = xw, out into the room by `sgn` (1: towards +x), black brackets under it."""
     o.box("oak", xw, y - t, za, xw + sgn * d, y, zb)
@@ -3622,27 +3631,29 @@ def wall_store_first(o):
     c_ = B["cup"]; za, zb = c_["z"]
     o.item("kopt.bed2.side.cup", "White wall cupboards on the side wall", "bed2", src=src, axis="z", measure=False)
     _cupboards_x(o, 0.0, 1, y + c_["y"][0], y + c_["y"][1], za, zb, c_["d"], c_["n"])
-    # bedroom 2, the landing wall over the radiator (x 270): a SKÅDIS pegboard, or two oak ledges
-    xw = next(r["x1"] for r in rooms("first") if r["id"] == "bed2")
-    p_ = B["peg"]; za, zb = p_["z"]; ya, yb = y + p_["y"][0], y + p_["y"][1]
-    o.item("kopt.bed2.rad.peg", "A pegboard over the radiator", "bed2", src=src, axis="z", measure=False)
-    o.box("wardrobe", xw - 2.5, ya, za, xw, yb, zb)
+    # bedroom 2, over the radiator on the front wall (z = the room's z1, N900: where she put it): a SKÅDIS pegboard, or two oak ledges.
+    # Drawn as on a wall along z (x the way out, z along it) and turned onto the front wall: each box's x and z swapped
+    xw = next(r["z1"] for r in rooms("first") if r["id"] == "bed2")
+    w_ = _XZ(o)
+    p_ = B["peg"]; za, zb = p_["x"]; ya, yb = y + p_["y"][0], y + p_["y"][1]
+    o.item("kopt.bed2.rad.peg", "A pegboard over the radiator", "bed2", src=src, axis="x", measure=False)
+    w_.box("wardrobe", xw - 2.5, ya, za, xw, yb, zb)
     for i in range(4):
         hz = za + 10 + i * 18
-        o.box("black", xw - 8, ya + 30, hz, xw - 2.5, ya + 31, hz + 1)                     # hooks: cables, a lead, the pedals' bag
-        o.box("black", xw - 8, ya + 31, hz, xw - 7, ya + 34, hz + 1)
-    o.box("wardrobe", xw - 14, ya + 44, za + 8, xw - 2.5, ya + 45.5, za + 40)                 # a little shelf
-    o.box("storebox", xw - 12, ya + 45.5, za + 10, xw - 3.5, ya + 53, za + 24)
-    o.box("wardrobe", xw - 12, ya + 6, zb - 30, xw - 2.5, ya + 20, zb - 8)                    # a container for picks and cables
-    o.box("black", xw - 6, ya + 12, za + 6, xw - 2.5, ya + 26, za + 8)                       # a coiled cable on a hook
-    l_ = B["ledge"]; za, zb = l_["z"]
-    o.item("kopt.bed2.rad.ledge", "Two oak shelves over the radiator", "bed2", src=src, axis="z", measure=False)
+        w_.box("black", xw - 8, ya + 30, hz, xw - 2.5, ya + 31, hz + 1)                     # hooks: cables, a lead, the pedals' bag
+        w_.box("black", xw - 8, ya + 31, hz, xw - 7, ya + 34, hz + 1)
+    w_.box("wardrobe", xw - 14, ya + 44, za + 8, xw - 2.5, ya + 45.5, za + 40)                 # a little shelf
+    w_.box("storebox", xw - 12, ya + 45.5, za + 10, xw - 3.5, ya + 53, za + 24)
+    w_.box("wardrobe", xw - 12, ya + 6, zb - 30, xw - 2.5, ya + 20, zb - 8)                    # a container for picks and cables
+    w_.box("black", xw - 6, ya + 12, za + 6, xw - 2.5, ya + 26, za + 8)                       # a coiled cable on a hook
+    l_ = B["ledge"]; za, zb = l_["x"]
+    o.item("kopt.bed2.rad.ledge", "Two oak shelves over the radiator", "bed2", src=src, axis="x", measure=False)
     for k, yy in enumerate(l_["ys"]):
-        _shelf_x(o, xw, -1, y + yy, za, zb, l_["d"], l_["t"])
+        _shelf_x(w_, xw, -1, y + yy, za, zb, l_["d"], l_["t"])
         if k == 0:
-            _boxes_on_x(o, xw, -1, y + yy, za, zb, l_["d"], ("storebox", "storebox"))
+            _boxes_on_x(w_, xw, -1, y + yy, za, zb, l_["d"], ("storebox", "storebox"))
         else:
-            _books_on_x(o, xw, -1, y + yy, za + 6, 9)
+            _books_on_x(w_, xw, -1, y + yy, za + 6, 9)
     # bedroom 1, the wall facing the bed's foot (x 251): two oak shelves, or a Shaker peg rail with a shelf on it
     M = W["master"]; xw = M["x"]; my = y
     s_ = M["shelf"]; za, zb = s_["z"]

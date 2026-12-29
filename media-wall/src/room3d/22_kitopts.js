@@ -137,9 +137,9 @@ function KOPT() { return KOPT.v || (KOPT.v = {
   // N450: bedroom 2 (the music room), its card fin:bed2:120; the desk, chair, keyboard and Kallax stay
   120: { room: "bed2", card: 120, name: "Layout", part: "furniture", plan: "now", c: [
     ["now", "Music room", "As now: the chair-bed, the amp and guitars in the corner", "#2e4a48", [0, 0], ["music.chairbed", "music.amp", "music.guitars"]],
-    ["door", "Your bed by the door", "Your black leather double, head to the side wall; the door opens fully past its foot. Amp by the Kallax, guitars on wall hooks (£15–30)",
+    ["door", "Your bed by the door", "Your black leather double, head to the side wall, clear of your radiator; the door opens to its foot. Amp by the Kallax, guitars on wall hooks (£15–30)",
       "#1f1d1d", [15, 30], ["kopt.bed2.door.bed", "kopt.bed2.door.amp", "kopt.bed2.door.guitars"]],
-    ["wall", "Your bed, head to the front", "Your bed, head to the front wall, the guitars beside it; the door side clear, 32 behind the desk chair",
+    ["wall", "Your bed, head to the front", "Your bed, head to the front wall over the radiator, the guitars beside it; the door side clear, 28 behind the desk chair",
       "#5a4a3c", [0, 0], ["kopt.bed2.wall.bed", "kopt.bed2.wall.guitars", "music.amp"]]] },
   121: { room: "bed2", card: 120, name: "The Kallax", part: "storage", plan: "now", c: [
     ["now", "As now", "Four drawer inserts, boxes and records on top", "#f2f2f0", [0, 0], ["music.kallax"]],
@@ -156,8 +156,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["cup", "Wall cupboards", "Two white 60 × 37 × 60, 170 to 230 up, past the guitars (ikea.com METOD)", "#ebeae6", [150, 250], ["kopt.bed2.side.cup"]]] },
   124: { room: "bed2", card: 120, name: "Over the radiator", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall bare, as now", "#d6cdbf", [0, 0], []],
-    ["peg", "Pegboard", "56 × 56 white, hooks, a shelf, a box: cables, picks, pedals; past the acoustic panels (ikea.com SKÅDIS)", "#f2f2f0", [30, 50], ["kopt.bed2.rad.peg"]],
-    ["ledge", "Two oak shelves", "56 × 20 at 140 and 175, past the acoustic panels (E)", "#b8844f", [30, 60], ["kopt.bed2.rad.ledge"]]] },
+    ["peg", "Pegboard", "64 × 56 white over your radiator, hooks, a shelf, a box: cables, picks, pedals (ikea.com SKÅDIS)", "#f2f2f0", [30, 50], ["kopt.bed2.rad.peg"]],
+    ["ledge", "Two oak shelves", "56 × 20 at 140 and 175, over your radiator (E)", "#b8844f", [30, 60], ["kopt.bed2.rad.ledge"]]] },
   125: { room: "bed2", card: 120, name: "Under the window", part: "window", plan: "now", c: [
     ["now", "The music desk", "As now: the L desk, its chair, keyboard and monitors", "#5a4a3c", [0, 0], ["music.desk", "music.chair", "music.keyboard", "music.monitors", "music.interface"]],
     ["seat", "Window seat with record bays", "150 × 38 × 45 oak, four bays of about 50 LPs, a cushion; the desk goes (made to fit, N742)", "#b8844f", [680, 880], ["kopt.bed2.seat"]]] },
@@ -266,6 +266,10 @@ const koptOf = r => Object.keys(KOPT()).filter(n => koptRoom(+n) === r);
 function koptNow(n) {   // the pick, the plan's while it's held
   const r = koptRoom(n); let o = {}; try { o = finHeld ? {} : ((S.fin || {})[r]) || {}; } catch (e) { o = ((S.fin || {})[r]) || {}; }
   return koptOk(r, n, o[n]) ? o[n] : KOPT()[n].plan;
+}
+function koptPlan(n) {   // N900: the plan's choice for its Plan mark and The plan's: her plan's (house/plan_finishes.json), else the group's own
+  const r = koptRoom(n), v = ((((R.HOUSE3 || {}).plan_finishes || {}).rooms || {})[r] || {})[n];
+  return koptOk(r, n, v) ? v : KOPT()[n].plan;
 }
 function koptOk(r, k, v) { return !!KOPT()[k] && koptRoom(k) === r && KOPT()[k].c.some(([q]) => q === v); }
 function koptPick(n) { return KOPT()[n].c.find(([q]) => q === koptNow(n)) || KOPT()[n].c[0]; }
