@@ -100,7 +100,7 @@ function wake() { if (LOOP.raf || !LOOP.on) return; if (LOOP.asleep) { LOOP.asle
 addEventListener("visibilitychange", wake); addEventListener("focus", wake);
 function busy(now) {   // something still due: keep asking for frames
   const shut = glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween);
-  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left) return true;
+  if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left || SS.n && SS.n < SS_N) return true;
   if (walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) return true;
   if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade) return true;
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
@@ -207,7 +207,7 @@ function perfInfo() {   // the counts to watch each round (R3D.perf())
   return { calls: FT.calls, triangles: FT.tris, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length,
     lights: ls.length, shadows: ls.filter(l => l.castShadow).length, quality: S.quality, ratio: gl.getPixelRatio(), frameMs: med(FT),
     warm: PRE.queue.length, errors: errsNow().length, errorsKept: store.get("r3d-errors", []).length, caught: CAUGHT.n, caughtAt: CAUGHT.at.join(" "), gpu: GPU.slice(0, 80), bigGpu: BIG_GPU, ao: aoLive(), goodPhone: GOOD_PHONE, slow: Q.slow, tier: Q.tier + (Q.asked ? " (asked)" : Q.kept ? " (measured)" : ""),   // which graphics card, and whether it starts in HD
-    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
+    gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), smooth: SS.n, view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
 }
 if (/[?&]perf\b/.test(location.search)) {   // ?perf shows the counts in a corner   // N50: in fewer words; Measure's Send carries them too
   const box = document.createElement("div"); box.className = "r3d-perf";

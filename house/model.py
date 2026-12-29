@@ -4378,8 +4378,8 @@ def hall(o):
     o.item("hall.mirror", "The round mirror", "hall", src="IKEA LINDBYN 60 Ø (fit.SOURCES hallpieces)", data=("HALL", "mirror"), axis="z")
     m = Hh["mirror"]; xw = D.WALL_HALL                                         # over the radiator, on the garage wall
     mz, my, r = (m["z"][0] + m["z"][1]) / 2, y + (m["y"][0] + m["y"][1]) / 2, (m["z"][1] - m["z"][0]) / 2
-    o.tube("black", "x", xw, xw + 2.4, mz, my, r, 24)                          # the slim black frame
-    o.tube("mirror", "x", xw + 2.4, xw + 2.6, mz, my, r - 1.6, 24)
+    o.tube("black", "x", xw, xw + 2.4, mz, my, r, 72)                          # the slim black frame
+    o.tube("mirror", "x", xw + 2.4, xw + 2.6, mz, my, r - 1.6, 72)
     o.item("hall.bench", "The shoe bench", "hall", src="made to fit (E: 100 × 35 × 45; fit.SOURCES hallpieces)", data=("HALL", "bench"), axis="z")
     b = Hh["bench"]; bx0, bx1, bz0, bz1, h = b["x"][0], b["x"][1], b["z"][0], b["z"][1], b["h"]
     o.rbar("oak", "z", bz0, bz1, bx0, y + h - 3, bx1, y + h, 0.8)             # the oak top, its edges eased

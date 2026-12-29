@@ -305,8 +305,8 @@ function draw() {                     // a frame: through the composer with AO, 
 /* N753 (edge speckle): a moulding's step is a fraction of a pixel wide across a room, so it drew as dashes. Once the picture has been
    still a quarter second it is drawn SS_N times more, each a part of a pixel along, and the average shown: smooth edges, nothing extra
    while you move (PCs' fans, N296). Not in the checks (software drawing takes seconds a picture); ?ss to try it there, ?noss for none */
-const SS_N = 8, SS = { n: 0, rt: null, q: null }, SS_ON = !/[?&]noss\b/.test(location.search) && (!navigator.webdriver || /[?&]ss\b/.test(location.search));
-const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && !Q.slow && AO.c && now - (LOOP.drawnT || 0) > 250;
+const SS_N = 8, SS = { n: 0, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
+const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c && now - (LOOP.drawnT || 0) > 250;
 const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - 0.5; };
 function ssStep() {
   const c = AO.c, w = AO.w, h = AO.h, k = SS.n, pw = Math.floor(w * AO.pr), ph = Math.floor(h * AO.pr);

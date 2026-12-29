@@ -347,7 +347,7 @@ function buildStairs() {
       if (inn(p) !== inn(q)) o.push([zc, p[1] + (q[1] - p[1]) * (zc - p[0]) / (q[0] - p[0])]); });
     return o; };
   solid(cut(strP, R.ALC_D, true), sx0 - 2.2, sx0 - 0.2, str);
-  solid(cut(strP, R.ALC_D, false), sx0 - 1.8, sx0 - 0.2, str);
+  solid(cut(strP, R.ALC_D, false), sx0 - 0.6, sx0 - 0.2, str);   // N753: only its face by the stairs (0.4 behind the hall's wall, its hidden edge dotted through it)
   mergeStatic(g);   // N47: the treads and the landing's boards one draw (they were 13)
 }
 function placeChairs() { placeOptC(); }   // the flip-top's chair cupboard, hooks and seat are in git history
