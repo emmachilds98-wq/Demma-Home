@@ -92,6 +92,7 @@ const GLOWQ = new THREE.Quaternion(), GLOWV = new THREE.Vector3();
 function glowCard(mat, cm, at) {
   const me = new THREE.Mesh(new THREE.PlaneGeometry(cm * M, cm * M), mat);
   me.position.copy(at); me.renderOrder = 5; me.userData.at = at.clone();
+  me.raycast = () => {};   // a glow is only seen, never tapped: it sat 15 cm from the camera and took every tap in a room (PR 679's lit ledges)
   me.onBeforeRender = (r, sc, cam) => { const p = me.parent; if (!p) return;
     p.getWorldQuaternion(GLOWQ).invert().multiply(cam.quaternion); me.quaternion.copy(GLOWQ);
     GLOWV.setFromMatrixPosition(cam.matrixWorld); p.worldToLocal(GLOWV); GLOWV.sub(me.userData.at);
@@ -107,7 +108,8 @@ function bulbHalos() {
   HALO = { mat, ms: [], glow: mat.clone(), gs: [] };   // the meshes hidden, not the material: a hidden material's shader was still built for the first picture (21 to 22); hidden meshes wait for the idle warm-up (precompile)
   const geo = new THREE.CircleGeometry(48 * M, 28); geo.rotateX(Math.PI / 2);   // facing down
   for (const F of Object.values(R.HOUSE3.floors)) for (const L of F.lights || []) { const g = FIN_PEND[L.room]; if (!g || L.drop != null) continue;
-    const me = new THREE.Mesh(geo, mat); me.position.copy(v3(L.x, L.y + 1.6, L.z)); me.renderOrder = 4; me.userData.halo = true; me.visible = false; g.add(me); HALO.ms.push(me); }
+    const me = new THREE.Mesh(geo, mat); me.position.copy(v3(L.x, L.y + 1.6, L.z)); me.renderOrder = 4;
+    me.userData.halo = true; me.raycast = () => {}; me.visible = false; g.add(me); HALO.ms.push(me); }
   for (const g of Object.values(FIN_PEND)) for (const c of [...g.children]) {   // N346: each fitting's lit bulb or dome (its own mesh in the light's group)
     const k = c.isMesh && c.material && c.material.userData.hk; if (k !== "bulb" && k !== "dome_lit") continue;
     c.geometry.computeBoundingSphere(); const me = glowCard(HALO.glow, k === "bulb" ? 24 : 44, c.geometry.boundingSphere.center);
@@ -662,7 +664,7 @@ function floorCut(now) {
   if (Math.abs(FLCLIP[0].constant - c) < 1e-4) return false;
   FLCLIP[0].constant = c; if (!now) viewShadow(); return true;
 }
-let LIVCLIP = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
+let LIVCLIP = null, LIVCLIP_X = null, livClipOn = false, FLCLIP = null;   // in the living room's own view the house only above the landing's floor over the room
 /* three builds a shader for each number of cutting planes, so the house's materials always carry 6 (the unused far off) and a cut
    changes numbers, not shaders; the living room's own view (2 planes, cutting where both do) is its own set, built by the warm-up.
    CLIPSRC: the planes as asked for */
@@ -676,9 +678,12 @@ function houseClip(m, P, inter) {
 }
 function livClip(on) {
   if (!HMATS || (!on && !livClipOn)) return; livClipOn = on;   // (setRmode may have put its own planes back meanwhile)
-  if (on && !LIVCLIP) LIVCLIP = [new THREE.Plane(new THREE.Vector3(0, 1, 0), -R.HOUSE3.rooms.landing[4] * M + 0.01), new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M)];
-  for (const m of Object.values(HMATS)) { const P = on && m.userData.hk !== "stairpaint" ? LIVCLIP : RPLANES;   // the stair wall goes down to the room's ceiling (not over it)
-    if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P === LIVCLIP)) houseClip(m, P, P === LIVCLIP); }
+  if (on && !LIVCLIP) { const flr = new THREE.Plane(new THREE.Vector3(0, 1, 0), -R.HOUSE3.rooms.landing[4] * M + 0.01), rec = new THREE.Plane(new THREE.Vector3(0, 0, 1), -(R.RECESS_Z + 2) * M);
+    LIVCLIP = [flr, rec];
+    LIVCLIP_X = [flr, rec, new THREE.Plane(new THREE.Vector3(-1, 0, 0), -(R.W - 15) * M)]; }   // _X: the stair wall's last 15 cm is not cut: its ledges show whole
+  for (const m of Object.values(HMATS)) {   // the stair wall goes down to the room's ceiling (not over it); the wall paint stays cut as it was
+    const k = m.userData.hk, P = !on || k === "stairpaint" ? RPLANES : k === "paint" ? LIVCLIP : LIVCLIP_X;
+    if (CLIPSRC.get(m) !== P || m.clipIntersection !== (P !== RPLANES)) houseClip(m, P, P !== RPLANES); }
 }
 /* N685: the living room is its own room built inside the house's, whose back wall shaded its window from every view but the room's own: the
    sun's patches came as you walked in. From inside, no house piece in the living room's own space casts a shadow, whichever room you're in */
