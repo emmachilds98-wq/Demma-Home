@@ -313,10 +313,10 @@ PORCH["surround"] = dict(pil=26.0, head=DOOR_H, top=222.0, apex=274.0, src="F: t
 # 160 × 25 at 205 (from the photo, just under the ivy); a 76 × 56 pegboard (IKEA SKÅDIS size) under it by the corner.
 # the client: "remember its two setups in the bedroom 3 also side by side. it can be seen in the image i gave you": along the
 # party wall from the back, the stacked pair (pink keyboard, the white PC under the desk), then by the window the side-by-side pair
-# (two 24-inch, 54 × 33: E; black keyboard, the mic on its boom arm, the glass PC under the desk). The oak desk runs wall to wall.
+# (two 27-inch, 61.5 × 37 each: E; black keyboard, the mic on its boom arm, the glass PC under the desk). The oak desk runs wall to wall.
 # the room 225 deep (z 274.4–499.4), the window in the middle of the front wall (x 326.9–422.9), the desk wall to wall.
 OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
-              dual=dict(z=(388.0, 496.0), y0=96.0, h=33.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
+              dual=dict(z=(374.0, 497.0), y0=96.0, h=37.0), pc2=dict(x=(413.0, 458.3), z=(469.4, 492.4), h=46.6), chair2=(370.0, 443.0),
               shelf=dict(z=(300.0, 488.0), d=25.0, y=205.0, t=4.0), pegboard=dict(z=(406.0, 482.0), y=(118.0, 174.0)),
               monitors=dict(z=(290.0, 352.0), y0=96.0, h=37.0, gap=3.0), pc=dict(x=(413.0, 458.3), z=(288.0, 311.0), h=46.6),
               # 17 Dec 2026, the client: "it should be on a boom arm attached to the shelf above the desk" (it stood through the
@@ -340,7 +340,12 @@ OFFICE = dict(desk=dict(x=(397.0, 467.0), z=(275.5, 498.4), h=74.0, t=3.0),
               # is 16 too tall for under the desk (71 clear), so it isn't one
               fridges=dict(c=380.0, gap=5.0, pro15=dict(w=26.6, d=33.5, h=41.0, src="subcold.com: Subcold Pro 15, 266 × 335 × 410 mm"),
                            dh57=dict(w=38.0, d=38.0, h=47.5, src="sealey.co.uk: Baridi DH57, 38 × 38 × 47.5 cm"),
-                           pro4=dict(w=19.5, d=24.3, h=27.0, c=370.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
+                           # 29 Dec 2026, the client: "some larger mini fridge options": the next two sizes up that still go under the desk
+                           # (71 clear): Subcold Eco50 (450 × 450 × 510 mm, 45 L net) and Eco75 (480 × 490 × 627 mm, 74 L net); the 100 L Eco100
+                           # (835 high) is 12 too tall
+                           eco50=dict(w=45.0, d=45.0, h=51.0, src="subcold.com: Subcold Eco50, 450 × 450 × 510 mm, 45 L net"),
+                           eco75=dict(w=48.0, d=49.0, h=62.7, src="subcold.com: Subcold Eco75, 480 × 490 × 627 mm, 74 L net"),
+                           pro4=dict(w=19.5, d=24.3, h=27.0, c=362.0, src="diy.com: Subcold Pro 4, 195 × 243 × 270 mm")),
               src="client's photos (what goes where) + standard sizes (E)")
 
 # bedroom 2 as it is (inputs/photo_bedroom2_25oct.jpg, from its door looking towards the alley side): the block (the closed-off
