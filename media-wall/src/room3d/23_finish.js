@@ -664,7 +664,7 @@ const SLOTS = [
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 100, name: "cooking", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitOptUps(add); } },   // N395
   { n: 101, name: "the fridge", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply() },
-  { n: 108, name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395, 18 Dec
+  { n: 108, room: "kitchen", name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395, 18 Dec
   { n: 105, name: "the extractor", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply() },
   { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225
@@ -695,7 +695,7 @@ const SLOTS = [
   { n: 107, to: 109, name: "the office's designs", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply(),   // N405, N485
     ups: (r, o, add) => { if (r === "bed3") koptUps(add, "bed3"); } }];
 const SLOT_DOORS = { n: 70, to: 199, name: "doors", ok: (v, r, k) => doorOk(k, v), apply: () => doorApply() };   // N226: S.fin.doors
-function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n)) || null; }
+function slotOf(k, room) { if (!Number.isInteger(k)) return null; if (room === "doors") return k >= 70 ? SLOT_DOORS : null; return SLOTS.find(d => k >= d.n && k <= (d.to || d.n) && (!d.room || !room || d.room === room)) || null; }   // N944: 108 is the hob in the kitchen, the office's under the cubes
 const slotPlan = (k, room) => (slotOf(k, room) || {}).plan || null;
 function finWrite(room, patch, push = true) {   // N253: one room's slots (a value that's none or the plan's: nothing kept), saved, drawn again by its rows
   if (push) finPush(); const F = S.fin = S.fin || {}, o = F[room] = F[room] || {};
