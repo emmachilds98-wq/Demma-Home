@@ -567,11 +567,13 @@ BED2_KEEP = set()      # the client: "you can remove everything from the bedroom
 # the living room ... The whole wall": the hall's side wall in line with the living room's recess by the door (the chimney breast's west
 # face, geometry.BREAST_X[1] = 303.5; the door 12 in from it, as in the living room): the garage 2.91 wide, the hall 1.02, the meter
 # cupboard (the electric box and the gas meter) 40 wide (the plans read 60).
-# N830 (the client, 29 Dec: the right-hand bin cupboard "is slimmer and only has the electric box on the back wall and a small gas meter on
-# the floor on the left ... probably 40cm deep max"; the left one "fits a full size metal bin ... at least 60cm deep"): the meter cupboard
-# 40 deep (E: her estimate, Measure row), the left one stays 72.6; its door (35, E) in the shorter side
-STORE_E_Z0 = 459.4
-PORCH_FRONT = 499.4   # the front wall's inside face (model.FRONT)
+# N830 (the client, 29 Dec: the garage-side cupboard "is slimmer ... only fits the gas meter just so, probably 40cm deep max"; the other
+# "fits a full size metal bin ... at least 60cm deep"; "looking from inside at the front door it will move to the left since the bin
+# cupboard is now smaller"; "make sure i can adjust both cupboards and door"): the two cupboards and the front door from these numbers
+# (cm; E: the gas meter 26 just fits 34.5, a metal bin and more 60 inside), all in Measure (porch_*). `across`: how far it comes out across
+# the porch, `len`: its front-to-back size (72.6 at most: the hall's wall), `door`: its door's width; the front door's `door_w` and `door_off`
+# (from the porch's middle, + towards the party wall). Everything round them follows in _porch_fit(), run after her edits.
+PORCH_SET = dict(meter_across=34.5, bin_across=62.0, meter_len=72.6, bin_len=72.6, meter_door=55.6, bin_door=55.6, door_w=60.0, door_off=0.0)
 WALL_HALL = 303.5     # the hall's face of the wall to the garage (M: the living room's breast)
 # the client: "make sure the cupboard in the middle is a meter wide and the door for my master bedroom is only around 40cm from right
 # end of the corridor ... the light switch, should be centre of this gap ... bedroom two has a double so I suspect that it's bigger on
@@ -604,12 +606,11 @@ FIT = {"first": {"bathroom": dict(x1=382.0, z1=-41.0), "bed2": dict(z1=79.5), "a
                  # the client: "bannister could be moved over slightly too. the stairwell is wider. another 10cm maybe": 10 wider (was 408)
                  # the client measured it: 85 wide (x 382), the banister's posts outside it (LANDING)
                  # the stairwell over the flight; v67 (the landing photos): open to the flight's top step (the plans read 170)
-       "ground": {"hall": dict(x0=WALL_HALL), "front_store_e": dict(x0=WALL_HALL, z0=STORE_E_Z0), "garage": dict(x1=round(WALL_HALL - 12.6, 1))},
+       "ground": {"hall": dict(x0=WALL_HALL), "front_store_e": dict(x0=WALL_HALL), "garage": dict(x1=round(WALL_HALL - 12.6, 1))},
        "lower": {"lower_store": dict(z1=263.0),   # its back wall in line with the one past the flight's top step (V4.55: the door down's wall)
                  "kitchen": dict(z1=-23.8), "kitchen_1": dict(z0=-23.8), "kitchen_2": dict(z0=-23.8), "kitchen_cupboard": dict(z0=-23.8),
                  "secret": dict(z1=327.0)}}   # the client: "secret room seems to be square not rectangle" (its 277.7 width deep, was 450)
-FIT_DOORS = {"store_e": (462.4, 497.4),   # N830: 35 wide in the 40-deep meter cupboard
-             "kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
+FIT_DOORS = {"kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
              # was (-115.5, -52.1), 63.4 wide:   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
              # the client: "shift the door": to the landing's stairs end, clear of the bar and the boiler
              # v78b, the client: "adjusting the boiler room door to be wider towards the bedroom 1, you can move the bedroom 1 door
@@ -881,6 +882,31 @@ PROJ_OPTS = dict(screen=dict(x=227.0, z=(261.0, 411.0), top=231.8, w=84.0, drop=
 # (house z up: the viewer mirrors x), its case's top at the ceiling (235 - its 3.2 radius); the hung projector up against its ceiling plate
 # the client's own numbers from the app (house/client_edits.json, written by tools/pull_edits.py) replace the guesses above
 __import__("client_edits").apply(globals())
+
+
+def _porch_fit():
+    """N830: the porch's cupboards, their doors and the front door from PORCH_SET, after the client's numbers: the cupboards' walls move, the
+    porch's opening is what is left between them, the front door sits in it. Stopped (not drawn) where parts would collide: a cupboard
+    no longer than the hall's wall allows, the porch at least 50 across, the leaf 7 narrower than the porch, a door inside its cupboard."""
+    P, W = PORCH_SET, INSIDE["w"]; front = INSIDE["back"] + INSIDE["d"]; x0 = WALL_HALL
+    P["meter_across"] = max(20.0, min(P["meter_across"], W - x0 - 50.0 - 40.0))
+    P["bin_across"] = max(30.0, min(P["bin_across"], W - x0 - 50.0 - P["meter_across"]))
+    e_x1, w_x0 = x0 + P["meter_across"], W - P["bin_across"]
+    FIT["ground"]["front_store_e"] = dict(x0=x0, x1=round(e_x1, 1), z0=round(front - min(P["meter_len"], 72.6), 1))
+    FIT["ground"]["front_store_w"] = dict(x0=round(w_x0, 1), z0=round(front - min(P["bin_len"], 72.6), 1))
+    FIT["ground"]["porch"] = dict(x0=round(e_x1, 1), x1=round(w_x0, 1))
+    FIT_DOOR_LINE["store_e"], FIT_DOOR_LINE["store_w"] = round(e_x1, 1), round(w_x0, 1)
+    for did, ln, dw in (("store_e", P["meter_len"], P["meter_door"]), ("store_w", P["bin_len"], P["bin_door"])):
+        z0 = front - min(ln, 72.6); b = front - 10.7; a = max(z0 + 3.0, b - dw)
+        if a < b - 20 and (did == "store_w" and ln >= 72.6 and dw >= 55.6):
+            continue                                 # the plans' own door (433.1 to 488.7): left as it was
+        FIT_DOORS[did] = (round(a, 1), round(b, 1))
+    porch = w_x0 - e_x1; leaf = min(P["door_w"], porch - 7.0); mid = (e_x1 + w_x0) / 2 + max(-(porch - 7.0 - leaf) / 2, min(P["door_off"], (porch - 7.0 - leaf) / 2))
+    FIT_DOORS["hall_porch"] = (round(mid - leaf / 2, 1), round(mid + leaf / 2, 1))
+    next(o for o in OPENINGS if o["id"] == "front_door")["x"] = (round(e_x1, 1), round(w_x0, 1))
+
+
+_porch_fit()
 
 # the client (two photos down the hatch and a picture over the model): "secret room seems to be square not rectangle and has something
 # blocking towards the front. it roughly has this shape with a wall in the middle behind the kitchen and a drain shown by the yellow circle.
