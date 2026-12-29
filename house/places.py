@@ -304,6 +304,15 @@ MADE = [dict(id="master_winseat", room="master", n="Under the window, over the r
         dict(id="master_bedhead", room="master", n="Over the bed's head", at="wall", back="x0",
              box=[3.0, 400.0, 203.0, 33.0, 492.0, 450.0], kinds=["wall"], over=[],
              why="over the bedsides from 140, a shelf over the print (to 210) joining them"),
+        dict(id="garage_toolwall", room="garage", n="The alley wall past the desk, over a bench", at="wall", back="x0",
+             box=[0.0, 55.0, 290.0, 12.0, 195.0, 440.0], kinds=["wall"], over=[],
+             why="a French-cleat panel from 70 to 210 over the bench, past the desk's end (268) and clear of the access cover"),
+        dict(id="garage_bench", room="garage", n="The alley wall past the desk", at="floor", back="x0",
+             box=[0.0, -15.0, 290.0, 60.0, 75.0, 440.0], kinds=["chest", "unit"], over=[],
+             why="a bench 90 high under the tool wall; the cover (x 112 to 178) and the door's swing stay clear"),
+        dict(id="garage_hoist", room="garage", n="Over the free ceiling by the units", at="ceiling", back="y1",
+             box=[206.0, 150.0, 110.0, 244.0, 235.0, 290.0], kinds=["wall"], over=[],
+             why="between the ceiling racks (to 202) and the units (from 246), behind the up-and-over door's track (from z 330)"),
 ]
 
 
