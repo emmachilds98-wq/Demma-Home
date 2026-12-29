@@ -44,13 +44,18 @@ upgrade tracking (planned, bought, done); V6.100 made to fit round 2. Emma: "Bat
    Kitchen thread: it touches the larder.
 7. **PR 499** (N270, bake the living room): old; overlaps N685. Close it unless a look shows the living room still differs.
 
-**Branches with work and no PR:** `claude/project-thread-layw95`: house lights fade between rooms instead of switching (WIP; its rows
-say N780/N781, which clash with the door: renumber to N824/N825 below). PR 649's section says 101: renumber it.
+8. **PR 650** (N824 here; its branch `claude/project-thread-layw95` says N780/N781, which clash with the door: renumber): lights fade
+   between rooms instead of switching. Cause, confirmed: the phone's (and Fast's, `?pool`) 8 pooled lights were handed to the nearest
+   rooms' lights at a doorway in one frame, and the warm-up's off-screen visits left the pool shuffled. Built: `fadeSet`/`fadeTick`/`fadeNow`
+   (0.45 s each way), `poolPick` keeps a light in its slot, `poolKeep`/`poolBack` after a visit. Left: measure with
+   `THREE_LOCAL=node_modules/three python3 tools/walkprobe.py _site phone` ("per frame: lit" should reach 0; 41 on main, 37 before
+   `poolBack`), then CI and ship. Suspected, unchecked: by day on a phone the sun's shadow box switches at the living room door (`sunAt`).
+   PR 649's section also says 101: renumber it.
 
 **Her asks of 28 and 29 Dec as rows** (`docs/REAL_PLAN.md` section 104 has each brief: goal, files, what's decided, done when, clashes):
 kitchen layouts and boiler covers (PR 646, then N820), the larder (N821), the cat cupboard's bowls (N822) and socket and a real heater
 (N823), the kitchen door (PR 644), the WC mat and designs (PR 645, N771), litter trays (N810), light that never jumps between rooms
-(N824, branch layw95) and HD surfaces (N825), the Designs menu then every menu (PR 648, N800 to N803), more options elsewhere (N772).
+(N824, PR 650) and HD surfaces (N825), the Designs menu then every menu (PR 648, N800 to N803), more options elsewhere (N772).
 Older open rows: N753 edge speckle (her picture), N731 front door colour, N732 grass depth, N677 brick, garage door, Georgian bars; N740 to
 N746 made to fit round 2 (check what V6.100 built first).
 
