@@ -28,13 +28,21 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["bags", "Recycling bag bays", "The white and blue 50 L bags in two bays beside the fridge-freezer, a cupboard in front, a worktop and oak shelves over (sizes made to fit, E)",
       "#4a6a8a", [450, 900], ["kopt.larder.bagpair"]],
     ["store", "Bags and a tall cupboard", "Two bag bays beside the fridge-freezer, a tall cupboard in front, a worktop and shelves; 60 left to walk (E, made to fit)",
-      "#c9a06a", [900, 1700], ["kopt.larder.store"]]] },
-  190: { name: "The cupboard: cleaning or cat home", plan: "now", c: [   // N663: the second cupboard, beside the larder
+      "#c9a06a", [900, 1700], ["kopt.larder.store"]],
+    ["slim", "One-jar-deep shelves", "Oak shelves 15 deep, 22 apart, floor to 200: every jar in one row; the white and blue bags on pegboard hooks by the door (E, made to fit)",
+      "#d9b98a", [350, 700], ["kopt.larder.slim"]],
+    ["coffee", "Pantry with a coffee station", "Drawers and cupboards, an oak worktop with the coffee machine and kettle, glass cupboards over, a bottle rack (E, made to fit)",
+      "#6b4a32", [1100, 2000], ["kopt.larder.coffee"]]] },
+  190: { name: "The cupboard: cleaning or cat home", plan: "tree", c: [   // N794: her cat tree layout is the plan (29 Dec 2026)
+      // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],
-    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a framed way in (E)",
-      "#a98a5c", [300, 650], ["kopt.cat.home"]],
-    ["tree", "Cat tree and ledges", "A sisal tree to the ceiling with four platforms, ledges up the wall to a lookout, a hammock bed, two scratchers (E)", "#8c7a5a", [350, 750], ["kopt.cat.tree"]],
-    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens"]]] },
+    ["cat", "Cat home", "For two cats, no litter or food: a stair of shelves 38 apart, a sisal tree, scratchers, a hideaway, a lookout, a tunnel, cat grass, toys, a locking cat flap in the vent (E)",
+      "#a98a5c", [300, 650], ["kopt.cat.home", "kopt.cat.flap"]],
+    ["tree", "Cat tree and ledges", "A sisal tree to the ceiling, ledges to a lookout, a warm shelf with a Pet Remedy 15 W heat pad, 2 wet-food bowls, a dry-food plate, water apart (E)",
+      "#8c7a5a", [400, 800], ["kopt.cat.tree", "kopt.cat.flap"]],
+    ["dens", "Cosy dens", "A carpeted bench with two den cubes, three soft shelves 42 apart to a lookout, a sisal post with perches (E)", "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
+    ["share", "Cats and cleaning", "An oak slatted screen and gate: vacuum, mop and a locked spray cabinet by the door, shelves to a lookout and beds for the cats (E)",
+      "#9a8466", [300, 600], ["kopt.cat.share", "kopt.cat.flap"]]] },
   105: { name: "Extractor", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
     ["none", "None", "As now, no hood", "#d8d6d0", [0, 0], []],
     ["chimney", "Chimney hood", "60 stainless, between the cupboards, 65 over the hob, ducted out the wall behind (Hotpoint HSFX1.1)", "#c8cacc", [180, 320], ["kopt.hood.chimney"]],
