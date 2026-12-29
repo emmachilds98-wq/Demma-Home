@@ -48,9 +48,9 @@ const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone wi
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
 gl.shadowMap.autoUpdate = false;          // shadows don't move with the camera, so they're redrawn only when the room changes
-const CHG = { n: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
+const CHG = { n: 0, t: 0 };   // counts the room changing (a piece moved, a colour, a light): the mirrors draw their room again (09 mirrorStep)
 const viewShadow = () => { gl.shadowMap.needsUpdate = true; };   // only what's in view changed: the mirrors keep theirs
-const reshadow = () => { viewShadow(); CHG.n++; };
+const reshadow = () => { viewShadow(); CHG.n++; CHG.t = performance.now(); };
 /* the lights the renderer sees are a fixed set per quality (an "off" light at zero; one shadow-casting head a bar in HD), so a
    switch builds no shaders; a light in a hideable group moves to the always-shown lightRig. still() (LIVE false) draws as it always did */
 const lightRig = new THREE.Group(); lightRig.name = "lightRig";
@@ -355,7 +355,8 @@ function softLamps() {
   const loop = (kind, size, own) => { const call = "RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );";
     const at = C.lights_fragment_begin.indexOf(call, C.lights_fragment_begin.indexOf(`get${kind}LightInfo(`)); if (at < 0) return;
     const lamp = kind === "Point" ? "pointLight" : "spotLight";
-    const soft = `#ifdef STANDARD
+    const soft = `if ( directLight.visible ) {
+		#ifdef STANDARD
 		{ float lampRough = material.roughness; vec3 lampWas = reflectedLight.directSpecular;
 		material.roughness = sqrt( min( 1.0, lampRough * lampRough + ${f(size / 2)} / max( 0.2, length( ${lamp}.position - geometryPosition ) ) ) );
 		${call}
@@ -367,9 +368,13 @@ function softLamps() {
 		}
 		#else
 		${call}
-		#endif`;
+		#endif
+		}`;
     C.lights_fragment_begin = C.lights_fragment_begin.slice(0, at) + soft + C.lights_fragment_begin.slice(at + call.length); };
   loop("Point", LAMP_R, n > 0); loop("Spot", SPOT_R, false);
+  /* N873: a lamp that's off or whose reach ends short of this pixel adds nothing, yet each was worked out in full for every pixel (most of
+     the house's, in any one room): it's skipped, the picture the same to the bit. An area light only by its colour (its tables are looked up) */
+  { const a = "RE_Direct_RectArea( rectAreaLight,"; C.lights_fragment_begin = C.lights_fragment_begin.replace(a, "if ( rectAreaLight.color != vec3( 0.0 ) ) " + a); }
   if (n) { C.lights_pars_begin = pars + C.lights_pars_begin;   // where this pixel is in the house, once
     C.lights_fragment_begin = C.lights_fragment_begin.replace("IncidentLight directLight;", "IncidentLight directLight;\nvec3 lampAt = geometryPosition * mat3( viewMatrix ) + cameraPosition;"); }
 }

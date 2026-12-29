@@ -356,7 +356,7 @@ function mirRooms() {   // the rooms with a mirror in them, shown or not (a choi
   return MIR.rooms = [...out];
 }
 function mirrorWalk(gap) {   // while you move: a room not drawn yet, a face every few frames, on a machine that keeps up
-  if (gap > 0.03 || WARMB || GS.tween || mirOff() || ++MIR.tick % (BIG_GPU ? 2 : 4)) return;
+  if (gap > 0.03 || WARMB || GS.tween || mirOff() || performance.now() - CHG.t < 300 || ++MIR.tick % (BIG_GPU ? 2 : 4)) return;   // N871: a door swinging is a change a frame: once it's still
   const here = mirHere(); if (here && (mirNew(here) || BIG_GPU && mirOld(here)) && WARMED.has(S.view + S.quality)) mirDraw(here, 1);
 }
 const mirWhite = () => MIR.white || (MIR.white = canvasTex(4, 4, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); }, true));

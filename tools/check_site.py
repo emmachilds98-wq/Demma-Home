@@ -459,7 +459,9 @@ addEventListener("r3d-first", () => { window.__first = R3D._dbg.gl.info.programs
 (() => { let fr = 0; const L = new WeakMap(), raf = requestAnimationFrame, P = WebGL2RenderingContext.prototype, lk = P.linkProgram, up = P.useProgram; window.__spot = 0;
   window.requestAnimationFrame = cb => raf(t => { fr++; window.__fr = fr; cb(t); });   // N54: a shader built on the frame that first draws with it (a freeze on a real device)
   P.linkProgram = function (q) { L.set(q, fr); return lk.call(this, q); };
-  P.useProgram = function (q) { if (L.has(q)) { if (L.get(q) === fr) window.__spot++; L.delete(q); } return up.call(this, q); }; })();"""
+  P.useProgram = function (q) { if (L.has(q)) { if (L.get(q) === fr) window.__spot++; L.delete(q); } return up.call(this, q); };
+  for (const n of ["texSubImage2D", "compressedTexSubImage2D"]) { const o = P[n]; P[n] = function (...a) { const s = a[a.length - 1];   // N872: when the first photo and the last reach the graphics card
+      if (n[0] === "c" ? a[1] === 0 : s instanceof ImageBitmap && s.width >= 256) { const t = performance.now(); (window.__ph = window.__ph || [t, t])[1] = t; } return o.apply(this, a); }; } })();"""
 # N54: from the whole house into the living room once the house's warm-up has visited it: no shader built on the spot. N665: this browser
 # builds shaders one at a time (no KHR_parallel_shader_compile), so the 120-odd hidden parts come first, a second or more each: past 300 s on
 # a slow runner, and the step was taken before the warm-up had reached the living room (24 to 36 built on the spot). It waits by the page's
@@ -485,7 +487,7 @@ PERF = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   R3D.set({ view: "livstand" }); await settle(); const l = await still();
   R3D.set({ view: "landing" }); await settle(); document.querySelector('[data-rmode=stand]').click(); await settle(); const ld = await still();   // V4.27 (N188): standing on the landing, the stairwell in view
   R3D.set({ view: "house" }); await settle();
-  return { first_visit_mb: +(bytes / 1e6).toFixed(2), shaders_first: window.__first ?? -1, draws_house: h, draws_living: l, draws_landing: ld, quality: R3D.perf().quality, bake: R3D.timing().bake || "none" }; }"""
+  return { first_visit_mb: +(bytes / 1e6).toFixed(2), shaders_first: window.__first ?? -1, draws_house: h, draws_living: l, draws_landing: ld, quality: R3D.perf().quality, bake: R3D.timing().bake || "none", photos_s: window.__ph ? Math.round((window.__ph[1] - window.__ph[0]) / 100) / 10 : null }; }"""
 BUDGET = json.loads((ROOT / "tools/perf_budget.json").read_text())
 # the client's iPhones and PCs (tools/perf_budget.json "paths"): Apple graphics and an RTX start in HD
 HD_PATHS = (("iphone", 393, 852, True, "Apple GPU"), ("rtx", 1280, 800, False, "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0)"))
@@ -906,7 +908,7 @@ def main():
     if not FEATURES: (SHOTS / ("perf-hitch.json" if HITCH else "perf.json")).write_text(json.dumps(perf, indent=1))
     httpd.shutdown()
     for f in fails: print("FAIL ", f)
-    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it (warm after {v['warm_s']} s)" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") for k, v in perf.items() if "first_visit_mb" in v)
+    speed = "speed: " + " · ".join(f"{k} {v['first_visit_mb']} MB, {v['shaders_first']} shaders first, draws {v['draws_house']} house {v['draws_living']} living room {v.get('draws_landing')} landing" + (f", {v['shaders_spot']} built on the spot into it (warm after {v['warm_s']} s)" if "shaders_spot" in v else "") + (f", {v['hitches']} hitches walking" if "hitches" in v else "") + (f", bake {v['bake']}" if v.get("bake", "none") != "none" else "") + (f", photos in over {v['photos_s']} s" if v.get("photos_s") is not None else "") for k, v in perf.items() if "first_visit_mb" in v)
     if HITCH: print(speed); print(f"hitch check: a walk on the PC path (hall, kitchen, living room, landing and back), {perf['rtx'].get('hitches', 'not walked,')} hitches, the speed budget on the iPhone's and the RTX's paths, {len(fails)} failed"); return 1 if fails else 0
     if FEATURES: print(f"features check: the customisation on the phone (a size from a tap, swaps, adds, wall and woodwork colours, looks and their links, shops, storage, Ideas, a window, a door, the kitchen, the WC, schemes), {len(fails)} failed"); return 1 if fails else 0
     print(speed)

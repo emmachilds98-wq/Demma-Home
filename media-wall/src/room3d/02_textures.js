@@ -204,20 +204,24 @@ function texPut(tex, img) { const bmp = typeof ImageBitmap !== "undefined" && im
   all.forEach(t => t.dispose());   // every one first: a clone with the same settings shares the stand-in's storage until it's let go too
   for (const t of all) { if (k2) Object.assign(t, { isCompressedTexture: true, mipmaps: img.mipmaps, format: img.format, type: img.type, generateMipmaps: false });   // N196: its own colour space kept
     t.image = k2 ? img.image : img; t.flipY = !bmp && !k2; t.needsUpdate = true; gl.initTexture(t); } }
-/* V2.64, N15: a photo waits its turn, sent ahead of the frame that shows it (initTexture), the shadows redrawn once at the end;
-   none while you move, as many as fit in 6 ms once still 0.2 s; on a walk over 3 s one a second */
-const UPQ = []; let upShade = false, upT = 0, upMv = 0, upGo = 0;
+/* N15, N870: a photo waits its turn, sent ahead of the frame that shows it (initTexture). None while you move (over 3 s of walking,
+   one a second); still 0.2 s, as many a frame as fit in 6 ms, what's on screen first. Sending asks for no picture of its own: while they
+   come, one is drawn every 0.3 s and at the end, never for a photo out of sight. The warm-up needs a frame with nothing to draw: it gets
+   one between those pictures (N756), and what's out of sight takes turns with it */
+const UPQ = []; let upShade = false, upT = 0, upMv = 0, upGo = 0, upDue = false, upDrew = 0, upSeen = null, upSeenT = 0;
 function texSet(tex, img, shade) { UPQ.push({ tex, img, shade }); wake(); }   // N321: the loop may be resting
+function upShow(now) { upDue = false; upDrew = now; dirty(); }
 function upStep(now, busy) {   // from the frame loop, every frame
   if (busy) { upGo = upGo || now; upMv = now; } else upGo = 0;
-  if (!UPQ.length) { if (upShade && !busy) { upShade = false; MIR.era++; reshadow(); dirty(); } return; }
+  if (upDue && now - upDrew > 300 && (preT > upDrew || !warmDue() || now - upDrew > 2000)) upShow(now);
+  if (!UPQ.length) { if (upShade && !busy && now - upT > 800) { upShade = false; MIR.era++; reshadow(); dirty(); } return; }   // once, when no more come: every mirror is drawn again
   if (busy ? now - upGo < 3000 || now - upT < 1000 : now - upMv < 200) return;
-  if (!busy && preT < upT && warmDue()) return;   // N756: the warm-up's turn between photos (on slow frames the photos took every pause: the living room's waited 15 min)
-  let i = 0;
-  if (busy) { const seen = onScreen(); i = UPQ.findIndex(j => texSeen(j.tex, seen)); if (i < 0) { upT = now; return; } }
+  if (!upSeen || now - upSeenT > 500) { upSeen = onScreen(); upSeenT = now; }
+  const next = () => UPQ.findIndex(j => texSeen(j.tex, upSeen)); let i = next();
+  if (i < 0) { if (busy) { upT = now; return; } if (preT < upT && warmDue()) return; }
   const t0 = performance.now();
-  do { const j = UPQ.splice(i, 1)[0]; i = 0; texPut(j.tex, j.img); if (j.shade) upShade = true; } while (UPQ.length && !busy && performance.now() - t0 < 6);
-  upT = now; dirty();
+  do { if (i >= 0) upDue = true; const j = UPQ.splice(Math.max(0, i), 1)[0]; texPut(j.tex, j.img); if (j.shade) upShade = true; i = next(); } while (UPQ.length && !busy && performance.now() - t0 < 6);
+  upT = now; if (!UPQ.length) { upSeen = null; if (upDue) upShow(now); }
 }
 /* U5: decoded off the page's thread (createImageBitmap), flipped as three expects; an <img> where that isn't there */
 const DECODED = new Map();   // a photo two textures share (the brick's, the pine's) is fetched and decoded once
