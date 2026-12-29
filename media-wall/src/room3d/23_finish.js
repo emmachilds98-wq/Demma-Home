@@ -96,14 +96,15 @@ function finBulbTray(room) {
   return `<div class="r3d-finsc" role="group" aria-label="Bulbs">${chips(FIN_BULBS, "finbulb", b.k || "2700")}</div>`
     + `<div class="r3d-finsc" role="group" aria-label="How bright">${chips(FIN_LUX, "finlux", b.lux === 1 ? "1" : String(b.lux))}</div>`;
 }
-const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"],
+const FIN_FITS = [["bare", "Bare bulb"], ["drum", "Drum shade"], ["globe", "Globe"], ["dome", "Flush dome"], ["spots", "Four spots"], ["bar", "Slim LED bar"], ["ring", "Round LED ring"], ["twin", "Two small domes"],
   ["corduo", "Cable spots"], ["rotabar", "Light bar"]];   // F5: the fitting at the ceiling point (E: a 40 drum, a 25 globe, a 32 dome, GU10 spots 45 out)
-const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
+const FIT_DROP = { bare: 40, drum: 36, globe: 33, dome: 9, spots: 5, bar: 3, ring: 3, twin: 8, corduo: 14, rotabar: 6 };   // how far below the ceiling the room's light sits
 /* N349 (Emma, 2 Dec): the hall's light swapped between the Annuschka (the plan's), the CorDuo cable spots and the turning light bar, each
    at its best set-up (survey_data.HALL_LIGHTS, carried on the hall's light as opt) and slot 98's turn: B "down" (every cup straight
    down), C (N373: one long pole the hall's length, as the listing) its strip's turn about the pole; slot 99 a lamp (survey_data.HALL_LAMPS), lit by a glow only. Options only */
 const FIT_OPT = new Set(["corduo", "rotabar"]), FIT_SET = { corduo: [["", "At the walls"], ["down", "All down"]],
   rotabar: [["", "Up the ceiling"], ["180", "Straight up"], ["90", "To the prints"], ["270", "To the far wall"], ["down", "Down"]] };   // N486: both sides
+const FIT_BATH = new Set(["bar", "ring", "twin"]);   // 29 Dec: the upstairs bathroom's own choices, flush (clear of the shower rail and curtain)
 const FIT_LAMPS = [["akari", "Paper lantern"], ["bellhop", "Cordless lamp"], ["type75", "Wall light"]];
 const finFitOpt = room => { for (const F of Object.values((R.HOUSE3 || {}).floors || {})) for (const L of F.lights || []) if (L.room === room && L.opt) return L; return null; };
 const fitPut = (g, q, x, y, z) => { if (q) g.applyQuaternion(q); const c = v3(x, y, z); g.translate(c.x, c.y, c.z); return g; };   // a shape turned by q, at (x, y, z) cm
@@ -178,10 +179,13 @@ function finFitApply() {
       else if (k === "drum") { rose(); bulb(26); shade.push(lathe([[20, 0], [20, 22], [19.6, 22], [19.6, 0.4]], x, y - 44, z)); }
       else if (k === "globe") { rose(); white.push(rod(x, y - 22, y - 2, z)); glow.push(lathe([[0, 0], [5, 0.6], [9.5, 4], [12.5, 10], [12.5, 15], [9.5, 21], [4, 24.3], [3, 25], [0, 25]], x, y - 47, z)); }
       else if (k === "dome") { white.push(lathe([[0, 0], [16.5, 0], [16.5, 1.2], [0, 1.2]], x, y - 1.2, z)); glow.push(lathe([[0, 0], [8, 0.6], [13, 2.6], [15.8, 5.4], [16, 7.2], [0, 7.2]], x, y - 8.4, z)); }
+      else if (k === "bar") { const box = (a, b, c, yy) => fitPut(new THREE.BoxGeometry(a * M, b * M, c * M), null, x, yy, z); white.push(box(7, 1.6, 62, y - 2.8)); glow.push(box(5, 0.5, 58, y - 3.8)); }
+      else if (k === "ring") { white.push(lathe([[0, 0], [21, 0], [21, 1.4], [0, 1.4]], x, y - 3.2, z)); glow.push(lathe([[15, 0], [19.5, 0], [19.5, 0.6], [15, 0.6]], x, y - 3.8, z)); }
+      else if (k === "twin") for (const dz of [-22, 22]) { white.push(lathe([[0, 0], [10, 0], [10, 1.2], [0, 1.2]], x, y - 3.2, z + dz)); glow.push(lathe([[0, 0], [5, 0.4], [8.5, 2], [9.5, 4.4], [0, 4.4]], x, y - 7.6, z + dz)); }
       else if (FIT_OPT.has(k)) { if (L.opt) finOptDraw(L, k, into, H, white, glow); }
       else if (k === "spots") for (const [dx, dz] of [[-45, -45], [45, -45], [-45, 45], [45, 45]]) { white.push(lathe([[0, 0], [4.3, 0], [4.3, 0.8], [0, 0.8]], x + dx, y - 0.8, z + dz));
         glow.push(lathe([[0, 0], [3.2, 0], [3.2, 0.9], [0, 0.9]], x + dx, y - 1.7, z + dz)); }
-      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(k === "globe" || k === "dome" ? "dome_lit" : "bulb")], [shade, FIT_SHADE]]) if (geos.length) {
+      for (const [geos, mat] of [[white, FIN.mat3("upvc")], [glow, FIN.mat3(["globe", "dome", "bar", "ring", "twin"].includes(k) ? "dome_lit" : "bulb")], [shade, FIT_SHADE]]) if (geos.length) {
         const me = new THREE.Mesh(mergeGeometries(geos), mat); geos.forEach(q => q.dispose()); me.castShadow = false; me.userData.finFit = L.room; into.add(me); FIT_LAID.push(me); } } }
   dirty();
 }
@@ -190,7 +194,7 @@ const finChip = (d, v, t, on) => `<button type="button" data-${d}="${v}" aria-pr
 const finChips = (d, L, now, lab) => `<div class="r3d-finsc" role="group" aria-label="${lab}">` + L.map(([v, t]) => finChip(d, v, t, now)).join("") + `</div>`;
 function finFitTray(room) {
   const now = finGet(room, 8) || "", hall = !!finFitOpt(room);
-  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v))];   // the hall: its three
+  const fits = hall ? [["", "Annuschka"], ...FIN_FITS.filter(([v]) => FIT_OPT.has(v))] : [["", "The plan's"], ...FIN_FITS.filter(([v]) => !FIT_OPT.has(v) && (!FIT_BATH.has(v) || room === "bathroom"))];   // the hall: its three
   return `<span class="r3d-finlab">Light fitting</span>` + finChips("finfit", fits, now, "Light fitting")
     + (hall ? `<span class="r3d-finlab">A lamp</span>` + finChips("finlamp", [["", "None"], ...FIT_LAMPS], finGet(room, 99) || "", "A lamp") : "")
     + (FIT_SET[now] && hall ? finChips("finfitset", FIT_SET[now], finGet(room, 98) || "", "Its set-up") : "")

@@ -447,8 +447,10 @@ WC = dict(pipe_box=dict(x=(445.0, 467.0), z=(-309.0, -286.0)), toilet=dict(x=(39
           # rectangular basin 46 × 30 a hand from the door wall, its four tiles over it reaching back past it; a slim mirror over them (E)
           # 18 Dec 2026, the client (N477): "make the lower bathroom sink smaller so the doorframe can be larger to match real life":
           # a slim 40 × 20 cloakroom basin (E), 10 off the door wall, clear of the 71 door's swing
-          basin=dict(z=(-185.0, -145.0), d=20.0, rim=80.0), tiles=dict(z=(-198.0, -154.0), y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=456.0,
-          mirror=dict(z=(-182.0, -144.0), y=(134.0, 184.0)),
+          basin=dict(z=(-179.0, -139.0), d=20.0, rim=80.0), tiles=dict(y=(82.0, 126.0)), roll=(-301.0, -283.0), riser_x=456.0,
+          mirror=dict(w=38.0, y=(134.0, 184.0)),
+          # 29 Dec, the client: "tiles ... in line with the sink exactly not shifted to the left and the sink is closer to the entrance" (photo: the tiles
+          # end where the basin ends): the basin 6 nearer the door (5.7 off its line, clear of the frame and the swing), the tiles and the mirror follow it
           src="client's photo (what goes where) + standard sizes (E)")
 # the hall: the living room's flight boxed in (the tapestry on that wall) to where its landing ends; in that end, the white door down to
 # the lower stairs with a grille over it; by the front door the mirror over the bench on the party wall, a shoe rack each side of the
@@ -546,6 +548,9 @@ MASTER_DRESS = dict(curtains=dict(x=((14.0, 40.0), (205.0, 231.0)), pole=(13.0, 
 # window end (the photos of 25 Oct: its glow left of the screens; E: a 12 cm globe on a 9 cm foot) and the bathroom's light bar over the
 # mirror (27 Oct). x, z where it sits, y its light's height up from the floor, col its colour, k how bright, reach (cm) how far it lights.
 BATTENS = dict(x=(100.0, 250.0), z=(-200.0, -90.0))
+# 29 Dec: the upstairs bathroom's ceiling light moved off the room's middle (374.9, -175), over the bath's end rail, to the clear floor beyond the
+# bath (E: 412, 59 from the rail); its other choices are flush or hang clear of the rail and curtain (23_finish.js FIT_BATH)
+LIGHT_AT = {"bathroom": (412.0, -175.0)}
 LAMPS = {"bed3": dict(name="The purple lamp", x=430.0, z=487.0, y=82.0, col="#9a5cff", k=4.0, reach=280.0, src="client's photo (25 Oct) + E"),
          "bathroom": dict(name="The mirror's light bar", x=458.0, z=-128.5, y=162.0, col="#f3f5ff", k=1.6, reach=300.0, src="client's photo (27 Oct)")}
 
