@@ -696,7 +696,7 @@ function fadeRows(show) {   // N144: a fade at either end with more; show: the c
 }
 document.addEventListener("scroll", e => { if (e.target.classList && e.target.classList.contains("r3d-floors")) fadeRows(); }, true);
 /* the brand's second line says where you are: the whole house, a floor, a room */
-const HERE_NAME = { lower_landing: "Lower landing", lower_stairs: "Lower stairs" };
+const HERE_NAME = { lower_landing: "Lower landing", lower_stairs: "Lower stairs", lower_store: "Larder", kitchen_cupboard: "Cupboard" };
 function brandPlace() {
   /* U3: only the tools that work where you are: in the house's views Room and Edit step aside and Look keeps the house's colours;
      in the house's rooms Plan · Build · Buy too */
@@ -833,6 +833,6 @@ function tipToast(tips, ms) {
 function firstRoom(id) {
   if (!id || document.body.classList.contains("sheet-open")) return;
   const seen = store.get("dh-firstroom", {}); if (seen[id]) return; seen[id] = 1; store.set("dh-firstroom", seen);
-  setTimeout(() => tipToast(["Tap a wall to paint it", "Tap a piece to swap it", "Tap the floor for the room's card"], 6000), 900);
+  setTimeout(() => tipToast(["Tap a wall to paint it", "Tap a piece to swap it", "Tap Rooms to change the rest"], 6000), 900);
 }
 document.getElementById("r3d-keys")?.addEventListener("click", () => tipToast(["W S or the wheel: walk", "A D: step aside", "Q E or ← →: turn", "R F: up and down", "Drag: look round", "H: the whole house", "1–5: the dock", "Ctrl+Z: undo", "Esc: close"], 9000));

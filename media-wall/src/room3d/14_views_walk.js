@@ -223,7 +223,8 @@ function walkMove(side, fwd, turn, dt) {    // -1..1 each; true if the eye moved
   walkRoom(x, WALK.feet, z); warmNear(x, WALK.feet, z); walkDoors(x, WALK.feet, z);
   return true;
 }
-const WALK_VIEW = { lower_landing: "kitchen", lower_stairs: "kitchen" };   // walked down the lower stairs, the lower floor's view (it stayed the hall's)
+const WALK_VIEW = { lower_landing: "kitchen", lower_stairs: "kitchen", lower_store: "kitchen", kitchen_cupboard: "kitchen" };
+// walked down the lower stairs, the lower floor's view (it stayed the hall's)
 function walkRoom(x, feet, z) {             // walked into another room with its own view: be in it, where you stand
   const L = FLIGHT();
   // and only with your feet at its tread there: the flight climbs over the hall, and walking in the hall under it took you into the living room
@@ -242,7 +243,7 @@ function walkRoom(x, feet, z) {             // walked into another room with its
   if (S.view !== OUTSIDE_V && outHere(x, feet, z)) { GS.hereRoom = null; enterRoom(OUTSIDE_V); }   // N310: out of the front or back door
 }
 function enterRoom(name, warm) {   // warm, the warm-up's visit there and back: no card shut, nothing resized, saved or shown
-  if (!warm && GS.actId && typeof closeAct === "function") closeAct();
+  if (!warm && GS.actId && typeof closeAct === "function") actLeave();
   const was = HOUSEV(S.view), chg = CHG.n; S.view = name;
   if (VIEWS[name] && VIEWS[name].box) GS.RMODE = "stand";   // walked out of the living room into the house's rooms: still walking
   if (houseG && was !== HOUSEV(name)) {                   // between the living room (drawn on its own) and the house's rooms
@@ -467,7 +468,7 @@ function goStand(x, fy, z, look, dur) {      // Be there at (x, z) on the floor 
   if (Math.hypot(dx, dz) < 20) { const rr = r[0] === "living" ? [0, R.W, R.WINDOW_Z, R.ALC_D] : R.HOUSE3.rooms[r[0]]; dx = (rr[0] + rr[1]) / 2 - x; dz = (rr[2] + rr[3]) / 2 - z; }
   if (Math.hypot(dx, dz) < 1) { dx = 0; dz = -1; }
   const l = Math.hypot(dx, dz); dx /= l; dz /= l;
-  if (GS.actId && typeof closeAct === "function") closeAct();
+  if (GS.actId && typeof closeAct === "function") actLeave();
   GS.hereRoom = r[0];
   const v = r[0] === "living" ? "livstand" : ROOM_VIEW[r[0]] || WALK_VIEW[r[0]];
   if (v === "livstand") { if (S.view !== v) setView(v); standLook(true);
@@ -669,7 +670,7 @@ function setView(name, instant, dur) {
   if (name === "room" && typeof fitRoomView === "function") fitRoomView();   // N186: the living room's Above too
   const v = VIEWS[name] || VIEWS.window, wasHouse = HOUSEV(S.view);
   if (name !== "house" && typeof welcome === "function") try { welcome(false); } catch (e) { caught(e, "welcome"); }   // going in puts the welcome away
-  if (name !== S.view && GS.actId && typeof closeAct === "function") closeAct();   // a piece's card doesn't follow you to another room
+  if (name !== S.view && GS.actId && typeof closeAct === "function") actLeave();   // a piece's card doesn't follow you to another room
   S.view = name;
   if (GS.RMODE !== "in") setRmode("in", true);                               // a new view starts in the room
   standLook(!!v.stand);                                                     // the living room's Be there looks round from where you stand
