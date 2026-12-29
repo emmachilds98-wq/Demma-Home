@@ -29,12 +29,25 @@ function grassy(m) {
   if (m.map && m.map.userData.weather) return weathered(m, m.map.userData.weather);
   if (!(m.map && m.map.userData.grass)) return m;
   m.customProgramCacheKey = () => "grass";
-  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
+  m.onBeforeCompile = sh => {
+    sh.vertexShader = "varying vec3 vPgP;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vPgP = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+    sh.fragmentShader = PAINT_GRAIN + sh.fragmentShader.replace("#include <map_fragment>", `#ifdef USE_MAP
     float ga = max(dot(textureLod(map, vec2(0.5), 12.0).rgb, vec3(0.333)), 0.01), gp = dot(texture2D(map, vMapUv * 0.061 + 0.23, 5.0).rgb, vec3(0.333)) / ga;
     vec4 sampledDiffuseColor = mix(texture2D(map, vMapUv), texture2D(map, mat2(0.8, -0.6, 0.6, 0.8) * vMapUv * 0.43 + 0.37), smoothstep(0.9, 1.1, gp));
     float gd = smoothstep(14.0, 60.0, length(vViewPosition));   // N173: far off, the photo's own pattern gives way to its average under the slow tones, so no repeat shows
     sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, textureLod(map, vec2(0.5), 12.0).rgb, gd * 0.65) * clamp(dot(texture2D(map, vMapUv * 0.037 + 0.11, 4.0).rgb, vec3(0.333)) / ga, 0.8, 1.2)
-      * mix(1.0, clamp(dot(textureLod(map, vMapUv * 0.0083 + 0.61, 7.0).rgb, vec3(0.333)) / ga, 0.85, 1.15), gd); diffuseColor *= sampledDiffuseColor;
+      * mix(1.0, clamp(dot(textureLod(map, vMapUv * 0.0083 + 0.61, 7.0).rgb, vec3(0.333)) / ga, 0.85, 1.15), gd);
+    /* N732: a lawn with depth (her street picture's long, uneven grass): tufts a hand or so across, lighter tips and shaded roots,
+       drier straw-coloured patches a metre or two across, and up close the blades' fine light and dark, fading out with distance */
+    { vec3 gq = vec3(vPgP.x, 0.0, vPgP.z) * 100.0; float gv = length(vViewPosition);
+      float tuft = pgN(gq * 0.09 + 7.0), dry = smoothstep(0.55, 0.85, pgN(gq * 0.008 + 3.0) * 0.7 + pgN(gq * 0.03 + 1.0) * 0.3);
+      float blade = pgN(gq * vec3(0.9, 1.0, 0.3) + 2.0) * 0.6 + pgN(gq * vec3(0.3, 1.0, 0.9) + 9.0) * 0.4;
+      float gl = dot(sampledDiffuseColor.rgb, vec3(0.333));   // the photo's pale streaks held down, its green a little fuller
+      sampledDiffuseColor.rgb = mix(vec3(gl), sampledDiffuseColor.rgb, 1.3) * mix(1.0, 0.86, smoothstep(0.45, 0.75, gl));
+      sampledDiffuseColor.rgb *= mix(0.7, 1.15, tuft);
+      sampledDiffuseColor.rgb = mix(sampledDiffuseColor.rgb, sampledDiffuseColor.rgb * vec3(1.18, 1.08, 0.72), dry * 0.45);
+      sampledDiffuseColor.rgb *= mix(mix(0.62, 1.25, blade), 1.0, smoothstep(3.0, 14.0, gv)); }
+    diffuseColor *= sampledDiffuseColor;
   #endif`); };
   return m;
 }

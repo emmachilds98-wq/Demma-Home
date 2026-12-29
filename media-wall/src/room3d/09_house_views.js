@@ -197,7 +197,7 @@ function sunHouse() {
     e[0] = Math.min(e[0], q.x); e[1] = Math.max(e[1], q.x); e[2] = Math.min(e[2], q.y); e[3] = Math.max(e[3], q.y); e[4] = Math.min(e[4], -q.z); e[5] = Math.max(e[5], -q.z); }
   return (SUNBOX = { pos, t, e: [e[0] - 0.1, e[1] + 0.1, e[2] - 0.1, e[3] + 0.1, Math.max(0.5, e[4] - 1), e[5] + 1] });   // left, right, bottom, top, near, far (m)
 }
-function sunAt(house) {   // house: the house's rooms' one sun; else the living room's own, its box round the room
+function sunAt(house) {   // house: the one sun over every room (N887: the living room too); else the old room page's own box round the room
   const c = sun.shadow.camera;
   if (house) { const B = sunHouse(); sun.position.copy(B.pos); sun.target.position.copy(B.t); [c.left, c.right, c.bottom, c.top, c.near, c.far] = B.e; }
   else { sun.position.copy(sun.userData.p0); sun.target.position.copy(sun.userData.t0); c.left = c.bottom = -5.5; c.right = c.top = 5.5; c.near = 0.5; c.far = 16; }
@@ -274,7 +274,9 @@ function placeRoomLights() {
     const o = POOL.wins[k]; l.visible = !!o; if (!o) return; winLightAt(l, o);
     l.intensity = (day ? WK : 3 * DUSK.win) * o.k; l.color.set(day ? "#eef0f2" : DUSK.col); });   // WK, the neighbours' windows on too; N239: a shared light as bright as its windows
   fadeSet(WINLIGHTS, POOL.wins.slice(0, WINLIGHTS.length));
-  const key = b && !LV ? "house" : "";   // the living room keeps its own sun's box
+  /* N887: the living room under the house's sun box too (it had its own 11 m one): the box changed at its door, so the sun's shadows
+     jumped sharper or softer and the hall seen through it was lit through its walls, outside the small box */
+  const key = b ? "house" : "";
   if (key === GS.roomKey || OUT.sunOut) return; GS.roomKey = key;   // N189: outside, the sun is the whole house's (outdoor())
   sunAt(!!b);
   viewShadow();
