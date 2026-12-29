@@ -40,7 +40,6 @@ function hmSync() {   // where you are changed: the menu to its tab, the section
     if (hmOn() && GS.hmAt === r && !GS.hmTo && hmRoomOf(GS.actId) !== r) { GS.actId = hmCard(r, hmSec(GS.actId)); renderAct(); } }, 250);
 }
 function hmOpen() { if (hmOn()) { closeAct(); return; } if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close();
-  const tt = qs("#r3d-toast.tips"); if (tt) tt.hidden = true;   // N900: the first-room tips go once the menu's open (they sat over its tabs)
   const r = hmWhere(); if (!r || r === "outside") GS.hmAll = true; if (r && r !== LIVR && r !== "outside") dockAt(r); openAct("dg:" + (r || "outside"), dockMid()); }
 function hmGo(r) {   // a tab: its card at once, and you taken there (its shaders built first: goRoom)
   GS.hmAll = false; GS.actId = hmCard(r, hmSec(GS.actId)); const there = r === hmWhere();
@@ -55,7 +54,9 @@ function hmParts(r) {   // N805: the surfaces Walls holds, a chip each
 }
 function hmHead() {   // the head on the cards' box, or none for a piece's own card
   const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on ? GS.actId : "");
-  if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), parts = sec === "walls" ? hmParts(r) : [],
+  if (!on) return; const tt = qs("#r3d-toast.tips"); if (tt) tt.hidden = true;   // N904: the first-room tips never over the menu
+  if (GS.hmSeen !== GS.actId) { GS.hmSeen = GS.actId; requestAnimationFrame(hmPicked); }
+  const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), parts = sec === "walls" ? hmParts(r) : [],
     sub = GS.actId !== hmCard(r, sec) && !parts.some(([k]) => GS.actId === `fin:${r}:${k}`);
   if (!h) { h = document.createElement("div"); h.id = "r3d-hm"; h.className = "hm-head"; act.querySelector(".grab").after(h);
     h.innerHTML = `<div class="hm-tabs"><button type="button" class="hm-all" data-hmall="1" aria-label="All rooms" title="All rooms"><span class="ms" aria-hidden="true">grid_view</span></button>`
@@ -78,6 +79,11 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
     b.innerHTML = `<span class="ms" aria-hidden="true">chevron_left</span>${HM_SECS.find(([k]) => k === sec)[1]}`; qs("#r3d-act-h").before(b); }
   if (was !== r || GS.hmAll) { h.dataset.r = r; const t = qs(`[data-hmroom="${r}"]`, h), w = qs(".hm-row", h);
     if (t && !GS.hmAll) w.scrollLeft = t.offsetLeft - w.offsetLeft - (w.clientWidth - t.offsetWidth) / 2; }
+}
+function hmPicked() {   // N905: a card just opened: each row of choices scrolled so what's picked is in sight (it was off the edge on a phone)
+  for (const row of qsa(".r3d-fintray, .r3d-finsc", act)) { const p = row.querySelector('[aria-pressed="true"]'); if (!p || row.scrollWidth <= row.clientWidth + 2) continue;
+    const a = row.getBoundingClientRect(), b = p.getBoundingClientRect(); if (b.left >= a.left && b.right <= a.right) continue;
+    row.scrollLeft += b.left - a.left - (a.width - b.width) / 2; }
 }
 function hmLiv(id) {   // N806: the living room's own panel, or its lights from View, shown in its tab while that's open; each back in its place after
   const want = id === "dg:" + LIVR ? "#r3d-dp-room" : id === "hlit:" + LIVR ? ".r3d-livlights" : ""; if ((GS.hmLivAt || "") === want) return;
