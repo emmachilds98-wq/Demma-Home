@@ -106,6 +106,7 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .hm-back { display: inline-flex; align-items: center; gap: 2px; min-height: 32px; margin: 0 0 2px -8px; padding: 0 10px 0 4px; border: 0; border-radius: var(--r-pill); background: none; color: var(--mut); font: 600 14px Figtree, system-ui, sans-serif; cursor: pointer; } .hm-back .ms { font-size: 20px; }
 .r3d-act.hm:not(.sub) > h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .r3d-act.hm > .st { margin-right: 0; } .r3d-act.hm > .st:empty { display: none; }
+.hm-parts { margin-top: 8px; } .hm-parts[hidden] { display: none; } .r3d-act.hm .r3d-finlab { font: 600 15px Fredoka, system-ui, sans-serif; color: var(--ink); margin-top: 6px; }
 .dg-l { gap: 16px; } .dg-p { display: grid; gap: 6px; } .dg-p h4 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 15px Fredoka, system-ui, sans-serif; } .dg-p h4 .ms { font-size: 19px; color: var(--mut); }
 .dg-row { box-sizing: border-box; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .dg-row:hover { background: var(--soft); } .dg-row i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000022; } .dg-row i .ms { font-size: 19px; color: #1e1a16aa; }

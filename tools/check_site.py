@@ -177,7 +177,7 @@ WOOD = """async () => { const D = R3D._dbg, sl = ms => new Promise(r => setTimeo
   q('#r3d-act [data-finsc="wall"]') && q('#r3d-act [data-finsc="wall"]').click(); await sl(200);
   const f = q('#r3d-act [data-finhex]'); f.value = '3a6b5a'; f.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); await sl(500);
   const wall = kept(0), title = q('#r3d-act-h').textContent;
-  const wb = [...document.querySelectorAll('#r3d-act button')].find(b => b.textContent.trim() === 'Woodwork'); if (!wb) return { wall, err: 'no Woodwork button' };
+  const wb = q('#r3d-act [data-hmpart="17"]'); if (!wb) return { wall, err: 'no Woodwork button' };
   wb.click(); await sl(500); const wt = q('#r3d-act-h').textContent, yours = !!q('#r3d-act [aria-label="Your colours"] [data-finc="#3a6b5a"]');
   q('#r3d-act [aria-label="Your colours"] [data-finc="#3a6b5a"]').click(); await sl(400); const wood = kept(17);
   const ab = [...document.querySelectorAll('#r3d-act button')].find(b => ['As planned', "The plan's"].includes(b.textContent.trim())); ab && ab.click(); await sl(300);

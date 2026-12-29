@@ -535,7 +535,7 @@ let actMoreOpen = false;
 function openAct(id, xy) {
   if (popId) closePop(); clearAim();
   if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full", "low"); }   // a new card opens folded (N285: at its peek)
-  GS.actId = id; actXY = xy; act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
+  GS.actId = id; actXY = xy || (hmIs(hmId(id)) ? dockMid() : xy); act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
   if (!act.hidden) { const f = qs("#r3d-acts button"); if (f) f.focus({ preventScroll: true }); }
 }
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)

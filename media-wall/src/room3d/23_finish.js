@@ -916,7 +916,7 @@ function finFloorCard(room) {   // F4: a room's floor: the carpets, laminate, bo
   const bs = finButtons(now !== plan && !own && ["The plan's", { finf: "plan" }], "the room as it is", finCopyBtns(room));
   const tray = own ? null : `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Where it goes">${[["room", "This room"], ["floor", "Whole floor"]].map(([k, t]) => `<button type="button" data-finsc="${k}" aria-pressed="${finScope === k}">${t}</button>`).join("")}</div>`
     + finTray("Floors", FIN_FLOORS.map(([k, t]) => finSwatch("finf", k, t, finFloorCol(k), now === k)).join(""), false) + `</div>`;
-  const more = room === LIVR || !(R.HOUSE3.rooms || {})[room] ? `<div class="r3d-fin">${finRugTray(room)}</div>` : room === "landing" ? stairTray(room) : null;   // N5: the rug; N551: a house room's rug, plant and storage ideas are in its Designs
+  const more = room === "landing" ? stairTray(room) : null;   // a rug is in Designs
   return [`${roomName(room)} · ${finFloorName(now || laid)}`, st, bs, null, tray, more];
 }
 let FIN_TAB = null;   // N265: the wall card's chip (Paint · Paper · Panels · Picture · Curtains) and the card it's on
@@ -951,10 +951,8 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
     + (finPairs(now).length ? `<span class="r3d-finlab">Goes with it (its maker's pick)</span><div class="r3d-fintray" role="group" aria-label="Goes with it">${finSw(finPairs(now), null)}</div>` : "")
     + (FIN_PIC ? `<div class="r3d-finpic"><img src="${FIN_PIC.url}" data-finpicimg="1" alt="Your photo: tap a colour in it"><span class="r3d-finlab">Tap a colour in your photo</span></div>` : "")
     + `</div>`;
-  const more = ceil && !liv ? `<span class="r3d-finlab">Bulbs</span>${finBulbTray(room)}${finFitTray(room)}` : "";   // N68: under More; N265: a wall's paper, panels, picture and curtains on its chips
   return [`${roomName(room)}: ${ceil ? "the ceiling" : wood ? (liv ? "skirting and door" : "the woodwork") : slope ? "the slopes" : finScope === "wall" ? `the ${finSlotName(room, slot)}` : "the walls"}`, nm,
-    [...finBtns(!drawn && !slope, { finc: "" }, room), ...(!ceil && !wood && !slope ? [btn("Ceiling", { actopen: `fin:${room}:4` })] : []), ...(!liv && !ceil && !wood && !slope ? [btn("Woodwork", { actopen: `fin:${room}:17` })] : []),   // N216: its skirting, doors, frames and radiators
-      ...(ceil && ((R.HOUSE3.finish_areas || {})[room] || {}).slope ? [btn("Slopes", { actopen: `fin:${room}:29` })] : [])], null, tray, more && `<div class="r3d-fin">${more}</div>`];   // N214
+    [...finBtns(!drawn && !slope, { finc: "" }, room)], null, tray];   // N805: ceiling, woodwork and slopes are the chips over it (27_house_menu.js hmParts)
 }
 function finHold(on) {   // Hold to compare: while held, the palette empty (the house as drawn); let go, your colours back
   // the living room's own colours, rug and curtains held apart from the house's palette (that waits for the house; As it is doesn't)

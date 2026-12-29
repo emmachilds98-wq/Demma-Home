@@ -49,14 +49,18 @@ function hmGo(r) {   // a tab: its card at once, and you taken there (its shader
   if (ROOM_VIEW[r]) { goRoom(ROOM_VIEW[r]); return; }
   const b = R.HOUSE3.rooms[r]; readyThen(WALK_VIEW[r], () => { if (GS.hmTo === r) goStand((b[0] + b[1]) / 2, b[4], (b[2] + b[3]) / 2, null, 1100); });
 }
+function hmParts(r) {   // N805: the surfaces Walls holds, a chip each
+  const sl = (((R.HOUSE3 || {}).finish_areas || {})[r] || {}).slope; return [["0", "Walls"], ["4", "Ceiling"], ["17", "Woodwork"], ...(sl ? [["29", "Slopes"]] : [])];
+}
 function hmHead() {   // the head on the cards' box, or none for a piece's own card
   const on = hmIs(GS.actId); act.classList.toggle("hm", on); let h = qs("#r3d-hm"); if (h) h.hidden = !on; hmLiv(on ? GS.actId : "");
-  if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), sub = GS.actId !== hmCard(r, sec);
+  if (!on) return; const r = hmRoomOf(GS.actId), sec = hmSec(GS.actId), parts = sec === "walls" ? hmParts(r) : [],
+    sub = GS.actId !== hmCard(r, sec) && !parts.some(([k]) => GS.actId === `fin:${r}:${k}`);
   if (!h) { h = document.createElement("div"); h.id = "r3d-hm"; h.className = "hm-head"; act.querySelector(".grab").after(h);
     h.innerHTML = `<div class="hm-tabs"><button type="button" class="hm-all" data-hmall="1" aria-label="All rooms" title="All rooms"><span class="ms" aria-hidden="true">grid_view</span></button>`
       + `<div class="hm-row" role="group" aria-label="Rooms">${HM_FLOORS.map(([f, L]) => `<span class="hm-fl">${f}</span>`
         + L.filter(hmHas).map(q => `<button type="button" data-hmroom="${q}">${hmName(q)}</button>`).join("")).join("")}</div>`
-      + `<button type="button" class="x" aria-label="Close"><span class="ms" aria-hidden="true">close</span></button></div><div class="hm-secs" role="group"></div>`;
+      + `<button type="button" class="x" aria-label="Close"><span class="ms" aria-hidden="true">close</span></button></div><div class="hm-secs" role="group"></div><div class="hm-parts r3d-finsc" role="group" aria-label="Which part"></div>`;
     qs(".hm-row", h).addEventListener("wheel", e => { if (e.deltaY && !GS.hmAll) { e.currentTarget.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false }); }
   h.classList.toggle("all", !!GS.hmAll); qs(".hm-all", h).setAttribute("aria-expanded", String(!!GS.hmAll));
   const n = roomUps(r).length, was = h.dataset.r;
@@ -65,6 +69,8 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   const html = hmSecs(r).map(([k, t]) => `<button type="button" data-hmsec="${k}" aria-pressed="${k === sec}">${t}${k === "ups" && n ? `<b>${n}</b>` : ""}</button>`).join("");
   if (s.dataset.h !== html) { const f = s.contains(document.activeElement) && document.activeElement.dataset.hmsec;
     s.innerHTML = html; s.dataset.h = html; if (f) qs(`[data-hmsec="${f}"]`, s)?.focus(); }
+  const pt = qs(".hm-parts", h); pt.hidden = !parts.length;
+  pt.innerHTML = parts.map(([k, t]) => `<button type="button" data-hmpart="${k}" aria-pressed="${GS.actId === `fin:${r}:${k}`}">${t}</button>`).join("");
   let b = qs(".hm-back", act); if (b) b.remove();   // one of a section's own cards: back to it, by its name
   act.classList.toggle("sub", sub);
   if (sub) { b = document.createElement("button"); b.type = "button"; b.className = "hm-back"; b.dataset.actopen = hmCard(r, sec);
@@ -84,10 +90,11 @@ function hmScroll(id) {   // a new card from its top, a section where you left i
   GS.hmLast = id; const n = String(id).split(":").length; act.scrollTop = n < 3 ? L[id] || 0 : 0; GS.hmTop = act.scrollTop;
 }
 if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, { passive: true });
-  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-dgplan]"); if (performance.now() - actAt < 350) return;
+  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-hmpart],[data-dgplan]"); if (performance.now() - actAt < 350) return;
     const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
     if (d.hmall) { GS.hmAll = !GS.hmAll; act.classList.remove("low"); renderAct(); } else if (d.hmroom) hmGo(d.hmroom); else if (d.dgplan) dgPlan(d.dgplan);
+    else if (d.hmpart) { GS.actId = `fin:${hmRoomOf(GS.actId)}:${d.hmpart}`; renderAct(); }
     else { GS.actId = hmCard(hmRoomOf(GS.actId), d.hmsec); act.classList.remove("low"); renderAct(); } }, true); }
 
 /* a room's Designs, by the part of the room. A group: {key, part, name, c: [[key, name, line, colour, [lo, hi], its pieces]], on, plan,
