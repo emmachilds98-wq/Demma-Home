@@ -946,3 +946,13 @@ Her words, 29 Dec 13:58: "further improve all menus and ui design given recent c
 | N905 | **What's picked is in sight:** a card opening scrolls each row of choices to its picked one (the plan's floor, a fitting, a colour were off the edge on a phone) | `27_house_menu.js` | | Built |
 | N906 | **Walls holds surfaces only:** its Curtains chip goes (Designs has curtains and blinds, her rule: Designs is the one place), so its rows fit a phone | `23_finish.js` | after the rewording PR | Open |
 | N907 | **Each card's line says what's on:** Floor's "The plan's" names the floor, Walls' the colour | `23_finish.js` | after the rewording PR | Open |
+
+## 114. Curtains with no gaps, blinds in the window (29 Dec 2026)
+
+Her words, 29 Dec 16:42: "bedroom 1 curtains have gaps in when drawn and blinds sit above the window rather than in the window area".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N940 | **Bedroom 1's curtains drawn with no gaps:** each panel one soft cloth (a waved section along its width), not strips set at different depths (seen from the side, light showed between them) | `model.py` (`master_dress`) | | Claimed (`claude/project-thread-mt5ga5`) |
+| N941 | **Bedroom 2's blind in the recess:** its case under the head inside the opening, tight to the sides, down to the sill, as bedroom 3's (N832) | `model.py` (`bed2`) | | Claimed (`claude/project-thread-mt5ga5`) |
+| N942 | **A window's roller or Roman blind (her pick on its card) in the recess:** headrail under the head, cloth between the reveal's sides, not face-fixed over the window | `23_finish.js` (`winGeos`) | | Claimed (`claude/project-thread-mt5ga5`) |
