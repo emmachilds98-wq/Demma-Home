@@ -543,6 +543,11 @@ BED2_KEEP = set()      # the client: "you can remove everything from the bedroom
 # the living room ... The whole wall": the hall's side wall in line with the living room's recess by the door (the chimney breast's west
 # face, geometry.BREAST_X[1] = 303.5; the door 12 in from it, as in the living room): the garage 2.91 wide, the hall 1.02, the meter
 # cupboard (the electric box and the gas meter) 40 wide (the plans read 60).
+# N830 (the client, 29 Dec: the right-hand bin cupboard "is slimmer and only has the electric box on the back wall and a small gas meter on
+# the floor on the left ... probably 40cm deep max"; the left one "fits a full size metal bin ... at least 60cm deep"): the meter cupboard
+# 40 deep (E: her estimate, Measure row), the left one stays 72.6; its door (35, E) in the shorter side
+STORE_E_Z0 = 459.4
+PORCH_FRONT = 499.4   # the front wall's inside face (model.FRONT)
 WALL_HALL = 303.5     # the hall's face of the wall to the garage (M: the living room's breast)
 # the client: "make sure the cupboard in the middle is a meter wide and the door for my master bedroom is only around 40cm from right
 # end of the corridor ... the light switch, should be centre of this gap ... bedroom two has a double so I suspect that it's bigger on
@@ -575,11 +580,12 @@ FIT = {"first": {"bathroom": dict(x1=382.0, z1=-41.0), "bed2": dict(z1=79.5), "a
                  # the client: "bannister could be moved over slightly too. the stairwell is wider. another 10cm maybe": 10 wider (was 408)
                  # the client measured it: 85 wide (x 382), the banister's posts outside it (LANDING)
                  # the stairwell over the flight; v67 (the landing photos): open to the flight's top step (the plans read 170)
-       "ground": {"hall": dict(x0=WALL_HALL), "front_store_e": dict(x0=WALL_HALL), "garage": dict(x1=round(WALL_HALL - 12.6, 1))},
+       "ground": {"hall": dict(x0=WALL_HALL), "front_store_e": dict(x0=WALL_HALL, z0=STORE_E_Z0), "garage": dict(x1=round(WALL_HALL - 12.6, 1))},
        "lower": {"lower_store": dict(z1=263.0),   # its back wall in line with the one past the flight's top step (V4.55: the door down's wall)
                  "kitchen": dict(z1=-23.8), "kitchen_1": dict(z0=-23.8), "kitchen_2": dict(z0=-23.8), "kitchen_cupboard": dict(z0=-23.8),
                  "secret": dict(z1=327.0)}}   # the client: "secret room seems to be square not rectangle" (its 277.7 width deep, was 450)
-FIT_DOORS = {"kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
+FIT_DOORS = {"store_e": (462.4, 497.4),   # N830: 35 wide in the 40-deep meter cupboard
+             "kitchen_door": (-130.5, -50.1),   # N710 (the client's link, 28 Dec 17:14: w 80.4, along 178.5 = z -309 + 178.5 to -50.1): her wider door, the base
              # was (-115.5, -52.1), 63.4 wide:   # the client: "kitchen door more centre with the area space between stairs and bathroom, this means shift up the table end": in the middle of the landing (the bar 15 shorter)
              # the client: "shift the door": to the landing's stairs end, clear of the bar and the boiler
              # v78b, the client: "adjusting the boiler room door to be wider towards the bedroom 1, you can move the bedroom 1 door

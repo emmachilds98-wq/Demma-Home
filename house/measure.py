@@ -60,6 +60,7 @@ ROWS = [
     ("front_door", "hall", "The front door's width", "inside the frame", lambda: (lambda x: round(x[1] - x[0], 1))(next(o for o in D.OPENINGS if o["id"] == "front_door")["x"]), ("length", ("OPENINGS", next(i for i, o in enumerate(D.OPENINGS) if o["id"] == "front_door"), "x"))),   # the sofa bed's way in
     ("living_door", "living", "The living room door's width", "inside the frame", lambda: (lambda g: g.DOOR_X[1] - g.DOOR_X[0])(__import__("model").Gm), None),   # fitted between the breast and the wider stairs
     ("meters", "hall", "The meter cupboard's width", "inside", lambda: 38.0, None),
+    ("meters_deep", "hall", "The meter cupboard's depth, front to back of the house", "inside, wall to wall", lambda: round(D.PORCH_FRONT - D.STORE_E_Z0 - 2, 1), None),   # N830: E, her "40cm max"
     ("bins", "porch", "The bin cupboard's width", "inside", lambda: 39.0, None),
     ("living_socket", "living", "The side-wall socket, from the corner", "along the wall", lambda: None, None),
     ("garage_ldesk", "garage", "The L desk's long run", "along the wall", lambda: D.GARAGE["desk"]["len"], ("set", ("GARAGE", "desk", "len"))),
