@@ -1012,6 +1012,51 @@ Her words, 29 Dec 16:48: "make textures and render better of all items too". A l
 | N964 | **Before and after pictures**, PC and phone, the larder, the office, the master bedroom, the WC | | after N960-N963 | Partly: a 1280 HD sheet (master, office, kitchen, WC) in the old project's files only. In this test browser the change is slight (the pine a little calmer; the plastics' foil and the books' weave hardly show at room distance). **Left for the next team:** look on her PC and iPhone; if the wood still reads orange, take `GRADE` further (restore the three maps from git first, the step runs once a key); the black plastics may want a stronger stipple of their own (a made texture, a few KB); the larder from inside (no view name: `R3D.set({aim})` after Stand) |
 | N980 | **Blind and curtain cloth read as cloth (first part of N968; rows N966-N969 are on PR 685):** the roller blinds' cloth was `#4a4d52` and read flat black; now dark charcoal `#62666d` (still blackout) with its caban weave, the cassette and bar pale aluminium `#cfcdc8`. The window card's curtains (`curtMat`) take the same weave relief (shared, no new photo; tiles 30 cm, `winGeos` cloth UVs). No new shapes; one more material variant (normal map) for curtains, tell the coordinator if the shader limit trips. **The faint dotted vertical line on the blind cloth (a few cm in from its left edge, a dash near the middle) is NOT:** the texture or its relief, lighting or shadows (a flat basic material keeps it), a side gap (cloth widened into the reveal), the edge bevel (sharp box keeps it), the window behind (clean with the cloth hidden). Untested: hairline cracks between the cloth's strips (vertices not lining up), a second copy of the cloth nearly in the same place; try a flat bright colour on a dark ground or wireframe. Left: shutters' cloth, phone and doorway pictures, the fault she sees (N966) | `model.py`, `20_4_house_build.js`, `23_finish.js` | | Built |
 
+## 120. The main buttons, fewer and each with one job (29 Dec 2026, a plan: nothing built)
+
+**Open with the user:** which main buttons to keep is still her choice (card unanswered; recommended View · Rooms · Edit · Plan). Do not build until she answers.
+
+Her words, 29 Dec 19:28: "review the design of our buttons like view, rooms, look, measure and edit and decide whether we can improve, reduce, expand or just generally make all these spaces work better and or change them. do the same for other main area buttons and ensure any restructuring is in the plan for all the app". Looked at on V7.25, 393 × 852 and 1280 × 800.
+
+**The layout to build:** the dock is **View · Rooms · Edit · Plan** on a phone and **View · Rooms · Edit** on a PC (its Plan · Build · Buy pill stays top right), the same in every room and over the whole house. One question each: View = how you see it, Rooms = change it, Edit = move it, Plan = what's next.
+
+| Now | What's wrong | Decision |
+|---|---|---|
+| **View** | Finds things and gives viewpoints in the living room only; its living room lights are also in Rooms | Keep, expand: every way of seeing the house, in every room; lights go |
+| **Rooms** | Good (N800-N807) | Keep; gets the living room's paint |
+| **Look** | Holds saved plans, and paint for the living room only, which Rooms' Walls does elsewhere | Drop: paint to Rooms, saved plans to Plan |
+| **Measure** | A list of 60 sizes to type (a job for one day) beside a tape measure (a tool); Send and added pieces hide here too | Drop from the dock: sizes and Send to Plan, tape to Edit, added pieces to Rooms' Changes |
+| **Edit** | Works in the living room; in other rooms it only shows a tip | Keep, make it work in every room |
+| **Plan** (phone), **Plan · Build · Buy** (PC) | Good | Keep; gets saved looks, sizes to measure and Send |
+| **Be there · Above, floors, Whole house** | Clear, used most | Keep as they are |
+| **⋯ More** | Six unlike things; Today is also in Look and Plan, labels also in Settings | Reduce to Share, Settings and help |
+| **The brand** | Opens the "Welcome home" card, even when you're in a room | Change: opens Rooms on its grid of every room |
+| **Labels on things** (The sofa, Media wall) | Living room only | Keep; a tap opens that part in Rooms |
+| **Yellow Be there** (whole house) | The way in | Keep |
+
+**Build in this order,** after "Finish larder, bathroom and design lists" has landed its menu changes (N909, N932). Each row moves a thing and takes the old one away in the same PR, so nothing is ever in two places or in none. N970-N973 come before N974, which takes the buttons away.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N970 | **The living room's paint in Rooms:** Look's paint, feature walls, ceiling, woodwork and oak in the living room's Walls and Floor tabs, the same chips as other rooms. Done: Look holds only saved plans | `room3d_page.py`, `23_finish.js`, `27_house_menu.js` | after N909, N932 | Open |
+| N971 | **Plan gets three rows:** Your saved looks (Look's), Sizes to measure (opens today's list, this room first), Send. Done: a look saved before still opens, an old Send link still reads in `pull_edits.py` | `room3d_page.py`, `measure.js`, Plan's page in `build_viewer.py` | | Open |
+| N972 | **Edit in every room:** the same bar (Done, + Add, Undo) and drag wherever pieces move from their cards now; the tape measure in its ⋯; + Add opens that room's Designs; added pieces' "Take it out" in Rooms' Changes. No furniture moves by itself. Done: Edit never answers with only a tip | `25_dock.js`, the edit parts, `27_house_menu.js` | | Open |
+| N973 | **View, for the whole house:** find anything in any room; where you look from (this room's spots); what you see (Planned, Today, Wide view, On its own); evening or day; a picture, the tour. Its living room lights go (Rooms' Lights has them). Done: Today is in one place | `room3d_page.py`, `09_house_views.js`, `15_tour_link_stickers.js` | | Open |
+| N974 | **The dock down to four (phone) and three (PC):** Look and Measure go. Old links and the remembered panel open the new place; keys 1 to 4; the tips, Help and tour say the new names. Done: `check_site.py` presses the new buttons | `room3d_page.py` DRAWERS, `25_dock.js`, `tools/check_site.py` | after N970-N973 | Open |
+| N975 | **⋯ holds Share, Settings and help;** labels on or off only in Settings | `room3d_page.py` | with N973 | Open |
+| N976 | **The brand opens every room's grid,** the Welcome card only on a first visit (and from Help); a living room label opens its part of Rooms, its how-to-build kept one tap on | `27_house_menu.js`, `09_house_views.js`, `15_tour_link_stickers.js` | | Open |
+| N977 | **One look for every panel:** the same head, headings and chips as Rooms in View, Edit's bar and Plan's new rows; a line of 44 px targets on a phone | `room3d_page.py` | after N974 | Open |
+| N978 | **Seen once at both sizes** with real taps: each old job found in two taps or fewer; pictures to her | | last | Open |
+
+**Held to:** the old pills and panels stay (her 28 Oct words); a room's Designs is the one place to add or swap; one setting in one place; saved picks and links keep working.
+## 118. The shops' pieces in each room's normal Designs list (29 Dec 2026)
+
+Her words, 29 Dec 19:23: "the shop fits should be in the normal menu to add to a room with clear description buttons in the right categories but i should just be able to find out that its in a shop and where if i get up labels and other info"; 19:23: "make sure any other additions like that not appearing in the menu are added too".
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N932 | **Each room's Designs lists the pieces it can take, under their part of the room** (Cupboards and storage; Furniture and layout; Rug and plant for lamps, rugs and plants), a button each with its name and size, the kinds that fit a place in that room only; a tap adds it at its spot. The shop and where to buy it are on the piece's own card (and its label), not on the button. "A piece" under Add something goes | `27_house_menu.js` `dgGroups`, `hmNew` | after 682 | Built |
+| N933 | **Everything else the house can add or swap checked against the menus.** Found missing: rugs from the shops, plants, lamps, dressers (the "A piece" button was their only way in; now in each room by part); the garden set-ups stay in Outside. Toilets and basins are swaps, on their own cards. A cheap check that every addable kind is in a menu: told to the checks thread | `27_house_menu.js` `HM_PCS` | with N932 | Built |
 ## 117. Bedroom wall storage and features, and made-to-fit pieces (29 Dec 2026)
 
 Her words, 29 Dec 16:48: "improve wall cupboard options for bedroom too and other wall features" (the evening plan is section 115).
