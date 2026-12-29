@@ -977,15 +977,15 @@ at a time (each merge cancels the running publish).
 
 | Row | What, and done when | Files | Clashes, order | State |
 |---|---|---|---|---|
-| N940 | Hall: an oak drop-zone ledge in the corridor (110 × 12 at 100, a drawer, key hooks, a post rack), slot 142 | `model.py`, `22_kitopts.js` | WIP patch `bespoke/wip_n940_n945_and_n927.patch` (project files; drop its N927 part, shipped in group 1) | Built (`claude/project-thread-9ksek7`) |
-| N941 | Landing: a lit oak niche cabinet on the wall ahead (60 × 12 × 90, glass door and shelves), slot 131 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
-| N942 | Bedroom 2: face-out record ledges on the side wall (two 100 × 9, six records), slot 123 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
-| N943 | Bedroom 1: a jewellery cabinet with a mirror door in the gap by the wardrobes (42 × 10 × 60), slot 119 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`) |
-| N944 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N940 | as N940 | Built (`claude/project-thread-9ksek7`); the group's picks now stick: slot 108 was read as the kitchen's hob in every room (`23_finish.js` slotOf) |
-| N945 | Upstairs bathroom: an oak mirror cabinet with an open cubby, slot 151 | as N940 | as N940; the bathroom's ceiling box thread first | Built (`claude/project-thread-9ksek7`) |
-| N946 | **Better bedroom wall cupboards** (bedroom 1: 114, 115, 116; bedroom 2: 122, 123) | `model.py`, `22_kitopts.js` | | Built: bedroom 1's cupboards round a lit niche over the bed (114 `niche`); bedroom 2's oak-fronted cupboards with a lit record ledge under (123 `oak`) |
-| N947 | **More wall features** in the bedrooms and the office (display, lit niches, panelling, art) | as N946 | | Built: bedroom 1's oak slat wall over the headboard with a lit cap shelf (114 `slats`); the office's lit oak display box over the bifold (109 `lit`). Panelling is already in Walls for every room |
-| N948 | Office, living room (N745 window bench: needs the sofa as house pieces), hall and landing: storage looked over | as N946 | | Built in part: the hall's drop ledge (N940) and the landing's lit niche (N941). The living room can't take Designs yet: its sofa and media wall are drawn by the living room's own code, not as house pieces (N745) |
+| N950 | Hall: an oak drop-zone ledge in the corridor (110 × 12 at 100, a drawer, key hooks, a post rack), slot 142 | `model.py`, `22_kitopts.js` | WIP patch `bespoke/wip_n940_n945_and_n927.patch` (project files; drop its N927 part, shipped in group 1) | Built (`claude/project-thread-9ksek7`) |
+| N951 | Landing: a lit oak niche cabinet on the wall ahead (60 × 12 × 90, glass door and shelves), slot 131 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N952 | Bedroom 2: face-out record ledges on the side wall (two 100 × 9, six records), slot 123 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N953 | Bedroom 1: a jewellery cabinet with a mirror door in the gap by the wardrobes (42 × 10 × 60), slot 119 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`) |
+| N954 | Office: low oak drawers under the cubes (two chests of three), slot 108 | as N950 | as N950 | Built (`claude/project-thread-9ksek7`); the group's picks now stick: slot 108 was read as the kitchen's hob in every room (`23_finish.js` slotOf) |
+| N955 | Upstairs bathroom: an oak mirror cabinet with an open cubby, slot 151 | as N950 | as N950; the bathroom's ceiling box thread first | Built (`claude/project-thread-9ksek7`) |
+| N956 | **Better bedroom wall cupboards** (bedroom 1: 114, 115, 116; bedroom 2: 122, 123) | `model.py`, `22_kitopts.js` | | Built: bedroom 1's cupboards round a lit niche over the bed (114 `niche`); bedroom 2's oak-fronted cupboards with a lit record ledge under (123 `oak`) |
+| N957 | **More wall features** in the bedrooms and the office (display, lit niches, panelling, art) | as N956 | | Built: bedroom 1's oak slat wall over the headboard with a lit cap shelf (114 `slats`); the office's lit oak display box over the bifold (109 `lit`). Panelling is already in Walls for every room |
+| N958 | Office, living room (N745 window bench: needs the sofa as house pieces), hall and landing: storage looked over | as N956 | | Built in part: the hall's drop ledge (N950) and the landing's lit niche (N951). The living room can't take Designs yet: its sofa and media wall are drawn by the living room's own code, not as house pieces (N745) |
 
 **Group 3: textures and rendering of every item** (thread "Make every item's textures realistic")
 

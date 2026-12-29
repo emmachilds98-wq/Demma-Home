@@ -664,7 +664,7 @@ const SLOTS = [
   { n: 94, name: "worktop", ok: (v, r, k) => kitOk(r, k, v), plan: "black", apply: () => kitApply() },
   { n: 100, name: "cooking", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply(), ups: (r, o, add) => { if (r === "kitchen") kitOptUps(add); } },   // N395
   { n: 101, name: "the fridge", ok: (v, r, k) => kitOk(r, k, v), plan: "now", apply: () => kitApply() },
-  { n: 108, room: "kitchen", name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395; N944: its room, the office has a 108
+  { n: 108, room: "kitchen", name: "the hob", ok: (v, r, k) => kitOk(r, k, v), plan: "ind", apply: () => kitApply() },   // N395; N954: its room, the office has a 108
   { n: 105, name: "the extractor", ok: (v, r, k) => koptOk(r, k, v), plan: "none", apply: () => koptApply() },
   { n: 106, name: "handle shape", ok: (v, r, k) => kitOk(r, k, v), plan: "bar", apply: () => kitApply() },   // N398 (100–105: the kitchen's designs, N395–N397)
   { n: 95, name: "taps and shower", ok: (v, r, k) => bathOk(r, k, v), plan: "black", apply: () => bathApply(), ups: (r, o, add) => { if (r === "bathroom") bathUps(add); } },   // N225

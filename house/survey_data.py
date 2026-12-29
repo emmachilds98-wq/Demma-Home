@@ -924,7 +924,7 @@ WC_OPTS = dict(side=dict(z=(-282.0, -208.0), y=(150.0, 200.0), d=15.0, ys=(150.0
 LOWLAND_OPTS = dict(z=(-126.0, -56.0), mirror=dict(z=(-111.0, -71.0), y=(40.0, 160.0)), ledges=dict(y=(120.0, 160.0), d=10.0),
                     pegs=dict(y=160.0, n=5, shelf=dict(y=185.0, d=15.0, t=2.0)),
                     src="client (28 Dec 2026: further options) + E (made to fit, standard sizes)")
-# N940-N945 (the client, 29 Dec 2026: "can you make more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit
+# N950-N955 (the client, 29 Dec 2026: "can you make more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit
 # piece a room in the media wall's oak, each a new choice in a spot the room's Designs already clear (the walk, the doors, the radiators),
 # so it swaps with what is there. Options only, sizes E (made to fit). x/z: the wall's span, y: heights off the floor, d: out from the wall.
 BESPOKE_OPTS = dict(hall=dict(z=(135.0, 245.0), y=100.0, d=12.0, drawer=11.0),           # the corridor wall: 73 wide, 61 left past it at the hip
@@ -934,7 +934,7 @@ BESPOKE_OPTS = dict(hall=dict(z=(135.0, 245.0), y=100.0, d=12.0, drawer=11.0),  
                     office=dict(n=3),                                                     # the low cupboards' spot (OFFICE_OPTS low), drawers
                     bath=dict(cubby=14.0),                                                # the mirror cabinet's spot (BATH_OPTS mcab), an open cubby under
                     src="client (29 Dec 2026: more bespoke furniture and storage in every room) + E (made to fit, 18 mm oak)")
-# N946, N947 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom 1's head wall over
+# N956, N957 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom 1's head wall over
 # the headboard (118 high) between the bedsides, bedroom 2's side wall where its wall cupboards go, the office over its bifold. Each a new
 # choice in the group that holds that spot, so it swaps with what is there. Options only, sizes E (made to fit). y: off the floor, d: out.
 BEDWALL_OPTS = dict(slats=dict(z=(250.0, 403.0), y=(121.0, 200.0), slat=2.7, gap=1.3, cap=14.0),          # bedroom 1: oak slats over the bed, a lit cap shelf

@@ -2878,7 +2878,7 @@ def lowland_options(o):
 
 
 def bespoke_more(o, floor):
-    """N940-N945 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit oak
+    """N950-N955 (the client, 29 Dec 2026: "more bespoke furniture and storage ideas in all rooms for the designs"): one made-to-fit oak
     piece a room, each a new choice in a group whose spot the room's Designs already keep clear, so it swaps with what is there. Pieces
     `kopt.<room>.<group>.<choice>`, hidden till picked (22_kitopts.js). survey_data.BESPOKE_OPTS."""
     Q, y, src = D.BESPOKE_OPTS, FLOOR_Y[floor], D.BESPOKE_OPTS["src"]
@@ -2960,7 +2960,7 @@ def bespoke_more(o, floor):
 
 
 def bedroom_walls(o):
-    """N946, N947 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom wall cupboards
+    """N956, N957 (the client, 29 Dec 2026: "improve wall cupboard options for bedroom too and other wall features"): bedroom wall cupboards
     and wall features, each a new choice in the group that keeps that spot (22_kitopts.js 114, 123, 109), so they swap with what is there
     and stay clear of the other groups' choices (check_model N510). survey_data.BEDWALL_OPTS; pieces hidden till picked."""
     Q, y, src = D.BEDWALL_OPTS, FLOOR_Y["first"], D.BEDWALL_OPTS["src"]
