@@ -61,7 +61,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#a98a5c", [300, 650], ["kopt.cat.home", "kopt.cat.flap"]],
     ["tree", "Cat tree and ledges", "A sisal tree to the ceiling, ledges to a lookout, a warm shelf with a Pet Remedy 15 W heat pad, 2 wet-food bowls, a dry-food plate, water apart (E)",
       "#8c7a5a", [400, 800], ["kopt.cat.tree", "kopt.cat.flap"]],
-    ["dens", "Cosy dens", "A carpeted bench with two den cubes, soft shelves to a lookout, a sisal post; your bowls on an oak tray by the door, a water fountain on the bench (E)", "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
+    ["dens", "Cosy dens", "A carpeted bench with two den cubes, soft shelves to a lookout, a sisal post; your bowls on an oak tray by the door, a water fountain on the bench (E)",
+      "#b79a78", [350, 800], ["kopt.cat.dens", "kopt.cat.flap"]],
     ["share", "Cats and cleaning", "An oak slatted screen and gate: vacuum, mop and a locked spray cabinet by the door; shelves, beds and your bowls on a mat on the cats' side (E)",
       "#9a8466", [300, 600], ["kopt.cat.share", "kopt.cat.flap"]]] },
   105: { name: "Extractor", part: "appliance", plan: "none", c: [   // N395 (18 Dec 2026: "put the extractor fan options in too"): over the cooker's gap, on its tiles
@@ -184,7 +185,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["cab", "Slim cabinet", "74 × 15 × 50 white, 150 to 200 up, over a seated head, clear of the open door (E)", "#ebeae6", [60, 110], ["kopt.wc.side.cab"]],
     ["shelves", "Two oak shelves", "74 × 12 at 150 and 180: rolls, a basket, a plant and a print (E)", "#b8844f", [30, 60], ["kopt.wc.side.shelves"]],
     // N926
-    ["cubby", "Oak roll cubby", "74 × 15 × 50 oak at 150, open: four spare rolls in one bay, a shelf, a plant and a candle in the other (E, made to fit)", "#a87a48", [60, 110], ["kopt.wc.side.cubby"]]] },
+    ["cubby", "Oak roll cubby", "74 × 15 × 50 oak at 150, open: four spare rolls in one bay, a shelf, a plant and a candle in the other (E, made to fit)",
+      "#a87a48", [60, 110], ["kopt.wc.side.cubby"]]] },
   161: { room: "wc", card: 160, name: "By the basin", part: "wall", plan: "now", c: [
     ["now", "Nothing", "The wall by the basin bare, as now", "#d6cdbf", [0, 0], []],
     ["shelf", "Oak shelf", "55 × 12 at 110, rolls and a hand towel (E)", "#b8844f", [20, 40], ["kopt.wc.rad.shelf"]],
