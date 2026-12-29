@@ -78,14 +78,22 @@
   "asset": "coated_pine",
   "size": 1.0,
   "url": "https://polyhaven.com/a/coated_pine",
-  "licence": "CC0"
+  "licence": "CC0",
+  "grade": [
+   0.64,
+   0.96
+  ]
  },
  "pine_dark": {
   "asset": "coated_pine",
   "size": 1.0,
   "url": "https://polyhaven.com/a/coated_pine",
   "licence": "CC0",
-  "like": "pine"
+  "like": "pine",
+  "grade": [
+   0.78,
+   0.98
+  ]
  },
  "birch": {
   "asset": "white_maple_veneer",
@@ -98,7 +106,11 @@
   "asset": "oak_veneer_01",
   "size": 1.0,
   "url": "https://polyhaven.com/a/oak_veneer_01",
-  "licence": "CC0"
+  "licence": "CC0",
+  "grade": [
+   0.68,
+   0.98
+  ]
  },
  "worktop": {
   "asset": "granite_tile_03",
