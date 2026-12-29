@@ -46,6 +46,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
       "#c9a06a", [900, 1700], ["kopt.larder.store"]],
     ["slim", "One-jar-deep shelves", "Oak shelves 15 deep, 22 apart, floor to 200: every jar in one row; the white and blue bags on pegboard hooks by the door (E, made to fit)",
       "#d9b98a", [350, 700], ["kopt.larder.slim"]],
+    ["crates", "Oak crates on a frame", "An oak frame 30 deep with three tiers of slide-out crates for veg, tins and spares, a bread bin on top (E, made to fit)",
+      "#c9a06a", [300, 600], ["kopt.larder.crates"]],
     ["coffee", "Pantry with a coffee station", "Drawers and cupboards, an oak worktop with the coffee machine and kettle, glass cupboards over, a bottle rack (E, made to fit)",
       "#6b4a32", [1100, 2000], ["kopt.larder.coffee"]]] },
   // N810: a built-in litter drawer for the cats; the choice hides the larder's own shelves and every other larder design (7th item)
@@ -53,7 +55,7 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["now", "Nothing", "No litter tray in the larder, as now", "#d6cdbf", [0, 0], []],
     ["litter", "Litter drawer", "A birch drawer on runners in the void under the stairs, the cats' way in at its back end, a vent over, shelves past it (E, made to fit)",
       "#c9a06a", [300, 700], ["kopt.larder.litter"],
-      ["larder.shelves", "kopt.larder.pull", "kopt.larder.bins", "kopt.larder.custom", "kopt.larder.bagpair", "kopt.larder.store", "kopt.larder.slim", "kopt.larder.coffee"]]] },
+      ["larder.shelves", "kopt.larder.pull", "kopt.larder.bins", "kopt.larder.custom", "kopt.larder.bagpair", "kopt.larder.store", "kopt.larder.slim", "kopt.larder.crates", "kopt.larder.coffee"]]] },
   190: { name: "The cupboard: cleaning or cat home", part: "storage", plan: "tree", c: [   // N794: her cat tree layout is the plan (29 Dec 2026)
       // N663: the second cupboard, beside the larder
     ["now", "Cleaning cupboard", "Shelves on the far wall, the vacuum, mop and ironing board, as now", "#d9c3a0", [0, 0], ["cupboard.shelves"]],

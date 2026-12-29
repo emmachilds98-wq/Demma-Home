@@ -2236,6 +2236,17 @@ def kitchen_stores(o):
     for j in range(3):
         o.box("storebox", x0 + 2.0, Y(151.8), pz0 + 5 + j * 25, x0 + 12, Y(166), pz0 + 27 + j * 25)
     o = _UnderSlope(o_, sl_["dx"], sb["x0"], lambda z: Y(soff(z)) - sl_["clear"])
+    # N922: oak crates on a frame (30 deep, floor to 170): three tiers of slide-out crates for veg, tins and spares, a bread bin on the top
+    Cr = L["crates"]; cz0, cz1 = Cr["z"]; cx = xe - Cr["d"]
+    o.item("kopt.larder.crates", "Oak crates on a frame", "lower_store", src=Cr["src"], measure=False)
+    for zu in (cz0, (cz0 + cz1) / 2 - 0.9, cz1 - 1.8):
+        o.box("oak", cx, Y(0), zu, xe, Y(Cr["levels"][-1] + 1.8), zu + 1.8)
+    for h in (0.0,) + tuple(Cr["levels"]):
+        o.box("oak", cx, Y(h), cz0, xe, Y(h + 1.8), cz1)
+    for t, h in enumerate(Cr["levels"][:-1]):
+        for bz in (cz0 + 2.4, (cz0 + cz1) / 2 + 0.6):
+            o.box("storebox", cx + 1.5 + 6 * (t % 2), Y(h + 1.8), bz, xe - 1.5, Y(h + 1.8 + 26), bz + (cz1 - cz0) / 2 - 3.6)
+    o.box("pine", cx + 4, Y(Cr["levels"][-1] + 1.8), cz0 + 8, xe - 4, Y(Cr["levels"][-1] + 1.8 + 18), cz0 + 46)   # a bread bin
     # N791: a pantry with a coffee station: drawer-and-door base, oak worktop, the machine side-on and a kettle, glass wall cupboards, a bottle rack
     Co = L["coffee"]; cz_0, cz_1 = Co["z"]; fx = xe - Co["d"]; bh_ = Co["base_h"]
     o.item("kopt.larder.coffee", "A pantry with a coffee station", "lower_store", src=Co["src"], measure=False)
