@@ -30,8 +30,12 @@ def git(*a, check=True):
     return run("git", *a, check=check).stdout.strip()
 
 
+FROM = "7.00"   # 29 Dec 2026, the client: "Make the next version start at v7" (main below it takes this next; 6.100 sorts by number, not as 6.1)
+
+
 def next_version(main_v):
     major, minor = (main_v.strip().split(".") + ["0"])[:2]
+    if (int(major), int(minor)) < tuple(int(x) for x in FROM.split(".")): return FROM
     return f"{major}.{int(minor) + 1:0{len(minor)}d}"
 
 
