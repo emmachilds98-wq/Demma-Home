@@ -55,6 +55,8 @@ function KOPT() { return KOPT.v || (KOPT.v = {
     ["none", "None", "Nothing between the seats", "#b8844f", [0, 0], []],
     ["pro15", "Subcold Pro 15", "15 L, 26.6 × 33.5 × 41, under the desk, 35 dB (subcold.com)", "#f2f2f0", [75, 90], ["kopt.ofridge.pro15"]],
     ["dh57", "Baridi 25 L", "25 L, 38 × 38 × 47.5, under the desk, 23 dB, the quietest (Baridi DH57)", "#26282a", [115, 135], ["kopt.ofridge.dh57"]],
+    ["eco50", "Subcold Eco50", "45 L, 45 × 45 × 51, under the desk, 39 dB (subcold.com)", "#f2f2f0", [130, 160], ["kopt.ofridge.eco50"]],
+    ["eco75", "Subcold Eco75", "74 L, 48 × 49 × 62.7, the largest that goes under the desk, 41 dB (subcold.com)", "#f2f2f0", [170, 210], ["kopt.ofridge.eco75"]],
     ["pro4", "Subcold Pro 4", "4 L, 19.5 × 24.3 × 27, on the desk between the screens, 28 dB (B&Q)", "#26282a", [35, 40], ["kopt.ofridge.pro4"]]] },
   // N485: the office's storage for its small spaces, on its card (107): the walk behind the chairs, the bifold and the radiator kept clear
   108: { name: "Under the cubes", room: "bed3", card: 107, plan: "now", c: [
