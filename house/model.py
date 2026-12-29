@@ -3632,7 +3632,7 @@ def bathroom(o):
         top = y + (vent_y() if vz0_ <= hz_ <= vz1_ else CEIL)
         o.tube("rail_white", "y", ry + 1.7, top, hx_, hz_, 0.4, 8); o.lathe("rail_white", hx_, top - 0.6, hz_, [(0, 0), (1.6, 0), (1.6, 0.6), (0, 0.6)])
         o.lathe("rail_white", hx_, ry - 0.3, hz_, [(0, 0), (1.1, 0), (1.1, 2.3), (0, 2.3)])
-    # N833: the white curtain a part (door.bath_curtain, a tap draws it back or across, like the other moving curtains): one soft cloth the open side's
+    # N883: the white curtain a part (door.bath_curtain, a tap draws it back or across, like the other moving curtains): one soft cloth the open side's
     # length, gathered at its hooks, its folds no two alike, hanging inside the tub; drawn back it squashes to a stack at the door's end
     z0c, z1c = za_ + 14, zb_ - 14
     CZ, NF, HK = (z0c + z1c) / 2, 15, 18                            # its middle, its folds, its hooks
