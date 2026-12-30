@@ -30,7 +30,7 @@ const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live s
 };
 /* the steps the speed checks take, in ms (a frame's middle while moving; a whole still picture at the start) */
 const STEP = { tooSlowMove: 50, slowMove: 28, quickMove: 14, capMove: 24, houseMove: 40, tooSlowStill: 100, 
-  toHd: { phone: 18, desk: 20 }, toFast: { phone: 90, desk: 70 }, slowFast: 30, caps: [1.5, 1.25],   // caps: a slow phone's sharpness while it moves, a step at a time (N991)
+  toHd: 20, hdNever: 45, toFast: { phone: 90, desk: 70 }, slowFast: 30, caps: [1.5, 1.25],   // caps: a slow phone's sharpness while it moves, a step at a time (N991)
   pcStill: 12, phoneFast: 10 };   // N323: an HD still picture under pcStill on a computer: the pc row next visit; a Fast one under phoneFast on a phone: the phone row
 const Q = (() => {
   const big = MASKED || !matchMedia("(pointer: coarse)").matches && /nvidia|geforce|rtx|gtx|quadro|radeon\s*(rx|pro|r9)|radeon\(tm\) rx|intel.*\barc\b|apple m\d/i.test(GPU) && !/swiftshader|llvmpipe|software|basic render/i.test(GPU);
@@ -48,6 +48,12 @@ const Q = (() => {
 })();
 const BIG_GPU = Q.tier === "pc", GOOD_PHONE = Q.tier === "phone";
 if (Q.T.hd && (BIG_GPU || !S.picked)) S.quality = "hd";   // a real card opens in HD on every visit (a saved Fast too) and never steps itself down; a capable phone starts in HD unless you picked
+/* N994 (Emma, 30 Dec: "Slow to load I haven't even seen it on my phone because it freezes"): a phone opens in Fast and HD is built beside
+   it a few pieces at a time (17 hdStep), shown once it's all ready. HD's shaders were all built before, or on, one picture. r3d-hdtry
+   counts builds that never finished (a page that froze or was killed): after one, HD is less sharp; after two, only when picked */
+const HDW = { on: false, busy: false, ask: false, n: 4, done: new WeakSet(), tries: store.get("r3d-hdtry", 0) };
+if (SMALL && !/[?&]hd\b/.test(location.search) && (S.wantHd || S.quality === "hd")) {
+  S.quality = "fast"; S.picked = false; HDW.on = HDW.tries < 2; if (HDW.tries) Q.max = 1.5; }
 const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone without a capable chip, the only one still drawn lighter
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
@@ -130,7 +136,7 @@ function precompileStep() {           // from the frame loop, when nothing's mov
   const o = PRE.queue.shift(), shown = [], tagged = [];
   if (o.visible !== false || !o.parent) return true;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });   // like the composer's (AO live)
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });   // like the composer's (AO live)
   scene.traverse(c => { if (c.isLight) c.layers.enable(31); });
   o.traverse(c => { if (!c.isLight) { if (c.visible === false) { shown.push(c); c.visible = true; } if (!c.layers.isEnabled(31)) { tagged.push(c); c.layers.enable(31); } } });
   const mask = camera.layers.mask, was = gl.getRenderTarget();
@@ -148,7 +154,7 @@ function precompileBatch() {
   const roots = PRE.queue.splice(0, 12).filter(o => o.visible === false && o.parent);
   if (!roots.length) return true;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget(); let job;
   try { gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt); job = compileClipped(camera, false, roots); } catch (e) { job = Promise.resolve(); } finally { gl.setRenderTarget(was); }
   PRE.busy = true; Promise.race([job.catch(() => {}), new Promise(r => setTimeout(r, 8000))]).then(() => { PRE.busy = false; PRE.done += roots.length; });
@@ -170,7 +176,7 @@ function compileClipped(cam, shownOnly, roots) {   // shownOnly: what's shown no
       const u = [[].concat(d).map(x => x.id).join("."), o.isInstancedMesh && (o.instanceColor ? 2 : 1), o.isSkinnedMesh, o.isBatchedMesh, ma.position && ma.position.length, ma.normal && 1, ma.color && 1, g.attributes.uv1 && 1, g.attributes.uv2 && 1, g.attributes.uv3 && 1].join();
       if (!one.has(u)) { one.add(u); put(D, "s" + (d0.clipShadows ? key(d0) : "0"), o, d); } }); }
   const jobs = [], was = gl.getRenderTarget();
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   try {
     for (const [k, objs] of [...G, ...D]) {   // the shadows' into a plain target, as theirs are
       if (k[0] === "s") gl.setRenderTarget(PRE.rtAO);
@@ -216,7 +222,7 @@ function postWarm() {                 // the composer's own shaders, in parallel
       try { p.render(fake, null, AO.c.readBuffer); } catch (e) { caught(e, "warm output pass"); } scr.add(new THREE.Mesh(geo, p.material)); continue; }
     for (const v of Object.values(p)) for (const m of [].concat(v)) if (m && m.isShaderMaterial) tgt.add(new THREE.Mesh(geo, m));
   }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget();
   try { gl.setRenderTarget(PRE.rtAO); gl.render(new THREE.Mesh(geo, new THREE.MeshBasicMaterial()), cam);   // three builds for the cutting planes last drawn: none here
     const a = gl.compileAsync(tgt, cam); gl.setRenderTarget(null); return Promise.all([a, gl.compileAsync(scr, cam)]); }
@@ -256,7 +262,7 @@ function preDraw() {                  // the frame before the first: the shadows
   livingFromOutside();               // what the first frame hides first (outside, the living room), so its shadows aren't drawn twice
   if (!gl.shadowMap.enabled) return; reshadow();   // always (the start may have drawn them already: their depth shaders weren't built)
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget(); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
   try { gl.render(scene, camera); } finally { gl.setRenderTarget(was); }
 }

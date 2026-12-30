@@ -781,14 +781,14 @@ let glLost = false;   // a lost graphics context comes back where it was, no rel
 const LOST = { n: 0, back: performance.now() }; document.addEventListener("visibilitychange", () => { LOST.back = performance.now(); });
 canvas.addEventListener("webglcontextlost", e => {
   e.preventDefault(); glLost = true; 
-  if (!BIG_GPU && !document.hidden && performance.now() - LOST.back > 3000) { Q.max = 1.5; if (++LOST.n > 1 || !GOOD_PHONE) { S.quality = "fast"; hdNo = true; } }   // a real card comes back in HD
+  if (!BIG_GPU && !document.hidden && performance.now() - LOST.back > 3000) { Q.max = 1.5; if (++LOST.n > 1 || !GOOD_PHONE) { S.quality = "fast"; hdNo = true; HDW.on = false; } }   // a real card comes back in HD
   msg.hidden = false; root.classList.remove("ready");
   msg.innerHTML = `The 3D room ran out of graphics memory; bringing it back${S.quality === "hd" ? "" : " in Fast"}… <button type="button" class="btn" onclick="location.reload()">Reload it</button>`;
   if (LOST.n) noteError("context", "WebGL context lost");   // in the background it's Safari's way, not an error
 });
 canvas.addEventListener("webglcontextrestored", () => {
   glLost = false; try { envsBack(); } catch (e) { caught(e, "reflections back"); } msg.hidden = true; root.classList.add("ready");
-  sizeRenderer(true); applyLight(); syncButtons(); if (gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true; precompile(); dirty();
+  HDW.done = new WeakSet(); sizeRenderer(true); applyLight(); syncButtons(); if (gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true; precompile(); dirty();
   if (S.quality !== "hd") toast("The 3D room is back, in Fast");
 });
 

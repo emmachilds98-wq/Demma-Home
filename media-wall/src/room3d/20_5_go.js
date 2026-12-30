@@ -46,15 +46,16 @@ function start() {
     requestAnimationFrame(() => { preDraw(); requestAnimationFrame(frame); requestAnimationFrame(() => { msg.hidden = true; setTimeout(loadPhotos, 30); }); });   // N331: "Building the house" until the first picture is drawn   // N13: the shadows a frame ahead   // the photos once the first picture is up
     if (!/[?&]nocompile\b/.test(location.search)) setTimeout(() => (window.requestIdleCallback || (f => f()))(warmRest, { timeout: 4000 }), 1500); };   // N14: the rest after
   /* N14: only what the landing shows is built first (the living room put away), the rest after the first picture, in parallel */
-  const warmRest = () => { const was = gl.getRenderTarget(); try { if (postLive() && PRE.rtAO) gl.setRenderTarget(PRE.rtAO); compileClipped(camera); } catch (e) { caught(e, "warm the rest"); } finally { gl.setRenderTarget(was); } };
+  const warmRest = () => { if (HDW.on) return; const was = gl.getRenderTarget(); try { if (postLive() && PRE.rtAO) gl.setRenderTarget(PRE.rtAO); compileClipped(camera); } catch (e) { caught(e, "warm the rest"); } finally { gl.setRenderTarget(was); } };
   precompile();                                                                         // hidden parts' shaders, while the room's idle (listed before the living room is put away)
   livingFromOutside();                                                                  // N14: what the landing hides, hidden before its shaders are built
   if (gl.compileAsync && !/[?&]nocompile\b/.test(location.search)) {
     msg.textContent = "Building the house…"; msg.hidden = false;
     const go = () => { const was = gl.getRenderTarget();
       try {
-        if (postLive()) { if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }); gl.setRenderTarget(PRE.rtAO); }
-        texWarm(); Promise.race([Promise.all([compileClipped(camera, true), postWarm()]), new Promise(r => setTimeout(r, 8000))]).then(first, first);   // N13: the shade's and glow's too; the textures meanwhile   // by cutting planes (01_renderer)
+        if (postLive()) { if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa }); gl.setRenderTarget(PRE.rtAO); }
+        texWarm(); Promise.race([Promise.all([compileClipped(camera, true), postWarm()]), new Promise(r => setTimeout(r, SMALL && PARALLEL() ? 30000 : 8000))]).then(first, first);   // N994: a phone waits for its shaders: a picture asked for sooner stops the page till they're built
+           // N13: the shade's and glow's too; the textures meanwhile   // by cutting planes (01_renderer)
       } catch (e) { first(); } finally { gl.setRenderTarget(was); } };
     go(); loadPhotos();                                                    // N561: the photos come while the shaders build (a first picture that's quicker still asks for them itself)
   } else first();
