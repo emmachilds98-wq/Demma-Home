@@ -136,20 +136,23 @@ function dgGroups(r) {
   own("rug", "Rug", "soft", finRugTray(r), rug, (FIN_RUGS.find(([k]) => k === rug) || [0, "None"])[1]);
   own("plant", "A plant", "soft", plantTray(r), pl, pl && HCAT[pl] ? HCAT[pl].n.split(",")[0] : "None");
   if (r !== LIVR) for (const [k, name, part, kinds] of HM_PCS) {   // N932: the shops' pieces, by part
-    const T = hmPieces(r, kinds); if (T.n) own("pcs_" + k, name, part, T.html, 0, `${T.n} to add`, 0); }
+    const T = hmPieces(r, kinds); if (T.all) own("pcs_" + k, name, part, T.html, 0, T.n ? `${T.n} to add` : `${T.all} that fit`, 0); }
   return L;
 }
 const HM_PCS = [["store", "Shop shelves, drawers and units", "storage", ["shelves", "chest", "unit", "shoes", "wardrobe", "more"]],
   ["furn", "Shop beds, desks, seats and tables", "furniture",
     ["bed", "bedside", "desk", "chair", "seat", "table", "stool", "dchair", "trolley"]],
   ["soft", "Shop lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
+const HM_LEAD = { garage: ["shelves", "shoes", "more"], lower_store: ["shelves", "shoes", "more"], hall: ["shoes", "shelves", "chest", "more"],
+  bathroom: ["shelves", "unit", "more"] };   // N982: the kinds that suit a room lead its shop pieces; the rest sit apart, under Other pieces that fit
 function hmPieces(r, kinds) {   // N932: the catalogue's pieces that fit a place in this room, by kind: a button each (name, size); the shop is on its own card
   if (!HPL) { ixData().then(() => { if (GS.actId && hmIs(GS.actId)) renderAct(); }); return { n: 0, html: "" }; }
   const by = {}; for (const q of HCAT_ADD) { const C = HCAT[q]; if (C && !C.own && kinds.includes(C.k) && placesFor(r, q).length) (by[C.k] || (by[C.k] = [])).push(q); }
-  const ks = kinds.filter(k => by[k]), n = ks.reduce((a, k) => a + by[k].length, 0), nm = q => HCAT[q].n.split(",")[0];
-  return { n, html: ks.map(k => `<span class="r3d-finlab">${HCAT_KINDS[k] || k}</span><div class="r3d-fintray dg-c" role="group" aria-label="${HCAT_KINDS[k] || k}">`
-    + by[k].map(q => `<button type="button" class="sw" data-hnew="${r}:${q}" aria-pressed="false">${dgIcon("#dcd6ca", nm(q), "add")}<span>${nm(q)}`
-      + `<small>${[HCAT[q].w, HCAT[q].d, HCAT[q].h].map(v => Math.round(v)).join(" × ")} cm</small></span></button>`).join("") + "</div>").join("") };
+  const ks = kinds.filter(k => by[k]), nm = q => HCAT[q].n.split(",")[0], ld = HM_LEAD[r], lead = ld ? ks.filter(k => ld.includes(k)) : ks, rest = ks.filter(k => !lead.includes(k));
+  const cnt = L => L.reduce((a, k) => a + by[k].length, 0), tray = L => L.map(k => `<span class="r3d-finlab">${HCAT_KINDS[k] || k}</span>`
+    + `<div class="r3d-fintray dg-c" role="group" aria-label="${HCAT_KINDS[k] || k}">` + by[k].map(q => `<button type="button" class="sw" data-hnew="${r}:${q}" aria-pressed="false">`
+    + `${dgIcon("#dcd6ca", nm(q), "add")}<span>${nm(q)}<small>${[HCAT[q].w, HCAT[q].d, HCAT[q].h].map(v => Math.round(v)).join(" × ")} cm</small></span></button>`).join("") + "</div>").join("");
+  return { n: cnt(lead), all: cnt(ks), html: tray(lead) + (rest.length ? `<details class="r3d-other"><summary>Other pieces that fit (${cnt(rest)})</summary>${tray(rest)}</details>` : "") };
 }
 function hmNew(v) {   // N932: a piece added at its spot in the room, then its own card (kinds, shops, where to buy)
   const [rm, key] = v.split(":"), r = (R.HOUSE3.rooms || {})[rm], ds = DS(); if (!r || !ds || !HCAT[key]) return; dockAt(rm);
