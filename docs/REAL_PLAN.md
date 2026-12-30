@@ -1084,6 +1084,13 @@ Her words, 29 Dec 19:26: "still showing some issues with the render of the rolle
 | N968 | **Better cloth for every blind, curtain and window dressing:** one pass over the textures (`curtMat`, `CURTAIN_COLS`/`FIN_CURT`, the shutters' `shutMat`, the soft maps): woven blackout and Roman cloth with a faint weave, curtains with a heavier fold and a lining edge, the pole, rail, bars and pull cords in a real metal or wood, the same look in every room; made textures a few KB each (never a multi-MB file), the maps shared so no new draws or shaders; before and after pictures at phone and PC width in the project files, her picks on a window's card still work and are kept | `23_finish.js`, `20_1_house_materials.js`, `model.py` (materials table), `fit.SOURCES` for any size or product named | N966, N967 | Open |
 | N969 | **Check she sees no seam in the dressed windows:** the window card's curtains, roller and Roman choices (N834), shutters, and bedroom 1's two curtain panels (`cx`) drawn and open; the shower curtain is the bathroom's own and out of this row | `23_finish.js`, `19_controls.js` | N968 | Open |
 
+
+## 122. Each room's Designs says which room it is and where its own ideas are (30 Dec 2026)
+Her words, 30 Dec 06:41: "I wanted to look at appropriate garage designs and can't distinguish what is for what room really in the huge list of things". The garage's Designs showed only "194 to add" shop pieces: its made-to-fit set-ups hid behind "Shop set-ups" at the foot of the card.
+
+| Row | What | Files | State |
+|---|---|---|---|
+| N981 | **The room's own ideas first, every room:** a "(Room): whole-room ideas" row at the top of the Designs list (made to fit and from the shops), the summary line names the room, and the shop piece rows say "Shop" so they aren't read as the room's designs | `27_house_menu.js` | Built, to look at on a phone |
 ## 120. HD that holds on a phone (30 Dec 2026)
 Her words, 30 Dec 07:09: "Can you make the Hd version work better on mobile". Found by reading the code (a real iPhone's times can't be measured here): HD on an iPhone could be lost for good after one bad moment, had nothing lighter left to draw while moving, and held more graphics memory than it used.
 

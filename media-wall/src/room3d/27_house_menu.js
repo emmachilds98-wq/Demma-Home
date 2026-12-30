@@ -139,10 +139,10 @@ function dgGroups(r) {
     const T = hmPieces(r, kinds); if (T.n) own("pcs_" + k, name, part, T.html, 0, `${T.n} to add`, 0); }
   return L;
 }
-const HM_PCS = [["store", "Shelves, drawers and units", "storage", ["shelves", "chest", "unit", "shoes", "wardrobe", "more"]],
-  ["furn", "Beds, desks, seats and tables", "furniture",
+const HM_PCS = [["store", "Shop shelves, drawers and units", "storage", ["shelves", "chest", "unit", "shoes", "wardrobe", "more"]],
+  ["furn", "Shop beds, desks, seats and tables", "furniture",
     ["bed", "bedside", "desk", "chair", "seat", "table", "stool", "dchair", "trolley"]],
-  ["soft", "Lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
+  ["soft", "Shop lamps, rugs and plants", "soft", ["lamp", "rug", "plant"]]];
 function hmPieces(r, kinds) {   // N932: the catalogue's pieces that fit a place in this room, by kind: a button each (name, size); the shop is on its own card
   if (!HPL) { ixData().then(() => { if (GS.actId && hmIs(GS.actId)) renderAct(); }); return { n: 0, html: "" }; }
   const by = {}; for (const q of HCAT_ADD) { const C = HCAT[q]; if (C && !C.own && kinds.includes(C.k) && placesFor(r, q).length) (by[C.k] || (by[C.k] = [])).push(q); }
@@ -166,7 +166,8 @@ function shopTags() {
       const C = HCAT[pieceNow(k).swap || it.add]; return C && C.shop && !pieceNow(k).removed; }); }
   const w = stage.clientWidth, h = stage.clientHeight, on = {};
   if (SHT.L.length) { camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); }   // this frame's view
-  for (const k of SHT.L) { const C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add], b = pieceBox(k);
+  for (const k of SHT.L) { let C, b; try { C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add]; b = pieceBox(k); } catch (e) { continue; }   // one just taken out
+    if (!C || !b) continue;
     _p.copy(v3((b[0] + b[3]) / 2, b[4], (b[2] + b[5]) / 2)).project(camera);
     let el = SHT.els[k];
     if (!el) { el = SHT.els[k] = document.createElement("div");
@@ -200,13 +201,18 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
       + `${dgIcon(p ? p[3] : "#e8e1d3", p ? p[1] : "", (DPARTS.find(([k]) => k === q.part) || [])[2])}<span class="t">${q.name}<small>${now}</small></span>`
       + `${ch ? '<b class="dg-ch">Changed</b>' : ""}<span class="ms go" aria-hidden="true">chevron_right</span></button>`; };
   const s = upSum(roomUps(r)), shops = r === "outside" ? '<button type="button" data-hereix="garden">Garden set-ups</button>' : DS() ? dgShops(r) : "";
-  const tray = DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k); if (!Q.length) return "";
+  const ixr = r !== "outside" && DS() && typeof ixRoom === "function" && ixRoom() === r;   // the room's whole set-ups first, named for it
+  const sets = ixr ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">auto_awesome</span>${hmName(r)}: whole-room ideas</h4>`
+    + `<button type="button" class="dg-row" data-hereix="${r}">${dgIcon("#e8e1d3", "Ideas", "auto_awesome")}`
+    + `<span class="t">Made to fit, and from the shops<small>Step through ideas for the ${hmName(r).toLowerCase()}</small></span>`
+    + `<span class="ms go" aria-hidden="true">chevron_right</span></button></section>` : "";
+  const tray = sets + DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k); if (!Q.length) return "";
     return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
       + `${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join("")
     + (shops ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>`
       + `${r === "outside" ? "The garden" : "Add something"}</h4><div class="r3d-finsc r3d-shops">${shops}</div></section>` : "");
   const ch = L.some(g_ => g_.slot && g_.on !== g_.plan);
-  const sum = [ch ? "Changed from the plan" : "The plan's", s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"} from today` : "tap a part to try another"];   // N900
+  const sum = [ch ? "Changed from the plan" : "The plan's", s.n ? `${s.n} ${s.n === 1 ? "change" : "changes"} from today` : `${hmName(r)}: tap a part to try another`];   // N900
   return [hmName(r), [...sum, s.hi ? upRange(s.lo, s.hi) : ""].filter(Boolean).join(" · "),
     r === "outside" ? [] : [...(ch ? [btn("The plan's", { dgplan: r })] : []), btn("Move a piece", { hmovehint: r }),
       GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })],
@@ -214,7 +220,7 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
 }
 function dgShops(r) {   // the shops' set-ups, a piece, her own
   const ix = typeof ixRoom === "function" && ixRoom() === r;
-  return [ix ? ["data-hereix", "Shop set-ups"] : null, ["data-hownadd", "Your own piece"]].filter(Boolean)
+  return [["data-hownadd", "Your own piece"]]
     .map(([a, t]) => `<button type="button" ${a}="${r}">${t}</button>`).join("");
 }
 function dgSel(id) {   // a group just opened: a dashed box where it goes, and you turned to face it; a pick clears the box, to see the design itself
