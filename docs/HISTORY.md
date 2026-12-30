@@ -249,3 +249,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.30** (29 Dec 2026): The plan for the main buttons (docs only)
 - **V7.31** (29 Dec 2026): Lighter blind cloth
 - **V7.32** (30 Dec 2026): HD on a phone
+- **V7.33** (30 Dec 2026): Each room's Designs names the room and leads with its own ideas
