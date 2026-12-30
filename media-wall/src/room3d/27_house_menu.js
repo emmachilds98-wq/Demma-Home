@@ -166,7 +166,8 @@ function shopTags() {
       const C = HCAT[pieceNow(k).swap || it.add]; return C && C.shop && !pieceNow(k).removed; }); }
   const w = stage.clientWidth, h = stage.clientHeight, on = {};
   if (SHT.L.length) { camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); }   // this frame's view
-  for (const k of SHT.L) { const C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add], b = pieceBox(k);
+  for (const k of SHT.L) { let C, b; try { C = HCAT[pieceNow(k).swap || R.HOUSE3.items[k].add]; b = pieceBox(k); } catch (e) { continue; }   // one just taken out
+    if (!C || !b) continue;
     _p.copy(v3((b[0] + b[3]) / 2, b[4], (b[2] + b[5]) / 2)).project(camera);
     let el = SHT.els[k];
     if (!el) { el = SHT.els[k] = document.createElement("div");
