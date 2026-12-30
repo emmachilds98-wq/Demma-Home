@@ -295,7 +295,8 @@ function aoComposer(w, h, pr) {
   if (!AO.c) {
     /* N990: the scene always goes into the second target, the only one anti-aliased and with a depth; the first takes whole pictures */
     AO.c = new EffectComposer(gl, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }));
-    AO.c.renderTarget2.dispose(); AO.rt = AO.c.renderTarget2 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa || (BARE ? 4 : 0), resolveDepthBuffer: false });   // anti-aliased, as on screen
+    AO.c.renderTarget2.dispose();
+    AO.rt = AO.c.renderTarget2 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa || (BARE ? 4 : 0), resolveDepthBuffer: false });   // anti-aliased, as on screen
     AO.c.addPass(new RenderPass(scene, camera));
     AO.g = new GTAOPass(scene, camera, w, h);
     AO.g.blendIntensity = 0.5;   // N682: half as strong, over the drawn edge shade (it shifts at edges as you turn)
