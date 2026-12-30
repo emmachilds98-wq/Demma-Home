@@ -248,3 +248,4 @@ One line a version, newest last (`tools/ship.py` adds it, at most 200 characters
 - **V7.29** (29 Dec 2026): Shop pieces in each room's menu, with their shop on labels
 - **V7.30** (29 Dec 2026): The plan for the main buttons (docs only)
 - **V7.31** (29 Dec 2026): Lighter blind cloth
+- **V7.32** (30 Dec 2026): HD on a phone

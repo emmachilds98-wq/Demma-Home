@@ -291,6 +291,19 @@ function houseEnv() {
   if (!HENV) { const pm = new THREE.PMREMGenerator(gl), rs = studioRoom(); HENV = pm.fromScene(rs, 0.04).texture; pm.dispose(); rs.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
   return HENV;
 }
+/* N993: a graphics context that came back has lost the pictures the 3D drew for itself: the reflections are made again and put where the
+   old ones were (photos and shapes three sends again), and every room's warm-up runs again */
+function envsBack() {
+  const to = new Map(), again = (old, make) => { if (!old) return old; const t = make(); to.set(old, t); return t; };
+  const h = HENV, r = MIR.room, s = OUT.skyEnv; HENV = MIR.room = OUT.skyEnv = null;
+  ENV.studio = again(ENV.studio, () => { const pm = new THREE.PMREMGenerator(gl), t = pm.fromScene(studioRoom(), 0.04).texture; pm.dispose(); return t; });
+  again(h, houseEnv); again(r, mirrorRoom); if (s) to.set(s, skyEnv());
+  if (ENV.tex) to.set(ENV.tex, ENV.studio); ENV.tex = ENV.rt = null;
+  const put = m => { if (m && to.has(m.envMap)) m.envMap = to.get(m.envMap); };
+  scene.traverse(o => { if (o.material) [].concat(o.material).forEach(put); }); [MATS, paintMats, Object.values(HMATS || {})].forEach(l => l.forEach(put));
+  if (to.has(scene.environment)) scene.environment = to.get(scene.environment);
+  WARMED.clear(); MIR.era++;
+}
 /* N107, N630, N690: every mirror shows its room, always. The room round its biggest glass is drawn once in HD (six faces, layers of one
    picture) and kept, so a mirror reflects from wherever it's seen; the glass looks it up (07 mirGlass). The rooms are drawn ahead,
    a pause each; one you reach first is drawn as you walk in; again after a change. The old one stays until the new is whole */
@@ -339,7 +352,7 @@ function mirDraw(id, faces) {   // the room you're in (or visiting) drawn round 
   U.mirLay.value[i] = J.lay * 6; U.mirPos.value[i].copy(J.at.p); U.mirMin.value[i].copy(J.at.box.min); U.mirMax.value[i].copy(J.at.box.max);
   MIR.sites[id] = { key: J.key, must: J.must, i, lay: J.lay }; dirty();
 }
-const mirOff = () => NOMIR || !R.HOUSE3 || !houseG || !postLive() || glLost;
+const mirOff = () => NOMIR || !R.HOUSE3 || !houseG || S.quality !== "hd" || !postLive() || glLost;
 function mirrorStep() {   // a pause: the room you're in a face at a time, then the others, each a visit off screen
   if (mirOff()) return false;
   const here = mirHere(); if (here && mirOld(here)) { mirDraw(here, 1); return true; }

@@ -775,16 +775,21 @@ qs("#r3d-picksave")?.addEventListener("click", () => {
   ldb.doc("layouts/picks").set(JSON.parse(JSON.stringify({ items, text: pickText(items), at: new Date().toISOString() })))
     .then(() => { st.textContent = "Saved for the next round."; }, e => { st.textContent = e && e.code === "invalid_argument" ? "This view can't save (read-only)." : "Couldn't save. Try again in a moment."; });
 });
-let glLost = false;   // a lost graphics context comes back in Fast where it was, no reload; the button stays if it doesn't
+let glLost = false;   // a lost graphics context comes back where it was, no reload; the button stays if it doesn't
+/* N993: Safari takes the graphics from a page left in the background: that says nothing about HD, so it comes back as it was. Lost while in
+   use, a phone comes back a little less sharp; lost twice, in Fast, for this visit only (it was saved, and HD never came back) */
+const LOST = { n: 0, back: performance.now() }; document.addEventListener("visibilitychange", () => { LOST.back = performance.now(); });
 canvas.addEventListener("webglcontextlost", e => {
-  e.preventDefault(); glLost = true; if (!BIG_GPU) { S.quality = "fast"; S.picked = true; store.set(KEY, S); }   // a real card comes back in HD
+  e.preventDefault(); glLost = true; 
+  if (!BIG_GPU && !document.hidden && performance.now() - LOST.back > 3000) {
+    Q.max = 1.5; if (++LOST.n > 1 || !GOOD_PHONE) { S.quality = "fast"; hdNo = true; HDW.on = false; } }   // a real card comes back in HD
   msg.hidden = false; root.classList.remove("ready");
-  msg.innerHTML = `The 3D room ran out of graphics memory; bringing it back${BIG_GPU ? "" : " in Fast"}… <button type="button" class="btn" onclick="location.reload()">Reload it</button>`;
-  noteError("context", "WebGL context lost");
+  msg.innerHTML = `The 3D room ran out of graphics memory; bringing it back${S.quality === "hd" ? "" : " in Fast"}… <button type="button" class="btn" onclick="location.reload()">Reload it</button>`;
+  if (LOST.n) noteError("context", "WebGL context lost");   // in the background it's Safari's way, not an error
 });
 canvas.addEventListener("webglcontextrestored", () => {
-  glLost = false; MIR.era++; msg.hidden = true; root.classList.add("ready");
-  applyLight(); syncButtons(); if (gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true; precompile(); dirty();
-  toast("The 3D room is back, in Fast");
+  glLost = false; try { envsBack(); } catch (e) { caught(e, "reflections back"); } msg.hidden = true; root.classList.add("ready");
+  HDW.done = new WeakSet(); sizeRenderer(true); applyLight(); syncButtons(); if (gl.shadowMap.enabled) gl.shadowMap.needsUpdate = true; precompile(); dirty();
+  if (S.quality !== "hd") toast("The 3D room is back, in Fast");
 });
 
