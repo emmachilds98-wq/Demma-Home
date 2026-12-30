@@ -202,7 +202,8 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
   const s = upSum(roomUps(r)), shops = r === "outside" ? '<button type="button" data-hereix="garden">Garden set-ups</button>' : DS() ? dgShops(r) : "";
   const ixr = r !== "outside" && DS() && typeof ixRoom === "function" && ixRoom() === r;   // the room's whole set-ups first, named for it
   const sets = ixr ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">auto_awesome</span>${hmName(r)}: whole-room ideas</h4>`
-    + `<button type="button" class="dg-row" data-hereix="${r}">${dgIcon("#e8e1d3", "Ideas", "auto_awesome")}<span class="t">Made to fit, and from the shops<small>Step through ideas for the ${hmName(r).toLowerCase()}</small></span>`
+    + `<button type="button" class="dg-row" data-hereix="${r}">${dgIcon("#e8e1d3", "Ideas", "auto_awesome")}`
+    + `<span class="t">Made to fit, and from the shops<small>Step through ideas for the ${hmName(r).toLowerCase()}</small></span>`
     + `<span class="ms go" aria-hidden="true">chevron_right</span></button></section>` : "";
   const tray = sets + DPARTS.map(([k, t, ic]) => { const Q = L.filter(q => q.part === k); if (!Q.length) return "";
     return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
