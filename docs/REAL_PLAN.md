@@ -1085,9 +1085,19 @@ Her words, 29 Dec 19:26: "still showing some issues with the render of the rolle
 | N969 | **Check she sees no seam in the dressed windows:** the window card's curtains, roller and Roman choices (N834), shutters, and bedroom 1's two curtain panels (`cx`) drawn and open; the shower curtain is the bathroom's own and out of this row | `23_finish.js`, `19_controls.js` | N968 | Open |
 
 
-## 121. Each room's Designs says which room it is and where its own ideas are (30 Dec 2026)
+## 122. Each room's Designs says which room it is and where its own ideas are (30 Dec 2026)
 Her words, 30 Dec 06:41: "I wanted to look at appropriate garage designs and can't distinguish what is for what room really in the huge list of things". The garage's Designs showed only "194 to add" shop pieces: its made-to-fit set-ups hid behind "Shop set-ups" at the foot of the card.
 
 | Row | What | Files | State |
 |---|---|---|---|
 | N981 | **The room's own ideas first, every room:** a "(Room): whole-room ideas" row at the top of the Designs list (made to fit and from the shops), the summary line names the room, and the shop piece rows say "Shop" so they aren't read as the room's designs | `27_house_menu.js` | Built, to look at on a phone |
+## 120. HD that holds on a phone (30 Dec 2026)
+Her words, 30 Dec 07:09: "Can you make the Hd version work better on mobile". Found by reading the code (a real iPhone's times can't be measured here): HD on an iPhone could be lost for good after one bad moment, had nothing lighter left to draw while moving, and held more graphics memory than it used.
+
+| Row | What, and done when | Files | Clashes, order | State |
+|---|---|---|---|---|
+| N994 | **The freeze while HD loads (first; her words 30 Dec 07:16: "Slow to load I haven't even seen it on my phone because it freezes").** Two places could stop the page: picking HD built every HD shader on one picture, and a phone still building at 8 s was made to finish them all at once. Now a phone opens in Fast, HD is built beside it a few pieces at a time and shown when all is ready; if a build ever kills the page, the next one is less sharp, and after two the phone stays in Fast until HD is picked. Done: she sees HD on her iPhone | `01_renderer.js`, `17_render_loop.js`, `19_controls.js`, `20_5_go.js` | | Built; her iPhone still to confirm it |
+| N990 | **Less graphics memory in HD:** only the picture the scene is drawn into is anti-aliased and has a depth of its own (both working pictures were); a phone, which has no live shade, doesn't copy the depth out each frame; an iPhone's screen buffer isn't anti-aliased a second time. Done: the picture the same to the eye, PC too | `01_renderer.js` | | Built |
+| N991 | **Smooth while moving, sharp when still:** a phone measured slow draws a little less sharp only while you move, and at full sharpness as you stop. Before, it did nothing while moving, then stayed at 1.5x for the visit. Slow frames in the first seconds, while photos and shaders arrive, don't count | `01_renderer.js`, `17_render_loop.js` | | Built |
+| N992 | **One slow start no longer ends HD:** an iPhone that opened slowly once (hot, low battery mode) was put in Fast with half-size photos on every later visit. Now it opens lighter while moving, goes to Fast only if very slow, and is remembered as slow only after two such visits running | `01_renderer.js`, `17_render_loop.js` | | Built |
+| N993 | **Back from another app, still in HD:** Safari may take the graphics away while the page is in the background; the 3D came back in Fast, saved as if she had picked it. Now it comes back in HD, with its reflections made again; Fast only if it's lost twice in use, and only for that visit. A phone already stuck that way is freed once | `13_edit_room.js`, `09_house_views.js`, `00_setup.js` | | Built |

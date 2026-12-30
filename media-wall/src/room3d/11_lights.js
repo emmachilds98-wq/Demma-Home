@@ -30,6 +30,15 @@ if (!Sky.SkyShader.fragmentShader.includes("hazeColor")) Sky.SkyShader.fragmentS
 			float haze = 1.0 - smoothstep( -0.005, 0.2, direction.y ); gl_FragColor.rgb = mix( gl_FragColor.rgb, hazeColor, haze * haze * ( 3.0 - 2.0 * haze ) );`);
 Sky.SkyShader.uniforms.hazeColor = { value: new THREE.Color() };   // N169: the fog's colour, in the space three gives the fog
 function skyHaze(sk) { sk.onBeforeRender = r => scene.fog.color.getRGB(sk.material.uniforms.hazeColor.value, r.getRenderTarget() ? THREE.LinearSRGBColorSpace : r.outputColorSpace); }   // as three's refreshFogUniforms: the screen's space straight to it, linear into the HD composer
+function skyEnv() {   // outside, the house reflects its own sky: an environment made from a sky like the one shown, at the room reflection's size (so swapping them rebuilds no shaders), once
+  if (OUT.skyEnv) return OUT.skyEnv;
+  const pm = new THREE.PMREMGenerator(gl), sk = new Sky(), sc = new THREE.Scene(), u = sk.material.uniforms, u0 = OUT.sky.material.uniforms;
+  for (const k of ["turbidity", "rayleigh", "mieCoefficient", "mieDirectionalG"]) u[k].value = u0[k].value;
+  u.sunPosition.value.copy(dayLight.position).sub(dayLight.target.position).normalize();
+  u.showSunDisc.value = 0; skyHaze(sk); sk.scale.setScalar(50); sc.add(sk);   // N192: the sun's disc out of the light (the sun is its own light)
+  OUT.skyEnv = pm.fromScene(sc, 0.02, 0.1, 100).texture; pm.dispose(); sk.geometry.dispose(); sk.material.dispose();
+  return OUT.skyEnv;
+}
 function outdoor() {
   const ov = S.view === OUTSIDE_V, house = !!(R.HOUSE3 && (S.view === "house" && GS.hfloor === "all" || ov)), room = roomOut(), on = house || room;   // N310: outside, lit as the whole house
   if (on && !OUT.sky) {
@@ -57,13 +66,7 @@ function outdoor() {
   }
   if (OUT.ground && !OUT.hill && (room || S.hstreet)) { OUT.hill = true; buildBeyond(null, OUT.ground); }   // the hill opposite and the valley's trees; N181: built the first time they show (Gardens, or a room's windows)
   if (OUT.ground && !OUT.street && S.hstreet) OUT.street = buildStreet(OUT.ground);   // N81: the street out front (with the house's materials, once they're made); N181: the first time it shows (Next door, or a room's windows)
-  if (house && !OUT.skyEnv) {   // outside, the house reflects its own sky: an environment made from a sky like the
-    // one shown, at the room reflection's size (so swapping them rebuilds no shaders), once
-    const pm = new THREE.PMREMGenerator(gl), sk = new Sky(), sc = new THREE.Scene(), u = sk.material.uniforms, u0 = OUT.sky.material.uniforms;
-    for (const k of ["turbidity", "rayleigh", "mieCoefficient", "mieDirectionalG"]) u[k].value = u0[k].value;
-    u.sunPosition.value.copy(dayLight.position).sub(dayLight.target.position).normalize(); u.showSunDisc.value = 0; skyHaze(sk); sk.scale.setScalar(50); sc.add(sk);   // N192: the sun's disc out of the light (the sun is its own light)
-    OUT.skyEnv = pm.fromScene(sc, 0.02, 0.1, 100).texture; pm.dispose(); sk.geometry.dispose(); sk.material.dispose();
-  }
+  if (house) skyEnv();
   glassAll();   // N104: frosted glass glows from inside, not from outside
   if (HMATS && OUT.skyEnv) { const e = house ? OUT.skyEnv : houseEnv(); for (const m of Object.values(HMATS)) if (m.envMap && m.envMap !== e && !m.userData.real) m.envMap = e; }   // a mirror keeps its room
   const liv = room && (!HOUSEV(S.view) || VIEW_ROOM[S.view] === "hall" && !S.hgarden && doorOpen(HPARTS["door.living_door"]));

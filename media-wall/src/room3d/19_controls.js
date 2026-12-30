@@ -250,7 +250,7 @@ function syncButtons() {
   const ws = qs("#r3d-wallsel"); if (ws && ws.value !== lookWall) ws.value = lookWall;   // the wall picker is a list now
   qsa("[data-lookwall]").forEach(b => { const k = b.dataset.lookwall; b.setAttribute("aria-pressed", String(k === lookWall)); const i = b.querySelector("i"); if (i) i.style.setProperty("--c", k === "all" ? paintHex() : chHex("w:" + k)); });
   const wm = qs("[data-wallmatch]"); if (wm) { wm.hidden = lookWall === "all"; wm.disabled = !S.walls[lookWall]; }
-  press("drawers", S.drawers ? "out" : "in"); press("quality", S.quality); press("view", S.view);
+  press("drawers", S.drawers ? "out" : "in"); press("quality", HDW.on ? "hd" : S.quality); press("view", S.view);
   press("ceil", S.ceil); press("skirt", S.skirt); press("hceil", S.hceil && S.hceil !== "white" ? "" : "white"); press("plants", S.plants); press("chairs", S.chairs); press("seat", S.seat);
   press("cabw", S.cabw); press("tdoor", S.tdoor ? "open" : "shut"); press("sofa", S.sofa); press("sbed", S.sbed ? "out" : "in");   //
   press("cam", S.cam); press("pad", S.pad ? "on" : "off"); press("foot", S.foot ? "on" : "off"); press("beside", S.beside); syncEye();
@@ -368,7 +368,7 @@ root.addEventListener("click", e => {
   else if (d.foot) { S.foot = d.foot === "on"; if (S.foot) { S.site = "C"; S.dining = "folded"; } applyState(); }
   else if (d.pad) S.pad = d.pad === "on", applyPad(), store.set(KEY, S);
   else if (d.labels) { setLabels(d.labels === "on"); return; }   // N361: Settings' Labels Show · Hide (they did nothing)
-  else if (d.quality) S.quality = d.quality, S.picked = true, applyLight(), store.set(KEY, S);
+  else if (d.quality) pickQuality(d.quality);
   else if (b.id === "r3d-full") { const st = document.documentElement; (document.fullscreenElement ? document.exitFullscreen() : st.requestFullscreen?.())?.catch?.(() => {}); return; }
   else if (d.paintcustom) (lookWall === "all" ? (S.custom = d.paintcustom, S.paint = "custom") : setWall(lookWall, d.paintcustom)), repaint(), updateCaption(), store.set(KEY, S), dirty();   // Deep green, a ready-made custom colour
   else if (b.id === "r3d-reset") { setView(S.view); return; }

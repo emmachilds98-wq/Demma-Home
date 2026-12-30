@@ -272,7 +272,7 @@ function warmAt(key, go, back) {   // a visit off screen: go there, ask for the 
      where the browser can, into the frame's kind of target. N35: nothing drawn into the shadows, so they're kept */
   const was = gl.getRenderTarget(), su = gl.shadowMap.needsUpdate;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   let job = Promise.resolve(); const vis = [], pk = poolKeep();
   try { go(); scene.traverseVisible(o => { if (o.isMesh) vis.push(o); }); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
     /* N755: the garage's slab, hidden in the living room's view till you walk in from the hall, asked for there too (it built mid-walk) */

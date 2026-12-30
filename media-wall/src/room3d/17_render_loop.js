@@ -4,7 +4,7 @@ const MV = []; let mvLast = 0;   // the gaps between frames while the room moves
 function dirty() { GS.need = Math.max(GS.need, 2); }
 function fullRatio() {   // N320: the tier's cap (TIERS.ratio), stepped by Q (the phone's cap, the house at 1x)
   const d = window.devicePixelRatio || 1, r = Q.T.ratio;
-  if (Q.tier === "phone") return Math.min(d, Q.cap); if (Q.tier === "low") return Math.min(d, r);
+  if (Q.tier === "phone") return Math.min(d, Q.max); if (Q.tier === "low") return Math.min(d, r);
   if (S.quality !== "hd") return Math.min(d, 1);
   if (BIG_GPU) return Math.min(d, r, pxCap());   // a real card draws the house as sharp as a room
   return R.HOUSE3 && HOUSEV(S.view) && Q.houseLite ? 1 : Math.min(d, r); }
@@ -103,7 +103,7 @@ function busy(now) {   // something still due: keep asking for frames
   const shut = glLost || (document.body.classList.contains("sheet-open") && !SH && !GS.tween);
   if (GS.need > 0 && !shut || GS.tween || GS.moving || SH || controls.autoRotate || probe > 0 || Q.low || shStag.left || !shut && ssDue(now)) return true;
   if (walking() && (WALK.v.lengthSq() > 1e-5 || WALK.keys.size)) return true;
-  if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade) return true;
+  if (PRE.queue.length && LIVE || PRE.busy || WARMB || UPQ.length || upShade || HDW.on && !document.hidden) return true;
   return now - LOOP.busyT < 2000;   // the pause the warm-up, the mirrors and the sharpness wait for
 }
 function frame(now) {
@@ -146,14 +146,15 @@ function tick(now) {
     qMove(m); } }
   mvLast = active ? now : 0;
   // lower resolution only while a drag on a slow device has lasted a moment (each switch is a new drawing buffer)
-  const go = GS.moving || (walked && (dragLite() || BIG_GPU));   // N240: a PC's walk and mouse look too, when slow   // N17: a phone's walk draws without the shade and glow as a drag does; past 24 ms a frame it drops to 1.5× once, while still
+  const go = GS.moving || (walked && (dragLite() || BIG_GPU));   // N240: a PC's walk and mouse look too, when slow   // N991: a phone's walk too
   if (go && Q.slow) { if (!dragT) dragT = now; still_t = now; if (!Q.low && now - dragT > 150) { Q.low = true; dragLite() ? dirty() : sizeRenderer(true); } }
-  else { dragT = 0; if (active) still_t = now; else if (Q.low && now - still_t > 250) { Q.low = false; if (Q.capDue) { Q.capDue = false; Q.cap = STEP.cap; sizeRenderer(); } else dragLite() ? dirty() : sizeRenderer(true); } }
+  else { dragT = 0; if (active) still_t = now; else if (Q.low && now - still_t > 250) { Q.low = false; if (Q.capDue) { Q.capDue = false; Q.cap = STEP.caps.find(c => c < Q.cap) || Q.cap; } dragLite() ? dirty() : sizeRenderer(true); } }
   if (updateCut()) GS.need = 2;
   upStep(now, active || walking());                                // the photos onto the graphics chip a few at a time
   if (probe > 0 && !Q.low) GS.need = Math.max(GS.need, 1);                 // the speed check's three frames come first, at the start
   if (GS.need === 0 && !active && !SH && probe === 0 && now - preT > 120 && now - PRE.idleT > 400) {   // hidden parts' shaders, off screen
-    if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: the mirrors' rooms, a step a pause
+    if (HDW.on) hdStep();   // N994: HD first, then the rest in it
+    else if (mirrorStep()) GS.need = Math.max(GS.need, 1);   // N107: the mirrors' rooms, a step a pause
     else if (PARALLEL()) { if (!WARMB && now - PRE.idleT > 400 && !warmSwitch()) precompileBatch(); }   // rooms first, then the hidden parts, built beside the page
     else { const t0 = performance.now(); while (precompileStep() && performance.now() - t0 < 10) { /* each step its own */ } if (!PRE.queue.length && now - PRE.idleT > 1500) warmSwitch(); }
     preT = now; }   // a room's visit only after a real pause   // as many as fit in 10 ms, sooner
@@ -206,7 +207,7 @@ function perfInfo() {   // the counts to watch each round (R3D.perf())
   const i = gl.info, ls = [];
   scene.traverseVisible(o => { if (o.isLight) ls.push(o); });
   return { calls: FT.calls, triangles: FT.tris, geometries: i.memory.geometries, textures: i.memory.textures, programs: i.programs.length,
-    lights: ls.length, shadows: ls.filter(l => l.castShadow).length, quality: S.quality, ratio: gl.getPixelRatio(), frameMs: med(FT),
+    lights: ls.length, shadows: ls.filter(l => l.castShadow).length, quality: S.quality, ratio: postLive() && AO.c ? AO.pr : gl.getPixelRatio(), frameMs: med(FT),
     warm: PRE.queue.length, errors: errsNow().length, errorsKept: store.get("r3d-errors", []).length, caught: CAUGHT.n, caughtAt: CAUGHT.at.join(" "), gpu: GPU.slice(0, 80), bigGpu: BIG_GPU, ao: aoLive(), goodPhone: GOOD_PHONE, slow: Q.slow, tier: Q.tier + (Q.asked ? " (asked)" : Q.kept ? " (measured)" : ""),   // which graphics card, and whether it starts in HD
     gpuClass: gpuClass(), phone: SMALL, version: R.VERSION || "", moveMs: FT.mv ? +FT.mv.toFixed(1) : null, worstMs: FT.worst ? Math.round(FT.worst) : null, stillMs: med(probeT), smooth: SS.n, view: S.view };   // N50: a frame while moving (24 frames' middle), a whole still frame (the start's check), for Send
 }
@@ -228,37 +229,81 @@ function tooSlow() {   // N296: HD stepped down to Fast for this visit, with why
   if (S.quality !== "hd" || hdNo || /[?&]hd\b/.test(location.search)) return false;
   hdNo = true; S.quality = "fast"; S.picked = false; applyLight(); syncButtons(); probe = 3; probeT.length = 0;
   const soft = /swiftshader|llvmpipe|software|basic render|microsoft/i.test(GPU);
-  toast(soft || !BIG_GPU ? "Fast on this computer: the browser isn't using the graphics card (turn on graphics acceleration in its settings)" : "Fast on this computer: HD drew too slowly");
+  toast(!DESK ? "Fast on this phone for now: HD drew too slowly" : soft || !BIG_GPU ? "Fast on this computer: the browser isn't using the graphics card (turn on graphics acceleration in its settings)" : "Fast on this computer: HD drew too slowly");
   return true;
 }
 /* N320: the one rule. A frame's middle while moving (qMove) and a whole still picture at the start (autoQuality) step Q, at STEP's
    numbers: first the sharpness while moving, then the phone's sharpness and shade, the house at 1x, last HD to Fast */
-const DESK = Q.tier === "pc" || Q.tier === "other", hdOk = () => !/swiftshader|llvmpipe|software|basic render/i.test(GPU);   // software drawing never earns the pc row
+const MOVE0 = performance.now(), DESK = Q.tier === "pc" || Q.tier === "other", hdOk = () => !/swiftshader|llvmpipe|software|basic render/i.test(GPU);   // software drawing never earns the pc row
 function qMove(m) {
+  if (PHONE_HD && performance.now() - MOVE0 < 15000 && (UPQ.length || warmDue())) return;   // N991: the first seconds, photos and shaders still arriving, say nothing about the phone
   if (m > STEP.tooSlowMove && DESK) { tooSlow(); if (Q.tier === "pc") qSave("other"); }   // N296: a PC walking at under 20 a second in HD: Fast
   if (m > STEP.slowMove) Q.slow = true; else if (m < STEP.quickMove && !Q.low && HI) Q.slow = false;   // N240: a real card too (it never stepped down: a slow frame stayed slow)
-  if (PHONE_HD && Q.low && m > STEP.capMove && Q.cap > STEP.cap) Q.capDue = true;   // N17: still slow with the lighter drawing
+  if (PHONE_HD && Q.low && m > STEP.capMove) Q.capDue = true;   // N991: still slow at that sharpness: the next step from the next move
   if (m > STEP.houseMove && !BIG_GPU && !Q.houseLite && S.quality === "hd" && R.HOUSE3 && HOUSEV(S.view)) { Q.houseLite = true; sizeRenderer(); toast("A lighter drawing for the house on this computer"); }
 }
 function qSave(t) {   // N323: this chip's measured row, for the next visit (never with ?q= or ?hd)
   if (Q.asked || navigator.webdriver || /[?&]hd\b/.test(location.search) || !TIERS[t] || t === store.get("r3d-tier", {}).tier) return;   // nor in the checks (a spoofed card at software speed)
-  store.set("r3d-tier", { gpu: GPU.slice(0, 120), tier: t });
+  store.set("r3d-tier", { gpu: GPU.slice(0, 120), tier: t, n: 2 });
 }
 function autoQuality() {
   const ms = probeT.sort((a, b) => a - b)[1];
   if (DESK) { if (S.quality === "hd" && ms < STEP.pcStill && hdOk()) qSave("pc"); else if (Q.tier === "pc" && ms > STEP.tooSlowStill) qSave("other"); }
   else if (Q.tier === "low" && S.quality === "fast" && ms < STEP.phoneFast) qSave("phone");
-  else if (Q.tier === "phone" && S.quality === "hd" && ms > STEP.toFast.phone) qSave("low");
+  else if (Q.tier === "phone" && S.quality === "hd" && !navigator.webdriver) {   // N992: one slow start (hot, low battery mode) isn't a slow phone
+    const n = ms > STEP.toFast.phone ? store.get("r3d-slowrun", 0) + 1 : 0; store.set("r3d-slowrun", n); if (n >= 2) { qSave("low"); store.set("r3d-slowrun", 0); }
+    if (ms > STEP.slowFast) Q.slow = true; }   // lighter from the first move
   if (S.quality === "fast") Q.slow = ms > STEP.slowFast;
+  if (HDW.on) { if (ms > STEP.hdNever && !HDW.ask) { HDW.on = false; syncButtons(); } return; }   // N994: too slow even in Fast: HD only when picked
   /* N296 (Emma, 27 Nov: the PC "still 218.7 ms", the fans loud): a whole still picture over 100 ms is Fast on any device, HD picked or not
      (a real card at that speed is the browser drawing without it); ?hd keeps HD */
   if (ms > STEP.tooSlowStill && tooSlow()) return;
   if (S.picked) return;
-  if (S.quality === "fast" && !hdNo && Q.tier !== "low" && ms < (DESK ? STEP.toHd.desk : STEP.toHd.phone)) {   // quick in Fast: on to HD, once, while the room is still (capable phones too)
+  if (S.quality === "fast" && !hdNo && DESK && ms < STEP.toHd) {   // quick in Fast: on to HD, once, while the room is still (a phone: hdStep)
     S.quality = "hd"; applyLight(); syncButtons(); probe = 3; probeT.length = 0;
   } else if (ms > (DESK ? STEP.toFast.desk : STEP.toFast.phone) && S.quality === "hd" && !BIG_GPU) {   // a phone goes back sooner
     S.quality = "fast"; applyLight(); syncButtons();
     qs("#r3d-savest").textContent = "Switched to Fast for this device; pick HD for shadows (saved pictures always have them).";
   }
 }
-
+/* N994: HD built beside the Fast picture. A pause at a time, a few of the pieces in view: their HD shaders asked for, then the pieces drawn
+   into one dot (a phone's chip finishes a shader only as it first draws), and the chip waited for before the next few; quicker or slower by how long they took */
+function hdAs(fn) {   // as HD would have it (its lights, its shadows' shaders), nothing shown changed
+  const q = S.quality, m = gl.shadowMap, on = m.enabled, due = m.needsUpdate, was = gl.getRenderTarget();
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
+  S.quality = "hd"; m.enabled = true; m.needsUpdate = false;
+  try { gl.setRenderTarget(postLive() ? PRE.rtAO : null); return fn(); } finally { S.quality = q; m.enabled = on; m.needsUpdate = due; gl.setRenderTarget(was); }
+}
+function hdDot(list) {
+  const mask = camera.layers.mask, cull = list.map(o => o.frustumCulled);
+  scene.traverse(l => { if (l.isLight) l.layers.enable(31); }); list.forEach(o => { o.layers.enable(31); o.frustumCulled = false; }); camera.layers.set(31);
+  try { gl.render(scene, camera); } finally { camera.layers.mask = mask; list.forEach((o, i) => { o.layers.disable(31); o.frustumCulled = cull[i]; }); }
+}
+function gpuDone() {   // the chip has caught up, asked without stopping the page
+  const c = gl.getContext(), f = c.fenceSync(c.SYNC_GPU_COMMANDS_COMPLETE, 0), t0 = performance.now(); c.flush();
+  return new Promise(ok => { const ask = () => { const r = glLost ? c.WAIT_FAILED : c.clientWaitSync(f, 0, 0); if (r !== c.TIMEOUT_EXPIRED || performance.now() - t0 > 20000) { c.deleteSync(f); ok(); } else setTimeout(ask, 16); }; setTimeout(ask, 16); });
+}
+const hdTried = n => store.set("r3d-hdtry", n);
+addEventListener("visibilitychange", () => { if (HDW.trying) hdTried(HDW.tries + (document.hidden ? 0 : 1)); });   // put away by you, not killed
+function hdStep() {
+  if (HDW.busy) return; HDW.busy = true;
+  if (!HDW.trying) { HDW.trying = true; hdTried(HDW.tries + 1); }
+  const left = []; scene.traverseVisible(o => { if ((o.isMesh || o.isLine || o.isPoints || o.isSprite) && o.material && !HDW.done.has(o)) left.push(o); });
+  const some = left.slice(0, HDW.n), t0 = performance.now(), go = () => { HDW.busy = false; wake(); };
+  if (!LTC.ok) { ltc().then(() => { if (!LTC.ok) { HDW.on = false; syncButtons(); } go(); }); return; }
+  if (!some.length) { hdShow(); go(); return; }
+  some.forEach(o => HDW.done.add(o));
+  capWait(hdAs(() => compileClipped(camera, false, some)), 20000).then(() => { if (!HDW.on || glLost) return; hdAs(() => hdDot(some)); return gpuDone(); })
+    .catch(e => caught(e, "HD ahead")).then(() => { const ms = performance.now() - t0; HDW.n = Math.max(2, Math.min(24, Math.round(HDW.n * (ms < 150 ? 1.6 : ms > 400 ? 0.5 : 1)))); go(); });
+}
+function hdShow() {
+  HDW.on = false; S.quality = "hd"; applyLight(); syncButtons(); if (HDW.ask) { toast("HD is on"); store.set(KEY, S); }
+  probe = 3; probeT.length = 0;
+  setTimeout(() => { HDW.trying = false; HDW.tries = 0; hdTried(0); }, 20000);   // still here 20 s on
+}
+function pickQuality(q) {   // View's HD and Fast
+  S.wantHd = q === "hd"; hdNo = false;
+  if (SMALL && S.wantHd && S.quality !== "hd") { S.picked = false; HDW.ask = HDW.on = true; HDW.tries = Math.min(1, HDW.tries); toast("Getting HD ready. Keep looking round"); wake(); }
+  else { HDW.on = false; S.quality = q; S.picked = true; applyLight(); }
+  store.set(KEY, S); syncButtons();
+}

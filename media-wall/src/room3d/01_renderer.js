@@ -1,8 +1,11 @@
 /* ---------------------------------------------------------------- renderer */
 let canvas = qs("canvas");
 let gl;
+/* N990: an iPhone draws through the composer in HD and Fast (its own target is the anti-aliased one), so the screen's buffer isn't
+   anti-aliased as well (about 40 MB on a chip where Safari takes the 3D away when memory runs short) */
+const BARE = SMALL && /iphone/i.test(navigator.userAgent) && !/[?&](noao|q=)/.test(location.search);
 try {
-  gl = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  gl = new THREE.WebGLRenderer({ canvas, antialias: !BARE, powerPreference: "high-performance" });
 } catch (e) {
   root.classList.add("nogl");
   msg.innerHTML = 'Your browser can’t show the 3D room here (no WebGL). The <a href="#views" data-go="views">drawn views</a> show every option.';
@@ -27,7 +30,7 @@ const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live s
 };
 /* the steps the speed checks take, in ms (a frame's middle while moving; a whole still picture at the start) */
 const STEP = { tooSlowMove: 50, slowMove: 28, quickMove: 14, capMove: 24, houseMove: 40, tooSlowStill: 100, 
-  toHd: { phone: 18, desk: 20 }, toFast: { phone: 45, desk: 70 }, slowFast: 30, cap: 1.5,
+  toHd: 20, hdNever: 120, toFast: { phone: 90, desk: 70 }, slowFast: 30, caps: [1.5, 1.25],   // caps: a slow phone's sharpness while it moves, a step at a time (N991)
   pcStill: 12, phoneFast: 10 };   // N323: an HD still picture under pcStill on a computer: the pc row next visit; a Fast one under phoneFast on a phone: the phone row
 const Q = (() => {
   const big = MASKED || !matchMedia("(pointer: coarse)").matches && /nvidia|geforce|rtx|gtx|quadro|radeon\s*(rx|pro|r9)|radeon\(tm\) rx|intel.*\barc\b|apple m\d/i.test(GPU) && !/swiftshader|llvmpipe|software|basic render/i.test(GPU);
@@ -36,14 +39,21 @@ const Q = (() => {
   /* N323: the name is only a first guess; the speed check's verdict on this chip is kept (qSave) and used from the next visit (an Intel
      Iris/UHD, an AMD "Radeon Graphics", a Snapdragon X or an Apple M that draws HD quickly gets the pc row; a card drawing slowly, other) */
   const guess = big ? "pc" : strong ? "phone" : SMALL ? "low" : "other", seen = store.get("r3d-tier", null);
-  const kept = seen && seen.gpu === GPU.slice(0, 120) && TIERS[seen.tier] && (seen.tier === "pc" || seen.tier === "other") === (guess === "pc" || guess === "other") ? seen.tier : null;
+  const desk = t => t === "pc" || t === "other", once = guess === "phone" && seen && seen.tier === "low" && !(seen.n >= 2);   // N992: a strong phone is slow only after two slow visits running
+  const kept = seen && !once && seen.gpu === GPU.slice(0, 120) && TIERS[seen.tier] && desk(seen.tier) === desk(guess) ? seen.tier : null;
   const tier = asked || kept || guess, T = TIERS[tier];
-  /* the live state the speed checks step: houseLite, the house at 1x; ao: the live shade (GTAO); cap: the phone's sharpness; slow: a slow device
+  /* the live state the speed checks step: houseLite, the house at 1x; ao: the live shade (GTAO); cap: the phone's sharpness while it moves, max: at most (N991); slow: a slow device
      (lower resolution while moving, the slow frame cap); low: drawing lower right now */
-  return { tier, T, asked, guess, kept, houseLite: /[?&]houselite\b/.test(location.search), ao: T.ao, cap: 2, capDue: false, slow: !T.hd, low: false };
+  return { tier, T, asked, guess, kept, houseLite: /[?&]houselite\b/.test(location.search), ao: T.ao, max: 2, cap: STEP.caps[0], capDue: false, slow: !T.hd, low: false };
 })();
 const BIG_GPU = Q.tier === "pc", GOOD_PHONE = Q.tier === "phone";
 if (Q.T.hd && (BIG_GPU || !S.picked)) S.quality = "hd";   // a real card opens in HD on every visit (a saved Fast too) and never steps itself down; a capable phone starts in HD unless you picked
+/* N994 (Emma, 30 Dec: "Slow to load I haven't even seen it on my phone because it freezes"): a phone opens in Fast and HD is built beside
+   it a few pieces at a time (17 hdStep), shown once it's all ready. HD's shaders were all built before, or on, one picture. r3d-hdtry
+   counts builds that never finished (a page that froze or was killed): after one, HD is less sharp; after two, only when picked */
+const HDW = { on: false, busy: false, ask: false, n: 4, done: new WeakSet(), tries: store.get("r3d-hdtry", 0) };
+if (SMALL && !/[?&]hd\b/.test(location.search) && (S.wantHd || S.quality === "hd")) {
+  S.quality = "fast"; S.picked = false; HDW.on = HDW.tries < 2; if (HDW.tries) Q.max = 1.5; }
 const HI = BIG_GPU || GOOD_PHONE, LOWD = Q.tier === "low";   // LOWD: a phone without a capable chip, the only one still drawn lighter
 const LIVE_SHADOW = THREE.PCFShadowMap, LIVE_MAP = Q.T.map;   // a real graphics card gets the pictures' soft 2048 shadows live
 gl.shadowMap.type = LIVE_SHADOW;   // PCF while you look round; the saved HD pictures use soft shadows
@@ -126,7 +136,7 @@ function precompileStep() {           // from the frame loop, when nothing's mov
   const o = PRE.queue.shift(), shown = [], tagged = [];
   if (o.visible !== false || !o.parent) return true;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });   // like the composer's (AO live)
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });   // like the composer's (AO live)
   scene.traverse(c => { if (c.isLight) c.layers.enable(31); });
   o.traverse(c => { if (!c.isLight) { if (c.visible === false) { shown.push(c); c.visible = true; } if (!c.layers.isEnabled(31)) { tagged.push(c); c.layers.enable(31); } } });
   const mask = camera.layers.mask, was = gl.getRenderTarget();
@@ -144,7 +154,7 @@ function precompileBatch() {
   const roots = PRE.queue.splice(0, 12).filter(o => o.visible === false && o.parent);
   if (!roots.length) return true;
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget(); let job;
   try { gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt); job = compileClipped(camera, false, roots); } catch (e) { job = Promise.resolve(); } finally { gl.setRenderTarget(was); }
   PRE.busy = true; Promise.race([job.catch(() => {}), new Promise(r => setTimeout(r, 8000))]).then(() => { PRE.busy = false; PRE.done += roots.length; });
@@ -166,7 +176,7 @@ function compileClipped(cam, shownOnly, roots) {   // shownOnly: what's shown no
       const u = [[].concat(d).map(x => x.id).join("."), o.isInstancedMesh && (o.instanceColor ? 2 : 1), o.isSkinnedMesh, o.isBatchedMesh, ma.position && ma.position.length, ma.normal && 1, ma.color && 1, g.attributes.uv1 && 1, g.attributes.uv2 && 1, g.attributes.uv3 && 1].join();
       if (!one.has(u)) { one.add(u); put(D, "s" + (d0.clipShadows ? key(d0) : "0"), o, d); } }); }
   const jobs = [], was = gl.getRenderTarget();
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   try {
     for (const [k, objs] of [...G, ...D]) {   // the shadows' into a plain target, as theirs are
       if (k[0] === "s") gl.setRenderTarget(PRE.rtAO);
@@ -207,11 +217,12 @@ function postWarm() {                 // the composer's own shaders, in parallel
   const scr = new THREE.Scene(), tgt = new THREE.Scene(), geo = new THREE.PlaneGeometry(2, 2).deleteAttribute("normal"), cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const fake = { outputColorSpace: gl.outputColorSpace, toneMapping: gl.toneMapping, setRenderTarget() {}, render() {}, clear() {}, getRenderTarget: () => null };
   for (const p of AO.c.passes) {
+    if (p === AO.g && !aoDeep()) continue;   // N990: a phone has no live shade to build
     if (p instanceof OutputPass) {   // its defines are set as it first draws
       try { p.render(fake, null, AO.c.readBuffer); } catch (e) { caught(e, "warm output pass"); } scr.add(new THREE.Mesh(geo, p.material)); continue; }
     for (const v of Object.values(p)) for (const m of [].concat(v)) if (m && m.isShaderMaterial) tgt.add(new THREE.Mesh(geo, m));
   }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget();
   try { gl.setRenderTarget(PRE.rtAO); gl.render(new THREE.Mesh(geo, new THREE.MeshBasicMaterial()), cam);   // three builds for the cutting planes last drawn: none here
     const a = gl.compileAsync(tgt, cam); gl.setRenderTarget(null); return Promise.all([a, gl.compileAsync(scr, cam)]); }
@@ -251,7 +262,7 @@ function preDraw() {                  // the frame before the first: the shadows
   livingFromOutside();               // what the first frame hides first (outside, the living room), so its shadows aren't drawn twice
   if (!gl.shadowMap.enabled) return; reshadow();   // always (the start may have drawn them already: their depth shaders weren't built)
   if (!PRE.rt) { PRE.rt = new THREE.WebGLRenderTarget(1, 1); PRE.rt.isXRRenderTarget = true; PRE.rt.texture.colorSpace = gl.outputColorSpace; }
-  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType });
+  if (!PRE.rtAO) PRE.rtAO = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: Q.T.msaa });
   const was = gl.getRenderTarget(); gl.setRenderTarget(postLive() ? PRE.rtAO : PRE.rt);
   try { gl.render(scene, camera); } finally { gl.setRenderTarget(was); }
 }
@@ -260,9 +271,11 @@ function preDraw() {                  // the frame before the first: the shadows
 const AO = { c: null, g: null };
 /* an iPhone starts at 2× (4× anti-aliasing) and in HD always draws through the composer, the shade on or off, so the speed
    check never rebuilds the shaders in sight */
-const PHONE_HD = GOOD_PHONE, dragLite = () => PHONE_HD && postLive();
-const postLive = () => S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // drawn through the composer
-const aoLive = () => postLive() && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view));   // ?ao tries it anywhere; N682: never off and on as you move
+const PHONE_HD = GOOD_PHONE, dragLite = () => PHONE_HD && S.quality === "hd" && postLive();
+const postLive = () => BARE || S.quality === "hd" && (Q.T.post || /[?&]ao\b/.test(location.search)) && !/[?&]noao\b/.test(location.search);   // drawn through the composer
+const aoDeep = () => !LIVE || Q.T.ao || /[?&]ao\b/.test(location.search);   // N990: the shade reads the picture's depth; without it the depth isn't copied out each frame
+const aoLive = () => S.quality === "hd" && postLive()
+  && (Q.ao || /[?&]ao\b/.test(location.search)) && !(Q.houseLite && R.HOUSE3 && HOUSEV(S.view));   // ?ao tries it anywhere; N682: never off and on as you move
 /* N633: the shade is worked out at half size, and stretched up it bled over every edge: a pale, blotchy fringe round furniture and frames.
    Laid on, each pixel now takes it from the nearest of the four half-size points that lie at its own depth. The same one pass */
 function aoSharp(g) {
@@ -280,10 +293,12 @@ function aoSharp(g) {
 }
 function aoComposer(w, h, pr) {
   if (!AO.c) {
-    const rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa, depthTexture: new THREE.DepthTexture(w, h) });   // anti-aliased, as on screen
-    AO.c = new EffectComposer(gl, rt); AO.c.renderTarget2.depthTexture = new THREE.DepthTexture(w, h);   // a depth of its own (a clone shares the first's GL texture)
+    /* N990: the scene always goes into the second target, the only one anti-aliased and with a depth; the first takes whole pictures */
+    AO.c = new EffectComposer(gl, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }));
+    AO.c.renderTarget2.dispose();
+    AO.rt = AO.c.renderTarget2 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa || (BARE ? 4 : 0), resolveDepthBuffer: false });   // anti-aliased, as on screen
     AO.c.addPass(new RenderPass(scene, camera));
-    AO.g = new GTAOPass(scene, camera, w, h); AO.g.setGBuffer(rt.depthTexture);   // N46: shades from the picture's own depth (normals from it), no second pass
+    AO.g = new GTAOPass(scene, camera, w, h);
     AO.g.blendIntensity = 0.5;   // N682: half as strong, over the drawn edge shade (it shifts at edges as you turn)
     { const gs = AO.g.setSize.bind(AO.g); AO.g.setSize = (w_, h_) => LIVE ? gs(Math.ceil(w_ / 2), Math.ceil(h_ / 2)) : gs(w_, h_); }   // the soft shade at half size while you look round (a quarter of its cost); the saved pictures at full
     aoSharp(AO.g);
@@ -292,13 +307,20 @@ function aoComposer(w, h, pr) {
     AO.c.addPass(AO.g);
     AO.c.addPass(new OutputPass());
   }
-  AO.c.setPixelRatio(pr); AO.c.setSize(w, h);
+  if (aoDeep() !== !!AO.rt.depthTexture) {
+    AO.rt.dispose(); AO.rt.depthTexture = aoDeep() ? new THREE.DepthTexture(w, h) : null; AO.rt.resolveDepthBuffer = aoDeep();
+    if (AO.rt.depthTexture) AO.g.setGBuffer(AO.rt.depthTexture); }   // N46: shades from the picture's own depth (normals from it), no second pass
+  AO.c.setPixelRatio(pr); AO.c.setSize(w, h); compStart();
   return AO.c;
 }
+const compStart = () => { AO.c.readBuffer = AO.rt; AO.c.writeBuffer = AO.c.renderTarget1; };   // N990: each picture from here, however many times the last one swapped them
+/* N991: a phone measured slow draws less sharply only while it moves, inside the composer: the screen's own buffer never changes size */
+const postPr = () => dragLite() && Q.low ? Math.min(gl.getPixelRatio(), Q.cap) : gl.getPixelRatio();
 function draw() {                     // a frame: through the composer with AO, or straight to the screen
   backdrop();   // N115: Above and On its own over the cream, not black (19_view_controls.js)
-  if (postLive()) { const sz = gl.getSize(new THREE.Vector2()); if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== gl.getPixelRatio()) { aoComposer(sz.x, sz.y, gl.getPixelRatio()); AO.w = sz.x; AO.h = sz.y; AO.pr = gl.getPixelRatio(); }
-    AO.g.enabled = aoLive(); if (AO.g.depthTexture !== AO.c.readBuffer.depthTexture) AO.g.setGBuffer(AO.c.readBuffer.depthTexture);   // the target the scene draws into this frame
+  if (postLive()) { const sz = gl.getSize(new THREE.Vector2()), pr = postPr();
+    if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== pr) { aoComposer(sz.x, sz.y, pr); AO.w = sz.x; AO.h = sz.y; AO.pr = pr; }
+    AO.g.enabled = aoLive(); compStart();
     gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; }   // the count covers every pass
   else gl.render(scene, camera);
 }
@@ -307,7 +329,7 @@ function draw() {                     // a frame: through the composer with AO, 
    while you move (PCs' fans, N296). Not in the checks (software drawing takes seconds a picture); ?ss to try it there, ?noss for none */
 const SS_N = 8, SS = { n: 0, s: 0.6, rt: null, q: null }, SS_TRY = /[?&]ss\b/.test(location.search), SS_ON = SS_TRY || !/[?&]noss\b/.test(location.search) && !navigator.webdriver;
 // never in the way of photos or parts still loading
-const ssDue = now => SS_ON && SS.n < SS_N && started && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c
+const ssDue = now => SS_ON && SS.n < SS_N && started && S.quality === "hd" && postLive() && LIVE && !Q.low && (!Q.slow || SS_TRY) && AO.c
   && now - (LOOP.drawnT || 0) > 250 && !UPQ.length && !upShade && !warmDue();
 const halton = (i, b) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r - 0.5; };
 function ssStep() {
@@ -318,7 +340,7 @@ function ssStep() {
   if (!SS.rt) SS.rt = new THREE.WebGLRenderTarget(pw, ph, { type: THREE.HalfFloatType, depthBuffer: false }); else if (SS.rt.width !== pw || SS.rt.height !== ph) SS.rt.setSize(pw, ph);
   const u = SS.q.material.uniforms, auto = gl.autoClear, put = (to, tex, a) => { u.t.value = tex; u.a.value = a; gl.setRenderTarget(to); SS.q.render(gl); };
   camera.setViewOffset(w, h, shift.x + halton(k + 1, 2) * SS.s / AO.pr, shift.y + halton(k + 1, 3) * SS.s / AO.pr, w, h);
-  c.renderToScreen = false; gl.info.autoReset = false;
+  c.renderToScreen = false; gl.info.autoReset = false; compStart();
   try { c.render(); gl.autoClear = false; put(SS.rt, c.readBuffer.texture, 1 / (k + 1)); if (k > 1) put(null, SS.rt.texture, 1); }
   finally { c.renderToScreen = true; gl.autoClear = auto; gl.info.autoReset = true; gl.setRenderTarget(null); applyShift(); }
   SS.n++;
