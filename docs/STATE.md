@@ -219,6 +219,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 - The tier is a first guess from the chip's name; the speed check's verdict is kept for the next visit (an Intel, AMD, Snapdragon X or Apple M that draws HD quickly gets the pc row, N323).
 - Still, the 3D rests: no frame asked 2 s after the last draw with nothing due; a touch, key, wheel or `dirty()` wakes it (N321, `17_render_loop.js` `LOOP`; two frames given one time no longer stop it for good, N610).
 - The start's files (three.js, the area lights' tables, the bake) are asked for together as the page opens (`EARLY_JS` in `build_viewer.py`, N560); the photos while the shaders build (N561).
+- **HD on a phone (N990-N994, 30 Dec):** it opens in Fast; HD is built beside it a few pieces at a time (`hdStep`, `17`) and shown once all is ready, so nothing freezes; the same when HD is picked in View. A build that kills the page is counted (`r3d-hdtry`): the next is at 1.5x, after two only when picked. Measured slow, it draws at 1.5x, then 1.25x, only while moving (`postPr`). Coming back from another app keeps HD (`envsBack`); a phone is remembered as slow only after two slow visits running. Only one working picture is anti-aliased (`aoComposer`, PC too).
 - Offline: `sw.js` keeps the start's files as it installs (N562) and serves the kept page after 1 s on a weak signal. Photos are a file each, kept across versions.
 - Standing in a room, a piece down the stairwell or out of doors is drawn only where an opening lets the eye see it, its shadow
   kept (V4.27, `09_house_views.js` `wellCull`).
@@ -238,7 +239,7 @@ In a sandbox that can't reach jsDelivr set `THREE_LOCAL` to `node_modules/three`
 ## Your devices (the client, 27 Oct 2026)
 | Who | Device | How the 3D draws there |
 |---|---|---|
-| Emma | iPhone 15 Pro | HD at 2× with the drawn shade and soft shadows; steps down only if slow |
+| Emma | iPhone 15 Pro | Opens in Fast, then HD at 2× with the drawn shade and soft shadows; less sharp while moving only if slow |
 | Dave | iPhone 16 | The same |
 | Emma | PC, RTX 5070 (the main way in) | HD on every visit, never stepped down (a browser hiding the card's name is taken as one) |
 | Dave | PC, RTX 3060 | The same |

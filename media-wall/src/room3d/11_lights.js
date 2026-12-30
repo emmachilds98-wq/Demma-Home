@@ -34,7 +34,8 @@ function skyEnv() {   // outside, the house reflects its own sky: an environment
   if (OUT.skyEnv) return OUT.skyEnv;
   const pm = new THREE.PMREMGenerator(gl), sk = new Sky(), sc = new THREE.Scene(), u = sk.material.uniforms, u0 = OUT.sky.material.uniforms;
   for (const k of ["turbidity", "rayleigh", "mieCoefficient", "mieDirectionalG"]) u[k].value = u0[k].value;
-  u.sunPosition.value.copy(dayLight.position).sub(dayLight.target.position).normalize(); u.showSunDisc.value = 0; skyHaze(sk); sk.scale.setScalar(50); sc.add(sk);   // N192: the sun's disc out of the light (the sun is its own light)
+  u.sunPosition.value.copy(dayLight.position).sub(dayLight.target.position).normalize();
+  u.showSunDisc.value = 0; skyHaze(sk); sk.scale.setScalar(50); sc.add(sk);   // N192: the sun's disc out of the light (the sun is its own light)
   OUT.skyEnv = pm.fromScene(sc, 0.02, 0.1, 100).texture; pm.dispose(); sk.geometry.dispose(); sk.material.dispose();
   return OUT.skyEnv;
 }

@@ -30,7 +30,7 @@ const TIERS = {   // hd: opens in HD · ratio: HD's sharpness cap · map: live s
 };
 /* the steps the speed checks take, in ms (a frame's middle while moving; a whole still picture at the start) */
 const STEP = { tooSlowMove: 50, slowMove: 28, quickMove: 14, capMove: 24, houseMove: 40, tooSlowStill: 100, 
-  toHd: 20, hdNever: 45, toFast: { phone: 90, desk: 70 }, slowFast: 30, caps: [1.5, 1.25],   // caps: a slow phone's sharpness while it moves, a step at a time (N991)
+  toHd: 20, hdNever: 120, toFast: { phone: 90, desk: 70 }, slowFast: 30, caps: [1.5, 1.25],   // caps: a slow phone's sharpness while it moves, a step at a time (N991)
   pcStill: 12, phoneFast: 10 };   // N323: an HD still picture under pcStill on a computer: the pc row next visit; a Fast one under phoneFast on a phone: the phone row
 const Q = (() => {
   const big = MASKED || !matchMedia("(pointer: coarse)").matches && /nvidia|geforce|rtx|gtx|quadro|radeon\s*(rx|pro|r9)|radeon\(tm\) rx|intel.*\barc\b|apple m\d/i.test(GPU) && !/swiftshader|llvmpipe|software|basic render/i.test(GPU);
@@ -295,7 +295,7 @@ function aoComposer(w, h, pr) {
   if (!AO.c) {
     /* N990: the scene always goes into the second target, the only one anti-aliased and with a depth; the first takes whole pictures */
     AO.c = new EffectComposer(gl, new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, depthBuffer: false }));
-    AO.c.renderTarget2.dispose(); AO.rt = AO.c.renderTarget2 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa || (BARE ? 4 : 0) });   // anti-aliased, as on screen
+    AO.c.renderTarget2.dispose(); AO.rt = AO.c.renderTarget2 = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: Q.T.msaa || (BARE ? 4 : 0), resolveDepthBuffer: false });   // anti-aliased, as on screen
     AO.c.addPass(new RenderPass(scene, camera));
     AO.g = new GTAOPass(scene, camera, w, h);
     AO.g.blendIntensity = 0.5;   // N682: half as strong, over the drawn edge shade (it shifts at edges as you turn)
@@ -317,7 +317,8 @@ const compStart = () => { AO.c.readBuffer = AO.rt; AO.c.writeBuffer = AO.c.rende
 const postPr = () => dragLite() && Q.low ? Math.min(gl.getPixelRatio(), Q.cap) : gl.getPixelRatio();
 function draw() {                     // a frame: through the composer with AO, or straight to the screen
   backdrop();   // N115: Above and On its own over the cream, not black (19_view_controls.js)
-  if (postLive()) { const sz = gl.getSize(new THREE.Vector2()), pr = postPr(); if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== pr) { aoComposer(sz.x, sz.y, pr); AO.w = sz.x; AO.h = sz.y; AO.pr = pr; }
+  if (postLive()) { const sz = gl.getSize(new THREE.Vector2()), pr = postPr();
+    if (!AO.c || AO.w !== sz.x || AO.h !== sz.y || AO.pr !== pr) { aoComposer(sz.x, sz.y, pr); AO.w = sz.x; AO.h = sz.y; AO.pr = pr; }
     AO.g.enabled = aoLive(); compStart();
     gl.info.autoReset = false; gl.info.reset(); AO.c.render(); gl.info.autoReset = true; }   // the count covers every pass
   else gl.render(scene, camera);
