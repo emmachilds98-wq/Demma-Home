@@ -110,6 +110,8 @@ if (!S.sugg || typeof S.sugg !== "object") S.sugg = {};
 if (!S.svar || typeof S.svar !== "object" || Array.isArray(S.svar)) S.svar = {};   // each suggestion's version (its first by default)
 S.decor = Object.assign({}, DEF.decor, (S.decor && typeof S.decor === "object") ? S.decor : {});
 if (!Number.isFinite(S.nowp)) S.nowp = 0;   // the LP facing out on the ledge
+if (SMALL && !S.hdback) {   // N993: once, a phone put in Fast by a lost graphics context (saved as if picked) opens in HD again
+  S.hdback = 1; if (S.quality === "fast" && store.get("r3d-errors", []).some(e => e && e.kind === "context")) S.picked = false; }
 if (!S.picked) S.quality = "fast";   // every device starts in Fast; HD follows if its first frames are quick (autoQuality)
 if (!S.layout || typeof S.layout !== "object" || Array.isArray(S.layout)) S.layout = {};
 if (!Array.isArray(S.added)) S.added = [];
