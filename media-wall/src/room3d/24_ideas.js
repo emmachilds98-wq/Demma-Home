@@ -153,7 +153,7 @@ function ixNow(room) {   // what the set-up shown has in the room now: its piece
 function ixCard(room) {   // "Records wall · 4 pieces · £320–480": ‹ ›, Keep this, a chip a set-up and + Add storage
   if (!ixOn() || ASIDE.ix !== room || !IX.L) return null; const s = IX.L[IX.i], t = ixNow(room), nx = ixAddWhat(room);
   const line = `${s.n} · ${t.n ? `${t.n} piece${t.n === 1 ? "" : "s"}${t.hi ? " · " + upRange(t.lo, t.hi) : ""}` : "as planned"}`;
-  return [`Set-ups · ${roomName(room)}`, line, [...hcNav(room, IX.i, "ixset"), btn("Keep this", { ixkeep: room }, true), btn("Back to mine", { lookmine: "1" })], null,
+  return [`${hmName(room)}: whole-room ideas`, line, [...hcNav(room, IX.i, "ixset"), ...(t.n ? [btn("Add to my room", { ixtake: room }, true)] : []), btn("Keep this", { ixkeep: room }), btn("Back to mine", { lookmine: "1" })], null,
     // N284: one element (renderAct puts in the tray's first and removes .r3d-fin): the why inside it, or the chips and + Add storage were lost
     `<div class="r3d-fin">` + (s.why ? `<p class="r3d-ixwhy"><b>${s.why}.</b>${ixNotes(s).map(t => `<span>${t}</span>`).join("")}</p>` : "")
     + `<div class="r3d-finsc" role="group" aria-label="Set-ups">${IX.L.map((q, j) => `<button type="button" data-ixset="${room}:${j}" aria-pressed="${j === IX.i}">${q.n}</button>`).join("")}`
@@ -179,6 +179,14 @@ function ixKeep(room) {   // Keep this: the set-up as one of Your looks (her col
   if (!store.set(FSK, L.slice(-LOOK_MAX))) { toast("That didn't save: this device is full"); return; }
   finSchDraw(); toast(`Kept in Your plans: ${name}`);
 }
+function ixTake(room) {   // N1004: the set-up's pieces, ideas and colours put into her room as they stand, one step to undo
+  const s = IX.L[IX.i], ids = Object.fromEntries(ideaVals(room).map(q => q.split(":")).map(([id, k]) => [id, k || ""])), o = (S.fin || {})[room] || {};
+  const rows = Object.values(DS().rows("edits") || {}).filter(v => v && ixMine(v.item)), col = IX.col && s.pal ? Object.fromEntries([0, 1, 2, 3, 6, 18, 19, 20].filter(k => o[k]).map(k => [k, o[k]])) : {};
+  lookMine(); UNDO_H.quiet = 0; finPush(); if (Object.keys(col).length) finWrite(room, col, false);
+  ideaKeep(room, Object.assign(Object.fromEntries(ideaVals(room).map(q => q.split(":")).map(([id, k]) => [id, k || ""])), ids));
+  const ds = DS(), as = {}; for (const v of rows) { const id = as[v.item] || (as[v.item] = "add." + Math.random().toString(36).slice(2, 10)); ds.put("edits", `${id}~${v.field}`, Object.assign({}, v, { item: id })); }
+  GS.dgF = "mine"; openAct("dg:" + room, dockMid()); toast(`${s.n}: in your room`);
+}
 function ixAdd(room) {   // + Add storage: the room's nearest storage idea not shown (the plan's), else a storage piece in the nearest free spot
   const r = H3R(room), ds = DS(), cam = [-camera.position.x / M, camera.position.z / M], far = b => Math.hypot((b[0] + b[3]) / 2 - cam[0], (b[2] + b[5]) / 2 - cam[1]);
   const vals = ideaVals(room).map(q => q.split(":")), off = ideasIn(room).filter(I => I.parts.length && !vals.some(([id]) => id === I.id)).sort((a, b) => far(a.parts[0].b) - far(b.parts[0].b));
@@ -199,10 +207,11 @@ function ixNext(room) {   // N287: + Add's next piece, [key, spot, n] in a free 
   return null;
 }
 if (act) act.addEventListener("click", e => {   // the cards' own buttons (before 16_cards' handler)
-  const b = e.target.closest("[data-ixset],[data-ixadd],[data-ixkeep],[data-ixgo],[data-ixcol],[data-ixpl],[data-ixput]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); const d = b.dataset;
+  const b = e.target.closest("[data-ixset],[data-ixadd],[data-ixkeep],[data-ixtake],[data-ixgo],[data-ixcol],[data-ixpl],[data-ixput]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); const d = b.dataset;
   if (d.ixset) { const [room, x] = d.ixset.split(":"), n = (IX.L || []).length; if (!n || !ixOn()) return; ixShow(room, ((+x % n) + n) % n); GS.actId = "ix:" + room; renderAct(); return; }
   if (d.ixadd) { if (ixOn()) ixAdd(d.ixadd); renderAct(); return; }
   if (d.ixcol) { if (!ixOn()) return; IX.col = !IX.col; ixShow(d.ixcol, IX.i); GS.actId = "ix:" + d.ixcol; renderAct(); return; }   // N282: its colours or hers
+  if (d.ixtake) { if (ixOn()) ixTake(d.ixtake); return; }
   if (d.ixkeep) { if (ixOn()) ixKeep(d.ixkeep); return; }
   if (d.ixpl) { const [room, x] = d.ixpl.split(":"), n = ixPlaces(room).length; if (!n || !ixOn()) return; GS.actId = `ixpl:${room}:${((+x % n) + n) % n}`; renderAct(); return; }   // N291
   if (d.ixput) { if (ixOn()) ixPut(...d.ixput.split(":")); renderAct(); return; }

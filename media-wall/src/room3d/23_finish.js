@@ -995,11 +995,13 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (!FIN_TAB || FIN_TAB.id !== id || !tabs.some(([k]) => k === FIN_TAB.k)) FIN_TAB = { id, k: "paint" };   // N265: a wall's card opens on its paint
   const chips = tabs.length ? `<div class="r3d-finsc" role="group" aria-label="What's on it">${tabs.map(([k, t]) => `<button type="button" data-fintab="${k}" aria-pressed="${FIN_TAB.k === k}">${t}</button>`).join("")}</div>` : "";
   const side = finSide(room, slot), other = { paper: () => finPaperTray(room, side), panels: () => finPanelTray(room, side), picture: () => finPicTray(room, side), curtains: () => finCurtTray() }[FIN_TAB.k];
-  const tray = other ? `<div class="r3d-fin">${chips}${other()}</div>` : `<div class="r3d-fin">${chips}<div class="r3d-finsc" role="group" aria-label="${slope ? "The slopes" : "Where it goes"}">${scopes.map(([k, t]) => `<button type="button" data-fin${slope ? "slope" : "sc"}="${k}" aria-pressed="${slope ? (v || "") === k : finScope === k}">${t}</button>`).join("")}</div>`
-    + `<div class="r3d-fintray" role="group" aria-label="Colours">${finSw(finSwatches(), now)}`
+  const where = scopes.length ? `<div class="r3d-finsc" role="group" aria-label="${slope ? "The slopes" : "Where it goes"}">${scopes.map(([k, t]) => `<button type="button" data-fin${slope ? "slope" : "sc"}="${k}" `
+    + `aria-pressed="${slope ? (v || "") === k : finScope === k}">${t}</button>`).join("")}</div>` : "";
+  const tray = other ? `<div class="r3d-fin">${chips}${other()}</div>` : `<div class="r3d-fin">${chips}`   // N1005: the colours first and all in sight, then where they go
+    + `<div class="r3d-fintray fin-grid" role="group" aria-label="Colours">${finSw([...finSwatches(), ...IX_PAINTS], now)}`
     + `<label class="sw any" title="Any colour"><input type="color" data-finany="1" value="${now || "#f4f3ef"}" aria-label="Any colour"><span>Any</span></label>`
     + `<label class="sw hex" title="A colour's code"><input type="text" data-finhex="1" value="${now ? now.toUpperCase() : ""}" placeholder="#hex" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="A colour's code, like #DBFFC8"><span>Code</span></label>`
-    + `<label class="sw pic" title="A colour from a photo"><i><span class="ms" aria-hidden="true">photo_camera</span></i><input type="file" accept="image/*" data-finpic="1" aria-label="A colour from a photo"><span>Photo</span></label></div>`
+    + `<label class="sw pic" title="A colour from a photo"><i><span class="ms" aria-hidden="true">photo_camera</span></i><input type="file" accept="image/*" data-finpic="1" aria-label="A colour from a photo"><span>Photo</span></label></div>${where}`
     + (mine.length ? `<span class="r3d-finlab">Yours</span><div class="r3d-fintray" role="group" aria-label="Your colours">${finSw(mine.map(h => [h, h.toUpperCase()]), now)}</div>` : "")
     + (now ? finTray("Shades of it", finShades(now).map(([h, t]) => finSwatch("finc", h, `${t}, ${h}`, h, false, t)).join("")) : "")
     + (finPairs(now).length ? `<span class="r3d-finlab">Goes with it (its maker's pick)</span><div class="r3d-fintray" role="group" aria-label="Goes with it">${finSw(finPairs(now), null)}</div>` : "")

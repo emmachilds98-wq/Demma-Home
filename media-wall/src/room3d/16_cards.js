@@ -99,8 +99,8 @@ function hcatCard(id) {
     return [C.n, `${roomName(it.look)}'s plant · ${i + 1} of ${L.length} · ${C.src}`, [...nav(i, "haddgo"), btn("Done", { actopen: "hitem:" + k }, true), btn("Take it out", { hremove: k })]]; }
   const C = HCAT[it.add]; if (C.own) return ownCard(k, C);
   const L = hcAddOf(C.k), i = Math.max(0, L.indexOf(it.add));   // N218: its kind first (the chips), then ‹ › through that kind
-  return [C.n, hcLine(k, C), [...nav(i, "haddgo"), btn("Done", { actopen: "hitem:" + k }, true), btn("Take it out", { hremove: k })], null,
-    `<div class="r3d-fin"><div class="r3d-finsc" role="group" aria-label="Kinds">${Object.entries(HCAT_KINDS).map(([q, t]) => `<button type="button" data-hcatk="${k}:${q}" aria-pressed="${C.k === q}">${t}</button>`).join("")}</div>${hcShopTray(k, L, C, "haddgo")}</div>`];
+  return [C.n, hcLine(k, C), [...nav(i, "haddgo"), btn("Move or resize", { actopen: "hsize:" + k }), btn("Take it out", { hremove: k }), btn("Done", { actopen: "hitem:" + k }, true)], null,
+    `<div class="r3d-fin"><details class="r3d-other"><summary>Another kind or shop</summary><div class="r3d-finsc" role="group" aria-label="Kinds">${Object.entries(HCAT_KINDS).map(([q, t]) => `<button type="button" data-hcatk="${k}:${q}" aria-pressed="${C.k === q}">${t}</button>`).join("")}</div>${hcShopTray(k, L, C, "haddgo")}</details></div>`];
 }
 /* N23: a room's card of its changes (Look's and Edit's), a tap each to tick done, with a rough cost; Plan has the house's total. Ticks in
    dh-done (N118); a tick's key carries the choice. Costs E: UK retail and trade, Nov 2026, a floor by its area */
@@ -163,7 +163,8 @@ function upsCard(room) {
     `<div class="r3d-fin dg-l"><div class="dg-p">${L.map(u => { const go = upCardOf(room, u.k), st = u.done ? "Done" : u.bought ? "Bought" : "Planned", i = u.t.indexOf(": ");
       return `<div class="dg-row up"><button type="button" class="t"${go ? ` data-actopen="${go}"` : " disabled"}>${i > 0 ? u.t.slice(0, i) : u.t}<small>`
         + `${[i > 0 ? finCap(u.t.slice(i + 2)) : "", u.hi ? upRange(u.lo, u.hi) : ""].filter(Boolean).join(" · ")}</small></button><button type="button" class="dg-ch ${st.toLowerCase()}" `
-        + `data-updone="${encodeURIComponent(u.k)}" aria-label="${u.t}: ${st.toLowerCase()}. Tap for the next step">${st}</button></div>`; }).join("")}</div></div>`];
+        + `data-updone="${encodeURIComponent(u.k)}" aria-label="${u.t}: ${st.toLowerCase()}. Tap for the next step">${st}</button>${upBack(room, u.k) ? `<button type="button" class="dg-x" `
+        + `data-upback="${encodeURIComponent(u.k)}" aria-label="Undo: ${u.t}"><span class="ms" aria-hidden="true">undo</span></button>` : ""}</div>`; }).join("")}</div></div>`];
 }
 function upCardOf(room, k) {   // N807: the card a change was made on
   const p = /~x$/.test(k) ? "hout:" + room : /^door=/.test(k) ? "hdoor:" + k.split("=")[1] : /^[^=~]+~/.test(k) && room !== LIVR ? "hitem:" + k.split("~")[0] : ""; if (p) return p;
@@ -229,7 +230,7 @@ function actItems(id) {     // [title, how it is now, buttons]
     if (it.idea) return ideaCard(k);   // N212: a storage idea, to look at
     if (ixMine(k)) return ixPieceCard(k);   // N244: an idea set-up's piece: ‹ › what fits its spot
     const sw = pieceNow(k).swap, SC = HCAT[sw || it.add], shop = SC && SC.url ? `<div class="r3d-fin"><a href="${SC.url}" target="_blank" rel="noopener" aria-label="See it at ${SC.shop} (a new tab)">${SC.shop} ↗</a></div>` : null;   // N232: a shop's piece, its page
-    return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn("Edit", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
+    return [sw ? HCAT[sw].n : it.n, pieceLine(k), [btn("Move or resize", { actopen: "hsize:" + k }), ...(it.add ? [btn(it.look ? "Change plant" : "Change piece", { actopen: "hadd:" + k })] : swapKind(k) ? [btn("Swap it", { actopen: "hswap:" + k })] : []),
       ...(pieceDelta(k).some(Boolean) && !it.add ? [btn("The plan's", { hreset: k })] : []), ...(it.op ? [] : [btn("Take it out", { hremove: k })]),
       ...(kitDesignOf(k) ? [btn("Designs", { actopen: "fin:kitchen:100" })] : []), ...(bedDesignOf(k) ? [btn("Designs", { actopen: "fin:master:110" })] : []),
       ...(bed2DesignOf(k) ? [btn("Designs", { actopen: "fin:bed2:120" })] : []),   // N450
@@ -438,7 +439,7 @@ function renderAct() {
   const [title, st, bs, fields, tray, extra] = items;
   qs("#r3d-act-h").textContent = title; qs("#r3d-act-st").textContent = st;
   qsa(".r3d-actmore", act).forEach(m => m.remove()); hmHead();
-  const box = qs("#r3d-acts"); box.textContent = "";
+  const box = qs("#r3d-acts"), foc = act.contains(document.activeElement) && document.activeElement.closest(".dg-arw") && document.activeElement.getAttribute("aria-label"); box.textContent = "";
   qsa(".r3d-actfields").forEach(m => m.remove()); qsa(".r3d-fin", act).forEach(m => m.remove());
   if (tray) { const w = document.createElement("div"); w.innerHTML = tray; box.before(w.firstElementChild); }   // a wall's colours
   if (fields) { const w = document.createElement("div"); w.className = "r3d-actfields";   // a piece's sizes, a stepper each
@@ -456,7 +457,7 @@ function renderAct() {
     return more.querySelector(".acts"); };
   /* N285: on a phone a card is a sheet: its first row of choices stays (up to its first swatch tray, else two chip rows); the rest of
      its tray goes under More, as do its buttons after three */
-  const fin = SHEET() && !/^(dg|ups):/.test(GS.actId || "") && qs(".r3d-fin", act);   // N498: a Designs card keeps every spot in sight (it scrolls)
+  const fin = SHEET() && !hmIs(GS.actId) && qs(".r3d-fin", act);   // N498: a Designs card keeps every spot in sight (it scrolls)
   if (fin) { const kids = [...fin.children], sw = kids.findIndex(k => k.classList.contains("r3d-fintray")), chips = kids.map((k, i) => k.classList.contains("r3d-finsc") ? i : -1).filter(i => i >= 0);
     const keep = sw >= 0 ? sw : chips.length > 1 ? chips[1] : kids.length, rest = kids.slice(keep + 1).filter(k => !k.classList.contains("r3d-finpic"));
     if (rest.length) { const w = document.createElement("div"); w.className = "r3d-fin"; w.append(...rest); fold().before(w); } }
@@ -473,7 +474,7 @@ function renderAct() {
   }
   if (more && !fold().children.length) fold().remove();
   qsa(".acts", act).forEach(a => { a.style.maxHeight = "none"; a.style.overflowY = "visible"; });   // the card scrolls as one, not a box in it
-  placeAct(); hmScroll(GS.actId);
+  placeAct(); hmScroll(GS.actId); if (foc) qs(`.dg-arw[aria-label="${foc}"]`, act)?.focus({ preventScroll: true });
 }
 const SHEET = () => matchMedia("(max-width: 899px)").matches;   // a phone's card is a sheet over the dock (room3d_page.py)
 function placeAct() {
@@ -485,7 +486,7 @@ function placeAct() {
   const fit = room => { if (act.offsetHeight > room) { const cs = getComputedStyle(act); act.style.maxHeight = Math.max(160, room - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) + "px"; act.style.overflowY = "auto"; } };
   if (sheet) { const room = act.getBoundingClientRect().bottom - sr.top - top0;   // N285: peek (half the screen) till More or a drag up opens it full
     fit(actMoreOpen || act.classList.contains("full") ? room : Math.min(room,
-      act.classList.contains("low") ? (hmOn() ? 196 : 150) : Math.round(sh * 0.5))); return; }   // N497: low, the title and what's chosen
+      act.classList.contains("low") ? (hmOn() ? 196 : 150) : Math.round(sh * (/^(dg|ups):[^:]+$/.test(GS.actId || "") ? 0.62 : 0.5)))); return; }   // N1001: a list taller   // N497: low, the title and what's chosen
   fit(sh - 90 - top0);
   if (menuPut(act)) return;   // N485: put somewhere by a drag, it stays there
   const pw = act.offsetWidth || 300, ph = act.offsetHeight || 200;
@@ -522,11 +523,14 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
   return null;
 }
 /* N146: on a phone the card is a sheet over the dock; a swipe down closes it */
-{ let sw0 = null;
+{ let sw0 = null, sx0 = null;   // N1000: sx0, a swipe across: the next choice, or the one before
   act.addEventListener("touchstart", e => { if (!matchMedia("(max-width: 899px)").matches || e.touches.length !== 1) { sw0 = null; return; }
-    sw0 = act.scrollTop <= 0 || e.touches[0].clientY - act.getBoundingClientRect().top < 48 ? { y: e.touches[0].clientY, dy: 0 } : null; }, { passive: true });
+    sw0 = act.scrollTop <= 0 || e.touches[0].clientY - act.getBoundingClientRect().top < 48 ? { y: e.touches[0].clientY, dy: 0 } : null;
+    sx0 = e.target.closest(".r3d-finsc, .r3d-fintray, .hm-row, input") ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
   act.addEventListener("touchmove", e => { if (!sw0) return; sw0.dy = e.touches[0].clientY - sw0.y;
     if (sw0.dy > 8) { act.style.transform = `translateY(${sw0.dy}px)`; act.style.transition = "none"; } }, { passive: true });
+  act.addEventListener("touchend", e => { const t = e.changedTouches[0], s = sx0; sx0 = null; if (!s || !t) return; const dx = t.clientX - s[0]; if (Math.abs(dx) < 50 || Math.abs(dx) < 2 * Math.abs(t.clientY - s[1])) return;
+    const b = qs(`[aria-label="${dx < 0 ? "The next one" : "The one before"}"]`, act); if (b) { sw0 = null; act.style.transform = act.style.transition = ""; b.click(); } }, { passive: true });
   const end = () => { if (!sw0) return; const dy = sw0.dy; sw0 = null; act.style.transition = ""; act.style.transform = "";
     const c = act.classList;   // N497: three heights, low · half · full; up a step, down a step, down from low closes
     if (dy < -40 && c.contains("low")) { c.remove("low"); placeAct(); }
@@ -535,12 +539,13 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
     else if (dy > 70 && !c.contains("low") && !actMoreOpen) { c.add("low"); placeAct(); }
     else if (dy > 70) closeAct(); };
   document.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low; N502: in capture, before the cards' router stops it
-    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fin button:not([data-actopen])")) return;
-    setTimeout(() => { if (act.hidden) return; act.classList.remove("full"); act.classList.add("low"); placeAct(); }); }, true);
+    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fintray button")) return;   // N1005: a colour or a rug; a step, a list or a piece's card keeps its height
+    setTimeout(() => { if (act.hidden || !hmOn()) return; act.classList.remove("full"); act.classList.add("low"); placeAct();
+      const p = qs('.r3d-fintray [aria-pressed="true"]', act), h = qs("#r3d-hm"); if (p) act.scrollTop += p.getBoundingClientRect().top - act.getBoundingClientRect().top - (h ? h.offsetHeight : 0) - 8; }); }, true);
   act.addEventListener("touchend", end); act.addEventListener("touchcancel", end); }
 let actMoreOpen = false;
 function openAct(id, xy) {
-  if (popId) closePop(); clearAim();
+  if (popId) closePop(); clearAim(); if (!/^ix:/.test(id)) GS.hmFrom = null;   // N1002: a tap in the room: no way back to the menu on its card
   if (String(id).split(":").slice(0, 2).join(":") !== String(GS.actId || "").split(":").slice(0, 2).join(":")) { actMoreOpen = false; act.classList.remove("full", "low"); }   // a new card opens folded (N285: at its peek)
   GS.actId = id; actXY = xy || (hmIs(hmId(id)) ? dockMid() : xy); act.hidden = false; actAt = performance.now(); root.classList.add("actopen"); renderAct();   // (the figure steps aside on a phone)
   if (!act.hidden) { const f = qs("#r3d-acts button"); if (f) f.focus({ preventScroll: true }); }
@@ -548,7 +553,7 @@ function openAct(id, xy) {
 const DBL_MS = +(window.__r3dDblMs || 380);   // a double-tap's two taps within this (a test rig whose touches wait on slow frames can widen it)
 let tapT = 0, actAt = 0;   // tapT, a click's card waiting out a double-click; when the card opened: a phone's click from the same tap lands on it (a sheet at the foot) and mustn't press its button
 function actLeave() { if (!hmOn()) closeAct(); }   // N801: you went somewhere: a piece's card shuts, the house menu comes with you (hmSync)
-function closeAct() { GS.actId = null; GS.dgAt = null; GS.hmAll = false; hmLiv("");
+function closeAct() { GS.actId = GS.hmFrom = null; GS.dgAt = null; GS.hmAll = false; hmLiv("");
   root.classList.remove("actopen"); if (act) { act.hidden = true; act.classList.remove("full", "low"); } clearAim(); clearSel(); }
 if (act) {
   act.addEventListener("pointerdown", e => {   // the second tap of a double-tap that lands on the card the first one opened: still a double-tap
