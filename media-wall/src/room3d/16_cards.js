@@ -544,7 +544,8 @@ function actTarget() {   // what the open card is for, as drawn (null: a wall, a
     else if (dy > 70 && !c.contains("low") && !actMoreOpen) { c.add("low"); placeAct(); }
     else if (dy > 70) closeAct(); };
   document.addEventListener("click", e => {   // N497: a pick on a phone drops the sheet low; N502: in capture, before the cards' router stops it
-    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fintray button")) return;   // N1005: a colour or a rug; a step, a list or a piece's card keeps its height
+    if (!matchMedia("(max-width: 899px)").matches || !act.contains(e.target) || !e.target.closest(".r3d-fintray button")) return;
+    // N1005: a colour or a rug; a step, a list or a piece's card keeps its height
     setTimeout(() => { if (act.hidden || !hmOn()) return; act.classList.remove("full"); act.classList.add("low"); placeAct();
       const p = qs('.r3d-fintray [aria-pressed="true"]', act), h = qs("#r3d-hm");   // what was picked, in sight
       if (p) act.scrollTop += p.getBoundingClientRect().top - act.getBoundingClientRect().top - (h ? h.offsetHeight : 0) - 8; }); }, true);

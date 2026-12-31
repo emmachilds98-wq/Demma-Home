@@ -356,7 +356,8 @@ function dgMine(r, L) {   // In the room: its pieces, hers first, then the desig
     + `<button type="button" class="dg-ch" data-dgback="${k}" aria-label="Put back: ${its[k].n}">Put back</button></div>`);
   const sec = (t, ic, A) => A.length ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>${t}</h4>${A.join("")}</section>` : "";
   return [hmName(r), "Tap one to move, swap or resize it", [GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
-    `<div class="r3d-fin dg-l">${O.length + D.length + P.length ? "" : "<p>Nothing in here yet: add from All or Shops</p>"}${sec("Taken out", "undo", O)}${sec("Designs picked", "auto_awesome", D)}${sec("Pieces", "chair", P)}</div>`];
+    `<div class="r3d-fin dg-l">${O.length + D.length + P.length ? "" : "<p>Nothing in here yet: add from All or Shops</p>"}`
+    + `${sec("Taken out", "undo", O)}${sec("Designs picked", "auto_awesome", D)}${sec("Pieces", "chair", P)}</div>`];
 }
 function dgOut(k) {   // a piece out, from the list, which stays
   const it = HIT(k), ds = DS(); if (!it || !ds) return; const n = it.n, then = () => { if (GS.actId) renderAct(); };
