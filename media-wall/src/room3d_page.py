@@ -111,9 +111,18 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
 .dg-row { box-sizing: border-box; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto 20px; gap: 10px; align-items: center; width: 100%; min-height: 52px; padding: 6px 8px 6px 8px; border: 0; border-radius: var(--r-s); background: #fff; color: var(--ink); text-align: left; cursor: pointer; }
 .dg-row:hover { background: var(--soft); } .dg-row i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px #00000022; } .dg-row i .ms { font-size: 19px; color: #1e1a16aa; }
 .dg-row .t { font: 600 14.5px Figtree, system-ui, sans-serif; } .dg-row small { display: block; font-weight: 500; font-size: 13px; color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-row .go { grid-column: 4; font-size: 20px; color: var(--mut); }
+.dg-step { gap: 8px; } .dg-step p { margin: 0; font-size: var(--fs-m); line-height: 1.4; color: var(--mut); }
+.dg-nav { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; align-items: center; padding: 6px; border-radius: var(--r-m, 16px); background: #fff; }
+.dg-arw { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); cursor: pointer; } .dg-arw .ms { font-size: 26px; } .dg-arw:disabled { opacity: .4; }
+.dg-now { display: grid; gap: 1px; text-align: center; } .dg-now b { font: 600 15.5px Fredoka, system-ui, sans-serif; line-height: 1.2; } .dg-now span { font-size: var(--fs-s); color: var(--mut); }
+.dg-k { display: grid; } .r3d-other > summary { font: 600 14px Figtree, system-ui, sans-serif; }
+.dg-k > summary, .r3d-other > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font: 600 15px Fredoka, system-ui, sans-serif; cursor: pointer; } .dg-k > summary small { font: 600 12px Figtree, system-ui, sans-serif; color: var(--mut); } .dg-k > .dg-row { margin-bottom: 6px; }
+.dg-k > summary::after, .r3d-other > summary::after { content: "expand_more"; margin-left: auto; font: 400 22px/1 "Material Symbols Rounded"; } .dg-k[open] > summary::after, .r3d-other[open] > summary::after { transform: rotate(180deg); }
+.r3d-fintray.fin-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); gap: 10px 6px; overflow: visible; } .fin-grid .sw { width: auto; } .fin-grid .sw.hex, .fin-grid .sw.hex input { width: 100%; font-size: 16px; }
+.r3d-act .acts .dg-next { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dg-x { display: grid; place-items: center; width: 44px; background: none; } .dg-x .ms { font-size: 20px; color: var(--mut); }
 .dg-ch { grid-column: 3; grid-row: 1; padding: 2px 8px; border-radius: 9px; background: oklch(0.9 0.07 50); font: 600 11.5px Figtree, system-ui, sans-serif; }
-.dg-row.up { grid-template-columns: minmax(0, 1fr) auto; padding: 0 8px 0 0; cursor: auto; } .dg-row.up button { min-height: 44px; border: 0; cursor: pointer; color: var(--ink); } .dg-row.up .t { padding: 7px 0 7px 12px; background: none; text-align: left; }
-.dg-row.up .t small { white-space: normal; } .dg-row.up .dg-ch { grid-column: 2; min-width: 78px; min-height: 32px; border-radius: var(--r-pill); font-size: 12.5px; background: var(--soft); } .dg-row.up .bought { background: oklch(0.9 0.07 85); } .dg-row.up .done { background: oklch(0.88 0.08 160); }
+.dg-row.up { grid-template-columns: minmax(0, 1fr) auto auto; padding: 0 8px 0 0; cursor: auto; } .dg-row.up button { min-height: 44px; border: 0; cursor: pointer; color: var(--ink); } .dg-row.up .t { padding: 7px 0 7px 12px; background: none; text-align: left; }
+.dg-row.up .t small { white-space: normal; } .dg-row.up .dg-ch { grid-column: 2; padding: 2px 12px; min-width: 78px; min-height: 32px; border-radius: var(--r-pill); font-size: 12.5px; background: var(--soft); } .dg-row.up .bought { background: oklch(0.9 0.07 85); } .dg-row.up .done { background: oklch(0.88 0.08 160); }
 .r3d-fintray.dg-c { flex-wrap: wrap; gap: 12px 8px; } .r3d-fintray.dg-c .sw { width: 78px; align-content: start; font-size: 12.5px; } .r3d-fintray.dg-c .sw span { max-width: 78px; } .r3d-fintray.dg-c .sw i { width: 48px; height: 48px; margin: 4px 0 2px; }
 .dg-c .sw small { padding: 0 7px; border-radius: 8px; background: var(--soft); color: var(--mut); font: 600 11px Figtree, system-ui, sans-serif; line-height: 16px; } .dg-c .sw:disabled { opacity: .45; }
 @media (max-width: 899px) {
@@ -121,6 +130,8 @@ html body .r3d .r3d-stage canvas:focus-visible { outline: 3px solid var(--oak); 
   .hm-head.all .hm-row button:first-of-type { margin-left: 50px; } .hm-head .x { top: 4px; width: 44px; height: 44px; } .hm-tabs { padding-right: 48px; } .hm-row button, .hm-all { min-height: 44px; font-size: 15px; } .hm-all { width: 44px; } .hm-secs { margin-top: 8px; } .hm-secs button { min-height: 44px; }
   .r3d-act.hm > .hm-back { flex: 0 0 auto; min-height: 44px; margin-bottom: -8px; } .r3d-act.hm.sub #r3d-act-h { margin: 0; } .r3d-act.hm > .st { margin: 0 !important; white-space: normal !important; }
   .dg-row.up .dg-ch { min-height: 44px; }
+  .r3d-act.hm.sub .hm-tabs > :not(.x), .r3d-act.hm.sub .hm-secs, .r3d-act.hm.low:has(.r3d-fintray) .hm-tabs > :not(.x), .r3d-act.hm.low:has(.r3d-fintray) .hm-secs { display: none; }   /* N1000: one design or a colour: its own card, the menu's rows a Back away */
+  .r3d-act.hm.sub > .hm-head { padding: 0; margin-bottom: -8px; background: none; box-shadow: none; } .r3d-act.sub > .hm-back { flex: 0 0 auto; min-height: 44px; } .r3d-act:not(.hm).sub #r3d-act-h { margin-top: 0; }
   .r3d-act.hm.low.sub > .hm-head, .r3d-act.hm.low.sub > .hm-back { display: none; } .r3d-act.hm.low .r3d-fintray.dg-c { flex-wrap: nowrap; }
 }
 .r3d-act .grab { display: none; }

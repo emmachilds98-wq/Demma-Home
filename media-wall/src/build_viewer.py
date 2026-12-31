@@ -899,7 +899,7 @@ ICON_CSS = "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:op
 ICONS_SET = ("add", "check", "close", "construction", "how_to_vote", "label", "label_off", "menu", "pause", "play_arrow", "shopping_bag",
              "tune", "visibility", "visibility_off", "remove", "sports_bar", "tv", "checkroom", "inventory_2", "shelves", "door_sliding", "light",
              "table_restaurant", "bed", "kitchen",
-             "pets", "recycling", "chair", "wall_art", "window", "door_front", "potted_plant", "texture", "grid_view", "chevron_left", "chevron_right")   # N499: the Designs swatches' icons (22_kitopts.js KOPT_IC)
+             "pets", "recycling", "chair", "wall_art", "window", "door_front", "potted_plant", "texture", "grid_view", "chevron_left", "chevron_right", "expand_more", "undo", "auto_awesome")   # N499: the Designs swatches' icons (22_kitopts.js KOPT_IC)
 
 
 def icon_names(html_):

@@ -36,9 +36,9 @@ function litCard(room) {
 document.addEventListener("click", e => {   // Rooms: the house menu, wherever you are (before DRAWER_JS's own)
   const b = e.target.closest("#r3d-dt-room"); if (!b || !R.HOUSE3) return; e.stopImmediatePropagation(); e.preventDefault(); hmOpen();
 }, true);
-document.addEventListener("click", e => {   // N367: Edit (a computer's dock) or the room card's Move a piece in a house room: its pieces move from their own cards, so it says how (the living room keeps its edit mode)
-  if (!(e.target.closest("#r3d-editbtn") || e.target.closest("[data-hmovehint]")) || !document.body.classList.contains("dock-room")) return; e.stopImmediatePropagation(); e.preventDefault();
-  if (GS.actId) closeAct(); toast("Tap a piece to move, turn or swap it; a wall or the floor to paint it");
+document.addEventListener("click", e => {   // N367: N1002: Edit (a computer's dock) in a house room lists its pieces, each moved, swapped or taken out from there (the living room keeps its edit mode)
+  if (!e.target.closest("#r3d-editbtn") || !document.body.classList.contains("dock-room")) return; e.stopImmediatePropagation(); e.preventDefault();
+  const r = dockRoom(); if (window.DemmaTools && DemmaTools.isOpen()) DemmaTools.close(); GS.dgF = "mine"; dockAt(r); openAct("dg:" + r, dockMid());
 }, true);
 if (act) act.addEventListener("click", e => {   // the room card's Ideas: the room's set-ups (N366: the one way in, with the dock's Garden)
   const b = e.target.closest("[data-hereix]"); if (!b || performance.now() - actAt < 350) return; e.stopPropagation(); ixOpen(b.dataset.hereix);
@@ -46,7 +46,7 @@ if (act) act.addEventListener("click", e => {   // the room card's Ideas: the ro
 window.addEventListener("demma-tools", e => { if (e.detail && GS.actId) closeAct();   // N369: one at a time: a panel opening closes the card (it already did the other way)
   const r = dockRoom(); if (r && r !== LIVR) dockMeasure(r); });
 if (act) new MutationObserver(() => {   // N491: Room stays lit while its card (or one it opened) is up, as View, Look and Measure do for their panels
-  const b = qs("#r3d-dt-room"), on = !act.hidden && /^(dg|fin|win|hlit|hout|ups|ix):/.test(GS.actId || "");
+  const b = qs("#r3d-dt-room"), on = !act.hidden && /^(dg|fin|win|hlit|hout|ups|ix|ixp|ixpl):/.test(GS.actId || "");
   if (b) { b.classList.toggle("on", on); b.setAttribute("aria-expanded", String(on)); }
 }).observe(act, { attributes: true, attributeFilter: ["hidden"], childList: true });
 document.addEventListener("keydown", e => {   // N494: 1 to 5 press the dock's buttons in order (View, Room, Look, Measure, then Edit or Plan)
