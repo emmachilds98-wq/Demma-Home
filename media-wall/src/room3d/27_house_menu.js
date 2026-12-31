@@ -224,7 +224,7 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
     + `<span class="ms go" aria-hidden="true">chevron_right</span></button></section>` : "";
   const f = r === "outside" ? "all" : dgF(); if (f === "mine") return dgMine(r, L);
   const Q_ = f === "made" ? L.filter(dgFits) : L, shop = f === "shop" ? HM_PCS.map(([, , , kinds]) => hmPieces(r, kinds).html).join("") : "";
-  const wait = "<p>One moment: the shops' pieces are loading</p>";
+  const wait = `<p>${HPL ? "No shop piece fits in here" : "One moment: the shops' pieces are loading"}</p>`;
   const tray = (f === "shop" ? "" : sets) + (f === "shop" ? shop || wait : DPARTS.map(([k, t, ic]) => { const Q = Q_.filter(q => q.part === k); if (!Q.length) return "";
     return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
       + `${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join(""))
@@ -292,7 +292,8 @@ function madeKeys(p) { const M_ = IXMADE.filter(m => m[1] === p.id).map(m => m[0
 function dgMade(r) {
   const ideas = ideasIn(r).map(i => i.id), out = [];
   for (const p of HPL || []) { if (p.room !== r || ideas.includes(p.id)) continue;   // the same place as an idea: the idea's row has it
-    const [mk, shop] = madeKeys(p); if (!mk.length) continue; const keys = [...mk, ...shop], row = madeRow(r, p, keys), C0 = HCAT[mk[0]], t = `${C0.n} ${p.n}`.toLowerCase();
+    const [mk, shop] = madeKeys(p); if (!mk.length) continue; const row = madeRow(r, p, [...mk, ...shop]);
+    const keys = [...mk, ...shop.filter(k => (row && row.value === k) || shopAt(r, p, k, row && row.item))], C0 = HCAT[mk[0]], t = `${C0.n} ${p.n}`.toLowerCase();
     const part = /over.?door|over the .*door/.test(t) ? "door" : /window|sill/.test(t) ? "window" : /lamp/.test(t) ? "soft" : /ledge|peg|wall cab|bed-head|tool wall/.test(t) ? "wall"
       : /table|seat|bench/.test(t) ? "furniture" : "storage", ln = C => String(C.src || "").replace(/^[^:]+:\s*/, "").split(";")[0];
     const pr = upCat(null, HCAT[row ? row.value : mk[0]]) || [0, 0];
@@ -302,11 +303,14 @@ function dgMade(r) {
         return [k, C.n.split(",")[0], C.made ? `${dgSize(C)}. ${finCap(ln(C))}` : `${dgSize(C)}, ${C.shop}`, C.made ? "#c9a06a" : "#dcd6ca", c, row && row.value === k ? [row.item] : []]; })] }); }
   return out;
 }
+function shopAt(r, p, key, self) {   // where shop piece key stands in place p now, or null: only what fits is a step
+  const y = H3R(r)[4], s = placeSpot(r, key, (p.b[0] + p.b[3]) / 2, (p.b[2] + p.b[5]) / 2, y, self, [], null, Math.max(p.w, p.d)); return s && s[5].id === p.id ? [s[0], s[1], y] : null;
+}
 async function madePut(r, pid, key) {   // a place's piece: put in, swapped for another in the same place, or taken out
   const ds = DS(), p = (HPL || []).find(q => q.id === pid), rm = H3R(r); if (!ds || !p || !rm) return; const row = madeRow(r, p, madeKeys(p).flat()), C = HCAT[key];
   const mine = row ? Object.entries(ds.rows("edits")).filter(([, v]) => v && v.item === row.item && (key === "none" || v.field !== "add")) : [];
   let at = null; if (C) { if (C.made) at = madeSpot([key, pid]);
-    else { const s = placeSpot(r, key, (p.b[0] + p.b[3]) / 2, (p.b[2] + p.b[5]) / 2, rm[4], row && row.item, [], null, Math.max(p.w, p.d)); if (s && s[5].id === pid) at = [s[0], s[1], rm[4]]; }
+    else at = shopAt(r, p, key, row && row.item);
     if (!at) { toast(`${C.n.split(",")[0]} doesn't fit there now`); return; } }
   const id = row ? row.item : "add." + Math.random().toString(36).slice(2, 10);
   try { for (const [rid] of mine) await ds.del("edits", rid);
@@ -352,7 +356,7 @@ function dgMine(r, L) {   // In the room: its pieces, hers first, then the desig
     + `<button type="button" class="dg-ch" data-dgback="${k}" aria-label="Put back: ${its[k].n}">Put back</button></div>`);
   const sec = (t, ic, A) => A.length ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>${t}</h4>${A.join("")}</section>` : "";
   return [hmName(r), "Tap one to move, swap or resize it", [GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
-    `<div class="r3d-fin dg-l">${sec("Taken out", "undo", O)}${sec("Designs picked", "auto_awesome", D)}${sec("Pieces", "chair", P)}</div>`];
+    `<div class="r3d-fin dg-l">${O.length + D.length + P.length ? "" : "<p>Nothing in here yet: add from All or Shops</p>"}${sec("Taken out", "undo", O)}${sec("Designs picked", "auto_awesome", D)}${sec("Pieces", "chair", P)}</div>`];
 }
 function dgOut(k) {   // a piece out, from the list, which stays
   const it = HIT(k), ds = DS(); if (!it || !ds) return; const n = it.n, then = () => { if (GS.actId) renderAct(); };
