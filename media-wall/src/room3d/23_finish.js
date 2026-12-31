@@ -912,8 +912,10 @@ function finSet(room, slot, hex) {   // by the scope: this wall, this room's wal
   if (flr && room === FIN_OWN) return;
   if (wood && finScope === "house") livFin(17, hex);   // N216: Whole house's woodwork takes the living room's skirting and door too
   const rooms = finScope === "house" ? FIN.rooms.filter(r => !wood || r !== LIVR) : flr && finScope === "floor" ? finStorey(room).filter(r => r !== FIN_OWN) : [room];
-  for (const r of rooms) { const o = S.fin[r] = S.fin[r] || {}, v = flr && hex === "plan" ? finPlanFloor(r) : hex; for (const s of slots) { if (v) o[s] = v; else delete o[s]; }
+  for (const r of rooms) { const o = S.fin[r] = S.fin[r] || {}, v = flr && hex === "plan" ? finPlanFloor(r) : hex, P = v || flr || slope ? {} : planFin()[r] || {};
+    for (const s of slots) { if (v || P[s]) o[s] = v || P[s]; else delete o[s]; }   // N1005: The plan's is her plan's colour, not the bare wall
     if (slots.length === 4) for (const k of Object.keys(o)) if (+k >= 30 && +k < 70) delete o[k];   // N214: the room's (or house's) walls: each wall's own goes
+    if (slots.length === 4) for (const [k, q] of Object.entries(P)) if (+k >= 30 && +k < 70) o[k] = q;
     if (!Object.keys(o).length) delete S.fin[r]; }
   finApplyAll(); store.set(KEY, S);
   if (flr) { toast(`${finScope === "floor" ? "Whole floor" : roomName(room)}: ${hex === "plan" ? "the plan's floor" : "floor " + finFloorName(hex)}`); return; }
@@ -985,7 +987,7 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
     finButtons(now && ["The plan's", { finc: "" }]), null,
     `<div class="r3d-fin"><div class="r3d-fintray" role="group" aria-label="Colours">${finSw([...FIN_OUT, ...finSwatches().slice(1)], now)}<label class="sw any" title="Any colour"><input type="color" data-finany="1" value="${now || "#f5f5f2"}" aria-label="Any colour"><span>Any</span></label></div></div>`];
   const liv = room === LIVR, named = liv && slot >= 11 && slot <= 16, drawn = liv ? (slot === 0 ? S.paint === DEF.paint && !Object.keys(S.walls).length : named ? !S.walls[LIV_W[slot - 11]] : !now) : slope ? !v : !now;
-  if (finScope === "floor" || (liv && slot === 17) || slope) finScope = "room";
+  if (finScope === "floor" || (liv && slot === 17) || slope) finScope = "room"; const same = !liv && !slope && !!now && (planFin()[room] || {})[slot] === now;   // hers is the plan's
   const wood = slot === 17;   // N216: a room's skirting, door leaves, frames and radiators
   if ((ceil || wood || (liv && !named)) && finScope === "wall") finScope = "room";
   const pc = !liv && drawn && (planFin()[room] || {})[slot], mine = finMine();   // N907: the plan's colour by its name
@@ -995,20 +997,22 @@ function finCard(id) {   // [title, now, buttons, -, the tray]
   if (!FIN_TAB || FIN_TAB.id !== id || !tabs.some(([k]) => k === FIN_TAB.k)) FIN_TAB = { id, k: "paint" };   // N265: a wall's card opens on its paint
   const chips = tabs.length ? `<div class="r3d-finsc" role="group" aria-label="What's on it">${tabs.map(([k, t]) => `<button type="button" data-fintab="${k}" aria-pressed="${FIN_TAB.k === k}">${t}</button>`).join("")}</div>` : "";
   const side = finSide(room, slot), other = { paper: () => finPaperTray(room, side), panels: () => finPanelTray(room, side), picture: () => finPicTray(room, side), curtains: () => finCurtTray() }[FIN_TAB.k];
-  const where = scopes.length ? `<div class="r3d-finsc" role="group" aria-label="${slope ? "The slopes" : "Where it goes"}">${scopes.map(([k, t]) => `<button type="button" data-fin${slope ? "slope" : "sc"}="${k}" `
+  const where = scopes.length ? `<div class="r3d-finsc" role="group" aria-label="${slope ? "The slopes" : "Where it goes"}">`
+    + `${scopes.map(([k, t]) => `<button type="button" data-fin${slope ? "slope" : "sc"}="${k}" `
     + `aria-pressed="${slope ? (v || "") === k : finScope === k}">${t}</button>`).join("")}</div>` : "";
   const tray = other ? `<div class="r3d-fin">${chips}${other()}</div>` : `<div class="r3d-fin">${chips}`   // N1005: the colours first and all in sight, then where they go
     + `<div class="r3d-fintray fin-grid" role="group" aria-label="Colours">${finSw([...finSwatches(), ...IX_PAINTS], now)}`
     + `<label class="sw any" title="Any colour"><input type="color" data-finany="1" value="${now || "#f4f3ef"}" aria-label="Any colour"><span>Any</span></label>`
     + `<label class="sw hex" title="A colour's code"><input type="text" data-finhex="1" value="${now ? now.toUpperCase() : ""}" placeholder="#hex" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="A colour's code, like #DBFFC8"><span>Code</span></label>`
-    + `<label class="sw pic" title="A colour from a photo"><i><span class="ms" aria-hidden="true">photo_camera</span></i><input type="file" accept="image/*" data-finpic="1" aria-label="A colour from a photo"><span>Photo</span></label></div>${where}`
+    + `<label class="sw pic" title="A colour from a photo"><i><span class="ms" aria-hidden="true">photo_camera</span></i>`
+    + `<input type="file" accept="image/*" data-finpic="1" aria-label="A colour from a photo"><span>Photo</span></label></div>${where}`
     + (mine.length ? `<span class="r3d-finlab">Yours</span><div class="r3d-fintray" role="group" aria-label="Your colours">${finSw(mine.map(h => [h, h.toUpperCase()]), now)}</div>` : "")
     + (now ? finTray("Shades of it", finShades(now).map(([h, t]) => finSwatch("finc", h, `${t}, ${h}`, h, false, t)).join("")) : "")
     + (finPairs(now).length ? `<span class="r3d-finlab">Goes with it (its maker's pick)</span><div class="r3d-fintray" role="group" aria-label="Goes with it">${finSw(finPairs(now), null)}</div>` : "")
     + (FIN_PIC ? `<div class="r3d-finpic"><img src="${FIN_PIC.url}" data-finpicimg="1" alt="Your photo: tap a colour in it"><span class="r3d-finlab">Tap a colour in your photo</span></div>` : "")
     + `</div>`;
   return [`${roomName(room)}: ${ceil ? "the ceiling" : wood ? (liv ? "skirting and door" : "the woodwork") : slope ? "the slopes" : finScope === "wall" ? `the ${finSlotName(room, slot)}` : "the walls"}`, nm,
-    [...finBtns(!drawn && !slope, { finc: "" }, room)], null, tray];   // N805: ceiling, woodwork and slopes are the chips over it (27_house_menu.js hmParts)
+    [...finBtns(!drawn && !slope && !same, { finc: "" }, room)], null, tray];   // N805: ceiling, woodwork and slopes are the chips over it (27_house_menu.js hmParts)
 }
 function finHold(on) {   // Hold to compare: while held, the palette empty (the house as drawn); let go, your colours back
   // the living room's own colours, rug and curtains held apart from the house's palette (that waits for the house; As it is doesn't)

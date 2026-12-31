@@ -73,7 +73,8 @@ function hmHead() {   // the head on the cards' box, or none for a piece's own c
   if (s.dataset.h !== html) { const f = s.contains(document.activeElement) && document.activeElement.dataset.hmsec;
     s.innerHTML = html; s.dataset.h = html; if (f) qs(`[data-hmsec="${f}"]`, s)?.focus(); }
   const pt = qs(".hm-parts", h); pt.hidden = !parts.length && !flt; pt.setAttribute("aria-label", flt ? "Which designs" : "Which part");
-  pt.innerHTML = flt ? flt.map(([k, t]) => `<button type="button" data-hmf="${k}" aria-pressed="${dgF() === k}">${t}</button>`).join("") : parts.map(([k, t]) => `<button type="button" data-hmpart="${k}" aria-pressed="${GS.actId === `fin:${r}:${k}`}">${t}</button>`).join("");
+  const fl = flt && flt.map(([k, t]) => `<button type="button" data-hmf="${k}" aria-pressed="${dgF() === k}">${t}</button>`).join("");
+  pt.innerHTML = fl || parts.map(([k, t]) => `<button type="button" data-hmpart="${k}" aria-pressed="${GS.actId === `fin:${r}:${k}`}">${t}</button>`).join("");
   let b = null;   // one of a section's own cards: back to it, by its name
   act.classList.toggle("sub", sub);
   if (sub) { b = document.createElement("button"); b.type = "button"; b.className = "hm-back"; b.dataset.actopen = hmCard(r, sec);
@@ -103,8 +104,9 @@ function hmScroll(id) {   // a new card from its top, a section where you left i
   if (GS.hmLast === id) return; const L = GS.hmTops || (GS.hmTops = {}); if (GS.hmLast) L[GS.hmLast] = GS.hmTop || 0;
   GS.hmLast = id; const n = String(id).split(":").length; act.scrollTop = n < 3 ? L[id] || 0 : 0; GS.hmTop = act.scrollTop;
 }
+const HM_BTNS = ["hmroom", "hmsec", "hmall", "hmpart", "dgplan", "hmf", "dgout", "dgback", "dgsee"].map(k => `[data-${k}]`).join();
 if (act) { act.addEventListener("scroll", () => { GS.hmTop = act.scrollTop; }, { passive: true });
-  act.addEventListener("click", e => { const b = e.target.closest("[data-hmroom],[data-hmsec],[data-hmall],[data-hmpart],[data-dgplan],[data-hmf],[data-dgout],[data-dgback],[data-dgsee]"); if (performance.now() - actAt < 350) return;
+  act.addEventListener("click", e => { const b = e.target.closest(HM_BTNS); if (performance.now() - actAt < 350) return;
     const nw = e.target.closest("[data-hnew]"); if (nw) { e.stopPropagation(); hmNew(nw.dataset.hnew); return; }   // N932
     const ad = e.target.closest("[data-hadd],[data-hownadd]"); if (ad) dockAt(ad.dataset.hadd || ad.dataset.hownadd); if (!b) return;   // by you, or the floor's tap
     e.stopPropagation(); const d = b.dataset;
@@ -222,7 +224,8 @@ function dgCard(id) {   // [title, now, buttons, -, the tray]
     + `<span class="ms go" aria-hidden="true">chevron_right</span></button></section>` : "";
   const f = r === "outside" ? "all" : dgF(); if (f === "mine") return dgMine(r, L);
   const Q_ = f === "made" ? L.filter(dgFits) : L, shop = f === "shop" ? HM_PCS.map(([, , , kinds]) => hmPieces(r, kinds).html).join("") : "";
-  const tray = (f === "shop" ? "" : sets) + (f === "shop" ? shop || "<p>One moment: the shops' pieces are loading</p>" : DPARTS.map(([k, t, ic]) => { const Q = Q_.filter(q => q.part === k); if (!Q.length) return "";
+  const wait = "<p>One moment: the shops' pieces are loading</p>";
+  const tray = (f === "shop" ? "" : sets) + (f === "shop" ? shop || wait : DPARTS.map(([k, t, ic]) => { const Q = Q_.filter(q => q.part === k); if (!Q.length) return "";
     return `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>`
       + `${k !== "appliance" || r === "kitchen" ? t : r === "bathroom" ? "Taps and fittings" : "Appliances"}</h4>${Q.map(row).join("")}</section>`; }).join(""))
     + (shops && f !== "made" ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">shopping_bag</span>`
@@ -245,10 +248,22 @@ function dgSel(id) {   // a group just opened: a dashed box where it goes, and y
   if (!B.length) B = bx((g.c.find(c => bx(c[5] || []).length) || [0, 0, 0, 0, 0, []])[5]); if (!B.length) return false;
   const b = [0, 1, 2, 3, 4, 5].map(i => Math[i < 3 ? "min" : "max"](...B.map(q => q[i]))); selPiece({ box: b, keep: true }); if (hmWhere() === r && !GS.hmTo) dgFace(b); return true;
 }
+function dgBack([id, fy], c) {   // an eye in room id that sees c from about 2 m, clear of the furniture and with the least in the way; null if none
+  const b = (R.HOUSE3.rooms || {})[id], its = R.HOUSE3.items, hid = koptHidden(); if (!b) return null; let best = null;
+  const B = Object.keys(its).filter(k => its[k].r === id && !its[k].op && !hid.has(k) && !pieceNow(k).removed && its[k].k !== "finish").map(pieceBox).filter(q => q[4] - fy > 40);
+  const inB = (x, y, z, m) => B.some(q => x > q[0] - m && x < q[3] + m && z > q[2] - m && z < q[5] + m && y > q[1] && y < q[4]);
+  for (let i = 0; i <= 5; i++) for (let j = 0; j <= 5; j++) { const x = b[0] + 30 + (b[1] - b[0] - 60) * i / 5, z = b[2] + 30 + (b[3] - b[2] - 60) * j / 5;
+    const d = Math.hypot(x - c[0], z - c[2]); if (d < 110 || bodyBlocked(x, fy, z) || [50, 100, 155].some(y => inB(x, fy + y, z, 12))) continue;
+    let s = Math.abs(d - 210); for (let n = 1; n < 8; n++) { const u = n / 10; if (inB(x + (c[0] - x) * u, fy + 160 + (c[1] - fy - 160) * u, z + (c[2] - z) * u, 4)) s += 60; }
+    if (!best || s < best[3]) best = [x, fy + 160, z, s]; }
+  return best && best.slice(0, 3);
+}
 function dgFace(b) {   // turned where you stand, only when it's out of sight (N1003: on a phone, over the sheet: the top half)
   if (!ROOMV() || GS.RMODE === "above" || GS.tween || !b) return; const c = [0, 1, 2].map(i => (b[i] + b[i + 3]) / 2), v = v3(...c).project(camera), ph = SHEET();
   if (v.z < 1 && Math.abs(v.x) < 0.6 && v.y < 0.7 && v.y > (ph ? 0 : -0.7)) return; const e = [-camera.position.x / M, camera.position.y / M, camera.position.z / M];
   const d = c.map((q, i) => q - e[i]), l = Math.hypot(d[0], d[2]) || 1, low = ph ? Math.tan(camera.fov * 0.2 * Math.PI / 180) : 0;
+  const r = l < 150 && standRoomAt(...e), bk = r && dgBack(r, c);   // N1003: at your feet: from further off in the same room
+  if (bk) { flyTo(bk, [c[0], Math.max(c[1], r[1] + 60) - low * 220, c[2]], camera.fov, false, false, 700); return; }
   const up = Math.max(-0.45 - low, Math.min(0.45, d[1] / l - low));
   flyTo(e, [e[0] + d[0] / l * 100, e[1] + up * 100, e[2] + d[2] / l * 100], camera.fov, false, false, 700);
 }
@@ -284,7 +299,7 @@ function dgMade(r) {
     out.push({ key: "made_" + p.id, part, name: C0.n, fit: true, at: "dgfit", pre: `${r}|made|${p.id}|`, plan: "none", on: row ? row.value : "none", item: row && row.item, box: p.b,
       now: [finCap(p.n), upRange(...pr.map(Math.round))].filter(Boolean).join(" · "),
       c: [["none", "Nothing", "As it is now", "#e8e1d3", [0, 0], []], ...keys.map(k => { const C = HCAT[k], c = upCat(null, C) || [0, 0];
-        return [k, C.n.split(",")[0], C.made ? `${dgSize(C)}, ${finCap(ln(C))}` : `${dgSize(C)}, ${C.shop}`, C.made ? "#c9a06a" : "#dcd6ca", c, row && row.value === k ? [row.item] : []]; })] }); }
+        return [k, C.n.split(",")[0], C.made ? `${dgSize(C)}. ${finCap(ln(C))}` : `${dgSize(C)}, ${C.shop}`, C.made ? "#c9a06a" : "#dcd6ca", c, row && row.value === k ? [row.item] : []]; })] }); }
   return out;
 }
 async function madePut(r, pid, key) {   // a place's piece: put in, swapped for another in the same place, or taken out
@@ -306,8 +321,8 @@ function dgStep(r, g, L) {   // [title, now, buttons, -, the tray]: one choice a
   const big = (p[5] || []).filter(id => its[id] && !pieceNow(id).removed).sort((a, b) => dgVol(its[b].b) - dgVol(its[a].b))[0];   // its main piece
   const go = (j, t, ic) => `<button type="button" class="dg-arw" data-${g.at}="${(g.pre || "") + g.c[(j + n) % n][0]}" aria-label="${t}"${lock ? " disabled" : ""}>`
     + `<span class="ms" aria-hidden="true">${ic}</span></button>`;
-  const none = base && /^(nothing|none|no )/i.test(base[1]), what = [dgTag(g, p[0]).replace(/<[^>]+>/g, ""), p[4][1] ? upRange(...p[4].map(v => Math.round(v))) : ""].filter(Boolean).join(" · ");
-  return [g.name, `${i + 1} of ${n}`, [
+  const none = dgEmpty(base), what = [`${i + 1} of ${n}`, g.fit ? "" : dgTag(g, p[0]).replace(/<[^>]+>/g, ""), p[4][1] ? upRange(...p[4].map(v => Math.round(v))) : ""].filter(Boolean).join(" · ");
+  return [g.name, "", [
     ...(base && base[0] !== g.on && !lock ? [btn(none ? "Take it out" : "As it is", { [g.at]: (g.pre || "") + base[0] })] : []),
     ...(big ? [btn("Move or resize", { actopen: "hsize:" + big })] : []),
     ...(nx && nx.key !== g.key ? [btn(`Next: ${nx.name}`, { actopen: `dg:${r}:${nx.key}` }, undefined, "dg-next")] : []),
@@ -317,21 +332,24 @@ function dgStep(r, g, L) {   // [title, now, buttons, -, the tray]: one choice a
       + `<div class="r3d-finsc" role="group" aria-label="${g.name}">${g.c.map(([k, t]) => `<button type="button" data-${g.at}="${(g.pre || "") + k}" aria-pressed="${k === g.on}"`
         + `${lock && k !== g.on ? " disabled" : ""}>${t}</button>`).join("")}</div></div>`];
 }
+function dgEmpty(c) { return !!c && /^(nothing|none|no )/i.test(c[1]); }   // a choice that is nothing there: Take it out; else As it is
 function dgVol(b) { return (b[3] - b[0]) * (b[4] - b[1]) * (b[5] - b[2]); }
 function dgOrder(r, L) {   // the groups that step, in the list's order (only the made-to-fit ones while that's the view)
   const Q = L.filter(q => q.c && (dgF() !== "made" || dgFits(q))); return DPARTS.flatMap(([k]) => Q.filter(q => q.part === k));
 }
 function dgMine(r, L) {   // In the room: its pieces, hers first, then the designs picked, then what's out
-  const its = R.HOUSE3.items, hid = koptHidden(), all = Object.keys(its).filter(k => its[k].r === r && /^(furniture|appliance|decor)$/.test(its[k].k) && !its[k].look && !k.startsWith("kopt.") && !hid.has(k));
+  const its = R.HOUSE3.items, hid = koptHidden(), all = Object.keys(its).filter(k => its[k].r === r && /^(furniture|appliance|decor)$/.test(its[k].k)
+    && !its[k].look && !k.startsWith("kopt.") && !hid.has(k));
   const nm = k => { const C = HCAT[pieceNow(k).swap || its[k].add]; return C ? C.n.split(",")[0] : its[k].n; }, on = all.filter(k => !pieceNow(k).removed);
   const say = k => { const c = pieceNow(k), b = pieceBox(k), d = Math.round(Math.min(b[3] - b[0], b[5] - b[2]));
     return [`${Math.round(c.w)} × ${d} × ${Math.round(c.h)} cm`, its[k].add ? "Added" : pieceDelta(k).some(Boolean) ? "Changed" : ""].filter(Boolean).join(" · "); };
   const line = (open, t, s, out) => `<div class="dg-row up"><button type="button" class="t" ${open}>${t}<small>${s}</small></button>${out}</div>`;
-  const outB = (a, t) => `<button type="button" class="dg-ch" ${a} aria-label="Take out: ${t}">Take out</button>`;
+  const outB = (a, t, w = "Take out") => `<button type="button" class="dg-ch" ${a} aria-label="${w}: ${t}">${w}</button>`;
   const P = [...on.filter(k => its[k].add), ...on.filter(k => !its[k].add)].map(k => line(`data-dgsee="${k}"`, nm(k), say(k), outB(`data-dgout="${k}"`, nm(k))));
   const D = L.filter(g => g.c && !(g.fit && g.item) && dgBase(g) && dgBase(g)[0] !== g.on).map(g => { const p = g.c.find(([k]) => k === g.on) || g.c[0], b = dgBase(g);
-    return line(`data-actopen="dg:${r}:${g.key}"`, p[1], g.name, outB(`data-${g.at}="${(g.pre || "") + b[0]}"`, p[1])); });
-  const O = roomOuts(r).filter(k => !hid.has(k)).map(k => `<div class="dg-row up"><span class="t">${its[k].n}</span><button type="button" class="dg-ch" data-dgback="${k}" aria-label="Put back: ${its[k].n}">Put back</button></div>`);
+    return line(`data-actopen="dg:${r}:${g.key}"`, p[1], g.name, outB(`data-${g.at}="${(g.pre || "") + b[0]}"`, p[1], dgEmpty(b) ? "Take out" : "As it is")); });
+  const O = roomOuts(r).filter(k => !hid.has(k)).map(k => `<div class="dg-row up"><span class="t">${its[k].n}</span>`
+    + `<button type="button" class="dg-ch" data-dgback="${k}" aria-label="Put back: ${its[k].n}">Put back</button></div>`);
   const sec = (t, ic, A) => A.length ? `<section class="dg-p"><h4><span class="ms" aria-hidden="true">${ic}</span>${t}</h4>${A.join("")}</section>` : "";
   return [hmName(r), "Tap one to move, swap or resize it", [GS.RMODE === "above" ? btn("Be there", { rmode: "stand" }) : btn("From above", { rmode: "above" })], null,
     `<div class="r3d-fin dg-l">${sec("Taken out", "undo", O)}${sec("Designs picked", "auto_awesome", D)}${sec("Pieces", "chair", P)}</div>`];
@@ -344,7 +362,7 @@ function dgOut(k) {   // a piece out, from the list, which stays
 function upBack(room, k) {   // N1002: a line of Changes undone, or null: an added piece out, one out back, a swap or a colour the plan's
   const m = /^([^=~]+)~([axs])/.exec(k), ds = DS();
   if (m && ds) return () => m[2] === "a" ? dgOut(m[1]) : setPiece(m[1], m[2] === "x" ? "removed" : "swap", null).then(() => { if (GS.actId) renderAct(); });
-  const own = (S.fin || {})[room] || {}, sl = room === LIVR ? [] : upSlots(k).filter(s => own[s] != null);
-  return sl.length ? () => { finWrite(room, Object.fromEntries(sl.map(s => [s, null]))); toast("The plan's"); renderAct(); } : null;
+  const own = (S.fin || {})[room] || {}, P = planFin()[room] || {}, sl = room === LIVR ? [] : upSlots(k).filter(s => own[s] != null && String(own[s]) !== String(P[s] ?? ""));
+  return sl.length ? () => { finWrite(room, Object.fromEntries(sl.map(s => [s, P[s] ?? null]))); toast("The plan's"); renderAct(); } : null;
 }
 cardOn("[data-upback]", id => id.startsWith("ups:"), (d, id) => { const f = upBack(id.slice(4), decodeURIComponent(d.upback)); if (f) f(); });
